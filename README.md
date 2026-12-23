@@ -7,3 +7,5 @@ Hicham Kebieche, Université de Béjaïa.
 - `site/` : le site construit (pages, vidéos découpées, documents).
 - `generateur/` : le programme qui construit le site, et le catalogue des titres.
 - `wrangler.jsonc` : configuration Cloudflare. Chaque envoi sur `main` publie le site.
+
+Version du site : v33 (23 décembre 2026).
