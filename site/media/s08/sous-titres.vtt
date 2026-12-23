@@ -1,0 +1,733 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:13.225
+Faisons le point. En sept séances, nous avons réuni tous les outils :
+
+2
+00:00:13.225 --> 00:00:23.267
+le neurone, la propagation avant, les coûts, la rétropropagation, la descente, l'initialisation, la généralisation.
+
+3
+00:00:24.067 --> 00:00:34.667
+Mettons-les au service d'une question d'économiste, traitée de bout en bout : de quoi dépend la consommation d'un ménage ?
+
+4
+00:00:35.467 --> 00:00:47.508
+Une précision essentielle : les données de cette séance sont simulées. Six cents ménages fictifs, qui ne décrivent aucune économie réelle.
+
+5
+00:00:47.508 --> 00:00:56.233
+Elles ont un avantage : nous connaissons la vraie relation, et nous pourrons donc juger nos modèles.
+
+6
+00:00:58.733 --> 00:01:09.333
+À la fin de cette séance, vous saurez : un, préparer des données : les regarder, les découper, les centrer et les réduire.
+
+7
+00:01:10.133 --> 00:01:18.033
+Deux : poser une référence économétrique, la régression linéaire, puis entraîner un réseau.
+
+8
+00:01:18.833 --> 00:01:27.933
+Trois : évaluer sur le jeu de test, interpréter le résultat en économiste, et tester si le gain est réel.
+
+9
+00:01:28.733 --> 00:01:36.100
+Quatre : lire le programme complet, en Python et en R, et cadrer votre propre projet.
+
+10
+00:01:37.700 --> 00:01:40.733
+La séance se déroule en cinq temps.
+
+11
+00:01:41.533 --> 00:01:45.967
+D'abord les données : les regarder et les préparer.
+
+12
+00:01:46.767 --> 00:01:55.100
+Puis deux modèles : la régression linéaire, qui sert de référence, et un perceptron multicouche.
+
+13
+00:01:55.900 --> 00:02:03.967
+Ensuite le verdict sur le jeu de test, sa lecture économique, et un test statistique du gain.
+
+14
+00:02:04.767 --> 00:02:10.133
+Puis le programme complet, ligne par ligne, en Python et en R.
+
+15
+00:02:10.933 --> 00:02:17.000
+Enfin le projet : comment refaire cette étude sur vos propres données.
+
+16
+00:02:18.800 --> 00:02:23.779
+Voici les données. Pour chaque ménage, quatre variables :
+
+17
+00:02:23.779 --> 00:02:34.000
+le revenu R, la taille du ménage T, l'âge A de la personne de référence, et la consommation C, que l'on veut prévoir.
+
+18
+00:02:34.800 --> 00:02:42.748
+Regardons d'abord. Voici la consommation en fonction du revenu, pour les six cents ménages.
+
+19
+00:02:42.748 --> 00:02:53.667
+Le nuage monte, mais il s'incurve : chaque unité de revenu supplémentaire semble rapporter de moins en moins de consommation.
+
+20
+00:02:54.467 --> 00:03:04.949
+Première étape, avant tout calcul : découper. 360 ménages pour l'entraînement, 120 pour la validation, 120 pour le test.
+
+21
+00:03:04.949 --> 00:03:11.500
+Le tirage est aléatoire ; et le jeu de test est mis de côté jusqu'à la fin.
+
+22
+00:03:12.300 --> 00:03:21.110
+Deuxième étape : centrer et réduire. Le revenu se compte en dizaines, la taille du ménage en unités :
+
+23
+00:03:21.110 --> 00:03:30.967
+sans mise à l'échelle, les gradients seraient déséquilibrés. On retranche la moyenne, on divise par l'écart-type.
+
+24
+00:03:31.767 --> 00:03:39.459
+Attention : cette moyenne et cet écart-type se calculent sur le seul jeu d'entraînement.
+
+25
+00:03:39.459 --> 00:03:44.267
+Sinon, de l'information du test fuirait vers le modèle.
+
+26
+00:03:45.067 --> 00:03:54.600
+Pour le revenu : moyenne 73,3 ; écart-type 37,6. Le premier ménage, de revenu 70, reçoit la valeur moins 0,09.
+
+27
+00:03:56.400 --> 00:04:02.431
+Avant tout réseau, une règle de méthode : poser une référence simple.
+
+28
+00:04:02.431 --> 00:04:12.833
+Pour un économiste, c'est la régression linéaire, estimée par les moindres carrés ordinaires sur le jeu d'entraînement.
+
+29
+00:04:13.633 --> 00:04:24.377
+Voici l'équation estimée. Elle se lit directement : une unité de revenu en plus, c'est 0,485 unité de consommation en plus.
+
+30
+00:04:24.377 --> 00:04:30.667
+Une propension marginale à consommer constante, quel que soit le revenu.
+
+31
+00:04:31.467 --> 00:04:40.541
+Mesurons sa qualité par l'erreur quadratique moyenne, la RMSE, exprimée dans l'unité de la consommation.
+
+32
+00:04:40.541 --> 00:04:49.267
+5,15 sur l'entraînement ; 5,47 sur le test. Le R deux atteint 0,936 : à première vue, un bon modèle.
+
+33
+00:04:50.067 --> 00:05:02.233
+Mais regardons les résidus du jeu de test, en fonction du revenu. S'ils étaient du pur hasard, ils se répartiraient autour de zéro, partout.
+
+34
+00:05:03.033 --> 00:05:10.625
+Ce n'est pas le cas. La moyenne des résidus, par tranche de revenu, dessine une arche :
+
+35
+00:05:10.625 --> 00:05:20.888
+près de moins 6 pour les bas revenus, près de plus 3 au milieu, et de nouveau près de moins 6 pour les hauts revenus.
+
+36
+00:05:20.888 --> 00:05:27.467
+Le modèle linéaire se trompe de façon systématique : il manque la courbure.
+
+37
+00:05:29.267 --> 00:05:35.823
+Passons au réseau. Trois entrées ; deux couches cachées de seize neurones ;
+
+38
+00:05:35.823 --> 00:05:42.467
+une sortie. Sur le schéma, chaque couche cachée est abrégée à cinq neurones.
+
+39
+00:05:43.267 --> 00:05:50.800
+Comptons : 64, plus 272, plus 17. 353 paramètres, contre 4 pour la régression linéaire.
+
+40
+00:05:51.600 --> 00:06:01.728
+Chaque réglage renvoie à une séance. Activation tangente hyperbolique ; initialisation de Xavier ; optimiseur Adam ;
+
+41
+00:06:01.728 --> 00:06:10.633
+lots de 32 ; une légère régularisation L2 ; et l'arrêt précoce, avec une patience de quarante époques.
+
+42
+00:06:11.433 --> 00:06:22.967
+Entraînons. Traçons le coût, calculé sur les variables centrées et réduites : en bleu sur l'entraînement, en jaune sur la validation.
+
+43
+00:06:23.767 --> 00:06:31.936
+Les deux courbes plongent, puis s'aplatissent ensemble : ici, pas de surapprentissage marqué.
+
+44
+00:06:31.936 --> 00:06:37.118
+Le meilleur coût de validation est atteint à l'époque 144 ;
+
+45
+00:06:37.118 --> 00:06:45.233
+quarante époques plus tard, rien de mieux : on arrête, et on garde les poids de l'époque 144.
+
+46
+00:06:47.033 --> 00:06:55.592
+C'est le moment du verdict. Sortons le jeu de test : 120 ménages qui n'ont servi à rien jusqu'ici.
+
+47
+00:06:55.592 --> 00:07:01.967
+Pour chacun, comparons la consommation prévue à la consommation observée.
+
+48
+00:07:02.767 --> 00:07:13.633
+Sur la diagonale, la prévision serait parfaite. En orange, la régression linéaire : le nuage s'en écarte aux deux extrémités.
+
+49
+00:07:14.433 --> 00:07:21.900
+En vert, le réseau : le nuage se resserre autour de la diagonale, d'un bout à l'autre.
+
+50
+00:07:22.700 --> 00:07:29.467
+La régression linéaire : une RMSE de 5,47, une erreur absolue moyenne de 4,40.
+
+51
+00:07:30.267 --> 00:07:39.633
+Le réseau : 4,17 et 3,38. L'erreur quadratique baisse de près d'un quart ; le R deux passe de 0,936 à 0,963.
+
+52
+00:07:40.433 --> 00:07:49.341
+Peut-on faire mieux encore ? Presque pas. Comme les données sont simulées, nous connaissons le bruit :
+
+53
+00:07:49.341 --> 00:07:57.200
+même avec la vraie relation, la RMSE sur ce jeu de test serait de 4,01. C'est le plancher.
+
+54
+00:07:58.000 --> 00:08:06.667
+Et le résultat est stable : avec quatre autres initialisations, la RMSE du réseau va de 4,11 à 4,29.
+
+55
+00:08:08.467 --> 00:08:15.372
+Un économiste ne se contente pas d'une erreur de prévision. Il veut comprendre.
+
+56
+00:08:15.372 --> 00:08:24.900
+Faisons donc varier le revenu seul, pour un ménage de trois personnes dont la personne de référence a 45 ans.
+
+57
+00:08:25.700 --> 00:08:33.333
+La régression linéaire répond par une droite. Le réseau, par une courbe qui s'infléchit.
+
+58
+00:08:34.133 --> 00:08:41.564
+Et voici, en pointillés, la vraie relation que nous avions cachée dans la simulation.
+
+59
+00:08:41.564 --> 00:08:48.033
+Le réseau la suit de près. Personne ne lui avait dit qu'elle était courbe.
+
+60
+00:08:48.833 --> 00:09:01.000
+Chiffrons : la propension marginale à consommer, c'est la pente de ces courbes. Pour le réseau, on la mesure en augmentant un peu le revenu.
+
+61
+00:09:01.800 --> 00:09:05.167
+Le modèle linéaire donne 0,485 partout.
+
+62
+00:09:05.967 --> 00:09:15.433
+Le réseau : 0,78 pour un revenu de 30 ; 0,44 pour 100 ; 0,29 pour 180. Une propension marginale décroissante.
+
+63
+00:09:16.233 --> 00:09:26.733
+Les vraies valeurs : 0,82 ; 0,45 ; 0,34. Le réseau est proche, un peu moins aux extrémités, là où les données sont rares.
+
+64
+00:09:27.533 --> 00:09:32.241
+Dernière leçon, la plus importante pour un économètre.
+
+65
+00:09:32.241 --> 00:09:39.909
+Si la théorie suggère la bonne forme, une racine du revenu et un effet d'âge en cloche,
+
+66
+00:09:39.909 --> 00:09:47.577
+les moindres carrés, avec quatre paramètres lisibles, font un peu mieux que le réseau :
+
+67
+00:09:47.577 --> 00:09:49.067
+4,04 contre 4,17.
+
+68
+00:09:49.867 --> 00:10:00.162
+Le réseau est utile quand on ignore la forme. Mais il a ses limites : ni écarts-types, ni tests sur ses coefficients ;
+
+69
+00:10:00.162 --> 00:10:08.800
+une bonne prévision n'établit aucune causalité ; et hors des revenus observés, il ne garantit rien.
+
+70
+00:10:10.600 --> 00:10:18.637
+Une question reste ouverte. Le réseau fait mieux que la régression linéaire sur 120 ménages.
+
+71
+00:10:18.637 --> 00:10:23.267
+Est-ce un gain réel, ou le hasard de ce jeu de test ?
+
+72
+00:10:24.067 --> 00:10:30.969
+Pour chaque ménage du test, calculons l'écart entre les deux erreurs au carré :
+
+73
+00:10:30.969 --> 00:10:40.667
+celle de la régression, moins celle du réseau. Un écart positif signifie que le réseau a mieux prévu ce ménage.
+
+74
+00:10:41.467 --> 00:10:47.493
+Si les deux modèles se valaient, ces écarts seraient nuls en moyenne.
+
+75
+00:10:47.493 --> 00:10:57.100
+On compare donc leur moyenne à son erreur type : c'est la statistique t de Student, sur des données appariées.
+
+76
+00:10:57.900 --> 00:11:05.851
+Les nombres. L'écart moyen vaut 12,48 ; son erreur type, 2,97. La statistique t vaut 4,20 :
+
+77
+00:11:05.851 --> 00:11:14.500
+très au-dessus de 2. Le gain du réseau sur la régression linéaire n'est pas dû au hasard du tirage.
+
+78
+00:11:15.300 --> 00:11:25.200
+Sur un axe : l'écart moyen, plus ou moins deux erreurs types. L'intervalle va de 6,5 à 18,4 : il est loin de zéro.
+
+79
+00:11:26.000 --> 00:11:34.997
+Faisons le même test entre le réseau et la régression bien spécifiée, celle qui connaît la bonne forme.
+
+80
+00:11:34.997 --> 00:11:40.500
+L'écart moyen vaut 1,07 ; son erreur type, 0,98 ; t égale 1,09.
+
+81
+00:11:41.300 --> 00:11:44.729
+Cette fois, l'intervalle contient zéro.
+
+82
+00:11:44.729 --> 00:11:54.137
+Sur 120 ménages, on ne peut pas dire que les moindres carrés bien spécifiés prévoient mieux que le réseau :
+
+83
+00:11:54.137 --> 00:11:59.900
+4,04 contre 4,17, c'est un écart que le hasard suffit à expliquer.
+
+84
+00:12:00.700 --> 00:12:11.733
+Une réserve : ce test suppose des observations indépendantes. C'est le cas ici ; ce ne le serait pas pour une série temporelle.
+
+85
+00:12:13.533 --> 00:12:19.433
+Voici le plan. Sept blocs, dans l'ordre où l'ordinateur les exécute.
+
+86
+00:12:20.233 --> 00:12:23.233
+On lit les données.
+
+87
+00:12:24.033 --> 00:12:27.033
+On les centre et on les réduit.
+
+88
+00:12:27.833 --> 00:12:30.833
+On initialise les poids.
+
+89
+00:12:31.633 --> 00:12:35.167
+On écrit la propagation avant et le coût.
+
+90
+00:12:35.967 --> 00:12:40.300
+Puis la rétropropagation, qui donne les gradients.
+
+91
+00:12:41.100 --> 00:12:46.300
+La boucle d'entraînement répète avant, arrière, mise à jour.
+
+92
+00:12:47.100 --> 00:12:50.200
+Enfin, on évalue sur le jeu de test.
+
+93
+00:12:51.000 --> 00:12:58.100
+Les blocs 4 et 5 sont deux fonctions ; le bloc 6 les appelle des milliers de fois.
+
+94
+00:12:59.900 --> 00:13:04.803
+Bloc 1. On lit un fichier de six cents ménages fictifs :
+
+95
+00:13:04.803 --> 00:13:12.333
+revenu, taille, âge, consommation, et une colonne qui indique le jeu de chaque ménage.
+
+96
+00:13:13.133 --> 00:13:18.000
+Trois listes d'indices : entraînement, validation, test.
+
+97
+00:13:19.600 --> 00:13:27.385
+Bloc 2. Trois lignes. Moyennes et écarts-types, calculés sur le seul jeu d'entraînement ;
+
+98
+00:13:27.385 --> 00:13:31.933
+puis on centre et on réduit les entrées et la cible.
+
+99
+00:13:33.533 --> 00:13:40.251
+Bloc 3. L'architecture tient dans une liste : 3 entrées, 16, 16, et 1 sortie.
+
+100
+00:13:40.251 --> 00:13:50.633
+Pour chaque couche, une matrice de poids de p lignes et n colonnes, tirée selon la règle de Xavier ; et des biais nuls.
+
+101
+00:13:52.433 --> 00:14:00.036
+Bloc 4 : la propagation avant. La liste A garde les activations de toutes les couches :
+
+102
+00:14:00.036 --> 00:14:05.367
+c'est le cache de la séance 2. Elle commence par les entrées.
+
+103
+00:14:06.167 --> 00:14:16.995
+Puis, pour chaque couche : produit matriciel, biais, tangente hyperbolique. Sauf à la dernière, où la sortie reste linéaire.
+
+104
+00:14:16.995 --> 00:14:24.767
+Ici, chaque ligne de A est une observation : le produit s'écrit donc A fois W transposée.
+
+105
+00:14:25.567 --> 00:14:30.433
+Le coût : la moitié de la moyenne des carrés des écarts.
+
+106
+00:14:32.033 --> 00:14:39.804
+Bloc 5 : la rétropropagation. Neuf lignes, pour ce qui nous a demandé une séance entière.
+
+107
+00:14:39.804 --> 00:14:49.233
+D'abord le signal d'erreur de la sortie : la prévision moins la cible, divisée par le nombre d'observations.
+
+108
+00:14:50.033 --> 00:14:56.750
+Puis on remonte, de la dernière couche à la première. Le gradient des poids :
+
+109
+00:14:56.750 --> 00:15:07.567
+le signal d'erreur, fois les activations de la couche précédente, plus la pénalité L2. Celui des biais : la somme du signal.
+
+110
+00:15:08.367 --> 00:15:20.533
+Et le signal passe à la couche d'avant : on le multiplie par les poids, puis par la dérivée de la tangente hyperbolique, 1 moins A au carré.
+
+111
+00:15:22.333 --> 00:15:27.314
+Bloc 6 : la boucle d'entraînement. D'abord les réglages :
+
+112
+00:15:27.314 --> 00:15:37.100
+le taux d'apprentissage, la taille des lots, la pénalité, la patience. Et la mémoire d'Adam, initialisée à zéro.
+
+113
+00:15:37.900 --> 00:15:49.967
+À chaque époque : on mélange l'entraînement, puis on le parcourt par lots de 32. Pour chaque lot : avant, arrière. Deux appels de fonction.
+
+114
+00:15:50.767 --> 00:15:56.182
+Puis la mise à jour d'Adam, pour les poids et pour les biais :
+
+115
+00:15:56.182 --> 00:16:05.267
+la moyenne glissante des gradients, celle de leurs carrés, les deux corrections de démarrage, et le pas.
+
+116
+00:16:06.667 --> 00:16:15.135
+À la fin de chaque époque : le coût de validation. S'il s'améliore, on garde une copie des poids.
+
+117
+00:16:15.135 --> 00:16:23.167
+Si rien ne s'améliore pendant quarante époques, on sort de la boucle. C'est l'arrêt précoce.
+
+118
+00:16:24.967 --> 00:16:30.700
+Lançons le programme. Ce que vous allez voir est sa sortie réelle.
+
+119
+00:16:31.500 --> 00:16:38.367
+Tous les vingt pas, le programme affiche les deux coûts. Ils baissent ensemble.
+
+120
+00:16:39.167 --> 00:16:44.967
+Arrêt à l'époque 184 ; les poids retenus sont ceux de l'époque 144.
+
+121
+00:16:45.767 --> 00:16:57.733
+Et le verdict, sur le jeu de test : 5,47 pour la régression linéaire ; 4,17 pour le réseau. Exactement les nombres obtenus tout à l'heure.
+
+122
+00:16:58.533 --> 00:17:07.536
+Ce n'est pas un hasard. Les mêmes données et les mêmes tirages aléatoires donnent les mêmes résultats :
+
+123
+00:17:07.536 --> 00:17:14.267
+le programme est reproductible. C'est une exigence scientifique, pas un luxe.
+
+124
+00:17:16.067 --> 00:17:26.833
+Et en R ? Le programme a la même structure, bloc pour bloc. Seule l'écriture change. Voici les correspondances essentielles.
+
+125
+00:17:27.633 --> 00:17:37.267
+Le produit matriciel s'écrit pourcent, étoile, pourcent ; et le biais s'ajoute colonne par colonne, avec sweep.
+
+126
+00:17:38.067 --> 00:17:41.033
+La transposée : la fonction t.
+
+127
+00:17:41.833 --> 00:17:44.800
+Le mélange : sample.
+
+128
+00:17:45.600 --> 00:17:56.533
+Attention à l'écart-type : la fonction sd de R divise par n moins 1, NumPy par n. Nous définissons donc notre propre fonction.
+
+129
+00:17:57.333 --> 00:18:02.433
+Et pour la régression linéaire, R a son outil naturel : lm.
+
+130
+00:18:03.233 --> 00:18:15.133
+Deux pièges classiques : en R, les indices commencent à 1 ; et il faut écrire drop égale FALSE pour qu'une seule ligne reste une matrice.
+
+131
+00:18:16.733 --> 00:18:20.633
+Exécutons-le, sur le même fichier de données.
+
+132
+00:18:21.433 --> 00:18:28.252
+La régression linéaire donne 5,47 : exactement comme en Python. C'est normal :
+
+133
+00:18:28.252 --> 00:18:33.933
+sur les mêmes données, les moindres carrés n'ont qu'une solution.
+
+134
+00:18:34.733 --> 00:18:43.631
+Le réseau, lui, donne 4,09 au lieu de 4,17, et s'arrête à une autre époque. Le programme est le même ;
+
+135
+00:18:43.631 --> 00:18:53.400
+mais le générateur aléatoire de R ne tire pas les mêmes poids initiaux ni les mêmes mélanges que celui de NumPy.
+
+136
+00:18:54.200 --> 00:19:02.967
+Vérification : avec les mêmes poids, les deux programmes donnent le même coût et les mêmes gradients.
+
+137
+00:19:04.767 --> 00:19:14.039
+Un programme que l'on comprend, on peut le modifier. Changeons une seule ligne à la fois, et relançons-le.
+
+138
+00:19:14.039 --> 00:19:19.200
+Tous les résultats qui suivent sont des exécutions réelles.
+
+139
+00:19:20.000 --> 00:19:22.967
+Le programme d'origine : 4,17.
+
+140
+00:19:23.767 --> 00:19:34.533
+Sans couche cachée, le réseau n'est plus qu'une régression linéaire : 5,46. Presque exactement les 5,47 des moindres carrés.
+
+141
+00:19:35.333 --> 00:19:44.533
+Une seule couche cachée de quatre neurones : 4,20. Vingt et un paramètres font presque aussi bien que 353.
+
+142
+00:19:45.333 --> 00:19:54.967
+Deux couches de 64 neurones : 4,15. Voir plus grand n'apporte presque rien : le bruit fixe le plancher, à 4,01.
+
+143
+00:19:55.767 --> 00:20:03.133
+Un taux d'apprentissage cent fois plus grand : 6,71. Pire que la régression linéaire.
+
+144
+00:20:03.933 --> 00:20:13.467
+Une pénalité L2 mille fois plus forte : 5,46. Les poids sont écrasés, et le réseau redevient presque linéaire.
+
+145
+00:20:15.267 --> 00:20:24.300
+À vous de refaire cette étude, sur un problème que vous choisissez. Un projet se juge sur six livrables.
+
+146
+00:20:25.100 --> 00:20:32.400
+Un : des données décrites. Leur source, leur période, les variables et leurs unités.
+
+147
+00:20:33.200 --> 00:20:40.133
+Deux : un découpage justifié. Chronologique, s'il s'agit d'une série temporelle.
+
+148
+00:20:40.933 --> 00:20:45.533
+Trois : une référence simple, issue de l'économétrie.
+
+149
+00:20:46.333 --> 00:20:52.767
+Quatre : un réseau, dont tous les réglages sont choisis sur la validation.
+
+150
+00:20:53.567 --> 00:21:00.600
+Cinq : un verdict, rendu une seule fois sur le jeu de test, avec un test du gain.
+
+151
+00:21:01.400 --> 00:21:10.867
+Six : une lecture économique, ses limites, et un code que l'on peut relancer : graine fixée, données jointes.
+
+152
+00:21:12.467 --> 00:21:15.767
+Le projet se décline en trois niveaux.
+
+153
+00:21:16.567 --> 00:21:25.767
+En licence : refaire l'étude des ménages fictifs en changeant un réglage, et en rendre compte en une page.
+
+154
+00:21:26.567 --> 00:21:36.800
+En master : appliquer la démarche complète à des données réelles, avec une référence économétrique et un test du gain.
+
+155
+00:21:37.600 --> 00:21:41.534
+En doctorat, ou pour un projet d'innovation :
+
+156
+00:21:41.534 --> 00:21:52.200
+une question de recherche ou un prototype, avec des modèles concurrents, plusieurs graines, et une discussion des limites.
+
+157
+00:21:53.000 --> 00:22:01.767
+Le cahier des charges détaillé et la grille d'évaluation se trouvent dans les documents de la séance.
+
+158
+00:22:04.366 --> 00:22:07.466
+Résumons la démarche, en six étapes.
+
+159
+00:22:08.266 --> 00:22:12.166
+Un : regarder les données, puis les découper.
+
+160
+00:22:12.966 --> 00:22:18.766
+Deux : centrer et réduire, avec les moyennes du jeu d'entraînement.
+
+161
+00:22:19.566 --> 00:22:22.600
+Trois : poser une référence simple.
+
+162
+00:22:23.400 --> 00:22:28.500
+Quatre : entraîner le réseau, en réglant sur la validation.
+
+163
+00:22:29.300 --> 00:22:35.100
+Cinq : juger une seule fois, sur le jeu de test, et tester le gain.
+
+164
+00:22:35.900 --> 00:22:41.433
+Six : interpréter, confronter à la théorie, et dire les limites.
+
+165
+00:22:43.033 --> 00:22:46.033
+Trois erreurs reviennent souvent.
+
+166
+00:22:46.833 --> 00:22:56.300
+Première erreur : entraîner un réseau sans référence simple. Sans elle, une erreur de 4,17 ne veut rien dire.
+
+167
+00:22:57.100 --> 00:23:03.000
+Deuxième erreur : regarder le jeu de test avant d'avoir tout décidé.
+
+168
+00:23:03.800 --> 00:23:14.133
+Troisième erreur : lire une bonne prévision comme une relation de cause à effet. Le réseau prévoit ; il n'explique pas.
+
+169
+00:23:15.733 --> 00:23:19.733
+Regardons le chemin parcouru, en huit séances.
+
+170
+00:23:20.533 --> 00:23:23.566
+Du modèle économétrique au neurone.
+
+171
+00:23:24.366 --> 00:23:27.366
+La propagation avant.
+
+172
+00:23:28.166 --> 00:23:31.800
+Les activations et les fonctions de perte.
+
+173
+00:23:32.600 --> 00:23:35.600
+La rétropropagation.
+
+174
+00:23:36.400 --> 00:23:40.133
+La descente de gradient et ses optimiseurs.
+
+175
+00:23:40.933 --> 00:23:45.266
+L'initialisation et la conduite de l'entraînement.
+
+176
+00:23:46.066 --> 00:23:50.300
+La généralisation et l'approximation universelle.
+
+177
+00:23:51.100 --> 00:23:54.100
+Et cette application.
+
+178
+00:23:54.900 --> 00:24:01.806
+Les bibliothèques d'apprentissage profond font ces mêmes calculs à votre place.
+
+179
+00:24:01.806 --> 00:24:08.800
+Vous savez désormais ce qu'elles font : vous pouvez les utiliser sans les subir.
+
+180
+00:24:11.000 --> 00:24:22.160
+Et après ? Le perceptron multicouche traite chaque observation isolément. Pour une série temporelle ou un texte, l'ordre compte.
+
+181
+00:24:22.160 --> 00:24:34.366
+C'est l'objet du module suivant : les réseaux récurrents, l'attention, puis les Transformers, où le perceptron multicouche reste une brique.
+
+182
+00:24:35.166 --> 00:24:42.245
+Un dernier conseil : changez une ligne du programme, et regardez ce qui se passe.
+
+183
+00:24:42.245 --> 00:24:48.100
+C'est ainsi que l'on apprend. Merci de nous avoir suivis jusqu'ici.

@@ -1,0 +1,765 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:18.067
+Faisons le point. Nous savons maintenant entraîner un réseau : l'initialiser, le conduire, et lire sa courbe d'apprentissage.
+
+2
+00:00:18.867 --> 00:00:27.002
+Mais jusqu'ici, le coût a toujours été mesuré sur les données qui ont servi à l'entraînement.
+
+3
+00:00:27.002 --> 00:00:33.300
+Or un modèle ne vaut que par ce qu'il prévoit sur des données nouvelles.
+
+4
+00:00:34.100 --> 00:00:42.498
+Deux questions occupent cette séance. Le réseau prévoit-il bien des données qu'il n'a pas vues ?
+
+5
+00:00:42.498 --> 00:00:48.533
+Et, à l'inverse : jusqu'où un réseau peut-il approcher une fonction ?
+
+6
+00:00:51.033 --> 00:00:54.440
+À la fin de cette séance, vous saurez :
+
+7
+00:00:54.440 --> 00:01:04.833
+un, reconnaître le surapprentissage, et dire à quoi servent les trois jeux de données : entraînement, validation, test.
+
+8
+00:01:05.633 --> 00:01:14.067
+Deux : démontrer la décomposition de l'erreur en trois parts : le bruit, le biais et la variance.
+
+9
+00:01:14.867 --> 00:01:21.800
+Trois : appliquer trois remèdes : l'arrêt précoce, la pénalité L2 et le dropout.
+
+10
+00:01:22.600 --> 00:01:31.100
+Quatre : énoncer le théorème d'approximation universelle, et dire précisément ce qu'il ne dit pas.
+
+11
+00:01:32.700 --> 00:01:35.733
+La séance se déroule en cinq temps.
+
+12
+00:01:36.533 --> 00:01:41.467
+D'abord une expérience : un réseau qui apprend trop bien.
+
+13
+00:01:42.267 --> 00:01:50.600
+Puis les outils pour le comprendre : trois jeux de données, et la décomposition biais, variance.
+
+14
+00:01:51.400 --> 00:01:58.267
+Ensuite trois remèdes, dont un que l'économètre connaît déjà sous un autre nom.
+
+15
+00:01:59.067 --> 00:02:07.733
+Puis la question inverse : le théorème d'approximation universelle, que nous construirons à la main.
+
+16
+00:02:08.533 --> 00:02:12.867
+Enfin ses limites : ce que le théorème ne dit pas.
+
+17
+00:02:14.667 --> 00:02:24.700
+Commençons par une expérience. Voici vingt observations simulées : toujours un sinus, mais avec un bruit plus fort.
+
+18
+00:02:24.700 --> 00:02:31.767
+Et un réseau bien plus gros que nécessaire : deux couches cachées de 64 neurones.
+
+19
+00:02:32.567 --> 00:02:44.100
+Comptons, comme à la séance 2 : 4 353 paramètres, pour vingt observations. Entraînons-le longuement : trois mille époques, avec Adam.
+
+20
+00:02:44.900 --> 00:02:52.100
+Après 86 époques, la courbe du modèle est lisse. Le coût d'entraînement vaut 0,106.
+
+21
+00:02:52.900 --> 00:03:02.967
+Continuons. Six cents époques : 0,052. Mille deux cents : 0,015. La courbe se tord pour s'approcher de chaque point.
+
+22
+00:03:03.767 --> 00:03:12.967
+Trois mille époques : elle passe par les vingt points. Le coût d'entraînement est nul. Un modèle parfait ?
+
+23
+00:03:13.767 --> 00:03:24.433
+Présentons-lui deux cents observations nouvelles, tirées de la même loi, qu'il n'a jamais vues. C'est un jeu de validation.
+
+24
+00:03:25.233 --> 00:03:33.443
+Sur elles, le coût vaut 0,41. Et en remontant le temps : 0,17 ; 0,11 ; et 0,073 à l'époque 86.
+
+25
+00:03:33.443 --> 00:03:40.867
+Pendant que le coût d'entraînement baissait, celui de validation n'a fait que monter.
+
+26
+00:03:41.667 --> 00:03:50.925
+C'est le surapprentissage. Le réseau a appris le bruit de ses vingt points, pas la loi qui les a produits.
+
+27
+00:03:50.925 --> 00:03:55.467
+Son coût d'entraînement ne nous disait rien de cela.
+
+28
+00:03:57.267 --> 00:04:06.264
+Cette expérience impose une discipline. On ne juge jamais un modèle sur les données qui l'ont entraîné.
+
+29
+00:04:06.264 --> 00:04:09.933
+On partage donc les données en trois jeux.
+
+30
+00:04:10.733 --> 00:04:20.467
+Par exemple, sur cent observations : soixante pour l'entraînement, vingt pour la validation, vingt pour le test.
+
+31
+00:04:21.267 --> 00:04:28.033
+Le jeu d'entraînement sert à calculer les gradients, donc à ajuster les poids.
+
+32
+00:04:28.833 --> 00:04:36.788
+Le jeu de validation sert à choisir : quand s'arrêter, quels réglages, quelle architecture.
+
+33
+00:04:36.788 --> 00:04:41.333
+Les poids ne le voient pas ; mais nos décisions, si.
+
+34
+00:04:42.133 --> 00:04:51.933
+Le jeu de test ne sert qu'une fois, à la fin, pour le verdict. S'il a servi à une décision, il n'est plus neutre.
+
+35
+00:04:52.733 --> 00:04:57.107
+Conséquence pour la normalisation de la séance 6 :
+
+36
+00:04:57.107 --> 00:05:07.167
+la moyenne et l'écart-type se calculent sur l'entraînement seul, puis s'appliquent tels quels aux deux autres jeux.
+
+37
+00:05:07.967 --> 00:05:16.705
+Dernier point, essentiel en économie : pour une série temporelle, on ne tire pas les jeux au hasard.
+
+38
+00:05:16.705 --> 00:05:20.900
+L'entraînement est le passé ; le test, le futur.
+
+39
+00:05:22.700 --> 00:05:34.867
+Pourquoi le coût de validation remonte-t-il ? La réponse tient en une formule, que nous allons démontrer : la décomposition biais, variance.
+
+40
+00:05:35.667 --> 00:05:46.409
+Le cadre. Les données suivent une loi : y égale f de x, plus un bruit epsilon, de moyenne nulle et de variance sigma carré.
+
+41
+00:05:46.409 --> 00:05:53.133
+Le modèle f chapeau dépend de l'échantillon tiré : il est lui-même aléatoire.
+
+42
+00:05:53.933 --> 00:06:00.664
+En un point x, écrivons l'erreur comme une somme de trois écarts : le bruit ;
+
+43
+00:06:00.664 --> 00:06:09.667
+l'écart entre la vraie fonction et le modèle moyen ; l'écart entre le modèle moyen et le modèle obtenu.
+
+44
+00:06:10.467 --> 00:06:16.928
+Élevons au carré et prenons l'espérance. Les produits croisés s'annulent :
+
+45
+00:06:16.928 --> 00:06:26.533
+le bruit est de moyenne nulle et indépendant du modèle ; et le dernier écart est, lui aussi, de moyenne nulle.
+
+46
+00:06:27.333 --> 00:06:33.097
+Il reste trois termes. Le bruit, irréductible. Le carré du biais :
+
+47
+00:06:33.097 --> 00:06:40.433
+l'erreur du modèle moyen. Et la variance : la sensibilité du modèle à l'échantillon.
+
+48
+00:06:41.233 --> 00:06:48.577
+Un modèle trop rigide a un grand biais. Un modèle trop souple, une grande variance :
+
+49
+00:06:48.577 --> 00:06:56.533
+il change beaucoup d'un échantillon à l'autre. L'erreur totale est minimale entre les deux.
+
+50
+00:06:57.333 --> 00:07:07.471
+Un exemple calculable. On estime une moyenne mu égale 2 par c fois la moyenne de quatre observations, de variance 1.
+
+51
+00:07:07.471 --> 00:07:14.200
+Le biais carré vaut 1 moins c, au carré, fois 4 ; la variance, c carré sur 4.
+
+52
+00:07:15.000 --> 00:07:21.433
+Avec c égale 1, la moyenne ordinaire : pas de biais, une variance de 0,25.
+
+53
+00:07:22.233 --> 00:07:31.433
+Avec c égale 0,9 : un biais carré de 0,04, mais une variance de 0,2025. La somme, 0,2425, est plus petite.
+
+54
+00:07:32.233 --> 00:07:36.233
+Avec c égale 0,5, le biais l'emporte : 1,0625.
+
+55
+00:07:37.033 --> 00:07:45.967
+Accepter un peu de biais peut donc réduire l'erreur. C'est le principe de tous les remèdes qui suivent.
+
+56
+00:07:47.767 --> 00:07:59.567
+Traçons les deux coûts au fil des époques. L'axe horizontal est logarithmique : chaque graduation multiplie le nombre d'époques par dix.
+
+57
+00:08:00.367 --> 00:08:06.433
+En bleu, le coût d'entraînement : il descend sans cesse, jusqu'à zéro.
+
+58
+00:08:07.233 --> 00:08:15.023
+En jaune, le coût de validation : il descend d'abord, passe par un minimum, puis remonte.
+
+59
+00:08:15.023 --> 00:08:20.100
+L'écart entre les deux courbes mesure le surapprentissage.
+
+60
+00:08:20.900 --> 00:08:31.567
+Le minimum est atteint à l'époque 86. Avant, le réseau apprenait la loi générale. Après, il s'est mis à apprendre le bruit.
+
+61
+00:08:32.367 --> 00:08:42.367
+D'où le premier remède, le plus simple : l'arrêt précoce. On s'arrête quand le coût de validation cesse de baisser.
+
+62
+00:08:43.167 --> 00:08:52.761
+En pratique, on ne sait pas d'avance où est le minimum. On mesure donc le coût de validation à chaque époque ;
+
+63
+00:08:52.761 --> 00:08:57.153
+on garde une copie des poids quand il s'améliore ;
+
+64
+00:08:57.153 --> 00:09:05.233
+et, sans progrès pendant P époques, la patience, on arrête et on reprend la meilleure copie.
+
+65
+00:09:06.033 --> 00:09:13.973
+Avec une patience de cent époques : la meilleure valeur, 0,073, est atteinte à l'époque 86.
+
+66
+00:09:13.973 --> 00:09:23.133
+Cent époques plus tard, rien de mieux : on arrête à l'époque 186, et on revient aux poids de l'époque 86.
+
+67
+00:09:24.933 --> 00:09:33.488
+Deuxième remède. Pour se tordre comme elle l'a fait, la courbe du modèle a besoin de grands poids.
+
+68
+00:09:33.488 --> 00:09:38.900
+Dans notre simulation, la somme de leurs carrés a atteint 500.
+
+69
+00:09:39.700 --> 00:09:51.067
+L'idée de la régularisation L2 : ajouter au coût une pénalité, proportionnelle à cette somme. Le coefficient lambda règle sa force.
+
+70
+00:09:51.867 --> 00:10:00.633
+Dérivons par rapport à un poids. La pénalité ajoute au gradient un terme très simple : lambda fois w.
+
+71
+00:10:01.433 --> 00:10:06.176
+Reportons dans la descente de gradient, et regroupons.
+
+72
+00:10:06.176 --> 00:10:15.048
+À chaque pas, le poids est d'abord multiplié par 1 moins êta lambda, un nombre un peu inférieur à 1 ;
+
+73
+00:10:15.048 --> 00:10:23.600
+puis corrigé comme d'habitude. D'où l'autre nom de la méthode : weight decay, le déclin des poids.
+
+74
+00:10:24.400 --> 00:10:32.606
+Un exemple. Un poids égal à 2 ; êta, 0,1 ; lambda, 0,5 ; gradient, 0,3. Le facteur vaut 0,95 :
+
+75
+00:10:32.606 --> 00:10:40.200
+le poids passe à 1,9. Puis on retire 0,03 : 1,87. Sans pénalité, on aurait obtenu 1,97.
+
+76
+00:10:41.000 --> 00:10:45.549
+Refaisons notre entraînement avec lambda égale 0,01.
+
+77
+00:10:45.549 --> 00:10:54.033
+Le coût de validation descend, puis reste bas : 0,090 après trois mille époques, au lieu de 0,41.
+
+78
+00:10:54.833 --> 00:10:59.638
+Et la somme des carrés des poids n'est plus que de 7,8.
+
+79
+00:10:59.638 --> 00:11:08.200
+Le réseau a toujours ses 4 353 paramètres ; mais il n'a plus le droit de s'en servir sans retenue.
+
+80
+00:11:10.000 --> 00:11:13.940
+Cette pénalité, l'économètre la connaît déjà.
+
+81
+00:11:13.940 --> 00:11:22.433
+Appliquée à un modèle linéaire, c'est la régression ridge, proposée par Hoerl et Kennard en 1970.
+
+82
+00:11:23.233 --> 00:11:34.700
+Prenons le modèle le plus simple : y chapeau égale w fois x. Le coût pénalisé est le coût habituel, plus lambda sur 2, fois w carré.
+
+83
+00:11:35.500 --> 00:11:43.400
+Dérivons, et annulons la dérivée. Ici, les barres désignent des moyennes sur l'échantillon.
+
+84
+00:11:44.200 --> 00:11:53.453
+La solution s'écrit d'un trait. Sans pénalité, lambda égale zéro : c'est l'estimateur des moindres carrés.
+
+85
+00:11:53.453 --> 00:12:00.000
+Avec pénalité, le dénominateur grandit : le coefficient est tiré vers zéro.
+
+86
+00:12:00.800 --> 00:12:10.700
+Reprenons les quatre observations de la séance 5. La moyenne des produits x y vaut 15,75 ; celle des x carré, 7,5.
+
+87
+00:12:11.500 --> 00:12:17.400
+Lambda égale zéro : w vaut 2,1. C'est la droite des moindres carrés.
+
+88
+00:12:18.200 --> 00:12:21.200
+Lambda égale 0,5 : 1,969.
+
+89
+00:12:22.000 --> 00:12:25.000
+Lambda égale 2,5 : 1,575.
+
+90
+00:12:25.800 --> 00:12:30.733
+Lambda égale 7,5 : 1,05. La pente a été divisée par deux.
+
+91
+00:12:31.533 --> 00:12:42.200
+La pénalité échange un peu de biais contre moins de variance : c'est exactement le compromis que nous venons de démontrer.
+
+92
+00:12:42.200 --> 00:12:47.533
+Le réseau ne fait que le généraliser à des milliers de poids.
+
+93
+00:12:49.333 --> 00:12:53.449
+Troisième remède, plus surprenant : le dropout.
+
+94
+00:12:53.449 --> 00:13:01.767
+Pendant l'entraînement, à chaque itération, on éteint au hasard une partie des neurones cachés.
+
+95
+00:13:02.567 --> 00:13:13.167
+À l'itération suivante, on en tire d'autres. Puis d'autres encore. Le réseau qui apprend n'est jamais tout à fait le même.
+
+96
+00:13:13.967 --> 00:13:23.763
+Précisément : chaque activation est multipliée par un masque m, qui vaut zéro avec la probabilité p, et 1 sinon.
+
+97
+00:13:23.763 --> 00:13:26.300
+Et l'on divise par 1 moins p.
+
+98
+00:13:27.100 --> 00:13:36.521
+Pourquoi cette division ? Calculons l'espérance. Avec la probabilité 1 moins p, on obtient a sur 1 moins p ;
+
+99
+00:13:36.521 --> 00:13:44.633
+sinon, zéro. En moyenne : exactement a. Le signal garde la même taille, avec ou sans dropout.
+
+100
+00:13:45.433 --> 00:13:50.154
+Un exemple, avec p égale un demi. Quatre activations ;
+
+101
+00:13:50.154 --> 00:13:57.933
+le masque éteint la deuxième et la quatrième. Les deux autres sont doublées : 1,6 et 1,2.
+
+102
+00:13:58.733 --> 00:14:10.261
+Une fois l'entraînement terminé, on ne masque plus rien : tous les neurones travaillent. Aucun n'a pu compter sur un voisin précis ;
+
+103
+00:14:10.261 --> 00:14:18.033
+selon les auteurs de la méthode, c'est ce qui les empêche de s'ajuster ensemble au bruit.
+
+104
+00:14:18.833 --> 00:14:28.833
+Sur notre exemple, avec p égale 0,2 : après trois mille époques, le coût de validation vaut 0,086, au lieu de 0,41.
+
+105
+00:14:30.633 --> 00:14:43.533
+Rassemblons les quatre entraînements. Sur le graphique, les coûts de validation.
+
+106
+00:14:44.333 --> 00:14:49.200
+Sans remède : zéro à l'entraînement, 0,41 en validation.
+
+107
+00:14:50.000 --> 00:14:53.100
+Arrêt précoce : 0,073 en validation.
+
+108
+00:14:53.900 --> 00:14:56.867
+L2 : 0,090.
+
+109
+00:14:57.667 --> 00:15:00.633
+Dropout : 0,086.
+
+110
+00:15:01.433 --> 00:15:10.072
+Mais attention. Le jeu de validation nous a servi à décider : quand s'arrêter, quel lambda, quel p.
+
+111
+00:15:10.072 --> 00:15:21.067
+Il n'est donc plus tout à fait neutre. Pour le verdict final, il faut un troisième jeu, qui n'a servi à rien : le jeu de test.
+
+112
+00:15:21.867 --> 00:15:26.760
+Sur deux cents observations de test : 0,34 sans remède ;
+
+113
+00:15:26.760 --> 00:15:34.800
+et 0,089, 0,103, 0,100 avec chacun des trois. Les trois divisent l'erreur par plus de trois.
+
+114
+00:15:35.600 --> 00:15:46.967
+Gardons-nous de les classer : c'est un seul exemple, avec des réglages que nous avons choisis. En pratique, on les combine souvent.
+
+115
+00:15:48.767 --> 00:15:59.367
+Nous savons maintenant brider un réseau trop souple. Posons la question inverse : un réseau est-il toujours assez souple ?
+
+116
+00:16:00.167 --> 00:16:09.467
+Peut-il approcher n'importe quelle fonction continue ? Avec quelle architecture, et avec quelle précision ?
+
+117
+00:16:10.267 --> 00:16:21.733
+La réponse est un théorème, démontré en 1989 : le théorème d'approximation universelle. Énonçons-le, puis construisons-le à la main.
+
+118
+00:16:24.333 --> 00:16:36.400
+Posons le cadre. Le théorème porte sur le réseau le plus simple : n entrées, une seule couche cachée de N neurones, et une sortie linéaire.
+
+119
+00:16:37.200 --> 00:16:47.940
+Sa sortie s'écrit ainsi. Chaque neurone caché calcule une somme pondérée, w j x plus b j, puis applique l'activation sigma.
+
+120
+00:16:47.940 --> 00:16:53.267
+La sortie additionne ces N résultats, avec les poids alpha j.
+
+121
+00:16:54.067 --> 00:17:00.275
+Voici le théorème de Cybenko. Prenons pour sigma une sigmoïde continue.
+
+122
+00:17:00.275 --> 00:17:07.533
+Et une fonction f, continue sur le cube unité : chaque variable varie entre 0 et 1.
+
+123
+00:17:08.333 --> 00:17:15.797
+Alors, pour toute précision epsilon, aussi petite soit-elle, il existe un nombre fini
+
+124
+00:17:15.797 --> 00:17:22.821
+de neurones, et des poids, tels que le réseau s'écarte de f de moins de epsilon.
+
+125
+00:17:22.821 --> 00:17:24.567
+Partout sur le cube.
+
+126
+00:17:25.367 --> 00:17:36.833
+Voyons ce que cela signifie, en dimension 1. Voici une fonction f. Traçons autour d'elle un tube de demi-largeur epsilon : ici, 0,1.
+
+127
+00:17:37.633 --> 00:17:46.233
+Le théorème affirme qu'un réseau peut rester tout entier dans le tube. En voici un, à dix neurones.
+
+128
+00:17:47.033 --> 00:17:53.063
+Resserrons le tube : epsilon égale 0,03. Le réseau précédent en sort.
+
+129
+00:17:53.063 --> 00:17:59.967
+Mais un autre, à vingt neurones, y tient. Et ainsi de suite, pour tout epsilon.
+
+130
+00:18:00.767 --> 00:18:10.807
+Le résultat a été établi la même année, par une autre voie, par Hornik, Stinchcombe et White. Puis étendu en 1993 :
+
+131
+00:18:10.807 --> 00:18:21.633
+il vaut pour toute activation continue qui n'est pas un polynôme. Donc aussi pour la tangente hyperbolique, et pour la ReLU.
+
+132
+00:18:23.433 --> 00:18:32.171
+La démonstration de Cybenko est abstraite : elle prouve que les poids existent, sans les construire.
+
+133
+00:18:32.171 --> 00:18:41.433
+Nous allons faire autre chose : construire une approximation, à la main, pour une fonction d'une variable.
+
+134
+00:18:42.233 --> 00:18:52.021
+La brique de base : un seul neurone sigmoïde. Augmentons son poids. Avec une pente de 10, la sigmoïde est douce.
+
+135
+00:18:52.021 --> 00:18:58.400
+Avec 40, elle se redresse. Avec 200, c'est presque une marche d'escalier.
+
+136
+00:18:59.200 --> 00:19:05.850
+En réécrivant w x plus b sous la forme s fois x moins t, on lit deux choses.
+
+137
+00:19:05.850 --> 00:19:12.500
+Le poids w règle la raideur. Et le saut se produit en t égale moins b sur w.
+
+138
+00:19:13.300 --> 00:19:20.910
+Prenons maintenant deux neurones. Le premier saute en 0,3, avec le poids de sortie 0,5.
+
+139
+00:19:20.910 --> 00:19:27.733
+Le second en 0,7, avec le poids moins 0,3. Ajoutons un biais de sortie de 0,2.
+
+140
+00:19:28.533 --> 00:19:33.782
+Le réseau dessine trois paliers : 0,2 ; puis 0,7 ; puis 0,4.
+
+141
+00:19:33.782 --> 00:19:42.267
+Chaque neurone caché ajoute une marche : sa position est réglée par w et b, sa hauteur par alpha.
+
+142
+00:19:44.067 --> 00:19:53.167
+Avec des marches, on peut bâtir un escalier qui suit n'importe quelle courbe. Reprenons notre fonction f.
+
+143
+00:19:53.967 --> 00:19:58.507
+Découpons l'intervalle en N marches de même largeur.
+
+144
+00:19:58.507 --> 00:20:08.200
+Sur chacune, le réseau prend la valeur de f au milieu de la marche. Avec cinq marches, l'escalier est grossier.
+
+145
+00:20:09.000 --> 00:20:15.814
+Mesurons le plus grand écart entre l'escalier et f : 0,319. Avec dix marches :
+
+146
+00:20:15.814 --> 00:20:22.367
+0,214. Vingt : 0,115. Cinquante : 0,047. L'escalier se fond dans la courbe.
+
+147
+00:20:23.167 --> 00:20:29.495
+Peut-on garantir cette erreur ? Oui. Notons K la plus grande pente de f.
+
+148
+00:20:29.495 --> 00:20:36.086
+Sur une marche, x est à moins d'une demi-largeur du milieu, soit 1 sur 2 N.
+
+149
+00:20:36.086 --> 00:20:42.633
+L'écart entre f de x et la hauteur de la marche est donc au plus K sur 2 N.
+
+150
+00:20:43.433 --> 00:20:55.433
+Comparons. Les bornes valent 0,471 ; 0,236 ; 0,118 ; 0,047. Les erreurs mesurées sont bien en dessous, et s'en approchent quand N grandit.
+
+151
+00:20:56.233 --> 00:21:07.236
+Et voici le théorème en miniature. Fixez un epsilon, par exemple 0,05. Il suffit de choisir N plus grand que K sur 2 epsilon :
+
+152
+00:21:07.236 --> 00:21:14.833
+48 marches. Pour chaque epsilon, il existe un N. C'est exactement la forme de l'énoncé.
+
+153
+00:21:16.633 --> 00:21:26.159
+Et avec des ReLU ? La brique change. Une ReLU décalée vaut zéro jusqu'au point t, puis monte en ligne droite.
+
+154
+00:21:26.159 --> 00:21:33.500
+En les additionnant, on ne fabrique plus des marches, mais des changements de pente.
+
+155
+00:21:34.300 --> 00:21:44.800
+Le réseau trace une ligne brisée, qui rejoint la courbe à chaque nœud. Avec cinq neurones, elle coupe encore les virages.
+
+156
+00:21:45.600 --> 00:21:51.811
+L'erreur maximale vaut 0,221. Avec dix neurones : 0,055. Vingt : 0,018.
+
+157
+00:21:51.811 --> 00:21:58.633
+Cinquante : 0,003. À nombre de neurones égal, c'est bien mieux que l'escalier.
+
+158
+00:21:59.433 --> 00:22:10.002
+Un résultat classique, que nous admettons, borne cette erreur par M sur 8 N carré, où M est la plus grande courbure de f.
+
+159
+00:22:10.002 --> 00:22:18.300
+Quand N double, l'erreur garantie est divisée par quatre ; pour l'escalier, seulement par deux.
+
+160
+00:22:20.100 --> 00:22:28.233
+Le théorème est donc vrai, et nous l'avons vu à l'œuvre. Mais il faut le lire avec prudence :
+
+161
+00:22:28.233 --> 00:22:34.967
+il affirme une existence, rien de plus. Voici quatre choses qu'il ne dit pas.
+
+162
+00:22:35.767 --> 00:22:42.843
+Un : il ne dit pas combien de neurones il faut. Notre escalier en donne une idée.
+
+163
+00:22:42.843 --> 00:22:53.500
+Avec dix marches par variable, il faut dix cases pour une variable ; cent pour deux ; et dix milliards pour dix variables.
+
+164
+00:22:54.300 --> 00:23:06.441
+Deux : il ne dit pas comment trouver les poids. Entraînons un réseau de vingt neurones ReLU sur notre fonction, par la méthode habituelle :
+
+165
+00:23:06.441 --> 00:23:10.633
+initialisation de He, Adam, vingt mille époques.
+
+166
+00:23:11.433 --> 00:23:20.867
+Résultat : une ligne presque droite. L'erreur maximale vaut 0,36. Et de même pour quatre tirages différents.
+
+167
+00:23:20.867 --> 00:23:28.467
+Pourtant, nous le savons : il existe des poids, pour ce même réseau, qui donnent 0,018.
+
+168
+00:23:29.267 --> 00:23:37.993
+Avec la tangente hyperbolique, le même entraînement fait mieux : entre 0,02 et 0,12 selon le tirage.
+
+169
+00:23:37.993 --> 00:23:47.767
+Exister n'est pas être trouvé : cela dépend de l'activation, de l'initialisation, de l'optimiseur, et du hasard.
+
+170
+00:23:48.567 --> 00:23:57.644
+Trois : il ne dit rien hors du domaine. Prolongeons notre réseau construit au-delà de l'intervalle 0, 1.
+
+171
+00:23:57.644 --> 00:24:06.633
+À gauche, il reste constant ; à droite, il file en ligne droite. La fonction, elle, continue d'onduler.
+
+172
+00:24:07.433 --> 00:24:15.381
+Quatre : il ne dit rien de la généralisation. Approcher une fonction connue est une chose ;
+
+173
+00:24:15.381 --> 00:24:25.600
+l'apprendre à partir de quelques données bruitées en est une autre. C'était toute la première partie de cette séance.
+
+174
+00:24:27.400 --> 00:24:30.367
+Résumons la séance en cinq points.
+
+175
+00:24:31.167 --> 00:24:41.233
+Un : le surapprentissage. Le coût d'entraînement baisse, le coût de validation remonte : le réseau apprend le bruit.
+
+176
+00:24:42.033 --> 00:24:52.000
+Deux : trois jeux de données. L'entraînement pour les poids, la validation pour les choix, le test pour le verdict.
+
+177
+00:24:52.800 --> 00:25:00.167
+Trois : l'erreur attendue est la somme du bruit, du biais au carré et de la variance.
+
+178
+00:25:00.967 --> 00:25:09.833
+Quatre : trois remèdes. L'arrêt précoce ; la pénalité L2, qui est la régression ridge ; et le dropout.
+
+179
+00:25:10.633 --> 00:25:20.243
+Cinq : l'approximation universelle. Pour toute fonction continue, il existe un réseau aussi précis qu'on veut.
+
+180
+00:25:20.243 --> 00:25:26.533
+Le théorème ne dit ni combien de neurones, ni comment trouver les poids.
+
+181
+00:25:28.133 --> 00:25:31.133
+Trois erreurs reviennent souvent.
+
+182
+00:25:31.933 --> 00:25:37.300
+Première erreur : juger un modèle sur son coût d'entraînement.
+
+183
+00:25:38.100 --> 00:25:47.200
+Deuxième erreur : choisir les réglages en regardant le jeu de test. Il cesse alors d'être un juge neutre.
+
+184
+00:25:48.000 --> 00:25:59.033
+Troisième erreur : lire le théorème d'approximation comme une garantie d'apprentissage. Il affirme une existence, rien de plus.
+
+185
+00:26:00.633 --> 00:26:04.167
+À vous, maintenant. Trois calculs courts.
+
+186
+00:26:04.967 --> 00:26:10.500
+Un pas de descente avec pénalité L2 : calculez le nouveau poids.
+
+187
+00:26:11.300 --> 00:26:18.767
+Un masque de dropout, avec p égale un quart : calculez les activations après masquage.
+
+188
+00:26:19.567 --> 00:26:29.189
+Et un escalier : pour une fonction de pente maximale 3, combien de marches garantissent une précision de 0,1 ?
+
+189
+00:26:29.189 --> 00:26:33.300
+Le corrigé se trouve dans la fiche d'exercices.
+
+190
+00:26:36.400 --> 00:26:42.168
+Il nous reste à tout assembler sur un vrai problème d'économiste :
+
+191
+00:26:42.168 --> 00:26:50.733
+des données, une référence économétrique, un réseau, et une évaluation honnête. C'est la séance 8.
