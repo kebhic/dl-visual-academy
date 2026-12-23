@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 02 — Le neurone artificiel · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-A">Partie A</a> › Épisode 02</nav>
+<article class="fiche partie-x">
+<p class="surtitre">Épisode 02 · Partie A · 9 min 47 s</p>
+<h1>Le neurone artificiel</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e02/affiche.jpg" data-hls="../../media/e02/index.m3u8" aria-label="Le neurone artificiel">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e02/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e01/">← Épisode 01 · Introduction générale</a>
+<a class="suiv" href="../e03/">Épisode 03 · Variables, poids, biais, sommes pondérées et activations →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:06</strong> Une banque doit décider : accorder un crédit,
+ou non ? Elle dispose de trois nombres.</li>
+<li><strong>00:13</strong> Comment transformer plusieurs nombres en une
+seule réponse chiffrée ?</li>
+<li><strong>00:19</strong> L’économètre répondrait : par un modèle. Le
+neurone artificiel est le plus petit de ces modèles.</li>
+<li><strong>00:27</strong> Dans cet épisode, nous allons le construire
+entièrement, pièce par pièce.</li>
+<li><strong>00:33</strong> D’abord une définition précise : le neurone
+est une fonction.</li>
+<li><strong>00:38</strong> Ensuite la construction de ses deux étapes :
+la somme pondérée, puis l’activation.</li>
+<li><strong>00:45</strong> Enfin le calcul numérique complet, et son
+interprétation géométrique.</li>
+<li><strong>00:51</strong> D’où vient cette idée ? Trois dates suffisent
+pour situer le neurone artificiel.</li>
+<li><strong>00:58</strong> 1943 : McCulloch et Pitts décrivent un
+neurone logique. Il répond 0 ou 1 selon un seuil.</li>
+<li><strong>01:05</strong> 1958 : Rosenblatt propose le perceptron. Ses
+poids ne sont plus fixés : ils s’apprennent.</li>
+<li><strong>01:13</strong> 1986 : Rumelhart, Hinton et Williams
+popularisent la rétropropagation, qui entraîne plusieurs couches.</li>
+<li><strong>01:21</strong> Le neurone historique compare une somme
+pondérée à un seuil : sa sortie saute de 0 à 1.</li>
+<li><strong>01:28</strong> Ce saut brutal a un défaut : sa pente est
+nulle partout. Aucun gradient pour guider l’apprentissage.</li>
+<li><strong>01:36</strong> Les réseaux modernes gardent la somme
+pondérée, mais remplacent le seuil par une activation f plus
+souple.</li>
+<li><strong>01:45</strong> Attention : l’analogie biologique est une
+source d’inspiration. Le neurone artificiel est un objet
+mathématique.</li>
+<li><strong>01:55</strong> Voici notre espace de travail. Quatre zones,
+qui dialogueront pendant toute la série.</li>
+<li><strong>02:02</strong> La théorie et le schéma à gauche ; les
+équations et les calculs à droite.</li>
+<li><strong>02:08</strong> La définition d’abord. Un neurone artificiel
+est une fonction : à un vecteur x, elle associe un nombre a.</li>
+<li><strong>02:17</strong> Ses paramètres sont un vecteur de poids w et
+un biais b. Tout le reste de l’épisode déplie cette ligne.</li>
+<li><strong>02:25</strong> Construisons-le. Trois variables d’entrée :
+x1, x2, x3.</li>
+<li><strong>02:30</strong> Le neurone lui-même, puis une connexion pour
+chaque entrée.</li>
+<li><strong>02:35</strong> Sur chaque connexion, un poids (weight) : w1,
+w2, w3. Ce sont les coefficients du modèle.</li>
+<li><strong>02:42</strong> Enfin le biais (bias) b : une constante,
+l’équivalent de l’ordonnée à l’origine d’une régression.</li>
+<li><strong>02:50</strong> Première étape du calcul : chaque entrée est
+multipliée par son poids.</li>
+<li><strong>02:59</strong> On additionne les trois produits, puis le
+biais. Le résultat s’appelle la pré-activation z.</li>
+<li><strong>03:07</strong> Les trois produits ont la même forme : on les
+regroupe sous un signe somme.</li>
+<li><strong>03:14</strong> Allons plus loin. Rangeons les poids dans un
+vecteur ligne.</li>
+<li><strong>03:19</strong> Et les entrées dans un vecteur colonne.</li>
+<li><strong>03:23</strong> Ligne fois colonne : premier avec premier,
+deuxième avec deuxième, troisième avec troisième. Le résultat est un
+seul nombre.</li>
+<li><strong>03:33</strong> Ce produit redonne exactement la somme
+pondérée. D’où la forme vectorielle : z égale w transposé x, plus
+b.</li>
+<li><strong>03:42</strong> Seconde étape : z traverse une fonction
+d’activation f. Sa sortie est notée a.</li>
+<li><strong>03:49</strong> Remplaçons z par son expression : nous
+retrouvons, terme pour terme, la définition de départ.</li>
+<li><strong>03:57</strong> Sans la fonction f, le neurone serait une
+simple régression linéaire. C’est f qui apporte la non-linéarité.</li>
+<li><strong>04:06</strong> Passons aux nombres. Il faut d’abord choisir
+l’activation : ce sera ReLU, le maximum entre 0 et z.</li>
+<li><strong>04:14</strong> Les entrées valent 1, 2 et 3.</li>
+<li><strong>04:18</strong> Les poids valent 0,5 ; moins 0,2 ; et 0,1. Le
+biais vaut 0,1.</li>
+<li><strong>04:23</strong> Chaque nombre du calcul descend du schéma :
+poids fois entrée, trois fois, plus le biais.</li>
+<li><strong>04:37</strong> z vaut 0,5. Le nombre s’inscrit dans le
+neurone.</li>
+<li><strong>04:41</strong> z est positif : ReLU le laisse passer tel
+quel. La sortie a vaut 0,5 : le neurone est actif.</li>
+<li><strong>04:48</strong> Deuxième exemple. Mêmes entrées, mais
+d’autres poids : moins 0,6 ; 0,1 ; moins 0,2. Biais : 0,2.</li>
+<li><strong>04:56</strong> La mécanique ne change pas : trois produits,
+leur somme, puis le biais.</li>
+<li><strong>05:10</strong> Cette fois z vaut moins 0,8. ReLU le remplace
+par zéro : le neurone est éteint.</li>
+<li><strong>05:16</strong> Troisième exemple, le cas limite. Poids : 0,4
+; moins 0,5 ; 0,2. Biais nul.</li>
+<li><strong>05:23</strong> Les produits positifs et négatifs se
+compensent exactement.</li>
+<li><strong>05:36</strong> z vaut exactement zéro : nous sommes sur la
+cassure. Le maximum entre 0 et 0 vaut 0.</li>
+<li><strong>05:43</strong> Rassemblons les trois exemples dans un
+tableau, pour les comparer.</li>
+<li><strong>05:56</strong> Les entrées sont identiques. Seuls les
+paramètres diffèrent, et la réponse change du tout au tout.</li>
+<li><strong>06:04</strong> Tout le savoir d’un neurone est donc logé
+dans ses poids et son biais. Apprendre, ce sera les ajuster.</li>
+<li><strong>06:14</strong> Regardons maintenant la fonction ReLU
+elle-même. Construisons sa courbe, point par point.</li>
+<li><strong>06:22</strong> Un tableau de valeurs : cinq valeurs de z, de
+moins 2 à 2.</li>
+<li><strong>06:27</strong> Pour chaque z, on garde le plus grand des
+deux nombres, 0 ou z. Chaque résultat devient un point.</li>
+<li><strong>06:36</strong> Relions les points. À gauche de zéro, une
+demi-droite horizontale. À droite, la première bissectrice.</li>
+<li><strong>06:44</strong> Propriété : ReLU est continue et linéaire par
+morceaux. Sa pente vaut 0 à gauche, 1 à droite.</li>
+<li><strong>06:52</strong> Cette dérivée, 0 ou 1, jouera un rôle central
+quand nous étudierons la rétropropagation.</li>
+<li><strong>07:01</strong> Dernière lecture, géométrique. Prenons un
+neurone à deux entrées : poids 1 et 1, biais moins 2.</li>
+<li><strong>07:09</strong> Où le neurone bascule-t-il ? Là où z s’annule
+: sur la droite x2 égale 2 moins x1.</li>
+<li><strong>07:16</strong> D’un côté de la droite, z est positif : le
+neurone est actif. De l’autre, il est éteint.</li>
+<li><strong>07:23</strong> Vérifions avec le point A, de coordonnées 3
+et 2 : z vaut 3. Il est positif, la sortie vaut 3.</li>
+<li><strong>07:31</strong> Et le point B, de coordonnées 0,5 et 1 : z
+vaut moins 0,5. Il est négatif, la sortie vaut 0.</li>
+<li><strong>07:38</strong> Propriété : l’ensemble z égale 0 est un
+hyperplan. Un neurone coupe l’espace des entrées en deux.</li>
+<li><strong>07:46</strong> Un seul neurone ne trace qu’une frontière
+droite. Pour des formes plus riches, il en faudra plusieurs.</li>
+<li><strong>07:55</strong> Pour un économètre, ce neurone a un air de
+famille. Établissons la correspondance, terme à terme.</li>
+<li><strong>08:03</strong> Les régresseurs sont les entrées.</li>
+<li><strong>08:07</strong> Les coefficients sont les poids.</li>
+<li><strong>08:10</strong> La constante est le biais.</li>
+<li><strong>08:14</strong> Le prédicteur linéaire est la pré-activation
+z.</li>
+<li><strong>08:18</strong> Et l’inverse de la fonction de lien, celle
+des modèles linéaires généralisés, joue le rôle de l’activation.</li>
+<li><strong>08:27</strong> Deux cas connus. Avec l’activation identité,
+le neurone est une régression linéaire.</li>
+<li><strong>08:34</strong> Avec l’activation sigmoïde, c’est exactement
+la formule du modèle logit.</li>
+<li><strong>08:40</strong> La formule n’est donc pas nouvelle. La
+nouveauté, c’est d’empiler ces unités en couches : l’objet de cette
+série.</li>
+<li><strong>08:51</strong> Résumons. Construisons la carte du neurone
+avec les seuls éléments que nous avons établis.</li>
+<li><strong>08:58</strong> Les entrées x et les poids w se
+combinent…</li>
+<li><strong>09:02</strong> … avec le biais b, dans la pré-activation z :
+une somme pondérée, linéaire.</li>
+<li><strong>09:08</strong> La fonction d’activation f transforme z en la
+sortie a. C’est elle qui apporte la non-linéarité.</li>
+<li><strong>09:16</strong> À retenir. Un : le neurone est une fonction,
+entièrement décrite par ses poids et son biais.</li>
+<li><strong>09:24</strong> Deux : avec ReLU, le signe de z décide si le
+neurone est actif ou éteint.</li>
+<li><strong>09:30</strong> Trois : la frontière entre les deux est un
+hyperplan.</li>
+<li><strong>09:35</strong> Prochain épisode : variables, poids, biais,
+sommes pondérées et fonctions d’activation, en détail.</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3
+id="le-neurone-artificiel-origine-définition-et-fonctionnement-mathématique">Le
+neurone artificiel : origine, définition et fonctionnement
+mathématique</h3>
+<p>Dossier pédagogique du pilote : script scientifique, storyboard,
+équations LaTeX, exemples vérifiés, listes des visuels, bibliographie,
+fiche de synthèse.</p>
+<hr />
+<h3 id="script-scientifique">1. Script scientifique</h3>
+<p><strong>Question.</strong> Comment transformer plusieurs nombres
+(revenu, endettement, ancienneté) en une seule réponse chiffrée ?</p>
+<p><strong>Définition.</strong> Un neurone artificiel est la
+fonction</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mi>a</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>w</mi><mi>⊤</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>w</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>n</mi></msup><mo>,</mo><mspace width="0.222em"></mspace><mi>b</mi><mo>∈</mo><mi>ℝ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">x \longmapsto a = f\left(w^{\top}x + b\right), \qquad w \in \mathbb{R}^{n},\ b \in \mathbb{R}.</annotation></semantics></math></p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">x \in \mathbb{R}^n</annotation></semantics></math>
+: vecteur des entrées ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+: vecteur des poids ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+: biais ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+: fonction d’activation.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msup><mi>w</mi><mi>⊤</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">z = w^{\top}x + b</annotation></semantics></math>
+est la <strong>pré-activation</strong> ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a = f(z)</annotation></semantics></math>
+est l’<strong>activation</strong> (la sortie).</li>
+</ul>
+<p><strong>Trois écritures équivalentes de la pré-activation (n =
+3).</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><msub><mi>w</mi><mn>3</mn></msub><msub><mi>x</mi><mn>3</mn></msub><mo>+</mo><mi>b</mi><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover><msub><mi>w</mi><mi>k</mi></msub><msub><mi>x</mi><mi>k</mi></msub><mo>+</mo><mi>b</mi><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><msup><mi>w</mi><mi>⊤</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">z = w_1x_1 + w_2x_2 + w_3x_3 + b \;=\; \sum_{k=1}^{3} w_k x_k + b \;=\; w^{\top}x + b</annotation></semantics></math></p>
+<p>Dimensions :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>w</mi><mi>⊤</mi></msup><annotation encoding="application/x-tex">w^{\top}</annotation></semantics></math>
+est
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>×</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\times 3)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+est
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>×</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3\times 1)</annotation></semantics></math>,
+le produit est
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>×</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\times 1)</annotation></semantics></math>
+: un nombre.</p>
+<p><strong>Activation ReLU.</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">U</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">U</mi></mrow><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn></mtd><mtd columnalign="left" style="text-align: left"><mi>z</mi><mo>&lt;</mo><mn>0</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mi>z</mi><mo>&gt;</mo><mn>0</mn></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\mathrm{ReLU}(z) = \max(0, z), \qquad \mathrm{ReLU}&#39;(z) = \begin{cases} 0 &amp; z&lt;0\\ 1 &amp; z&gt;0 \end{cases}</annotation></semantics></math></p>
+<p>ReLU est continue, linéaire par morceaux, dérivable partout sauf en
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z = 0</annotation></semantics></math>.</p>
+<p><strong>Lecture géométrique.</strong> L’ensemble
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><msup><mi>w</mi><mi>⊤</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{x : w^{\top}x + b = 0\}</annotation></semantics></math>
+est un hyperplan ; il sépare l’espace des entrées en deux demi-espaces
+(neurone actif si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z&gt;0</annotation></semantics></math>,
+éteint si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z \le 0</annotation></semantics></math>
+avec ReLU). Un seul neurone ne trace qu’une frontière droite.</p>
+<p><strong>Lecture économétrique.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Économétrie</th>
+<th>Réseau de neurones</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>régresseurs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">x_1,\dots,x_n</annotation></semantics></math></td>
+<td>entrées (<em>inputs</em>)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>coefficients
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>β</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\beta_1,\dots,\beta_n</annotation></semantics></math></td>
+<td>poids (<em>weights</em>)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>constante
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\beta_0</annotation></semantics></math></td>
+<td>biais (<em>bias</em>)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>prédicteur linéaire
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msup><mi>x</mi><mi>⊤</mi></msup><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta_0 + x^{\top}\beta</annotation></semantics></math></td>
+<td>pré-activation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>inverse de la fonction de lien (GLM)</td>
+<td>fonction d’activation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>Cas particuliers :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">f(z) = z</annotation></semantics></math>
+donne la régression linéaire ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(z) = 1/(1+e^{-z})</annotation></semantics></math>
+donne la formule du modèle logit.</p>
+<p><strong>Statut des énoncés (à distinguer).</strong> -
+<em>Définition</em> : la fonction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>w</mi><mi>⊤</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a = f(w^{\top}x+b)</annotation></semantics></math>.
+- <em>Convention de notation</em> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+vecteur colonne,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>w</mi><mi>⊤</mi></msup><annotation encoding="application/x-tex">w^{\top}</annotation></semantics></math>
+sa transposée ; virgule décimale ; point-virgule dans
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mspace width="0.167em"></mspace><mo>;</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max(0\,;z)</annotation></semantics></math>
+à l’écran. - <em>Choix du film</em> : activation ReLU, valeurs
+numériques des exemples, neurone
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">z = x_1 + x_2 - 2</annotation></semantics></math>
+pour la frontière. - <em>Illustration conceptuelle</em> (pas une donnée
+empirique) : l’exemple du crédit bancaire en ouverture.</p>
+<hr />
+<h3 id="exemples-numériques-vérifiés-par-calculsverification_ep02.py">2.
+Exemples numériques (vérifiés par
+<code>calculs/verification_ep02.py</code>)</h3>
+<p>Entrées communes :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">x = (1, 2, 3)^{\top}</annotation></semantics></math>.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Exemple</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>w</mi><mi>⊤</mi></msup><annotation encoding="application/x-tex">w^{\top}</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></th>
+<th>produits
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>k</mi></msub><msub><mi>x</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">w_kx_k</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">U</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a = \mathrm{ReLU}(z)</annotation></semantics></math></th>
+<th>état</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>(0,5 ; −0,2 ; 0,1)</td>
+<td>0,1</td>
+<td>0,5 ; −0,4 ; 0,3</td>
+<td>0,5</td>
+<td>0,5</td>
+<td>actif</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>(−0,6 ; 0,1 ; −0,2)</td>
+<td>0,2</td>
+<td>−0,6 ; 0,2 ; −0,6</td>
+<td>−0,8</td>
+<td>0</td>
+<td>éteint</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>(0,4 ; −0,5 ; 0,2)</td>
+<td>0</td>
+<td>0,4 ; −1 ; 0,6</td>
+<td>0</td>
+<td>0</td>
+<td>cas limite</td>
+</tr>
+</tbody>
+</table>
+<p>Frontière
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">z = x_1 + x_2 - 2</annotation></semantics></math>
+: A(3 ; 2) donne
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">z = 3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">a = 3</annotation></semantics></math>
+; B(0,5 ; 1) donne
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">z = -0{,}5</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a = 0</annotation></semantics></math>.</p>
+<p>Tableau de valeurs de ReLU :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo>−</mo><mn>2</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>⇒</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">z = -2, -1, 0, 1, 2 \Rightarrow 0, 0, 0, 1, 2</annotation></semantics></math>.</p>
+<p>Contrôles effectués : calcul vectoriel NumPy, recalcul terme à terme,
+identité symbolique SymPy (somme pondérée = produit ligne × colonne,
+dimensions), dérivée par morceaux de ReLU.</p>
+<hr />
+<h3 id="storyboard-durées-du-rendu">3. Storyboard (durées du rendu)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Scène</th>
+<th>Contenu</th>
+<th>Espaces utilisés</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Question et objectifs</td>
+<td><code>E02_S1_Question</code></td>
+<td>carton titre ; trois entrées, boîte « ? », décision ; trois
+objectifs</td>
+<td>plein écran</td>
+</tr>
+<tr class="even">
+<td>2. Origine</td>
+<td><code>E02_S2_Origine</code></td>
+<td>frise 1943 / 1958 / 1986 ; neurone à seuil, courbe en escalier ;
+passage à
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math></td>
+<td>plein écran</td>
+</tr>
+<tr class="odd">
+<td>3. Construction</td>
+<td><code>E02_S3_Construction</code></td>
+<td>ouverture des quatre espaces ; définition ; neurone pièce par pièce
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+terme à terme ; forme somme ; forme vectorielle ; activation ; retour à
+la définition</td>
+<td>théorie, graphique, maths, numérique</td>
+</tr>
+<tr class="even">
+<td>4. Calcul</td>
+<td><code>E02_S4_Calcul</code></td>
+<td>trois exemples
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z&gt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z&lt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z=0</annotation></semantics></math>)
+; tableau comparatif cellule par cellule</td>
+<td>les quatre</td>
+</tr>
+<tr class="odd">
+<td>5. Graphique</td>
+<td><code>E02_S5_Graphique</code></td>
+<td>courbe ReLU point par point, dérivée ; frontière
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z=0</annotation></semantics></math>,
+demi-plans, points A et B</td>
+<td>les quatre</td>
+</tr>
+<tr class="even">
+<td>5 bis. Lecture économétrique</td>
+<td><code>E02_S5b_Lecture</code></td>
+<td>tableau de correspondance ; régression linéaire et logit</td>
+<td>plein écran</td>
+</tr>
+<tr class="odd">
+<td>6. Synthèse</td>
+<td><code>E02_S6_Synthese</code></td>
+<td>carte conceptuelle ; trois points à retenir ; annonce de l’épisode
+03 ; références</td>
+<td>plein écran</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figures</strong> : schéma du neurone ; schéma « entrées → ? →
+décision » ; frise historique ; carte conceptuelle.
+<strong>Courbes</strong> : fonction seuil ; ReLU (deux fois) ; droite
+frontière et demi-plan actif. <strong>Tableaux</strong> : comparaison
+des trois exemples ; valeurs de ReLU ; correspondance économétrie /
+réseau.</p>
+<hr />
+<h3 id="fiche-de-synthèse">4. Fiche de synthèse</h3>
+<ol type="1">
+<li>Un neurone est une fonction :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>w</mi><mi>⊤</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a = f(w^{\top}x + b)</annotation></semantics></math>.
+Deux étapes : somme pondérée (linéaire), puis activation (non
+linéaire).</li>
+<li>Avec ReLU :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">a = z</annotation></semantics></math>
+si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z&gt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a = 0</annotation></semantics></math>
+sinon. La dérivée vaut 0 ou 1.</li>
+<li>La frontière
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z = 0</annotation></semantics></math>
+est un hyperplan.</li>
+<li>Tout le savoir du neurone est dans
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+: apprendre, c’est les ajuster.</li>
+<li>Régression linéaire et logit sont des neurones particuliers
+(activation identité, activation sigmoïde).</li>
+</ol>
+<p><strong>Pour s’exercer.</strong> Avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">x = (2, -1, 4)^{\top}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo>;</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo>;</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">w = (0{,}3 ; 0{,}5 ; -0{,}2)^{\top}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">b = 0{,}4</annotation></semantics></math>
+: calculer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>,
+puis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+avec ReLU. (Réponse :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>6</mn><mo>−</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo>−</mo><mn>0</mn><mo>,</mo><mn>8</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo>=</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">z = 0{,}6 - 0{,}5 - 0{,}8 + 0{,}4 = -0{,}3</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a = 0</annotation></semantics></math>.)</p>
+<hr />
+<h3 id="bibliographie">5. Bibliographie</h3>
+<ul>
+<li>McCulloch, W. S., &amp; Pitts, W. (1943). A logical calculus of the
+ideas immanent in nervous activity. <em>Bulletin of Mathematical
+Biophysics</em>, 5, 115–133. https://doi.org/10.1007/BF02478259</li>
+<li>Rosenblatt, F. (1958). The perceptron: A probabilistic model for
+information storage and organization in the brain. <em>Psychological
+Review</em>, 65(6), 386–408. https://doi.org/10.1037/h0042519</li>
+<li>Rumelhart, D. E., Hinton, G. E., &amp; Williams, R. J. (1986).
+Learning representations by back-propagating errors. <em>Nature</em>,
+323, 533–536. https://doi.org/10.1038/323533a0</li>
+<li>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). <em>Deep
+Learning</em>. MIT Press.</li>
+<li>Bishop, C. M. (2006). <em>Pattern Recognition and Machine
+Learning</em>. Springer.</li>
+<li>Haykin, S. (2009). <em>Neural Networks and Learning Machines</em>
+(3e éd.). Pearson.</li>
+<li>McCullagh, P., &amp; Nelder, J. A. (1989). <em>Generalized Linear
+Models</em> (2e éd.). Chapman &amp; Hall. (fonction de lien)</li>
+</ul>
+<hr />
+<h3 id="reproduire-le-rendu">6. Reproduire le rendu</h3>
+<pre><code>python calculs/verification_ep02.py
+python montage.py E02_S1_Question E02_S2_Origine E02_S3_Construction E02_S4_Calcul E02_S5_Graphique E02_S5b_Lecture E02_S6_Synthese --nom E02
+python montage.py ... --qualite k --fps 60      # 4K, 60 i/s (non testé ici)</code></pre>
+<p>Prérequis : Python, Manim Community, LaTeX, FFmpeg, NumPy, SymPy. Les
+scènes n’utilisent que <code>Tex</code> / <code>MathTex</code> (aucune
+dépendance à Pango). Rendu testé avec Manim 0.19.2.</p>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

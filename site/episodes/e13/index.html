@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 13 — Fonctions de perte : MSE, MAE et entropie croisée (cross-entropy) · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-C">Partie C</a> › Épisode 13</nav>
+<article class="fiche partie-z">
+<p class="surtitre">Épisode 13 · Partie C · 10 min 13 s</p>
+<h1>Fonctions de perte : MSE, MAE et entropie croisée (cross-entropy)</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e13/affiche.jpg" data-hls="../../media/e13/index.m3u8" aria-label="Fonctions de perte : MSE, MAE et entropie croisée (cross-entropy)">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e13/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e12/">← Épisode 12 · Exemple numérique complet : une propagation avant calculée de bout en bout</a>
+<a class="suiv" href="../e14/">Épisode 14 · Dérivées, gradients et règle de chaîne →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:06</strong> À la fin de l’épisode précédent, notre réseau
+prévoyait une inflation de 3,5 pour cent, pour une valeur observée de
+3,9.</li>
+<li><strong>00:17</strong> Un écart de 0,4. Mais un réseau ne s’entraîne
+pas sur une observation :</li>
+<li><strong>00:23</strong> il en voit des centaines. Comment résumer
+toutes ses erreurs en un seul nombre ?</li>
+<li><strong>00:31</strong> Ce nombre s’appelle la perte. Il est
+essentiel, car c’est lui, et lui seul, que l’apprentissage cherchera à
+rendre le plus petit possible.</li>
+<li><strong>00:45</strong> Premier objectif : distinguer l’erreur, la
+perte et le coût.</li>
+<li><strong>00:51</strong> Deuxième objectif : calculer et comparer les
+deux pertes de la régression, la MSE et la MAE.</li>
+<li><strong>01:00</strong> Troisième objectif : comprendre l’entropie
+croisée, la perte de la classification.</li>
+<li><strong>01:09</strong> Ouvrons nos quatre espaces.</li>
+<li><strong>01:11</strong> Prenons quatre trimestres, avec pour chacun
+l’inflation observée et l’inflation prévue. Ces données sont
+fictives.</li>
+<li><strong>01:22</strong> Plaçons-les sur un graphique. En blanc, les
+valeurs observées. En or, les prévisions du réseau.</li>
+<li><strong>01:31</strong> L’erreur, pour une observation, c’est l’écart
+entre l’observé et le prévu. Sur le graphique : la longueur du trait
+rouge.</li>
+<li><strong>01:42</strong> 0,4 ; moins 0,5 ; 0,2 ; et moins 2 : au
+quatrième trimestre, le réseau s’est lourdement trompé.</li>
+<li><strong>01:51</strong> Première idée : faire la moyenne des erreurs.
+Leur somme vaut moins 1,9 ; leur moyenne, moins 0,475.</li>
+<li><strong>02:01</strong> Mauvaise idée : les erreurs positives et
+négatives se compensent.</li>
+<li><strong>02:07</strong> Un modèle qui se trompe de plus 10, puis de
+moins 10, aurait une moyenne nulle.</li>
+<li><strong>02:14</strong> Il faut donc une mesure qui ne soit jamais
+négative.</li>
+<li><strong>02:19</strong> On l’appelle la perte, pour une observation ;
+et sa moyenne sur l’échantillon s’appelle le coût.</li>
+<li><strong>02:28</strong> Le coût est noté J de thêta, car les
+prévisions dépendent des paramètres du réseau. Changer thêta, c’est
+changer le coût.</li>
+<li><strong>02:40</strong> Première perte : le carré de l’erreur. Un
+carré n’est jamais négatif, et la compensation disparaît.</li>
+<li><strong>02:50</strong> Calculons. On élève chaque erreur au carré :
+0,16 ; 0,25 ; 0,04 ; et 4.</li>
+<li><strong>03:00</strong> Sur le graphique, chaque carré a pour côté
+l’erreur. Regardez le quatrième : il est bien plus grand que tous les
+autres réunis.</li>
+<li><strong>03:12</strong> La somme des carrés vaut 4,45. On divise par
+4 : la MSE vaut 1,1125.</li>
+<li><strong>03:19</strong> Deux remarques. La première : le quatrième
+trimestre pèse 4 sur 4,45, soit 90 pour cent du total.</li>
+<li><strong>03:27</strong> La MSE punit très sévèrement les grandes
+erreurs.</li>
+<li><strong>03:32</strong> La seconde : son unité est le carré de celle
+de y. Pour revenir à des points de pourcentage, on prend la racine
+carrée : la RMSE, ici 1,055.</li>
+<li><strong>03:46</strong> Seconde perte : la valeur absolue de
+l’erreur. Elle non plus n’est jamais négative.</li>
+<li><strong>03:56</strong> Reprenons nos quatre erreurs. Leurs valeurs
+absolues : 0,4 ; 0,5 ; 0,2 ; et 2. Leur somme : 3,1. La MAE vaut
+0,775.</li>
+<li><strong>04:06</strong> Elle s’exprime directement dans l’unité de y
+: en moyenne, le réseau se trompe de 0,775 point.</li>
+<li><strong>04:15</strong> Et la grosse erreur pèse 2 sur 3,1 : 65 pour
+cent, au lieu de 90.</li>
+<li><strong>04:21</strong> Pour comprendre cette différence, traçons les
+deux pénalités en fonction de l’erreur.</li>
+<li><strong>04:29</strong> La valeur absolue : deux demi-droites. La
+pénalité croît au même rythme, que l’erreur soit petite ou grande.</li>
+<li><strong>04:39</strong> Le carré : une parabole. Presque plate près
+de zéro, de plus en plus raide ensuite.</li>
+<li><strong>04:47</strong> Pour une erreur de 0,4, le carré pénalise
+moins que la valeur absolue. Pour une erreur de moins 2, il pénalise
+deux fois plus.</li>
+<li><strong>04:59</strong> Leurs dérivées le confirment. Celle du carré
+est proportionnelle à l’erreur :</li>
+<li><strong>05:06</strong> plus on se trompe, plus la correction sera
+forte. Celle de la valeur absolue est constante.</li>
+<li><strong>05:15</strong> D’où le choix. La MSE est la perte usuelle de
+la régression ; mais une seule valeur aberrante peut la dominer.</li>
+<li><strong>05:24</strong> La MAE est plus robuste : comme la médiane
+face à la moyenne.</li>
+<li><strong>05:31</strong> Changeons de problème. En classification
+binaire, on ne prévoit pas une quantité, mais une probabilité : celle
+que y vaille 1.</li>
+<li><strong>05:43</strong> Par exemple : une entreprise fera-t-elle
+défaut ? y vaut 1 si oui. Le réseau annonce une probabilité, entre 0 et
+1.</li>
+<li><strong>05:54</strong> La perte adaptée s’appelle l’entropie
+croisée. Sa formule paraît compliquée. Elle est simple, car y ne peut
+valoir que 0 ou 1.</li>
+<li><strong>06:06</strong> Si y vaut 1, le second terme disparaît : il
+reste moins le logarithme de la probabilité annoncée.</li>
+<li><strong>06:15</strong> Si y vaut 0, c’est le premier terme qui
+disparaît : il reste moins le logarithme de 1 moins cette
+probabilité.</li>
+<li><strong>06:25</strong> Prenons le cas où y vaut 1 : l’entreprise a
+bien fait défaut. Traçons la perte en fonction de la probabilité
+annoncée.</li>
+<li><strong>06:36</strong> Le réseau annonce 90 pour cent. Il avait
+raison, et il en était sûr. La perte est faible : 0,105.</li>
+<li><strong>06:45</strong> Il annonce 50 pour cent : il n’en savait
+rien. La perte monte à 0,693.</li>
+<li><strong>06:52</strong> Il annonce 10 pour cent : il était presque
+sûr du contraire. La perte bondit à 2,303.</li>
+<li><strong>07:00</strong> Relions.</li>
+<li><strong>07:01</strong> La perte est nulle pour une prévision
+parfaite, et elle tend vers l’infini quand le réseau affirme avec
+certitude le contraire de la vérité.</li>
+<li><strong>07:14</strong> D’où vient cette formule ? L’économètre la
+connaît. Dans un modèle logit, y suit une loi de Bernoulli de paramètre
+y chapeau.</li>
+<li><strong>07:26</strong> Prenons le logarithme, changeons de signe :
+on retrouve exactement l’entropie croisée. C’est l’opposé de la
+log-vraisemblance.</li>
+<li><strong>07:38</strong> Minimiser l’entropie croisée, c’est donc
+maximiser la vraisemblance. Le réseau à sortie sigmoïde est estimé comme
+un modèle logit.</li>
+<li><strong>07:51</strong> Avec plus de deux classes, la sortie est une
+softmax : une probabilité par classe. Reprenons celle de l’épisode
+9.</li>
+<li><strong>08:01</strong> La vraie classe est codée par un vecteur de
+zéros, avec un seul 1.</li>
+<li><strong>08:07</strong> La perte additionne, sur les classes, y k
+fois le logarithme de y chapeau k.</li>
+<li><strong>08:15</strong> Comme tous les y k sont nuls sauf un, il ne
+reste qu’un terme : moins le logarithme de la probabilité donnée à la
+vraie classe.</li>
+<li><strong>08:26</strong> Si la vraie classe est la première, celle que
+le réseau jugeait la plus probable : la perte vaut 0,408.</li>
+<li><strong>08:36</strong> Si c’est la troisième, à laquelle il ne
+donnait que 9 pour cent : la perte vaut 2,408. Six fois plus.</li>
+<li><strong>08:46</strong> Seule compte la probabilité attribuée à la
+vraie classe. Et avec deux classes, on retombe exactement sur la formule
+binaire.</li>
+<li><strong>08:58</strong> Résumons. À chaque problème, sa couche de
+sortie et sa perte.</li>
+<li><strong>09:05</strong> En régression : sortie identité et MSE. C’est
+le maximum de vraisemblance sous des erreurs gaussiennes : les moindres
+carrés.</li>
+<li><strong>09:16</strong> Si l’on craint les valeurs extrêmes : la MAE,
+associée à la loi de Laplace.</li>
+<li><strong>09:24</strong> En classification binaire : sortie sigmoïde
+et entropie croisée. C’est la vraisemblance de Bernoulli, celle du
+logit.</li>
+<li><strong>09:35</strong> Et à plusieurs classes : sortie softmax et
+entropie croisée, celle du logit multinomial.</li>
+<li><strong>09:43</strong> Une remarque de notation : on rencontre
+souvent un demi devant le carré. Ce facteur simplifie la dérivée, et ne
+change pas le minimum.</li>
+<li><strong>09:56</strong> Nous savons mesurer l’erreur. Pour la
+réduire, il faut savoir comment elle varie quand on modifie un poids.
+C’est une question de dérivées.</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3
+id="fonctions-de-perte-mse-mae-et-entropie-croisée-cross-entropy">Fonctions
+de perte : MSE, MAE et entropie croisée (cross-entropy)</h3>
+<p><strong>Durée</strong> : environ 10 min · <strong>Prérequis</strong>
+: épisodes 08, 09, 12 · <strong>Suite</strong> : épisode 14 (dérivées,
+gradients, règle de chaîne)</p>
+<blockquote>
+<p>Les données de cet épisode sont <strong>fictives</strong>.</p>
+</blockquote>
+<h4 id="objectifs">1. Objectifs</h4>
+<ol type="1">
+<li>Distinguer l’erreur, la perte et le coût.</li>
+<li>Calculer et comparer la MSE et la MAE (régression).</li>
+<li>Comprendre l’entropie croisée (classification) et son lien avec la
+vraisemblance.</li>
+</ol>
+<h4 id="plan-du-film">2. Plan du film</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scène</th>
+<th>Contenu</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>De l’écart 0,4 à un nombre unique ; objectifs</td>
+<td>introduction</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>Quatre observations, erreurs, compensation des signes ; perte et
+coût</td>
+<td>calcul</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>MSE : carrés géométriques, 1,1125 ; RMSE 1,055</td>
+<td>démonstration + calcul</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>MAE : 0,775 ; pénalités
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mn>2</mn></msup><annotation encoding="application/x-tex">e^2</annotation></semantics></math>
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>e</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|e|</annotation></semantics></math>
+; dérivées ; robustesse</td>
+<td>comparaison</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>Entropie croisée binaire ; courbe
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mo>ln</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">-\ln\hat y</annotation></semantics></math>
+; vraisemblance de Bernoulli</td>
+<td>démonstration</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>Entropie croisée à
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+classes (softmax)</td>
+<td>calcul</td>
+</tr>
+<tr class="odd">
+<td>S7</td>
+<td>Tableau problème / sortie / perte / loi ; annonce de l’épisode
+14</td>
+<td>synthèse</td>
+</tr>
+</tbody>
+</table>
+<h4 id="définitions">3. Définitions</h4>
+<ul>
+<li><strong>Erreur</strong> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>i</mi></msub><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">e_i = y_i - \hat y_i</annotation></semantics></math>
+(signée).</li>
+<li><strong>Perte</strong> (<em>loss</em>) :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>,</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\ell(y,\hat y)\ge 0</annotation></semantics></math>,
+pour une observation.</li>
+<li><strong>Coût</strong> (<em>cost</em>) :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="true"><mn>1</mn><mi>n</mi></mfrac><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>,</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">J(\theta)=\dfrac1n\sum_{i=1}^n \ell(y_i,\hat y_i)</annotation></semantics></math>.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Perte</th>
+<th>Formule</th>
+<th>Sortie</th>
+<th>Loi associée (maximum de vraisemblance)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MSE</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>∑</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\frac1n\sum (y_i-\hat y_i)^2</annotation></semantics></math></td>
+<td>identité</td>
+<td>gaussienne (variance constante) : moindres carrés</td>
+</tr>
+<tr class="even">
+<td>MAE</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>∑</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\frac1n\sum |y_i-\hat y_i|</annotation></semantics></math></td>
+<td>identité</td>
+<td>de Laplace</td>
+</tr>
+<tr class="odd">
+<td>Entropie croisée binaire</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>y</mi><mo>ln</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">-[y\ln\hat y+(1-y)\ln(1-\hat y)]</annotation></semantics></math></td>
+<td>sigmoïde</td>
+<td>de Bernoulli (logit)</td>
+</tr>
+<tr class="even">
+<td>Entropie croisée</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msub><mo>∑</mo><mi>k</mi></msub><msub><mi>y</mi><mi>k</mi></msub><mo>ln</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">-\sum_k y_k\ln\hat y_k</annotation></semantics></math></td>
+<td>softmax</td>
+<td>catégorielle (logit multinomial)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="démonstration-montrée">4. Démonstration montrée</h4>
+<p>Bernoulli :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mover><mi>y</mi><mo accent="true">̂</mo></mover><mrow><mspace width="0.167em"></mspace><mi>y</mi></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>y</mi></mrow></msup></mrow><annotation encoding="application/x-tex">P(y)=\hat y^{\,y}(1-\hat y)^{1-y}</annotation></semantics></math>,
+donc
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mo>ln</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>y</mi><mo>ln</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mo>ℓ</mo></mrow><annotation encoding="application/x-tex">-\ln P(y) = -[y\ln\hat y+(1-y)\ln(1-\hat y)]=\ell</annotation></semantics></math>.
+Minimiser l’entropie croisée moyenne revient à maximiser la
+log-vraisemblance.</p>
+<h4 id="exemple-numérique-vérifié-par-calculsverification_ep13.py">5.
+Exemple numérique (vérifié par
+<code>calculs/verification_ep13.py</code>)</h4>
+<table>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">y_i</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><annotation encoding="application/x-tex">\hat y_i</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>i</mi></msub><annotation encoding="application/x-tex">e_i</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>e</mi><mi>i</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">e_i^2</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>e</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|e_i|</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>3,9</td>
+<td>3,5</td>
+<td>0,4</td>
+<td>0,16</td>
+<td>0,4</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2,0</td>
+<td>2,5</td>
+<td>−0,5</td>
+<td>0,25</td>
+<td>0,5</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>5,0</td>
+<td>4,8</td>
+<td>0,2</td>
+<td>0,04</td>
+<td>0,2</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>4,0</td>
+<td>6,0</td>
+<td>−2,0</td>
+<td>4,00</td>
+<td>2,0</td>
+</tr>
+<tr class="odd">
+<td>Somme</td>
+<td></td>
+<td></td>
+<td>−1,9</td>
+<td>4,45</td>
+<td>3,1</td>
+</tr>
+</tbody>
+</table>
+<p>Erreur moyenne
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0</mn><mo>,</mo><mn>475</mn></mrow><annotation encoding="application/x-tex">-0{,}475</annotation></semantics></math>
+(compensation des signes) ; MSE
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn><mo>,</mo><mn>1125</mn></mrow><annotation encoding="application/x-tex">=1{,}1125</annotation></semantics></math>
+; RMSE
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>1</mn><mo>,</mo><mn>055</mn></mrow><annotation encoding="application/x-tex">\approx1{,}055</annotation></semantics></math>
+; MAE
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>775</mn></mrow><annotation encoding="application/x-tex">=0{,}775</annotation></semantics></math>.
+Part de l’observation 4 :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>45</mn><mo>≈</mo><mn>90</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">4/4{,}45\approx90\,\%</annotation></semantics></math>
+(MSE) contre
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn><mo>,</mo><mn>1</mn><mo>≈</mo><mn>65</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">2/3{,}1\approx65\,\%</annotation></semantics></math>
+(MAE).</p>
+<p>Entropie croisée,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mo>ln</mo><mn>0</mn><mo>,</mo><mn>9</mn><mo>≈</mo><mn>0</mn><mo>,</mo><mn>105</mn></mrow><annotation encoding="application/x-tex">-\ln0{,}9\approx0{,}105</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mo>ln</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo>≈</mo><mn>0</mn><mo>,</mo><mn>693</mn></mrow><annotation encoding="application/x-tex">-\ln0{,}5\approx0{,}693</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mo>ln</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>≈</mo><mn>2</mn><mo>,</mo><mn>303</mn></mrow><annotation encoding="application/x-tex">-\ln0{,}1\approx2{,}303</annotation></semantics></math>.
+Softmax
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>665</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>245</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>090</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0{,}665;\,0{,}245;\,0{,}090)</annotation></semantics></math>
+: vraie classe 1 →
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>408</mn></mrow><annotation encoding="application/x-tex">0{,}408</annotation></semantics></math>
+; vraie classe 3 →
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>408</mn></mrow><annotation encoding="application/x-tex">2{,}408</annotation></semantics></math>.</p>
+<h4 id="statut-des-contenus">6. Statut des contenus</h4>
+<ul>
+<li><strong>Démonstration</strong> : lien Bernoulli / entropie
+croisée.</li>
+<li><strong>Calculs vérifiés</strong> : tous les nombres ci-dessus.</li>
+<li><strong>Énoncés non démontrés dans le film</strong> (résultats
+classiques) : MSE ↔︎ loi gaussienne, MAE ↔︎ loi de Laplace ; le meilleur
+prédicteur constant est la moyenne pour la MSE et la médiane pour la MAE
+(vérifié numériquement sur l’exemple : 3,725 et tout point de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>3</mn><mo>,</mo><mn>9</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>4</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[3{,}9;\,4]</annotation></semantics></math>).</li>
+<li><strong>Convention</strong> : certains ouvrages écrivent
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\frac12(y-\hat y)^2</annotation></semantics></math>
+; le minimum est le même.</li>
+</ul>
+<h4 id="questions-de-contrôle">7. Questions de contrôle</h4>
+<ol type="1">
+<li>Calculer MSE et MAE pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo>;</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=(1;2;3)</annotation></semantics></math>
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>;</mo><mn>1</mn><mo>;</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat y=(1;1;5)</annotation></semantics></math>.
+(Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>3</mn><mo>≈</mo><mn>1</mn><mo>,</mo><mn>667</mn></mrow><annotation encoding="application/x-tex">5/3\approx1{,}667</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>)</li>
+<li>Pourquoi la moyenne des erreurs n’est-elle pas une bonne mesure
+?</li>
+<li>Dans quel cas préférer la MAE à la MSE ?</li>
+<li>Calculer la perte d’entropie croisée pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math>
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>0</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\hat y=0{,}2</annotation></semantics></math>.
+(Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mo>ln</mo><mn>0</mn><mo>,</mo><mn>8</mn><mo>≈</mo><mn>0</mn><mo>,</mo><mn>223</mn></mrow><annotation encoding="application/x-tex">-\ln0{,}8\approx0{,}223</annotation></semantics></math>)</li>
+<li>Montrer que, pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">K=2</annotation></semantics></math>,
+l’entropie croisée multi-classes redonne la formule binaire.</li>
+<li>Quelle est la perte « naturelle » d’un modèle logit ? D’une
+régression par moindres carrés ?</li>
+</ol>
+<h4 id="bibliographie">8. Bibliographie</h4>
+<ul>
+<li>Goodfellow, I., Bengio, Y., Courville, A. (2016). <em>Deep
+Learning</em>. MIT Press, §5.5 (maximum de vraisemblance) et §6.2
+(fonctions de coût, unités de sortie).</li>
+<li>Bishop, C. M. (2006). <em>Pattern Recognition and Machine
+Learning</em>. Springer, §5.2.</li>
+</ul>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

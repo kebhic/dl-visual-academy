@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 11 — Propagation avant (forward propagation) : de l&#x27;entrée à la prédiction · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-C">Partie C</a> › Épisode 11</nav>
+<article class="fiche partie-z">
+<p class="surtitre">Épisode 11 · Partie C · 10 min 01 s</p>
+<h1>Propagation avant (forward propagation) : de l&#x27;entrée à la prédiction</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e11/affiche.jpg" data-hls="../../media/e11/index.m3u8" aria-label="Propagation avant (forward propagation) : de l&#x27;entrée à la prédiction">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e11/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e10/">← Épisode 10 · Paramètres du réseau : matrices de poids, vecteurs de biais et nombre de paramètres</a>
+<a class="suiv" href="../e12/">Épisode 12 · Exemple numérique complet : une propagation avant calculée de bout en bout →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:06</strong> Nous connaissons l’architecture du réseau,
+ses activations, et ses paramètres. Il reste à le faire
+fonctionner.</li>
+<li><strong>00:16</strong> On présente une observation x à gauche.
+Comment le réseau produit-il, à droite, sa prédiction y chapeau ?</li>
+<li><strong>00:26</strong> Ce calcul, mené de gauche à droite, couche
+après couche, s’appelle la propagation avant.</li>
+<li><strong>00:36</strong> Premier objectif : écrire l’algorithme de la
+propagation avant.</li>
+<li><strong>00:42</strong> Deuxième objectif : suivre les dimensions,
+pour une observation, puis pour un lot d’observations.</li>
+<li><strong>00:51</strong> Troisième objectif : savoir ce que l’on garde
+en mémoire, et ce que le calcul coûte.</li>
+<li><strong>01:01</strong> Ouvrons nos quatre espaces. Tout repose sur
+une brique que nous connaissons : la couche.</li>
+<li><strong>01:09</strong> Une couche reçoit les activations de la
+couche précédente, et fait deux choses, toujours dans le même
+ordre.</li>
+<li><strong>01:19</strong> Première étape : la transformation affine. On
+multiplie par la matrice des poids, on ajoute le biais. On obtient la
+pré-activation Z.</li>
+<li><strong>01:31</strong> Seconde étape : l’activation, appliquée à
+chaque composante de Z. On obtient les activations de la couche.</li>
+<li><strong>01:41</strong> Et ce qui sort d’une couche devient l’entrée
+de la suivante. C’est tout le mécanisme.</li>
+<li><strong>01:50</strong> Deux conventions de départ et d’arrivée :
+l’entrée x est notée A zéro ; et la dernière activation, A L, est la
+prédiction.</li>
+<li><strong>02:02</strong> Écrivons maintenant l’algorithme complet,
+ligne par ligne.</li>
+<li><strong>02:08</strong> On part de l’entrée.</li>
+<li><strong>02:12</strong> Puis, pour chaque couche, de la première à la
+dernière :</li>
+<li><strong>02:17</strong> on calcule la pré-activation ;</li>
+<li><strong>02:21</strong> puis l’activation.</li>
+<li><strong>02:25</strong> La dernière activation est la
+prédiction.</li>
+<li><strong>02:29</strong> Cinq lignes : c’est tout l’algorithme. On y
+reconnaît la composition de fonctions de l’épisode 8 :</li>
+<li><strong>02:38</strong> chaque tour de boucle applique une fonction
+de plus.</li>
+<li><strong>02:43</strong> Regardons-le se dérouler sur une chaîne de
+couches.</li>
+<li><strong>02:50</strong> Le signal entre. Il traverse la couche 1 :
+affine, puis activation.</li>
+<li><strong>02:57</strong> La couche 2 : affine, puis activation. Les
+mêmes deux lignes, avec d’autres paramètres.</li>
+<li><strong>03:05</strong> Et ainsi de suite, jusqu’à la couche L.</li>
+<li><strong>03:09</strong> La prédiction sort. Aucun retour en arrière :
+l’information ne circule que dans un sens.</li>
+<li><strong>03:18</strong> Une précision : la fonction d’activation
+porte l’indice l.</li>
+<li><strong>03:23</strong> Elle peut changer d’une couche à l’autre, et
+c’est le cas, en général, pour la couche de sortie.</li>
+<li><strong>03:33</strong> Faisons tourner l’algorithme sur un petit
+réseau : 2 entrées, 3 neurones cachés avec ReLU, 1 sortie sans
+activation.</li>
+<li><strong>03:44</strong> L’entrée : x égale 1, 2. Les poids et les
+biais sont ceux de l’épisode 6.</li>
+<li><strong>03:51</strong> Premier neurone : 1 fois 1, plus 1 fois 2,
+moins 2. Résultat : 1.</li>
+<li><strong>03:57</strong> Deuxième neurone : 1, moins 2, plus 0,5.
+Résultat : moins 0,5.</li>
+<li><strong>04:03</strong> Troisième neurone : moins 1, plus 1, plus
+1,5. Résultat : 1,5.</li>
+<li><strong>04:10</strong> Deuxième ligne de l’algorithme :
+l’activation. ReLU garde les valeurs positives, et remplace moins 0,5
+par zéro.</li>
+<li><strong>04:20</strong> On recommence pour la couche de sortie. Les
+poids valent 0,5 ; moins 1 ; 2 ; et le biais 0,1.</li>
+<li><strong>04:29</strong> 0,5 fois 1, plus moins 1 fois 0, plus 2 fois
+1,5, plus 0,1. La prédiction vaut 3,6.</li>
+<li><strong>04:37</strong> L’observation a traversé le réseau : deux
+produits matriciels, une activation, et la prédiction est là.</li>
+<li><strong>04:47</strong> Remarquez que rien, dans ce calcul, ne dit si
+3,6 est une bonne prédiction.</li>
+<li><strong>04:53</strong> La propagation avant calcule ; elle ne juge
+pas. Ce sera le rôle de la fonction de perte.</li>
+<li><strong>05:03</strong> Un bon réflexe, à chaque étape : vérifier les
+dimensions. Dessinons les tableaux de la première couche.</li>
+<li><strong>05:13</strong> La règle du produit, vue à l’épisode 5 : le
+nombre de colonnes de W doit égaler le nombre de lignes de A. Ici, 2 et
+2.</li>
+<li><strong>05:24</strong> Le résultat prend les dimensions extérieures
+: 3 lignes, 1 colonne. Une valeur par neurone.</li>
+<li><strong>05:32</strong> Même contrôle pour la couche de sortie : 1
+fois 3, par 3 fois 1. Le résultat est 1 fois 1 : un seul nombre.</li>
+<li><strong>05:42</strong> Et si l’on présente plusieurs observations à
+la fois ? Rangeons-en deux en colonnes, comme à l’épisode 7 : x, et x
+prime égale 3, 1.</li>
+<li><strong>05:55</strong> Les paramètres ne changent pas. Seule la
+seconde dimension change : chaque tableau gagne une colonne par
+observation.</li>
+<li><strong>06:06</strong> Le calcul donne, pour x prime : activations 2
+; 2,5 ; 0, puis une prédiction de moins 1,4. La sortie est un tableau 1
+fois 2.</li>
+<li><strong>06:17</strong> Une colonne par observation, de l’entrée
+jusqu’à la sortie. Le même algorithme traite un lot entier, sans une
+ligne de plus.</li>
+<li><strong>06:30</strong> Cet algorithme se traduit presque mot pour
+mot en code. Décrivons d’abord le réseau comme une liste de
+couches.</li>
+<li><strong>06:40</strong> En Python, avec NumPy : on part de x ; pour
+chaque couche, on calcule Z, puis A ; on renvoie le dernier A.</li>
+<li><strong>06:50</strong> En R, la même chose : le produit matriciel
+s’écrit pourcent-étoile-pourcent, et chaque couche est une liste
+contenant W, b et f.</li>
+<li><strong>07:02</strong> Appelons la fonction avec x égale 1, 2, et
+les paramètres de notre exemple. Elle renvoie 3,6 : la valeur calculée à
+la main.</li>
+<li><strong>07:14</strong> Pour un lot d’observations, il faut seulement
+veiller à ce que le biais s’ajoute bien à chaque colonne.</li>
+<li><strong>07:24</strong> Quelle que soit la profondeur du réseau, le
+code ne change pas : c’est la liste des couches qui s’allonge, pas la
+boucle.</li>
+<li><strong>07:36</strong> Deux questions pratiques pour finir. La
+première : que faut-il garder en mémoire pendant ce calcul ?</li>
+<li><strong>07:45</strong> Pour prédire, il suffirait de garder le
+résultat final. Mais pour apprendre, on aura besoin de tout le
+chemin.</li>
+<li><strong>07:56</strong> On conserve donc, pour chaque couche, la
+pré-activation Z et l’activation A. La rétropropagation, à l’épisode 15,
+les réutilisera une à une.</li>
+<li><strong>08:09</strong> Seconde question : combien coûte une
+propagation avant ? L’essentiel du travail, ce sont les multiplications
+: une par poids.</li>
+<li><strong>08:20</strong> Pour notre petit réseau : 6 poids, puis 3.
+Neuf multiplications.</li>
+<li><strong>08:27</strong> Pour le réseau C de l’épisode précédent :
+640, plus 4 096, plus 64. Soit 4 800 multiplications par
+observation.</li>
+<li><strong>08:37</strong> Et pour 200 observations : 960 000. Moins
+d’un million d’opérations : une fraction de seconde pour un
+ordinateur.</li>
+<li><strong>08:48</strong> À titre de comparaison, la régression
+linéaire à dix variables demande dix multiplications par
+observation.</li>
+<li><strong>08:58</strong> La propagation avant est donc bon marché :
+son coût croît comme le nombre de poids.</li>
+<li><strong>09:05</strong> Ce qui coûtera, c’est de la répéter des
+milliers de fois pendant l’apprentissage.</li>
+<li><strong>09:14</strong> Résumons. La propagation avant tient en cinq
+lignes.</li>
+<li><strong>09:21</strong> À chaque couche, les dimensions s’enchaînent
+; et un lot de n observations se traite d’un seul coup.</li>
+<li><strong>09:30</strong> On garde en mémoire les Z et les A de chaque
+couche, pour l’apprentissage.</li>
+<li><strong>09:38</strong> Et le coût est modeste : une multiplication
+par poids et par observation.</li>
+<li><strong>09:45</strong> L’algorithme est posé. Dans le prochain
+épisode, nous le déroulerons en entier, à la main, sur un exemple
+chiffré complet.</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3
+id="propagation-avant-forward-propagation-de-lentrée-à-la-prédiction">Propagation
+avant (forward propagation) : de l’entrée à la prédiction</h3>
+<p><strong>Durée</strong> : environ 10 min · <strong>Prérequis</strong>
+: épisodes 05, 07, 08, 09, 10 · <strong>Suite</strong> : épisode 12
+(exemple numérique complet)</p>
+<h4 id="objectifs">1. Objectifs</h4>
+<ol type="1">
+<li>Écrire l’algorithme de la propagation avant.</li>
+<li>Suivre les dimensions, pour une observation puis pour un lot.</li>
+<li>Savoir ce que l’on garde en mémoire et ce que le calcul coûte.</li>
+</ol>
+<h4 id="plan-du-film">2. Plan du film</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scène</th>
+<th>Contenu</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>Question, objectifs</td>
+<td>introduction</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>Une couche = affine puis activation ; organigramme construit bloc
+par bloc</td>
+<td>concept</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>L’algorithme en cinq lignes ; chaîne de couches parcourue par le
+signal</td>
+<td>démonstration</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>Réseau
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3,1)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=(1;2)</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">Z^{(1)}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">A^{(1)}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>3</mn><mo>,</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\hat y = 3{,}6</annotation></semantics></math></td>
+<td>calcul</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>Suivi des dimensions ; lot de deux observations</td>
+<td>démonstration + calcul</td>
+</tr>
+<tr class="even">
+<td>S5b</td>
+<td>La même boucle en Python (NumPy) et en R</td>
+<td>application</td>
+</tr>
+<tr class="odd">
+<td>S6</td>
+<td>Mémoire (cache) ; coût en multiplications</td>
+<td>concept + calcul</td>
+</tr>
+<tr class="even">
+<td>S7</td>
+<td>Synthèse, annonce de l’épisode 12, références</td>
+<td>synthèse</td>
+</tr>
+</tbody>
+</table>
+<h4 id="algorithme">3. Algorithme</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mi>x</mi><mo>;</mo><mspace width="2.0em"></mspace><mrow><mtext mathvariant="normal">pour </mtext><mspace width="0.333em"></mspace></mrow><mi>l</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>L</mi><mo>:</mo><mspace width="1.0em"></mspace><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>+</mo><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><msup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>;</mo><mspace width="2.0em"></mspace><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">A^{(0)} = x;\qquad \text{pour } l = 1,\dots,L:\quad Z^{(l)} = W^{(l)}A^{(l-1)} + b^{(l)},\quad A^{(l)} = f^{(l)}\big(Z^{(l)}\big);\qquad \hat y = A^{(L)}.</annotation></semantics></math>
+Dimensions :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mi>l</mi></msub><mo>×</mo><msub><mi>n</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>×</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mi>l</mi></msub><mo>×</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(n_l \times n_{l-1})\,(n_{l-1}\times n) \to (n_l \times n)</annotation></semantics></math>,
+avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+observations rangées en colonnes (convention de l’épisode 7).</p>
+<h4 id="exemple-numérique-vérifié-par-calculsverification_ep11.py">4.
+Exemple numérique (vérifié par
+<code>calculs/verification_ep11.py</code>)</h4>
+<p>Paramètres (épisode 6) :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn><mo>,</mo><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W^{(1)}=\begin{pmatrix}1&amp;1\\1&amp;-1\\-1&amp;0{,}5\end{pmatrix}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>2</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>5</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>1</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b^{(1)}=(-2;\,0{,}5;\,1{,}5)</annotation></semantics></math>,
+ReLU ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>5</mn><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mrow><mo>−</mo><mn>1</mn></mrow><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W^{(2)}=(0{,}5\ \ {-1}\ \ 2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b^{(2)}=0{,}1</annotation></semantics></math>,
+identité.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Entrée</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">Z^{(1)}</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">A^{(1)}</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat y</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=(1;2)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>1</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1;\,-0{,}5;\,1{,}5)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>1</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1;\,0;\,1{,}5)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">3{,}6</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>′</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>;</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x&#39;=(3;1)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>2</mn><mo>,</mo><mn>5</mn><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2;\,2{,}5;\,-1)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>2</mn><mo>,</mo><mn>5</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2;\,2{,}5;\,0)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">-1{,}4</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>Coût :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">6+3=9</annotation></semantics></math>
+multiplications pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3,1)</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>640</mn><mo>+</mo><mn>4</mn><mspace width="0.167em"></mspace><mn>096</mn><mo>+</mo><mn>64</mn><mo>=</mo><mn>4</mn><mspace width="0.167em"></mspace><mn>800</mn></mrow><annotation encoding="application/x-tex">640+4\,096+64=4\,800</annotation></semantics></math>
+par observation pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(10,64,64,1)</annotation></semantics></math>,
+soit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>960</mn><mspace width="0.167em"></mspace><mn>000</mn></mrow><annotation encoding="application/x-tex">960\,000</annotation></semantics></math>
+pour 200 observations.</p>
+<h4 id="code">5. Code</h4>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> avant(x, params):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> x</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> W, b, f <span class="kw">in</span> params:</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        Z <span class="op">=</span> W <span class="op">@</span> A <span class="op">+</span> b</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        A <span class="op">=</span> f(Z)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> A</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>relu <span class="op">=</span> <span class="kw">lambda</span> z: np.maximum(<span class="dv">0</span>, z)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>ident <span class="op">=</span> <span class="kw">lambda</span> z: z</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>W1 <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">1</span>], [<span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>], [<span class="op">-</span><span class="dv">1</span>, <span class="fl">0.5</span>]])<span class="op">;</span> b1 <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">2</span>, <span class="fl">0.5</span>, <span class="fl">1.5</span>])</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>W2 <span class="op">=</span> np.array([[<span class="fl">0.5</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">2</span>]])<span class="op">;</span>               b2 <span class="op">=</span> np.array([<span class="fl">0.1</span>])</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>avant(np.array([<span class="dv">1</span>, <span class="dv">2</span>]), [(W1, b1, relu), (W2, b2, ident)])   <span class="co"># array([3.6])</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>avant <span class="ot">&lt;-</span> <span class="cf">function</span>(x, params) {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  A <span class="ot">&lt;-</span> x</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (p <span class="cf">in</span> params) A <span class="ot">&lt;-</span> p<span class="sc">$</span><span class="fu">f</span>(p<span class="sc">$</span>W <span class="sc">%*%</span> A <span class="sc">+</span> p<span class="sc">$</span>b)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  A</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>relu  <span class="ot">&lt;-</span> <span class="cf">function</span>(z) <span class="fu">pmax</span>(z, <span class="dv">0</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>ident <span class="ot">&lt;-</span> <span class="cf">function</span>(z) z</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>params <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">W =</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="fl">0.5</span>), <span class="at">nrow =</span> <span class="dv">3</span>), <span class="at">b =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="fl">0.5</span>, <span class="fl">1.5</span>), <span class="at">f =</span> relu),</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">W =</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="fl">0.5</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">2</span>), <span class="at">nrow =</span> <span class="dv">1</span>),           <span class="at">b =</span> <span class="fl">0.1</span>,             <span class="at">f =</span> ident)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">avant</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), params)   <span class="co"># 3.6 attendu</span></span></code></pre></div>
+<p><strong>Statut du code</strong> : la version Python a été exécutée
+(elle figure dans le script de vérification). La version R n’a
+<strong>pas</strong> été exécutée dans l’environnement de production (R
+absent) : à tester sous RStudio. Pour un lot, <code>b</code> doit
+s’ajouter à chaque colonne : en NumPy, donner à <code>b</code> la forme
+<code>(n_l, 1)</code> ; en R, laisser <code>b</code> sous forme de
+vecteur (recyclage par colonnes).</p>
+<h4 id="statut-des-contenus">6. Statut des contenus</h4>
+<ul>
+<li><strong>Démonstration</strong> : règle des dimensions ; équivalence
+lot / observation par observation (vérifiée numériquement).</li>
+<li><strong>Calculs vérifiés</strong> : tous les nombres du tableau et
+du coût.</li>
+<li><strong>Ordre de grandeur non mesuré</strong> : « une fraction de
+seconde pour un ordinateur » n’est pas un résultat chronométré.</li>
+<li><strong>Simplification</strong> : le coût ne compte que les
+multiplications (additions et activations négligées).</li>
+</ul>
+<h4 id="questions-de-contrôle">7. Questions de contrôle</h4>
+<ol type="1">
+<li>Calculer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat y</annotation></semantics></math>
+pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>;</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=(0;0)</annotation></semantics></math>.
+(Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>2</mn><mo>;</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo>;</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Z^{(1)}=(-2;0{,}5;1{,}5)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>;</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo>;</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A^{(1)}=(0;0{,}5;1{,}5)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>2</mn><mo>,</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\hat y=2{,}6</annotation></semantics></math>)</li>
+<li>Quelles sont les dimensions de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">Z^{(2)}</annotation></semantics></math>
+pour l’architecture
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5,8,4,1)</annotation></semantics></math>
+et un lot de 32 observations ? (Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">4\times32</annotation></semantics></math>)</li>
+<li>Pourquoi conserve-t-on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">Z^{(l)}</annotation></semantics></math>
+et pas seulement
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">A^{(l)}</annotation></semantics></math>
+?</li>
+<li>Combien de multiplications pour une propagation avant dans
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5,8,4,1)</annotation></semantics></math>
+? (Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mo>+</mo><mn>32</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>76</mn></mrow><annotation encoding="application/x-tex">40+32+4=76</annotation></semantics></math>)</li>
+<li>Que devient l’algorithme si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L=1</annotation></semantics></math>
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">f^{(1)}</annotation></semantics></math>
+est l’identité ?</li>
+</ol>
+<h4 id="bibliographie">8. Bibliographie</h4>
+<ul>
+<li>Goodfellow, I., Bengio, Y., Courville, A. (2016). <em>Deep
+Learning</em>. MIT Press, chap. 6 (§6.5 pour le graphe de calcul).</li>
+<li>Bishop, C. M. (2006). <em>Pattern Recognition and Machine
+Learning</em>. Springer, §5.1.</li>
+</ul>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

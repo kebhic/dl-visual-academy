@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 3.6 — Rédiger et présenter · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 3 · Projet : prévoir l&#x27;inflation d&#x27;Alger</a> › Séance 3.6</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 3 · Séance 3.6 sur 7 · 23 min 00 s</p>
+<h1>Rédiger et présenter</h1>
+<p class='avertissement' role='note'><strong>Données réelles (ONS, Banque d&#x27;Algérie).</strong> Séance refaite sur la série longue. La prévision de 2026 n&#x27;utilise que l&#x27;indice des prix d&#x27;Alger de janvier 2002 à décembre 2025 (ONS, base 2001 = 100 ; classeurs de la Banque d&#x27;Algérie). Les prévisions ont été figées dans un fichier, puis comparées aux dix premiers mois de 2026. De janvier à septembre, l&#x27;indice vient du classeur de la Banque d&#x27;Algérie ; octobre est calculé à partir des taux publiés par l&#x27;ONS. La note de prévision est un modèle pédagogique : elle n&#x27;engage ni l&#x27;ONS ni la Banque d&#x27;Algérie.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m3-s06/affiche.jpg" data-hls="../../../media/m3-s06/index.m3u8" aria-label="Rédiger et présenter">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m3-s06/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M3_S06_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M3_S06_cours.pdf · 281 Ko</span></li>
+<li><a href='docs/DLVA_M3_S06_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M3_S06_exercices.pdf · 227 Ko</span></li>
+<li><a href='docs/DLVA_M3_S06_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M3_S06_tp.pdf · 427 Ko</span></li>
+<li><a href='docs/DLVA_M3_S06_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M3_S06_synthese.pdf · 184 Ko</span></li>
+<li><a href='docs/DLVA_M3_S06_note.pdf' download>Modèle de note de prévision</a> <span>DLVA_M3_S06_note.pdf · 275 Ko</span></li>
+<li><a href='docs/DLVA_M3_S06_diaporama.pdf' download>Modèle de diaporama pour l&#x27;exposé</a> <span>DLVA_M3_S06_diaporama.pdf · 166 Ko</span></li>
+<li><a href='docs/DLVA_M3_S06_grille.pdf' download>Grille d&#x27;évaluation du projet</a> <span>DLVA_M3_S06_grille.pdf · 141 Ko</span></li>
+<li><a href='docs/erreurs_test_pistes.csv' download>Données</a> <span>erreurs_test_pistes.csv · 2 Ko</span></li>
+<li><a href='docs/figer_2026.R' download>Programme R</a> <span>figer_2026.R · 2 Ko</span></li>
+<li><a href='docs/figer_2026.py' download>Programme Python</a> <span>figer_2026.py · 2 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2025.csv' download>Données</a> <span>ipc_alger_2002_2025.csv · 21 Ko</span></li>
+<li><a href='docs/ipc_alger_2026.csv' download>Données</a> <span>ipc_alger_2026.csv · 1 Ko</span></li>
+<li><a href='docs/ipc_groupes_2025_2026.csv' download>Données</a> <span>ipc_groupes_2025_2026.csv · 1 Ko</span></li>
+<li><a href='docs/previsions_figees_2026.csv' download>Données</a> <span>previsions_figees_2026.csv · 1 Ko</span></li>
+<li><a href='docs/tp_m3s04.R' download>Programme R</a> <span>tp_m3s04.R · 20 Ko</span></li>
+<li><a href='docs/tp_m3s04.py' download>Programme Python</a> <span>tp_m3s04.py · 17 Ko</span></li>
+<li><a href='docs/tp_m3s05.R' download>Programme R</a> <span>tp_m3s05.R · 16 Ko</span></li>
+<li><a href='docs/tp_m3s05.py' download>Programme Python</a> <span>tp_m3s05.py · 16 Ko</span></li>
+<li><a href='docs/tp_m3s06.R' download>Programme R</a> <span>tp_m3s06.R · 12 Ko</span></li>
+<li><a href='docs/tp_m3s06.py' download>Programme Python</a> <span>tp_m3s06.py · 12 Ko</span></li>
+<li><a href='docs/DLVA_M3_S06_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M3_S06_documents.zip · 2,4 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Séance 3.6, la dernière du projet. Le modèle
+est choisi. Il reste à prévoir, à dire l’incertitude, et à le
+communiquer.</li>
+<li><strong>00:18</strong> Plaçons-nous à la fin de l’année 2025. Nos
+données vont de janvier 2002 à décembre 2025 :</li>
+<li><strong>00:26</strong> vingt-quatre ans de prix de la ville d’Alger,
+d’après l’ONS et la Banque d’Algérie.</li>
+<li><strong>00:34</strong> Combien vaudra l’inflation en 2026 ?</li>
+<li><strong>00:38</strong> Aujourd’hui, les dix premiers mois de 2026
+sont connus. Nous les gardons dans une enveloppe :</li>
+<li><strong>00:46</strong> ils ne serviront ni à choisir, ni à estimer
+le modèle.</li>
+<li><strong>00:50</strong> Nous l’ouvrirons à la fin de la séance, une
+fois les prévisions figées dans un fichier.</li>
+<li><strong>01:01</strong> À la fin de cette séance, vous saurez : un,
+prévoir les douze mois suivants, avec des intervalles.</li>
+<li><strong>01:10</strong> Deux : vérifier que ces intervalles ont tenu
+dans le passé.</li>
+<li><strong>01:16</strong> Trois : passer à l’inflation annuelle, avec
+son incertitude.</li>
+<li><strong>01:22</strong> Quatre : rédiger une note de deux pages, et
+préparer un exposé de douze minutes.</li>
+<li><strong>01:30</strong> Cinq : figer ses prévisions, puis les
+comparer honnêtement à ce qui s’est passé.</li>
+<li><strong>01:38</strong> Commençons par la fin : à quoi doit
+ressembler la note ? Le lecteur d’une note est pressé.</li>
+<li><strong>01:46</strong> Il lit le début, il regarde le graphique, et
+souvent il s’arrête là.</li>
+<li><strong>01:53</strong> En haut, ce qu’il faut retenir, en trois
+phrases au plus : le chiffre, son incertitude, la raison
+principale.</li>
+<li><strong>02:03</strong> Ensuite, les chiffres clés et un
+graphique.</li>
+<li><strong>02:08</strong> Puis la méthode : quel modèle, et pourquoi
+lui plutôt qu’un autre.</li>
+<li><strong>02:14</strong> La vérification : les intervalles annoncés
+ont-ils tenu dans le passé ?</li>
+<li><strong>02:21</strong> Les limites : ce que le modèle ne sait pas
+faire.</li>
+<li><strong>02:26</strong> Enfin, comment reproduire chaque chiffre avec
+les programmes.</li>
+<li><strong>02:32</strong> Deux règles. Un chiffre sans intervalle n’est
+pas une prévision. Et tout chiffre de la note doit pouvoir être refait
+par les programmes.</li>
+<li><strong>02:44</strong> Construisons maintenant ces chiffres. D’abord
+à la main, sur un petit exemple.</li>
+<li><strong>02:53</strong> La prévision d’un mois, c’est une partie
+connue d’avance, c, qui contient la saison et le Ramadan,</li>
+<li><strong>03:01</strong> plus phi un fois l’inflation du mois d’avant,
+plus phi deux fois celle d’il y a deux mois.</li>
+<li><strong>03:10</strong> Prenons phi un égale 0,5, phi deux égale 0,2,
+et les deux dernières valeurs connues : 0,5, puis un.</li>
+<li><strong>03:19</strong> Premier mois : c vaut 0,2. Donc 0,2, plus 0,5
+fois 1, plus 0,2 fois 0,5 : soit 0,80.</li>
+<li><strong>03:27</strong> Deuxième mois, un mois de Ramadan : c vaut 2.
+On ne connaît pas encore l’inflation du premier mois, alors on prend sa
+prévision, 0,80.</li>
+<li><strong>03:39</strong> Deux, plus 0,5 fois 0,80, plus 0,2 fois 1 :
+soit 2,60.</li>
+<li><strong>03:45</strong> Troisième mois : c vaut moins 0,5. Moins 0,5,
+plus 0,5 fois 2,60, plus 0,2 fois 0,80 : soit 0,96.</li>
+<li><strong>03:54</strong> C’est la prévision itérée : chaque prévision
+sert d’entrée à la suivante. Et son erreur aussi.</li>
+<li><strong>04:04</strong> Point de niveau master : quelle est l’erreur
+à h mois ? Chaque mois apporte un choc, epsilon, que personne ne connaît
+d’avance.</li>
+<li><strong>04:16</strong> Au premier mois, l’erreur est le choc du
+mois. Au deuxième, c’est le nouveau choc, plus psi un fois
+l’ancien.</li>
+<li><strong>04:25</strong> Au troisième, psi deux fois le premier, et
+ainsi de suite. Psi un, c’est phi un :</li>
+<li><strong>04:32</strong> 0,5. Psi deux, c’est phi un fois psi un, plus
+phi deux : 0,45.</li>
+<li><strong>04:39</strong> Les chocs sont indépendants : leurs variances
+s’additionnent.</li>
+<li><strong>04:44</strong> L’écart-type de l’erreur est donc sigma, fois
+la racine de un plus psi un au carré, plus psi deux au carré, et ainsi
+de suite.</li>
+<li><strong>04:56</strong> Avec sigma égale 0,6. Mois un : 0,600.
+L’intervalle à 95 % est la prévision plus ou moins 1,96 fois cet
+écart-type : de moins 0,38 à 1,98.</li>
+<li><strong>05:09</strong> Mois deux : 0,6 fois la racine de 1,25, soit
+0,671.</li>
+<li><strong>05:14</strong> Mois trois : 0,6 fois la racine de 1,4525,
+soit 0,723.</li>
+<li><strong>05:20</strong> L’incertitude grandit, mais elle plafonne,
+ici à 0,784. La formule est dans le cours. Un modèle stationnaire oublie
+les chocs.</li>
+<li><strong>05:32</strong> Passons à la série réelle.</li>
+<li><strong>05:35</strong> On garde le modèle choisi, l’AR saisonnier
+avec Ramadan, et l’on réestime</li>
+<li><strong>05:41</strong> ses coefficients sur les deux cent
+quatre-vingt-huit mois, de 2002 à 2025.</li>
+<li><strong>05:48</strong> Rappel : douze effets de mois, l’inflation
+des deux mois précédents, la part de Ramadan du mois et du mois
+précédent.</li>
+<li><strong>06:00</strong> Avec les données de 2002 à 2020 : moins 0,049
+; moins 0,099 ; 0,889 ; moins 0,734.</li>
+<li><strong>06:08</strong> Avec toutes les données : les deux phi sont
+presque nuls, 0,036 et moins 0,103 ;</li>
+<li><strong>06:15</strong> l’effet du Ramadan, 1,033 le mois même, et
+moins 0,762 le mois suivant ; sigma vaut 0,744.</li>
+<li><strong>06:24</strong> Le Ramadan ajoute environ un point pendant le
+mois, et en retire les trois quarts le mois suivant :</li>
+<li><strong>06:33</strong> les prix montent, puis reviennent
+presque.</li>
+<li><strong>06:38</strong> On itère, comme à la main, douze fois. La
+saison et le calendrier du Ramadan sont connus d’avance.</li>
+<li><strong>06:47</strong> En 2026, le Ramadan est à cheval : 39 % du
+mois de février, 61 % du mois de mars.</li>
+<li><strong>06:55</strong> Les prévisions : 0,33 en janvier ; 0,73 en
+février ; 1,43 en mars ; moins 0,24 en avril ; 0,97 en août et 0,68 en
+septembre.</li>
+<li><strong>07:07</strong> En mars, deux effets se mêlent : 1,033 fois
+0,613, moins 0,762 fois 0,393.</li>
+<li><strong>07:13</strong> Le Ramadan ajoute seulement 0,33 point. En
+avril, il retire 0,47 point.</li>
+<li><strong>07:21</strong> On rassemble la prévision et ses intervalles
+dans un graphique en éventail.</li>
+<li><strong>07:29</strong> En bleu, l’inflation mensuelle observée en
+2024 et 2025.</li>
+<li><strong>07:34</strong> En rouge, la prévision de 2026.</li>
+<li><strong>07:38</strong> Bande foncée : l’intervalle à 80 %. Bande
+claire : l’intervalle à 95 %. Leur largeur est presque constante :</li>
+<li><strong>07:47</strong> le modèle a peu de mémoire, et l’écart-type
+passe de 0,744 à 0,748, puis s’arrête là.</li>
+<li><strong>07:56</strong> Pour mars 2026 : 1,43 %, avec un intervalle à
+95 % de moins 0,04 à 2,90.</li>
+<li><strong>08:02</strong> On annonce une chance sur vingt d’en sortir.
+Encore faut-il le vérifier.</li>
+<li><strong>08:10</strong> Les intervalles ont-ils tenu dans le passé ?
+Reprenons les soixante mois du test, avec le modèle réestimé chaque
+janvier.</li>
+<li><strong>08:21</strong> En orangé, les limites à 95 % ; en violet,
+les limites à 80 %.</li>
+<li><strong>08:28</strong> Et les soixante erreurs à un mois. Trois
+sortent des limites à 95 % :</li>
+<li><strong>08:34</strong> on en attendait trois. Treize sortent des
+limites à 80 % : on en attendait douze.</li>
+<li><strong>08:41</strong> Le test de Kupiec compare ces nombres à ce
+qu’on attend. Probabilités critiques :</li>
+<li><strong>08:49</strong> un, et 0,749. Il ne rejette pas : la
+couverture est presque exacte.</li>
+<li><strong>08:54</strong> Une réserve, tout de même. Ce test compte les
+mois un par un. Il ne dit rien des erreurs qui vont toutes dans le même
+sens. Retenez-la.</li>
+<li><strong>09:08</strong> Le lecteur attend un chiffre annuel. Il en
+existe deux.</li>
+<li><strong>09:14</strong> On reconstruit l’indice des prix. La moyenne
+annuelle compare les douze indices de 2026 à ceux de 2025.</li>
+<li><strong>09:23</strong> Le glissement compare seulement les deux mois
+de décembre.</li>
+<li><strong>09:28</strong> Autour de 9 % en 2022 et 2023, l’inflation
+moyenne est descendue à 4,0 % en 2024, puis à 1,4 % en 2025.</li>
+<li><strong>09:40</strong> Pour 2026, la prévision donne 3,8 % en
+moyenne annuelle.</li>
+<li><strong>09:45</strong> Et 4,4 % en glissement, après 1,7 % en 2025.
+Deux chiffres différents : il faut toujours dire lequel on donne.</li>
+<li><strong>09:57</strong> Et l’incertitude de ce chiffre annuel ? On
+simule l’année 2026 un grand nombre de fois.</li>
+<li><strong>10:04</strong> Chaque mois, on ajoute à la prévision une
+erreur tirée au hasard parmi les 285 erreurs passées du modèle. C’est le
+bootstrap des résidus.</li>
+<li><strong>10:17</strong> Voici vingt des 999 trajectoires, autour de
+la prévision, en rouge.</li>
+<li><strong>10:23</strong> Pour chaque trajectoire, on calcule la
+moyenne annuelle. Voici leur histogramme.</li>
+<li><strong>10:31</strong> On trie les 999 valeurs. Rangs cent et neuf
+cents : l’intervalle à 80 %, de 1,9 à 5,7 %.</li>
+<li><strong>10:39</strong> Rangs vingt-cinq et neuf cent soixante-quinze
+: l’intervalle à 95 %, de 1,1 à 6,7 %.</li>
+<li><strong>10:47</strong> Voilà le message de la note : 3,8 % en
+moyenne en 2026, entre 1,9 et 5,7 % avec quatre chances sur cinq.</li>
+<li><strong>10:58</strong> Avant d’ouvrir l’enveloppe, une précaution.
+Trois pistes des séances précédentes attendent aussi leur jugement.</li>
+<li><strong>11:08</strong> La référence : une erreur de 0,787 au test,
+de 2021 à 2025.</li>
+<li><strong>11:14</strong> Le réseau à douze cases, qui faisait moins
+bien au test : 0,885.</li>
+<li><strong>11:21</strong> La correction de niveau, qui gagnait 3 % :
+0,760.</li>
+<li><strong>11:26</strong> L’hybride, qui gagnait 1 % : 0,777.</li>
+<li><strong>11:29</strong> Combien de mois faudrait-il pour confirmer un
+tel gain ? Prenons la correction de niveau.</li>
+<li><strong>11:37</strong> Son gain moyen en erreur quadratique vaut
+0,0416, avec un écart-type de 0,253.</li>
+<li><strong>11:44</strong> Pour que t atteigne deux, il faut n égale
+deux fois 0,253, divisé par 0,0416, le tout au carré : cent
+quarante-huit mois.</li>
+<li><strong>11:55</strong> Plus de douze ans. Et quarante ans pour
+l’hybride.</li>
+<li><strong>12:00</strong> Dix mois de 2026 peuvent donner un signe, pas
+une preuve. Il faut l’écrire avant de regarder.</li>
+<li><strong>12:09</strong> Nous réestimons donc les quatre modèles avec
+les données allant jusqu’à</li>
+<li><strong>12:15</strong> décembre 2025, et nous écrivons leurs douze
+prévisions dans un fichier.</li>
+<li><strong>12:22</strong> Le fichier est daté.</li>
+<li><strong>12:24</strong> On calcule aussi son empreinte :</li>
+<li><strong>12:27</strong> une suite de caractères qui changerait
+entièrement si l’on modifiait un seul chiffre. Chacun peut la
+vérifier.</li>
+<li><strong>12:37</strong> Une précision honnête. Janvier et février
+2026 étaient déjà dans les fichiers de la Banque d’Algérie.</li>
+<li><strong>12:46</strong> Nous les avons gardés à part. Les huit mois
+suivants, eux, ont été cherchés après.</li>
+<li><strong>12:55</strong> Nous avons tous les chiffres. Voici la note
+qui les rassemble, en deux pages.</li>
+<li><strong>13:03</strong> En haut, le message : 3,8 % en 2026, entre
+1,9 et 5,7 % ; le profil du calendrier ; un modèle simple.</li>
+<li><strong>13:12</strong> Puis les chiffres clés et l’éventail.</li>
+<li><strong>13:16</strong> En deuxième page, pourquoi ce modèle : le
+tableau des erreurs, réseaux compris. Le plus simple est devant, aux
+trois horizons.</li>
+<li><strong>13:28</strong> La vérification des intervalles.</li>
+<li><strong>13:32</strong> Les limites : si l’inflation change de
+niveau, le modèle se trompe tous les mois, et les intervalles annuels
+sont trop étroits.</li>
+<li><strong>13:43</strong> Retenez cette phrase.</li>
+<li><strong>13:46</strong> Et comment tout refaire.</li>
+<li><strong>13:49</strong> La note est finie. À partir de maintenant, on
+n’y touche plus. Nous pouvons ouvrir l’enveloppe.</li>
+<li><strong>13:59</strong> Voici la prévision, telle que nous l’avons
+laissée.</li>
+<li><strong>14:04</strong> Et voici, mois après mois, l’inflation
+observée de janvier à octobre 2026, d’après la Banque d’Algérie.</li>
+<li><strong>14:13</strong> Octobre est calculé à partir des taux publiés
+par l’ONS.</li>
+<li><strong>14:19</strong> Janvier : 1,35 % observé, 0,33 prévu. Hors de
+la bande à 80 %. Février : dans la bande.</li>
+<li><strong>14:27</strong> Et mars. 3,51 % en un mois. Nous avions prévu
+1,43.</li>
+<li><strong>14:31</strong> Une partie de la hausse vient du Ramadan, et
+le modèle l’attendait. Le reste, non : l’écart vaut 2,8
+écarts-types.</li>
+<li><strong>14:42</strong> Avril, mai : au-dessus de la prévision, mais
+dans la bande. Juin et juillet : au-dessous. Puis août, septembre et
+octobre : tout près.</li>
+<li><strong>14:55</strong> Au total, un mois sur dix sort de la bande à
+95 %, deux de la bande à 80 %.</li>
+<li><strong>15:01</strong> C’est ce qu’on attendait. Mois par mois, les
+intervalles ont tenu.</li>
+<li><strong>15:09</strong> Et tous les mois ensemble ? Prenons les 999
+trajectoires simulées, et la hausse moyenne des dix premiers mois.</li>
+<li><strong>15:19</strong> Nous avions prévu 3,7 %. L’observé : 6,6
+%.</li>
+<li><strong>15:24</strong> Hors de l’intervalle à 95 %, de peu.
+Seulement 1,3 % des trajectoires simulées sont plus hautes.</li>
+<li><strong>15:33</strong> Comment les mois peuvent-ils être justes, et
+l’ensemble faux ? Parce que janvier, mars, avril et mai se trompent dans
+le même sens.</li>
+<li><strong>15:44</strong> L’indice additionne ces erreurs. L’inflation
+mensuelle moyenne est passée de 0,15 % en 2025 à 0,75 % en 2026 : le
+niveau a encore changé.</li>
+<li><strong>15:57</strong> C’est la leçon de la séance 3.5, qui revient.
+Le modèle connaît le calendrier.</li>
+<li><strong>16:04</strong> Il ne sait pas quand le niveau change. Et ce
+bilan s’écrit dans un addendum daté, sans retoucher la note.</li>
+<li><strong>16:15</strong> D’où vient cette hausse ? L’indice des prix
+est une moyenne pondérée de huit groupes. On peut donc mesurer la
+contribution de chacun.</li>
+<li><strong>16:27</strong> La contribution d’un groupe, c’est son poids,
+fois la hausse de son indice, divisé par l’indice d’ensemble de
+départ.</li>
+<li><strong>16:38</strong> Calculons à la main, entre février et mars
+2026. L’alimentation pèse 43 % de l’indice.</li>
+<li><strong>16:46</strong> Son indice passe de 304,42 à 318,81.
+Contribution : 2,11 points.</li>
+<li><strong>16:52</strong> Le groupe divers pèse moins de 9 %. Mais son
+indice bondit de 583,98 à 630,87. Contribution : 1,38 point.</li>
+<li><strong>17:02</strong> En mars, les deux groupes font 3,49 points
+sur 3,51.</li>
+<li><strong>17:07</strong> De décembre à septembre, 7,14 points sur
+7,55. Les six autres groupes, la moitié du panier, ajoutent seulement
+0,41 point.</li>
+<li><strong>17:19</strong> Le changement de niveau n’est donc pas
+général. Il vient de deux groupes sur huit. C’est une piste pour la
+suite :</li>
+<li><strong>17:29</strong> prévoir les groupes séparément. Le classeur,
+lui, ne dit pas quels produits, dans le groupe divers, ont
+augmenté.</li>
+<li><strong>17:41</strong> Et les trois pistes ? Ouvrons le fichier
+figé, et calculons l’erreur de chacune sur les dix mois.</li>
+<li><strong>17:50</strong> La référence : 0,829.</li>
+<li><strong>17:54</strong> L’hybride : 0,847.</li>
+<li><strong>17:57</strong> La correction de niveau : 0,886.</li>
+<li><strong>18:01</strong> Le réseau à douze cases : 1,094.</li>
+<li><strong>18:05</strong> Et deux repères : la constante, 1,156 ;</li>
+<li><strong>18:09</strong> et le naïf saisonnier, 1,373.</li>
+<li><strong>18:13</strong> Aucune des trois ne bat la référence.</li>
+<li><strong>18:17</strong> Regardons la correction de niveau. En 2025,
+le modèle prévoyait trop haut, de 0,258 point par mois.</li>
+<li><strong>18:25</strong> La correction a donc retiré la moitié, 0,129
+point, à chaque mois de 2026.</li>
+<li><strong>18:32</strong> Or le niveau est remonté : elle s’est trompée
+de sens. Elle suppose que l’erreur d’hier dure. Cette fois, elle s’est
+retournée.</li>
+<li><strong>18:44</strong> Au test, ces pistes semblaient gagner un peu.
+Nous avions choisi de ne pas les adopter.</li>
+<li><strong>18:51</strong> Dix mois ne prouvent pas qu’elles sont
+mauvaises. Mais ils montrent ce que vaut un petit gain, vu une seule
+fois.</li>
+<li><strong>19:03</strong> L’exposé n’est pas la note lue à voix
+haute.</li>
+<li><strong>19:08</strong> Première règle : un message par diapositive.
+Et le message principal dès la deuxième.</li>
+<li><strong>19:16</strong> Deuxième : des phrases courtes, faciles à
+dire.</li>
+<li><strong>19:21</strong> Troisième : chaque terme technique est suivi
+de son sens en mots simples.</li>
+<li><strong>19:27</strong> Par exemple : intervalle de prévision, entre
+parenthèses, la bande d’incertitude.</li>
+<li><strong>19:35</strong> Quatrième : douze minutes au plus, soit une
+douzaine de diapositives. Le diaporama de la séance suit ces règles ; il
+sert de modèle.</li>
+<li><strong>19:48</strong> Voici la grille qui évaluera votre projet,
+sur vingt points.</li>
+<li><strong>19:54</strong> Un : la question et les données, deux
+points.</li>
+<li><strong>19:59</strong> Deux : les références, trois points.</li>
+<li><strong>20:03</strong> Trois : les réseaux, sur le même découpage,
+avec arrêt précoce et cinq graines, trois points.</li>
+<li><strong>20:12</strong> Quatre : l’évaluation, quatre points.</li>
+<li><strong>20:16</strong> Cinq : le diagnostic des erreurs, deux
+points.</li>
+<li><strong>20:21</strong> Six : la prévision et ses intervalles
+vérifiés, trois points.</li>
+<li><strong>20:27</strong> Sept : la note, l’exposé et les programmes,
+trois points.</li>
+<li><strong>20:34</strong> Et trois règles éliminatoires : présenter des
+données simulées comme réelles ;</li>
+<li><strong>20:41</strong> remettre des résultats que les programmes ne
+refont pas ; inventer une référence. Dans ces trois cas, le projet
+reçoit zéro.</li>
+<li><strong>20:53</strong> Faisons le bilan du projet.</li>
+<li><strong>20:57</strong> Séance 3.1 : une question, et vingt-quatre
+ans de prix.</li>
+<li><strong>21:03</strong> Séance 3.2 : une référence honnête, avec la
+saison et le Ramadan.</li>
+<li><strong>21:09</strong> Séance 3.3 : des réseaux, qui ne la battent
+pas.</li>
+<li><strong>21:14</strong> Séance 3.4 : la référence, réestimée chaque
+janvier, garde la plus petite erreur : 0,787.</li>
+<li><strong>21:23</strong> Séance 3.5 : dans ses erreurs, il ne reste
+qu’un niveau, que rien n’annonce.</li>
+<li><strong>21:30</strong> Séance 3.6 : une prévision, ses intervalles,
+et son verdict, sur dix mois jamais utilisés.</li>
+<li><strong>21:40</strong> À vous. a : une prévision de 0,40 et un
+écart-type de 0,30. Quel intervalle à 95 % ?</li>
+<li><strong>21:48</strong> b : douze intervalles à 80 %. Combien de
+sorties attend-on ?</li>
+<li><strong>21:53</strong> c : l’indice vaut cent en décembre, puis
+l’inflation est de un pour cent en janvier et deux pour cent en
+février.</li>
+<li><strong>22:03</strong> Que vaut l’indice en février ?</li>
+<li><strong>22:06</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>22:11</strong> a : 0,40 plus ou moins 1,96 fois 0,30 : de
+moins 0,19 à 0,99. b : 20 % de douze, soit 2,4. c : cent fois 1,01 fois
+1,02 : 103,02.</li>
+<li><strong>22:25</strong> Chaque mois, l’ONS publie un nouveau
+chiffre.</li>
+<li><strong>22:29</strong> Ajoutez une ligne au fichier, relancez le
+programme : le verdict se met à jour.</li>
+<li><strong>22:37</strong> Et il reste une question ouverte, la plus
+intéressante : qu’est-ce qui annonce un changement de niveau ?</li>
+<li><strong>22:46</strong> Le taux de change, les prix agricoles, la
+monnaie ? À vous de jouer.</li>
+<li><strong>22:53</strong> Les références sont dans le chapitre de
+cours.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

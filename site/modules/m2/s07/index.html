@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 2.7 — Évaluer une prévision · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 2 · Séquences et attention</a> › Séance 2.7</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 2 · Séance 2.7 sur 8 · 22 min 48 s</p>
+<h1>Évaluer une prévision</h1>
+<p class='avertissement' role='note'><strong>Données simulées.</strong> La série ar1 de la séance 2.1 et les séries linéaires ou à seuil sont produites par un programme (générateur de Park et Miller). Les comparaisons sur 20 séries simulées montrent des tendances, pas des lois générales. Le TP utilise PyTorch en Python ; en R, le petit réseau, son gradient et Adam sont écrits à la main et donnent les mêmes sorties. Aucun résultat ne décrit une économie réelle.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m2-s07/affiche.jpg" data-hls="../../../media/m2-s07/index.m3u8" aria-label="Évaluer une prévision">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m2-s07/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M2_S07_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M2_S07_cours.pdf · 424 Ko</span></li>
+<li><a href='docs/DLVA_M2_S07_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M2_S07_exercices.pdf · 236 Ko</span></li>
+<li><a href='docs/DLVA_M2_S07_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M2_S07_tp.pdf · 381 Ko</span></li>
+<li><a href='docs/DLVA_M2_S07_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M2_S07_synthese.pdf · 213 Ko</span></li>
+<li><a href='docs/tp_m2s07.R' download>Programme R</a> <span>tp_m2s07.R · 10 Ko</span></li>
+<li><a href='docs/tp_m2s07.py' download>Programme Python</a> <span>tp_m2s07.py · 10 Ko</span></li>
+<li><a href='docs/DLVA_M2_S07_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M2_S07_documents.zip · 1,3 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Séance 2.7. Depuis la séance 2.1, nous
+comparons des modèles sur un seul découpage :</li>
+<li><strong>00:14</strong> cinquante mois de test, une seule fois. Une
+différence de quelques centièmes peut alors venir du hasard.</li>
+<li><strong>00:24</strong> Question : comment savoir si un modèle
+prévoit vraiment mieux qu’un autre ?</li>
+<li><strong>00:31</strong> Trois exigences : prévoir sans jamais
+connaître le futur, à plusieurs horizons, et tester l’écart entre deux
+modèles plutôt que de le lire.</li>
+<li><strong>00:46</strong> À la fin de cette séance, vous saurez : un,
+organiser une validation glissante, à origine mobile.</li>
+<li><strong>00:55</strong> Deux : calculer la RMSE, la MAE et la MASE,
+et comparer à la prévision naïve.</li>
+<li><strong>01:03</strong> Trois : lire l’erreur à plusieurs horizons,
+en la comparant à sa valeur théorique.</li>
+<li><strong>01:10</strong> Quatre : montrer ce que la validation
+aléatoire mesure à tort sur une série.</li>
+<li><strong>01:18</strong> Cinq : tester un écart d’erreur par le test
+de Diebold et Mariano, puis l’appliquer à un AR et à un petit
+réseau.</li>
+<li><strong>01:30</strong> D’abord l’origine mobile : prévoir comme en
+vrai.</li>
+<li><strong>01:35</strong> Ensuite les mesures d’erreur, et leur
+évolution avec l’horizon.</li>
+<li><strong>01:41</strong> Puis le piège de la validation
+aléatoire.</li>
+<li><strong>01:46</strong> Ensuite le test de Diebold et Mariano.</li>
+<li><strong>01:50</strong> Enfin, l’AR contre un petit réseau, sur des
+séries courtes et longues, linéaires et non linéaires.</li>
+<li><strong>02:00</strong> Le principe : prévoir comme on le ferait en
+vrai. À chaque date d’origine tau, on ne connaît que les valeurs jusqu’à
+tau. Rien d’autre.</li>
+<li><strong>02:13</strong> La notation : y chapeau tau plus h sachant
+tau est la prévision de la valeur à la date tau plus h, faite à
+l’origine tau.</li>
+<li><strong>02:23</strong> L’erreur est la valeur réalisée moins cette
+prévision.</li>
+<li><strong>02:28</strong> Puis on avance l’origine d’une date : on
+réestime le modèle, on prévoit, on recommence.</li>
+<li><strong>02:37</strong> En image : chaque ligne est une origine. En
+bleu, les données d’estimation, qui s’allongent ;</li>
+<li><strong>02:45</strong> en orange, la date prévue ; en gris, le
+futur, jamais utilisé. On dit aussi validation à origine mobile.</li>
+<li><strong>02:55</strong> Jusqu’ici, nous avions un seul découpage :
+cinquante dates de test et un modèle estimé une fois.</li>
+<li><strong>03:03</strong> Avec l’origine mobile, sur la série a r 1 de
+la séance 2.1, on obtient cent prévisions, chacune faite avec tout le
+passé disponible.</li>
+<li><strong>03:15</strong> C’est la recommandation classique de Tashman,
+en 2000.</li>
+<li><strong>03:21</strong> Calculons à la main, sur les huit premières
+valeurs de la série a r 1, simulée à la séance 2.1.</li>
+<li><strong>03:30</strong> Quatre origines, de quatre à sept, et un
+horizon d’une date.</li>
+<li><strong>03:36</strong> Les huit valeurs sont à l’écran. Deux
+prévisions simples. Le naïf :</li>
+<li><strong>03:42</strong> demain égale aujourd’hui. La moyenne : demain
+égale la moyenne de tout le passé connu.</li>
+<li><strong>03:51</strong> Le tableau des prévisions. À l’origine
+quatre, le naïf prévoit 1,0748, la dernière valeur connue.</li>
+<li><strong>03:59</strong> La moyenne des quatre premières valeurs donne
+moins 0,0608.</li>
+<li><strong>04:04</strong> La valeur réalisée à la date cinq est 0,7196.
+Et ainsi de suite jusqu’à l’origine sept.</li>
+<li><strong>04:13</strong> Les erreurs, réalisé moins prévu. Pour le
+naïf : moins 0,3552, puis 0,7350, 0,2494 et 0,2831.</li>
+<li><strong>04:21</strong> Pour la moyenne : 0,7804, 1,3593, 1,3822 et
+1,4678. La série monte, et la moyenne reste toujours en retard.</li>
+<li><strong>04:32</strong> Il faut maintenant résumer ces erreurs par un
+nombre. Trois mesures : la RMSE, la MAE, et la MASE, proposée par
+Hyndman et Koehler en 2006.</li>
+<li><strong>04:45</strong> La RMSE est la racine de la moyenne des
+carrés : elle pénalise fort les grosses erreurs. La MAE est la moyenne
+des valeurs absolues.</li>
+<li><strong>04:56</strong> Pour la MASE, on divise la MAE par q,
+l’erreur moyenne du naïf à l’intérieur de l’échantillon
+d’estimation.</li>
+<li><strong>05:08</strong> Sur l’exemple. RMSE : 0,4496 pour le naïf,
+1,2769 pour la moyenne. MAE : 0,4057 et 1,2474. L’échelle q :</li>
+<li><strong>05:17</strong> la moyenne des trois premières variations
+absolues, 1,0243. D’où les MASE : 0,3960 pour le naïf, 1,2178 pour la
+moyenne.</li>
+<li><strong>05:28</strong> Comment lire la MASE ? En dessous de un, la
+prévision fait mieux, hors échantillon, que le naïf dans
+l’échantillon.</li>
+<li><strong>05:38</strong> Au-dessus de un, moins bien.</li>
+<li><strong>05:41</strong> Elle n’a pas d’unité : on peut comparer
+l’inflation et la production, par exemple.</li>
+<li><strong>05:48</strong> Mais quatre erreurs ne prouvent rien : il en
+faut beaucoup plus.</li>
+<li><strong>05:55</strong> Prévoir plus loin. Pour prévoir à h pas, on
+itère le modèle : chaque prévision devient l’entrée de la suivante.</li>
+<li><strong>06:06</strong> Pour un AR un, de coefficient phi, la
+prévision itérée vaut phi puissance h fois y tau.</li>
+<li><strong>06:13</strong> L’erreur est la somme des h chocs à venir,
+pondérés par les puissances de phi.</li>
+<li><strong>06:20</strong> Son carré moyen vaut un, plus phi carré, et
+ainsi de suite :</li>
+<li><strong>06:25</strong> une suite géométrique, qui tend vers un sur
+un moins phi carré, la variance de la série.</li>
+<li><strong>06:35</strong> Avec phi égal 0,7. À un pas, l’AR a une
+erreur de un, le naïf 1,085, la moyenne 1,400. À trois pas :</li>
+<li><strong>06:43</strong> 1,315 pour l’AR, 1,605 pour le naïf. À douze
+pas, l’AR vaut 1,400 : exactement la moyenne. Le naïf, lui, monte à
+1,967.</li>
+<li><strong>06:54</strong> Plus l’horizon est long, plus la prévision de
+l’AR revient vers la moyenne : phi puissance douze vaut environ
+0,014.</li>
+<li><strong>07:05</strong> Le naïf, lui, empire, car il ignore que la
+série revient vers sa moyenne.</li>
+<li><strong>07:11</strong> Leçon : un modèle s’évalue à chaque horizon
+utile, pas seulement à un pas.</li>
+<li><strong>07:19</strong> Vérifions sur la série simulée a r 1.
+Origines deux cents à deux cent quatre-vingt-dix-neuf.</li>
+<li><strong>07:27</strong> À chaque origine, l’AR un est réestimé par
+moindres carrés ; son coefficient passe de 0,763 à la première origine à
+0,755 à la dernière.</li>
+<li><strong>07:40</strong> En vert, l’AR ; en orange, le naïf ; en bleu,
+la moyenne du passé. Les traits jaunes sont les valeurs théoriques de la
+scène précédente.</li>
+<li><strong>07:53</strong> À un pas, l’AR fait 1,005, contre 1,075 pour
+le naïf : très proche de la théorie.</li>
+<li><strong>08:00</strong> À douze pas, l’AR, 1,524, et la moyenne,
+1,515, font jeu égal ; le naïf monte à 2,216.</li>
+<li><strong>08:07</strong> Les valeurs observées dépassent un peu la
+théorie à douze pas :</li>
+<li><strong>08:13</strong> quatre-vingt-neuf erreurs qui se chevauchent,
+et un coefficient estimé, pas connu.</li>
+<li><strong>08:22</strong> Point de niveau master. Au module 1, la
+validation croisée tirait les données de test au hasard.</li>
+<li><strong>08:30</strong> Sur une série, l’échantillon d’estimation
+contient alors des dates postérieures aux dates testées.</li>
+<li><strong>08:40</strong> Prenons un modèle simple qui apprend y en
+fonction de la date : la moyenne des deux dates connues les plus
+proches.</li>
+<li><strong>08:50</strong> En validation aléatoire, ce sont souvent la
+veille et le lendemain.</li>
+<li><strong>08:55</strong> En validation glissante, ce sont forcément
+les deux dates précédentes.</li>
+<li><strong>09:02</strong> Pour un AR un, la covariance à k pas vaut phi
+puissance k fois gamma zéro.</li>
+<li><strong>09:11</strong> Calculons l’erreur quadratique moyenne dans
+les deux cas, en développant la variance d’une différence.</li>
+<li><strong>09:19</strong> En aléatoire : gamma zéro fois un et demi,
+plus un demi phi carré, moins deux phi.</li>
+<li><strong>09:27</strong> En glissant : gamma zéro fois un et demi,
+moins un demi phi, moins phi carré.</li>
+<li><strong>09:33</strong> L’écart vaut moins un et demi gamma zéro phi,
+fois un moins phi : il est négatif dès que la série est
+autocorrélée.</li>
+<li><strong>09:44</strong> Avec phi égal 0,7 : une RMSE de 0,8225 en
+aléatoire, contre 1,1376 en glissant.</li>
+<li><strong>09:51</strong> La validation aléatoire mesure une
+interpolation, pas une prévision :</li>
+<li><strong>09:57</strong> elle est trop optimiste. Et si phi vaut zéro,
+l’écart disparaît : c’est bien l’autocorrélation qui trompe.</li>
+<li><strong>10:08</strong> Vérifions sur a r 1, avec deux modèles.
+Validation aléatoire en cinq blocs, contre validation glissante.</li>
+<li><strong>10:18</strong> Le modèle des dates voisines : 0,880 en
+aléatoire, 1,128 en glissant. La théorie disait 0,8225 et 1,1376.</li>
+<li><strong>10:27</strong> L’aléatoire est un peu au-dessus de 0,8225,
+parce que seules 65 % des dates de test ont leurs deux voisins dans
+l’estimation.</li>
+<li><strong>10:40</strong> Second modèle : l’AR un, estimé sur des
+fenêtres passées. 0,994 en aléatoire, 1,005 en glissant :</li>
+<li><strong>10:49</strong> presque égal. Bergmeir, Hyndman et Koo l’ont
+montré en 2018 :</li>
+<li><strong>10:54</strong> pour un modèle autorégressif bien spécifié,
+dont les erreurs ne sont pas corrélées, la validation aléatoire reste
+valable.</li>
+<li><strong>11:06</strong> Le risque vient donc d’un modèle qui peut
+s’appuyer sur des dates voisines :</li>
+<li><strong>11:12</strong> la date comme variable, un lissage, ou des
+erreurs encore autocorrélées.</li>
+<li><strong>11:19</strong> Pour un réseau, on ne le sait pas d’avance.
+Règle pratique : en cas de doute, on glisse.</li>
+<li><strong>11:28</strong> Point de niveau doctorat. Deux modèles ont
+des RMSE différentes.</li>
+<li><strong>11:34</strong> Cet écart est-il significatif, ou dû au
+hasard des dates testées ? Diebold et Mariano ont proposé un test en
+1995.</li>
+<li><strong>11:44</strong> On forme, date par date, l’écart des pertes :
+d t, le carré de l’erreur du modèle un moins celui du modèle deux.</li>
+<li><strong>11:54</strong> Sous l’hypothèse nulle, son espérance est
+nulle. On divise la moyenne d barre par son écart-type estimé.</li>
+<li><strong>12:03</strong> La variance V chapeau comprend les
+autocovariances jusqu’à l’ordre h moins un.</li>
+<li><strong>12:10</strong> Harvey, Leybourne et Newbold ont proposé en
+1997 une correction pour petits échantillons, à comparer à une loi de
+Student.</li>
+<li><strong>12:22</strong> Pourquoi ces autocovariances ? À trois pas,
+l’erreur de l’origine tau contient les chocs tau plus un à tau plus
+trois ;</li>
+<li><strong>12:33</strong> celle de l’origine suivante, les chocs tau
+plus deux à tau plus quatre.</li>
+<li><strong>12:39</strong> Elles partagent deux chocs.</li>
+<li><strong>12:41</strong> Les écarts d t sont donc corrélés jusqu’à
+l’ordre h moins un, et l’oublier fait croire à plus de précision qu’on
+n’en a.</li>
+<li><strong>12:53</strong> Ce que le test ne dit pas. Il compare deux
+suites de prévisions, sur ces dates-là ;</li>
+<li><strong>13:00</strong> il ne dit pas quel modèle est le vrai, comme
+l’a rappelé Diebold lui-même en 2015.</li>
+<li><strong>13:07</strong> Et une p-valeur au-dessus de cinq pour cent
+n’établit pas l’égalité des deux modèles : elle dit seulement qu’on ne
+sait pas les distinguer.</li>
+<li><strong>13:21</strong> Le test à la main : l’AR contre le naïf, sur
+les six premières origines de a r 1, à un pas.</li>
+<li><strong>13:30</strong> Les deux suites d’erreurs. Le premier écart :
+1,5922 au carré moins 1,6845 au carré, soit moins 0,3026.</li>
+<li><strong>13:39</strong> Les six écarts sont à l’écran : quatre sont
+négatifs, l’AR fait mieux quatre fois sur six.</li>
+<li><strong>13:49</strong> La moyenne des écarts vaut moins 0,0801 ;
+leur variance, 0,1442. La statistique :</li>
+<li><strong>13:56</strong> moins 0,0801 divisé par la racine de 0,1442
+sur six, soit moins 0,517.</li>
+<li><strong>14:02</strong> La correction, avec h égal un, multiplie par
+racine de cinq sixièmes : moins 0,472. La p-valeur, avec une Student à
+cinq degrés, vaut 0,657.</li>
+<li><strong>14:15</strong> Avec 0,657, il n’y a rien à conclure. L’AR a
+gagné quatre fois sur six, et pourtant le hasard explique très bien cet
+écart.</li>
+<li><strong>14:26</strong> Il faut beaucoup d’origines ; c’est justement
+ce que donne la validation glissante.</li>
+<li><strong>14:35</strong> Passons à toutes les origines de a r 1.</li>
+<li><strong>14:39</strong> À un pas, avec cent erreurs : la moyenne des
+écarts vaut moins 0,145, la statistique corrigée moins 2,203, et la
+p-valeur 0,030.</li>
+<li><strong>14:50</strong> À cinq pour cent, l’AR est significativement
+meilleur que le naïf.</li>
+<li><strong>14:57</strong> À trois pas : les autocovariances d’ordre un
+et deux sont positives, 1,40 et 0,26.</li>
+<li><strong>15:04</strong> La variance passe de 5,08 à 8,40. La
+statistique vaut moins 2,687, et la p-valeur 0,0085.</li>
+<li><strong>15:12</strong> Si l’on oublie ces autocovariances, la
+statistique grimpe à moins 3,527, et la p-valeur tombe à 0,0006, treize
+fois plus petite.</li>
+<li><strong>15:24</strong> Le test devient trop confiant.</li>
+<li><strong>15:27</strong> Ici, la conclusion ne change pas : l’AR bat
+le naïf.</li>
+<li><strong>15:31</strong> Mais sur un écart plus fin, oublier
+l’autocorrélation ferait déclarer significatif un écart qui ne l’est
+pas.</li>
+<li><strong>15:43</strong> Passons à la question du module : quand un
+réseau bat-il l’AR ?</li>
+<li><strong>15:48</strong> On simule deux sortes de séries, linéaires ou
+à seuil, de deux longueurs, cent vingt ou mille valeurs, et on répète
+vingt fois chaque cas.</li>
+<li><strong>16:01</strong> La série linéaire est un AR un de coefficient
+0,7. La série à seuil a deux régimes :</li>
+<li><strong>16:08</strong> si la valeur précédente est négative, elle
+persiste avec 0,8 ;</li>
+<li><strong>16:14</strong> si elle est positive, elle repart en sens
+inverse avec moins 0,8. C’est un modèle autorégressif à seuil, au sens
+de Tong et Lim.</li>
+<li><strong>16:27</strong> En image : quatre cents valeurs de la série à
+seuil, la valeur du jour contre celle de la veille.</li>
+<li><strong>16:35</strong> En orange, la vraie espérance : une droite
+brisée en zéro. Aucun modèle linéaire ne peut la suivre ; un réseau,
+si.</li>
+<li><strong>16:46</strong> Trois modèles : le naïf ; un AR deux par
+moindres carrés, trois paramètres ;</li>
+<li><strong>16:53</strong> un petit perceptron, deux entrées, huit
+neurones tanh, une sortie : trente-trois paramètres, entraînés par Adam
+en cinq cents pas.</li>
+<li><strong>17:04</strong> Origine mobile à un pas, réestimation toutes
+les dix origines.</li>
+<li><strong>17:09</strong> On teste sur les quarante dernières valeurs
+des séries courtes, sur les deux cents dernières des séries
+longues.</li>
+<li><strong>17:21</strong> Voici le verdict, case par case. Chaque case
+résume vingt séries simulées.</li>
+<li><strong>17:28</strong> Série linéaire courte : l’AR bat le réseau
+seize fois sur vingt. Médianes :</li>
+<li><strong>17:35</strong> 1,025 pour l’AR, 1,095 pour le réseau, qui
+fait même pire que le naïf.</li>
+<li><strong>17:41</strong> Le test donne l’AR significativement meilleur
+quatre fois, jamais le réseau.</li>
+<li><strong>17:48</strong> Série linéaire longue : l’AR gagne encore
+dix-sept fois, mais de très peu : 0,998 contre 1,001.</li>
+<li><strong>17:57</strong> Avec mille valeurs, le réseau a appris une
+droite presque aussi bien que l’AR.</li>
+<li><strong>18:04</strong> Série à seuil courte : neuf contre onze,
+médianes 1,120 et 1,103, et aucun écart significatif.</li>
+<li><strong>18:13</strong> Le réseau aurait l’avantage du bon modèle,
+mais quarante prévisions ne permettent pas de le voir.</li>
+<li><strong>18:22</strong> Série à seuil longue : le réseau gagne vingt
+fois sur vingt, 1,006 contre 1,094, et l’écart est significatif quinze
+fois.</li>
+<li><strong>18:32</strong> Là, et seulement là, le réseau l’emporte
+nettement.</li>
+<li><strong>18:38</strong> Retenez la règle qui se dégage : un réseau
+gagne quand la relation est non linéaire et que la série est longue. Ni
+l’un sans l’autre.</li>
+<li><strong>18:49</strong> C’est un résultat montré sur des séries
+simulées, pas une loi générale ; la séance 2.8 le mettra à l’épreuve sur
+une série d’inflation.</li>
+<li><strong>19:03</strong> Le code. En R, tout est écrit à la main, y
+compris le gradient du réseau et Adam. En Python, PyTorch entraîne le
+réseau.</li>
+<li><strong>19:13</strong> Les sorties sont identiques, y compris sur
+les quatre-vingts réestimations de la dernière partie.</li>
+<li><strong>19:23</strong> La boucle de l’origine mobile, en R.</li>
+<li><strong>19:26</strong> À chaque origine o, on réestime si c’est le
+moment, uniquement sur y un à y o, puis on stocke l’erreur sur la valeur
+suivante.</li>
+<li><strong>19:38</strong> Le test de Diebold et Mariano, en Python
+:</li>
+<li><strong>19:42</strong> les écarts de pertes, la variance avec ses
+autocovariances, la statistique, et la p-valeur par la loi de Student de
+SciPy.</li>
+<li><strong>19:53</strong> Trois fuites à éviter. Standardiser ou
+choisir l’ordre p avec toute la série. Tirer les dates de test au
+hasard.</li>
+<li><strong>20:03</strong> Et choisir le modèle au vu du test, puis
+annoncer son erreur comme si elle était honnête.</li>
+<li><strong>20:12</strong> Faisons le bilan.</li>
+<li><strong>20:16</strong> Un : à chaque origine, on ne prévoit qu’avec
+le passé : c’est l’origine mobile.</li>
+<li><strong>20:24</strong> Deux : RMSE, MAE et MASE, toujours comparées
+à la prévision naïve.</li>
+<li><strong>20:30</strong> Trois : l’erreur dépend de l’horizon ; on
+évalue à chaque horizon utile.</li>
+<li><strong>20:37</strong> Quatre : sur une série autocorrélée, la
+validation aléatoire peut mesurer une interpolation, trop
+optimiste.</li>
+<li><strong>20:48</strong> Cinq : le test de Diebold et Mariano dit si
+un écart est significatif, à condition de tenir compte des
+autocovariances.</li>
+<li><strong>21:00</strong> Première erreur : tirer les dates de test au
+hasard sur une série.</li>
+<li><strong>21:07</strong> Deuxième erreur : lire un écart de RMSE sans
+le tester.</li>
+<li><strong>21:12</strong> Troisième erreur : conclure, sur une série
+courte, qu’un réseau est inutile, ou au contraire utile.</li>
+<li><strong>21:21</strong> Quarante prévisions distinguent mal deux
+modèles.</li>
+<li><strong>21:28</strong> À vous. a : trois erreurs, un, moins un et
+deux. Quelles sont la RMSE et la MAE ? b : un AR un de coefficient
+0,5.</li>
+<li><strong>21:38</strong> Quelle est la RMSE théorique à deux pas ? c
+:</li>
+<li><strong>21:42</strong> d barre égale moins 0,2, V chapeau 0,5,
+cinquante erreurs à un pas. Que valent DM et sa version corrigée ?</li>
+<li><strong>21:52</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>21:56</strong> a : racine de six tiers, 1,4142 ; et quatre
+tiers, 1,3333. b : racine de un plus 0,25, soit 1,1180. c :</li>
+<li><strong>22:05</strong> moins 0,2 divisé par racine de 0,01, moins
+2,0 ;</li>
+<li><strong>22:10</strong> corrigé, moins 1,980, avec une p-valeur de
+0,053 : tout juste non significatif à cinq pour cent.</li>
+<li><strong>22:21</strong> La séance 2.8 sera l’application : prévoir
+l’inflation.</li>
+<li><strong>22:26</strong> L’AR, le LSTM et un petit Transformer,
+évalués avec le protocole d’aujourd’hui,</li>
+<li><strong>22:34</strong> à un, trois et douze mois. Le réseau bat-il
+l’AR ?</li>
+<li><strong>22:39</strong> Les références sont dans le chapitre de
+cours. Merci, et à la séance 2.8.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 3.1 — La question et les données · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 3 · Projet : prévoir l&#x27;inflation d&#x27;Alger</a> › Séance 3.1</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 3 · Séance 3.1 sur 7 · 23 min 24 s</p>
+<h1>La question et les données</h1>
+<p class='avertissement' role='note'><strong>Données réelles (ONS, Banque d&#x27;Algérie).</strong> Séance refaite sur la série longue : indice des prix à la consommation de la ville d&#x27;Alger (ONS, base 2001 = 100) et ses huit groupes, 288 mois de janvier 2002 à décembre 2025, d&#x27;après les classeurs publiés par la Banque d&#x27;Algérie. Trois contrôles : les groupes redonnent l&#x27;indice, l&#x27;inflation annuelle publiée est retrouvée, la note de l&#x27;ONS 2015-2024 concorde. Autres séries mensuelles : dinar, billets en circulation, M2, taux interbancaire. Découpage : estimation 2002-2017, validation 2018-2020, test 2021-2025.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m3-s01/affiche.jpg" data-hls="../../../media/m3-s01/index.m3u8" aria-label="La question et les données">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m3-s01/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M3_S01_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M3_S01_cours.pdf · 298 Ko</span></li>
+<li><a href='docs/DLVA_M3_S01_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M3_S01_exercices.pdf · 231 Ko</span></li>
+<li><a href='docs/DLVA_M3_S01_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M3_S01_tp.pdf · 423 Ko</span></li>
+<li><a href='docs/DLVA_M3_S01_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M3_S01_synthese.pdf · 184 Ko</span></li>
+<li><a href='docs/base_mensuelle_2002_2025.csv' download>Données</a> <span>base_mensuelle_2002_2025.csv · 13 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2025.csv' download>Données</a> <span>ipc_alger_2002_2025.csv · 21 Ko</span></li>
+<li><a href='docs/ipc_alger_2015_2024.csv' download>Données</a> <span>ipc_alger_2015_2024.csv · 3 Ko</span></li>
+<li><a href='docs/tp_m3s01.R' download>Programme R</a> <span>tp_m3s01.R · 8 Ko</span></li>
+<li><a href='docs/tp_m3s01.py' download>Programme Python</a> <span>tp_m3s01.py · 8 Ko</span></li>
+<li><a href='docs/DLVA_M3_S01_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M3_S01_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Séance 3.1 du module 3. Ce module est un
+projet complet, de la question à la note de prévision. Six séances.</li>
+<li><strong>00:17</strong> Aujourd’hui : la question et les
+données.</li>
+<li><strong>00:21</strong> Puis une référence honnête : la saison et le
+Ramadan.</li>
+<li><strong>00:27</strong> Puis les réseaux de neurones, face à cette
+référence.</li>
+<li><strong>00:32</strong> Puis l’évaluation et les tests.</li>
+<li><strong>00:36</strong> Puis l’analyse des erreurs.</li>
+<li><strong>00:40</strong> Et enfin, la note de prévision et sa
+présentation.</li>
+<li><strong>00:46</strong> Les données sont réelles :</li>
+<li><strong>00:48</strong> l’indice des prix à la consommation de la
+ville d’Alger, calculé par l’Office</li>
+<li><strong>00:55</strong> national des statistiques et publié en
+classeurs par la Banque d’Algérie.</li>
+<li><strong>01:02</strong> Deux cent quatre-vingt-huit mois, de janvier
+2002 à décembre 2025.</li>
+<li><strong>01:08</strong> Et d’autres séries de la Banque d’Algérie :
+le dinar, les billets en circulation, la masse monétaire, le taux
+interbancaire.</li>
+<li><strong>01:20</strong> Cette version du projet remplace une
+première, limitée à 2015-2024.</li>
+<li><strong>01:28</strong> À la fin de cette séance, vous saurez : un,
+formuler une question de prévision précise.</li>
+<li><strong>01:37</strong> Deux : contrôler une série, en croisant
+plusieurs sources.</li>
+<li><strong>01:42</strong> Trois : passer de l’indice à l’inflation, et
+trouver quel groupe de produits la fait bouger.</li>
+<li><strong>01:51</strong> Quatre : mesurer l’effet du Ramadan, qui se
+déplace de onze jours par an.</li>
+<li><strong>01:58</strong> Cinq : chercher si d’autres données peuvent
+aider.</li>
+<li><strong>02:03</strong> Six : découper la période, une fois pour
+toutes.</li>
+<li><strong>02:09</strong> Voici la question du projet :</li>
+<li><strong>02:12</strong> prévoir l’inflation mensuelle d’Alger, à un,
+trois et douze mois, et mesurer l’erreur sur une période que les modèles
+n’ont jamais vue.</li>
+<li><strong>02:27</strong> Pourquoi pas l’indice lui-même ? Voici
+l’indice de 2002 à 2025. Il monte presque toujours.</li>
+<li><strong>02:36</strong> Un modèle qui répète la dernière valeur
+paraîtrait excellent en niveau. Il n’aurait rien appris.</li>
+<li><strong>02:45</strong> On prévoit donc la variation mensuelle, en
+pour cent : pi t égale cent fois I t sur I t moins un, moins un.</li>
+<li><strong>02:54</strong> Elle retire la tendance et garde ce qui est
+difficile à prévoir.</li>
+<li><strong>03:00</strong> L’erreur se mesure par la racine de l’erreur
+quadratique moyenne, la RMSE.</li>
+<li><strong>03:08</strong> Premier exemple : de janvier à février 2002,
+l’indice passe de 101,74 à 102,16. L’inflation de février vaut 0,413
+pour cent.</li>
+<li><strong>03:19</strong> Trois horizons. À un mois, l’information
+récente compte. À douze mois, il ne reste presque que la saison et le
+calendrier.</li>
+<li><strong>03:30</strong> Un modèle peut gagner à un horizon et perdre
+à un autre.</li>
+<li><strong>03:37</strong> La source : le classeur Indice des prix à la
+consommation, base 2001, que publie la Banque d’Algérie.</li>
+<li><strong>03:45</strong> Les données sont celles de l’Office national
+des statistiques. Il donne l’indice global et ses huit groupes de
+produits.</li>
+<li><strong>03:57</strong> Les huit groupes, avec leur poids dans la
+dépense des ménages.</li>
+<li><strong>04:03</strong> L’alimentation pèse 43,09 pour cent. Les
+transports et communications, 15,85.</li>
+<li><strong>04:11</strong> Deux cent quatre-vingt-huit mois, aucune
+valeur manquante. L’indice va de 99,94 en juin 2002 à 292,16 en mars
+2025. Il finit à 288,28.</li>
+<li><strong>04:25</strong> Voici les vingt-quatre années. En
+vingt-quatre ans, l’indice a presque triplé.</li>
+<li><strong>04:33</strong> Avant de calculer quoi que ce soit, une
+question : ces valeurs sont-elles justes ?</li>
+<li><strong>04:42</strong> Premier contrôle, à la main. L’indice global
+doit être la moyenne des huit groupes, pondérée par leurs poids.</li>
+<li><strong>04:52</strong> Prenons janvier 2002. Pour chaque groupe : le
+poids, l’indice, leur produit, et la somme au fur et à mesure.</li>
+<li><strong>05:02</strong> Alimentation : 0,4309 fois 102,47 donne
+44,154.</li>
+<li><strong>05:07</strong> Habillement : 0,0745 fois 100,79 donne 7,509.
+Le cumul est de 51,66.</li>
+<li><strong>05:14</strong> On continue ainsi pour les six autres
+groupes.</li>
+<li><strong>05:19</strong> La somme vaut 101,74. L’indice publié :
+101,74.</li>
+<li><strong>05:24</strong> Refait pour les deux cent quatre-vingt-huit
+mois, l’écart maximal est de 0,005 : exactement l’arrondi à deux
+décimales.</li>
+<li><strong>05:36</strong> Deux autres contrôles. L’inflation annuelle,
+que la Banque d’Algérie publie dans un second classeur.</li>
+<li><strong>05:45</strong> Et une autre source : la note annuelle de
+l’ONS, recopiée à part pour la première version du projet.</li>
+<li><strong>05:55</strong> L’inflation en moyenne annuelle compare les
+douze derniers mois aux douze mois précédents.</li>
+<li><strong>06:06</strong> Voici le résultat de notre calcul, mois après
+mois. Deux poussées : 2012, puis 2021 à 2023.</li>
+<li><strong>06:14</strong> En vert, les valeurs publiées pour chaque
+mois de décembre, de 2004 à 2025. Elles tombent sur la courbe.</li>
+<li><strong>06:24</strong> Sur 264 mois, l’écart maximal est de 0,0065
+point.</li>
+<li><strong>06:29</strong> Avec la note de l’ONS, sur 120 mois : 0,05 au
+plus.</li>
+<li><strong>06:34</strong> C’est l’arrondi, car l’ONS publiait une seule
+décimale. En 2024, avec deux décimales, l’écart est nul.</li>
+<li><strong>06:43</strong> Trois contrôles indépendants. Le fichier est
+validé.</li>
+<li><strong>06:50</strong> Un piège, maintenant. Pour l’inflation de
+janvier 2002, il faut l’indice de décembre 2001.</li>
+<li><strong>06:58</strong> Il n’existe que dans l’ancienne base, 1989
+égale cent.</li>
+<li><strong>07:04</strong> Décembre 2001 y vaut 584,34 ; la moyenne de
+2001, 557,59.</li>
+<li><strong>07:09</strong> On raccorde : cent fois 584,34 sur 557,59,
+soit 104,80.</li>
+<li><strong>07:15</strong> L’inflation de janvier 2002 serait de moins
+2,92 pour cent. Ce serait la plus forte baisse de toute la série.</li>
+<li><strong>07:25</strong> Mais personne n’a observé cette baisse. Le
+panier et les poids ont changé entre les deux bases. Un raccord n’est
+pas une mesure.</li>
+<li><strong>07:37</strong> On commence donc en février 2002, avec deux
+cent quatre-vingt-sept mois d’inflation.</li>
+<li><strong>07:46</strong> Il y a deux façons de mesurer l’inflation
+d’une année.</li>
+<li><strong>07:51</strong> La moyenne annuelle compare les moyennes des
+douze indices. Le glissement compare décembre à décembre.</li>
+<li><strong>08:03</strong> Prenons 2022 et 2023. Voici les vingt-quatre
+indices mensuels.</li>
+<li><strong>08:09</strong> En jaune, les moyennes annuelles : 247,4 en
+2022, 270,5 en 2023.</li>
+<li><strong>08:16</strong> En orange, les deux mois de décembre : 255,2
+et 275,2.</li>
+<li><strong>08:21</strong> Moyenne annuelle de 2023 : 9,32 pour cent.
+Glissement : 7,84 pour cent.</li>
+<li><strong>08:28</strong> Le glissement est aussi le produit des douze
+facteurs un plus pi sur cent : les variations se composent.</li>
+<li><strong>08:38</strong> La somme des douze variations donne 7,63, pas
+7,84 : elle n’est qu’une approximation.</li>
+<li><strong>08:46</strong> Pourquoi la moyenne dépasse-t-elle le
+glissement ? En 2023, l’indice a beaucoup monté au premier semestre,
+puis presque plus.</li>
+<li><strong>08:57</strong> La moyenne annuelle traîne derrière les
+retournements ; le glissement les montre plus tôt.</li>
+<li><strong>09:07</strong> Passons à l’inflation mensuelle : deux cent
+quatre-vingt-sept valeurs, de février 2002 à décembre 2025.</li>
+<li><strong>09:19</strong> Les voici. En bleu les hausses, en orange les
+baisses.</li>
+<li><strong>09:24</strong> Deux mesures : la moyenne, et
+l’écart-type.</li>
+<li><strong>09:29</strong> Moyenne : 0,367 pour cent par mois.
+Écart-type : 0,881. Le minimum, moins 2,86, en mai 2025 ; le maximum,
+2,41, en août 2008.</li>
+<li><strong>09:40</strong> Plus d’un mois sur trois a une inflation
+négative : 35,5 pour cent.</li>
+<li><strong>09:47</strong> L’écart-type vaut plus du double de la
+moyenne. L’inflation mensuelle d’Alger est très bruitée : c’est ce qui
+rendra la prévision difficile.</li>
+<li><strong>10:01</strong> Quel groupe de produits fait bouger
+l’inflation ? On la découpe en huit contributions.</li>
+<li><strong>10:10</strong> La contribution d’un groupe : son poids, fois
+la variation de son indice, divisée par l’indice global du mois
+précédent.</li>
+<li><strong>10:21</strong> L’indice global est une moyenne pondérée :
+les huit contributions s’additionnent donc et redonnent l’inflation, à
+l’arrondi près.</li>
+<li><strong>10:33</strong> À la main, en mai 2025, le mois de la plus
+forte baisse. L’indice de l’alimentation perd 5,89 pour cent en un
+mois.</li>
+<li><strong>10:44</strong> Sa contribution : cent, fois 0,4309, fois la
+variation de l’indice, divisée par l’indice global d’avril. Moins 2,77
+points.</li>
+<li><strong>10:55</strong> L’inflation du mois : moins 2,86.
+L’alimentation explique presque tout.</li>
+<li><strong>11:02</strong> Et sur l’ensemble des mois ? On mesure la
+part de chaque groupe dans la variance de l’inflation.</li>
+<li><strong>11:14</strong> En gris, le poids dans le panier. En couleur,
+la part de la variance.</li>
+<li><strong>11:20</strong> L’alimentation pèse 43 pour cent du panier,
+mais fait 92 pour cent de la variance.</li>
+<li><strong>11:28</strong> Les transports : 16 pour cent du panier, 4
+pour cent de la variance. Les six autres groupes, presque rien.</li>
+<li><strong>11:38</strong> Prévoir l’inflation mensuelle d’Alger, c’est
+presque prévoir les prix alimentaires.</li>
+<li><strong>11:45</strong> C’est aussi une limite : aucun de nos modèles
+ne verra une récolte.</li>
+<li><strong>11:52</strong> Décrivons la structure de la série. Deux
+questions : y a-t-il une saison ? Et le mois dernier dit-il quelque
+chose du mois prochain ?</li>
+<li><strong>12:07</strong> Moyenne de l’inflation pour chaque mois du
+calendrier, sur vingt-quatre années.</li>
+<li><strong>12:15</strong> Mars et août dépassent un pour cent. Mai,
+juillet, novembre et décembre sont légèrement négatifs.</li>
+<li><strong>12:24</strong> Attention : de 2002 à 2025, le Ramadan est
+passé de novembre à mars.</li>
+<li><strong>12:30</strong> Une partie de ces moyennes est l’effet du
+Ramadan, pas de la saison. Nous y reviendrons.</li>
+<li><strong>12:39</strong> Deuxième question. L’autocorrélation au
+retard k est la corrélation entre l’inflation d’un mois et celle de k
+mois plus tôt.</li>
+<li><strong>12:49</strong> Avec 287 mois, une valeur hors de la bande
+plus ou moins 0,118 est significative.</li>
+<li><strong>12:57</strong> Les douze premières autocorrélations.</li>
+<li><strong>13:01</strong> Au retard un : 0,03, rien. Au retard douze :
+0,31, le plus fort. Les retards deux à sept sortent aussi de la bande,
+de peu.</li>
+<li><strong>13:13</strong> Le mois dernier ne dit presque rien du mois
+prochain ; le même mois de l’an dernier en dit davantage.</li>
+<li><strong>13:21</strong> Une saison suffit à créer des
+autocorrélations à plusieurs retards.</li>
+<li><strong>13:29</strong> Le Ramadan pose un problème particulier.
+L’année hégirienne compte 354 ou 355 jours :</li>
+<li><strong>13:37</strong> chaque année, le Ramadan recule d’environ
+onze jours dans le calendrier grégorien.</li>
+<li><strong>13:45</strong> Des indicatrices de mois ne peuvent donc pas
+le capter. On le mesure par la part du mois qui tombe en Ramadan :</li>
+<li><strong>13:54</strong> r t, le nombre de jours du mois en Ramadan,
+divisé par le nombre de jours du mois.</li>
+<li><strong>14:02</strong> Les dates viennent du calendrier hégirien
+arithmétique : une formule donne le jour julien de chaque date
+hégirienne.</li>
+<li><strong>14:12</strong> Le début réel, fixé par l’observation du
+croissant, peut différer d’un jour.</li>
+<li><strong>14:20</strong> Voici la part du Ramadan, mois par mois, de
+2002 à 2025. Plus la case est verte, plus le mois est en Ramadan.</li>
+<li><strong>14:31</strong> En 2002, le Ramadan tombe en novembre. En
+2025, il est presque entièrement en mars.</li>
+<li><strong>14:38</strong> La diagonale recule de huit mois en
+vingt-quatre ans : elle balaie presque toutes les saisons.</li>
+<li><strong>14:47</strong> Un exemple : en 2024, le calendrier
+arithmétique place le Ramadan du 11 mars au 9 avril.</li>
+<li><strong>14:54</strong> Vingt et un jours de mars sur trente et un :
+0,677. Neuf jours d’avril sur trente : 0,300.</li>
+<li><strong>15:03</strong> En 2015 : 0,433 en juin et 0,548 en juillet.
+En 2025 : 0,968 en mars.</li>
+<li><strong>15:11</strong> Les prix d’Alger montent-ils pendant le
+Ramadan ? Et que se passe-t-il le mois suivant ?</li>
+<li><strong>15:22</strong> Trois groupes de mois. Les vingt-quatre mois
+à moitié au moins en Ramadan : inflation moyenne 1,09 pour cent.</li>
+<li><strong>15:32</strong> Les vingt-quatre mois qui les suivent : moins
+0,09.</li>
+<li><strong>15:37</strong> Les 239 autres : 0,34.</li>
+<li><strong>15:41</strong> Mais ces groupes mélangent Ramadan et
+saison.</li>
+<li><strong>15:45</strong> Pour les séparer, on régresse l’inflation sur
+douze indicatrices de mois, plus r t et r t moins un.</li>
+<li><strong>15:54</strong> Résultat, sur les 287 mois : bêta zéro vaut
+1,09, avec un écart-type de 0,21. Bêta un vaut moins 0,80.</li>
+<li><strong>16:03</strong> Un mois entier de Ramadan ajoute environ 1,1
+point à l’inflation, à saison égale ; le mois suivant en reprend
+0,8.</li>
+<li><strong>16:14</strong> Le R deux passe de 0,22 à 0,31. Le test F de
+nullité jointe vaut 19,79. L’effet est net.</li>
+<li><strong>16:23</strong> Mais cet effet est-il le même pendant
+vingt-quatre ans ? Refaisons la régression sur deux sous-périodes.</li>
+<li><strong>16:33</strong> De 2002 à 2017 : 0,61 point.</li>
+<li><strong>16:37</strong> Depuis 2018 : 1,86 point. Trois fois
+plus.</li>
+<li><strong>16:41</strong> L’écart, divisé par son écart-type, donne z
+égale 2,50. Il est significatif à cinq pour cent.</li>
+<li><strong>16:50</strong> Pourquoi ? Ces données ne le disent pas. Mais
+la conséquence est claire :</li>
+<li><strong>16:57</strong> un modèle estimé avant 2018 sous-estimera les
+Ramadans récents. Nous le retrouverons à la séance 3.2.</li>
+<li><strong>17:07</strong> D’autres données peuvent-elles aider ? La
+Banque d’Algérie en publie beaucoup.</li>
+<li><strong>17:14</strong> Trois critères décident : être mensuelle,
+couvrir toute la période, et être connue à temps.</li>
+<li><strong>17:23</strong> Le dinar face à l’euro et au dollar : des
+cotations quotidiennes, connues le jour même.</li>
+<li><strong>17:31</strong> Le taux interbancaire : mensuel, avec dix
+mois sans valeur.</li>
+<li><strong>17:37</strong> Les billets en circulation, dans le bilan de
+la Banque : mensuels, mais publiés tard.</li>
+<li><strong>17:45</strong> La masse monétaire M2 : le classeur s’arrête
+à la fin de 2024.</li>
+<li><strong>17:51</strong> Les crédits et les dépôts commencent en 2010
+: trop court.</li>
+<li><strong>17:57</strong> Le PIB, la balance des paiements, les
+réserves : trimestriels ou annuels. On ne les transforme pas en valeurs
+mensuelles inventées.</li>
+<li><strong>18:10</strong> Pour chaque variable, une question :</li>
+<li><strong>18:13</strong> ses trois derniers mois ajoutent-ils quelque
+chose à la saison, au Ramadan, et à l’inflation du mois précédent ?</li>
+<li><strong>18:24</strong> On ajoute trois retards à la régression, et
+on teste s’ils sont tous nuls.</li>
+<li><strong>18:31</strong> Le test F compare les sommes des carrés des
+résidus, sans et avec eux.</li>
+<li><strong>18:38</strong> Et ce test n’utilise que la période
+d’estimation, 2002 à 2017.</li>
+<li><strong>18:46</strong> Voici les cinq statistiques F.</li>
+<li><strong>18:50</strong> Cinq tests : on corrige le seuil, un pour
+cent au lieu de cinq. C’est la ligne pointillée. Un seul la dépasse :
+les billets en circulation.</li>
+<li><strong>19:03</strong> Le dinar, l’euro comme le dollar, n’apporte
+rien à un, deux ou trois mois. Il peut agir plus lentement : ce test ne
+le cherche pas.</li>
+<li><strong>19:15</strong> Et les billets ? Le chiffre du mois dernier
+n’est pas encore publié au moment de prévoir.</li>
+<li><strong>19:23</strong> Avec des retards de treize à quinze mois,
+connus à temps, le signal faiblit mais reste.</li>
+<li><strong>19:31</strong> Mais sur 2018 à 2025, le même test ne voit
+plus rien.</li>
+<li><strong>19:37</strong> Un signal trouvé sur l’estimation n’est donc
+qu’un candidat. La validation tranchera, à la séance 3.2.</li>
+<li><strong>19:47</strong> Dernière étape : découper la période. Ce
+découpage sera le même pour tout le module.</li>
+<li><strong>19:55</strong> Estimation : février 2002 à décembre 2017,
+191 mois. On y estime les paramètres.</li>
+<li><strong>20:03</strong> Validation : 2018 à 2020, trente-six mois. On
+y choisit entre modèles et réglages.</li>
+<li><strong>20:11</strong> Test : 2021 à 2025, soixante mois. Il ne sera
+ouvert qu’une fois, à la fin.</li>
+<li><strong>20:18</strong> Les trois segments, en chiffres.</li>
+<li><strong>20:22</strong> Moyenne 0,35 en estimation, 0,24 en
+validation, 0,49 au test.</li>
+<li><strong>20:27</strong> Trente et un mois touchés par le Ramadan en
+estimation, au lieu de douze dans la première version.</li>
+<li><strong>20:39</strong> Trois remarques. Un : le découpage est
+chronologique.</li>
+<li><strong>20:43</strong> Mélanger les mois laisserait le futur
+informer le passé, et l’erreur de test serait trop optimiste.</li>
+<li><strong>20:53</strong> Deux, par honnêteté : le test n’est pas
+totalement inconnu.</li>
+<li><strong>20:58</strong> Les années 2022 à 2025 ont déjà servi dans la
+première version du projet. Il faut le dire dans la note.</li>
+<li><strong>21:08</strong> Trois : l’année 2026 est donc mise de côté.
+Elle ne sera ouverte qu’à la séance 3.6.</li>
+<li><strong>21:17</strong> Faisons le bilan de la séance.</li>
+<li><strong>21:20</strong> Un : la question est fixée. L’inflation
+mensuelle, à un, trois et douze mois ; la RMSE sur 2021 à 2025.</li>
+<li><strong>21:30</strong> Deux : la série est réelle, et contrôlée
+trois fois. Un raccord n’est pas une mesure : l’inflation commence en
+février 2002.</li>
+<li><strong>21:42</strong> Trois : l’alimentation fait 92 pour cent de
+la variance de l’inflation mensuelle.</li>
+<li><strong>21:50</strong> Quatre : le Ramadan ajoute environ 1,1 point,
+puis en retire 0,8 le mois suivant ; mais cet effet a changé depuis
+2018.</li>
+<li><strong>22:01</strong> Cinq : parmi les autres données, un seul
+candidat, les billets en circulation.</li>
+<li><strong>22:10</strong> À vous. a : l’indice passe de 250,0 à 252,5.
+Quelle est l’inflation du mois ?</li>
+<li><strong>22:17</strong> b : deux mois de suite, plus deux pour cent
+puis moins un pour cent.</li>
+<li><strong>22:23</strong> De combien l’indice a-t-il monté ? c : un
+Ramadan du premier au trente mars. Que vaut r de mars, et quel est
+l’effet sur mars et sur avril ?</li>
+<li><strong>22:36</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>22:40</strong> a : un pour cent. b : 1,02 fois 0,99, moins
+un : 0,98 pour cent, et non deux moins un. c :</li>
+<li><strong>22:48</strong> trente jours sur trente et un, 0,968 ; plus
+1,050 point en mars, moins 0,776 en avril.</li>
+<li><strong>22:58</strong> À la séance 3.2, nous construirons une
+référence honnête : la saison et le Ramadan, estimés sur 2002 à 2017
+seulement.</li>
+<li><strong>23:09</strong> Et nous mettrons les billets en circulation à
+l’épreuve de la validation.</li>
+<li><strong>23:16</strong> Les références sont dans le chapitre de
+cours.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

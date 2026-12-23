@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 2.3 — Rétropropagation dans le temps · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 2 · Séquences et attention</a> › Séance 2.3</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 2 · Séance 2.3 sur 8 · 22 min 50 s</p>
+<h1>Rétropropagation dans le temps</h1>
+<p class='avertissement' role='note'><strong>Données simulées.</strong> La tâche de mémoire et la série bruitée sont produites par un programme (générateur de Park et Miller). Les taux de réussite portent sur huit départs : ce sont des tendances, pas des probabilités. Aucun résultat ne décrit une économie réelle.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m2-s03/affiche.jpg" data-hls="../../../media/m2-s03/index.m3u8" aria-label="Rétropropagation dans le temps">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m2-s03/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M2_S03_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M2_S03_cours.pdf · 410 Ko</span></li>
+<li><a href='docs/DLVA_M2_S03_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M2_S03_exercices.pdf · 260 Ko</span></li>
+<li><a href='docs/DLVA_M2_S03_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M2_S03_tp.pdf · 379 Ko</span></li>
+<li><a href='docs/DLVA_M2_S03_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M2_S03_synthese.pdf · 218 Ko</span></li>
+<li><a href='docs/serie_ar1_bruitee_simulee.csv' download>Données</a> <span>serie_ar1_bruitee_simulee.csv · 8 Ko</span></li>
+<li><a href='docs/simuler_series.R' download>Programme R</a> <span>simuler_series.R · 1 Ko</span></li>
+<li><a href='docs/simuler_series.py' download>Programme Python</a> <span>simuler_series.py · 2 Ko</span></li>
+<li><a href='docs/tp_m2s03.R' download>Programme R</a> <span>tp_m2s03.R · 9 Ko</span></li>
+<li><a href='docs/tp_m2s03.py' download>Programme Python</a> <span>tp_m2s03.py · 8 Ko</span></li>
+<li><a href='docs/DLVA_M2_S03_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M2_S03_documents.zip · 1,3 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Séance 2.3. À la séance précédente, le réseau
+récurrent avait des poids tirés au hasard. Il faut maintenant les
+apprendre.</li>
+<li><strong>00:18</strong> Et une question va surgir : pourquoi un
+réseau récurrent a-t-il tant de mal à apprendre ce qui s’est passé il y
+a vingt mois ?</li>
+<li><strong>00:30</strong> La réponse tient dans la façon dont le
+gradient remonte le temps : en se multipliant, date après date, par un
+même facteur.</li>
+<li><strong>00:43</strong> À la fin de cette séance, vous saurez : un,
+écrire la perte d’une séquence, et la dérivée d’un poids qui sert à
+toutes les dates.</li>
+<li><strong>00:55</strong> Deux : calculer à la main une
+rétropropagation dans le temps sur trois dates.</li>
+<li><strong>01:02</strong> Trois : la contrôler par différences finies,
+comme à la séance 0.3.</li>
+<li><strong>01:09</strong> Quatre : montrer que le gradient venu de loin
+est un produit de facteurs, donc une suite géométrique.</li>
+<li><strong>01:19</strong> Cinq : mesurer l’effet sur une tâche de
+mémoire, et connaître l’écrêtage du gradient.</li>
+<li><strong>01:29</strong> D’abord la perte d’une séquence, et ce que
+change le partage des poids.</li>
+<li><strong>01:35</strong> Puis une rétropropagation complète à la main,
+sur trois dates, contrôlée par différences finies.</li>
+<li><strong>01:45</strong> Ensuite la structure du gradient : un produit
+de facteurs.</li>
+<li><strong>01:50</strong> Puis une tâche de mémoire, pour mesurer
+l’effet de la longueur.</li>
+<li><strong>01:57</strong> Enfin l’écrêtage, et un retour sur la série
+bruitée de la séance 2.2.</li>
+<li><strong>02:05</strong> Sur une séquence, la perte additionne les
+pertes de chaque date jugée.</li>
+<li><strong>02:11</strong> Et comme le même poids sert à toutes les
+dates, sa dérivée est une somme de contributions, une par date.</li>
+<li><strong>02:21</strong> Notons a t la combinaison avant la
+tangente.</li>
+<li><strong>02:24</strong> La dérivée de la perte par rapport à W est la
+somme, sur toutes les dates, de delta</li>
+<li><strong>02:32</strong> t fois l’état de la veille, où delta t est la
+dérivée de la perte par rapport à a t.</li>
+<li><strong>02:39</strong> C’est la règle de la chaîne du module 0,
+appliquée à un poids utilisé T fois.</li>
+<li><strong>02:47</strong> Sur le réseau déplié : l’information va vers
+l’avant, de gauche à droite, jusqu’à la perte.</li>
+<li><strong>02:55</strong> Le gradient fait le chemin inverse, de droite
+à gauche, en traversant chaque date. D’où le nom : rétropropagation dans
+le temps.</li>
+<li><strong>03:07</strong> Le coût : un passage avant, puis un passage
+arrière.</li>
+<li><strong>03:11</strong> Et il faut garder en mémoire tous les états,
+puisque chaque contribution utilise l’état de la veille.</li>
+<li><strong>03:20</strong> Pour trois cents dates et un état de
+dimension 4, cela fait mille deux cents nombres.</li>
+<li><strong>03:30</strong> Reprenons l’exemple de la séance 2.2 : un
+état d’une dimension, w égal 0,5, u égal 1, et l’impulsion 1, 0, 0.</li>
+<li><strong>03:39</strong> On lit la sortie sur le dernier état, avec v
+égal 1, et on lui donne une cible : 1.</li>
+<li><strong>03:47</strong> Le passage avant, déjà fait : 0,7616, puis
+0,3634, puis 0,1797.</li>
+<li><strong>03:53</strong> La perte vaut 0,1797 moins 1, au carré :
+0,6728. La sortie est loin de la cible.</li>
+<li><strong>04:00</strong> Intuitivement, il faudrait augmenter w, pour
+que l’impulsion survive mieux jusqu’à la date 3.</li>
+<li><strong>04:09</strong> La dérivée va le confirmer, et dire de
+combien.</li>
+<li><strong>04:15</strong> Sur le graphique : les trois états, et la
+cible à la date 3. L’écart, en rouge, est ce que la rétropropagation va
+transformer en dérivées.</li>
+<li><strong>04:28</strong> Le passage arrière part de la perte et
+remonte les dates : 3, puis 2, puis 1.</li>
+<li><strong>04:36</strong> Trois règles. On commence par la dérivée de
+la perte par rapport au dernier état : deux fois l’écart, fois v.</li>
+<li><strong>04:45</strong> À chaque date, on traverse la tangente : on
+multiplie par 1 moins h au carré, ce qui donne delta t.</li>
+<li><strong>04:54</strong> Puis on traverse le poids récurrent : on
+multiplie par w pour obtenir la dérivée par rapport à l’état de la
+veille.</li>
+<li><strong>05:04</strong> Enfin, les dérivées des poids additionnent
+les contributions des dates.</li>
+<li><strong>05:14</strong> Date 3 : g3 vaut 2 fois 0,1797 moins 1, soit
+moins 1,6405. Multiplié par 1 moins h3 au carré :</li>
+<li><strong>05:22</strong> delta 3 vaut moins 1,5876. Sa contribution à
+la dérivée de w : delta 3 fois h2, soit moins 0,5769.</li>
+<li><strong>05:31</strong> Date 2 : g2 égale delta 3 fois w, soit moins
+0,7938 ; delta 2 vaut moins 0,6890 ; contribution moins 0,5247.</li>
+<li><strong>05:42</strong> Date 1 : g1 vaut moins 0,3445 ; delta 1 vaut
+moins 0,1447 ; la contribution est nulle, car l’état de départ est
+nul.</li>
+<li><strong>05:52</strong> Au total, la dérivée par rapport à w vaut
+moins 1,1016 : négative, donc la descente augmentera w, comme
+l’intuition le disait.</li>
+<li><strong>06:03</strong> La dérivée par rapport à u vaut moins 0,1447,
+et par rapport à v, moins 0,2948.</li>
+<li><strong>06:12</strong> Une rétropropagation écrite à la main, ou
+programmée, se vérifie toujours. La méthode est celle de la séance 0.3 :
+les différences finies.</li>
+<li><strong>06:25</strong> On décale w d’un petit epsilon vers le haut,
+puis vers le bas, on recalcule</li>
+<li><strong>06:32</strong> la perte par deux passages avant, et on
+divise l’écart par deux epsilon.</li>
+<li><strong>06:38</strong> Aucun passage arrière : c’est un contrôle
+indépendant.</li>
+<li><strong>06:48</strong> Les deux colonnes coïncident jusqu’à la
+sixième décimale, pour les trois poids. La rétropropagation est
+juste.</li>
+<li><strong>06:59</strong> Règle de travail : tout programme de
+rétropropagation se teste ainsi, sur un petit exemple, avant de servir.
+Le TP le fait.</li>
+<li><strong>07:11</strong> Le graphique montre la perte en fonction de
+w.</li>
+<li><strong>07:15</strong> Au point w égal 0,5, la tangente, en vert, a
+bien une pente de moins 1,1 : la perte baisse quand w augmente.</li>
+<li><strong>07:26</strong> Regardons maintenant comment la dérivée a
+remonté le temps. De g3 à g1, elle a été multipliée deux fois par le
+même genre de facteur.</li>
+<li><strong>07:39</strong> Le facteur qui fait passer d’une date à la
+précédente est w fois 1 moins h t au carré. À la date 3 :</li>
+<li><strong>07:47</strong> 0,4838. À la date 2 : 0,4340. Et g1 est bien
+g3 multiplié par ces deux facteurs : moins 0,3445.</li>
+<li><strong>07:57</strong> En général, sur T dates, la dérivée par
+rapport au premier état est la dérivée</li>
+<li><strong>08:03</strong> par rapport au dernier, multipliée par T
+moins 1 facteurs de cette forme.</li>
+<li><strong>08:10</strong> Comme 1 moins h carré ne dépasse pas 1,
+chaque facteur est au plus w en valeur absolue.</li>
+<li><strong>08:17</strong> Un produit de facteurs semblables : c’est une
+suite géométrique, comme à la séance 0.2.</li>
+<li><strong>08:27</strong> Chaque date traversée ajoute une
+multiplication. Si le facteur est inférieur à 1, le gradient fond ; s’il
+dépasse 1, il enfle.</li>
+<li><strong>08:39</strong> Vingt dates en arrière, il y a vingt
+facteurs. Pour voir l’ordre de grandeur, prenons un facteur constant, a,
+et calculons a puissance 20.</li>
+<li><strong>08:55</strong> Avec 0,5 : environ dix puissance moins six.
+Le gradient venu de vingt dates en arrière a disparu.</li>
+<li><strong>09:04</strong> Avec 0,9 : 0,122. Il est divisé par
+huit.</li>
+<li><strong>09:08</strong> Avec 0,99 : 0,818. Il est presque
+intact.</li>
+<li><strong>09:13</strong> Avec 1,5 : environ 3 325. Il a explosé.</li>
+<li><strong>09:18</strong> Sur une échelle logarithmique, ces suites
+sont des droites. Leur pente est le logarithme du facteur.</li>
+<li><strong>09:27</strong> Sous la ligne pointillée, le gradient fond ;
+au-dessus, il explose.</li>
+<li><strong>09:32</strong> Seul un facteur très proche de 1 laisse
+passer l’information sur vingt dates.</li>
+<li><strong>09:39</strong> Or le facteur dépend de w et de la saturation
+de la tangente : il n’a aucune raison d’être réglé si finement.</li>
+<li><strong>09:51</strong> Aux niveaux master et doctorat :</li>
+<li><strong>09:53</strong> avec un état vectoriel, chaque facteur
+devient une matrice, la jacobienne de l’état par rapport à celui de la
+veille :</li>
+<li><strong>10:04</strong> une matrice diagonale, les 1 moins h carré,
+fois W.</li>
+<li><strong>10:09</strong> La norme d’un produit de k jacobiennes est
+majorée par la plus grande valeur singulière de W, puissance k. D’où une
+condition suffisante :</li>
+<li><strong>10:21</strong> si elle est inférieure à 1, le gradient
+s’évanouit à coup sûr.</li>
+<li><strong>10:26</strong> Et pour qu’il explose, il faut qu’elle
+dépasse 1. C’est l’analyse de Pascanu, Mikolov et Bengio, en 2013.</li>
+<li><strong>10:36</strong> Exemple : la matrice W de la séance 2.2 a
+pour valeurs singulières 0,5855 et 0,4441.</li>
+<li><strong>10:44</strong> La borne donne 2,2 fois dix puissance moins
+cinq sur vingt dates ;</li>
+<li><strong>10:50</strong> la vraie norme de W puissance 20 est encore
+plus petite, 1,6 fois dix puissance moins six.</li>
+<li><strong>10:58</strong> Un point de doctorat, qui relie les deux
+séances.</li>
+<li><strong>11:03</strong> Dans le réseau linéaire, le poids w puissance
+k de l’entrée vieille de k</li>
+<li><strong>11:09</strong> dates, celui qui mesurait la mémoire, est
+exactement le facteur du gradient.</li>
+<li><strong>11:16</strong> Un réseau qui oublie vite apprend aussi mal
+les dépendances lointaines.</li>
+<li><strong>11:22</strong> Bengio, Simard et Frasconi l’ont montré en
+1994 : retenir de façon stable et apprendre à retenir sont en
+tension.</li>
+<li><strong>11:34</strong> Pour mesurer l’effet sur l’apprentissage, il
+faut une tâche dont on contrôle la distance. La voici :</li>
+<li><strong>11:42</strong> retenir un signal reçu à la date 1, et le
+restituer à la dernière date, la date L, malgré le bruit reçu
+entre-temps.</li>
+<li><strong>11:54</strong> Chaque séquence a deux entrées par date. La
+première porte le signal, plus 1 ou moins 1, à la date 1 seulement, puis
+zéro.</li>
+<li><strong>12:04</strong> La seconde porte un bruit normal, à chaque
+date. La cible est le signal, lu sur l’état de la date L.</li>
+<li><strong>12:14</strong> Point essentiel : cette tâche est soluble
+pour toute longueur.</li>
+<li><strong>12:19</strong> Un état qui se verrouille à la date 1, avec
+un poids nul sur l’entrée de bruit, garde le signal aussi longtemps
+qu’on veut.</li>
+<li><strong>12:30</strong> Si le réseau échoue, ce ne sera donc pas
+faute de capacité, mais faute d’avoir appris.</li>
+<li><strong>12:38</strong> Le protocole : deux cents séquences pour
+estimer, deux cents pour tester, toutes simulées.</li>
+<li><strong>12:46</strong> Un réseau récurrent à quatre états, entraîné
+par descente de gradient.</li>
+<li><strong>12:52</strong> On parle de réussite si au moins 95 pour cent
+des signes sont justes sur le test.</li>
+<li><strong>13:01</strong> Première mesure, avant tout entraînement.
+Quelle part du gradient atteint la date 1, où se trouve le signal ?</li>
+<li><strong>13:11</strong> On divise la norme de la dérivée par rapport
+au premier état par celle par rapport au dernier.</li>
+<li><strong>13:21</strong> Le résultat, en échelle logarithmique : les
+points s’alignent sur une droite descendante.</li>
+<li><strong>13:28</strong> Le gradient qui atteint la date 1 décroît
+géométriquement avec la longueur.</li>
+<li><strong>13:41</strong> Quelques valeurs : 0,455 pour deux dates ;
+4,6 fois dix puissance moins quatre pour dix ;</li>
+<li><strong>13:48</strong> 7 fois dix puissance moins huit pour vingt ;
+2,3 fois dix puissance moins quinze pour quarante dates.</li>
+<li><strong>13:58</strong> Entre trente et quarante dates, le rapport
+est divisé par environ 0,43 à chaque date supplémentaire :</li>
+<li><strong>14:07</strong> c’est le facteur moyen de ce réseau au
+départ. Pour quarante dates, le signal est, pour le gradient,
+pratiquement invisible.</li>
+<li><strong>14:19</strong> Entraînons maintenant.</li>
+<li><strong>14:21</strong> Pour chaque longueur, on lance huit
+entraînements, à partir de huit tirages différents des poids de départ,
+et on compte les réussites.</li>
+<li><strong>14:34</strong> En bleu, sans précaution particulière. Huit
+réussites sur huit pour cinq dates.</li>
+<li><strong>14:41</strong> Puis cinq, quatre, deux, trois, deux et une
+seule pour quatre-vingts dates.</li>
+<li><strong>14:47</strong> Plus la dépendance est lointaine, plus
+l’apprentissage échoue souvent.</li>
+<li><strong>14:54</strong> En vert, avec l’écrêtage du gradient, que
+nous allons voir. Il améliore nettement les longueurs intermédiaires
+:</li>
+<li><strong>15:04</strong> sept réussites sur huit à trente dates, six à
+quarante. Mais au-delà, à soixante et quatre-vingts dates, il n’y peut
+presque rien.</li>
+<li><strong>15:16</strong> Prudence : huit départs ne donnent que des
+tendances.</li>
+<li><strong>15:21</strong> Et relancés en R, les mêmes essais donnent
+les mêmes tendances, mais pas toujours les mêmes issues une à une. Nous
+allons voir pourquoi.</li>
+<li><strong>15:35</strong> L’écrêtage du gradient est une règle simple
+:</li>
+<li><strong>15:39</strong> si la norme du gradient dépasse un seuil c,
+on le ramène à la norme c, sans changer sa direction.</li>
+<li><strong>15:48</strong> Exemple : un gradient de norme 3 325, celui
+d’un facteur 1,5 sur vingt dates.</li>
+<li><strong>15:55</strong> Avec un pas de 0,1, les poids bougeraient de
+332,5 : un saut absurde.</li>
+<li><strong>16:01</strong> Écrêté à la norme 1, le déplacement n’est
+plus que de 0,1. L’écrêtage répare l’explosion.</li>
+<li><strong>16:08</strong> Il ne peut rien contre l’évanouissement :
+agrandir un gradient nul ne lui rend pas sa direction.</li>
+<li><strong>16:19</strong> Pourquoi des explosions ? Quand
+l’entraînement agrandit la mémoire du réseau, la perte présente des
+falaises :</li>
+<li><strong>16:28</strong> un plateau, puis une chute brutale. Au bord
+de la falaise, le gradient est énorme.</li>
+<li><strong>16:36</strong> Un essai concret, à trente dates. Sans
+écrêtage, le gradient atteint une norme de 728 ;</li>
+<li><strong>16:44</strong> le saut envoie les poids dans une région d’où
+ils ne reviennent pas : 48 pour cent au test, le hasard.</li>
+<li><strong>16:53</strong> Avec écrêtage, seize pas sont écrêtés, et le
+test est réussi à 100 pour cent. Un détail troublant :</li>
+<li><strong>17:01</strong> relancé en R, ce même essai sans écrêtage
+réussit.</li>
+<li><strong>17:06</strong> Au bord d’une falaise, les écarts d’arrondi
+entre deux langages suffisent à changer l’issue.</li>
+<li><strong>17:15</strong> Une dernière pratique, la rétropropagation
+tronquée : pour économiser calcul et mémoire, on ne remonte que K
+dates.</li>
+<li><strong>17:25</strong> C’est commode, mais une dépendance plus
+lointaine que K ne peut, par construction, pas être apprise.</li>
+<li><strong>17:35</strong> Revenons à la série bruitée de la séance 2.2,
+et apprenons enfin le réseau non linéaire :</li>
+<li><strong>17:43</strong> quatre états, la tangente, appris par
+rétropropagation dans le temps sur les deux cents premières dates.</li>
+<li><strong>17:53</strong> L’entrée est la série divisée par 3, pour
+rester dans la zone utile de la tangente. On mesure les erreurs tous les
+250 pas.</li>
+<li><strong>18:05</strong> En bleu, l’erreur sur les dates d’estimation
+: elle baisse sans cesse. En vert, l’erreur de validation :</li>
+<li><strong>18:14</strong> elle stagne autour de 2,26, puis baisse un
+peu vers 2,21, avant de remonter légèrement.</li>
+<li><strong>18:22</strong> Le réseau apprend surtout le bruit des dates
+d’estimation.</li>
+<li><strong>18:31</strong> Au meilleur point de validation, après 2 750
+pas : 2,2132 en validation et 2,1114 au test.</li>
+<li><strong>18:39</strong> Le réseau linéaire de la séance 2.2 faisait
+mieux sur les deux :</li>
+<li><strong>18:45</strong> 2,1849 et 1,9897. Sur une série linéaire et
+courte, la non-linéarité n’apporte que du surapprentissage.</li>
+<li><strong>18:54</strong> Règle du module : on garde le modèle
+simple.</li>
+<li><strong>19:00</strong> En code, le passage arrière est une boucle
+qui parcourt les dates à l’envers, en additionnant les
+contributions.</li>
+<li><strong>19:09</strong> Elle utilise les états gardés pendant le
+passage avant.</li>
+<li><strong>19:15</strong> En R : on part de la dérivée par rapport au
+dernier état. Pour chaque date, de L à 1 :</li>
+<li><strong>19:23</strong> on traverse la tangente, on ajoute la
+contribution de la date à la dérivée de W, puis on traverse W pour
+passer à la veille.</li>
+<li><strong>19:34</strong> En Python, la même boucle. Attention aux
+indices : en Python, Hs de t est l’état de la date t, l’état zéro étant
+rangé en premier.</li>
+<li><strong>19:46</strong> Contrôle : sur l’exemple à la main, les deux
+langages donnent moins 1,101619, égal aux différences finies à dix
+puissance moins neuf près.</li>
+<li><strong>19:58</strong> Le piège classique, oublier la dérivée de la
+tangente, est détecté immédiatement par ce contrôle.</li>
+<li><strong>20:09</strong> Faisons le bilan.</li>
+<li><strong>20:12</strong> Un : la dérivée d’un poids partagé est une
+somme de contributions, une par date.</li>
+<li><strong>20:20</strong> Deux : le passage arrière traverse la
+tangente puis le poids récurrent, date après date ; on le contrôle par
+différences finies.</li>
+<li><strong>20:32</strong> Trois : le gradient venu de loin est un
+produit de facteurs ; il s’évanouit ou explose géométriquement.</li>
+<li><strong>20:42</strong> Quatre : sur une tâche pourtant soluble, la
+réussite de l’apprentissage chute avec la distance.</li>
+<li><strong>20:51</strong> Cinq : l’écrêtage répare l’explosion, pas
+l’évanouissement.</li>
+<li><strong>20:58</strong> Première erreur : ne pas tester sa
+rétropropagation par différences finies.</li>
+<li><strong>21:06</strong> Deuxième erreur : conclure sur un seul
+entraînement. L’issue dépend des poids de départ, et même des
+arrondis.</li>
+<li><strong>21:16</strong> Troisième erreur : croire que l’écrêtage
+suffit. Il ne crée aucune mémoire.</li>
+<li><strong>21:25</strong> À vous. a : avec un facteur 0,8 par date, que
+reste-t-il du gradient après dix dates ? b :</li>
+<li><strong>21:33</strong> pour en garder au moins dix pour cent sur
+vingt dates, quel facteur faut-il au minimum ?</li>
+<li><strong>21:40</strong> c : un gradient de norme 50, un seuil de 5 :
+par quoi le multiplie-t-on ?</li>
+<li><strong>21:48</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>21:52</strong> a : 0,8 puissance 10, soit 0,107 : environ un
+dixième. b : 0,1 puissance un vingtième, soit 0,891 :</li>
+<li><strong>22:01</strong> il faut un facteur d’au moins 0,89. c : on le
+multiplie par 5 divisé par 50, soit 0,1.</li>
+<li><strong>22:11</strong> La séance 2.4 présente le LSTM. Il ajoute une
+cellule mémoire, mise à jour par addition plutôt que par
+multiplication,</li>
+<li><strong>22:22</strong> et des portes, qui décident quoi garder et
+quoi oublier.</li>
+<li><strong>22:28</strong> Quand la porte d’oubli vaut 1, le gradient
+traverse les dates sans être divisé. Nous reprendrons la tâche de
+mémoire pour le vérifier.</li>
+<li><strong>22:40</strong> Les références sont dans le chapitre de
+cours. Merci, et à la séance 2.4.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

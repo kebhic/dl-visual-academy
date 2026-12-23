@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 2.1 — Des séries temporelles aux séquences · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 2 · Séquences et attention</a> › Séance 2.1</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 2 · Séance 2.1 sur 8 · 26 min 03 s</p>
+<h1>Des séries temporelles aux séquences</h1>
+<p class='avertissement' role='note'><strong>Données simulées.</strong> La série de travail est un AR(1) simulé (serie_ar1_simulee.csv, produit par simuler_series.R ou simuler_series.py) ; la partie 6 du TP et la scène sur le piège du niveau lui ajoutent une tendance. Les comparaisons de modèles sont des résultats sur données simulées. Aucun résultat ne décrit une économie réelle.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m2-s01/affiche.jpg" data-hls="../../../media/m2-s01/index.m3u8" aria-label="Des séries temporelles aux séquences">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m2-s01/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M2_S01_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M2_S01_cours.pdf · 423 Ko</span></li>
+<li><a href='docs/DLVA_M2_S01_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M2_S01_exercices.pdf · 252 Ko</span></li>
+<li><a href='docs/DLVA_M2_S01_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M2_S01_tp.pdf · 367 Ko</span></li>
+<li><a href='docs/DLVA_M2_S01_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M2_S01_synthese.pdf · 215 Ko</span></li>
+<li><a href='docs/serie_ar1_simulee.csv' download>Données</a> <span>serie_ar1_simulee.csv · 5 Ko</span></li>
+<li><a href='docs/simuler_series.R' download>Programme R</a> <span>simuler_series.R · 1 Ko</span></li>
+<li><a href='docs/simuler_series.py' download>Programme Python</a> <span>simuler_series.py · 1 Ko</span></li>
+<li><a href='docs/tp_m2s01.R' download>Programme R</a> <span>tp_m2s01.R · 6 Ko</span></li>
+<li><a href='docs/tp_m2s01.py' download>Programme Python</a> <span>tp_m2s01.py · 6 Ko</span></li>
+<li><a href='docs/DLVA_M2_S01_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M2_S01_documents.zip · 1,3 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Première séance du module 2, consacré aux
+séquences et à l’attention.</li>
+<li><strong>00:13</strong> Le perceptron multicouche du module 1
+traitait des ménages, sans ordre entre eux. Une série économique, elle,
+avance dans le temps.</li>
+<li><strong>00:25</strong> La question : comment donner un passé à un
+réseau qui n’en a pas, sans tricher avec le futur ?</li>
+<li><strong>00:33</strong> Tricher, ici, veut dire estimer un modèle
+avec des données qu’on ne connaîtrait pas au moment de prévoir.</li>
+<li><strong>00:43</strong> La réponse tient en deux outils :</li>
+<li><strong>00:46</strong> la fenêtre glissante, qui transforme une
+série en exemples, et le découpage</li>
+<li><strong>00:53</strong> dans l’ordre du temps, qui empêche le futur
+d’entrer dans l’estimation.</li>
+<li><strong>01:01</strong> À la fin de cette séance, vous saurez : un,
+expliquer pourquoi l’ordre des dates compte.</li>
+<li><strong>01:10</strong> Deux : construire des fenêtres glissantes, et
+la matrice des exemples qu’elles forment.</li>
+<li><strong>01:18</strong> Trois : découper une série en périodes
+d’estimation, de validation et de test, dans l’ordre du temps.</li>
+<li><strong>01:28</strong> Quatre : calculer trois prévisions de
+référence : la prévision naïve, la moyenne et le modèle
+autorégressif.</li>
+<li><strong>01:38</strong> Cinq : montrer qu’un neurone linéaire
+appliqué à une fenêtre est exactement un modèle autorégressif.</li>
+<li><strong>01:49</strong> D’abord l’ordre des dates : pourquoi une
+série n’est pas un échantillon de ménages.</li>
+<li><strong>01:57</strong> Puis les fenêtres glissantes, calculées à la
+main sur huit valeurs.</li>
+<li><strong>02:04</strong> Ensuite le découpage chronologique, et la
+fuite que provoque le découpage aléatoire.</li>
+<li><strong>02:12</strong> Puis trois prévisions de référence, que tout
+modèle devra battre.</li>
+<li><strong>02:18</strong> Enfin le réseau appliqué aux fenêtres, et un
+piège qui montre pourquoi l’ordre du temps compte.</li>
+<li><strong>02:28</strong> Au module 1, le réseau apprenait sur des
+ménages. Leur ordre dans le fichier ne comptait pas :</li>
+<li><strong>02:36</strong> mélanger les lignes donne exactement la même
+estimation.</li>
+<li><strong>02:44</strong> Une série temporelle est différente. Voici
+300 valeurs d’une série simulée, dans l’ordre des dates.</li>
+<li><strong>02:53</strong> Une valeur haute est souvent suivie d’une
+valeur haute : la série a une mémoire.</li>
+<li><strong>03:01</strong> On mesure cette mémoire par l’autocorrélation
+d’ordre 1 :</li>
+<li><strong>03:06</strong> la corrélation de la séance 0.4, calculée
+entre la série et la même série décalée d’une date.</li>
+<li><strong>03:15</strong> Dans l’ordre, l’autocorrélation vaut
+0,754.</li>
+<li><strong>03:19</strong> Mélangeons maintenant les 300 dates au
+hasard, comme on mélangerait des ménages.</li>
+<li><strong>03:26</strong> Les mêmes valeurs, dans un autre ordre :
+l’autocorrélation tombe à moins 0,063, pratiquement zéro.</li>
+<li><strong>03:36</strong> Leçon : pour une série, mélanger les dates
+détruit précisément l’information qui sert à prévoir.</li>
+<li><strong>03:44</strong> Le réseau doit donc recevoir le passé, dans
+l’ordre.</li>
+<li><strong>03:50</strong> Notre série de travail est simulée. Chaque
+valeur vaut 0,7 fois la précédente, plus un choc epsilon.</li>
+<li><strong>03:59</strong> C’est un modèle autorégressif d’ordre 1, noté
+AR(1), sur 300 dates, à partir de y zéro égal à zéro.</li>
+<li><strong>04:09</strong> Les chocs sont produits comme au module 0
+:</li>
+<li><strong>04:12</strong> la somme de douze nombres uniformes, moins 6,
+donne une loi proche de la loi normale centrée réduite.</li>
+<li><strong>04:21</strong> Les uniformes viennent du générateur de Park
+et Miller, avec la graine 2101 : R et Python obtiennent exactement la
+même série.</li>
+<li><strong>04:33</strong> La théorie de l’AR(1) donne une moyenne
+nulle, un écart-type de 1 sur racine de</li>
+<li><strong>04:40</strong> 1 moins 0,7 au carré, soit 1,400, et une
+autocorrélation d’ordre 1 égale à 0,7.</li>
+<li><strong>04:48</strong> Construisons les premières valeurs. Le
+premier choc vaut 0,0469 : y1 vaut 0,0469.</li>
+<li><strong>04:55</strong> Le deuxième choc vaut moins 0,4221 : y2 vaut
+0,7 fois 0,0469 moins 0,4221, soit moins 0,3893.</li>
+<li><strong>05:04</strong> Puis y3 vaut moins 0,9756, et y4 vaut 1,0748.
+Chaque valeur porte la trace de la précédente.</li>
+<li><strong>05:15</strong> Les 300 valeurs, tracées dans l’ordre.</li>
+<li><strong>05:19</strong> Sur l’échantillon : moyenne moins 0,127,
+écart-type 1,499, autocorrélation 0,754.</li>
+<li><strong>05:26</strong> Elles sont proches des valeurs théoriques,
+sans leur être égales : 300 dates forment un échantillon, pas la loi
+elle-même.</li>
+<li><strong>05:38</strong> L’outil central de la séance : la fenêtre
+glissante. On prend p valeurs consécutives :</li>
+<li><strong>05:46</strong> ce sont les entrées. La valeur qui les suit
+est la cible, ce qu’on veut prévoir.</li>
+<li><strong>05:54</strong> Prenons les huit premières valeurs de la
+série, arrondies à deux décimales.</li>
+<li><strong>06:04</strong> Avec p égale 3 : la première fenêtre contient
+y1, y2, y3 ; sa cible est y4. On recopie la ligne dans le tableau.</li>
+<li><strong>06:15</strong> Puis la fenêtre glisse d’une date : y2, y3,
+y4, avec la cible y5.</li>
+<li><strong>06:20</strong> Et ainsi de suite, jusqu’à la dernière
+fenêtre : y5, y6, y7, avec la cible y8.</li>
+<li><strong>06:28</strong> En général : la fenêtre x indice t contient
+les p valeurs qui précèdent la date t, et sa cible est y t.</li>
+<li><strong>06:37</strong> La première cible possible est à la date p
+plus 1 : on obtient n moins p couples. Ici, 8 moins 3 : cinq
+couples.</li>
+<li><strong>06:48</strong> Les couples s’empilent. On obtient une
+matrice X, avec une ligne par fenêtre et une colonne par retard, et un
+vecteur des cibles.</li>
+<li><strong>07:01</strong> Avec p égale 3 : la première ligne de X est
+y1, y2, y3, en face de la cible y4.</li>
+<li><strong>07:08</strong> La dernière ligne contient les trois valeurs
+qui précèdent la dernière date.</li>
+<li><strong>07:15</strong> Pour notre série de 300 dates, avec trois
+retards, X a 297 lignes et 3 colonnes.</li>
+<li><strong>07:22</strong> Chaque ligne joue le rôle d’un individu pour
+le réseau du module 1 : tout ce que nous savons faire s’applique.</li>
+<li><strong>07:33</strong> Attention à une différence. Deux fenêtres
+voisines se chevauchent : x4 et x5 partagent deux valeurs sur trois, y2
+et y3.</li>
+<li><strong>07:45</strong> Les lignes de X ne sont donc pas
+indépendantes, contrairement à des ménages tirés au hasard. Cette
+dépendance aura deux conséquences :</li>
+<li><strong>07:56</strong> sur la façon de découper l’échantillon, tout
+de suite, et sur la précision des erreurs de prévision, à la séance
+2.7.</li>
+<li><strong>08:08</strong> Comment découper une série ? Dans l’ordre du
+temps. On estime sur le passé. On choisit entre plusieurs modèles sur la
+période suivante.</li>
+<li><strong>08:20</strong> Et on juge le modèle retenu sur la dernière
+période, qui n’a servi à rien d’autre.</li>
+<li><strong>08:32</strong> Les dates 1 à 200 servent à l’estimation : on
+y calcule les coefficients.</li>
+<li><strong>08:39</strong> Les dates 201 à 250 forment la validation :
+on y compare les modèles candidats, par exemple le nombre de
+retards.</li>
+<li><strong>08:50</strong> Les dates 251 à 300 forment le test : on n’y
+touche qu’une fois, à la fin, pour mesurer l’erreur du modèle
+retenu.</li>
+<li><strong>09:04</strong> La règle qui résume tout :</li>
+<li><strong>09:07</strong> pour prévoir y t, on n’utilise que les
+valeurs connues avant t, et des coefficients estimés sur une période
+antérieure à celle qu’on juge.</li>
+<li><strong>09:19</strong> C’est la situation réelle du prévisionniste :
+le futur, il ne l’a pas.</li>
+<li><strong>09:26</strong> Remarque : la fenêtre de la date 251 contient
+les valeurs des dates 248 à 250, qui appartiennent à la validation.</li>
+<li><strong>09:36</strong> Ce n’est pas une fuite : à la date 251, ces
+valeurs sont déjà connues.</li>
+<li><strong>09:44</strong> Que se passerait-il avec le découpage
+aléatoire du module 1 ?</li>
+<li><strong>09:49</strong> Les fenêtres seraient réparties au hasard
+entre l’estimation et le test. Regardons ce que cela implique, sur nos
+cinq fenêtres.</li>
+<li><strong>10:03</strong> Supposons que le hasard envoie la première et
+la quatrième fenêtre au test, les autres à l’estimation.</li>
+<li><strong>10:12</strong> La cible de la première fenêtre de test est
+y4. Or y4 est une entrée de la deuxième fenêtre, qui sert à
+l’estimation.</li>
+<li><strong>10:23</strong> Autrement dit, la réponse du test a été vue
+pendant l’estimation.</li>
+<li><strong>10:29</strong> Et l’estimation utilise des valeurs
+postérieures à la date qu’on prétend prévoir. Aucun prévisionniste ne
+dispose de ces informations.</li>
+<li><strong>10:42</strong> Combien cela coûte-t-il ? Cela dépend de la
+série. Sur une série stable, l’erreur mesurée change souvent peu.</li>
+<li><strong>10:51</strong> Sur une série qui évolue, la tromperie peut
+être grande, et l’erreur de test ne la montre pas.</li>
+<li><strong>10:59</strong> Nous le mesurerons à la fin de la séance. En
+attendant, la règle est sans exception : découpage chronologique.</li>
+<li><strong>11:11</strong> Avant de construire le moindre modèle, on
+calcule des prévisions de référence.</li>
+<li><strong>11:18</strong> Un modèle qui ne bat pas la plus simple
+d’entre elles n’apporte rien, aussi savant soit-il.</li>
+<li><strong>11:26</strong> Première référence, la prévision naïve :
+demain ressemblera à aujourd’hui, y chapeau t égale y t moins 1.</li>
+<li><strong>11:35</strong> Deuxième référence, la moyenne de la période
+d’estimation :</li>
+<li><strong>11:41</strong> moins 0,0889. On mesure l’erreur par la
+racine de l’erreur quadratique moyenne, la RMSE, sur les m dates
+jugées.</li>
+<li><strong>11:54</strong> Sur la période de test, en blanc, la série.
+En orange, la prévision naïve :</li>
+<li><strong>12:00</strong> la même courbe, décalée d’une date. En bleu,
+la moyenne : une droite.</li>
+<li><strong>12:10</strong> Sur le test, la naïve fait une RMSE de 1,0100
+; la moyenne, 1,3409. La mémoire de la série rend la naïve bien
+meilleure que la moyenne.</li>
+<li><strong>12:23</strong> Dernière ligne, une illustration : comme la
+série est simulée, on connaît le vrai coefficient 0,7. Prévoir avec lui
+donne 0,9310 :</li>
+<li><strong>12:35</strong> la part de l’erreur due aux seuls chocs,
+impossibles à prévoir. Sur des données réelles, cette ligne n’existe
+pas.</li>
+<li><strong>12:46</strong> La cible est fixée : faire mieux que 1,0100,
+sachant qu’on ne descendra guère sous 0,93.</li>
+<li><strong>12:55</strong> Troisième référence, la plus sérieuse : le
+modèle autorégressif d’ordre p.</li>
+<li><strong>13:01</strong> C’est une régression de y t sur ses p valeurs
+passées, autrement dit sur la fenêtre, estimée par les moindres carrés
+de la séance 0.5.</li>
+<li><strong>13:14</strong> Pour p égale 1, sur les 199 fenêtres de la
+période d’estimation : une constante de moins 0,0233 et un coefficient
+de 0,7634.</li>
+<li><strong>13:25</strong> Le vrai coefficient vaut 0,7 : l’estimation
+s’en approche, sans l’atteindre exactement.</li>
+<li><strong>13:34</strong> Combien de retards prendre ?</li>
+<li><strong>13:37</strong> On estime les douze modèles, de AR(1) à
+AR(12), sur la période d’estimation, et on calcule leur RMSE sur la
+validation.</li>
+<li><strong>13:47</strong> La plus petite est celle de AR(1) : 1,0629.
+Ajouter des retards ne fait qu’ajouter du bruit.</li>
+<li><strong>14:00</strong> Le modèle retenu, AR(1), passe au test :
+0,9367. Il bat nettement la naïve, 1,0100, et s’approche de la limite de
+0,93.</li>
+<li><strong>14:10</strong> AR(12), avec ses treize coefficients, fait
+moins bien : 0,9559.</li>
+<li><strong>14:17</strong> Un détail instructif : sur le test, AR(2)
+ferait un peu mieux, 0,9288. Le choisir parce qu’il gagne sur le test,
+ce serait encore tricher :</li>
+<li><strong>14:29</strong> le test serait devenu une seconde validation,
+et son erreur ne mesurerait plus rien.</li>
+<li><strong>14:38</strong> Passons au réseau, par son cas le plus simple
+: un seul neurone, sans couche cachée, dont l’activation est
+l’identité.</li>
+<li><strong>14:48</strong> Appliqué à une fenêtre, il calcule b plus la
+somme des w fois les valeurs passées.</li>
+<li><strong>14:57</strong> Le voici, avec une fenêtre de trois valeurs.
+On reconnaît exactement la forme du modèle autorégressif :</li>
+<li><strong>15:06</strong> les poids w jouent le rôle des coefficients b
+de l’AR, et le biais celui de la constante.</li>
+<li><strong>15:14</strong> Démonstration. Le neurone est entraîné en
+minimisant l’erreur quadratique moyenne.</li>
+<li><strong>15:21</strong> Or cette perte est la somme des carrés des
+résidus, divisée par m.</li>
+<li><strong>15:27</strong> Diviser par une constante ne déplace pas le
+minimum : le neurone et les moindres carrés minimisent la même
+fonction.</li>
+<li><strong>15:38</strong> La perte est convexe, avec un seul minimum,
+celui de la séance 0.5.</li>
+<li><strong>15:44</strong> Donc, s’il converge, le neurone retrouve
+exactement les coefficients de l’AR. Un neurone linéaire sur une fenêtre
+est un AR(p).</li>
+<li><strong>15:59</strong> Vérifions avec p égale 1, par la descente de
+gradient du module 1, avec un pas de 0,1 et un départ à zéro. La perte
+part de 2,2918.</li>
+<li><strong>16:10</strong> Après un pas, w vaut 0,3501. Après dix pas,
+0,7615. Après cent pas, 0,7634, avec une perte de 0,9534 : exactement
+les moindres carrés.</li>
+<li><strong>16:23</strong> Ajoutons maintenant une couche cachée de
+quatre neurones, avec la tangente hyperbolique.</li>
+<li><strong>16:31</strong> Le réseau devient un modèle autorégressif non
+linéaire : la prévision est une fonction quelconque, apprise, de la
+fenêtre.</li>
+<li><strong>16:46</strong> La formule est celle du module 1. Avec une
+fenêtre d’une valeur, le réseau a 13 paramètres ; avec trois valeurs,
+21.</li>
+<li><strong>16:56</strong> On l’entraîne par descente de gradient, 5 000
+pas de 0,05, sur la même période d’estimation que l’AR.</li>
+<li><strong>17:10</strong> Résultat sur le test : le réseau à une valeur
+fait 0,9470, celui à trois valeurs 0,9595.</li>
+<li><strong>17:17</strong> Tous deux battent la naïve, mais aucun ne bat
+l’AR(1), à 0,9367.</li>
+<li><strong>17:24</strong> C’est attendu : la série est linéaire par
+construction, et l’AR est déjà le bon modèle.</li>
+<li><strong>17:31</strong> Le réseau n’a rien de plus à découvrir, et
+ses paramètres supplémentaires coûtent un peu de précision.</li>
+<li><strong>17:40</strong> D’où la règle du module : un réseau doit au
+moins égaler l’AR, sinon on garde l’AR.</li>
+<li><strong>17:49</strong> Promis plus tôt : le coût du découpage
+aléatoire. Ajoutons à notre série une tendance, 0,05 fois t.</li>
+<li><strong>17:58</strong> La série z monte, comme un indice de prix en
+niveau. On compare deux découpages, de même taille, avec le même
+réseau.</li>
+<li><strong>18:13</strong> Premier découpage, aléatoire : 50 fenêtres de
+test tirées au hasard parmi toutes les dates. Second découpage,
+chronologique :</li>
+<li><strong>18:24</strong> les 50 dernières dates. Dans les deux cas,
+247 fenêtres d’estimation, trois retards, et le même réseau à quatre
+neurones.</li>
+<li><strong>18:38</strong> Résultat pour le réseau. Avec le découpage
+aléatoire, l’erreur de test vaut 1,1149 :</li>
+<li><strong>18:46</strong> rassurant. Avec le découpage chronologique,
+elle vaut 1,9915 : presque le double.</li>
+<li><strong>18:54</strong> Pourquoi ? Avec le découpage chronologique,
+le réseau n’a vu que des niveaux inférieurs à 13,04.</li>
+<li><strong>19:02</strong> Au test, la série monte jusqu’à 17,04. Or la
+tangente hyperbolique plafonne :</li>
+<li><strong>19:09</strong> le réseau ne sait pas sortir des niveaux
+qu’il a vus.</li>
+<li><strong>19:14</strong> Avec le découpage aléatoire, chaque date de
+test a des voisines dans l’estimation : l’échec est caché.</li>
+<li><strong>19:23</strong> L’AR, linéaire, extrapole sans difficulté :
+1,0637 en chronologique. Et le remède pour le réseau est classique en
+économétrie :</li>
+<li><strong>19:34</strong> travailler en différences, delta z, la
+variation d’une date à l’autre.</li>
+<li><strong>19:41</strong> Le réseau prévoit la variation, on l’ajoute
+au dernier niveau connu : 1,0347.</li>
+<li><strong>19:48</strong> Deux leçons. Le découpage aléatoire peut
+cacher un échec grave.</li>
+<li><strong>19:54</strong> Et un réseau se nourrit de variations, comme
+une inflation, plutôt que de niveaux, comme un indice des prix.</li>
+<li><strong>20:03</strong> Ce sera notre choix à la séance 2.8.</li>
+<li><strong>20:08</strong> Un point de niveau doctorat, pour comprendre
+ce qui vient de se passer.</li>
+<li><strong>20:14</strong> Apprendre sur le passé pour prévoir le futur
+n’a de sens que si la loi de la série ne change pas avec le temps.</li>
+<li><strong>20:25</strong> La notion précise est la stationnarité faible
+:</li>
+<li><strong>20:29</strong> la moyenne est la même à toutes les dates, et
+la covariance entre deux dates ne dépend que de leur écart k.</li>
+<li><strong>20:38</strong> L’AR(1) est stationnaire si son coefficient
+est inférieur à 1 en valeur absolue ; ses autocorrélations valent alors
+phi puissance k.</li>
+<li><strong>20:51</strong> La série z, elle, n’est pas stationnaire : sa
+moyenne augmente avec t.</li>
+<li><strong>20:57</strong> Sa différence, delta z, égale 0,05 plus delta
+y, l’est. C’est pourquoi le réseau réussit sur les différences.</li>
+<li><strong>21:08</strong> Les autocorrélations de notre série, en
+barres bleues, et la théorie, 0,7 puissance k, en points jaunes. Elles
+décroissent ensemble :</li>
+<li><strong>21:20</strong> 0,754, 0,550, 0,404, contre 0,7, 0,49, 0,343.
+Au-delà, l’échantillon s’écarte un peu de la théorie :</li>
+<li><strong>21:28</strong> 300 dates ne suffisent pas à mesurer finement
+les retards lointains.</li>
+<li><strong>21:35</strong> Deux conséquences. D’abord, une erreur de
+test calculée sur 50 dates dépendantes est une estimation, avec sa
+propre incertitude :</li>
+<li><strong>21:46</strong> la séance 2.7 apprendra à la mesurer.</li>
+<li><strong>21:50</strong> Ensuite, une série non stationnaire se
+transforme avant d’être donnée au réseau : différences, taux de
+croissance.</li>
+<li><strong>22:01</strong> En code, deux choses suffisent : une fonction
+qui construit les fenêtres, et un découpage par les dates. R de base et
+NumPy suffisent.</li>
+<li><strong>22:14</strong> En R : pour chaque date t, de p plus 1 à n,
+on prend les valeurs de t moins p à t moins 1.</li>
+<li><strong>22:22</strong> La date de chaque cible permet ensuite de
+découper : estimation si t est inférieur ou égal à 200.</li>
+<li><strong>22:31</strong> En Python : la fonction sliding window view
+de NumPy donne toutes les fenêtres d’un coup ; on retire la dernière,
+qui n’a pas de cible.</li>
+<li><strong>22:43</strong> Les cibles commencent au quatrième élément,
+d’indice 3, car Python compte à partir de zéro.</li>
+<li><strong>22:52</strong> Contrôle : la première ligne est la même dans
+les deux langages, 0,0469, moins 0,3893, moins 0,9756, avec la cible
+1,0748. Un piège en R :</li>
+<li><strong>23:04</strong> la fonction embed construit aussi des
+fenêtres, mais range les colonnes à</li>
+<li><strong>23:10</strong> l’envers, la cible en premier, puis les
+retards du plus récent au plus ancien.</li>
+<li><strong>23:19</strong> Faisons le bilan.</li>
+<li><strong>23:22</strong> Un : une série a une mémoire, que le mélange
+des dates détruit.</li>
+<li><strong>23:29</strong> Deux : les fenêtres glissantes transforment n
+valeurs en n moins p couples, qui se chevauchent.</li>
+<li><strong>23:38</strong> Trois : on découpe dans l’ordre du temps :
+estimer, choisir, puis juger une seule fois.</li>
+<li><strong>23:46</strong> Quatre : la naïve et l’AR sont les références
+que tout réseau doit battre.</li>
+<li><strong>23:53</strong> Cinq : un neurone linéaire sur une fenêtre
+est un AR ; le perceptron multicouche en est la version non
+linéaire.</li>
+<li><strong>24:06</strong> Première erreur : découper au hasard. Le
+futur entre dans l’estimation, et l’erreur de test peut cacher un
+échec.</li>
+<li><strong>24:16</strong> Deuxième erreur : oublier la prévision naïve.
+Un modèle compliqué peut faire pire qu’elle.</li>
+<li><strong>24:25</strong> Troisième erreur : choisir le modèle sur le
+test. Le test devient une validation, et ne mesure plus rien.</li>
+<li><strong>24:36</strong> À vous. a : une série de six valeurs, avec
+des fenêtres de deux valeurs : combien de couples ? b :</li>
+<li><strong>24:45</strong> avec le modèle AR(1) estimé, si la dernière
+valeur connue vaut 2, quelle est la prévision ?</li>
+<li><strong>24:53</strong> c : pour la série 2, 3, 1, 2, quelle est la
+RMSE de la prévision naïve ?</li>
+<li><strong>25:00</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>25:05</strong> a : six moins deux, soit quatre couples. b :
+moins 0,0233 plus 0,7634 fois 2, soit 1,5035. c : la naïve prévoit 2,
+puis 3, puis 1 ;</li>
+<li><strong>25:16</strong> les erreurs valent 1, moins 2 et 1 ; la
+moyenne de leurs carrés vaut 2 ; la RMSE vaut racine de 2, soit
+1,414.</li>
+<li><strong>25:28</strong> Une limite demeure. La fenêtre a une longueur
+fixée : au-delà de p dates, le passé est oublié.</li>
+<li><strong>25:37</strong> La séance 2.2 présente le réseau récurrent.
+Il garde un état h, mis à jour à chaque date avec les mêmes poids,</li>
+<li><strong>25:47</strong> et cet état résume tout le passé, quelle que
+soit sa longueur.</li>
+<li><strong>25:54</strong> Les références sont dans le chapitre de
+cours. Merci, et à la séance 2.2.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

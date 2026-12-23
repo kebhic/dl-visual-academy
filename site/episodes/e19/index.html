@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 19 — Initialisation des poids : Xavier (Glorot) et He · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-D">Partie D</a> › Épisode 19</nav>
+<article class="fiche partie-y">
+<p class="surtitre">Épisode 19 · Partie D · 10 min 08 s</p>
+<h1>Initialisation des poids : Xavier (Glorot) et He</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e19/affiche.jpg" data-hls="../../media/e19/index.m3u8" aria-label="Initialisation des poids : Xavier (Glorot) et He">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e19/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e18/">← Épisode 18 · Optimiseurs : SGD, Momentum, RMSProp et Adam</a>
+<a class="suiv" href="../e20/">Épisode 20 · L&#x27;entraînement : epochs, batches, learning rate →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:06</strong> Tous les optimiseurs répètent la même
+opération : partir d’un point, et le corriger.</li>
+<li><strong>00:14</strong> Mais d’où partir ? Avant le premier pas, il
+faut bien donner une valeur à chaque poids.</li>
+<li><strong>00:22</strong> Tous à zéro ? Tous égaux ? Au hasard ? Ce
+choix peut décider si un réseau profond apprend, ou non.</li>
+<li><strong>00:33</strong> Premier objectif : comprendre pourquoi des
+poids tous égaux ne peuvent pas convenir.</li>
+<li><strong>00:41</strong> Deuxième objectif : comprendre pourquoi
+l’amplitude des poids aléatoires compte.</li>
+<li><strong>00:49</strong> Troisième objectif : établir deux règles,
+celle de Xavier Glorot et celle de He.</li>
+<li><strong>00:58</strong> Ouvrons nos quatre espaces. Un petit réseau :
+deux entrées, deux neurones cachés ReLU, une sortie.</li>
+<li><strong>01:06</strong> Donnons la même valeur à tous les poids :
+0,5. Les biais sont nuls.</li>
+<li><strong>01:13</strong> Présentons-lui x égale 1, 2, de cible y égale
+2. Le premier neurone caché calcule 0,5 fois 1, plus 0,5 fois 2 :
+1,5.</li>
+<li><strong>01:24</strong> Le second fait exactement le même calcul :
+1,5. Et la sortie vaut 1,5.</li>
+<li><strong>01:30</strong> Rétropropageons. Le signal d’erreur de sortie
+vaut moins 0,5. Il revient par deux poids égaux : chaque neurone caché
+reçoit moins 0,25.</li>
+<li><strong>01:43</strong> Le gradient des poids de la première couche a
+donc deux lignes identiques.</li>
+<li><strong>01:50</strong> Faisons un pas de descente, avec êta égale
+0,1. Les deux neurones reçoivent la même correction.</li>
+<li><strong>01:59</strong> Ils étaient identiques : ils le restent, pas
+après pas.</li>
+<li><strong>02:04</strong> C’est le problème de la symétrie : deux
+neurones cachés, mais un seul utile.</li>
+<li><strong>02:11</strong> Avec des poids tous nuls, c’est pire : ici,
+tous les gradients des poids seraient nuls.</li>
+<li><strong>02:19</strong> Le remède : briser la symétrie, en tirant les
+poids au hasard. Reste une question : avec quelle amplitude ?</li>
+<li><strong>02:30</strong> Faisons une expérience. Un réseau profond :
+dix couches de cent neurones, activation tangente hyperbolique.</li>
+<li><strong>02:40</strong> Les poids suivent une loi normale, de moyenne
+nulle et d’écart-type sigma.</li>
+<li><strong>02:47</strong> Nous lui présentons mille observations
+aléatoires.</li>
+<li><strong>02:51</strong> À chaque couche, mesurons la taille des
+activations : la racine de la moyenne de leurs carrés.</li>
+<li><strong>03:04</strong> Premier essai : de petits poids, sigma égale
+0,01.</li>
+<li><strong>03:08</strong> La taille vaut 0,099 à la première couche,
+puis elle est divisée par dix à chaque couche. Le signal s’éteint.</li>
+<li><strong>03:19</strong> Second essai : de grands poids, sigma égale
+1. La taille reste collée à 0,96, tout près de la borne de la tangente
+hyperbolique.</li>
+<li><strong>03:31</strong> À la dixième couche, 88 pour cent des
+activations dépassent 0,9 en valeur absolue.</li>
+<li><strong>03:38</strong> Les neurones sont saturés : la dérivée y est
+presque nulle, les gradients ne passent plus.</li>
+<li><strong>03:47</strong> Trop petits, le signal s’éteint. Trop grands,
+les neurones saturent. Cherchons la bonne amplitude par le calcul.</li>
+<li><strong>03:58</strong> Regardons un seul neurone, avant l’activation
+: la somme pondérée de ses n entrées. Laissons le biais à zéro.</li>
+<li><strong>04:08</strong> Les poids sont indépendants, de moyenne
+nulle, de variance sigma carré. Ils ne dépendent pas des entrées.</li>
+<li><strong>04:18</strong> Prenons un seul terme. Sa moyenne est nulle ;
+sa variance est donc la moyenne de son carré.</li>
+<li><strong>04:26</strong> Par indépendance : sigma carré, fois la
+moyenne de x carré.</li>
+<li><strong>04:32</strong> Les n termes sont indépendants : leurs
+variances s’ajoutent. La variance de z vaut n, fois sigma carré, fois la
+moyenne de x carré.</li>
+<li><strong>04:44</strong> Autrement dit : chaque couche multiplie la
+variance du signal par n sigma carré.</li>
+<li><strong>04:52</strong> Vérifions, avec n égale 100. Pour sigma égale
+0,01 : le facteur vaut un centième.</li>
+<li><strong>04:59</strong> La variance est divisée par cent, donc la
+taille par dix. C’est bien la courbe rouge.</li>
+<li><strong>05:07</strong> Pour sigma égale 1 : le facteur vaut
+cent.</li>
+<li><strong>05:11</strong> Le signal décuple à chaque couche, et la
+tangente hyperbolique l’écrase contre ses bornes. C’est la courbe
+orange.</li>
+<li><strong>05:22</strong> Il faut donc un facteur égal à 1 : sigma
+carré égale 1 sur n. Plus un neurone a d’entrées, plus ses poids doivent
+être petits.</li>
+<li><strong>05:34</strong> Ce raisonnement fonde la règle proposée en
+2010 par Xavier Glorot et Yoshua Bengio. Ils remarquent qu’il y a deux
+signaux à préserver.</li>
+<li><strong>05:47</strong> À l’aller, les activations : la condition
+porte sur le nombre d’entrées, n in.</li>
+<li><strong>05:54</strong> Au retour, les gradients : le même calcul,
+que nous admettons, donne une condition sur le nombre de sorties, n
+out.</li>
+<li><strong>06:05</strong> On ne peut pas toujours satisfaire les deux.
+La règle de Xavier est un compromis : sigma carré égale 2, sur n in plus
+n out.</li>
+<li><strong>06:17</strong> On peut aussi tirer les poids uniformément
+entre moins a et a.</li>
+<li><strong>06:22</strong> La variance vaut alors a carré sur 3 : d’où a
+égale racine de 6, sur n in plus n out.</li>
+<li><strong>06:30</strong> Un exemple : 4 entrées, 2 sorties. Sigma
+carré vaut 2 sur 6 : un tiers.</li>
+<li><strong>06:37</strong> Et a vaut racine de 6 sur 6 : 1. Entre moins
+1 et 1, la variance vaut bien un tiers.</li>
+<li><strong>06:45</strong> Revenons à notre réseau : cent entrées, cent
+sorties. Sigma carré vaut 2 sur 200 : un centième. Simulons.</li>
+<li><strong>06:55</strong> La taille vaut 0,63, puis 0,33, puis 0,23 à
+la dixième couche.</li>
+<li><strong>07:00</strong> Elle diminue lentement, car la tangente
+hyperbolique comprime le signal ; mais rien ne s’éteint, rien ne
+sature.</li>
+<li><strong>07:12</strong> Notre calcul supposait que l’activation
+laisse passer le signal.</li>
+<li><strong>07:17</strong> C’est à peu près vrai pour la tangente
+hyperbolique, près de zéro. Pas pour la ReLU.</li>
+<li><strong>07:25</strong> La ReLU annule les valeurs négatives. Or z
+est aussi souvent négatif que positif : la moitié du carré du signal
+disparaît.</li>
+<li><strong>07:37</strong> D’une couche à la suivante, le facteur n’est
+donc plus n sigma carré, mais sa moitié.</li>
+<li><strong>07:45</strong> Pour qu’il vaille 1, il faut doubler la
+variance des poids : sigma carré égale 2 sur n in.</li>
+<li><strong>07:53</strong> C’est la règle proposée en 2015 par Kaiming
+He et ses coauteurs.</li>
+<li><strong>07:59</strong> Vérifions sur le même réseau, avec des ReLU.
+D’abord avec sigma carré égale 1 sur n : un facteur un demi par
+couche.</li>
+<li><strong>08:10</strong> La taille passe de 0,70 à 0,035 en dix
+couches : le signal s’éteint, lentement mais sûrement.</li>
+<li><strong>08:19</strong> Avec la règle de He, sigma carré égale 0,02 :
+la taille reste voisine de 1.</li>
+<li><strong>08:26</strong> Elle fluctue, car le tirage est aléatoire ;
+mais elle ne s’éteint plus.</li>
+<li><strong>08:34</strong> En pratique, cela tient en une ligne. En
+Python, avec NumPy :</li>
+<li><strong>08:39</strong> on tire une matrice de n out lignes et n in
+colonnes, d’écart-type racine de 2 sur n in.</li>
+<li><strong>08:47</strong> Les biais, eux, peuvent partir de zéro : les
+poids aléatoires suffisent à briser la symétrie.</li>
+<li><strong>08:56</strong> En R, l’écriture est la même. Pour la règle
+de Xavier, on remplace la variance par 2, sur n in plus n out.</li>
+<li><strong>09:07</strong> Résumons.</li>
+<li><strong>09:13</strong> Des poids tous égaux sont à proscrire : les
+neurones resteraient identiques. On les tire au hasard, avec une moyenne
+nulle.</li>
+<li><strong>09:25</strong> Règle de Xavier : 2, sur n in plus n out ;
+pour la tangente hyperbolique et la sigmoïde.</li>
+<li><strong>09:33</strong> Règle de He : 2 sur n in ; pour la ReLU.</li>
+<li><strong>09:37</strong> Dans les deux cas, l’idée est la même : que
+le signal traverse le réseau sans s’éteindre ni exploser.</li>
+<li><strong>09:48</strong> Nous savons d’où partir, et comment avancer.
+Reste à organiser l’entraînement :</li>
+<li><strong>09:55</strong> combien de passages sur les données, par lots
+de quelle taille, avec quel taux d’apprentissage ?</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3 id="initialisation-des-poids-xavier-glorot-et-he">Initialisation des
+poids : Xavier (Glorot) et He</h3>
+<p><strong>Durée</strong> : environ 10 min · <strong>Prérequis</strong>
+: épisodes 9, 15, 17 · <strong>Suite</strong> : épisode 20 (entraînement
+: epochs, batches, learning rate)</p>
+<blockquote>
+<p>Les exemples numériques sont <strong>fictifs</strong> ; les courbes
+sont des <strong>simulations</strong> (graine fixée).</p>
+</blockquote>
+<h4 id="objectifs">1. Objectifs</h4>
+<ol type="1">
+<li>Comprendre pourquoi des poids tous égaux ne peuvent pas convenir
+(symétrie).</li>
+<li>Comprendre pourquoi l’amplitude des poids aléatoires compte
+(propagation de la variance).</li>
+<li>Établir deux règles : Xavier (Glorot) et He.</li>
+</ol>
+<h4 id="plan-du-film">2. Plan du film</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scène</th>
+<th>Contenu</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>D’où partir ? Objectifs</td>
+<td>introduction</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>Réseau (2, 2, 1), tous les poids à 0,5 : les deux neurones cachés
+restent identiques</td>
+<td>calcul</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>10 couches × 100 neurones, tanh : σ = 0,01 (extinction) et σ = 1
+(saturation)</td>
+<td>simulation</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>n</mi><mspace width="0.167em"></mspace><msup><mi>σ</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi mathvariant="normal">E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{Var}(z)=n\,\sigma^2\,\mathrm E[x^2]</annotation></semantics></math>
+; condition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\sigma^2=1</annotation></semantics></math></td>
+<td>démonstration</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>Xavier :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>+</mo><msub><mi>n</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma^2=2/(n_{in}+n_{out})</annotation></semantics></math>
+; variante uniforme ; simulation</td>
+<td>démonstration + simulation</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>ReLU :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi mathvariant="normal">E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>z</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm E[a^2]=\tfrac12\mathrm E[z^2]</annotation></semantics></math>
+; He :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>/</mi><msub><mi>n</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sigma^2=2/n_{in}</annotation></semantics></math>
+; simulation</td>
+<td>démonstration + simulation</td>
+</tr>
+<tr class="odd">
+<td>S6b</td>
+<td>Code Python (NumPy) et R</td>
+<td>pratique</td>
+</tr>
+<tr class="even">
+<td>S7</td>
+<td>Synthèse, annonce de l’épisode 20, références</td>
+<td>synthèse</td>
+</tr>
+</tbody>
+</table>
+<h4 id="résultats">3. Résultats</h4>
+<p><strong>Symétrie.</strong> Réseau (2, 2, 1), ReLU, tous les poids
+égaux à 0,5, biais nuls,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=(1;2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">y=2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L=\tfrac12(\hat y-y)^2</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>1</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z=(1{,}5;\,1{,}5)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>1</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\hat y=1{,}5</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\delta^{(2)}=-0{,}5</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>25</mn><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>0</mn><mo>,</mo><mn>25</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta^{(1)}=(-0{,}25;\,-0{,}25)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mi>L</mi><mi>/</mi><mi>∂</mi><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0</mn><mo>,</mo><mn>25</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0</mn><mo>,</mo><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0</mn><mo>,</mo><mn>25</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0</mn><mo>,</mo><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\partial L/\partial W^{(1)}=\begin{pmatrix}-0{,}25&amp;-0{,}5\\-0{,}25&amp;-0{,}5\end{pmatrix}</annotation></semantics></math>
+; après un pas
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}1</annotation></semantics></math>)
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn><mo>,</mo><mn>525</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn><mo>,</mo><mn>55</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn><mo>,</mo><mn>525</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn><mo>,</mo><mn>55</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W^{(1)}=\begin{pmatrix}0{,}525&amp;0{,}55\\0{,}525&amp;0{,}55\end{pmatrix}</annotation></semantics></math>.
+Les deux lignes restent égales à chaque pas (vérifié sur 50 pas). Avec
+des poids tous nuls, tous les gradients des poids de ce réseau sont
+nuls.</p>
+<p><strong>Propagation de la variance.</strong> Si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mi>w</mi><mi>k</mi></msub><msub><mi>x</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">z=\sum_{k=1}^n w_kx_k</annotation></semantics></math>,
+avec des
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>k</mi></msub><annotation encoding="application/x-tex">w_k</annotation></semantics></math>
+indépendants entre eux et des
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>k</mi></msub><annotation encoding="application/x-tex">x_k</annotation></semantics></math>,
+de moyenne nulle et de variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>,
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msubsup><mi>x</mi><mi>k</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mi mathvariant="normal">E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm E[x_k^2]=\mathrm E[x^2]</annotation></semantics></math>
+pour tout
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>k</mi></msub><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi mathvariant="normal">E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msubsup><mi>w</mi><mi>k</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msubsup><mi>x</mi><mi>k</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi mathvariant="normal">E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>n</mi><mspace width="0.167em"></mspace><msup><mi>σ</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi mathvariant="normal">E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathrm{Var}(w_kx_k)=\mathrm E[w_k^2]\,\mathrm E[x_k^2]=\sigma^2\,\mathrm E[x^2],\qquad \mathrm{Var}(z)=n\,\sigma^2\,\mathrm E[x^2].</annotation></semantics></math></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Règle</th>
+<th>Variance des poids</th>
+<th>Variante uniforme
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒰</mi><mrow><mo stretchy="true" form="prefix">[</mo><mo>−</mo><mi>a</mi><mo>;</mo><mi>a</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal U[-a;a]</annotation></semantics></math></th>
+<th>Activation visée</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Xavier (Glorot)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>+</mo><msub><mi>n</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2/(n_{in}+n_{out})</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msqrt><mrow><mn>6</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>+</mo><msub><mi>n</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt></mrow><annotation encoding="application/x-tex">a=\sqrt{6/(n_{in}+n_{out})}</annotation></semantics></math></td>
+<td>tanh, sigmoïde</td>
+</tr>
+<tr class="even">
+<td>He</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><msub><mi>n</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">2/n_{in}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msqrt><mrow><mn>6</mn><mi>/</mi><msub><mi>n</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow></msqrt></mrow><annotation encoding="application/x-tex">a=\sqrt{6/n_{in}}</annotation></semantics></math>
+(non montrée dans le film)</td>
+<td>ReLU</td>
+</tr>
+</tbody>
+</table>
+<p>Exemple : couche de 4 entrées et 2 sorties, Xavier :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\sigma^2=1/3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=1</annotation></semantics></math>
+(et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mspace width="0.167em"></mspace><mi>𝒰</mi><mrow><mo stretchy="true" form="prefix">[</mo><mo>−</mo><mn>1</mn><mo>;</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\mathrm{Var}\,\mathcal U[-1;1]=1/3</annotation></semantics></math>).</p>
+<p><strong>Simulations</strong> (10 couches de 100 neurones, 1 000
+observations
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal N(0;1)</annotation></semantics></math>,
+graine 0 ; « taille » = racine de la moyenne des carrés des activations)
+:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Réglage</th>
+<th>Couche 1</th>
+<th>Couche 5</th>
+<th>Couche 10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>tanh, σ = 0,01</td>
+<td>0,099</td>
+<td>≈ 10⁻⁵</td>
+<td>≈ 10⁻¹⁰</td>
+</tr>
+<tr class="even">
+<td>tanh, σ = 1</td>
+<td>0,96</td>
+<td>0,96</td>
+<td>0,96 (88 % des activations avec |a| &gt; 0,9)</td>
+</tr>
+<tr class="odd">
+<td>tanh, Xavier (σ² = 0,01)</td>
+<td>0,63</td>
+<td>0,33</td>
+<td>0,23</td>
+</tr>
+<tr class="even">
+<td>ReLU, σ² = 1/n</td>
+<td>0,70</td>
+<td>0,19</td>
+<td>0,035</td>
+</tr>
+<tr class="odd">
+<td>ReLU, He (σ² = 0,02)</td>
+<td>0,99</td>
+<td>1,10</td>
+<td>1,13</td>
+</tr>
+</tbody>
+</table>
+<h4 id="statut-des-contenus-à-lire-avant-dutiliser-le-film">4. Statut
+des contenus — à lire avant d’utiliser le film</h4>
+<ul>
+<li><strong>Démontré dans le film</strong> : la symétrie sur l’exemple
+(calcul direct) ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>n</mi><msup><mi>σ</mi><mn>2</mn></msup><mi mathvariant="normal">E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{Var}(z)=n\sigma^2\mathrm E[x^2]</annotation></semantics></math>
+sous les hypothèses énoncées ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mspace width="0.167em"></mspace><mi>𝒰</mi><mrow><mo stretchy="true" form="prefix">[</mo><mo>−</mo><mi>a</mi><mo>;</mo><mi>a</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\mathrm{Var}\,\mathcal U[-a;a]=a^2/3</annotation></semantics></math>
+est <strong>énoncé</strong> (vérifié par calcul formel dans le
+script).</li>
+<li><strong>Admis</strong> : la condition « retour »
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n_{out}\sigma^2=1</annotation></semantics></math>
+(même raisonnement appliqué aux gradients) ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi mathvariant="normal">E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>z</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm E[a^2]=\tfrac12\mathrm E[z^2]</annotation></semantics></math>
+pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+de loi symétrique autour de 0 (argument de symétrie donné
+oralement).</li>
+<li><strong>Approximation</strong> : la condition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\sigma^2=1</annotation></semantics></math>
+suppose que l’activation laisse passer le signal (tanh ≈ identité près
+de 0). C’est pourquoi, avec Xavier et tanh, la taille des activations
+décroît lentement (0,63 → 0,23) au lieu de rester constante ; le film le
+dit.</li>
+<li><strong>Simulations</strong> : un seul tirage (graine 0). Avec
+d’autres graines, les valeurs changent peu pour tanh ; pour ReLU + He,
+la taille à la couche 10 a varié entre 0,76 et 1,13 sur quatre graines.
+Ce sont des illustrations, pas des preuves.</li>
+<li><strong>Ce que les simulations ne montrent pas</strong> : l’effet
+sur l’apprentissage lui-même (vitesse de convergence, performance
+finale). Le film mesure uniquement la propagation du signal à
+l’initialisation.</li>
+<li><strong>Biais à zéro</strong> : pratique courante, présentée comme
+telle.</li>
+<li><strong>Code R</strong> : non exécuté (R absent de l’environnement
+de production).</li>
+</ul>
+<h4 id="code">5. Code</h4>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>W <span class="op">=</span> rng.normal(<span class="dv">0</span>, np.sqrt(<span class="dv">2</span> <span class="op">/</span> n_in), (n_out, n_in))               <span class="co"># He</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>W <span class="op">=</span> rng.normal(<span class="dv">0</span>, np.sqrt(<span class="dv">2</span> <span class="op">/</span> (n_in <span class="op">+</span> n_out)), (n_out, n_in))     <span class="co"># Xavier</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.zeros(n_out)</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">0</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>W <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n_out <span class="sc">*</span> n_in, <span class="dv">0</span>, <span class="fu">sqrt</span>(<span class="dv">2</span> <span class="sc">/</span> n_in)), n_out, n_in)  <span class="co"># He</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, n_out)</span></code></pre></div>
+<h4 id="questions-de-contrôle">6. Questions de contrôle</h4>
+<ol type="1">
+<li>Dans le réseau de la scène 2, que vaut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mi>L</mi><mi>/</mi><mi>∂</mi><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\partial L/\partial W^{(2)}</annotation></semantics></math>
+? (Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><msup><mi>a</mi><mi>⊤</mi></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>75</mn><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>0</mn><mo>,</mo><mn>75</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta^{(2)}a^\top=(-0{,}75;\,-0{,}75)</annotation></semantics></math>)</li>
+<li>Une couche a 50 entrées et des poids de variance 0,08. Par quel
+facteur la variance du signal est-elle multipliée (activation linéaire)
+? (Rép. : 4)</li>
+<li>Donner la variance de Xavier et la borne
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+pour une couche de 8 entrées et 4 sorties. (Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msqrt><mrow><mn>0</mn><mo>,</mo><mn>5</mn></mrow></msqrt><mo>≈</mo><mn>0</mn><mo>,</mo><mn>707</mn></mrow><annotation encoding="application/x-tex">a=\sqrt{0{,}5}\approx0{,}707</annotation></semantics></math>)</li>
+<li>Donner l’écart-type de He pour une couche de 200 entrées. (Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>0</mn><mo>,</mo><mn>01</mn></mrow></msqrt><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sqrt{0{,}01}=0{,}1</annotation></semantics></math>)</li>
+<li>Pourquoi la règle de He contient-elle un facteur 2 de plus que la
+condition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\sigma^2=1/n</annotation></semantics></math>
+?</li>
+</ol>
+<h4 id="bibliographie-références-vérifiées-en-ligne">7. Bibliographie
+(références vérifiées en ligne)</h4>
+<ul>
+<li>Glorot, X., Bengio, Y. (2010). Understanding the difficulty of
+training deep feedforward neural networks. <em>Proceedings of AISTATS
+2010</em>, PMLR 9, 249–256.</li>
+<li>He, K., Zhang, X., Ren, S., Sun, J. (2015). Delving deep into
+rectifiers: Surpassing human-level performance on ImageNet
+classification. <em>Proceedings of ICCV 2015</em>, 1026–1034.
+arXiv:1502.01852.</li>
+<li>Goodfellow, I., Bengio, Y., Courville, A. (2016). <em>Deep
+Learning</em>. MIT Press, section 8.4 (citée de mémoire).</li>
+</ul>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

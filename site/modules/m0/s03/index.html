@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 0.3 — Dérivées, gradient et règle de chaîne · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 0 · De l&#x27;économétrie au neurone</a> › Séance 0.3</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 0 · Séance 0.3 sur 6 · 21 min 44 s</p>
+<h1>Dérivées, gradient et règle de chaîne</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m0-s03/affiche.jpg" data-hls="../../../media/m0-s03/index.m3u8" aria-label="Dérivées, gradient et règle de chaîne">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m0-s03/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M0_S03_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M0_S03_cours.pdf · 412 Ko</span></li>
+<li><a href='docs/DLVA_M0_S03_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M0_S03_exercices.pdf · 249 Ko</span></li>
+<li><a href='docs/DLVA_M0_S03_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M0_S03_tp.pdf · 351 Ko</span></li>
+<li><a href='docs/DLVA_M0_S03_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M0_S03_synthese.pdf · 211 Ko</span></li>
+<li><a href='docs/tp_m0s03.R' download>Programme R</a> <span>tp_m0s03.R · 3 Ko</span></li>
+<li><a href='docs/tp_m0s03.py' download>Programme Python</a> <span>tp_m0s03.py · 4 Ko</span></li>
+<li><a href='docs/DLVA_M0_S03_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M0_S03_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Troisième séance du module 0. Elle donne
+l’outil central de l’apprentissage : la dérivée.</li>
+<li><strong>00:15</strong> Une seule question guide la séance. Un modèle
+a des paramètres, et il commet une erreur.</li>
+<li><strong>00:23</strong> Dans quel sens faut-il bouger chaque
+paramètre pour que l’erreur baisse ? Et de combien ?</li>
+<li><strong>00:32</strong> Un réseau de neurones a des milliers de
+paramètres. La dérivée, puis le gradient, répondent à cette question
+pour chacun d’eux.</li>
+<li><strong>00:45</strong> À la fin de cette séance, vous saurez : un,
+lire une dérivée comme une pente, et son signe comme un sens.</li>
+<li><strong>00:55</strong> Deux : dériver les puissances,
+l’exponentielle, le logarithme et la sigmoïde.</li>
+<li><strong>01:02</strong> Trois : calculer des dérivées partielles et
+un gradient, pour une fonction de plusieurs variables.</li>
+<li><strong>01:12</strong> Quatre : appliquer la règle de chaîne, sur un
+ou plusieurs chemins.</li>
+<li><strong>01:18</strong> Cinq : contrôler une dérivée par un calcul
+numérique, comme le font les programmes.</li>
+<li><strong>01:28</strong> D’abord la dérivée comme pente, et ce que dit
+son signe.</li>
+<li><strong>01:34</strong> Puis les règles qui évitent de recalculer une
+limite à chaque fois.</li>
+<li><strong>01:40</strong> Ensuite les fonctions de plusieurs variables,
+les dérivées partielles et le gradient.</li>
+<li><strong>01:48</strong> Puis la règle de chaîne, qui dérive des
+fonctions emboîtées, comme les couches d’un réseau.</li>
+<li><strong>01:57</strong> Enfin le contrôle numérique, et le code.</li>
+<li><strong>02:02</strong> Prenons une erreur simple : f de w égale w
+moins 1, au carré. Elle est minimale en w égale 1.</li>
+<li><strong>02:11</strong> Nous sommes en w égale 4, où l’erreur vaut 9.
+Comment la courbe varie-t-elle à cet endroit ?</li>
+<li><strong>02:22</strong> Une première idée : relier le point à un
+second point, un peu plus loin, en w égale 4 plus h.</li>
+<li><strong>02:30</strong> Avec h égale 1 : f de 5 vaut 16. La pente de
+cette sécante est 16 moins 9, sur 1 : 7.</li>
+<li><strong>02:38</strong> Rapprochons le second point. Avec h égale 0,1
+: la pente vaut 6,1.</li>
+<li><strong>02:45</strong> Avec h égale 0,01 : 6,01. Avec h égale 0,001
+: 6,001. Les pentes s’approchent d’un nombre : 6.</li>
+<li><strong>02:54</strong> Faisons le calcul en général. En développant
+les carrés, la pente de la sécante vaut exactement 2 fois w moins 1,
+plus h.</li>
+<li><strong>03:04</strong> Quand h tend vers zéro, il reste 2 fois w
+moins 1 : c’est la dérivée, notée f prime.</li>
+<li><strong>03:13</strong> En w égale 4 : 2 fois 3, soit 6. La formule
+explique le tableau : la pente de la sécante est 6 plus h, d’où 7, 6,1,
+6,01 et 6,001.</li>
+<li><strong>03:26</strong> La dérivée ne donne pas seulement une pente :
+son signe indique dans quel sens la fonction varie.</li>
+<li><strong>03:35</strong> En w égale 4, la dérivée vaut 6 : elle est
+positive, la courbe monte. Pour faire baisser f, il faut diminuer
+w.</li>
+<li><strong>03:45</strong> En w égale 0, la dérivée vaut moins 2 : la
+courbe descend. Pour faire baisser f, il faut augmenter w.</li>
+<li><strong>03:55</strong> Et au minimum, en w égale 1, la tangente est
+horizontale : la dérivée est nulle.</li>
+<li><strong>04:03</strong> D’où la règle de la descente : on va dans le
+sens opposé au signe de la dérivée.</li>
+<li><strong>04:10</strong> On retire à w un petit multiple de f prime.
+Ce multiple, êta, est le taux d’apprentissage.</li>
+<li><strong>04:18</strong> L’économiste manipule déjà des dérivées : le
+coût marginal. Avec ce coût total, le coût marginal vaut 2 plus q. En q
+égale 10, il vaut 12.</li>
+<li><strong>04:30</strong> Le coût réel de la onzième unité est 12,5 :
+proche, mais pas égal.</li>
+<li><strong>04:36</strong> La dérivée est la pente exacte en un point ;
+la différence, une pente sur un pas de 1.</li>
+<li><strong>04:46</strong> Calculer une limite à chaque fois serait
+long. On le fait une fois pour les fonctions de base, et on retient les
+résultats.</li>
+<li><strong>04:57</strong> Une puissance de x : on descend l’exposant
+devant, et on le diminue de 1. La dérivée de x au carré est 2 x.</li>
+<li><strong>05:07</strong> L’exponentielle est sa propre dérivée : en
+chaque point, sa pente est égale à sa valeur. C’est ce qui rend le
+nombre e si commode.</li>
+<li><strong>05:19</strong> Le logarithme a pour dérivée 1 sur x.</li>
+<li><strong>05:23</strong> Et la dérivée est linéaire : la dérivée d’une
+somme est la somme des dérivées, et les constantes sortent.</li>
+<li><strong>05:32</strong> Ainsi, 3 x carré plus 2 x a pour dérivée 6 x
+plus 2, soit 8 en x égale 1.</li>
+<li><strong>05:40</strong> Vérifions deux règles avec la calculatrice,
+par une petite pente. Pour l’exponentielle en 0 :</li>
+<li><strong>05:48</strong> 1,0005, proche de e puissance 0, qui vaut 1.
+Pour le logarithme en 2 : 0,4999, proche de 1 sur 2.</li>
+<li><strong>05:58</strong> Un réseau de neurones est une suite de
+fonctions emboîtées : une couche reçoit la sortie de la précédente.</li>
+<li><strong>06:07</strong> Pour dériver une fonction emboîtée, on
+utilise la règle de chaîne : on multiplie les dérivées.</li>
+<li><strong>06:16</strong> Premier exemple : e puissance moins 2 x. On
+nomme u le contenu, moins 2 x. La dérivée de e puissance u par rapport à
+u est e puissance u ;</li>
+<li><strong>06:28</strong> celle de u par rapport à x est moins 2. On
+multiplie : moins 2 e puissance moins 2 x.</li>
+<li><strong>06:36</strong> Oublier ce facteur intérieur est l’erreur la
+plus fréquente.</li>
+<li><strong>06:42</strong> Deuxième exemple, celui des neurones : la
+perte un demi de w x moins y, au carré.</li>
+<li><strong>06:49</strong> Le paramètre w produit d’abord l’écart u
+égale w x moins y, puis l’écart produit la perte, un demi u carré.
+Dessinons ce chemin.</li>
+<li><strong>07:01</strong> Avec x égale 2, y égale 3 et w égale 1 :
+l’écart vaut 2 moins 3, soit moins 1. Sur chaque flèche, on écrit la
+dérivée locale :</li>
+<li><strong>07:12</strong> u par rapport à w vaut x, soit 2 ; la perte
+par rapport à u vaut u, soit moins 1.</li>
+<li><strong>07:20</strong> La dérivée de la perte par rapport à w est le
+produit des deux :</li>
+<li><strong>07:25</strong> moins 1 fois 2, soit moins 2. Elle est
+négative : augmenter w fait baisser la perte.</li>
+<li><strong>07:33</strong> Contrôle avec une petite pente : la perte
+passe de 0,5 à 0,498002 quand w passe à 1,001. La pente vaut moins 1,998
+: proche de moins 2.</li>
+<li><strong>07:47</strong> Appliquons la règle de chaîne à la sigmoïde
+de la séance 0.2. Son résultat est remarquable : la dérivée s’écrit avec
+la sigmoïde elle-même.</li>
+<li><strong>08:00</strong> La sigmoïde est 1 sur u, avec u égale 1 plus
+e puissance moins z. La dérivée de 1 sur u est moins 1 sur u carré
+;</li>
+<li><strong>08:10</strong> celle de u est moins e puissance moins z. On
+multiplie, les deux signes moins s’annulent.</li>
+<li><strong>08:18</strong> On coupe la fraction en deux. Le premier
+facteur est sigma.</li>
+<li><strong>08:23</strong> Le second, e puissance moins z sur 1 plus e
+puissance moins z, vaut 1 moins sigma. D’où sigma prime égale sigma fois
+1 moins sigma.</li>
+<li><strong>08:38</strong> Les valeurs. En z égale 0 : 0,5 fois 0,5,
+soit 0,25, le maximum. En 2 : 0,8808 fois 0,1192, soit 0,105. En 4 :
+0,0177.</li>
+<li><strong>08:52</strong> Sur le graphique, en vert la sigmoïde, en
+jaune sa dérivée : une cloche, maximale en zéro, presque nulle dès que z
+s’éloigne.</li>
+<li><strong>09:03</strong> C’est la saturation : quand le score est très
+grand ou très petit, la dérivée est presque nulle, et le paramètre
+n’apprend presque plus.</li>
+<li><strong>09:15</strong> Le module 1 y revient à la séance 3.</li>
+<li><strong>09:20</strong> Un modèle a rarement un seul paramètre.</li>
+<li><strong>09:23</strong> Quand une fonction dépend de plusieurs
+variables, on la dérive par rapport à l’une d’elles en figeant toutes
+les autres :</li>
+<li><strong>09:34</strong> c’est une dérivée partielle.</li>
+<li><strong>09:37</strong> Prenons f de a et b égale a carré fois b. Par
+rapport à a, on traite b comme une constante :</li>
+<li><strong>09:45</strong> a carré devient 2 a, et b reste en facteur.
+Résultat : 2 a b.</li>
+<li><strong>09:52</strong> Par rapport à b, c’est a carré qui est une
+constante : la dérivée de b est 1, il reste a carré.</li>
+<li><strong>10:04</strong> Au point a égale 1, b égale 2 : la dérivée
+par rapport à a vaut 2 fois 1 fois 2, soit 4 ;</li>
+<li><strong>10:11</strong> par rapport à b, 1 au carré, soit 1. Les
+contrôles numériques donnent 4,002 et 1.</li>
+<li><strong>10:19</strong> Lecture : en ce point, f est quatre fois plus
+sensible à a qu’à b.</li>
+<li><strong>10:25</strong> C’est l’idée de l’élasticité partielle de
+l’économiste, ou de l’effet « toutes choses égales par ailleurs ».</li>
+<li><strong>10:36</strong> Rangeons toutes les dérivées partielles dans
+un vecteur : c’est le gradient, noté nabla.</li>
+<li><strong>10:44</strong> Il indique la direction dans laquelle la
+fonction monte le plus vite.</li>
+<li><strong>10:51</strong> Exemple : g de a et b égale a carré plus 3 b
+carré, minimale en zéro, zéro.</li>
+<li><strong>10:57</strong> Son gradient a deux composantes : 2 a et 6 b.
+Au point 2, 1, il vaut 4, 6.</li>
+<li><strong>11:05</strong> Sur ce plan, chaque ellipse relie des points
+où g prend la même valeur :</li>
+<li><strong>11:12</strong> ce sont des lignes de niveau, comme sur une
+carte. Le minimum est au centre.</li>
+<li><strong>11:19</strong> Au point 2, 1, la valeur de g est 7.</li>
+<li><strong>11:22</strong> Le gradient, en rouge, pointe vers
+l’extérieur, perpendiculaire à la ligne de niveau : c’est la montée la
+plus raide.</li>
+<li><strong>11:33</strong> Pour descendre, on va dans le sens opposé,
+moins le gradient.</li>
+<li><strong>11:39</strong> Un pas de descente, avec un taux de 0,1 : on
+retire 0,1 fois le gradient. Le point passe de 2, 1 à 1,6, 0,4.</li>
+<li><strong>11:49</strong> La valeur de g tombe de 7 à 3,04. Chaque
+coordonnée a bougé selon sa propre dérivée partielle : b, plus influent
+ici, a bougé davantage.</li>
+<li><strong>12:02</strong> Revenons à une seule variable pour suivre
+deux pas de descente, puis l’erreur de signe à ne pas commettre.</li>
+<li><strong>12:12</strong> Départ en w égale 4. La dérivée vaut 6. Avec
+un taux de 0,1, on retire 0,6 : w passe à 3,4.</li>
+<li><strong>12:21</strong> Deuxième pas : la dérivée en 3,4 vaut 2 fois
+2,4, soit 4,8. On retire 0,48 :</li>
+<li><strong>12:28</strong> w passe à 2,92. Les pas raccourcissent à
+mesure que la pente diminue.</li>
+<li><strong>12:35</strong> L’erreur de signe : ajouter le terme au lieu
+de le retirer. Depuis 4, on irait en 4,6, où l’erreur vaut 12,96, plus
+que 9.</li>
+<li><strong>12:45</strong> On monte au lieu de descendre, et chaque pas
+aggrave l’erreur.</li>
+<li><strong>12:53</strong> Le gradient éclaire la séance 0.5. La somme
+des carrés des résidus dépend de deux paramètres, bêta zéro et bêta un.
+Calculons son gradient.</li>
+<li><strong>13:05</strong> Chaque terme est un carré d’écart : la règle
+de chaîne donne 2 fois l’écart, fois la dérivée de l’écart.</li>
+<li><strong>13:14</strong> Par rapport à bêta zéro, cette dérivée vaut
+moins 1 ;</li>
+<li><strong>13:19</strong> par rapport à bêta un, moins x. D’où moins 2
+fois la somme des résidus, et moins 2 fois la somme des x fois les
+résidus.</li>
+<li><strong>13:30</strong> En matrices, avec les notations de la séance
+0.1 : moins 2, X transposée, fois le vecteur des résidus.</li>
+<li><strong>13:43</strong> Reprenons les quatre points de la séance 0.5
+: x égale 1, 2, 3, 4 et y égale 2, 4, 5, 7. En bêta égale zéro, les
+résidus sont les y :</li>
+<li><strong>13:55</strong> leur somme vaut 18, la somme pondérée par x
+vaut 53. Le gradient vaut moins 36, moins 106 : il faut augmenter les
+deux paramètres.</li>
+<li><strong>14:07</strong> Au point bêta chapeau, 0,5 et 1,6, les
+résidus sont moins 0,1 ; 0,3 ; moins 0,3 ; 0,1. Leur somme est nulle, et
+la somme pondérée aussi.</li>
+<li><strong>14:19</strong> Le gradient est nul : ce sont exactement les
+conditions du premier ordre de la séance 0.5.</li>
+<li><strong>14:27</strong> Un seul pas de descente, avec un taux de
+0,01, conduit de zéro, zéro à 0,36, 1,06, et la somme des carrés tombe
+de 94 à 10,54.</li>
+<li><strong>14:38</strong> La séance 0.5 trouvait bêta chapeau par une
+formule ; un réseau, qui n’en a pas, le cherche ainsi, pas à pas.</li>
+<li><strong>14:50</strong> Dans un réseau, un paramètre influence
+souvent la perte par plusieurs chemins à la fois. La règle de chaîne
+s’étend alors simplement :</li>
+<li><strong>15:01</strong> on multiplie le long de chaque chemin, et on
+additionne les chemins. C’est la règle de la séance 4 du module 1, la
+rétropropagation.</li>
+<li><strong>15:14</strong> Exemple : w produit u égale 2 w et v égale w
+carré, puis L égale u fois v. Le paramètre w atteint L par deux chemins
+: par u, et par v.</li>
+<li><strong>15:26</strong> En w égale 1 : u vaut 2 et v vaut 1. Les
+dérivées locales : u par rapport à w, 2 ;</li>
+<li><strong>15:33</strong> v par rapport à w, 2 w, soit 2 ; L par
+rapport à u, v, soit 1 ; L par rapport à v, u, soit 2.</li>
+<li><strong>15:42</strong> Chemin par u : 1 fois 2, soit 2. Chemin par v
+: 2 fois 2, soit 4. On additionne : la dérivée de L par rapport à w vaut
+6.</li>
+<li><strong>15:54</strong> Vérification directe : L vaut 2 w au cube,
+dont la dérivée est 6 w carré, soit 6 en w égale 1.</li>
+<li><strong>16:02</strong> Et le contrôle numérique donne 6,006. Oublier
+un chemin aurait donné 2, ou 4 : faux.</li>
+<li><strong>16:11</strong> Tout au long de la séance, nous avons
+contrôlé les dérivées par une petite pente.</li>
+<li><strong>16:18</strong> Les programmes de réseaux de neurones font de
+même pour vérifier leur code : c’est le contrôle de gradient de la
+séance 4 du module 1.</li>
+<li><strong>16:30</strong> Deux formules. La différence avant, celle que
+nous avons utilisée : son erreur est de l’ordre de h.</li>
+<li><strong>16:39</strong> La différence centrée, qui regarde des deux
+côtés : son erreur est de l’ordre de h carré, bien plus petite.</li>
+<li><strong>16:52</strong> Pour w moins 1 au carré, en 4 : la différence
+avant donne 6,001, la différence centrée donne exactement 6.</li>
+<li><strong>17:01</strong> Pour l’exponentielle en 0 : 1,0005 avec la
+différence avant, 1,0000002 avec la centrée.</li>
+<li><strong>17:10</strong> La méthode : on code la dérivée exacte, on la
+compare à la différence centrée en quelques points.</li>
+<li><strong>17:18</strong> Si l’écart est de l’ordre de h carré, le code
+est juste ; sinon, il y a une erreur, souvent un facteur intérieur
+oublié.</li>
+<li><strong>17:31</strong> En code, une dérivée numérique tient en une
+ligne. Et R sait aussi dériver une formule exactement.</li>
+<li><strong>17:40</strong> En R, la fonction derivee calcule la
+différence centrée.</li>
+<li><strong>17:45</strong> Appliquée à w moins 1 au carré, en 4, elle
+renvoie 6. La fonction D, elle, dérive une formule :</li>
+<li><strong>17:53</strong> pour la sigmoïde, elle renvoie e puissance
+moins z sur 1 plus e puissance moins z, au carré, la forme que nous
+avons obtenue.</li>
+<li><strong>18:05</strong> En Python, la même fonction. Les
+bibliothèques de réseaux de neurones ne calculent pas les dérivées ainsi
+:</li>
+<li><strong>18:14</strong> elles appliquent la règle de chaîne
+automatiquement. La différence centrée sert à les contrôler.</li>
+<li><strong>18:23</strong> Un piège : prendre h minuscule ne rend pas le
+calcul plus précis.</li>
+<li><strong>18:29</strong> Avec h égale 10 puissance moins 12, la
+différence avant pour l’exponentielle donne 1,000089 :</li>
+<li><strong>18:37</strong> moins bien qu’avec h égale 0,001, à cause des
+arrondis de la machine.</li>
+<li><strong>18:43</strong> Une valeur comme 10 puissance moins 5, en
+différence centrée, est un bon compromis.</li>
+<li><strong>18:52</strong> Faisons le bilan.</li>
+<li><strong>18:56</strong> Un : la dérivée est une pente ; son signe dit
+dans quel sens la fonction varie, et elle s’annule au minimum.</li>
+<li><strong>19:06</strong> Deux : les règles de base, et la dérivée de
+la sigmoïde, qui s’écrit avec la sigmoïde.</li>
+<li><strong>19:15</strong> Trois : le gradient range les dérivées
+partielles ; la descente va en sens opposé.</li>
+<li><strong>19:23</strong> Quatre : la règle de chaîne multiplie le long
+d’un chemin et additionne entre les chemins.</li>
+<li><strong>19:31</strong> Cinq : on contrôle une dérivée par la
+différence centrée.</li>
+<li><strong>19:39</strong> Première erreur : oublier le facteur
+intérieur dans la règle de chaîne.</li>
+<li><strong>19:45</strong> La dérivée de e puissance moins 2 x n’est pas
+e puissance moins 2 x : il manque le facteur moins 2.</li>
+<li><strong>19:54</strong> Deuxième erreur : se tromper de signe dans le
+pas. Ajouter êta f prime fait monter l’erreur.</li>
+<li><strong>20:03</strong> Troisième erreur : confondre dérivée
+partielle et dérivée totale, c’est-à-dire oublier un chemin.</li>
+<li><strong>20:12</strong> Dans l’exemple à deux chemins, on aurait
+trouvé 2 ou 4 au lieu de 6.</li>
+<li><strong>20:20</strong> À vous. a : dérivez logarithme de 1 plus x
+carré, et évaluez en 1. b : calculez le gradient de a fois e puissance
+b, au point 2, 0.</li>
+<li><strong>20:31</strong> c : faites un pas de descente sur w moins 3
+au carré, depuis zéro, avec un taux de 0,25.</li>
+<li><strong>20:40</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>20:45</strong> a : par la règle de chaîne, 2 x sur 1 plus x
+carré, soit 1 en x égale 1. b : e puissance b et a e puissance b, soit 1
+et 2.</li>
+<li><strong>20:55</strong> c : la dérivée en zéro vaut moins 6 ; w
+devient 0 moins 0,25 fois moins 6, soit 1,5.</li>
+<li><strong>21:05</strong> À la séance 0.4, nous passerons à l’aléatoire
+: espérance, variance et covariance.</li>
+<li><strong>21:13</strong> À la séance 0.6, le logit, qui n’a pas de
+formule, sera estimé par une descente de gradient.</li>
+<li><strong>21:22</strong> Et au module 1, la règle des chemins
+deviendra la rétropropagation, à la séance 4, et la descente sera
+étudiée à la séance 5.</li>
+<li><strong>21:33</strong> Les références sont dans le chapitre de
+cours. Merci, et à la prochaine séance.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

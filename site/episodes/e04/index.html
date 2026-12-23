@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 04 — Algèbre linéaire indispensable : vecteurs, matrices, dimensions, transposition et opérations · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-A">Partie A</a> › Épisode 04</nav>
+<article class="fiche partie-x">
+<p class="surtitre">Épisode 04 · Partie A · 9 min 43 s</p>
+<h1>Algèbre linéaire indispensable : vecteurs, matrices, dimensions, transposition et opérations</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e04/affiche.jpg" data-hls="../../media/e04/index.m3u8" aria-label="Algèbre linéaire indispensable : vecteurs, matrices, dimensions, transposition et opérations">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e04/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e03/">← Épisode 03 · Variables, poids, biais, sommes pondérées et activations</a>
+<a class="suiv" href="../e05/">Épisode 05 · La multiplication matricielle →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:06</strong> Un neurone, c’est une ligne de poids
+multipliée par une colonne d’entrées. Mais un réseau en contient des
+centaines.</li>
+<li><strong>00:16</strong> Ici, vingt connexions : vingt poids. Comment
+ranger tous ces nombres, sans jamais se tromper de place ?</li>
+<li><strong>00:26</strong> La réponse est un langage : celui des
+vecteurs et des matrices. Cet épisode en pose les règles.</li>
+<li><strong>00:37</strong> Premier objectif : lire un vecteur, une
+matrice, et surtout leurs dimensions.</li>
+<li><strong>00:44</strong> Deuxième objectif : la transposition, qui
+échange les lignes et les colonnes.</li>
+<li><strong>00:52</strong> Troisième objectif : trois opérations.
+L’addition, le produit par un nombre, et le produit scalaire.</li>
+<li><strong>01:02</strong> Ouvrons nos quatre espaces, et commençons par
+l’objet le plus simple : le vecteur.</li>
+<li><strong>01:10</strong> Définition : un vecteur est une liste
+ordonnée de nombres. L’ordre compte : chaque position a un sens.</li>
+<li><strong>01:20</strong> Écrivons deux vecteurs en colonne. u, de
+composantes 2 et 1. Et v, de composantes 1 et 2.</li>
+<li><strong>01:28</strong> Deux lignes, une colonne : leur dimension se
+note 2 fois 1. Toujours les lignes d’abord.</li>
+<li><strong>01:37</strong> Géométriquement, un vecteur à deux
+composantes est une flèche du plan.</li>
+<li><strong>01:44</strong> Première opération : l’addition. Elle se fait
+composante par composante : 2 plus 1, et 1 plus 2.</li>
+<li><strong>01:53</strong> Sur le graphique : on place v au bout de u.
+La somme est la flèche qui va de l’origine à l’arrivée.</li>
+<li><strong>02:02</strong> Seconde opération : multiplier par un nombre,
+un scalaire. Chaque composante est multipliée : 2 u vaut 4, 2.</li>
+<li><strong>02:12</strong> La flèche garde sa direction, mais sa
+longueur double.</li>
+<li><strong>02:18</strong> Additionner et multiplier par un nombre : ces
+deux opérations suffisent à définir tout le calcul linéaire.</li>
+<li><strong>02:29</strong> Passons à la matrice : un tableau
+rectangulaire de nombres, rangés en lignes et en colonnes.</li>
+<li><strong>02:38</strong> Construisons-en une : d’abord les crochets,
+puis la première ligne, 1, 2, 3 ; puis la seconde, 4, 5, 6.</li>
+<li><strong>02:47</strong> Comptons. Deux lignes…</li>
+<li><strong>02:51</strong> … et trois colonnes. Sa dimension est 2 fois
+3 : les lignes d’abord, les colonnes ensuite.</li>
+<li><strong>03:00</strong> Chaque coefficient a une adresse : a indice i
+j. Le premier indice est la ligne ; le second, la colonne.</li>
+<li><strong>03:10</strong> a 1 2 : ligne 1, colonne 2. À leur croisement
+: 2.</li>
+<li><strong>03:15</strong> a 2 1 : ligne 2, colonne 1. À leur croisement
+: 4.</li>
+<li><strong>03:21</strong> Attention : a 1 2 et a 2 1 ne sont pas le
+même coefficient. Inverser les indices est l’erreur la plus
+fréquente.</li>
+<li><strong>03:32</strong> Pourquoi tout cela ? Parce que les poids
+d’une couche forment exactement une matrice. Voici trois entrées et deux
+neurones.</li>
+<li><strong>03:44</strong> Traçons chaque connexion, et inscrivons son
+poids à sa place. w j i : le poids qui arrive au neurone j, depuis
+l’entrée i.</li>
+<li><strong>03:55</strong> Une ligne de W, c’est un neurone : la ligne 1
+rassemble tous les poids qui arrivent au neurone 1.</li>
+<li><strong>04:05</strong> Une colonne de W, c’est une entrée : la
+colonne 2 rassemble les poids qui partent de x2.</li>
+<li><strong>04:14</strong> Retenons les quatre formats que nous
+croiserons sans cesse.</li>
+<li><strong>04:20</strong> Le scalaire : 1 fois 1. Le vecteur colonne :
+n fois 1.</li>
+<li><strong>04:25</strong> Le vecteur ligne : 1 fois n. Et la matrice :
+m fois n.</li>
+<li><strong>04:32</strong> Nouvelle opération : la transposition. Elle
+échange les lignes et les colonnes d’une matrice.</li>
+<li><strong>04:41</strong> Reprenons la matrice A, 2 fois 3. Colorons sa
+première ligne en orange, la seconde en bleu.</li>
+<li><strong>04:49</strong> Pour transposer : la première ligne de A
+devient la première colonne de A transposée.</li>
+<li><strong>04:58</strong> Et la seconde ligne devient la seconde
+colonne.</li>
+<li><strong>05:02</strong> Les dimensions s’échangent elles aussi : de 2
+fois 3, on passe à 3 fois 2.</li>
+<li><strong>05:11</strong> Vérifions la règle sur deux coefficients. a 1
+2 vaut 2 : on le retrouve en ligne 2, colonne 1 de la transposée.</li>
+<li><strong>05:21</strong> De même, a 2 3 vaut 6 : il passe en ligne 3,
+colonne 2.</li>
+<li><strong>05:27</strong> Et si l’on transpose deux fois, on revient au
+point de départ.</li>
+<li><strong>05:34</strong> Cas le plus utile pour nous : le vecteur.
+Transposer une colonne de poids la couche en ligne.</li>
+<li><strong>05:43</strong> C’est exactement ce que cachait le petit
+symbole de l’épisode 2 : w transposé, une ligne, prête à multiplier la
+colonne x.</li>
+<li><strong>05:55</strong> Les matrices s’additionnent comme les
+vecteurs : terme à terme. À une condition : avoir les mêmes
+dimensions.</li>
+<li><strong>06:05</strong> Deux matrices 2 fois 2 : A, puis B.</li>
+<li><strong>06:13</strong> En haut à gauche : 1 plus 0 égale 1.</li>
+<li><strong>06:17</strong> En haut à droite : 2 plus 1 égale 3.</li>
+<li><strong>06:21</strong> En bas à gauche : 3 plus moins 1 égale
+2.</li>
+<li><strong>06:25</strong> En bas à droite : 4 plus 2 égale 6.</li>
+<li><strong>06:29</strong> Et si les dimensions diffèrent ? Dessinons
+les formats. Deux tableaux 2 fois 2 se superposent case sur case.</li>
+<li><strong>06:39</strong> Mais un tableau 2 fois 3 et un tableau 2 fois
+2 ne se superposent pas : il reste une colonne sans vis-à-vis.
+L’addition n’existe pas.</li>
+<li><strong>06:53</strong> Multiplier une matrice par un nombre est
+toujours possible : chaque coefficient est multiplié.</li>
+<li><strong>07:02</strong> 2 fois 1, 2 fois 2, 2 fois 3, 2 fois 4 : on
+obtient 2, 4, 6, 8.</li>
+<li><strong>07:11</strong> Ce geste reviendra à l’épisode 17 : un
+gradient multiplié par un taux d’apprentissage, c’est une matrice
+multipliée par un scalaire.</li>
+<li><strong>07:24</strong> Dernière opération, la plus importante pour
+nous : le produit scalaire. Une ligne, multipliée par une colonne.</li>
+<li><strong>07:35</strong> Reprenons u, couché en ligne par la
+transposition : 2, 1. Et v en colonne : 1, 2.</li>
+<li><strong>07:42</strong> En parallèle, un neurone à deux entrées, de
+poids 2 et 1, d’entrées 1 et 2, sans biais.</li>
+<li><strong>07:51</strong> Premier coefficient de la ligne, avec le
+premier de la colonne : 2 fois 1. C’est la première connexion.</li>
+<li><strong>08:01</strong> Second avec second : 1 fois 2. C’est la
+seconde connexion.</li>
+<li><strong>08:08</strong> On additionne les produits : 2 plus 2. Le
+produit scalaire vaut 4.</li>
+<li><strong>08:15</strong> Regardez les dimensions : 1 fois 2, puis 2
+fois 1. Les deux nombres du milieu sont égaux ; il reste 1 fois 1 : un
+scalaire.</li>
+<li><strong>08:26</strong> Cette règle des nombres du milieu gouvernera
+tout le produit matriciel. Et le produit scalaire en sera la brique
+élémentaire.</li>
+<li><strong>08:39</strong> Résumons les quatre opérations de l’épisode,
+avec leur condition et la dimension du résultat.</li>
+<li><strong>08:48</strong> L’addition exige les mêmes dimensions, et les
+conserve.</li>
+<li><strong>08:53</strong> Le produit par un scalaire est toujours
+possible, et conserve les dimensions.</li>
+<li><strong>09:01</strong> La transposition est toujours possible, et
+échange les dimensions.</li>
+<li><strong>09:07</strong> Le produit scalaire exige le même nombre de
+composantes, et donne un nombre.</li>
+<li><strong>09:15</strong> Et une clé de lecture pour toute la série :
+dans la matrice des poids, une ligne est un neurone, une colonne est une
+entrée.</li>
+<li><strong>09:27</strong> Il manque une opération : multiplier une
+matrice par un vecteur, ou par une autre matrice. C’est l’objet du
+prochain épisode.</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3
+id="algèbre-linéaire-indispensable-vecteurs-matrices-dimensions-transposition-et-opérations">Algèbre
+linéaire indispensable : vecteurs, matrices, dimensions, transposition
+et opérations</h3>
+<p>Dossier pédagogique : script scientifique, storyboard, équations
+LaTeX, exemples vérifiés, listes des visuels, bibliographie, fiche de
+synthèse.</p>
+<hr />
+<h3 id="script-scientifique">1. Script scientifique</h3>
+<p><strong>Question.</strong> Un réseau contient des dizaines, puis des
+milliers de poids (ici
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">3\times 4 + 4\times 2 = 20</annotation></semantics></math>).
+Comment les ranger sans se tromper de place ?</p>
+<p><strong>Définition (vecteur).</strong> Un vecteur de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>n</mi></msup><annotation encoding="application/x-tex">\mathbb{R}^n</annotation></semantics></math>
+est une liste ordonnée de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+nombres réels, ses composantes. Écrit en colonne, sa dimension est
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>×</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(n \times 1)</annotation></semantics></math>.</p>
+<p><strong>Opérations sur les vecteurs.</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>+</mo><mi>v</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><msub><mi>v</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>⋮</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>u</mi><mi>n</mi></msub><mo>+</mo><msub><mi>v</mi><mi>n</mi></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>λ</mi><mi>u</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>λ</mi><msub><mi>u</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>⋮</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>λ</mi><msub><mi>u</mi><mi>n</mi></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">u + v = \begin{bmatrix} u_1 + v_1 \\ \vdots \\ u_n + v_n \end{bmatrix}, \qquad \lambda u = \begin{bmatrix} \lambda u_1 \\ \vdots \\ \lambda u_n \end{bmatrix}</annotation></semantics></math></p>
+<p><strong>Définition (matrice).</strong> Une matrice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m \times n</annotation></semantics></math>
+est un tableau de nombres à
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+lignes et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+colonnes ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">a_{ij}</annotation></semantics></math>
+désigne le coefficient de la ligne
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+et de la colonne
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>.
+Les lignes se comptent toujours en premier.</p>
+<p><strong>Matrice des poids d’une couche.</strong> Pour une couche de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+neurones recevant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+entrées,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+est de dimension
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>×</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(m \times n)</annotation></semantics></math>
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">w_{ji}</annotation></semantics></math>
+est le poids qui arrive au neurone
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+depuis l’entrée
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.
+- une ligne de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+= un neurone (tous les poids qui lui arrivent) ; - une colonne de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+= une entrée (tous les poids qui en partent).</p>
+<p><em>Convention de notation</em> : cette indexation (neurone d’arrivée
+d’abord) est celle qui permet d’écrire
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>W</mi><mi>X</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Z = WX + b</annotation></semantics></math>
+; certains ouvrages utilisent la convention inverse avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi>⊤</mi></msup><mi>W</mi></mrow><annotation encoding="application/x-tex">X^{\top}W</annotation></semantics></math>.</p>
+<p><strong>Définition (transposée).</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>A</mi><mi>⊤</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">(A^{\top})_{ij} = a_{ji}</annotation></semantics></math>.
+Si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+est
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>×</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(m \times n)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>⊤</mi></msup><annotation encoding="application/x-tex">A^{\top}</annotation></semantics></math>
+est
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>×</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(n \times m)</annotation></semantics></math>.
+Propriété :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>A</mi><mi>⊤</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">(A^{\top})^{\top} = A</annotation></semantics></math>.
+Un vecteur colonne
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>×</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(n \times 1)</annotation></semantics></math>
+devient le vecteur ligne
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>w</mi><mi>⊤</mi></msup><annotation encoding="application/x-tex">w^{\top}</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>×</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1 \times n)</annotation></semantics></math>.</p>
+<p><strong>Règles d’opérations.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Opération</th>
+<th>Condition</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>addition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A + B</annotation></semantics></math></td>
+<td>mêmes dimensions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m \times n</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m \times n</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>produit par un scalaire
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">\lambda A</annotation></semantics></math></td>
+<td>aucune</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m \times n</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>transposition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>⊤</mi></msup><annotation encoding="application/x-tex">A^{\top}</annotation></semantics></math></td>
+<td>aucune</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n \times m</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>produit scalaire
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mi>⊤</mi></msup><mi>v</mi></mrow><annotation encoding="application/x-tex">u^{\top}v</annotation></semantics></math></td>
+<td>même nombre de composantes</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1 \times 1</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Définition (produit scalaire).</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mi>⊤</mi></msup><mi>v</mi><mo>=</mo><msub><mi>u</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><msub><mi>u</mi><mn>2</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>u</mi><mi>n</mi></msub><msub><mi>v</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">u^{\top}v = u_1v_1 + u_2v_2 + \dots + u_nv_n</annotation></semantics></math>.
+Dimensions :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>×</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>×</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>×</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(1 \times n)(n \times 1) = (1 \times 1)</annotation></semantics></math>.
+C’est la somme pondérée du neurone :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msup><mi>w</mi><mi>⊤</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">z = w^{\top}x + b</annotation></semantics></math>.</p>
+<hr />
+<h3 id="exemples-numériques-vérifiés-par-calculsverification_ep04.py">2.
+Exemples numériques (vérifiés par
+<code>calculs/verification_ep04.py</code>)</h3>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">u = (2, 1)^{\top}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">v = (1, 2)^{\top}</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>+</mo><mi>v</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">u + v = (3, 3)^{\top}</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>u</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">2u = (4, 2)^{\top}</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mi>⊤</mi></msup><mi>v</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">u^{\top}v = (2)(1) + (1)(2) = 4</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">A = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2 \times 3)</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>12</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a_{12} = 2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>21</mn></msub><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">a_{21} = 4</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>⊤</mi></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">A^{\top} = \begin{bmatrix} 1 &amp; 4 \\ 2 &amp; 5 \\ 3 &amp; 6 \end{bmatrix}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>×</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3 \times 2)</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>12</mn></msub><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>A</mi><mi>⊤</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>21</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a_{12} = (A^{\top})_{21} = 2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>23</mn></msub><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>A</mi><mi>⊤</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>32</mn></msub><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">a_{23} = (A^{\top})_{32} = 6</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} + \begin{bmatrix} 0 &amp; 1 \\ -1 &amp; 2 \end{bmatrix} = \begin{bmatrix} 1 &amp; 3 \\ 2 &amp; 6 \end{bmatrix}</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">2\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} = \begin{bmatrix} 2 &amp; 4 \\ 6 &amp; 8 \end{bmatrix}</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(2 \times 3) + (2 \times 2)</annotation></semantics></math>
+: addition impossible (le script vérifie que NumPy la refuse).</li>
+</ul>
+<p>Contrôles : calcul direct NumPy ; identités symboliques SymPy
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>M</mi><mi>⊤</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup><mo>=</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">(M^{\top})^{\top} = M</annotation></semantics></math>,
+produit ligne × colonne).</p>
+<hr />
+<h3 id="storyboard">3. Storyboard</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Scène</th>
+<th>Contenu</th>
+<th>Espaces</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Question et objectifs</td>
+<td><code>E04_S1_Question</code></td>
+<td>réseau 3-4-2 tracé connexion par connexion ; compte des 20 poids ;
+objectifs</td>
+<td>plein écran</td>
+</tr>
+<tr class="even">
+<td>2. Vecteurs</td>
+<td><code>E04_S2_Vecteurs</code></td>
+<td>définition ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+en colonne ; flèches du plan ; addition (règle du parallélogramme) ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>u</mi></mrow><annotation encoding="application/x-tex">2u</annotation></semantics></math></td>
+<td>les quatre</td>
+</tr>
+<tr class="odd">
+<td>3. Matrices</td>
+<td><code>E04_S3_Matrices</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+écrite coefficient par coefficient ; lignes, colonnes,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2\times 3)</annotation></semantics></math>
+; adresses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>12</mn></msub><annotation encoding="application/x-tex">a_{12}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>21</mn></msub><annotation encoding="application/x-tex">a_{21}</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+écrite en même temps que les connexions ; ligne = neurone, colonne =
+entrée ; tableau des formats</td>
+<td>les quatre</td>
+</tr>
+<tr class="even">
+<td>4. Transposition</td>
+<td><code>E04_S4_Transposition</code></td>
+<td>lignes colorées de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+qui deviennent colonnes de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>⊤</mi></msup><annotation encoding="application/x-tex">A^{\top}</annotation></semantics></math>
+; contrôle de deux coefficients ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>→</mo><msup><mi>w</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">w \to w^{\top}</annotation></semantics></math></td>
+<td>les quatre</td>
+</tr>
+<tr class="odd">
+<td>5. Opérations</td>
+<td><code>E04_S5_Operations</code></td>
+<td>addition terme à terme ; grilles de compatibilité (possible /
+impossible) ; produit par un scalaire</td>
+<td>les quatre</td>
+</tr>
+<tr class="even">
+<td>5 bis. Produit scalaire</td>
+<td><code>E04_S5b_Scalaire</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mi>⊤</mi></msup><mi>v</mi></mrow><annotation encoding="application/x-tex">u^{\top}v</annotation></semantics></math>
+et le neurone en parallèle ; règle des nombres du milieu</td>
+<td>les quatre</td>
+</tr>
+<tr class="odd">
+<td>6. Synthèse</td>
+<td><code>E04_S6_Synthese</code></td>
+<td>tableau opération / condition / résultat ; clé de lecture de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+; annonce de l’épisode 05</td>
+<td>plein écran</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figures</strong> : réseau 3-4-2 ; couche 3 entrées, 2
+neurones ; grilles de formats ; neurone à 2 entrées. <strong>Courbes et
+graphiques</strong> : vecteurs du plan, somme, multiple.
+<strong>Tableaux</strong> : formats (scalaire, colonne, ligne, matrice)
+; opérations et conditions.</p>
+<hr />
+<h3 id="fiche-de-synthèse">4. Fiche de synthèse</h3>
+<ol type="1">
+<li>Dimensions : lignes d’abord, colonnes ensuite.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">a_{ij}</annotation></semantics></math>
+: ligne
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+colonne
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>.</li>
+<li>Dans
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+: une ligne est un neurone, une colonne est une entrée.</li>
+<li>Transposer échange lignes et colonnes :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>×</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>×</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(m \times n) \to (n \times m)</annotation></semantics></math>.</li>
+<li>On n’additionne que des tableaux de mêmes dimensions.</li>
+<li>Produit scalaire :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>×</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>×</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>×</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(1 \times n)(n \times 1) = (1 \times 1)</annotation></semantics></math>
+; c’est la somme pondérée du neurone.</li>
+</ol>
+<p><strong>Pour s’exercer.</strong> - Donner la dimension de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>B</mi><mi>⊤</mi></msup><annotation encoding="application/x-tex">B^{\top}</annotation></semantics></math>
+si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+est
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>×</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4 \times 2)</annotation></semantics></math>.
+(Réponse :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2 \times 4</annotation></semantics></math>.)
+- Calculer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mi>⊤</mi></msup><mi>v</mi></mrow><annotation encoding="application/x-tex">u^{\top}v</annotation></semantics></math>
+pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">u = (1, -2, 3)^{\top}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">v = (4, 0, -1)^{\top}</annotation></semantics></math>.
+(Réponse :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>0</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">4 + 0 - 3 = 1</annotation></semantics></math>.)
+- Une couche a 5 entrées et 3 neurones : dimension de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+? nombre de poids ? (Réponse :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">3 \times 5</annotation></semantics></math>,
+15 poids.)</p>
+<hr />
+<h3 id="bibliographie">5. Bibliographie</h3>
+<ul>
+<li>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). <em>Deep
+Learning</em>. MIT Press. (chap. 2, algèbre linéaire)</li>
+<li>Bishop, C. M. (2006). <em>Pattern Recognition and Machine
+Learning</em>. Springer. (annexe C, propriétés des matrices)</li>
+</ul>
+<hr />
+<h3 id="reproduire-le-rendu">6. Reproduire le rendu</h3>
+<pre><code>python calculs/verification_ep04.py
+python montage.py E04_S1_Question E04_S2_Vecteurs E04_S3_Matrices E04_S4_Transposition E04_S5_Operations E04_S5b_Scalaire E04_S6_Synthese --nom E04</code></pre>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+1
+00:00:06,000 --> 00:00:15,633
+Nous avons l'algorithme. Dans cet épisode, nous le déroulons en entier, à la main, sans sauter une seule étape.
+
+2
+00:00:16,433 --> 00:00:25,467
+Le fil conducteur sera économique : prévoir un taux d'inflation trimestriel à partir de trois variables.
+
+3
+00:00:26,267 --> 00:00:38,333
+Précisons-le d'emblée : les données sont fictives, et les poids sont choisis pour que les calculs restent simples. Ils ne sont pas estimés.
+
+4
+00:00:40,833 --> 00:00:46,367
+Premier objectif : préparer les données, par la standardisation.
+
+5
+00:00:47,167 --> 00:00:53,767
+Deuxième objectif : calculer à la main chaque couche d'un réseau 3, 3, 2, 1.
+
+6
+00:00:54,567 --> 00:01:02,900
+Troisième objectif : lire le résultat, et voir comment le réseau réagit quand une entrée change.
+
+7
+00:01:04,700 --> 00:01:13,300
+Ouvrons nos quatre espaces. Voici les données d'un trimestre, en pourcentage.
+
+8
+00:01:14,100 --> 00:01:25,400
+La masse monétaire a crû de 12 pour cent ; le taux de change a varié de 8 pour cent ; le prix du pétrole a reculé de 10 pour cent.
+
+9
+00:01:26,200 --> 00:01:33,014
+Ces variables n'ont pas la même échelle. On les ramène à une échelle commune :
+
+10
+00:01:33,014 --> 00:01:39,567
+on retire la moyenne, on divise par l'écart-type. C'est la standardisation.
+
+11
+00:01:40,367 --> 00:01:43,367
+12 moins 10, divisé par 4 : 0,5.
+
+12
+00:01:44,167 --> 00:01:47,167
+8 moins 5, divisé par 6 : 0,5.
+
+13
+00:01:47,967 --> 00:01:51,767
+Moins 10 moins 0, divisé par 20 : moins 0,5.
+
+14
+00:01:52,567 --> 00:02:01,476
+Sans cette étape, la variable aux plus grandes valeurs pèserait davantage dans le calcul, sans raison.
+
+15
+00:02:01,476 --> 00:02:08,900
+En pratique, moyennes et écarts-types se calculent sur l'échantillon d'apprentissage.
+
+16
+00:02:09,700 --> 00:02:19,933
+Passons au réseau. Trois entrées ; une première couche cachée de trois neurones ; une seconde de deux ; et une sortie.
+
+17
+00:02:20,733 --> 00:02:28,436
+Plaçons les trois valeurs standardisées à l'entrée. Les couches cachées utilisent ReLU ;
+
+18
+00:02:28,436 --> 00:02:33,600
+la sortie est sans activation, comme pour toute régression.
+
+19
+00:02:34,400 --> 00:02:41,867
+Avec la formule de l'épisode 10 : 12, plus 8, plus 3. Ce réseau possède 23 paramètres.
+
+20
+00:02:43,667 --> 00:02:54,433
+Première couche. Écrivons le calcul sous forme matricielle : la matrice des poids, fois le vecteur d'entrée, plus les biais.
+
+21
+00:02:55,233 --> 00:03:07,233
+Rappel de lecture : chaque ligne de la matrice contient les poids d'un neurone. La première ligne, 1, 2, 0, appartient au premier neurone.
+
+22
+00:03:08,033 --> 00:03:14,633
+Contrôle des dimensions : 3 fois 3, par 3 fois 1. Le résultat sera 3 fois 1.
+
+23
+00:03:15,833 --> 00:03:21,733
+Premier neurone : 0,5, plus 1, plus 0, plus le biais 0,5. Total : 2.
+
+24
+00:03:22,533 --> 00:03:28,167
+Deuxième neurone : moins 1, plus 0,5, moins 1. Total : moins 1,5.
+
+25
+00:03:28,967 --> 00:03:34,333
+Troisième neurone : 0, plus 0,5, plus 1, moins 0,5. Total : 1.
+
+26
+00:03:35,133 --> 00:03:46,600
+Reste l'activation. ReLU conserve 2 et 1. Elle remplace moins 1,5 par zéro : pour cette observation, le deuxième neurone est éteint.
+
+27
+00:03:47,400 --> 00:03:55,733
+Un neurone éteint ne transmet rien à la couche suivante. Les deux autres portent tout le signal.
+
+28
+00:03:57,533 --> 00:04:06,833
+Deuxième couche. Son entrée n'est plus x, mais A 1 : 2, 0, 1. La matrice des poids est maintenant 2 fois 3.
+
+29
+00:04:07,633 --> 00:04:16,400
+Contrôle des dimensions : 2 fois 3, par 3 fois 1. Le résultat sera 2 fois 1 : une valeur par neurone.
+
+30
+00:04:17,200 --> 00:04:22,400
+Premier neurone : 1, plus 0, moins 1, plus 0,5. Total : 0,5.
+
+31
+00:04:23,200 --> 00:04:28,300
+Second neurone : 2, plus 0, plus 0,5, moins 0,5. Total : 2.
+
+32
+00:04:29,100 --> 00:04:38,200
+Remarquez les termes du milieu : multipliés par zéro, ils disparaissent. C'est l'effet du neurone éteint.
+
+33
+00:04:39,000 --> 00:04:46,467
+Les deux pré-activations sont positives : ReLU les laisse intactes. A 2 vaut 0,5 et 2.
+
+34
+00:04:48,267 --> 00:04:57,200
+Dernière couche : la sortie. Un seul neurone, deux poids, 2 et 1, et un biais de 0,5. Pas d'activation.
+
+35
+00:04:58,000 --> 00:05:03,900
+2 fois 0,5 : 1. Plus 1 fois 2 : 2. Plus 0,5. La prédiction vaut 3,5.
+
+36
+00:05:04,700 --> 00:05:12,304
+Lisons cette somme. Le premier neurone de la couche 2 apporte 1 ; le second apporte 2 ;
+
+37
+00:05:12,304 --> 00:05:19,033
+le biais, 0,5. C'est le second neurone qui pèse le plus dans cette prévision.
+
+38
+00:05:19,833 --> 00:05:26,267
+Le réseau prévoit donc, pour ce trimestre, une inflation de 3,5 pour cent.
+
+39
+00:05:27,067 --> 00:05:36,000
+La sortie est exprimée directement en points de pourcentage : seules les entrées ont été standardisées.
+
+40
+00:05:36,800 --> 00:05:48,600
+Supposons maintenant que l'inflation réellement observée ait été de 3,9 pour cent. L'écart entre l'observé et le prévu est de 0,4 point.
+
+41
+00:05:49,400 --> 00:06:00,767
+Est-ce beaucoup ? Est-ce peu ? La propagation avant ne le dit pas. Il faudra une mesure de l'erreur : ce sera la fonction de perte.
+
+42
+00:06:02,567 --> 00:06:10,100
+Tout ce calcul à la main tient en quatre lignes de code. D'abord en Python, avec NumPy.
+
+43
+00:06:10,900 --> 00:06:13,900
+La standardisation.
+
+44
+00:06:14,700 --> 00:06:17,700
+La première couche, avec ReLU.
+
+45
+00:06:18,500 --> 00:06:21,467
+La deuxième couche.
+
+46
+00:06:22,267 --> 00:06:25,233
+Et la sortie.
+
+47
+00:06:26,033 --> 00:06:37,500
+Puis en R : les mêmes quatre lignes. Le produit matriciel s'écrit pourcent-étoile-pourcent, et ReLU s'obtient avec la fonction pmax.
+
+48
+00:06:38,300 --> 00:06:47,829
+Exécuté, le code Python renvoie bien 3,5. Calculer une fois à la main, puis confier le travail à la machine :
+
+49
+00:06:47,829 --> 00:06:52,200
+c'est la bonne façon de s'assurer qu'on a compris.
+
+50
+00:06:54,000 --> 00:06:58,721
+Un réseau calculé, c'est aussi un outil de simulation.
+
+51
+00:06:58,721 --> 00:07:07,200
+Que prévoit-il si le prix du pétrole, au lieu de baisser de 10 pour cent, monte de 10 pour cent ?
+
+52
+00:07:08,000 --> 00:07:14,867
+La valeur standardisée passe de moins 0,5 à plus 0,5. Refaisons la propagation.
+
+53
+00:07:15,667 --> 00:07:24,267
+Dans la première couche, tout change : le deuxième neurone s'allume, à 0,5 ; le troisième s'éteint.
+
+54
+00:07:25,067 --> 00:07:34,000
+La deuxième couche donne 2 et 0,5. Et la sortie : 2 fois 2, plus 0,5, plus 0,5. La prévision monte à 5.
+
+55
+00:07:34,800 --> 00:07:46,967
+Troisième scénario : une baisse de 30 pour cent, soit x 3 égale moins 1,5. La première couche donne 2 ; moins 3,5 ; 3. Après ReLU : 2, 0, 3.
+
+56
+00:07:47,767 --> 00:07:57,767
+La deuxième couche donne moins 1,5 et 3 ; après ReLU : 0 et 3. Et la sortie : 3, plus 0,5. La prévision est de 3,5.
+
+57
+00:07:58,567 --> 00:08:03,767
+3,5 : la même prévision que pour une baisse de 10 pour cent.
+
+58
+00:08:05,067 --> 00:08:14,267
+Curieux. Pour comprendre, traçons la prévision en fonction de x 3, les deux autres entrées restant fixées.
+
+59
+00:08:15,067 --> 00:08:18,067
+Reportons nos trois scénarios.
+
+60
+00:08:18,867 --> 00:08:28,167
+Puis demandons à l'ordinateur de refaire le calcul pour toutes les valeurs intermédiaires. Voici la courbe.
+
+61
+00:08:28,967 --> 00:08:36,867
+Ce n'est pas une droite. C'est une ligne brisée : linéaire par morceaux, avec des cassures.
+
+62
+00:08:37,667 --> 00:08:47,467
+Chaque cassure correspond à un neurone ReLU qui s'allume ou s'éteint. Nous retrouvons les régions de l'épisode 6.
+
+63
+00:08:48,267 --> 00:08:52,548
+Voilà la différence avec une régression linéaire.
+
+64
+00:08:52,548 --> 00:09:02,333
+Là où la régression donne un coefficient unique, le réseau donne un effet qui dépend du point où l'on se trouve.
+
+65
+00:09:03,133 --> 00:09:13,133
+Rappelons-le : ces poids sont inventés. Cette courbe illustre un mécanisme ; elle ne dit rien de l'économie réelle.
+
+66
+00:09:14,933 --> 00:09:20,067
+Récapitulons le chemin parcouru par notre observation.
+
+67
+00:09:20,867 --> 00:09:27,467
+La standardisation transforme les pourcentages en trois valeurs comparables.
+
+68
+00:09:28,267 --> 00:09:33,567
+La première couche produit 2, 0 et 1 : un neurone est éteint.
+
+69
+00:09:34,367 --> 00:09:37,467
+La deuxième couche produit 0,5 et 2.
+
+70
+00:09:38,267 --> 00:09:41,567
+Et la sortie donne la prévision : 3,5.
+
+71
+00:09:42,367 --> 00:09:50,533
+Au total : 17 multiplications, pour 23 paramètres. Et un écart de 0,4 avec la valeur observée.
+
+72
+00:09:52,133 --> 00:10:03,233
+Cet écart, il faut maintenant le mesurer proprement. Comment résumer, en un seul nombre, la qualité des prévisions d'un réseau ?
+

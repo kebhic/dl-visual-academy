@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 8 — Application économique et projet · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#cours">Module 1 · Cours MLP</a> › Séance 8</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 1 · Séance 8 sur 8 · 24 min 52 s</p>
+<h1>Application économique et projet</h1>
+<p class='avertissement' role='note'><strong>Données simulées.</strong> Cette séance travaille sur 600 ménages fictifs (menages_fictifs.csv, produit par simuler_donnees.py). Aucun résultat ne décrit une économie réelle. Pour passer à des données réelles : remplacer ce fichier et adapter la fonction lire() du TP.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/s08/affiche.jpg" data-hls="../../media/s08/index.m3u8" aria-label="Application économique et projet">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/s08/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/seance08_cours.pdf' download>Chapitre de cours</a> <span>seance08_cours.pdf · 372 Ko</span></li>
+<li><a href='docs/MLP_V2_S08_documents.zip' download>Archive des sources (zip)</a> <span>MLP_V2_S08_documents.zip · 1,3 Mo</span></li>
+</ul></section>
+<section class='bloc'><h2>Pour revoir une étape</h2><p class='chapo'>Les épisodes de la série dont cette séance reprend des scènes.</p><ul class='documents'>
+<li><a href='../../episodes/e23/index.html'>Épisode 23 · Une application économique</a> <span>9 min 55 s</span></li>
+<li><a href='../../episodes/e24/index.html'>Épisode 24 · Le projet final : un programme complet en Python et en R</a> <span>10 min 15 s</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Faisons le point. En sept séances, nous avons
+réuni tous les outils :</li>
+<li><strong>00:13</strong> le neurone, la propagation avant, les coûts,
+la rétropropagation, la descente, l’initialisation, la
+généralisation.</li>
+<li><strong>00:24</strong> Mettons-les au service d’une question
+d’économiste, traitée de bout en bout : de quoi dépend la consommation
+d’un ménage ?</li>
+<li><strong>00:35</strong> Une précision essentielle : les données de
+cette séance sont simulées. Six cents ménages fictifs, qui ne décrivent
+aucune économie réelle.</li>
+<li><strong>00:47</strong> Elles ont un avantage : nous connaissons la
+vraie relation, et nous pourrons donc juger nos modèles.</li>
+<li><strong>00:58</strong> À la fin de cette séance, vous saurez : un,
+préparer des données : les regarder, les découper, les centrer et les
+réduire.</li>
+<li><strong>01:10</strong> Deux : poser une référence économétrique, la
+régression linéaire, puis entraîner un réseau.</li>
+<li><strong>01:18</strong> Trois : évaluer sur le jeu de test,
+interpréter le résultat en économiste, et tester si le gain est
+réel.</li>
+<li><strong>01:28</strong> Quatre : lire le programme complet, en Python
+et en R, et cadrer votre propre projet.</li>
+<li><strong>01:37</strong> La séance se déroule en cinq temps.</li>
+<li><strong>01:41</strong> D’abord les données : les regarder et les
+préparer.</li>
+<li><strong>01:46</strong> Puis deux modèles : la régression linéaire,
+qui sert de référence, et un perceptron multicouche.</li>
+<li><strong>01:55</strong> Ensuite le verdict sur le jeu de test, sa
+lecture économique, et un test statistique du gain.</li>
+<li><strong>02:04</strong> Puis le programme complet, ligne par ligne,
+en Python et en R.</li>
+<li><strong>02:10</strong> Enfin le projet : comment refaire cette étude
+sur vos propres données.</li>
+<li><strong>02:18</strong> Voici les données. Pour chaque ménage, quatre
+variables :</li>
+<li><strong>02:23</strong> le revenu R, la taille du ménage T, l’âge A
+de la personne de référence, et la consommation C, que l’on veut
+prévoir.</li>
+<li><strong>02:34</strong> Regardons d’abord. Voici la consommation en
+fonction du revenu, pour les six cents ménages.</li>
+<li><strong>02:42</strong> Le nuage monte, mais il s’incurve : chaque
+unité de revenu supplémentaire semble rapporter de moins en moins de
+consommation.</li>
+<li><strong>02:54</strong> Première étape, avant tout calcul : découper.
+360 ménages pour l’entraînement, 120 pour la validation, 120 pour le
+test.</li>
+<li><strong>03:04</strong> Le tirage est aléatoire ; et le jeu de test
+est mis de côté jusqu’à la fin.</li>
+<li><strong>03:12</strong> Deuxième étape : centrer et réduire. Le
+revenu se compte en dizaines, la taille du ménage en unités :</li>
+<li><strong>03:21</strong> sans mise à l’échelle, les gradients seraient
+déséquilibrés. On retranche la moyenne, on divise par l’écart-type.</li>
+<li><strong>03:31</strong> Attention : cette moyenne et cet écart-type
+se calculent sur le seul jeu d’entraînement.</li>
+<li><strong>03:39</strong> Sinon, de l’information du test fuirait vers
+le modèle.</li>
+<li><strong>03:45</strong> Pour le revenu : moyenne 73,3 ; écart-type
+37,6. Le premier ménage, de revenu 70, reçoit la valeur moins 0,09.</li>
+<li><strong>03:56</strong> Avant tout réseau, une règle de méthode :
+poser une référence simple.</li>
+<li><strong>04:02</strong> Pour un économiste, c’est la régression
+linéaire, estimée par les moindres carrés ordinaires sur le jeu
+d’entraînement.</li>
+<li><strong>04:13</strong> Voici l’équation estimée. Elle se lit
+directement : une unité de revenu en plus, c’est 0,485 unité de
+consommation en plus.</li>
+<li><strong>04:24</strong> Une propension marginale à consommer
+constante, quel que soit le revenu.</li>
+<li><strong>04:31</strong> Mesurons sa qualité par l’erreur quadratique
+moyenne, la RMSE, exprimée dans l’unité de la consommation.</li>
+<li><strong>04:40</strong> 5,15 sur l’entraînement ; 5,47 sur le test.
+Le R deux atteint 0,936 : à première vue, un bon modèle.</li>
+<li><strong>04:50</strong> Mais regardons les résidus du jeu de test, en
+fonction du revenu. S’ils étaient du pur hasard, ils se répartiraient
+autour de zéro, partout.</li>
+<li><strong>05:03</strong> Ce n’est pas le cas. La moyenne des résidus,
+par tranche de revenu, dessine une arche :</li>
+<li><strong>05:10</strong> près de moins 6 pour les bas revenus, près de
+plus 3 au milieu, et de nouveau près de moins 6 pour les hauts
+revenus.</li>
+<li><strong>05:20</strong> Le modèle linéaire se trompe de façon
+systématique : il manque la courbure.</li>
+<li><strong>05:29</strong> Passons au réseau. Trois entrées ; deux
+couches cachées de seize neurones ;</li>
+<li><strong>05:35</strong> une sortie. Sur le schéma, chaque couche
+cachée est abrégée à cinq neurones.</li>
+<li><strong>05:43</strong> Comptons : 64, plus 272, plus 17. 353
+paramètres, contre 4 pour la régression linéaire.</li>
+<li><strong>05:51</strong> Chaque réglage renvoie à une séance.
+Activation tangente hyperbolique ; initialisation de Xavier ; optimiseur
+Adam ;</li>
+<li><strong>06:01</strong> lots de 32 ; une légère régularisation L2 ;
+et l’arrêt précoce, avec une patience de quarante époques.</li>
+<li><strong>06:11</strong> Entraînons. Traçons le coût, calculé sur les
+variables centrées et réduites : en bleu sur l’entraînement, en jaune
+sur la validation.</li>
+<li><strong>06:23</strong> Les deux courbes plongent, puis s’aplatissent
+ensemble : ici, pas de surapprentissage marqué.</li>
+<li><strong>06:31</strong> Le meilleur coût de validation est atteint à
+l’époque 144 ;</li>
+<li><strong>06:37</strong> quarante époques plus tard, rien de mieux :
+on arrête, et on garde les poids de l’époque 144.</li>
+<li><strong>06:47</strong> C’est le moment du verdict. Sortons le jeu de
+test : 120 ménages qui n’ont servi à rien jusqu’ici.</li>
+<li><strong>06:55</strong> Pour chacun, comparons la consommation prévue
+à la consommation observée.</li>
+<li><strong>07:02</strong> Sur la diagonale, la prévision serait
+parfaite. En orange, la régression linéaire : le nuage s’en écarte aux
+deux extrémités.</li>
+<li><strong>07:14</strong> En vert, le réseau : le nuage se resserre
+autour de la diagonale, d’un bout à l’autre.</li>
+<li><strong>07:22</strong> La régression linéaire : une RMSE de 5,47,
+une erreur absolue moyenne de 4,40.</li>
+<li><strong>07:30</strong> Le réseau : 4,17 et 3,38. L’erreur
+quadratique baisse de près d’un quart ; le R deux passe de 0,936 à
+0,963.</li>
+<li><strong>07:40</strong> Peut-on faire mieux encore ? Presque pas.
+Comme les données sont simulées, nous connaissons le bruit :</li>
+<li><strong>07:49</strong> même avec la vraie relation, la RMSE sur ce
+jeu de test serait de 4,01. C’est le plancher.</li>
+<li><strong>07:58</strong> Et le résultat est stable : avec quatre
+autres initialisations, la RMSE du réseau va de 4,11 à 4,29.</li>
+<li><strong>08:08</strong> Un économiste ne se contente pas d’une erreur
+de prévision. Il veut comprendre.</li>
+<li><strong>08:15</strong> Faisons donc varier le revenu seul, pour un
+ménage de trois personnes dont la personne de référence a 45 ans.</li>
+<li><strong>08:25</strong> La régression linéaire répond par une droite.
+Le réseau, par une courbe qui s’infléchit.</li>
+<li><strong>08:34</strong> Et voici, en pointillés, la vraie relation
+que nous avions cachée dans la simulation.</li>
+<li><strong>08:41</strong> Le réseau la suit de près. Personne ne lui
+avait dit qu’elle était courbe.</li>
+<li><strong>08:48</strong> Chiffrons : la propension marginale à
+consommer, c’est la pente de ces courbes. Pour le réseau, on la mesure
+en augmentant un peu le revenu.</li>
+<li><strong>09:01</strong> Le modèle linéaire donne 0,485 partout.</li>
+<li><strong>09:05</strong> Le réseau : 0,78 pour un revenu de 30 ; 0,44
+pour 100 ; 0,29 pour 180. Une propension marginale décroissante.</li>
+<li><strong>09:16</strong> Les vraies valeurs : 0,82 ; 0,45 ; 0,34. Le
+réseau est proche, un peu moins aux extrémités, là où les données sont
+rares.</li>
+<li><strong>09:27</strong> Dernière leçon, la plus importante pour un
+économètre.</li>
+<li><strong>09:32</strong> Si la théorie suggère la bonne forme, une
+racine du revenu et un effet d’âge en cloche,</li>
+<li><strong>09:39</strong> les moindres carrés, avec quatre paramètres
+lisibles, font un peu mieux que le réseau :</li>
+<li><strong>09:47</strong> 4,04 contre 4,17.</li>
+<li><strong>09:49</strong> Le réseau est utile quand on ignore la forme.
+Mais il a ses limites : ni écarts-types, ni tests sur ses coefficients
+;</li>
+<li><strong>10:00</strong> une bonne prévision n’établit aucune
+causalité ; et hors des revenus observés, il ne garantit rien.</li>
+<li><strong>10:10</strong> Une question reste ouverte. Le réseau fait
+mieux que la régression linéaire sur 120 ménages.</li>
+<li><strong>10:18</strong> Est-ce un gain réel, ou le hasard de ce jeu
+de test ?</li>
+<li><strong>10:24</strong> Pour chaque ménage du test, calculons l’écart
+entre les deux erreurs au carré :</li>
+<li><strong>10:30</strong> celle de la régression, moins celle du
+réseau. Un écart positif signifie que le réseau a mieux prévu ce
+ménage.</li>
+<li><strong>10:41</strong> Si les deux modèles se valaient, ces écarts
+seraient nuls en moyenne.</li>
+<li><strong>10:47</strong> On compare donc leur moyenne à son erreur
+type : c’est la statistique t de Student, sur des données
+appariées.</li>
+<li><strong>10:57</strong> Les nombres. L’écart moyen vaut 12,48 ; son
+erreur type, 2,97. La statistique t vaut 4,20 :</li>
+<li><strong>11:05</strong> très au-dessus de 2. Le gain du réseau sur la
+régression linéaire n’est pas dû au hasard du tirage.</li>
+<li><strong>11:15</strong> Sur un axe : l’écart moyen, plus ou moins
+deux erreurs types. L’intervalle va de 6,5 à 18,4 : il est loin de
+zéro.</li>
+<li><strong>11:26</strong> Faisons le même test entre le réseau et la
+régression bien spécifiée, celle qui connaît la bonne forme.</li>
+<li><strong>11:34</strong> L’écart moyen vaut 1,07 ; son erreur type,
+0,98 ; t égale 1,09.</li>
+<li><strong>11:41</strong> Cette fois, l’intervalle contient zéro.</li>
+<li><strong>11:44</strong> Sur 120 ménages, on ne peut pas dire que les
+moindres carrés bien spécifiés prévoient mieux que le réseau :</li>
+<li><strong>11:54</strong> 4,04 contre 4,17, c’est un écart que le
+hasard suffit à expliquer.</li>
+<li><strong>12:00</strong> Une réserve : ce test suppose des
+observations indépendantes. C’est le cas ici ; ce ne le serait pas pour
+une série temporelle.</li>
+<li><strong>12:13</strong> Voici le plan. Sept blocs, dans l’ordre où
+l’ordinateur les exécute.</li>
+<li><strong>12:20</strong> On lit les données.</li>
+<li><strong>12:24</strong> On les centre et on les réduit.</li>
+<li><strong>12:27</strong> On initialise les poids.</li>
+<li><strong>12:31</strong> On écrit la propagation avant et le
+coût.</li>
+<li><strong>12:35</strong> Puis la rétropropagation, qui donne les
+gradients.</li>
+<li><strong>12:41</strong> La boucle d’entraînement répète avant,
+arrière, mise à jour.</li>
+<li><strong>12:47</strong> Enfin, on évalue sur le jeu de test.</li>
+<li><strong>12:51</strong> Les blocs 4 et 5 sont deux fonctions ; le
+bloc 6 les appelle des milliers de fois.</li>
+<li><strong>12:59</strong> Bloc 1. On lit un fichier de six cents
+ménages fictifs :</li>
+<li><strong>13:04</strong> revenu, taille, âge, consommation, et une
+colonne qui indique le jeu de chaque ménage.</li>
+<li><strong>13:13</strong> Trois listes d’indices : entraînement,
+validation, test.</li>
+<li><strong>13:19</strong> Bloc 2. Trois lignes. Moyennes et
+écarts-types, calculés sur le seul jeu d’entraînement ;</li>
+<li><strong>13:27</strong> puis on centre et on réduit les entrées et la
+cible.</li>
+<li><strong>13:33</strong> Bloc 3. L’architecture tient dans une liste :
+3 entrées, 16, 16, et 1 sortie.</li>
+<li><strong>13:40</strong> Pour chaque couche, une matrice de poids de p
+lignes et n colonnes, tirée selon la règle de Xavier ; et des biais
+nuls.</li>
+<li><strong>13:52</strong> Bloc 4 : la propagation avant. La liste A
+garde les activations de toutes les couches :</li>
+<li><strong>14:00</strong> c’est le cache de la séance 2. Elle commence
+par les entrées.</li>
+<li><strong>14:06</strong> Puis, pour chaque couche : produit matriciel,
+biais, tangente hyperbolique. Sauf à la dernière, où la sortie reste
+linéaire.</li>
+<li><strong>14:16</strong> Ici, chaque ligne de A est une observation :
+le produit s’écrit donc A fois W transposée.</li>
+<li><strong>14:25</strong> Le coût : la moitié de la moyenne des carrés
+des écarts.</li>
+<li><strong>14:32</strong> Bloc 5 : la rétropropagation. Neuf lignes,
+pour ce qui nous a demandé une séance entière.</li>
+<li><strong>14:39</strong> D’abord le signal d’erreur de la sortie : la
+prévision moins la cible, divisée par le nombre d’observations.</li>
+<li><strong>14:50</strong> Puis on remonte, de la dernière couche à la
+première. Le gradient des poids :</li>
+<li><strong>14:56</strong> le signal d’erreur, fois les activations de
+la couche précédente, plus la pénalité L2. Celui des biais : la somme du
+signal.</li>
+<li><strong>15:08</strong> Et le signal passe à la couche d’avant : on
+le multiplie par les poids, puis par la dérivée de la tangente
+hyperbolique, 1 moins A au carré.</li>
+<li><strong>15:22</strong> Bloc 6 : la boucle d’entraînement. D’abord
+les réglages :</li>
+<li><strong>15:27</strong> le taux d’apprentissage, la taille des lots,
+la pénalité, la patience. Et la mémoire d’Adam, initialisée à zéro.</li>
+<li><strong>15:37</strong> À chaque époque : on mélange l’entraînement,
+puis on le parcourt par lots de 32. Pour chaque lot : avant, arrière.
+Deux appels de fonction.</li>
+<li><strong>15:50</strong> Puis la mise à jour d’Adam, pour les poids et
+pour les biais :</li>
+<li><strong>15:56</strong> la moyenne glissante des gradients, celle de
+leurs carrés, les deux corrections de démarrage, et le pas.</li>
+<li><strong>16:06</strong> À la fin de chaque époque : le coût de
+validation. S’il s’améliore, on garde une copie des poids.</li>
+<li><strong>16:15</strong> Si rien ne s’améliore pendant quarante
+époques, on sort de la boucle. C’est l’arrêt précoce.</li>
+<li><strong>16:24</strong> Lançons le programme. Ce que vous allez voir
+est sa sortie réelle.</li>
+<li><strong>16:31</strong> Tous les vingt pas, le programme affiche les
+deux coûts. Ils baissent ensemble.</li>
+<li><strong>16:39</strong> Arrêt à l’époque 184 ; les poids retenus sont
+ceux de l’époque 144.</li>
+<li><strong>16:45</strong> Et le verdict, sur le jeu de test : 5,47 pour
+la régression linéaire ; 4,17 pour le réseau. Exactement les nombres
+obtenus tout à l’heure.</li>
+<li><strong>16:58</strong> Ce n’est pas un hasard. Les mêmes données et
+les mêmes tirages aléatoires donnent les mêmes résultats :</li>
+<li><strong>17:07</strong> le programme est reproductible. C’est une
+exigence scientifique, pas un luxe.</li>
+<li><strong>17:16</strong> Et en R ? Le programme a la même structure,
+bloc pour bloc. Seule l’écriture change. Voici les correspondances
+essentielles.</li>
+<li><strong>17:27</strong> Le produit matriciel s’écrit pourcent,
+étoile, pourcent ; et le biais s’ajoute colonne par colonne, avec
+sweep.</li>
+<li><strong>17:38</strong> La transposée : la fonction t.</li>
+<li><strong>17:41</strong> Le mélange : sample.</li>
+<li><strong>17:45</strong> Attention à l’écart-type : la fonction sd de
+R divise par n moins 1, NumPy par n. Nous définissons donc notre propre
+fonction.</li>
+<li><strong>17:57</strong> Et pour la régression linéaire, R a son outil
+naturel : lm.</li>
+<li><strong>18:03</strong> Deux pièges classiques : en R, les indices
+commencent à 1 ; et il faut écrire drop égale FALSE pour qu’une seule
+ligne reste une matrice.</li>
+<li><strong>18:16</strong> Exécutons-le, sur le même fichier de
+données.</li>
+<li><strong>18:21</strong> La régression linéaire donne 5,47 :
+exactement comme en Python. C’est normal :</li>
+<li><strong>18:28</strong> sur les mêmes données, les moindres carrés
+n’ont qu’une solution.</li>
+<li><strong>18:34</strong> Le réseau, lui, donne 4,09 au lieu de 4,17,
+et s’arrête à une autre époque. Le programme est le même ;</li>
+<li><strong>18:43</strong> mais le générateur aléatoire de R ne tire pas
+les mêmes poids initiaux ni les mêmes mélanges que celui de NumPy.</li>
+<li><strong>18:54</strong> Vérification : avec les mêmes poids, les deux
+programmes donnent le même coût et les mêmes gradients.</li>
+<li><strong>19:04</strong> Un programme que l’on comprend, on peut le
+modifier. Changeons une seule ligne à la fois, et relançons-le.</li>
+<li><strong>19:14</strong> Tous les résultats qui suivent sont des
+exécutions réelles.</li>
+<li><strong>19:20</strong> Le programme d’origine : 4,17.</li>
+<li><strong>19:23</strong> Sans couche cachée, le réseau n’est plus
+qu’une régression linéaire : 5,46. Presque exactement les 5,47 des
+moindres carrés.</li>
+<li><strong>19:35</strong> Une seule couche cachée de quatre neurones :
+4,20. Vingt et un paramètres font presque aussi bien que 353.</li>
+<li><strong>19:45</strong> Deux couches de 64 neurones : 4,15. Voir plus
+grand n’apporte presque rien : le bruit fixe le plancher, à 4,01.</li>
+<li><strong>19:55</strong> Un taux d’apprentissage cent fois plus grand
+: 6,71. Pire que la régression linéaire.</li>
+<li><strong>20:03</strong> Une pénalité L2 mille fois plus forte : 5,46.
+Les poids sont écrasés, et le réseau redevient presque linéaire.</li>
+<li><strong>20:15</strong> À vous de refaire cette étude, sur un
+problème que vous choisissez. Un projet se juge sur six livrables.</li>
+<li><strong>20:25</strong> Un : des données décrites. Leur source, leur
+période, les variables et leurs unités.</li>
+<li><strong>20:33</strong> Deux : un découpage justifié. Chronologique,
+s’il s’agit d’une série temporelle.</li>
+<li><strong>20:40</strong> Trois : une référence simple, issue de
+l’économétrie.</li>
+<li><strong>20:46</strong> Quatre : un réseau, dont tous les réglages
+sont choisis sur la validation.</li>
+<li><strong>20:53</strong> Cinq : un verdict, rendu une seule fois sur
+le jeu de test, avec un test du gain.</li>
+<li><strong>21:01</strong> Six : une lecture économique, ses limites, et
+un code que l’on peut relancer : graine fixée, données jointes.</li>
+<li><strong>21:12</strong> Le projet se décline en trois niveaux.</li>
+<li><strong>21:16</strong> En licence : refaire l’étude des ménages
+fictifs en changeant un réglage, et en rendre compte en une page.</li>
+<li><strong>21:26</strong> En master : appliquer la démarche complète à
+des données réelles, avec une référence économétrique et un test du
+gain.</li>
+<li><strong>21:37</strong> En doctorat, ou pour un projet d’innovation
+:</li>
+<li><strong>21:41</strong> une question de recherche ou un prototype,
+avec des modèles concurrents, plusieurs graines, et une discussion des
+limites.</li>
+<li><strong>21:53</strong> Le cahier des charges détaillé et la grille
+d’évaluation se trouvent dans les documents de la séance.</li>
+<li><strong>22:04</strong> Résumons la démarche, en six étapes.</li>
+<li><strong>22:08</strong> Un : regarder les données, puis les
+découper.</li>
+<li><strong>22:12</strong> Deux : centrer et réduire, avec les moyennes
+du jeu d’entraînement.</li>
+<li><strong>22:19</strong> Trois : poser une référence simple.</li>
+<li><strong>22:23</strong> Quatre : entraîner le réseau, en réglant sur
+la validation.</li>
+<li><strong>22:29</strong> Cinq : juger une seule fois, sur le jeu de
+test, et tester le gain.</li>
+<li><strong>22:35</strong> Six : interpréter, confronter à la théorie,
+et dire les limites.</li>
+<li><strong>22:43</strong> Trois erreurs reviennent souvent.</li>
+<li><strong>22:46</strong> Première erreur : entraîner un réseau sans
+référence simple. Sans elle, une erreur de 4,17 ne veut rien dire.</li>
+<li><strong>22:57</strong> Deuxième erreur : regarder le jeu de test
+avant d’avoir tout décidé.</li>
+<li><strong>23:03</strong> Troisième erreur : lire une bonne prévision
+comme une relation de cause à effet. Le réseau prévoit ; il n’explique
+pas.</li>
+<li><strong>23:15</strong> Regardons le chemin parcouru, en huit
+séances.</li>
+<li><strong>23:20</strong> Du modèle économétrique au neurone.</li>
+<li><strong>23:24</strong> La propagation avant.</li>
+<li><strong>23:28</strong> Les activations et les fonctions de
+perte.</li>
+<li><strong>23:32</strong> La rétropropagation.</li>
+<li><strong>23:36</strong> La descente de gradient et ses
+optimiseurs.</li>
+<li><strong>23:40</strong> L’initialisation et la conduite de
+l’entraînement.</li>
+<li><strong>23:46</strong> La généralisation et l’approximation
+universelle.</li>
+<li><strong>23:51</strong> Et cette application.</li>
+<li><strong>23:54</strong> Les bibliothèques d’apprentissage profond
+font ces mêmes calculs à votre place.</li>
+<li><strong>24:01</strong> Vous savez désormais ce qu’elles font : vous
+pouvez les utiliser sans les subir.</li>
+<li><strong>24:11</strong> Et après ? Le perceptron multicouche traite
+chaque observation isolément. Pour une série temporelle ou un texte,
+l’ordre compte.</li>
+<li><strong>24:22</strong> C’est l’objet du module suivant : les réseaux
+récurrents, l’attention, puis les Transformers, où le perceptron
+multicouche reste une brique.</li>
+<li><strong>24:35</strong> Un dernier conseil : changez une ligne du
+programme, et regardez ce qui se passe.</li>
+<li><strong>24:42</strong> C’est ainsi que l’on apprend. Merci de nous
+avoir suivis jusqu’ici.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

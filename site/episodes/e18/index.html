@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 18 — Optimiseurs : SGD, Momentum, RMSProp et Adam · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-C">Partie C</a> › Épisode 18</nav>
+<article class="fiche partie-z">
+<p class="surtitre">Épisode 18 · Partie C · 10 min 15 s</p>
+<h1>Optimiseurs : SGD, Momentum, RMSProp et Adam</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e18/affiche.jpg" data-hls="../../media/e18/index.m3u8" aria-label="Optimiseurs : SGD, Momentum, RMSProp et Adam">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e18/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e17/">← Épisode 17 · Descente de gradient (gradient descent) : corriger les paramètres, pas à pas</a>
+<a class="suiv" href="../e19/">Épisode 19 · Initialisation des poids : Xavier (Glorot) et He →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:06</strong> La descente de gradient de l’épisode
+précédent fonctionne. Mais, telle quelle, elle a deux défauts.</li>
+<li><strong>00:15</strong> Premier défaut : elle coûte cher. Pour faire
+un seul pas, il faut calculer le gradient sur toutes les
+observations.</li>
+<li><strong>00:26</strong> Second défaut : elle avance mal dans certains
+paysages.</li>
+<li><strong>00:30</strong> Un seul taux d’apprentissage pour tous les
+paramètres : trop grand pour les uns, trop petit pour les autres.</li>
+<li><strong>00:41</strong> Les optimiseurs corrigent ces défauts.
+Construisons les quatre plus répandus.</li>
+<li><strong>00:50</strong> Premier objectif : réduire le coût d’un pas,
+avec la descente stochastique.</li>
+<li><strong>00:57</strong> Deuxième objectif : garder de l’élan, avec le
+Momentum.</li>
+<li><strong>01:03</strong> Troisième objectif : adapter le pas à chaque
+paramètre, avec RMSProp et Adam.</li>
+<li><strong>01:11</strong> Ouvrons nos quatre espaces. Pour bien voir,
+prenons le modèle le plus simple :</li>
+<li><strong>01:18</strong> une droite passant par l’origine, y chapeau
+égale w x, et quatre observations fictives.</li>
+<li><strong>01:26</strong> Avec la perte quadratique, chaque observation
+a son propre gradient : l’erreur, fois x. Calculons-les en w égale
+1.</li>
+<li><strong>01:37</strong> On trouve moins 1 ; moins 6 ; moins 6 ; et
+moins 20.</li>
+<li><strong>01:43</strong> La descente par lot complet utilise leur
+moyenne : moins 8,25. C’est le vrai gradient du coût ; mais il a fallu
+quatre calculs.</li>
+<li><strong>01:54</strong> L’idée de la descente stochastique, ou SGD :
+tirer une seule observation au hasard, et faire le pas avec son
+gradient.</li>
+<li><strong>02:05</strong> Une estimation grossière, mais quatre fois
+moins chère, et qui pointe dans le bon sens.</li>
+<li><strong>02:13</strong> Entre les deux, le mini-lot : la moyenne sur
+quelques observations. Avec la première et la troisième : moins
+3,5.</li>
+<li><strong>02:24</strong> Simulons quarante pas, avec êta égale 0,02,
+depuis w égale 1. La meilleure valeur, celle des moindres carrés, est
+2,1.</li>
+<li><strong>02:35</strong> En vert, le lot complet : une courbe lisse,
+qui rejoint 2,1.</li>
+<li><strong>02:41</strong> En orange, la descente stochastique : une
+trajectoire heurtée, qui s’agite autour de 2,1. Mais chaque pas a coûté
+quatre fois moins.</li>
+<li><strong>02:53</strong> C’est un compromis : moins de calcul par pas,
+au prix d’un peu de bruit. En pratique, on utilise presque toujours des
+mini-lots.</li>
+<li><strong>03:06</strong> Passons au second défaut. Voici une perte à
+deux paramètres, vingt-cinq fois plus courbée selon w 2 que selon w
+1.</li>
+<li><strong>03:17</strong> Ses lignes de niveau sont des ellipses très
+allongées :</li>
+<li><strong>03:21</strong> une vallée étroite, aux parois raides, au
+fond presque plat. Nous partons du point moins 4, 1.</li>
+<li><strong>03:30</strong> Comme à l’épisode 17, chaque pas multiplie
+chaque coordonnée par un facteur. Avec êta égale 0,07 : 0,93 pour w 1,
+et moins 0,75 pour w 2.</li>
+<li><strong>03:43</strong> Résultat : selon w 2, on rebondit d’une paroi
+à l’autre. Selon w 1, on n’avance que de sept pour cent à chaque
+pas.</li>
+<li><strong>03:54</strong> Après trente pas, on n’est toujours pas au
+fond. Et impossible d’augmenter êta :</li>
+<li><strong>04:01</strong> au-delà de 0,08, les rebonds s’amplifient et
+la descente diverge. Le paramètre le plus raide impose son rythme à tous
+les autres.</li>
+<li><strong>04:14</strong> Première réponse : le Momentum. L’image est
+celle d’une bille lourde. Elle ne suit pas la pente de l’instant : elle
+garde de l’élan.</li>
+<li><strong>04:26</strong> On ajoute une variable, la vitesse v. À
+chaque pas :</li>
+<li><strong>04:31</strong> on garde une fraction bêta de l’ancienne
+vitesse, et on y ajoute le gradient. Puis on avance selon la
+vitesse.</li>
+<li><strong>04:41</strong> Pourquoi cela aide-t-il ? Prenons bêta égale
+0,9, et regardons deux cas. Premier cas : le gradient vaut toujours
+1.</li>
+<li><strong>04:52</strong> La vitesse vaut 1 ; puis 0,9 plus 1 : 1,9 ;
+puis 2,71 ; puis 3,439.</li>
+<li><strong>04:58</strong> Elle s’accumule, et tend vers 10 : dans une
+direction constante, le pas est dix fois plus grand.</li>
+<li><strong>05:07</strong> Second cas : le gradient change de signe à
+chaque pas. La vitesse vaut 1 ; puis 0,9 moins 1 :</li>
+<li><strong>05:15</strong> moins 0,1 ; puis 0,91 ; puis moins 0,181. Les
+contributions s’annulent : la vitesse reste petite.</li>
+<li><strong>05:24</strong> C’est exactement ce qu’il nous faut dans la
+vallée :</li>
+<li><strong>05:29</strong> amortir les rebonds selon w 2, où le gradient
+alterne ; accélérer selon w 1, où il garde le même signe.</li>
+<li><strong>05:39</strong> Simulons, avec bêta égale 0,7 et êta égale
+0,03. La trajectoire s’incurve vers le fond de la vallée, et file vers
+le minimum.</li>
+<li><strong>05:50</strong> Après trente pas, la perte vaut 0,0009 : cent
+fois moins que la descente simple.</li>
+<li><strong>05:59</strong> Seconde réponse, d’une autre nature : donner
+à chaque paramètre son propre pas.</li>
+<li><strong>06:06</strong> Grand, là où les gradients sont petits ;
+petit, là où ils sont grands.</li>
+<li><strong>06:13</strong> C’est l’idée de RMSProp. Pour chaque
+paramètre, on tient à jour s :</li>
+<li><strong>06:19</strong> une moyenne glissante du carré de ses
+gradients. Puis on divise le gradient par la racine de s.</li>
+<li><strong>06:28</strong> Un gradient vingt-cinq fois plus grand est
+divisé par un nombre vingt-cinq fois plus grand :</li>
+<li><strong>06:36</strong> les deux coordonnées avancent à des rythmes
+comparables.</li>
+<li><strong>06:42</strong> Adam réunit les deux idées : une moyenne
+glissante des gradients, comme le Momentum, notée m ;</li>
+<li><strong>06:50</strong> et une moyenne glissante de leurs carrés,
+comme RMSProp, notée v.</li>
+<li><strong>06:56</strong> Ces deux moyennes partent de zéro : au début,
+elles sont trop petites.</li>
+<li><strong>07:02</strong> Adam les corrige en les divisant par 1 moins
+bêta puissance t. Puis il fait le pas.</li>
+<li><strong>07:10</strong> Faisons le premier pas à la main, avec bêta 1
+égale 0,9 et bêta 2 égale 0,999. Au départ, le gradient vaut moins 4 et
+25.</li>
+<li><strong>07:22</strong> m vaut un dixième du gradient ; après
+correction, on retrouve le gradient lui-même.</li>
+<li><strong>07:29</strong> v vaut un millième de son carré ; après
+correction, 16 et 625.</li>
+<li><strong>07:35</strong> Et le rapport vaut moins 1 et 1. Le premier
+pas d’Adam a donc la même longueur, êta, pour les deux paramètres :</li>
+<li><strong>07:45</strong> la taille du gradient a disparu, il ne reste
+que son signe.</li>
+<li><strong>07:51</strong> Avec êta égale 0,2 : on passe à moins 3,8 ;
+0,8. Laissons-le continuer.</li>
+<li><strong>07:59</strong> Comparons les quatre méthodes sur la même
+vallée, depuis le même point, pendant trente pas.</li>
+<li><strong>08:08</strong> La descente simple : elle zigzague, et finit
+à 0,103.</li>
+<li><strong>08:13</strong> Le Momentum : 0,0009.</li>
+<li><strong>08:18</strong> RMSProp : une trajectoire presque directe, et
+0,0003.</li>
+<li><strong>08:23</strong> Adam : il part droit vers le minimum, mais
+son élan le fait dépasser, puis revenir.</li>
+<li><strong>08:30</strong> Après trente pas : 0,106, à peine mieux que
+la descente simple.</li>
+<li><strong>08:37</strong> Gardons-nous d’en tirer un classement. C’est
+un seul exemple, avec des réglages que nous avons choisis.</li>
+<li><strong>08:46</strong> D’autres réglages, ou une autre perte,
+donneraient un autre ordre. Aucun optimiseur n’est le meilleur
+partout.</li>
+<li><strong>08:56</strong> Ce que l’on peut dire : Adam est très
+utilisé, parce que ses réglages par défaut conviennent souvent sans
+ajustement :</li>
+<li><strong>09:06</strong> êta égale un millième ; bêta 1, 0,9 ; bêta 2,
+0,999.</li>
+<li><strong>09:12</strong> Et dans tous les cas, le taux d’apprentissage
+reste le réglage le plus sensible.</li>
+<li><strong>09:21</strong> Résumons.</li>
+<li><strong>09:26</strong> SGD : le gradient est estimé sur un mini-lot
+tiré au hasard. Moins de calcul, un peu de bruit.</li>
+<li><strong>09:35</strong> Momentum : une vitesse, qui amortit les
+oscillations et accélère dans les directions constantes.</li>
+<li><strong>09:45</strong> RMSProp : un pas par paramètre, ajusté à la
+taille de ses gradients.</li>
+<li><strong>09:51</strong> Adam : les deux idées réunies, avec une
+correction de démarrage.</li>
+<li><strong>09:58</strong> Tous ces algorithmes partent d’un point de
+départ : les valeurs initiales des poids. Nous avons vu qu’il compte.
+Comment le choisir ?</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3 id="optimiseurs-sgd-momentum-rmsprop-et-adam">Optimiseurs : SGD,
+Momentum, RMSProp et Adam</h3>
+<p><strong>Durée</strong> : environ 10 min · <strong>Prérequis</strong>
+: épisodes 14, 16, 17 · <strong>Suite</strong> : épisode 19
+(initialisation des poids)</p>
+<blockquote>
+<p>Les données et les fonctions de cet épisode sont
+<strong>fictives</strong>, choisies pour l’illustration.</p>
+</blockquote>
+<h4 id="objectifs">1. Objectifs</h4>
+<ol type="1">
+<li>Réduire le coût d’un pas : la descente stochastique (SGD) et les
+mini-lots.</li>
+<li>Garder de l’élan : le Momentum.</li>
+<li>Adapter le pas à chaque paramètre : RMSProp et Adam.</li>
+</ol>
+<h4 id="plan-du-film">2. Plan du film</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scène</th>
+<th>Contenu</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>Deux défauts de la descente simple ; objectifs</td>
+<td>introduction</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>Gradient par observation ; lot complet, SGD, mini-lot ; 40 pas
+simulés</td>
+<td>calcul + simulation</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>Vallée étroite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>w</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><mn>25</mn><msubsup><mi>w</mi><mn>2</mn><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">J=\tfrac12(w_1^2+25w_2^2)</annotation></semantics></math>
+: zigzag</td>
+<td>simulation</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>Momentum : vitesse accumulée ou amortie ; trajectoire</td>
+<td>démonstration + simulation</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>RMSProp ; Adam ; premier pas d’Adam à la main</td>
+<td>calcul + simulation</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>Les quatre trajectoires ; tableau ; réglages par défaut d’Adam</td>
+<td>comparaison</td>
+</tr>
+<tr class="odd">
+<td>S7</td>
+<td>Synthèse, annonce de l’épisode 19, références</td>
+<td>synthèse</td>
+</tr>
+</tbody>
+</table>
+<h4
+id="formules-g-gradient-éventuellement-estimé-sur-un-mini-lot-opérations-terme-à-terme">3.
+Formules
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+: gradient, éventuellement estimé sur un mini-lot ; opérations terme à
+terme)</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Mise à jour</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SGD</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>←</mo><mi>θ</mi><mo>−</mo><mi>η</mi><mspace width="0.167em"></mspace><mi>g</mi></mrow><annotation encoding="application/x-tex">\theta\leftarrow\theta-\eta\,g</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Momentum</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>←</mo><mi>β</mi><mi>v</mi><mo>+</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">v\leftarrow\beta v+g</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>←</mo><mi>θ</mi><mo>−</mo><mi>η</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">\theta\leftarrow\theta-\eta v</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>RMSProp</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>←</mo><mi>ρ</mi><mi>s</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>g</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">s\leftarrow\rho s+(1-\rho)g^2</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>←</mo><mi>θ</mi><mo>−</mo><mi>η</mi><mspace width="0.167em"></mspace><mi>g</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>s</mi></msqrt><mo>+</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\theta\leftarrow\theta-\eta\,g/(\sqrt s+\varepsilon)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Adam</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>←</mo><msub><mi>β</mi><mn>1</mn></msub><mi>m</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>β</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">m\leftarrow\beta_1m+(1-\beta_1)g</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>←</mo><msub><mi>β</mi><mn>2</mn></msub><mi>v</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>β</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>g</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">v\leftarrow\beta_2v+(1-\beta_2)g^2</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>m</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>m</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>β</mi><mn>1</mn><mi>t</mi></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat m=m/(1-\beta_1^t)</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>v</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>β</mi><mn>2</mn><mi>t</mi></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat v=v/(1-\beta_2^t)</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>←</mo><mi>θ</mi><mo>−</mo><mi>η</mi><mspace width="0.167em"></mspace><mover><mi>m</mi><mo accent="true">̂</mo></mover><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mover><mi>v</mi><mo accent="true">̂</mo></mover></msqrt><mo>+</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\theta\leftarrow\theta-\eta\,\hat m/(\sqrt{\hat v}+\varepsilon)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>Remarque de convention : il existe une autre écriture du Momentum,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>←</mo><mi>β</mi><mi>v</mi><mo>−</mo><mi>η</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">v\leftarrow\beta v-\eta g</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>←</mo><mi>θ</mi><mo>+</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">\theta\leftarrow\theta+v</annotation></semantics></math>.
+Celle du film est celle de PyTorch.</p>
+<h4 id="exemples-numériques-vérifiés-par-calculsverification_ep18.py">4.
+Exemples numériques (vérifiés par
+<code>calculs/verification_ep18.py</code>)</h4>
+<p><strong>SGD.</strong> Modèle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>w</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\hat y=wx</annotation></semantics></math>,
+perte
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\tfrac12(wx_i-y_i)^2</annotation></semantics></math>,
+données
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=(1,2,3,4)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=(2,5,5,9)</annotation></semantics></math>.
+En
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w=1</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>6</mn><mo>,</mo><mo>−</mo><mn>6</mn><mo>,</mo><mo>−</mo><mn>20</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g_i=(wx_i-y_i)x_i=(-1,-6,-6,-20)</annotation></semantics></math>
+; lot complet
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>8</mn><mo>,</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">-8{,}25</annotation></semantics></math>
+; mini-lot
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>;</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1;3\}</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>3</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">-3{,}5</annotation></semantics></math>.
+Solution des moindres carrés :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mo>*</mo></msup><mo>=</mo><mn>63</mn><mi>/</mi><mn>30</mn><mo>=</mo><mn>2</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w^\ast=63/30=2{,}1</annotation></semantics></math>.
+Simulation :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>02</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}02</annotation></semantics></math>,
+40 pas, tirages aléatoires de graine fixée (3).</p>
+<p><strong>Momentum,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\beta=0{,}9</annotation></semantics></math>.</strong>
+Gradient constant égal à 1 :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>1</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>1</mn><mo>,</mo><mn>9</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>2</mn><mo>,</mo><mn>71</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>3</mn><mo>,</mo><mn>439</mn><mo>→</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">v=1;\,1{,}9;\,2{,}71;\,3{,}439\to1/(1-\beta)=10</annotation></semantics></math>.
+Gradient alterné
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1,-1,1,-1</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>1</mn><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>91</mn><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>0</mn><mo>,</mo><mn>181</mn></mrow><annotation encoding="application/x-tex">v=1;\,-0{,}1;\,0{,}91;\,-0{,}181</annotation></semantics></math>.</p>
+<p><strong>Vallée</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>w</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><mn>25</mn><msubsup><mi>w</mi><mn>2</mn><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">J=\tfrac12(w_1^2+25w_2^2)</annotation></semantics></math>,
+départ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>4</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-4;\,1)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mn>20</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">J=20{,}5</annotation></semantics></math>,
+30 pas :</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Réglages</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+après 30 pas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Descente simple</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>07</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}07</annotation></semantics></math>
+(facteurs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>93</mn></mrow><annotation encoding="application/x-tex">0{,}93</annotation></semantics></math>
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0</mn><mo>,</mo><mn>75</mn></mrow><annotation encoding="application/x-tex">-0{,}75</annotation></semantics></math>)</td>
+<td>0,103</td>
+</tr>
+<tr class="even">
+<td>Momentum</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>03</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}03</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">\beta=0{,}7</annotation></semantics></math></td>
+<td>0,0009</td>
+</tr>
+<tr class="odd">
+<td>RMSProp</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\rho=0{,}9</annotation></semantics></math></td>
+<td>0,0003</td>
+</tr>
+<tr class="even">
+<td>Adam</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\beta_1=0{,}9</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>999</mn></mrow><annotation encoding="application/x-tex">\beta_2=0{,}999</annotation></semantics></math></td>
+<td>0,106</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Premier pas d’Adam</strong> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>4</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>25</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g=(-4;\,25)</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>2</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m=(-0{,}4;\,2{,}5)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>m</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>4</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>25</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat m=(-4;\,25)</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>016</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>625</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v=(0{,}016;\,0{,}625)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>625</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat v=(16;\,625)</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>m</mi><mo accent="true">̂</mo></mover><mi>/</mi><msqrt><mover><mi>v</mi><mo accent="true">̂</mo></mover></msqrt><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat m/\sqrt{\hat v}=(-1;\,1)</annotation></semantics></math>
+; nouveau point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>3</mn><mo>,</mo><mn>8</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-3{,}8;\,0{,}8)</annotation></semantics></math>.
+Le premier pas a la longueur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>
+sur chaque coordonnée.</p>
+<h4 id="statut-des-contenus-à-lire-avant-dutiliser-le-film">5. Statut
+des contenus — à lire avant d’utiliser le film</h4>
+<ul>
+<li><strong>Le tableau ci-dessus n’est pas un classement.</strong> C’est
+une simulation sur une fonction quadratique à deux variables, avec des
+réglages choisis par l’auteur du film. D’autres réglages ou une autre
+perte donnent un autre ordre. Le film le dit explicitement.</li>
+<li><strong>Démonstration</strong> : accumulation et amortissement de la
+vitesse (calcul direct) ; premier pas d’Adam.</li>
+<li><strong>Énoncés non démontrés</strong> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>→</mo><mi>g</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v\to g/(1-\beta)</annotation></semantics></math>
+(somme géométrique) ; seuil de divergence de la descente simple dans la
+vallée
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>&lt;</mo><mn>2</mn><mi>/</mi><mn>25</mn><mo>=</mo><mn>0</mn><mo>,</mo><mn>08</mn></mrow><annotation encoding="application/x-tex">\eta&lt;2/25=0{,}08</annotation></semantics></math>,
+par le facteur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>25</mn><mi>η</mi></mrow><annotation encoding="application/x-tex">1-25\eta</annotation></semantics></math>
+de l’épisode 17).</li>
+<li><strong>Réglages par défaut d’Adam</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>001</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}001</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\beta_1=0{,}9</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>999</mn></mrow><annotation encoding="application/x-tex">\beta_2=0{,}999</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\varepsilon=10^{-8}</annotation></semantics></math>)
+: ceux proposés par Kingma et Ba.</li>
+<li><strong>Affirmation d’usage</strong> : « Adam est très utilisé » et
+« on utilise presque toujours des mini-lots » sont des constats de
+pratique, non des résultats.</li>
+<li><strong>Graphique de la vallée</strong> : les deux axes n’ont pas la
+même échelle (indiqué à l’écran).</li>
+</ul>
+<h4 id="questions-de-contrôle">6. Questions de contrôle</h4>
+<ol type="1">
+<li>Calculer le gradient du mini-lot
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>;</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{2;4\}</annotation></semantics></math>
+en
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w=1</annotation></semantics></math>.
+(Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>6</mn><mo>−</mo><mn>20</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>=</mo><mo>−</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">(-6-20)/2=-13</annotation></semantics></math>)</li>
+<li>Pourquoi le gradient d’une observation est-il une estimation « dans
+le bon sens » du gradient complet ?</li>
+<li>Avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\beta=0{,}5</annotation></semantics></math>
+et un gradient constant égal à 1, vers quoi tend la vitesse ? (Rép. :
+2)</li>
+<li>Pourquoi la descente simple ne peut-elle pas dépasser
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>08</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}08</annotation></semantics></math>
+dans la vallée ?</li>
+<li>Refaire le premier pas d’Adam depuis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2;\,-3)</annotation></semantics></math>
+avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}1</annotation></semantics></math>.
+(Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>75</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g=(2;\,-75)</annotation></semantics></math>
+; pas
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>;</mo><mspace width="0.167em"></mspace><mo>+</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0{,}1;\,+0{,}1)</annotation></semantics></math>
+; nouveau point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>9</mn><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>2</mn><mo>,</mo><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1{,}9;\,-2{,}9)</annotation></semantics></math>)</li>
+</ol>
+<h4 id="bibliographie-références-vérifiées-en-ligne">7. Bibliographie
+(références vérifiées en ligne)</h4>
+<ul>
+<li>Robbins, H., Monro, S. (1951). A stochastic approximation method.
+<em>Annals of Mathematical Statistics</em>, 22(3), 400–407.</li>
+<li>Polyak, B. T. (1964). Some methods of speeding up the convergence of
+iteration methods. <em>USSR Computational Mathematics and Mathematical
+Physics</em>, 4(5), 1–17.</li>
+<li>Hinton, G., Srivastava, N., Swersky, K. (2012). <em>Neural Networks
+for Machine Learning</em>, cours Coursera, leçon 6 (RMSProp) — source
+non publiée dans une revue.</li>
+<li>Kingma, D. P., Ba, J. (2015). Adam: A method for stochastic
+optimization. <em>ICLR 2015</em>. arXiv:1412.6980.</li>
+<li>Goodfellow, I., Bengio, Y., Courville, A. (2016). <em>Deep
+Learning</em>. MIT Press, chap. 8.</li>
+</ul>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

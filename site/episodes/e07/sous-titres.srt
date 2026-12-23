@@ -1,0 +1,268 @@
+1
+00:00:07,200 --> 00:00:14,133
+À l'épisode précédent, notre couche de trois neurones tenait en trois équations.
+
+2
+00:00:14,933 --> 00:00:23,800
+Mais une couche réelle compte des dizaines, des centaines de neurones. Faut-il écrire cent équations ?
+
+3
+00:00:24,600 --> 00:00:31,100
+Non. Les outils des épisodes 4 et 5 vont tout condenser en une seule ligne.
+
+4
+00:00:33,600 --> 00:00:41,833
+Premier objectif : assembler, pièce par pièce, les équations d'une couche en une seule égalité.
+
+5
+00:00:42,633 --> 00:00:50,700
+Deuxième objectif : y ajouter l'activation, et vérifier que rien n'a changé dans les nombres.
+
+6
+00:00:51,500 --> 00:00:58,600
+Troisième objectif : faire passer plusieurs observations à la fois dans la couche.
+
+7
+00:01:00,400 --> 00:01:09,600
+Ouvrons nos quatre espaces, et retrouvons la couche de l'épisode précédent : deux entrées, trois neurones.
+
+8
+00:01:10,400 --> 00:01:16,300
+Et ses trois équations : une somme pondérée et un biais par neurone.
+
+9
+00:01:18,100 --> 00:01:26,433
+Commençons par les membres de gauche. z1, z2, z3 : rangeons-les dans un vecteur colonne, noté Z.
+
+10
+00:01:27,233 --> 00:01:34,967
+Les poids, maintenant. Ceux du premier neurone forment la première ligne d'une matrice W.
+
+11
+00:01:35,767 --> 00:01:42,433
+Ceux du deuxième neurone, la deuxième ligne. Ceux du troisième, la troisième.
+
+12
+00:01:43,233 --> 00:01:50,867
+Les entrées x1 et x2 sont les mêmes dans les trois équations : un seul vecteur X suffit.
+
+13
+00:01:51,667 --> 00:01:55,900
+Enfin les trois biais, dans un vecteur colonne b.
+
+14
+00:01:56,700 --> 00:02:05,367
+Contrôlons les dimensions. W : 3 fois 2. X : 2 fois 1. Leur produit : 3 fois 1, comme b, et comme Z.
+
+15
+00:02:06,167 --> 00:02:14,600
+En nommant chaque bloc par une seule lettre, les trois équations deviennent : Z égale W X plus b.
+
+16
+00:02:15,400 --> 00:02:23,467
+Est-ce bien la même chose ? Développons la deuxième ligne : la ligne 2 de W, fois X, plus b2.
+
+17
+00:02:24,267 --> 00:02:34,000
+w 2 1 x1, plus w 2 2 x2, plus b2 : c'est exactement la deuxième équation. Et il en va de même pour chaque ligne.
+
+18
+00:02:35,500 --> 00:02:47,300
+Proposition : les m équations d'une couche équivalent à une seule égalité matricielle. Que la couche ait trois neurones, ou trois mille.
+
+19
+00:02:49,100 --> 00:02:55,767
+Reste l'activation. Dans la couche, chaque neurone applique f à son propre z.
+
+20
+00:02:56,567 --> 00:03:02,733
+On écrit donc A égale f de Z. Mais attention au sens de cette écriture.
+
+21
+00:03:03,533 --> 00:03:12,900
+f s'applique à chaque composante, séparément : f de z1, f de z2, f de z3. C'est une opération terme à terme.
+
+22
+00:03:13,700 --> 00:03:21,493
+Ce n'est donc pas une opération d'algèbre linéaire : aucune matrice ne peut la remplacer.
+
+23
+00:03:21,493 --> 00:03:26,133
+C'est justement elle qui rend la couche non linéaire.
+
+24
+00:03:27,933 --> 00:03:36,100
+Une couche entière tient ainsi en deux lignes : une étape affine, puis une étape non linéaire.
+
+25
+00:03:37,900 --> 00:03:47,000
+Récapitulons les dimensions de chaque objet, pour n entrées et m neurones. Ici : n égale 2, m égale 3.
+
+26
+00:03:47,800 --> 00:03:55,333
+Retenez surtout W : autant de lignes que de neurones, autant de colonnes que d'entrées.
+
+27
+00:03:57,133 --> 00:04:05,033
+Vérifions sur les nombres de l'épisode précédent. La matrice W, le vecteur X, le vecteur b.
+
+28
+00:04:05,833 --> 00:04:10,816
+Avant de calculer, un réflexe : contrôler les dimensions.
+
+29
+00:04:10,816 --> 00:04:18,333
+3 fois 2, par 2 fois 1, donne 3 fois 1. Plus un vecteur 3 fois 1. Tout est compatible.
+
+30
+00:04:19,733 --> 00:04:31,733
+Première ligne : 1 fois 1, plus 1 fois 2, moins 2. On obtient 1.
+
+31
+00:04:33,133 --> 00:04:44,233
+Deuxième ligne : 1 moins 2 plus 0,5. On obtient moins 0,5.
+
+32
+00:04:45,633 --> 00:04:56,733
+Troisième ligne : moins 1 plus 1 plus 1,5. On obtient 1,5.
+
+33
+00:04:58,433 --> 00:05:06,433
+Comparons avec l'épisode précédent, où nous avions calculé chaque neurone séparément.
+
+34
+00:05:07,233 --> 00:05:15,833
+Les deux colonnes sont identiques. L'écriture matricielle ne change rien au calcul : elle le range.
+
+35
+00:05:17,633 --> 00:05:24,567
+Puis l'activation, terme à terme : le maximum entre 0 et chaque composante de Z.
+
+36
+00:05:25,367 --> 00:05:32,033
+A vaut donc 1 ; 0 ; 1,5. Exactement les trois sorties de l'épisode précédent.
+
+37
+00:05:32,833 --> 00:05:39,479
+À l'ordinateur, la couche entière tient en une ligne. En Python, avec NumPy.
+
+38
+00:05:39,479 --> 00:05:45,600
+Et en R, avec le produit pourcent-étoile-pourcent et la fonction pmax.
+
+39
+00:05:47,400 --> 00:05:57,033
+Dernier gain de l'écriture matricielle, et non le moindre. Jusqu'ici, la couche traitait une seule observation.
+
+40
+00:05:57,833 --> 00:06:08,933
+Prenons les deux points de l'épisode 6 : X, de coordonnées 1 et 2 ; et X prime, de coordonnées 3 et 1. Rangeons-les côte à côte.
+
+41
+00:06:09,733 --> 00:06:21,533
+La matrice X ainsi formée est 2 fois 2 : deux variables en lignes, deux observations en colonnes. On la multiplie par W, et on ajoute b.
+
+42
+00:06:22,333 --> 00:06:30,500
+Le produit est 3 fois 2 par 2 fois 2 : le résultat sera 3 fois 2. Une colonne par observation.
+
+43
+00:06:31,300 --> 00:06:40,933
+La première colonne, nous la connaissons déjà : c'est le calcul de tout à l'heure, pour X. 1 ; moins 0,5 ; 1,5.
+
+44
+00:06:41,733 --> 00:06:51,966
+La seconde colonne se calcule de la même façon, avec X prime : chaque ligne de W, fois la colonne 3, 1, plus le biais.
+
+45
+00:06:52,766 --> 00:07:00,933
+3 plus 1 moins 2 : 2. Puis 3 moins 1 plus 0,5 : 2,5. Puis moins 3 plus 0,5 plus 1,5 : moins 1.
+
+46
+00:07:01,733 --> 00:07:13,466
+Un seul produit matriciel, et les deux observations ont traversé la couche. Avec mille observations, ce serait la même ligne de calcul.
+
+47
+00:07:14,266 --> 00:07:23,633
+Un détail : le vecteur b a été ajouté à chaque colonne. Les logiciels font cette répétition automatiquement.
+
+48
+00:07:25,433 --> 00:07:33,166
+Attention toutefois à une question de convention. Ici, les observations sont en colonnes.
+
+49
+00:07:33,966 --> 00:07:42,711
+Mais l'économètre range ses données autrement : une ligne par observation, une colonne par variable.
+
+50
+00:07:42,711 --> 00:07:46,733
+La formule se transpose : X fois W transposée.
+
+51
+00:07:47,533 --> 00:07:58,466
+Les deux écritures disent la même chose, grâce à une propriété de la transposition : transposer un produit en inverse l'ordre.
+
+52
+00:07:59,266 --> 00:08:07,404
+La convention en lignes est celle des tableaux de données, et de bibliothèques comme PyTorch.
+
+53
+00:08:07,404 --> 00:08:13,266
+Avant de lire une formule, vérifiez toujours laquelle est utilisée.
+
+54
+00:08:15,066 --> 00:08:22,866
+Cette écriture, avec les observations en lignes, un économètre la reconnaît tout de suite.
+
+55
+00:08:23,666 --> 00:08:27,340
+C'est la régression linéaire multivariée :
+
+56
+00:08:27,340 --> 00:08:38,100
+plusieurs variables expliquées, les mêmes régresseurs, une matrice de coefficients B, des constantes, et un terme d'erreur.
+
+57
+00:08:38,900 --> 00:08:46,966
+Et voici la couche dense sans activation : la partie systématique a exactement la même forme.
+
+58
+00:08:47,766 --> 00:08:54,866
+La matrice des coefficients est la transposée de W. Les constantes sont les biais.
+
+59
+00:08:55,666 --> 00:09:04,406
+Une couche de m neurones sans activation, ce sont m régressions linéaires sur les mêmes régresseurs.
+
+60
+00:09:04,406 --> 00:09:10,000
+Ce qui distingue le réseau, c'est l'activation, et l'empilement.
+
+61
+00:09:11,800 --> 00:09:16,133
+Résumons. Une couche dense s'écrit en deux lignes.
+
+62
+00:09:16,933 --> 00:09:27,966
+La première ligne est affine : un produit matriciel et une addition. La seconde est non linéaire : l'activation, terme à terme.
+
+63
+00:09:28,766 --> 00:09:33,266
+W a une ligne par neurone et une colonne par entrée.
+
+64
+00:09:34,066 --> 00:09:37,366
+L'activation s'applique terme à terme.
+
+65
+00:09:38,166 --> 00:09:42,600
+Un lot d'observations se traite en un seul produit.
+
+66
+00:09:43,400 --> 00:09:47,900
+Et il faut toujours vérifier la convention utilisée.
+
+67
+00:09:49,500 --> 00:09:59,133
+Nous savons écrire une couche. Il est temps d'en empiler plusieurs, et de regarder le réseau dans son ensemble.
+

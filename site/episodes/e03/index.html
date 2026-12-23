@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 03 — Variables, poids, biais, sommes pondérées et activations · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-A">Partie A</a> › Épisode 03</nav>
+<article class="fiche partie-x">
+<p class="surtitre">Épisode 03 · Partie A · 10 min 03 s</p>
+<h1>Variables, poids, biais, sommes pondérées et activations</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e03/affiche.jpg" data-hls="../../media/e03/index.m3u8" aria-label="Variables, poids, biais, sommes pondérées et activations">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e03/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e02/">← Épisode 02 · Le neurone artificiel</a>
+<a class="suiv" href="../e04/">Épisode 04 · Algèbre linéaire indispensable : vecteurs, matrices, dimensions, transposition et opérations →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> À l’épisode précédent, nous avons construit
+le neurone. Mais ses réglages étaient donnés.</li>
+<li><strong>00:15</strong> Trois questions restent ouvertes. Que fait
+exactement un poids ? Que fait le biais ? Que change l’activation ?</li>
+<li><strong>00:26</strong> Premier objectif : savoir ce qui est donné,
+ce qui s’apprend, et ce qui se calcule.</li>
+<li><strong>00:34</strong> Deuxième objectif : mesurer, nombres à
+l’appui, l’effet d’un poids et l’effet du biais.</li>
+<li><strong>00:43</strong> Troisième objectif : comparer trois
+activations, et démontrer pourquoi il en faut une.</li>
+<li><strong>00:52</strong> Commençons par ranger les symboles. Dans un
+neurone, tous n’ont pas le même statut.</li>
+<li><strong>01:00</strong> Les entrées x sont des variables : des
+données observées, qui changent à chaque observation.</li>
+<li><strong>01:09</strong> Les poids w sont des paramètres : ils sont
+appris, puis restent fixes pour toutes les observations.</li>
+<li><strong>01:18</strong> Le biais b est lui aussi un paramètre appris.
+C’est un simple nombre.</li>
+<li><strong>01:25</strong> La pré-activation z n’est ni donnée ni
+apprise : elle se calcule à partir des trois précédents.</li>
+<li><strong>01:34</strong> Et la sortie a se calcule à partir de z.
+L’économètre dirait : la valeur ajustée.</li>
+<li><strong>01:42</strong> Comptons les paramètres. Avec n entrées : n
+poids, plus un biais.</li>
+<li><strong>01:48</strong> Pour notre neurone à trois entrées : trois
+poids et un biais, donc quatre nombres à apprendre.</li>
+<li><strong>01:58</strong> Retrouvons nos quatre espaces. Et un neurone
+plus simple, à deux entrées, pour isoler le rôle d’un poids.</li>
+<li><strong>02:08</strong> Sa pré-activation : w1 fois x1, plus w2 fois
+x2, plus b.</li>
+<li><strong>02:14</strong> Fixons les entrées : x1 vaut 2, x2 vaut 1. Et
+les paramètres : w1 vaut 0,5 ; w2 vaut moins 1 ; b vaut 0,5.</li>
+<li><strong>02:24</strong> L’épaisseur du trait indique l’intensité du
+poids ; sa couleur, son signe. Rouge : négatif.</li>
+<li><strong>02:33</strong> Calcul de référence : 1, moins 1, plus 0,5. z
+vaut 0,5.</li>
+<li><strong>02:45</strong> Question : si un seul poids varie, de combien
+varie z ? Faisons la différence des deux expressions.</li>
+<li><strong>02:54</strong> Tout se simplifie, sauf un terme : delta z
+égale x1 fois delta w1.</li>
+<li><strong>03:01</strong> Propriété : la sensibilité de z à un poids
+est l’entrée correspondante. C’est la dérivée partielle de z.</li>
+<li><strong>03:11</strong> Application : w1 passe de 0,5 à 0,8. La
+variation vaut 0,3.</li>
+<li><strong>03:17</strong> Donc z augmente de 2 fois 0,3, soit 0,6. Il
+passe de 0,5 à 1,1.</li>
+<li><strong>03:24</strong> Comparons trois valeurs de w1 dans un
+tableau. D’abord 0,8 : poids positif.</li>
+<li><strong>03:31</strong> Un poids positif : quand x1 augmente, z
+augmente. L’entrée pousse dans le sens de l’activation.</li>
+<li><strong>03:40</strong> Maintenant un poids nul.</li>
+<li><strong>03:45</strong> Poids nul : le produit disparaît. Le neurone
+ignore complètement cette entrée.</li>
+<li><strong>03:53</strong> Enfin un poids négatif : moins 0,5.</li>
+<li><strong>03:57</strong> Poids négatif : quand x1 augmente, z diminue.
+L’entrée freine le neurone : effet inhibiteur.</li>
+<li><strong>04:06</strong> Le signe donne le sens de l’effet ; la valeur
+absolue, son intensité. Comme un coefficient de régression.</li>
+<li><strong>04:17</strong> Passons au biais. Pour le voir agir, prenons
+une seule entrée x, et traçons la sortie a en fonction de x.</li>
+<li><strong>04:27</strong> Avec w égal 1 et b égal 0, c’est la fonction
+ReLU ordinaire. La cassure, le seuil, est en zéro.</li>
+<li><strong>04:38</strong> Montons le biais à 1. Toute la courbe glisse
+vers la gauche : le seuil passe à moins 1. Le neurone s’active plus
+tôt.</li>
+<li><strong>04:49</strong> Avec un biais de moins 1, elle glisse vers la
+droite : seuil à 1. Il faut une entrée plus forte pour l’activer.</li>
+<li><strong>04:59</strong> Où se trouve le seuil, en général ? Là où z
+s’annule : w x plus b égale zéro, donc x égale moins b sur w.</li>
+<li><strong>05:09</strong> Doublons le poids, en gardant b égal moins 1.
+La pente double, et le seuil recule à 0,5.</li>
+<li><strong>05:17</strong> Enfin un poids négatif : w égal moins 1, b
+égal 1. La courbe se retourne. Le neurone s’active pour les petites
+valeurs de x.</li>
+<li><strong>05:29</strong> À retenir : le poids règle la pente et le
+sens de la réponse. Le biais, lui, déplace le seuil.</li>
+<li><strong>05:38</strong> Sans biais, le seuil resterait cloué en zéro.
+C’est toute l’utilité de cette constante.</li>
+<li><strong>05:47</strong> Un mot sur la somme pondérée. Dans un cas
+particulier, vous la connaissez déjà très bien.</li>
+<li><strong>05:56</strong> Trois entrées : 12, 8 et 10. Des poids
+positifs, de somme 1 : 0,5 ; 0,3 ; 0,2. Et un biais nul.</li>
+<li><strong>06:10</strong> z vaut 10,4 : c’est la moyenne pondérée des
+entrées. Un indice de prix se calcule exactement ainsi.</li>
+<li><strong>06:20</strong> Et avec trois poids égaux à un tiers, on
+retrouve la moyenne simple : 10.</li>
+<li><strong>06:27</strong> Le neurone généralise cette idée : ses poids
+peuvent être négatifs, et leur somme est libre.</li>
+<li><strong>06:38</strong> Reste l’activation. Comparons trois choix,
+sur les mêmes valeurs de z : moins 2, 0 et 2.</li>
+<li><strong>06:48</strong> L’identité ne transforme rien : la sortie
+égale z. C’est le neurone de la régression linéaire.</li>
+<li><strong>06:58</strong> La sigmoïde écrase z entre 0 et 1. Elle vaut
+un demi en zéro.</li>
+<li><strong>07:04</strong> Détail pour z égal 2 : e puissance moins 2
+vaut environ 0,135. On obtient 0,881.</li>
+<li><strong>07:11</strong> Par symétrie, la sigmoïde de moins 2 vaut 1
+moins 0,881, soit 0,119.</li>
+<li><strong>07:19</strong> Et ReLU, que nous connaissons : zéro à
+gauche, z à droite.</li>
+<li><strong>07:29</strong> Trois comportements : sans borne ; bornée
+entre 0 et 1 ; nulle à gauche et sans borne à droite.</li>
+<li><strong>07:38</strong> Aucune n’est la meilleure dans l’absolu : le
+choix dépend de la couche et du problème. Nous y reviendrons à l’épisode
+9.</li>
+<li><strong>07:50</strong> Pourquoi tenir à une activation non linéaire
+? La raison tient en une démonstration courte.</li>
+<li><strong>07:59</strong> Plaçons deux neurones linéaires en série,
+sans activation : la sortie h du premier entre dans le second.</li>
+<li><strong>08:09</strong> Remplaçons h par son expression, puis
+développons.</li>
+<li><strong>08:14</strong> On reconnaît la forme w x plus b : un nouveau
+poids, w2 fois w1, et un nouveau biais. La composée est encore
+affine.</li>
+<li><strong>08:26</strong> Autrement dit, ces deux neurones n’en font
+qu’un.</li>
+<li><strong>08:31</strong> Vérifions avec des nombres : w1 égale 2, b1
+égale 1, w2 égale 3, b2 égale moins 1, et x égale 1.</li>
+<li><strong>08:40</strong> En série : le premier neurone donne 3 ; le
+second, 3 fois 3 moins 1, donne 8.</li>
+<li><strong>08:47</strong> Avec le neurone unique : w égale 6, b égale
+2. Et 6 fois 1 plus 2 donne 8. Même résultat.</li>
+<li><strong>08:56</strong> Conséquence : sans activation non linéaire,
+empiler des couches ne sert à rien. C’est f qui donne sa puissance au
+réseau.</li>
+<li><strong>09:08</strong> Résumons, dans un dernier tableau, le rôle de
+chaque pièce du neurone.</li>
+<li><strong>09:15</strong> Les entrées sont les données.</li>
+<li><strong>09:19</strong> Les poids fixent le sens et l’intensité de
+l’effet de chaque entrée.</li>
+<li><strong>09:26</strong> Le biais déplace le seuil d’activation.</li>
+<li><strong>09:30</strong> L’activation apporte la non-linéarité, sans
+laquelle un empilement ne vaut pas mieux qu’un seul neurone.</li>
+<li><strong>09:40</strong> Trois formules à emporter : la sensibilité à
+un poids, le seuil, et la composée affine.</li>
+<li><strong>09:49</strong> Un neurone, c’est un produit ligne par
+colonne. Pour passer à toute une couche, il nous faut l’algèbre
+linéaire.</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3
+id="variables-coefficients-poids-biais-sommes-pondérées-et-fonctions-dactivation">Variables,
+coefficients, poids, biais, sommes pondérées et fonctions
+d’activation</h3>
+<p>Dossier pédagogique : script scientifique, storyboard, équations
+LaTeX, exemples vérifiés, listes des visuels, bibliographie, fiche de
+synthèse.</p>
+<hr />
+<h3 id="script-scientifique">1. Script scientifique</h3>
+<p><strong>Question.</strong> Le neurone de l’épisode 02 avait des
+réglages donnés. Que fait exactement un poids ? Que fait le biais ? Que
+change l’activation ?</p>
+<p><strong>Nature des symboles.</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbole</th>
+<th>Nom</th>
+<th>Nature</th>
+<th>Dimension</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></td>
+<td>entrées (<em>inputs</em>)</td>
+<td>variable : donnée observée</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>n</mi></msup><annotation encoding="application/x-tex">\mathbb{R}^n</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></td>
+<td>poids (<em>weights</em>)</td>
+<td>paramètre : appris</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>n</mi></msup><annotation encoding="application/x-tex">\mathbb{R}^n</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></td>
+<td>biais (<em>bias</em>)</td>
+<td>paramètre : appris</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℝ</mi><annotation encoding="application/x-tex">\mathbb{R}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math></td>
+<td>pré-activation</td>
+<td>résultat : calculé</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℝ</mi><annotation encoding="application/x-tex">\mathbb{R}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></td>
+<td>activation (sortie)</td>
+<td>résultat : calculé</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℝ</mi><annotation encoding="application/x-tex">\mathbb{R}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>Nombre de paramètres d’un neurone à
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+entrées :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n + 1</annotation></semantics></math>.</p>
+<p><strong>Propriété 1 (linéarité en chaque poids).</strong> Pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msub><mo>∑</mo><mi>k</mi></msub><msub><mi>w</mi><mi>k</mi></msub><msub><mi>x</mi><mi>k</mi></msub><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">z = \sum_k w_k x_k + b</annotation></semantics></math>
+:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>z</mi><mo>=</mo><msub><mi>x</mi><mi>k</mi></msub><mspace width="0.167em"></mspace><mi>Δ</mi><msub><mi>w</mi><mi>k</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mrow><mi>∂</mi><mi>z</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>k</mi></msub></mrow></mfrac><mo>=</mo><msub><mi>x</mi><mi>k</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mrow><mi>∂</mi><mi>z</mi></mrow><mrow><mi>∂</mi><msub><mi>x</mi><mi>k</mi></msub></mrow></mfrac><mo>=</mo><msub><mi>w</mi><mi>k</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mrow><mi>∂</mi><mi>z</mi></mrow><mrow><mi>∂</mi><mi>b</mi></mrow></mfrac><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta z = x_k\,\Delta w_k, \qquad \frac{\partial z}{\partial w_k} = x_k, \qquad \frac{\partial z}{\partial x_k} = w_k, \qquad \frac{\partial z}{\partial b} = 1.</annotation></semantics></math></p>
+<p><em>Démonstration.</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><mi>Δ</mi><msub><mi>w</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mi>b</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><mi>Δ</mi><msub><mi>w</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">(w_1 + \Delta w_1)x_1 + w_2x_2 + b - (w_1x_1 + w_2x_2 + b) = x_1\,\Delta w_1</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></p>
+<p>Lecture : le signe de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>k</mi></msub><annotation encoding="application/x-tex">w_k</annotation></semantics></math>
+donne le sens de l’effet de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>k</mi></msub><annotation encoding="application/x-tex">x_k</annotation></semantics></math>
+sur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>w</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|w_k|</annotation></semantics></math>
+en donne l’intensité ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w_k = 0</annotation></semantics></math>
+: l’entrée est ignorée.</p>
+<p><strong>Propriété 2 (seuil).</strong> Pour une entrée,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">U</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a = \mathrm{ReLU}(wx + b)</annotation></semantics></math>
+avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w \neq 0</annotation></semantics></math>
+: la cassure est en</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo>*</mo></msup><mo>=</mo><mo>−</mo><mfrac><mi>b</mi><mi>w</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">x^{*} = -\frac{b}{w}.</annotation></semantics></math></p>
+<p>Le poids règle la pente et le sens ; le biais déplace le seuil.</p>
+<p><strong>Cas particulier (moyenne pondérée).</strong> Si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>k</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w_k \ge 0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>k</mi></msub><msub><mi>w</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_k w_k = 1</annotation></semantics></math>
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b = 0</annotation></semantics></math>,
+alors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+est la moyenne pondérée des entrées.</p>
+<p><strong>Trois activations.</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>z</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">U</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(z) = z, \qquad \sigma(z) = \frac{1}{1 + e^{-z}}, \qquad \mathrm{ReLU}(z) = \max(0, z)</annotation></semantics></math></p>
+<p>Ensembles image :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℝ</mi><annotation encoding="application/x-tex">\mathbb{R}</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">]</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="prefix">[</mo></mrow><annotation encoding="application/x-tex">]0, 1[</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mo>+</mo><mi>∞</mi><mo stretchy="false" form="prefix">[</mo></mrow><annotation encoding="application/x-tex">[0, +\infty[</annotation></semantics></math>.
+Symétrie :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma(-z) = 1 - \sigma(z)</annotation></semantics></math>.</p>
+<p><strong>Proposition (composée affine).</strong> La composée de deux
+fonctions affines est affine :</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>w</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>x</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>b</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">w_2(w_1x + b_1) + b_2 = (w_2w_1)\,x + (w_2b_1 + b_2).</annotation></semantics></math></p>
+<p>Conséquence : sans activation non linéaire, deux neurones en série
+équivalent à un seul.</p>
+<p><strong>Statut des énoncés.</strong> - <em>Démonstrations</em> :
+propriété 1, proposition de la composée affine. - <em>Illustrations
+numériques</em> (ne prouvent rien, elles vérifient) : tous les exemples
+chiffrés. - <em>Choix du film</em> : valeurs des exemples ; couleur et
+épaisseur des connexions selon le signe et la valeur absolue du poids. -
+<em>Remarque de méthode énoncée à l’écran</em> : aucune activation n’est
+la meilleure dans l’absolu.</p>
+<hr />
+<h3 id="exemples-numériques-vérifiés-par-calculsverification_ep03.py">2.
+Exemples numériques (vérifiés par
+<code>calculs/verification_ep03.py</code>)</h3>
+<p><strong>Rôle d’un poids.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x = (2, 1)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w_2 = -1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">b = 0{,}5</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mn>1</mn></msub><annotation encoding="application/x-tex">w_1</annotation></semantics></math></th>
+<th>calcul</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math></th>
+<th>effet de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0,5 (référence)</td>
+<td>1 − 1 + 0,5</td>
+<td>0,5</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>0,8</td>
+<td>1,6 − 1 + 0,5</td>
+<td>1,1</td>
+<td>positif</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>0 − 1 + 0,5</td>
+<td>−0,5</td>
+<td>nul</td>
+</tr>
+<tr class="even">
+<td>−0,5</td>
+<td>−1 − 1 + 0,5</td>
+<td>−1,5</td>
+<td>négatif</td>
+</tr>
+</tbody>
+</table>
+<p>Contrôle de la propriété 1 :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>w</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo>⇒</mo><mi>Δ</mi><mi>z</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\Delta w_1 = 0{,}3 \Rightarrow \Delta z = (2)(0{,}3) = 0{,}6</annotation></semantics></math>,
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>5</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>6</mn><mo>=</mo><mn>1</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0{,}5 + 0{,}6 = 1{,}1</annotation></semantics></math>.</p>
+<p><strong>Rôle du biais.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></th>
+<th>1</th>
+<th>1</th>
+<th>1</th>
+<th>2</th>
+<th>−1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></td>
+<td>0</td>
+<td>1</td>
+<td>−1</td>
+<td>−1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo>*</mo></msup><mo>=</mo><mo>−</mo><mi>b</mi><mi>/</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">x^{*} = -b/w</annotation></semantics></math></td>
+<td>0</td>
+<td>−1</td>
+<td>1</td>
+<td>0,5</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Moyenne pondérée.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>12</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x = (12, 8, 10)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo>;</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo>;</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w = (0{,}5 ; 0{,}3 ; 0{,}2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b = 0</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>6</mn><mo>+</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>10</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">z = 6 + 2{,}4 + 2 = 10{,}4</annotation></semantics></math>.
+Poids égaux à 1/3 :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">z = 10</annotation></semantics></math>.</p>
+<p><strong>Trois activations.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math></th>
+<th>−2</th>
+<th>0</th>
+<th>2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>identité</td>
+<td>−2</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>sigmoïde</td>
+<td>0,119</td>
+<td>0,5</td>
+<td>0,881</td>
+</tr>
+<tr class="odd">
+<td>ReLU</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Détail :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>≈</mo><mn>0</mn><mo>,</mo><mn>135</mn></mrow><annotation encoding="application/x-tex">e^{-2} \approx 0{,}135</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>1</mn><mi>/</mi><mn>1</mn><mo>,</mo><mn>135</mn><mo>≈</mo><mn>0</mn><mo>,</mo><mn>881</mn></mrow><annotation encoding="application/x-tex">\sigma(2) \approx 1/1{,}135 \approx 0{,}881</annotation></semantics></math>.</p>
+<p><strong>Composée affine.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">w_1 = 2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b_1 = 1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>2</mn></msub><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">w_2 = 3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b_2 = -1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x = 1</annotation></semantics></math>
+: en série
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">h = 3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">y = 8</annotation></semantics></math>
+; neurone unique
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">w = 6</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">b = 2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">y = 8</annotation></semantics></math>.</p>
+<p>Contrôles effectués : calcul direct NumPy ; identités symboliques
+SymPy (différence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mi>Δ</mi><msub><mi>w</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_1\Delta w_1</annotation></semantics></math>,
+dérivées partielles, développement de la composée).</p>
+<hr />
+<h3 id="storyboard">3. Storyboard</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Scène</th>
+<th>Contenu</th>
+<th>Espaces</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Question et objectifs</td>
+<td><code>E03_S1_Question</code></td>
+<td>carton ; neurone avec « ? » sur les poids, le biais et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+; trois objectifs</td>
+<td>plein écran</td>
+</tr>
+<tr class="even">
+<td>2. Nature des symboles</td>
+<td><code>E03_S2_Nature</code></td>
+<td>tableau symbole / nom / nature / dimension ; compte
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n + 1</annotation></semantics></math></td>
+<td>plein écran</td>
+</tr>
+<tr class="odd">
+<td>3. Rôle d’un poids</td>
+<td><code>E03_S3_Poids</code></td>
+<td>neurone à 2 entrées ; calcul de référence ; démonstration
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>z</mi><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mi>Δ</mi><msub><mi>w</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\Delta z = x_1\Delta w_1</annotation></semantics></math>
+; application ; tableau des trois valeurs de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mn>1</mn></msub><annotation encoding="application/x-tex">w_1</annotation></semantics></math>,
+connexion épaissie ou rougie</td>
+<td>les quatre</td>
+</tr>
+<tr class="even">
+<td>4. Rôle du biais</td>
+<td><code>E03_S4_Biais</code></td>
+<td>courbe
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">U</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a = \mathrm{ReLU}(wx+b)</annotation></semantics></math>
+animée ; tableau
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>,</mo><mi>b</mi><mo>,</mo><msup><mi>x</mi><mo>*</mo></msup><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(w, b, x^{*})</annotation></semantics></math>
+rempli colonne par colonne ; formule du seuil</td>
+<td>les quatre</td>
+</tr>
+<tr class="odd">
+<td>5. Somme pondérée et activations</td>
+<td><code>E03_S5_Activations</code></td>
+<td>moyenne pondérée ; tableau des trois activations ; points puis
+courbes</td>
+<td>les quatre</td>
+</tr>
+<tr class="even">
+<td>5 bis. Composée affine</td>
+<td><code>E03_S5b_Affine</code></td>
+<td>proposition ; deux neurones en série ; démonstration ; fusion en un
+neurone ; contrôle numérique</td>
+<td>les quatre</td>
+</tr>
+<tr class="odd">
+<td>6. Synthèse</td>
+<td><code>E03_S6_Synthese</code></td>
+<td>tableau élément / nature / rôle ; trois formules ; annonce de
+l’épisode 04</td>
+<td>plein écran</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figures</strong> : neurone à 2 et 3 entrées ; schéma de deux
+neurones en série et du neurone équivalent. <strong>Courbes</strong> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">U</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{ReLU}(wx+b)</annotation></semantics></math>
+pour cinq couples
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(w, b)</annotation></semantics></math>
+; identité, sigmoïde, ReLU sur un même repère. <strong>Tableaux</strong>
+: nature des symboles ; trois valeurs de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mn>1</mn></msub><annotation encoding="application/x-tex">w_1</annotation></semantics></math>
+; seuils ; trois activations ; synthèse des rôles.</p>
+<hr />
+<h3 id="fiche-de-synthèse">4. Fiche de synthèse</h3>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+est donné,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+s’apprennent,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+se calculent. Un neurone à
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+entrées a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math>
+paramètres.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mi>z</mi><mi>/</mi><mi>∂</mi><msub><mi>w</mi><mi>k</mi></msub><mo>=</mo><msub><mi>x</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\partial z/\partial w_k = x_k</annotation></semantics></math>
+: la sensibilité à un poids est l’entrée correspondante.</li>
+<li>Signe du poids : sens de l’effet. Valeur absolue : intensité.</li>
+<li>Le biais déplace le seuil :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo>*</mo></msup><mo>=</mo><mo>−</mo><mi>b</mi><mi>/</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">x^{*} = -b/w</annotation></semantics></math>.</li>
+<li>Sans activation non linéaire, empiler ne sert à rien : la composée
+d’affines est affine.</li>
+</ol>
+<p><strong>Pour s’exercer.</strong> - Avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x = (3, -2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo>;</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w = (0{,}4 ; 0{,}5)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b = -0{,}1</annotation></semantics></math>
+: calculer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+; puis prévoir, sans tout recalculer,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mn>2</mn></msub><annotation encoding="application/x-tex">w_2</annotation></semantics></math>
+passe à 0,7. (Réponse :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>−</mo><mn>1</mn><mo>−</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z = 1{,}2 - 1 - 0{,}1 = 0{,}1</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>z</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\Delta z = (-2)(0{,}2) = -0{,}4</annotation></semantics></math>,
+donc
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">z = -0{,}3</annotation></semantics></math>.)
+- Pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">U</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a = \mathrm{ReLU}(4x - 2)</annotation></semantics></math>
+: où est le seuil ? (Réponse :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo>*</mo></msup><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x^{*} = 0{,}5</annotation></semantics></math>.)</p>
+<hr />
+<h3 id="bibliographie">5. Bibliographie</h3>
+<ul>
+<li>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). <em>Deep
+Learning</em>. MIT Press. (chap. 6)</li>
+<li>Bishop, C. M. (2006). <em>Pattern Recognition and Machine
+Learning</em>. Springer. (chap. 5)</li>
+<li>Haykin, S. (2009). <em>Neural Networks and Learning Machines</em>
+(3e éd.). Pearson.</li>
+</ul>
+<hr />
+<h3 id="reproduire-le-rendu">6. Reproduire le rendu</h3>
+<pre><code>python calculs/verification_ep03.py
+python montage.py E03_S1_Question E03_S2_Nature E03_S3_Poids E03_S4_Biais E03_S5_Activations E03_S5b_Affine E03_S6_Synthese --nom E03</code></pre>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

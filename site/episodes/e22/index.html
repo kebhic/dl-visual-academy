@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 22 — Le théorème d&#x27;approximation universelle (Universal Approximation Theorem) · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-D">Partie D</a> › Épisode 22</nav>
+<article class="fiche partie-y">
+<p class="surtitre">Épisode 22 · Partie D · 10 min 02 s</p>
+<h1>Le théorème d&#x27;approximation universelle (Universal Approximation Theorem)</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e22/affiche.jpg" data-hls="../../media/e22/index.m3u8" aria-label="Le théorème d&#x27;approximation universelle (Universal Approximation Theorem)">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e22/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e21/">← Épisode 21 · Surapprentissage (overfitting) et régularisation : arrêt précoce, L2, dropout</a>
+<a class="suiv" href="../e23/">Épisode 23 · Une application économique →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Nous avons vu un réseau épouser un sinus,
+puis se tordre jusqu’à passer par vingt points bruités. Jusqu’où va ce
+pouvoir ?</li>
+<li><strong>00:18</strong> La réponse est un théorème, démontré en 1989.
+Il est célèbre ;</li>
+<li><strong>00:24</strong> il est aussi souvent mal compris. Regardons
+précisément ce qu’il dit, et ce qu’il ne dit pas.</li>
+<li><strong>00:34</strong> Premier objectif : énoncer le théorème avec
+précision.</li>
+<li><strong>00:40</strong> Deuxième objectif : le voir à l’œuvre, en
+construisant nous-mêmes l’approximation, pour une fonction d’une
+variable.</li>
+<li><strong>00:50</strong> Troisième objectif : savoir ce que le
+théorème ne dit pas.</li>
+<li><strong>00:57</strong> Ouvrons nos quatre espaces. Le théorème porte
+sur le réseau le plus simple :</li>
+<li><strong>01:04</strong> n entrées, une seule couche cachée de N
+neurones, et une sortie linéaire.</li>
+<li><strong>01:11</strong> Sa sortie s’écrit ainsi. Chaque neurone caché
+calcule une somme pondérée, w j x plus b j, puis applique l’activation
+sigma.</li>
+<li><strong>01:22</strong> La sortie additionne ces N résultats, avec
+les poids alpha j.</li>
+<li><strong>01:28</strong> Voici le théorème de Cybenko. Prenons pour
+sigma une sigmoïde continue.</li>
+<li><strong>01:34</strong> Et une fonction f, continue sur le cube unité
+: chaque variable varie entre 0 et 1.</li>
+<li><strong>01:42</strong> Alors, pour toute précision epsilon, aussi
+petite soit-elle, il existe un nombre fini</li>
+<li><strong>01:50</strong> de neurones, et des poids, tels que le réseau
+s’écarte de f de moins de epsilon.</li>
+<li><strong>01:57</strong> Partout sur le cube.</li>
+<li><strong>01:59</strong> Voyons ce que cela signifie, en dimension 1.
+Voici une fonction f. Traçons autour d’elle un tube de demi-largeur
+epsilon : ici, 0,1.</li>
+<li><strong>02:12</strong> Le théorème affirme qu’un réseau peut rester
+tout entier dans le tube. En voici un, à dix neurones.</li>
+<li><strong>02:21</strong> Resserrons le tube : epsilon égale 0,03. Le
+réseau précédent en sort.</li>
+<li><strong>02:27</strong> Mais un autre, à vingt neurones, y tient. Et
+ainsi de suite, pour tout epsilon.</li>
+<li><strong>02:35</strong> Le résultat a été établi la même année, par
+une autre voie, par Hornik, Stinchcombe et White. Puis étendu en 1993
+:</li>
+<li><strong>02:45</strong> il vaut pour toute activation continue qui
+n’est pas un polynôme. Donc aussi pour la tangente hyperbolique, et pour
+la ReLU.</li>
+<li><strong>02:57</strong> La démonstration de Cybenko est abstraite :
+elle prouve que les poids existent, sans les construire.</li>
+<li><strong>03:06</strong> Nous allons faire autre chose : construire
+une approximation, à la main, pour une fonction d’une variable.</li>
+<li><strong>03:16</strong> La brique de base : un seul neurone sigmoïde.
+Augmentons son poids. Avec une pente de 10, la sigmoïde est douce.</li>
+<li><strong>03:26</strong> Avec 40, elle se redresse. Avec 200, c’est
+presque une marche d’escalier.</li>
+<li><strong>03:33</strong> En réécrivant w x plus b sous la forme s fois
+x moins t, on lit deux choses.</li>
+<li><strong>03:40</strong> Le poids w règle la raideur. Et le saut se
+produit en t égale moins b sur w.</li>
+<li><strong>03:47</strong> Prenons maintenant deux neurones. Le premier
+saute en 0,3, avec le poids de sortie 0,5.</li>
+<li><strong>03:55</strong> Le second en 0,7, avec le poids moins 0,3.
+Ajoutons un biais de sortie de 0,2.</li>
+<li><strong>04:02</strong> Le réseau dessine trois paliers : 0,2 ; puis
+0,7 ; puis 0,4.</li>
+<li><strong>04:08</strong> Chaque neurone caché ajoute une marche : sa
+position est réglée par w et b, sa hauteur par alpha.</li>
+<li><strong>04:18</strong> Avec des marches, on peut bâtir un escalier
+qui suit n’importe quelle courbe. Reprenons notre fonction f.</li>
+<li><strong>04:28</strong> Découpons l’intervalle en N marches de même
+largeur.</li>
+<li><strong>04:32</strong> Sur chacune, le réseau prend la valeur de f
+au milieu de la marche. Avec cinq marches, l’escalier est grossier.</li>
+<li><strong>04:43</strong> Mesurons le plus grand écart entre l’escalier
+et f : 0,319. Avec dix marches :</li>
+<li><strong>04:50</strong> 0,214. Vingt : 0,115. Cinquante : 0,047.
+L’escalier se fond dans la courbe.</li>
+<li><strong>04:57</strong> Peut-on garantir cette erreur ? Oui. Notons L
+la plus grande pente de f.</li>
+<li><strong>05:03</strong> Sur une marche, x est à moins d’une
+demi-largeur du milieu, soit 1 sur 2 N.</li>
+<li><strong>05:10</strong> L’écart entre f de x et la hauteur de la
+marche est donc au plus L sur 2 N.</li>
+<li><strong>05:17</strong> Comparons. Les bornes valent 0,471 ; 0,236 ;
+0,118 ; 0,047. Les erreurs mesurées sont bien en dessous, et s’en
+approchent quand N grandit.</li>
+<li><strong>05:30</strong> Et voici le théorème en miniature. Fixez un
+epsilon, par exemple 0,05. Il suffit de choisir N plus grand que L sur 2
+epsilon :</li>
+<li><strong>05:41</strong> 48 marches. Pour chaque epsilon, il existe un
+N. C’est exactement la forme de l’énoncé.</li>
+<li><strong>05:51</strong> Et avec des ReLU ? La brique change. Une ReLU
+décalée vaut zéro jusqu’au point t, puis monte en ligne droite.</li>
+<li><strong>06:00</strong> En les additionnant, on ne fabrique plus des
+marches, mais des changements de pente.</li>
+<li><strong>06:08</strong> Le réseau trace une ligne brisée, qui rejoint
+la courbe à chaque nœud. Avec cinq neurones, elle coupe encore les
+virages.</li>
+<li><strong>06:20</strong> L’erreur maximale vaut 0,221. Avec dix
+neurones : 0,055. Vingt : 0,018.</li>
+<li><strong>06:26</strong> Cinquante : 0,003. À nombre de neurones égal,
+c’est bien mieux que l’escalier.</li>
+<li><strong>06:33</strong> Un résultat classique, que nous admettons,
+borne cette erreur par M sur 8 N carré, où M est la plus grande courbure
+de f.</li>
+<li><strong>06:44</strong> Quand N double, l’erreur garantie est divisée
+par quatre ; pour l’escalier, seulement par deux.</li>
+<li><strong>06:54</strong> Le théorème est donc vrai, et nous l’avons vu
+à l’œuvre. Mais il faut le lire avec prudence :</li>
+<li><strong>07:02</strong> il affirme une existence, rien de plus. Voici
+quatre choses qu’il ne dit pas.</li>
+<li><strong>07:10</strong> Un : il ne dit pas combien de neurones il
+faut. Notre escalier en donne une idée.</li>
+<li><strong>07:17</strong> Avec dix marches par variable, il faut dix
+cases pour une variable ; cent pour deux ; et dix milliards pour dix
+variables.</li>
+<li><strong>07:28</strong> Deux : il ne dit pas comment trouver les
+poids. Entraînons un réseau de vingt neurones ReLU sur notre fonction,
+par la méthode habituelle :</li>
+<li><strong>07:40</strong> initialisation de He, Adam, vingt mille
+époques.</li>
+<li><strong>07:45</strong> Résultat : une ligne presque droite. L’erreur
+maximale vaut 0,36. Et de même pour quatre tirages différents.</li>
+<li><strong>07:55</strong> Pourtant, nous le savons : il existe des
+poids, pour ce même réseau, qui donnent 0,018.</li>
+<li><strong>08:03</strong> Avec la tangente hyperbolique, le même
+entraînement fait mieux : entre 0,02 et 0,12 selon le tirage.</li>
+<li><strong>08:12</strong> Exister n’est pas être trouvé : cela dépend
+de l’activation, de l’initialisation, de l’optimiseur, et du
+hasard.</li>
+<li><strong>08:23</strong> Trois : il ne dit rien hors du domaine.
+Prolongeons notre réseau construit au-delà de l’intervalle 0, 1.</li>
+<li><strong>08:32</strong> À gauche, il reste constant ; à droite, il
+file en ligne droite. La fonction, elle, continue d’onduler.</li>
+<li><strong>08:41</strong> Quatre : il ne dit rien de la généralisation.
+Approcher une fonction connue est une chose ;</li>
+<li><strong>08:49</strong> l’apprendre à partir de quelques données
+bruitées en est une autre. C’était tout l’épisode précédent.</li>
+<li><strong>09:00</strong> Résumons.</li>
+<li><strong>09:04</strong> Le théorème dit ceci :</li>
+<li><strong>09:06</strong> une seule couche cachée suffit, en principe,
+pour approcher toute fonction continue sur un domaine borné, avec la
+précision que l’on veut.</li>
+<li><strong>09:19</strong> Il ne dit pas combien de neurones il faut ;
+ni comment trouver les poids ;</li>
+<li><strong>09:25</strong> ni ce qui se passe hors du domaine ; ni si le
+réseau généralisera.</li>
+<li><strong>09:32</strong> C’est une garantie de possibilité, pas une
+recette. La recette, ce sont les vingt et un épisodes précédents.</li>
+<li><strong>09:43</strong> Il est temps de la mettre à l’épreuve.</li>
+<li><strong>09:46</strong> Dans le prochain épisode, nous appliquerons
+un perceptron multicouche à un problème de régression économique, de
+bout en bout.</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3
+id="le-théorème-dapproximation-universelle-universal-approximation-theorem">Le
+théorème d’approximation universelle (Universal Approximation
+Theorem)</h3>
+<p><strong>Durée</strong> : environ 10 min · <strong>Prérequis</strong>
+: épisodes 8, 9, 20, 21 · <strong>Suite</strong> : épisode 23
+(application : régression économique)</p>
+<blockquote>
+<p>La fonction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>0</mn><mo>,</mo><mn>15</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mi>π</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)=0{,}5+0{,}3\sin(2\pi x)+0{,}15\sin(6\pi x)</annotation></semantics></math>
+sur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0;1]</annotation></semantics></math>
+est <strong>choisie pour l’illustration</strong>.</p>
+</blockquote>
+<h4 id="objectifs">1. Objectifs</h4>
+<ol type="1">
+<li>Énoncer le théorème avec précision.</li>
+<li>Le voir à l’œuvre : construire l’approximation, en dimension 1.</li>
+<li>Savoir ce que le théorème ne dit pas.</li>
+</ol>
+<h4 id="plan-du-film">2. Plan du film</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scène</th>
+<th>Contenu</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>La question ; objectifs</td>
+<td>introduction</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>Énoncé (Cybenko, 1989) ; tube
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+; extensions</td>
+<td>énoncé, démonstration admise</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>Une sigmoïde raide = une marche ; deux neurones, trois paliers</td>
+<td>illustration</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>Escalier à
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+marches ; borne
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L/(2N)</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+pour un
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+donné</td>
+<td>démonstration (dimension 1) + calcul</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>ReLU : ligne brisée ; borne
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><msup><mi>N</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M/(8N^2)</annotation></semantics></math></td>
+<td>construction + calcul, borne admise</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>Quatre choses que le théorème ne dit pas</td>
+<td>calcul + simulation</td>
+</tr>
+<tr class="odd">
+<td>S7</td>
+<td>Synthèse, annonce de l’épisode 23, références</td>
+<td>synthèse</td>
+</tr>
+</tbody>
+</table>
+<h4 id="énoncé-retenu">3. Énoncé retenu</h4>
+<p><strong>Théorème (Cybenko, 1989).</strong> Soit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+une fonction sigmoïde continue
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma(t)\to1</annotation></semantics></math>
+quand
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>→</mo><mo>+</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">t\to+\infty</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma(t)\to0</annotation></semantics></math>
+quand
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>→</mo><mo>−</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">t\to-\infty</annotation></semantics></math>).
+Pour toute fonction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+continue sur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>n</mi></msup><annotation encoding="application/x-tex">[0;1]^n</annotation></semantics></math>
+et tout
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon&gt;0</annotation></semantics></math>,
+il existe un entier
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+et des réels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\alpha_j</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>j</mi></msub><annotation encoding="application/x-tex">b_j</annotation></semantics></math>,
+des vecteurs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>j</mi></msub><annotation encoding="application/x-tex">w_j</annotation></semantics></math>
+tels que
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>α</mi><mi>j</mi></msub><mspace width="0.167em"></mspace><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>w</mi><mi>j</mi><mi>⊤</mi></msubsup><mi>x</mi><mo>+</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mtext mathvariant="normal">vérifie</mtext><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mi>ε</mi><mspace width="0.222em"></mspace><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> pour tout </mtext><mspace width="0.333em"></mspace></mrow><mi>x</mi><mo>∈</mo><msup><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>n</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">G(x)=\sum_{j=1}^N\alpha_j\,\sigma(w_j^\top x+b_j)\quad\text{vérifie}\quad|G(x)-f(x)|&lt;\varepsilon\ \text{ pour tout }x\in[0;1]^n.</annotation></semantics></math>
+- Hornik, Stinchcombe et White (1989) établissent la même année un
+résultat voisin par une autre méthode. - Leshno, Lin, Pinkus et Schocken
+(1993) : pour une activation localement bornée et continue par morceaux,
+la propriété vaut <strong>si et seulement si</strong> l’activation n’est
+pas un polynôme. Le film en retient le cas particulier « activation
+continue non polynomiale », qui couvre tanh et ReLU.</p>
+<h4
+id="constructions-en-dimension-1-vérifiées-par-calculsverification_ep22.py">4.
+Constructions en dimension 1 (vérifiées par
+<code>calculs/verification_ep22.py</code>)</h4>
+<p><strong>Brique sigmoïde.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma(wx+b)=\sigma(s(x-t))</annotation></semantics></math>
+avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">s=w</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo>−</mo><mi>b</mi><mi>/</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">t=-b/w</annotation></semantics></math>.
+Exemple :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">w=200</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo>−</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">b=-100</annotation></semantics></math>
+: saut en
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">t=0{,}5</annotation></semantics></math>.
+Deux neurones :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>2</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>5</mn><mspace width="0.167em"></mspace><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>200</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>0</mn><mo>,</mo><mn>3</mn><mspace width="0.167em"></mspace><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>200</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>0</mn><mo>,</mo><mn>7</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">0{,}2+0{,}5\,\sigma(200(x-0{,}3))-0{,}3\,\sigma(200(x-0{,}7))</annotation></semantics></math>
+donne les paliers 0,2 ; 0,7 ; 0,4.</p>
+<p><strong>Escalier</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N-1</annotation></semantics></math>
+sigmoïdes de raideur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mi>N</mi></mrow><annotation encoding="application/x-tex">50N</annotation></semantics></math>,
+plus un biais de sortie) :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><mi>N</mi></msubsup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>σ</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>t</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G(x)=f(c_1)+\sum_{k=2}^N\big(f(c_k)-f(c_{k-1})\big)\,\sigma\big(s(x-t_k)\big)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>k</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">c_k=(k-\tfrac12)/N</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>k</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">t_k=(k-1)/N</annotation></semantics></math>.
+Borne (démontrée pour des marches nettes) :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><msub><mi>c</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>L</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|f(x)-f(c_k)|\le L|x-c_k|\le L/(2N)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>f</mi><mi>′</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>1</mn><mo>,</mo><mn>5</mn><mi>π</mi><mo>≈</mo><mn>4</mn><mo>,</mo><mn>71</mn></mrow><annotation encoding="application/x-tex">L=\max|f&#39;|=1{,}5\pi\approx4{,}71</annotation></semantics></math>.</p>
+<p><strong>Ligne brisée</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+ReLU) :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></msubsup><msub><mi>α</mi><mi>k</mi></msub><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">U</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>t</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G(x)=f(0)+\sum_{k=1}^N\alpha_k\,\mathrm{ReLU}(x-t_k)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>k</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">t_k=(k-1)/N</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\alpha_k</annotation></semantics></math>
+= changement de pente au nœud. Borne classique de l’interpolation
+linéaire (admise) :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><msup><mi>N</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M/(8N^2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>f</mi><mi>″</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≈</mo><mn>59</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">M=\max|f&#39;&#39;|\approx59{,}3</annotation></semantics></math>.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></th>
+<th>5</th>
+<th>10</th>
+<th>20</th>
+<th>50</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Escalier : erreur maximale mesurée</td>
+<td>0,319</td>
+<td>0,214</td>
+<td>0,115</td>
+<td>0,047</td>
+</tr>
+<tr class="even">
+<td>Borne
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L/(2N)</annotation></semantics></math></td>
+<td>0,471</td>
+<td>0,236</td>
+<td>0,118</td>
+<td>0,047</td>
+</tr>
+<tr class="odd">
+<td>Ligne brisée : erreur maximale mesurée</td>
+<td>0,221</td>
+<td>0,055</td>
+<td>0,018</td>
+<td>0,003</td>
+</tr>
+<tr class="even">
+<td>Borne
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><msup><mi>N</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M/(8N^2)</annotation></semantics></math></td>
+<td>0,297</td>
+<td>0,074</td>
+<td>0,019</td>
+<td>0,003</td>
+</tr>
+</tbody>
+</table>
+<p>Pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>05</mn></mrow><annotation encoding="application/x-tex">\varepsilon=0{,}05</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mi>L</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>47</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N\ge L/(2\varepsilon)=47{,}1</annotation></semantics></math>,
+donc 48 marches suffisent.</p>
+<h4 id="ce-que-le-théorème-ne-dit-pas-scène-6">5. Ce que le théorème ne
+dit pas (scène 6)</h4>
+<ol type="1">
+<li><strong>Combien de neurones</strong> : la construction par grille du
+film demande
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mi>n</mi></msup><annotation encoding="application/x-tex">10^n</annotation></semantics></math>
+cases pour 10 marches par variable
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>10</mn></msup><annotation encoding="application/x-tex">10^{10}</annotation></semantics></math>
+pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">n=10</annotation></semantics></math>).
+C’est une propriété de <em>cette</em> construction, pas un énoncé sur le
+nombre minimal de neurones.</li>
+<li><strong>Comment trouver les poids</strong> : réseau
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>20</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,20,1)</annotation></semantics></math>
+entraîné sur 200 points sans bruit (He, biais nuls, Adam
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>01</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}01</annotation></semantics></math>,
+20 000 époques, 4 tirages). Erreur maximale : 0,36 à 0,37 avec ReLU ;
+0,02 à 0,12 avec tanh ; alors que des poids construits donnent 0,018
+avec 20 ReLU.</li>
+<li><strong>Hors du domaine</strong> : le réseau construit est constant
+pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&lt;0</annotation></semantics></math>
+et affine pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x&gt;1</annotation></semantics></math>.</li>
+<li><strong>Généralisation</strong> : voir l’épisode 21.</li>
+</ol>
+<h4 id="statut-des-contenus-à-lire-avant-dutiliser-le-film">6. Statut
+des contenus — à lire avant d’utiliser le film</h4>
+<ul>
+<li><strong>Le théorème est énoncé, pas démontré.</strong> La preuve de
+Cybenko (analyse fonctionnelle) n’est pas constructive. Les
+constructions du film sont une illustration en dimension 1, présentée
+comme telle à l’écran.</li>
+<li><strong>La borne
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L/(2N)</annotation></semantics></math></strong>
+est démontrée pour des marches nettes et une fonction dérivable de pente
+bornée ; pour les sigmoïdes raides du film, elle est vérifiée
+numériquement, non démontrée.</li>
+<li><strong>L’échec de l’entraînement ReLU</strong> (0,36) a une cause
+identifiable que le film ne détaille pas : avec des biais nuls et des
+entrées dans
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0;1]</annotation></semantics></math>,
+tous les changements de pente partent de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math>,
+et le réseau reste presque affine sur l’intervalle. Une autre
+initialisation des biais ferait beaucoup mieux. Ce n’est donc pas un
+verdict sur la ReLU, mais une illustration de « exister n’est pas être
+trouvé ».</li>
+<li><strong>Les erreurs des réseaux entraînés</strong> sont données en
+intervalles sur 4 tirages ; une seconde implémentation donne des valeurs
+individuelles différentes pour tanh (même intervalle arrondi).</li>
+<li><strong>Formulation orale simplifiée</strong> : « une couche cachée
+suffit, en principe » ; le film ne dit pas qu’une seule couche est le
+meilleur choix en pratique, et ne traite pas le rôle de la
+profondeur.</li>
+<li><strong>Rectificatif connu</strong> : Cybenko a publié en 1992 une
+correction de la preuve d’un lemme (MCSS 5, 455) ; l’énoncé n’est pas
+modifié.</li>
+</ul>
+<h4 id="questions-de-contrôle">7. Questions de contrôle</h4>
+<ol type="1">
+<li>Un neurone sigmoïde a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">w=50</annotation></semantics></math>
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo>−</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">b=-20</annotation></semantics></math>.
+Où se situe son saut ? (Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x=0{,}4</annotation></semantics></math>)</li>
+<li>Pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+ci-dessus, combien de marches garantissent une erreur inférieure à 0,01
+? (Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>235</mn><mo>,</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">N\ge235{,}6</annotation></semantics></math>,
+soit 236)</li>
+<li>Avec la ligne brisée, quel
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+garantit une erreur inférieure à 0,01 ? (Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><msqrt><mrow><mn>59</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>0</mn><mo>,</mo><mn>08</mn></mrow></msqrt><mo>≈</mo><mn>27</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">N\ge\sqrt{59{,}3/0{,}08}\approx27{,}2</annotation></semantics></math>,
+soit 28)</li>
+<li>Le théorème garantit-il que la descente de gradient trouvera les
+bons poids ? Justifier à partir de la scène 6.</li>
+<li>Pourquoi une activation polynomiale ne peut-elle pas convenir ?
+(Indication : que vaut alors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+?)</li>
+</ol>
+<h4 id="bibliographie-références-vérifiées-en-ligne">8. Bibliographie
+(références vérifiées en ligne)</h4>
+<ul>
+<li>Cybenko, G. (1989). Approximation by superpositions of a sigmoidal
+function. <em>Mathematics of Control, Signals and Systems</em>, 2(4),
+303–314.</li>
+<li>Hornik, K., Stinchcombe, M., White, H. (1989). Multilayer
+feedforward networks are universal approximators. <em>Neural
+Networks</em>, 2(5), 359–366.</li>
+<li>Leshno, M., Lin, V. Ya., Pinkus, A., Schocken, S. (1993). Multilayer
+feedforward networks with a nonpolynomial activation function can
+approximate any function. <em>Neural Networks</em>, 6(6), 861–867.</li>
+</ul>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

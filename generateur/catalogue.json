@@ -1,0 +1,377 @@
+{
+ "titre_site": "Deep Learning Visual Academy",
+ "accroche": "Le deep learning, construit sous vos yeux",
+ "presentation": "Un parcours en modules, de l'économétrie aux réseaux profonds, pour la licence, le master et le doctorat. Rien n'apparaît tout fait : équations, matrices, réseaux et courbes se construisent devant vous, et chaque nombre affiché est recalculé par un programme indépendant. Premier module en ligne : le perceptron multicouche.",
+ "parcours": "Quatre modules qui se suivent. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
+ "auteur": "Hicham Kebieche",
+ "institution": "Université Abderrahmane Mira de Béjaïa — FSECSG",
+ "youtube": "https://www.youtube.com/@hichamkebieche2062",
+ "signature": "@hichamkebieche2062",
+ "_modules": "Le parcours. « mlp » est le module du perceptron multicouche (fichiers MLP_V2_..., MLP_Visual_Academy_...). Les autres modules publient des fichiers DLVA_M0_S01_... ; « nb_seances » et « seances » sont facultatifs. Titres et résumés modifiables.",
+ "modules": [
+  {
+   "id": "m0",
+   "numero": 0,
+   "titre": "De l'économétrie au neurone",
+   "resume": "Les outils de l'économètre que le réseau réutilise : vecteurs et matrices, espérance et variance, moindres carrés, dérivées.",
+   "nb_seances": 6,
+   "seances": {
+    "1": {
+     "titre": "Vecteurs et matrices : les données de l'économètre"
+    },
+    "2": {
+     "titre": "Exponentielle, logarithme, logistique et suites géométriques"
+    },
+    "3": {
+     "titre": "Dérivées, gradient et règle de chaîne"
+    },
+    "4": {
+     "titre": "Espérance, variance, covariance"
+    },
+    "5": {
+     "titre": "Les moindres carrés : estimer, tester, prévoir"
+    },
+    "6": {
+     "titre": "Le logit : probabilité, vraisemblance, prévision"
+    }
+   }
+  },
+  {
+   "id": "mlp",
+   "numero": 1,
+   "titre": "Le perceptron multicouche",
+   "resume": "Du neurone au programme complet : propagation, rétropropagation, optimisation, généralisation, application économique."
+  },
+  {
+   "id": "m2",
+   "numero": 2,
+   "titre": "Séquences et attention",
+   "resume": "Quand les données sont des séquences : réseaux récurrents (RNN, LSTM), mécanisme d'attention, Transformers.",
+   "nb_seances": 8,
+   "seances": {
+    "1": {
+     "titre": "Des séries temporelles aux séquences"
+    },
+    "2": {
+     "titre": "Le réseau récurrent"
+    },
+    "3": {
+     "titre": "Rétropropagation dans le temps"
+    },
+    "4": {
+     "titre": "LSTM et GRU"
+    },
+    "5": {
+     "titre": "L'attention"
+    },
+    "6": {
+     "titre": "Auto-attention et Transformer"
+    },
+    "7": {
+     "titre": "Évaluer une prévision"
+    },
+    "8": {
+     "titre": "Application : prévoir l'inflation"
+    }
+   }
+  },
+  {
+   "id": "m3",
+   "numero": 3,
+   "titre": "Projet : prévoir l'inflation d'Alger",
+   "resume": "Un projet complet sur l'indice des prix d'Alger : données, référence économétrique avec le Ramadan, réseaux, évaluation, note de prévision, et recherche de ce qui annonce un changement de niveau.",
+   "nb_seances": 7,
+   "seances": {
+    "1": {
+     "titre": "La question et les données"
+    },
+    "2": {
+     "titre": "Une référence honnête : la saison et le Ramadan"
+    },
+    "3": {
+     "titre": "Les réseaux face à la référence"
+    },
+    "4": {
+     "titre": "Évaluer et tester"
+    },
+    "5": {
+     "titre": "Comprendre les erreurs"
+    },
+    "6": {
+     "titre": "Rédiger et présenter"
+    },
+    "7": {
+     "titre": "Qu'est-ce qui annonce un changement de niveau ?"
+    }
+   }
+  }
+ ],
+ "_avertissements": "Encadré affiché sous le titre d'une page. Clés : e23 (épisode 23), s08 (séance 8 du module MLP), m0-s01 (séance 1 du module 0)...",
+ "avertissements": {
+  "e23": {
+   "titre": "Données simulées.",
+   "texte": "Les 600 ménages de cet épisode sont fictifs, produits par un programme. Aucun résultat ne décrit une économie réelle."
+  },
+  "e24": {
+   "titre": "Données simulées.",
+   "texte": "Le programme travaille sur menages_fictifs.csv, 600 ménages fictifs produits par simuler_donnees.py. Aucun résultat ne décrit une économie réelle."
+  },
+  "m0-s01": {
+   "titre": "Données simulées.",
+   "texte": "Les exemples sur les ménages utilisent 600 ménages fictifs (menages_fictifs.csv, produit par simuler_donnees.py). Aucun résultat ne décrit une économie réelle."
+  },
+  "m0-s02": {
+   "titre": "Données simulées.",
+   "texte": "L'exemple de l'élasticité (modèle en logarithmes) et la partie 6 du TP utilisent 600 ménages fictifs (menages_fictifs.csv, produit par simuler_donnees.py). Aucun résultat ne décrit une économie réelle."
+  },
+  "m0-s04": {
+   "titre": "Simulations et données simulées.",
+   "texte": "Plusieurs scènes et les parties 2 à 4 du TP sont des simulations (générateur de Park et Miller) : elles illustrent les résultats sans les démontrer. Les corrélations sur les ménages utilisent 600 ménages fictifs (menages_fictifs.csv, produit par simuler_donnees.py). Aucun résultat ne décrit une économie réelle."
+  },
+  "m0-s05": {
+   "titre": "Données simulées.",
+   "texte": "Les sections sur les ménages travaillent sur 600 ménages fictifs (menages_fictifs.csv, produit par simuler_donnees.py), les mêmes qu'à la séance 8 du module 1. Aucun résultat ne décrit une économie réelle."
+  },
+  "m0-s06": {
+   "titre": "Données simulées.",
+   "texte": "Le logit est estimé sur 600 ménages fictifs (menages_fictifs.csv, produit par simuler_donnees.py) ; la variable à expliquer vaut 1 si la consommation dépasse la médiane des ménages d'estimation. Aucun résultat ne décrit une économie réelle."
+  },
+  "s08": {
+   "titre": "Données simulées.",
+   "texte": "Cette séance travaille sur 600 ménages fictifs (menages_fictifs.csv, produit par simuler_donnees.py). Aucun résultat ne décrit une économie réelle. Pour passer à des données réelles : remplacer ce fichier et adapter la fonction lire() du TP."
+  },
+  "m2-s01": {
+   "titre": "Données simulées.",
+   "texte": "La série de travail est un AR(1) simulé (serie_ar1_simulee.csv, produit par simuler_series.R ou simuler_series.py) ; la partie 6 du TP et la scène sur le piège du niveau lui ajoutent une tendance. Les comparaisons de modèles sont des résultats sur données simulées. Aucun résultat ne décrit une économie réelle."
+  },
+  "m2-s02": {
+   "titre": "Données simulées.",
+   "texte": "La série de travail est un signal AR(1) observé avec une erreur de mesure (serie_ar1_bruitee_simulee.csv, produit par simuler_series.R ou simuler_series.py). Le filtre de Kalman y est montré avec ses vrais paramètres, à titre d'illustration. Les comparaisons de modèles sont des résultats sur données simulées. Aucun résultat ne décrit une économie réelle."
+  },
+  "m2-s03": {
+   "titre": "Données simulées.",
+   "texte": "La tâche de mémoire et la série bruitée sont produites par un programme (générateur de Park et Miller). Les taux de réussite portent sur huit départs : ce sont des tendances, pas des probabilités. Aucun résultat ne décrit une économie réelle."
+  },
+  "m2-s04": {
+   "titre": "Données simulées.",
+   "texte": "La tâche de mémoire est produite par un programme (générateur de Park et Miller). Les taux de réussite portent sur huit départs : ce sont des tendances, pas des probabilités. Le TP utilise PyTorch en Python ; en R, le LSTM est écrit à la main et donne les mêmes sorties. Aucun résultat ne décrit une économie réelle."
+  },
+  "m2-s05": {
+   "titre": "Données simulées.",
+   "texte": "La série mensuelle « saison12 » est produite par un programme (générateur de Park et Miller). Une seule série et un seul découpage : des ordres de grandeur, pas une preuve. Le TP utilise PyTorch en Python ; en R, tout est écrit à la main et donne les mêmes sorties. Aucun résultat ne décrit une économie réelle."
+  },
+  "m2-s06": {
+   "titre": "Données simulées.",
+   "texte": "La série mensuelle « saison12 » de la séance 2.5 est produite par un programme (générateur de Park et Miller). Une seule série et un seul découpage : des ordres de grandeur, pas une preuve. Le TP utilise PyTorch en Python ; en R, le bloc Transformer, sa rétropropagation et Adam sont écrits à la main et donnent les mêmes sorties. Aucun résultat ne décrit une économie réelle."
+  },
+  "m2-s07": {
+   "titre": "Données simulées.",
+   "texte": "La série ar1 de la séance 2.1 et les séries linéaires ou à seuil sont produites par un programme (générateur de Park et Miller). Les comparaisons sur 20 séries simulées montrent des tendances, pas des lois générales. Le TP utilise PyTorch en Python ; en R, le petit réseau, son gradient et Adam sont écrits à la main et donnent les mêmes sorties. Aucun résultat ne décrit une économie réelle."
+  },
+  "m2-s08": {
+   "titre": "Données simulées.",
+   "texte": "La série d'inflation de cette séance est simulée (288 mois, janvier 2002 à décembre 2025, générateur de Park et Miller, graine 2801) : elle imite une inflation mensuelle avec saison et chocs, mais ne décrit aucune économie réelle. Les programmes du TP lisent un fichier serie_inflation.csv s'il est présent, pour refaire la même étude sur une série réelle."
+  },
+  "m3-s01": {
+   "titre": "Données réelles (ONS, Banque d'Algérie).",
+   "texte": "Séance refaite sur la série longue : indice des prix à la consommation de la ville d'Alger (ONS, base 2001 = 100) et ses huit groupes, 288 mois de janvier 2002 à décembre 2025, d'après les classeurs publiés par la Banque d'Algérie. Trois contrôles : les groupes redonnent l'indice, l'inflation annuelle publiée est retrouvée, la note de l'ONS 2015-2024 concorde. Autres séries mensuelles : dinar, billets en circulation, M2, taux interbancaire. Découpage : estimation 2002-2017, validation 2018-2020, test 2021-2025."
+  },
+  "m3-s02": {
+   "titre": "Données réelles (ONS, Banque d'Algérie).",
+   "texte": "Séance refaite sur la série longue : indice des prix à la consommation de la ville d'Alger (ONS, base 2001 = 100), janvier 2002 à décembre 2025, et billets en circulation, d'après les classeurs de la Banque d'Algérie. Découpage : estimation 2002-2017, validation 2018-2020, test 2021-2025. Les dates du Ramadan et de l'Aïd el-Adha sont celles du calendrier hégirien arithmétique ; en Algérie, elles peuvent différer d'un jour. Le gain au test est régulier mais pas encore établi : la séance le dit et l'explique. Les années 2022-2025 avaient déjà été vues dans la première version du projet."
+  },
+  "m3-s03": {
+   "titre": "Données réelles (ONS, Banque d'Algérie).",
+   "texte": "Séance refaite sur la série longue : indice des prix à la consommation de la ville d'Alger (ONS, base 2001 = 100), janvier 2002 à décembre 2025, d'après les classeurs de la Banque d'Algérie. Découpage : estimation 2002-2017 (179 fenêtres), validation 2018-2020, test 2021-2025. Aucun des quinze réseaux ne bat la référence de la séance 3.2. Le codage du mois par douze cases, essayé après avoir vu le test, est une piste à confirmer sur 2026. Les années 2022-2025 avaient déjà été vues dans la première version du projet."
+  },
+  "m3-s04": {
+   "titre": "Données réelles (ONS, Banque d'Algérie).",
+   "texte": "Séance refaite sur la série longue : indice des prix à la consommation de la ville d'Alger (ONS, base 2001 = 100), janvier 2002 à décembre 2025, d'après les classeurs de la Banque d'Algérie. Les modèles sont comparés figés, puis mis à jour chaque janvier, sur 2021-2025. La mise à jour aide peu la référence et ne corrige pas son retard de 2021-2023. La correction de niveau, refusée par la validation mais utile au test, est une piste à confirmer sur 2026, pas un résultat. Les années 2022-2025 avaient déjà été vues dans la première version du projet."
+  },
+  "m3-s05": {
+   "titre": "Données réelles (ONS, Banque d'Algérie) et laboratoire simulé.",
+   "texte": "Séance refaite sur la série longue. La série A est l'indice des prix à la consommation de la ville d'Alger (ONS, base 2001 = 100), janvier 2002 à décembre 2025, d'après les classeurs de la Banque d'Algérie. La série B et les laboratoires sont simulés et étiquetés comme tels : ils servent à mesurer ce que les tests et le modèle hybride peuvent voir. Sur la série réelle, aucune forme n'est détectée ; ce qui reste dans les erreurs du test est un niveau. La coupure de fin 2023 a été choisie après avoir vu les erreurs : la séance le dit. Les années 2022-2025 avaient déjà été vues dans la première version du projet."
+  },
+  "m3-s06": {
+   "titre": "Données réelles (ONS, Banque d'Algérie).",
+   "texte": "Séance refaite sur la série longue. La prévision de 2026 n'utilise que l'indice des prix d'Alger de janvier 2002 à décembre 2025 (ONS, base 2001 = 100 ; classeurs de la Banque d'Algérie). Les prévisions ont été figées dans un fichier, puis comparées aux dix premiers mois de 2026. De janvier à septembre, l'indice vient du classeur de la Banque d'Algérie ; octobre est calculé à partir des taux publiés par l'ONS. La note de prévision est un modèle pédagogique : elle n'engage ni l'ONS ni la Banque d'Algérie."
+  },
+  "m3-s07": {
+   "titre": "Données réelles (ONS, Banque d'Algérie), et deux simulations.",
+   "texte": "Indice des prix d'Alger et ses huit groupes (janvier 2002 à septembre 2026), masse monétaire M2 (jusqu'à décembre 2024), dollar et euro en dinars, d'après les classeurs de la Banque d'Algérie. Les marches au hasard et les bornes du test sont simulées, et signalées comme telles. Le test 2021-2025 n'est pas entièrement neuf : deux petits essais ont précédé la séance, qui le dit. Les prix à l'importation et les prix agricoles n'ont pas été essayés. Les résultats n'engagent ni l'ONS ni la Banque d'Algérie."
+  }
+ },
+ "parties": [
+  {
+   "lettre": "A",
+   "titre": "Le neurone, les vecteurs, les matrices",
+   "de": 1,
+   "a": 5,
+   "couleur": "x"
+  },
+  {
+   "lettre": "B",
+   "titre": "La couche, l'architecture, les activations",
+   "de": 6,
+   "a": 10,
+   "couleur": "a"
+  },
+  {
+   "lettre": "C",
+   "titre": "Propagation, perte, rétropropagation, optimisation",
+   "de": 11,
+   "a": 18,
+   "couleur": "z"
+  },
+  {
+   "lettre": "D",
+   "titre": "Initialisation, entraînement, régularisation, théorème",
+   "de": 19,
+   "a": 22,
+   "couleur": "y"
+  },
+  {
+   "lettre": "E",
+   "titre": "Application économique, programme complet",
+   "de": 23,
+   "a": 24,
+   "couleur": "g"
+  }
+ ],
+ "_episodes": "Titres des 24 épisodes (ceux du site en ligne au 8 décembre 2026). Un épisode absent de cette liste prendrait le premier titre de son dossier pédagogique.",
+ "episodes": {
+  "01": "Introduction générale",
+  "02": "Le neurone artificiel",
+  "03": "Variables, poids, biais, sommes pondérées et activations",
+  "04": "Algèbre linéaire indispensable : vecteurs, matrices, dimensions, transposition et opérations",
+  "05": "La multiplication matricielle",
+  "06": "Construction d'une première couche neuronale",
+  "07": "La représentation matricielle",
+  "08": "L'architecture du perceptron multicouche",
+  "09": "Fonctions d'activation : ReLU, Sigmoid, Tanh, Leaky ReLU et Softmax",
+  "10": "Paramètres du réseau : matrices de poids, vecteurs de biais et nombre de paramètres",
+  "11": "Propagation avant (forward propagation) : de l'entrée à la prédiction",
+  "12": "Exemple numérique complet : une propagation avant calculée de bout en bout",
+  "13": "Fonctions de perte : MSE, MAE et entropie croisée (cross-entropy)",
+  "14": "Dérivées, gradients et règle de chaîne",
+  "15": "Rétropropagation (backpropagation) : la règle de chaîne, de la sortie vers l'entrée",
+  "16": "Calcul matriciel de la rétropropagation : les quatre équations, et leurs dimensions",
+  "17": "Descente de gradient (gradient descent) : corriger les paramètres, pas à pas",
+  "18": "Optimiseurs : SGD, Momentum, RMSProp et Adam",
+  "19": "Initialisation des poids : Xavier (Glorot) et He",
+  "20": "L'entraînement : epochs, batches, learning rate",
+  "21": "Surapprentissage (overfitting) et régularisation : arrêt précoce, L2, dropout",
+  "22": "Le théorème d'approximation universelle (Universal Approximation Theorem)",
+  "23": "Une application économique",
+  "24": "Le projet final : un programme complet en Python et en R"
+ },
+ "_seances": "Séances du module MLP. episodes_lies : épisodes de la série dont la séance reprend des scènes.",
+ "seances": {
+  "1": {
+   "titre": "Du modèle économétrique au neurone",
+   "episodes_lies": [
+    1,
+    2,
+    3
+   ]
+  },
+  "2": {
+   "titre": "Du neurone au réseau : la propagation avant",
+   "episodes_lies": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    11
+   ]
+  },
+  "3": {
+   "titre": "Activations et fonctions de perte",
+   "episodes_lies": [
+    8,
+    9,
+    13,
+    14
+   ]
+  },
+  "4": {
+   "titre": "La rétropropagation",
+   "episodes_lies": [
+    14,
+    15,
+    16
+   ]
+  },
+  "5": {
+   "titre": "Descente de gradient et optimiseurs",
+   "episodes_lies": [
+    17,
+    18,
+    20
+   ]
+  },
+  "6": {
+   "titre": "Initialisation et entraînement",
+   "episodes_lies": [
+    19,
+    20
+   ]
+  },
+  "7": {
+   "titre": "Généralisation et approximation universelle",
+   "episodes_lies": [
+    21,
+    22
+   ]
+  },
+  "8": {
+   "titre": "Application économique et projet",
+   "episodes_lies": [
+    23,
+    24
+   ]
+  }
+ },
+ "documents_seance": [
+  {
+   "suffixe": "cours.pdf",
+   "libelle": "Chapitre de cours"
+  },
+  {
+   "suffixe": "exercices.pdf",
+   "libelle": "Exercices corrigés"
+  },
+  {
+   "suffixe": "tp.pdf",
+   "libelle": "Travaux pratiques en R et en Python"
+  },
+  {
+   "suffixe": "synthese.pdf",
+   "libelle": "Fiche de synthèse"
+  },
+  {
+   "suffixe": "projet.pdf",
+   "libelle": "Projet : cahier des charges et grille"
+  },
+  {
+   "suffixe": "note.pdf",
+   "libelle": "Modèle de note de prévision"
+  },
+  {
+   "suffixe": "diaporama.pdf",
+   "libelle": "Modèle de diaporama pour l'exposé"
+  },
+  {
+   "suffixe": "grille.pdf",
+   "libelle": "Grille d'évaluation du projet"
+  }
+ ],
+ "regles": [
+  "Aucun résultat n'est affiché sans le calcul qui y mène.",
+  "Rien n'apparaît tout fait : tout se construit sous vos yeux.",
+  "Une simulation n'est pas une démonstration : chacune est nommée.",
+  "Les données fictives ou simulées sont toujours signalées.",
+  "Les références citées sont vérifiables."
+ ]
+}

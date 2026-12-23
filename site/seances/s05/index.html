@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 5 — Descente de gradient et optimiseurs · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#cours">Module 1 · Cours MLP</a> › Séance 5</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 1 · Séance 5 sur 8 · 24 min 41 s</p>
+<h1>Descente de gradient et optimiseurs</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/s05/affiche.jpg" data-hls="../../media/s05/index.m3u8" aria-label="Descente de gradient et optimiseurs">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/s05/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/seance05_cours.pdf' download>Chapitre de cours</a> <span>seance05_cours.pdf · 389 Ko</span></li>
+<li><a href='docs/MLP_V2_S05_documents.zip' download>Archive des sources (zip)</a> <span>MLP_V2_S05_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<section class='bloc'><h2>Pour revoir une étape</h2><p class='chapo'>Les épisodes de la série dont cette séance reprend des scènes.</p><ul class='documents'>
+<li><a href='../../episodes/e17/index.html'>Épisode 17 · Descente de gradient (gradient descent) : corriger les paramètres, pas à pas</a> <span>10 min 04 s</span></li>
+<li><a href='../../episodes/e18/index.html'>Épisode 18 · Optimiseurs : SGD, Momentum, RMSProp et Adam</a> <span>10 min 15 s</span></li>
+<li><a href='../../episodes/e20/index.html'>Épisode 20 · L&#x27;entraînement : epochs, batches, learning rate</a> <span>10 min 13 s</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Faisons le point. À la séance 4, la
+rétropropagation nous a donné le gradient :</li>
+<li><strong>00:14</strong> la dérivée de la perte par rapport à chacun
+des paramètres du réseau.</li>
+<li><strong>00:20</strong> Sur notre réseau de référence, les neuf
+dérivées étaient négatives : augmenter chacun des paramètres ferait
+baisser la perte.</li>
+<li><strong>00:32</strong> Mais un gradient ne corrige rien tout seul.
+De combien modifier chaque paramètre ? Et combien de fois recommencer
+?</li>
+<li><strong>00:43</strong> La réponse est l’algorithme le plus simple de
+l’optimisation, et le moteur de tout l’apprentissage profond : la
+descente de gradient.</li>
+<li><strong>00:57</strong> À la fin de cette séance, vous saurez : un,
+écrire et appliquer la règle de mise à jour.</li>
+<li><strong>01:05</strong> Deux : démontrer quand la descente converge,
+selon le taux d’apprentissage, noté êta.</li>
+<li><strong>01:14</strong> Trois : distinguer le lot complet, le
+mini-lot et la descente stochastique.</li>
+<li><strong>01:21</strong> Quatre : expliquer ce qu’apportent trois
+optimiseurs : le Momentum, RMSProp et Adam.</li>
+<li><strong>01:30</strong> La séance se déroule en cinq temps.</li>
+<li><strong>01:34</strong> D’abord la règle de mise à jour, sur un coût
+à un seul paramètre.</li>
+<li><strong>01:40</strong> Puis le taux d’apprentissage : trop petit, on
+n’avance pas ; trop grand, on diverge. Nous le démontrerons.</li>
+<li><strong>01:50</strong> Ensuite la descente sur notre réseau de
+référence, à la main, puis en code.</li>
+<li><strong>01:57</strong> Puis les lots : faut-il toutes les
+observations pour faire un pas ?</li>
+<li><strong>02:04</strong> Enfin trois optimiseurs, qui corrigent les
+défauts de la descente simple.</li>
+<li><strong>02:12</strong> Reprenons le coût étudié à la séance 3 : w
+moins 2, au carré. Nous partons de w égale 3,5.</li>
+<li><strong>02:21</strong> La règle du signe disait : aller à l’opposé
+de la dérivée. La descente de gradient précise de combien :</li>
+<li><strong>02:30</strong> on retire à w la dérivée, multipliée par un
+petit nombre positif, êta.</li>
+<li><strong>02:37</strong> Ce nombre s’appelle le taux d’apprentissage.
+Il règle la longueur du pas. Prenons êta égale 0,25.</li>
+<li><strong>02:50</strong> Au départ : w vaut 3,5 ; la dérivée, 3 ; le
+coût, 2,25.</li>
+<li><strong>02:55</strong> Premier pas : 3,5, moins 0,25 fois 3. Le
+nouveau w vaut 2,75. Le coût tombe à 0,563.</li>
+<li><strong>03:04</strong> Deuxième pas. La dérivée n’est plus que de
+1,5 : le pas est donc plus court. w vaut 2,375.</li>
+<li><strong>03:12</strong> Troisième pas : la dérivée vaut 0,75. w vaut
+2,1875, et le coût, 0,035.</li>
+<li><strong>03:19</strong> Observez deux choses. Le coût baisse à chaque
+pas. Et les pas raccourcissent d’eux-mêmes :</li>
+<li><strong>03:27</strong> près du minimum, la dérivée s’annule, et la
+descente ralentit toute seule.</li>
+<li><strong>03:34</strong> Avec plusieurs paramètres, la règle est la
+même, appliquée à tous en même temps : thêta, moins êta fois le gradient
+du coût.</li>
+<li><strong>03:47</strong> Tout dépend donc du choix de êta. Pour le
+voir, cherchons ce que devient l’écart au minimum après un pas.</li>
+<li><strong>03:57</strong> On remplace la dérivée par sa valeur, 2 fois
+w moins 2, et on factorise. À chaque pas, l’écart au minimum est
+multiplié par 1 moins 2 êta.</li>
+<li><strong>04:18</strong> Êta égale 0,05. Le facteur vaut 0,9 : chaque
+pas ne réduit l’écart que de dix pour cent. La descente est sûre, mais
+lente.</li>
+<li><strong>04:30</strong> Êta égale 0,25, notre choix précédent. Le
+facteur vaut 0,5 : l’écart est divisé par deux à chaque pas.</li>
+<li><strong>04:39</strong> Êta égale 0,9. Le facteur vaut moins 0,8 : il
+est négatif.</li>
+<li><strong>04:44</strong> À chaque pas, on saute de l’autre côté du
+minimum. La descente oscille, mais converge encore.</li>
+<li><strong>04:53</strong> Êta égale 1,1. Le facteur vaut moins 1,2 : en
+valeur absolue, il dépasse 1.</li>
+<li><strong>05:00</strong> À chaque saut, on retombe plus loin. Le coût
+augmente : la descente diverge.</li>
+<li><strong>05:07</strong> Pour ce coût, la descente converge si êta est
+compris entre 0 et 1. Ce seuil n’est pas universel :</li>
+<li><strong>05:16</strong> il dépend de la courbure du coût. Plus la
+vallée est étroite, plus le pas doit être petit.</li>
+<li><strong>05:24</strong> Trop petit, on n’avance pas. Trop grand, on
+diverge.</li>
+<li><strong>05:29</strong> Choisir êta est le premier réglage de tout
+apprentissage ; nous y reviendrons à la séance 6.</li>
+<li><strong>05:39</strong> Ce que nous venons d’observer se démontre,
+pour n’importe quel coût en forme de parabole. C’est le résultat central
+de la séance.</li>
+<li><strong>05:51</strong> Le nombre a mesure la courbure de la parabole
+; w étoile est son minimum. Dessinons deux cas : une courbure faible, et
+une courbure forte.</li>
+<li><strong>06:04</strong> Démontrons. La dérivée du coût vaut a, fois
+l’écart au minimum.</li>
+<li><strong>06:10</strong> Appliquons la règle de mise à jour, et
+retranchons w étoile.</li>
+<li><strong>06:15</strong> L’écart au minimum est multiplié, à chaque
+pas, par le même facteur : 1 moins êta a.</li>
+<li><strong>06:23</strong> Après t pas, l’écart de départ est donc
+multiplié par ce facteur, à la puissance t.</li>
+<li><strong>06:31</strong> Cette puissance tend vers zéro si, et
+seulement si, le facteur est strictement compris entre moins 1 et
+1.</li>
+<li><strong>06:41</strong> C’est-à-dire : êta positif, et inférieur à 2
+sur a.</li>
+<li><strong>06:46</strong> Pour notre parabole, a vaut 2 : le seuil est
+bien 1. Pour une courbure de 25, le seuil tombe à 0,08.</li>
+<li><strong>06:55</strong> Plus la courbure est forte, plus le pas doit
+être petit.</li>
+<li><strong>07:00</strong> Retenez ce seuil de 0,08 : nous le
+retrouverons tout à l’heure, dans une vallée étroite.</li>
+<li><strong>07:10</strong> Appliquons la règle à notre réseau de
+référence. Ses neuf dérivées sont connues depuis la séance 4. Prenons un
+petit taux : êta égale 0,02.</li>
+<li><strong>07:23</strong> Le poids 0,6 de la sortie, dont la dérivée
+valait moins 0,675 : 0,6, plus 0,0135. Il passe à 0,6135.</li>
+<li><strong>07:32</strong> Le poids 0,4 de la première couche, de
+dérivée moins 0,45 : il passe à 0,409.</li>
+<li><strong>07:39</strong> Le biais de sortie, de dérivée moins 0,45 :
+il passe à 0,109.</li>
+<li><strong>07:46</strong> Les six autres paramètres se corrigent de la
+même façon. Toutes les dérivées étaient négatives : tous les paramètres
+augmentent un peu.</li>
+<li><strong>07:58</strong> Le réseau a-t-il progressé ? Refaisons une
+propagation avant, avec les nouveaux paramètres.</li>
+<li><strong>08:07</strong> La prévision passe de 1,55 à 1,6238 : elle se
+rapproche de la cible.</li>
+<li><strong>08:13</strong> Et la perte baisse, de 0,101 à 0,0708. Un pas
+: trente pour cent d’erreur en moins.</li>
+<li><strong>08:21</strong> Et si l’on recommence ? Laissons l’ordinateur
+répéter ce cycle trente fois, et traçons la perte à chaque
+itération.</li>
+<li><strong>08:32</strong> La perte s’effondre. Après dix itérations,
+elle vaut 0,0018 ;</li>
+<li><strong>08:37</strong> après vingt, deux cent-millièmes. Le réseau a
+appris à prévoir 2 pour l’entrée 1, 2.</li>
+<li><strong>08:45</strong> Restons prudents : il n’y a ici qu’une
+observation. Le réseau la reproduit ;</li>
+<li><strong>08:52</strong> cela ne dit rien de sa capacité à prévoir
+d’autres cas. Ce sera l’objet des séances 6 et 7.</li>
+<li><strong>09:01</strong> Cette descente tient en quelques lignes de
+code. Une boucle : à chaque tour, on calcule les gradients, puis on
+corrige tous les paramètres.</li>
+<li><strong>09:14</strong> En Python : la fonction retro, écrite à la
+séance 4, renvoie la prédiction, la perte et les gradients.</li>
+<li><strong>09:23</strong> Puis chaque paramètre recule de êta fois sa
+dérivée.</li>
+<li><strong>09:29</strong> En R : la même boucle. La fonction Map
+applique la correction à chacun des paramètres de la liste.</li>
+<li><strong>09:38</strong> Exécutons, avec êta égale 0,02. Les deux
+programmes affichent les mêmes nombres.</li>
+<li><strong>09:46</strong> La prédiction part de 1,55. Après un pas :
+1,6238. Après dix : 1,9405. Après trente : 1,9993. Elle rejoint la
+cible, 2.</li>
+<li><strong>09:57</strong> Et la perte s’effondre : de 0,10125 à moins
+d’un cent-millième. Rappelons-le : il n’y a ici qu’une seule
+observation.</li>
+<li><strong>10:09</strong> Jusqu’ici, nos coûts avaient la forme d’une
+cuvette : un seul creux.</li>
+<li><strong>10:15</strong> Le coût d’un réseau n’a pas cette forme
+simple. Illustrons-le sur une courbe à deux creux.</li>
+<li><strong>10:23</strong> À gauche, le creux le plus profond : le
+minimum global. À droite, un creux moins profond : un minimum
+local.</li>
+<li><strong>10:33</strong> Lançons une descente depuis w égale moins
+0,3, avec êta égale 0,1.</li>
+<li><strong>10:39</strong> La pente y est positive : la bille part à
+gauche, et s’arrête au fond du grand creux.</li>
+<li><strong>10:47</strong> Recommençons depuis w égale 0,4, à peine plus
+à droite. La pente y est négative :</li>
+<li><strong>10:55</strong> la bille part de l’autre côté, et s’arrête
+dans le petit creux. Elle n’en sortira plus : au fond, la dérivée est
+nulle.</li>
+<li><strong>11:06</strong> La descente de gradient ne voit que la pente
+sous ses pieds. Elle trouve un minimum, pas forcément le meilleur.</li>
+<li><strong>11:15</strong> Le point de départ compte : c’est pourquoi
+l’initialisation des poids sera l’objet de la séance 6.</li>
+<li><strong>11:26</strong> Assemblons tout ce que nous savons.
+L’apprentissage d’un réseau est une boucle de quatre étapes.</li>
+<li><strong>11:35</strong> La propagation avant calcule les prévisions :
+séance 2.</li>
+<li><strong>11:41</strong> Le coût mesure l’erreur : séance 3.</li>
+<li><strong>11:44</strong> La rétropropagation calcule le gradient :
+séance 4.</li>
+<li><strong>11:50</strong> La mise à jour corrige les paramètres. Et
+l’on recommence.</li>
+<li><strong>11:55</strong> En pseudo-code : cinq lignes. Chaque tour de
+boucle s’appelle une itération.</li>
+<li><strong>12:06</strong> Dans cette version, chaque pas utilise toutes
+les observations pour calculer le gradient :</li>
+<li><strong>12:14</strong> c’est la descente par lot complet. Sûre, mais
+coûteuse quand les données sont nombreuses.</li>
+<li><strong>12:22</strong> Car le coût d’un pas est proportionnel au
+nombre d’observations, fois le nombre de poids. D’où des variantes plus
+économes, et plus rapides.</li>
+<li><strong>12:36</strong> Premier défaut de la descente simple : son
+prix. Pour bien voir, prenons le modèle le plus simple :</li>
+<li><strong>12:45</strong> une droite passant par l’origine, y chapeau
+égale w x, et quatre observations fictives.</li>
+<li><strong>12:53</strong> Avec la perte quadratique, chaque observation
+a son propre gradient : l’erreur, fois x. Calculons-les en w égale
+1.</li>
+<li><strong>13:04</strong> On trouve moins 1 ; moins 6 ; moins 6 ; et
+moins 20.</li>
+<li><strong>13:09</strong> La descente par lot complet utilise leur
+moyenne : moins 8,25. C’est le vrai gradient du coût ; mais il a fallu
+quatre calculs.</li>
+<li><strong>13:21</strong> L’idée de la descente stochastique, ou SGD :
+tirer une seule observation au hasard, et faire le pas avec son
+gradient.</li>
+<li><strong>13:31</strong> Une estimation grossière, mais quatre fois
+moins chère, et qui pointe dans le bon sens.</li>
+<li><strong>13:40</strong> Entre les deux, le mini-lot : la moyenne sur
+quelques observations. Avec la première et la troisième : moins
+3,5.</li>
+<li><strong>13:50</strong> Simulons quarante pas, avec êta égale 0,02,
+depuis w égale 1. La meilleure valeur, celle des moindres carrés, est
+2,1.</li>
+<li><strong>14:01</strong> En vert, le lot complet : une courbe lisse,
+qui rejoint 2,1.</li>
+<li><strong>14:07</strong> En orange, la descente stochastique : une
+trajectoire heurtée, qui s’agite autour de 2,1. Mais chaque pas a coûté
+quatre fois moins.</li>
+<li><strong>14:20</strong> C’est un compromis : moins de calcul par pas,
+au prix d’un peu de bruit. En pratique, on utilise presque toujours des
+mini-lots.</li>
+<li><strong>14:33</strong> Précisons le vocabulaire. Voici un jeu de 200
+observations : chaque point en représente une.</li>
+<li><strong>14:41</strong> Comme nous venons de le voir, on ne calcule
+pas le gradient sur toutes à la fois.</li>
+<li><strong>14:48</strong> On les mélange, puis on les découpe en lots.
+Ici, des lots de 20.</li>
+<li><strong>14:55</strong> Premier lot : vingt observations tirées au
+hasard. Propagation avant, perte, rétropropagation, mise à jour. C’est
+une itération.</li>
+<li><strong>15:07</strong> Deuxième lot : vingt autres observations, une
+deuxième mise à jour. Puis le troisième. Et ainsi de suite.</li>
+<li><strong>15:17</strong> Après dix itérations, toutes les observations
+ont servi une fois. C’est une époque.</li>
+<li><strong>15:25</strong> Le nombre d’itérations par époque est donc N
+sur B, arrondi à l’entier supérieur. Ici : 200 sur 20, soit 10.</li>
+<li><strong>15:35</strong> Puis on recommence : nouveau mélange,
+nouvelle époque. Le nombre total de mises à jour est le produit des
+deux.</li>
+<li><strong>15:45</strong> Avec cent époques : mille mises à jour. Autre
+exemple : mille observations, par lots de 32.</li>
+<li><strong>15:53</strong> Mille sur 32 donne 31,25 : il faut 32 lots,
+dont un dernier, incomplet, de 8 observations.</li>
+<li><strong>16:03</strong> Passons au second défaut. Voici un coût à
+deux paramètres, vingt-cinq fois plus courbé selon w 2 que selon w
+1.</li>
+<li><strong>16:13</strong> Ses lignes de niveau sont des ellipses très
+allongées :</li>
+<li><strong>16:18</strong> une vallée étroite, aux parois raides, au
+fond presque plat. Nous partons du point moins 4, 1.</li>
+<li><strong>16:27</strong> Comme tout à l’heure, chaque pas multiplie
+chaque coordonnée par un facteur. Avec êta égale 0,07 : 0,93 pour w 1,
+et moins 0,75 pour w 2.</li>
+<li><strong>16:40</strong> Résultat : selon w 2, on rebondit d’une paroi
+à l’autre. Selon w 1, on n’avance que de sept pour cent à chaque
+pas.</li>
+<li><strong>16:51</strong> Après trente pas, on n’est toujours pas au
+fond. Et impossible d’augmenter êta :</li>
+<li><strong>16:58</strong> au-delà de 0,08, les rebonds s’amplifient et
+la descente diverge. Le paramètre le plus raide impose son rythme à tous
+les autres.</li>
+<li><strong>17:11</strong> Première réponse : le Momentum. L’image est
+celle d’une bille lourde. Elle ne suit pas la pente de l’instant : elle
+garde de l’élan.</li>
+<li><strong>17:23</strong> On ajoute une variable, la vitesse v. À
+chaque pas :</li>
+<li><strong>17:28</strong> on garde une fraction bêta de l’ancienne
+vitesse, et on y ajoute le gradient. Puis on avance selon la
+vitesse.</li>
+<li><strong>17:38</strong> Pourquoi cela aide-t-il ? Prenons bêta égale
+0,9, et regardons deux cas. Premier cas : le gradient vaut toujours
+1.</li>
+<li><strong>17:49</strong> La vitesse vaut 1 ; puis 0,9 plus 1 : 1,9 ;
+puis 2,71 ; puis 3,439.</li>
+<li><strong>17:55</strong> Elle s’accumule, et tend vers 10 : dans une
+direction constante, le pas est dix fois plus grand.</li>
+<li><strong>18:04</strong> Second cas : le gradient change de signe à
+chaque pas. La vitesse vaut 1 ; puis 0,9 moins 1 :</li>
+<li><strong>18:12</strong> moins 0,1 ; puis 0,91 ; puis moins 0,181. Les
+contributions s’annulent : la vitesse reste petite.</li>
+<li><strong>18:21</strong> C’est exactement ce qu’il nous faut dans la
+vallée :</li>
+<li><strong>18:26</strong> amortir les rebonds selon w 2, où le gradient
+alterne ; accélérer selon w 1, où il garde le même signe.</li>
+<li><strong>18:35</strong> Simulons, avec bêta égale 0,7 et êta égale
+0,03. La trajectoire s’incurve vers le fond de la vallée, et file vers
+le minimum.</li>
+<li><strong>18:47</strong> Après trente pas, le coût vaut 0,0009 : cent
+fois moins que la descente simple.</li>
+<li><strong>18:56</strong> Seconde réponse, d’une autre nature : donner
+à chaque paramètre son propre pas.</li>
+<li><strong>19:03</strong> Grand, là où les gradients sont petits ;
+petit, là où ils sont grands.</li>
+<li><strong>19:10</strong> C’est l’idée de RMSProp. Pour chaque
+paramètre, on tient à jour s :</li>
+<li><strong>19:15</strong> une moyenne glissante du carré de ses
+gradients. Puis on divise le gradient par la racine de s.</li>
+<li><strong>19:25</strong> Un gradient vingt-cinq fois plus grand est
+divisé par un nombre vingt-cinq fois plus grand :</li>
+<li><strong>19:33</strong> les deux coordonnées avancent à des rythmes
+comparables.</li>
+<li><strong>19:38</strong> Adam réunit les deux idées : une moyenne
+glissante des gradients, comme le Momentum, notée m ;</li>
+<li><strong>19:47</strong> et une moyenne glissante de leurs carrés,
+comme RMSProp, notée v.</li>
+<li><strong>19:53</strong> Ces deux moyennes partent de zéro : au début,
+elles sont trop petites.</li>
+<li><strong>19:59</strong> Adam les corrige en les divisant par 1 moins
+bêta puissance t. Puis il fait le pas.</li>
+<li><strong>20:07</strong> Faisons le premier pas à la main, avec bêta 1
+égale 0,9 et bêta 2 égale 0,999. Au départ, le gradient vaut moins 4 et
+25.</li>
+<li><strong>20:18</strong> m vaut un dixième du gradient ; après
+correction, on retrouve le gradient lui-même.</li>
+<li><strong>20:26</strong> v vaut un millième de son carré ; après
+correction, 16 et 625.</li>
+<li><strong>20:32</strong> Et le rapport vaut moins 1 et 1. Le premier
+pas d’Adam a donc la même longueur, êta, pour les deux paramètres :</li>
+<li><strong>20:42</strong> la taille du gradient a disparu, il ne reste
+que son signe.</li>
+<li><strong>20:48</strong> Avec êta égale 0,2 : on passe à moins 3,8 ;
+0,8. Laissons-le continuer.</li>
+<li><strong>20:56</strong> Comparons les quatre méthodes sur la même
+vallée, depuis le même point, pendant trente pas.</li>
+<li><strong>21:04</strong> La descente simple : elle zigzague, et finit
+à 0,103.</li>
+<li><strong>21:10</strong> Le Momentum : 0,0009.</li>
+<li><strong>21:14</strong> RMSProp : une trajectoire presque directe, et
+0,0003.</li>
+<li><strong>21:20</strong> Adam : il part droit vers le minimum, mais
+son élan le fait dépasser, puis revenir.</li>
+<li><strong>21:27</strong> Après trente pas : 0,106, à peine mieux que
+la descente simple.</li>
+<li><strong>21:33</strong> Gardons-nous d’en tirer un classement. C’est
+un seul exemple, avec des réglages que nous avons choisis.</li>
+<li><strong>21:42</strong> D’autres réglages, ou un autre coût,
+donneraient un autre ordre. Aucun optimiseur n’est le meilleur
+partout.</li>
+<li><strong>21:53</strong> Ce que l’on peut dire : Adam est très
+utilisé, parce que ses réglages par défaut conviennent souvent sans
+ajustement :</li>
+<li><strong>22:03</strong> êta égale un millième ; bêta 1, 0,9 ; bêta 2,
+0,999.</li>
+<li><strong>22:08</strong> Et dans tous les cas, le taux d’apprentissage
+reste le réglage le plus sensible.</li>
+<li><strong>22:17</strong> Résumons la séance en cinq points.</li>
+<li><strong>22:21</strong> Un : la règle de mise à jour. Chaque
+paramètre recule de êta fois sa dérivée.</li>
+<li><strong>22:28</strong> Deux : sur un coût quadratique de courbure a,
+la descente converge si êta est inférieur à 2 sur a. Trop grand, elle
+diverge.</li>
+<li><strong>22:40</strong> Trois : on peut estimer le gradient sur un
+mini-lot. Moins de calcul par pas, au prix d’un peu de bruit.</li>
+<li><strong>22:50</strong> Quatre : le Momentum ajoute une vitesse, qui
+amortit les oscillations et accélère dans les directions
+constantes.</li>
+<li><strong>23:00</strong> Cinq : RMSProp et Adam adaptent le pas à
+chaque paramètre. Dans tous les cas, êta reste le réglage le plus
+sensible.</li>
+<li><strong>23:12</strong> Trois erreurs reviennent souvent.</li>
+<li><strong>23:16</strong> Première erreur : ajouter le gradient au lieu
+de le retrancher. On monte alors au lieu de descendre.</li>
+<li><strong>23:25</strong> Deuxième erreur : croire qu’un grand taux
+d’apprentissage accélère toujours. Au-delà du seuil, la descente
+diverge.</li>
+<li><strong>23:36</strong> Troisième erreur : classer les optimiseurs
+d’après un seul exemple. Leur ordre dépend du problème et des
+réglages.</li>
+<li><strong>23:48</strong> À vous, maintenant. Un coût à un seul
+paramètre : w moins 1, au carré. On part de w égale 4, avec êta égale
+0,1.</li>
+<li><strong>23:58</strong> Calculez les trois premiers pas. Puis le
+facteur par lequel l’écart au minimum est multiplié à chaque pas.</li>
+<li><strong>24:08</strong> Enfin, donnez les valeurs de êta pour
+lesquelles la descente converge. Le corrigé se trouve dans la fiche
+d’exercices.</li>
+<li><strong>24:21</strong> Tous ces algorithmes partent d’un point de
+départ : les valeurs initiales des poids.</li>
+<li><strong>24:29</strong> Comment les choisir, et comment conduire un
+entraînement complet ? C’est la séance 6.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

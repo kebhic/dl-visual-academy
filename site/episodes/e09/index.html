@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 09 — Fonctions d&#x27;activation : ReLU, Sigmoid, Tanh, Leaky ReLU et Softmax · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-B">Partie B</a> › Épisode 09</nav>
+<article class="fiche partie-a">
+<p class="surtitre">Épisode 09 · Partie B · 9 min 55 s</p>
+<h1>Fonctions d&#x27;activation : ReLU, Sigmoid, Tanh, Leaky ReLU et Softmax</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e09/affiche.jpg" data-hls="../../media/e09/index.m3u8" aria-label="Fonctions d&#x27;activation : ReLU, Sigmoid, Tanh, Leaky ReLU et Softmax">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e09/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e08/">← Épisode 08 · L&#x27;architecture du perceptron multicouche</a>
+<a class="suiv" href="../e10/">Épisode 10 · Paramètres du réseau : matrices de poids, vecteurs de biais et nombre de paramètres →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:06</strong> Depuis l’épisode 3, nous savons pourquoi une
+activation est indispensable :</li>
+<li><strong>00:12</strong> sans elle, un réseau entier se réduit à une
+seule fonction affine.</li>
+<li><strong>00:19</strong> Mais laquelle choisir ? Il en existe
+plusieurs, et elles ne se comportent pas de la même façon.</li>
+<li><strong>00:28</strong> Pour chacune, nous poserons les mêmes
+questions : sa formule, sa courbe, les valeurs qu’elle peut prendre, sa
+dérivée, et son usage.</li>
+<li><strong>00:42</strong> Premier objectif : tracer et lire les cinq
+fonctions usuelles.</li>
+<li><strong>00:48</strong> Deuxième objectif : calculer leurs dérivées.
+Elles seront au cœur de l’apprentissage.</li>
+<li><strong>00:56</strong> Troisième objectif : savoir où chacune
+s’emploie.</li>
+<li><strong>01:02</strong> Ouvrons nos quatre espaces, et commençons par
+la plus ancienne : la sigmoïde, ou fonction logistique.</li>
+<li><strong>01:15</strong> Calculons cinq valeurs. En moins 4 : 0,018.
+En moins 2 : 0,119. En zéro : exactement un demi. Puis 0,881 et
+0,982.</li>
+<li><strong>01:26</strong> Relions les points : une courbe en S,
+toujours croissante, coincée entre deux droites horizontales, zéro et
+un.</li>
+<li><strong>01:36</strong> Son ensemble image est l’intervalle ouvert de
+0 à 1. C’est pourquoi on peut lire sa sortie comme une probabilité.</li>
+<li><strong>01:48</strong> Sa dérivée, maintenant. On dérive l’inverse
+de 1 plus e puissance moins z.</li>
+<li><strong>01:55</strong> On sépare la fraction en deux facteurs. Le
+premier est sigma. Le second vaut 1 moins sigma.</li>
+<li><strong>02:04</strong> D’où une formule remarquable : la dérivée de
+la sigmoïde est sigma, fois 1 moins sigma. Elle se calcule à partir de
+la sortie elle-même.</li>
+<li><strong>02:17</strong> En zéro : un demi fois un demi. La pente vaut
+un quart. C’est sa valeur maximale.</li>
+<li><strong>02:25</strong> En 4 : 0,982 fois 0,018. La pente tombe à
+0,018 : la courbe est presque plate.</li>
+<li><strong>02:33</strong> C’est la limite de la sigmoïde : dès que z
+s’éloigne de zéro, elle sature.</li>
+<li><strong>02:39</strong> Sa dérivée s’écrase, et l’apprentissage, qui
+repose sur cette dérivée, ralentit.</li>
+<li><strong>02:47</strong> On la réserve donc surtout à la couche de
+sortie d’une classification binaire.</li>
+<li><strong>02:55</strong> Deuxième fonction : la tangente hyperbolique,
+notée tanh.</li>
+<li><strong>03:07</strong> Cinq valeurs encore : moins 0,964 ; moins
+0,762 ; zéro ; 0,762 ; 0,964.</li>
+<li><strong>03:13</strong> La courbe a la même forme en S que la
+sigmoïde. Mais elle varie entre moins 1 et 1, et elle passe par
+l’origine.</li>
+<li><strong>03:24</strong> Ses sorties sont centrées sur zéro : autant
+de valeurs positives que négatives. C’est un avantage pour les couches
+qui suivent.</li>
+<li><strong>03:37</strong> Sa dérivée est tout aussi simple : 1 moins
+tanh au carré.</li>
+<li><strong>03:43</strong> En zéro, la pente vaut 1 : quatre fois plus
+que la sigmoïde. Mais en 2, elle n’est déjà plus que de 0,071. Tanh
+sature elle aussi.</li>
+<li><strong>03:55</strong> En réalité, tanh et la sigmoïde sont cousines
+: tanh de z égale 2 sigma de 2 z, moins 1. Une sigmoïde étirée et
+recentrée.</li>
+<li><strong>04:06</strong> On la rencontre surtout dans les couches
+cachées de réseaux peu profonds, et dans les réseaux récurrents.</li>
+<li><strong>04:17</strong> Troisième fonction, que nous connaissons
+depuis l’épisode 2 : ReLU, le maximum entre 0 et z.</li>
+<li><strong>04:26</strong> Sa dérivée vaut 1 dès que z est positif.
+Aucune saturation de ce côté : la pente ne faiblit jamais. Et le calcul
+est immédiat.</li>
+<li><strong>04:38</strong> En 2011, Glorot, Bordes et Bengio ont montré
+son intérêt pour entraîner des réseaux profonds.</li>
+<li><strong>04:49</strong> Son défaut est de l’autre côté. Pour z
+négatif, la sortie est nulle, et la dérivée aussi.</li>
+<li><strong>04:57</strong> Un neurone dont z reste négatif pour toutes
+les observations ne reçoit plus aucun signal de correction.</li>
+<li><strong>05:06</strong> Il cesse d’apprendre : on parle de neurone
+mort.</li>
+<li><strong>05:11</strong> D’où une variante : Leaky ReLU. Au lieu de
+zéro, on garde une petite pente alpha du côté négatif.</li>
+<li><strong>05:21</strong> En pratique, alpha est très petit, souvent
+0,01. Nous prenons 0,1 pour que la pente se voie sur le dessin.</li>
+<li><strong>05:31</strong> Pour z négatif, on multiplie par 0,1 : moins
+0,2 ; moins 0,1. Pour z positif, rien ne change.</li>
+<li><strong>05:39</strong> La dérivée vaut alpha à gauche, 1 à droite :
+elle ne s’annule jamais. Le neurone ne peut plus mourir.</li>
+<li><strong>05:50</strong> Dernière fonction, d’une nature différente.
+Les quatre précédentes transforment un nombre. Softmax transforme tout
+un vecteur.</li>
+<li><strong>06:02</strong> Chaque composante est une exponentielle,
+divisée par la somme de toutes les exponentielles.</li>
+<li><strong>06:10</strong> Premier cas, déjà calculé à l’épisode
+précédent : z égale 2, 1, 0. Les probabilités sont 0,665 ; 0,245 ;
+0,090.</li>
+<li><strong>06:21</strong> Deuxième cas : ajoutons 1 à chaque
+composante. z devient 3, 2, 1. Que deviennent les probabilités ?</li>
+<li><strong>06:30</strong> Ajouter une constante c revient à multiplier
+chaque exponentielle par e puissance c. Ce facteur se simplifie entre le
+haut et le bas.</li>
+<li><strong>06:43</strong> Les probabilités ne changent donc pas. Seuls
+comptent les écarts entre les composantes, pas leur niveau.</li>
+<li><strong>06:52</strong> Troisième cas : doublons les écarts. z égale
+4, 2, 0. Les exponentielles valent 54,598 ; 7,389 ; et 1. Leur somme :
+62,987.</li>
+<li><strong>07:04</strong> On divise : 0,867 ; 0,117 ; 0,016. La
+première classe écrase maintenant les deux autres.</li>
+<li><strong>07:12</strong> Plus les écarts sont grands, plus la
+distribution est tranchée.</li>
+<li><strong>07:18</strong> Softmax s’emploie à la couche de sortie d’une
+classification à plusieurs classes.</li>
+<li><strong>07:27</strong> Comparons. Traçons les quatre fonctions
+scalaires sur le même repère.</li>
+<li><strong>07:34</strong> La sigmoïde : bornée entre 0 et 1.</li>
+<li><strong>07:37</strong> Tanh : bornée entre moins 1 et 1,
+centrée.</li>
+<li><strong>07:42</strong> ReLU : nulle à gauche, sans borne à
+droite.</li>
+<li><strong>07:46</strong> Leaky ReLU : comme ReLU, avec une légère
+pente à gauche.</li>
+<li><strong>07:53</strong> Rassemblons leurs propriétés dans un tableau
+: l’ensemble image, la plus grande valeur de la dérivée, et l’usage
+courant.</li>
+<li><strong>08:05</strong> Pourquoi regarder la dérivée maximale ?</li>
+<li><strong>08:09</strong> Parce que la rétropropagation, nous le
+verrons, multiplie les dérivées des activations, couche après
+couche.</li>
+<li><strong>08:19</strong> Avec la sigmoïde, chaque couche multiplie au
+mieux par un quart. Sur quatre couches :</li>
+<li><strong>08:26</strong> 0,0039. Le signal de correction s’évanouit
+avant d’atteindre les premières couches.</li>
+<li><strong>08:34</strong> Avec ReLU, sur les neurones actifs, chaque
+facteur vaut 1 : le signal traverse intact.</li>
+<li><strong>08:42</strong> C’est la raison principale de son succès dans
+les couches cachées des réseaux profonds.</li>
+<li><strong>08:50</strong> Un repère, donc, et non une loi : ReLU pour
+les couches cachées ;</li>
+<li><strong>08:56</strong> pour la sortie, l’activation que dicte le
+problème. Aucune fonction n’est la meilleure en toutes
+circonstances.</li>
+<li><strong>09:07</strong> Résumons les cinq fonctions, avec leur
+dérivée.</li>
+<li><strong>09:14</strong> La sigmoïde, de dérivée sigma fois 1 moins
+sigma.</li>
+<li><strong>09:19</strong> Tanh, de dérivée 1 moins tanh au carré.</li>
+<li><strong>09:23</strong> ReLU, de dérivée 0 ou 1.</li>
+<li><strong>09:27</strong> Leaky ReLU, de dérivée alpha ou 1.</li>
+<li><strong>09:30</strong> Et softmax, dont nous calculerons la dérivée
+avec la fonction de perte qui l’accompagne.</li>
+<li><strong>09:40</strong> Nous connaissons maintenant toutes les pièces
+d’un réseau. Avant de le faire calculer, comptons précisément ce qu’il
+contient.</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3
+id="fonctions-dactivation-relu-sigmoid-tanh-leaky-relu-et-softmax">Fonctions
+d’activation : ReLU, Sigmoid, Tanh, Leaky ReLU et Softmax</h3>
+<p><strong>Durée</strong> : environ 10 min · <strong>Prérequis</strong>
+: épisodes 02, 03, 08 · <strong>Suite</strong> : épisode 10 (paramètres
+du réseau)</p>
+<h4 id="objectifs">1. Objectifs</h4>
+<ol type="1">
+<li>Tracer et lire les cinq fonctions d’activation usuelles.</li>
+<li>Calculer leurs dérivées et comprendre leur rôle (saturation,
+évanouissement du gradient).</li>
+<li>Savoir où chacune s’emploie : couches cachées ou couche de
+sortie.</li>
+</ol>
+<h4 id="plan-du-film">2. Plan du film</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scène</th>
+<th>Contenu</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>Question, cinq fonctions, objectifs</td>
+<td>introduction</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>Sigmoïde : table → points → courbe ; dérivée ; saturation</td>
+<td>démonstration + calcul</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>Tanh : courbe, dérivée, lien avec la sigmoïde</td>
+<td>démonstration + calcul</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>ReLU et Leaky ReLU : dérivées, « neurone mort »</td>
+<td>illustration + calcul</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>Softmax : trois cas, invariance par translation</td>
+<td>démonstration + calcul</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>Quatre courbes superposées, tableau, produit des dérivées</td>
+<td>comparaison</td>
+</tr>
+<tr class="odd">
+<td>S7</td>
+<td>Synthèse, annonce de l’épisode 10, références</td>
+<td>synthèse</td>
+</tr>
+</tbody>
+</table>
+<h4 id="formulaire">3. Formulaire</h4>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fonction</th>
+<th>Définition</th>
+<th>Image</th>
+<th>Dérivée</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sigmoïde</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="true"><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sigma(z)=\dfrac{1}{1+e^{-z}}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">]</mo><mn>0</mn><mspace width="0.167em"></mspace><mo>;</mo><mn>1</mn><mo stretchy="false" form="prefix">[</mo></mrow><annotation encoding="application/x-tex">]0\,;1[</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma(z)\,(1-\sigma(z))</annotation></semantics></math>,
+max
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">0{,}25</annotation></semantics></math>
+en
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z=0</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Tanh</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tanh</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="true"><mrow><msup><mi>e</mi><mi>z</mi></msup><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow><mrow><msup><mi>e</mi><mi>z</mi></msup><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tanh(z)=\dfrac{e^{z}-e^{-z}}{e^{z}+e^{-z}}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">]</mo><mo>−</mo><mn>1</mn><mspace width="0.167em"></mspace><mo>;</mo><mn>1</mn><mo stretchy="false" form="prefix">[</mo></mrow><annotation encoding="application/x-tex">]-1\,;1[</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mo>tanh</mo><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1-\tanh^2(z)</annotation></semantics></math>,
+max
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+en
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z=0</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>ReLU</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mspace width="0.167em"></mspace><mo>;</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max(0\,;z)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mspace width="0.167em"></mspace><mo>;</mo><mo>+</mo><mi>∞</mi><mo stretchy="false" form="prefix">[</mo></mrow><annotation encoding="application/x-tex">[0\,;+\infty[</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z&lt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z&gt;0</annotation></semantics></math>
+(non dérivable en 0)</td>
+</tr>
+<tr class="even">
+<td>Leaky ReLU</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mi>z</mi><mspace width="0.167em"></mspace><mo>;</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max(\alpha z\,;z)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\alpha&lt;1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℝ</mi><annotation encoding="application/x-tex">\mathbb{R}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z&lt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z&gt;0</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>Softmax</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="true"><msup><mi>e</mi><msub><mi>z</mi><mi>k</mi></msub></msup><mrow><msub><mo>∑</mo><mi>j</mi></msub><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup></mrow></mfrac><annotation encoding="application/x-tex">\dfrac{e^{z_k}}{\sum_j e^{z_j}}</annotation></semantics></math></td>
+<td>simplexe des probabilités</td>
+<td>traitée à l’épisode 13</td>
+</tr>
+</tbody>
+</table>
+<h4 id="démonstrations-montrées">4. Démonstrations montrées</h4>
+<p><strong>Dérivée de la sigmoïde.</strong>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mo>⋅</mo><mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mo>=</mo><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">car</mtext><mspace width="1.0em"></mspace><mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\sigma&#39;(z)=\frac{e^{-z}}{(1+e^{-z})^2}=\frac{1}{1+e^{-z}}\cdot\frac{e^{-z}}{1+e^{-z}}=\sigma(z)\,(1-\sigma(z)),
+\qquad\text{car}\quad \frac{e^{-z}}{1+e^{-z}}=1-\frac{1}{1+e^{-z}}.</annotation></semantics></math></p>
+<p><strong>Lien tanh–sigmoïde.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tanh</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mspace width="0.167em"></mspace><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\tanh(z)=2\,\sigma(2z)-1</annotation></semantics></math>
+(multiplier numérateur et dénominateur de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>tanh</mo><annotation encoding="application/x-tex">\tanh</annotation></semantics></math>
+par
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mi>z</mi></msup><annotation encoding="application/x-tex">e^{z}</annotation></semantics></math>).</p>
+<p><strong>Invariance de softmax par translation.</strong> Pour toute
+constante
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>k</mi></msub><mo>+</mo><mi>c</mi></mrow></msup><mrow><munder><mo>∑</mo><mi>j</mi></munder><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>j</mi></msub><mo>+</mo><mi>c</mi></mrow></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mi>c</mi></msup><msup><mi>e</mi><msub><mi>z</mi><mi>k</mi></msub></msup></mrow><mrow><msup><mi>e</mi><mi>c</mi></msup><munder><mo>∑</mo><mi>j</mi></munder><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup></mrow></mfrac><mo>=</mo><mfrac><msup><mi>e</mi><msub><mi>z</mi><mi>k</mi></msub></msup><mrow><munder><mo>∑</mo><mi>j</mi></munder><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{e^{z_k+c}}{\sum_j e^{z_j+c}}=\frac{e^{c}e^{z_k}}{e^{c}\sum_j e^{z_j}}=\frac{e^{z_k}}{\sum_j e^{z_j}}.</annotation></semantics></math></p>
+<h4 id="exemples-numériques-vérifiés-par-calculsverification_ep09.py">5.
+Exemples numériques (vérifiés par
+<code>calculs/verification_ep09.py</code>)</h4>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>4</mn><mo>;</mo><mo>−</mo><mn>2</mn><mo>;</mo><mn>0</mn><mo>;</mo><mn>2</mn><mo>;</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>018</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>119</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>5</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>881</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>982</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma(-4;-2;0;2;4)=(0{,}018;\,0{,}119;\,0{,}5;\,0{,}881;\,0{,}982)</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">\sigma&#39;(0)=0{,}25</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0</mn><mo>,</mo><mn>018</mn></mrow><annotation encoding="application/x-tex">\sigma&#39;(4)\approx 0{,}018</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tanh</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>2</mn><mo>;</mo><mo>−</mo><mn>1</mn><mo>;</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>964</mn><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>0</mn><mo>,</mo><mn>762</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>762</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>964</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tanh(-2;-1;0;1;2)=(-0{,}964;\,-0{,}762;\,0;\,0{,}762;\,0{,}964)</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tanh</mo><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\tanh&#39;(0)=1</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tanh</mo><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0</mn><mo>,</mo><mn>071</mn></mrow><annotation encoding="application/x-tex">\tanh&#39;(2)\approx 0{,}071</annotation></semantics></math>.</li>
+<li>Leaky ReLU,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha=0{,}1</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>2</mn><mo>;</mo><mo>−</mo><mn>1</mn><mo>;</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>↦</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>1</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(-2;-1;0;1;2)\mapsto(-0{,}2;\,-0{,}1;\,0;\,1;\,2)</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>;</mo><mn>1</mn><mo>;</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>;</mo><mn>2</mn><mo>;</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>665</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>245</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>090</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{softmax}(2;1;0)=\mathrm{softmax}(3;2;1)=(0{,}665;\,0{,}245;\,0{,}090)</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>;</mo><mn>2</mn><mo>;</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{softmax}(4;2;0)</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>4</mn></msup><mo>≈</mo><mn>54</mn><mo>,</mo><mn>598</mn></mrow><annotation encoding="application/x-tex">e^4\approx54{,}598</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>2</mn></msup><mo>≈</mo><mn>7</mn><mo>,</mo><mn>389</mn></mrow><annotation encoding="application/x-tex">e^2\approx7{,}389</annotation></semantics></math>,
+somme
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>62</mn><mo>,</mo><mn>987</mn></mrow><annotation encoding="application/x-tex">\approx62{,}987</annotation></semantics></math>
+→
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>867</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>117</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>016</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0{,}867;\,0{,}117;\,0{,}016)</annotation></semantics></math>.</li>
+<li>Produit des dérivées maximales sur 4 couches :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><msup><mn>25</mn><mn>4</mn></msup><mo>≈</mo><mn>0</mn><mo>,</mo><mn>0039</mn></mrow><annotation encoding="application/x-tex">0{,}25^4\approx0{,}0039</annotation></semantics></math>
+(sigmoïde) contre
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+(ReLU, neurones actifs).</li>
+</ul>
+<h4 id="statut-des-contenus">6. Statut des contenus</h4>
+<ul>
+<li><strong>Démonstrations</strong> : dérivée de la sigmoïde, invariance
+de softmax.</li>
+<li><strong>Calculs vérifiés</strong> : toutes les valeurs
+ci-dessus.</li>
+<li><strong>Illustration conceptuelle</strong> : zones de saturation ;
+produit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><msup><mn>25</mn><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">0{,}25^4</annotation></semantics></math>
+(borne sur le seul facteur d’activation — le gradient réel dépend aussi
+des poids ; ce point sera repris aux épisodes 15 et 19).</li>
+<li><strong>Choix pédagogique</strong> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha=0{,}1</annotation></semantics></math>
+pour la lisibilité du tracé ; la valeur usuelle est plus petite
+(0,01).</li>
+<li><strong>Formulation prudente</strong> : « ReLU est le choix usuel
+dans les couches cachées » est un repère pratique, non un théorème.</li>
+</ul>
+<h4 id="questions-de-contrôle">7. Questions de contrôle</h4>
+<ol type="1">
+<li>Montrer que
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma(-z)=1-\sigma(z)</annotation></semantics></math>.</li>
+<li>Calculer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma&#39;(2)</annotation></semantics></math>
+à partir de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>881</mn></mrow><annotation encoding="application/x-tex">\sigma(2)=0{,}881</annotation></semantics></math>.
+(Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>0</mn><mo>,</mo><mn>105</mn></mrow><annotation encoding="application/x-tex">\approx0{,}105</annotation></semantics></math>)</li>
+<li>Pourquoi un neurone ReLU peut-il « mourir », et pas un neurone Leaky
+ReLU ?</li>
+<li>Calculer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>;</mo><mn>1</mn><mo>;</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{softmax}(1;1;1)</annotation></semantics></math>,
+puis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>;</mo><mn>10</mn><mo>;</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{softmax}(10;10;10)</annotation></semantics></math>.
+Commenter.</li>
+<li>Quelle activation de sortie pour : (a) prévoir un taux d’inflation ;
+(b) prévoir un défaut de crédit ; (c) classer un pays en trois
+catégories de risque ?</li>
+</ol>
+<h4 id="bibliographie">8. Bibliographie</h4>
+<ul>
+<li>Goodfellow, I., Bengio, Y., Courville, A. (2016). <em>Deep
+Learning</em>. MIT Press, chap. 6.</li>
+<li>Glorot, X., Bordes, A., Bengio, Y. (2011). Deep Sparse Rectifier
+Neural Networks. <em>Proceedings of AISTATS</em>, PMLR 15, 315–323.</li>
+<li>Maas, A. L., Hannun, A. Y., Ng, A. Y. (2013). Rectifier
+Nonlinearities Improve Neural Network Acoustic Models. <em>ICML Workshop
+on Deep Learning for Audio, Speech and Language Processing</em>.</li>
+<li>Bishop, C. M. (2006). <em>Pattern Recognition and Machine
+Learning</em>. Springer, chap. 5.</li>
+</ul>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 2.6 — Auto-attention et Transformer · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 2 · Séquences et attention</a> › Séance 2.6</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 2 · Séance 2.6 sur 8 · 23 min 54 s</p>
+<h1>Auto-attention et Transformer</h1>
+<p class='avertissement' role='note'><strong>Données simulées.</strong> La série mensuelle « saison12 » de la séance 2.5 est produite par un programme (générateur de Park et Miller). Une seule série et un seul découpage : des ordres de grandeur, pas une preuve. Le TP utilise PyTorch en Python ; en R, le bloc Transformer, sa rétropropagation et Adam sont écrits à la main et donnent les mêmes sorties. Aucun résultat ne décrit une économie réelle.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m2-s06/affiche.jpg" data-hls="../../../media/m2-s06/index.m3u8" aria-label="Auto-attention et Transformer">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m2-s06/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M2_S06_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M2_S06_cours.pdf · 402 Ko</span></li>
+<li><a href='docs/DLVA_M2_S06_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M2_S06_exercices.pdf · 246 Ko</span></li>
+<li><a href='docs/DLVA_M2_S06_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M2_S06_tp.pdf · 382 Ko</span></li>
+<li><a href='docs/DLVA_M2_S06_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M2_S06_synthese.pdf · 235 Ko</span></li>
+<li><a href='docs/tp_m2s06.R' download>Programme R</a> <span>tp_m2s06.R · 10 Ko</span></li>
+<li><a href='docs/tp_m2s06.py' download>Programme Python</a> <span>tp_m2s06.py · 9 Ko</span></li>
+<li><a href='docs/DLVA_M2_S06_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M2_S06_documents.zip · 1,3 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Séance 2.6. À la séance 2.5, une seule
+requête regardait des dates passées.</li>
+<li><strong>00:13</strong> Le réseau récurrent, lui, avance date après
+date, sans pouvoir aller plus vite.</li>
+<li><strong>00:21</strong> Question : comment comparer chaque date à
+toutes les autres, en une seule fois, en parallèle ?</li>
+<li><strong>00:30</strong> L’idée : chaque date devient à la fois
+requête, clé et valeur.</li>
+<li><strong>00:35</strong> C’est l’auto-attention, le cœur du
+Transformer, proposé par Vaswani et ses coauteurs en 2017.</li>
+<li><strong>00:46</strong> À la fin de cette séance, vous saurez : un,
+écrire l’auto-attention en matrices.</li>
+<li><strong>00:54</strong> Deux : la calculer à la main, sur trois
+dates.</li>
+<li><strong>00:59</strong> Trois : montrer qu’elle ne voit pas l’ordre
+des dates, et le corriger, avec un masque et un encodage de
+position.</li>
+<li><strong>01:09</strong> Quatre : assembler un bloc Transformer, en
+reliant chaque pièce aux séances précédentes.</li>
+<li><strong>01:18</strong> Cinq : l’entraîner sur une série mensuelle
+simulée, et le comparer honnêtement aux modèles plus simples.</li>
+<li><strong>01:29</strong> D’abord l’auto-attention, en matrices, puis à
+la main.</li>
+<li><strong>01:35</strong> Ensuite un défaut : elle ne voit pas l’ordre.
+Deux remèdes : le masque causal et l’encodage de position.</li>
+<li><strong>01:44</strong> Puis deux pièces qui rendent le réseau
+entraînable : la connexion résiduelle et la normalisation.</li>
+<li><strong>01:54</strong> Ensuite le bloc complet, entraîné sur une
+série simulée.</li>
+<li><strong>01:59</strong> Enfin une comparaison honnête avec les
+modèles de la séance 2.5.</li>
+<li><strong>02:07</strong> À la séance 2.5, une seule requête regardait
+les dates passées.</li>
+<li><strong>02:12</strong> Dans l’auto-attention, chaque date pose sa
+propre question : chaque date est à la fois requête, clé et valeur.</li>
+<li><strong>02:23</strong> En matrices. X a L lignes, une par date, et d
+colonnes. Trois matrices de poids donnent les requêtes Q, les clés K et
+les valeurs V.</li>
+<li><strong>02:34</strong> La sortie Y est le softmax de Q K transposée
+sur racine de d, multiplié par V. Le softmax agit ligne par ligne :</li>
+<li><strong>02:44</strong> la ligne i donne les poids de la date i sur
+toutes les dates. Y a la même taille que X.</li>
+<li><strong>02:53</strong> En image : trois dates. Chaque date regarde
+les deux autres, et aussi elle-même.</li>
+<li><strong>03:00</strong> Cela fait L au carré, ici neuf scores, tous
+calculés en même temps, par un seul produit de matrices.</li>
+<li><strong>03:10</strong> Comparons au réseau récurrent. Lui fait L
+étapes, l’une après l’autre.</li>
+<li><strong>03:16</strong> L’auto-attention, elle, n’a pas de boucle sur
+les dates : un produit de matrices suffit, et il se calcule en
+parallèle.</li>
+<li><strong>03:26</strong> Le prix : L au carré scores, 576 pour
+vingt-quatre dates, 2304 pour quarante-huit.</li>
+<li><strong>03:33</strong> Le gain : deux dates quelconques sont à un
+seul pas l’une de l’autre.</li>
+<li><strong>03:41</strong> Calculons à la main. Trois dates, deux
+composantes chacune.</li>
+<li><strong>03:46</strong> Pour simplifier, les trois matrices de poids
+sont l’identité : requêtes, clés et valeurs sont égales à X.</li>
+<li><strong>03:56</strong> X a trois lignes : un zéro, zéro un, et un
+un.</li>
+<li><strong>04:00</strong> Le score de la date i sur la date j est le
+produit scalaire de x i et x j, divisé par racine de deux.</li>
+<li><strong>04:09</strong> Par exemple, s un trois vaut un fois un plus
+zéro fois un, sur racine de deux :</li>
+<li><strong>04:16</strong> 0,7071. La date trois avec elle-même : deux
+sur racine de deux, 1,4142.</li>
+<li><strong>04:24</strong> Le softmax, ligne trois : exponentielle de
+0,7071, 2,0281, deux fois, et exponentielle de 1,4142, 4,1133. Somme :
+8,1695. Les poids :</li>
+<li><strong>04:36</strong> 0,2483, 0,2483 et 0,5035. La date trois se
+regarde surtout elle-même. Les deux autres lignes se calculent de la
+même façon.</li>
+<li><strong>04:47</strong> La sortie de la date trois est la moyenne
+pondérée des trois valeurs :</li>
+<li><strong>04:53</strong> 0,2483 fois un zéro, plus 0,2483 fois zéro
+un, plus 0,5035 fois un un.</li>
+<li><strong>04:59</strong> Résultat : 0,7517 et 0,7517. Les trois
+sorties, ensemble, forment Y égale A fois X.</li>
+<li><strong>05:09</strong> Point de niveau master. Une propriété gênante
+pour des séries temporelles :</li>
+<li><strong>05:15</strong> si l’on permute les dates, la sortie est
+simplement permutée de la même façon.</li>
+<li><strong>05:23</strong> La démonstration tient en trois lignes. Soit
+P une matrice de permutation :</li>
+<li><strong>05:29</strong> P transposée fois P égale l’identité. Les
+scores de P X sont P fois Q K transposée, fois P transposée :</li>
+<li><strong>05:38</strong> lignes et colonnes sont permutées. Le softmax
+agit ligne par ligne, il suit donc la même permutation.</li>
+<li><strong>05:47</strong> Et comme P transposée fois P vaut l’identité,
+Y de P X égale P fois Y de X.</li>
+<li><strong>05:55</strong> Vérification sur l’exemple, en échangeant les
+dates un et deux.</li>
+<li><strong>06:01</strong> Les deux premières lignes de la sortie sont
+échangées, et la troisième ne change pas du tout :</li>
+<li><strong>06:09</strong> 0,7517 et 0,7517. L’écart entre Y de P X et P
+fois Y de X est nul.</li>
+<li><strong>06:16</strong> Conséquence : l’auto-attention voit un
+ensemble de dates, pas une suite.</li>
+<li><strong>06:22</strong> La date trois ne sait pas si la date un est
+venue avant la date deux.</li>
+<li><strong>06:28</strong> Or, pour une série temporelle, l’ordre est
+l’information. Il faut deux remèdes : le masque causal, et l’encodage de
+position.</li>
+<li><strong>06:41</strong> Premier remède : le masque causal. La date i
+ne regarde que les dates un à i.</li>
+<li><strong>06:47</strong> Jamais le futur : sinon, en prévision, le
+réseau regarderait la réponse.</li>
+<li><strong>06:55</strong> La règle : avant le softmax, on remplace par
+moins l’infini tous les scores au-dessus de la diagonale.</li>
+<li><strong>07:03</strong> L’exponentielle de moins l’infini vaut zéro
+:</li>
+<li><strong>07:07</strong> ces dates reçoivent un poids nul. La ligne un
+ne voit qu’elle-même.</li>
+<li><strong>07:13</strong> La ligne deux voit les dates un et deux, de
+scores zéro et 0,7071 : poids 0,3302 et 0,6698.</li>
+<li><strong>07:23</strong> La matrice des poids devient triangulaire.
+Au-dessus de la diagonale, des zéros.</li>
+<li><strong>07:30</strong> La troisième ligne ne change pas : la date
+trois, la dernière, voit déjà tout le passé.</li>
+<li><strong>07:38</strong> Le masque suffit-il ? Échangeons encore les
+dates un et deux.</li>
+<li><strong>07:43</strong> La date un ne voit qu’elle-même : sa sortie
+suit simplement la valeur échangée.</li>
+<li><strong>07:50</strong> Mais la date trois donne toujours 0,7517 et
+0,7517.</li>
+<li><strong>07:55</strong> Elle voit ses dates passées, mais toujours
+comme un ensemble, sans leur ordre. Il faut ajouter la position.</li>
+<li><strong>08:06</strong> Second remède : l’encodage de position.</li>
+<li><strong>08:09</strong> On ajoute à chaque date un vecteur qui ne
+dépend que de son rang, zéro pour la première, un pour la deuxième, et
+ainsi de suite.</li>
+<li><strong>08:21</strong> La formule de Vaswani et ses coauteurs : des
+sinus et des cosinus du rang, de fréquences de plus en plus lentes.</li>
+<li><strong>08:31</strong> Avec deux composantes, c’est simplement sinus
+t et cosinus t.</li>
+<li><strong>08:37</strong> Pour les rangs zéro, un et deux : zéro et un
+; 0,8415 et 0,5403 ; 0,9093 et moins 0,4161.</li>
+<li><strong>08:46</strong> En image : les trois positions sont trois
+points du cercle unité.</li>
+<li><strong>08:52</strong> Chaque rang a sa signature propre, bornée
+entre moins un et un, qui ne dépend ni des données ni de
+l’apprentissage.</li>
+<li><strong>09:03</strong> Vérification. On calcule l’auto-attention sur
+X plus PE, puis on échange les dates un et deux, mais la position reste
+attachée au rang.</li>
+<li><strong>09:14</strong> La sortie de la première date passe de 1,2900
+et 1,0317 à 0,3894 et 1,7017.</li>
+<li><strong>09:21</strong> L’écart avec la simple permutation vaut
+maintenant 0,8070, et non plus zéro : l’ordre se voit.</li>
+<li><strong>09:31</strong> Première pièce d’ingénierie : la connexion
+résiduelle. Au lieu de remplacer son entrée x par f de x, la couche
+l’ajoute :</li>
+<li><strong>09:41</strong> h égale x plus f de x. Elle n’apprend qu’une
+correction. He et ses coauteurs l’ont introduite en 2016.</li>
+<li><strong>09:51</strong> Pourquoi cela aide-t-il ? La dérivée de h par
+rapport à x vaut l’identité plus f prime. À travers K couches, on
+multiplie ces facteurs.</li>
+<li><strong>10:03</strong> En développant le produit, on trouve un terme
+égal à l’identité :</li>
+<li><strong>10:09</strong> un chemin direct, par lequel le gradient
+traverse toutes les couches sans être multiplié.</li>
+<li><strong>10:18</strong> Une illustration avec des nombres inventés :
+dix couches, chaque dérivée vaut 0,5.</li>
+<li><strong>10:25</strong> Sans résidu, le gradient est multiplié par
+0,5 puissance dix, soit un millième :</li>
+<li><strong>10:32</strong> il s’éteint. Avec résidu, le produit d’un
+plus 0,5, dix fois, contient toujours le terme un.</li>
+<li><strong>10:41</strong> Nous connaissons déjà cette idée. À la séance
+2.3, le gradient s’éteignait dans un produit de dérivées.</li>
+<li><strong>10:50</strong> À la séance 2.4, la cellule du LSTM, avec une
+porte d’oubli proche de un, ouvrait un chemin direct dans le temps.</li>
+<li><strong>11:00</strong> Le résidu applique la même idée, mais entre
+les couches.</li>
+<li><strong>11:07</strong> Seconde pièce : la normalisation. Chaque
+date, qu’on appelle un jeton, est centrée et réduite sur ses d
+composantes.</li>
+<li><strong>11:17</strong> C’est la normalisation de couche de Ba, Kiros
+et Hinton, en 2016.</li>
+<li><strong>11:23</strong> La formule : on retire la moyenne mu des
+composantes, on divise par leur écart-type. Un petit epsilon évite la
+division par zéro.</li>
+<li><strong>11:35</strong> Dans notre bloc, on normalise avant
+l’attention et avant le petit réseau, comme le recommandent Xiong et ses
+coauteurs en 2020 ;</li>
+<li><strong>11:46</strong> l’article de 2017 normalisait après.</li>
+<li><strong>11:51</strong> Un exemple : un, deux, trois, six. La moyenne
+vaut trois. Les écarts au carré : quatre, un, zéro, neuf ;</li>
+<li><strong>12:00</strong> leur moyenne, 3,5 ; l’écart-type, 1,8708. Le
+jeton normalisé : moins 1,0690, moins 0,5345, zéro, et 1,6036.</li>
+<li><strong>12:10</strong> Deux contrôles : deux, quatre, six, douze,
+qui est le double, et onze, douze, treize, seize, qui est décalé de dix,
+donnent le même jeton.</li>
+<li><strong>12:22</strong> La normalisation ignore l’échelle et le
+niveau.</li>
+<li><strong>12:26</strong> Attention à la différence avec l’économètre :
+lui centre une variable sur les observations ;</li>
+<li><strong>12:34</strong> ici, on centre chaque jeton sur ses
+composantes, et à chaque couche. Cela garde les nombres dans une plage
+stable pendant l’apprentissage.</li>
+<li><strong>12:48</strong> Assemblons le bloc, pièce par pièce.</li>
+<li><strong>12:52</strong> En entrée, les vingt-quatre derniers mois.
+Chaque mois devient un jeton de huit composantes :</li>
+<li><strong>13:00</strong> sa valeur, multipliée par un vecteur w e,
+plus un biais, plus l’encodage de position.</li>
+<li><strong>13:08</strong> Puis la normalisation, l’auto-attention avec
+son masque causal, et la connexion résiduelle, qui rajoute les jetons
+d’entrée. On obtient h.</li>
+<li><strong>13:21</strong> Deuxième moitié :</li>
+<li><strong>13:22</strong> une normalisation, un petit perceptron à une
+couche cachée de seize neurones</li>
+<li><strong>13:29</strong> ReLU, celui du module 1, appliqué à chaque
+jeton séparément, et un second résidu.</li>
+<li><strong>13:36</strong> Enfin, la prévision se lit sur le dernier
+jeton, le seul qui a vu toute la fenêtre, par une combinaison
+linéaire.</li>
+<li><strong>13:47</strong> Comptons les paramètres. Seize pour l’entrée.
+Deux cent cinquante-six pour l’attention :</li>
+<li><strong>13:55</strong> quatre matrices de huit sur huit, W Q, W K, W
+V, et la matrice de sortie W O.</li>
+<li><strong>14:01</strong> Deux cent quatre-vingts pour le perceptron.
+Neuf pour la sortie. Total : cinq cent soixante et un.</li>
+<li><strong>14:10</strong> Aucun ne dépend de la longueur de la fenêtre
+: les mêmes poids servent à chaque date.</li>
+<li><strong>14:19</strong> Passons à l’application. Les données sont
+simulées : la série saison douze de la séance 2.5.</li>
+<li><strong>14:27</strong> Trois cents mois, une tendance, un profil
+mensuel fixe, et un bruit.</li>
+<li><strong>14:34</strong> On centre et on réduit la série, avec la
+moyenne et l’écart-type des deux cents premiers mois seulement, pour ne
+rien emprunter au futur.</li>
+<li><strong>14:46</strong> Chaque fenêtre de vingt-quatre mois est
+recentrée sur sa propre moyenne, et la cible aussi :</li>
+<li><strong>14:54</strong> le réseau prévoit un écart au niveau
+récent.</li>
+<li><strong>14:58</strong> Cela fait cent soixante-seize fenêtres
+d’estimation, cinquante de validation, cinquante de test.</li>
+<li><strong>15:08</strong> L’optimiseur : Adam, de Kingma et Ba, avec un
+pas de 0,01, cinq cents pas.</li>
+<li><strong>15:14</strong> Tous les vingt-cinq pas, on mesure l’erreur
+de validation, et l’on garde les poids du meilleur pas :</li>
+<li><strong>15:23</strong> c’est l’arrêt précoce, déjà rencontré au
+module 1.</li>
+<li><strong>15:28</strong> Avant d’entraîner, on contrôle. La perte au
+départ vaut 2,4829, avec des poids tirés au hasard.</li>
+<li><strong>15:36</strong> Le gradient écrit à la main coïncide avec
+celui de PyTorch à dix puissance</li>
+<li><strong>15:43</strong> moins quinze près, et avec des différences
+finies sur cinq paramètres.</li>
+<li><strong>15:49</strong> Pourquoi tant de soin ? Parce qu’un gradient
+faux apprend quand même : mal, et sans prévenir.</li>
+<li><strong>15:59</strong> Les courbes d’apprentissage, pour un premier
+départ, la graine 2601. Les erreurs sont ramenées dans les unités de la
+série.</li>
+<li><strong>16:10</strong> En bleu, l’erreur d’estimation. Elle descend
+de 1,68 au pas vingt-cinq à 0,72 au pas cinq cents, sans jamais
+remonter.</li>
+<li><strong>16:21</strong> En orange, la validation. Elle descend aussi,
+mais en zigzag :</li>
+<li><strong>16:27</strong> 0,82 au pas deux cents, 0,88 au pas deux cent
+vingt-cinq, puis de nouveau 0,82. Sur cinquante mois, elle est
+bruitée.</li>
+<li><strong>16:38</strong> La meilleure validation est atteinte au pas
+quatre cent soixante-quinze : 0,763. C’est ce pas que l’on garde.</li>
+<li><strong>16:48</strong> Et le test, en rouge, que l’on ne regarde
+qu’à la fin. Au pas retenu, 0,915. À partir du pas cinquante, il reste
+au-dessus de la validation.</li>
+<li><strong>17:01</strong> Au pas retenu : 0,739 en estimation, 0,763 en
+validation, 0,915 au test.</li>
+<li><strong>17:07</strong> L’écart entre l’estimation et le test n’est
+pas une surprise : cinq cent soixante et un paramètres pour cent
+soixante-seize fenêtres.</li>
+<li><strong>17:21</strong> Où regarde le dernier jeton, celui qui fait
+la prévision ? Voici ses poids d’attention, moyennés sur les cinquante
+fenêtres de test.</li>
+<li><strong>17:33</strong> Un pic domine : le retard vingt-quatre,
+0,459. Le même mois, deux ans plus tôt.</li>
+<li><strong>17:40</strong> Puis un groupe autour des retards dix-neuf à
+vingt et un, et le retard vingt-trois.</li>
+<li><strong>17:48</strong> Comparons à la séance 2.5 : l’attention sur
+les retards trouvait douze et vingt-quatre.</li>
+<li><strong>17:56</strong> Ici, le retard douze ne reçoit que 0,008.
+Prudence de lecture :</li>
+<li><strong>18:01</strong> un poids dit où le dernier jeton regarde, pas
+ce que le bloc calcule ensuite, avec les résidus, le perceptron et la
+matrice de sortie.</li>
+<li><strong>18:13</strong> Et c’est un seul départ, sur données simulées
+: une description, pas une explication.</li>
+<li><strong>18:22</strong> Un seul départ ne suffit pas. Recommençons
+avec huit graines, de 2601 à 2608, tout le reste identique, et comparons
+au test.</li>
+<li><strong>18:34</strong> Les huit erreurs de test du Transformer.
+Elles vont de 0,913 à 1,141, avec une médiane de 0,984. La graine 2602 a
+échoué :</li>
+<li><strong>18:44</strong> son meilleur pas de validation est resté à
+1,17, et elle regarde surtout le retard trois.</li>
+<li><strong>18:52</strong> Les sept autres regardent d’abord le retard
+vingt-quatre.</li>
+<li><strong>18:58</strong> Les repères de la séance 2.5 : le vrai
+modèle, 0,636 ; l’attention sur le contenu, 0,689 ;</li>
+<li><strong>19:06</strong> l’attention sur vingt-quatre retards, 0,839 ;
+le naïf saisonnier, 0,950.</li>
+<li><strong>19:13</strong> Le verdict est net. Aucun départ ne bat
+l’attention à vingt-cinq paramètres de la séance 2.5.</li>
+<li><strong>19:21</strong> Si l’on choisit le départ par la validation,
+comme il se doit, on retient la graine 2605, et le test vaut 0,936
+:</li>
+<li><strong>19:31</strong> à peine mieux que le naïf saisonnier. La
+leçon :</li>
+<li><strong>19:35</strong> sur une série courte, cent soixante-seize
+fenêtres, cinq cent soixante et un paramètres n’apportent rien.</li>
+<li><strong>19:44</strong> Le Transformer sert quand les données
+abondent :</li>
+<li><strong>19:49</strong> beaucoup de séries, ou de très longues
+séries. Ce ne sont toutefois que des ordres de grandeur ;</li>
+<li><strong>19:57</strong> la séance 2.7 dira comment tester si un écart
+est significatif.</li>
+<li><strong>20:04</strong> Le code. En Python, PyTorch calcule le
+gradient. En R, tout est écrit à la main, y compris la
+rétropropagation.</li>
+<li><strong>20:14</strong> Les sorties sont les mêmes, à dix puissance
+moins quatre près, y compris pendant les cinq cents pas
+d’entraînement.</li>
+<li><strong>20:25</strong> En Python : la normalisation, les scores, le
+masque, qui met moins l’infini sur le futur, puis l’attention et le
+résidu.</li>
+<li><strong>20:35</strong> Le gradient s’obtient par perte point
+backward.</li>
+<li><strong>20:41</strong> En R : les mêmes scores ; le masque, avec
+upper point tri ; le softmax ligne par ligne.</li>
+<li><strong>20:48</strong> Et la rétropropagation du softmax, qui
+reprend la jacobienne de la séance 2.5, ligne par ligne.</li>
+<li><strong>20:57</strong> Deux fuites à éviter. Oublier le masque :
+chaque jeton voit le futur de sa fenêtre. Standardiser avec toute la
+série :</li>
+<li><strong>21:08</strong> la moyenne et l’écart-type contiennent déjà
+le test. Dans les deux cas, l’erreur mesurée est trop belle, et
+fausse.</li>
+<li><strong>21:19</strong> Faisons le bilan.</li>
+<li><strong>21:23</strong> Un : l’auto-attention compare toutes les
+dates entre elles, en parallèle, par un produit de matrices.</li>
+<li><strong>21:33</strong> Deux : elle ne voit pas l’ordre ; permuter
+les dates permute la sortie.</li>
+<li><strong>21:40</strong> Trois : le masque causal interdit le futur ;
+l’encodage de position donne l’ordre.</li>
+<li><strong>21:48</strong> Quatre : la connexion résiduelle et la
+normalisation rendent le bloc entraînable.</li>
+<li><strong>21:56</strong> Cinq : sur une série courte, cinq cent
+soixante et un paramètres ne battent pas un modèle simple.</li>
+<li><strong>22:06</strong> Première erreur : oublier le masque. Le
+réseau voit la réponse, et l’erreur mesurée est fausse.</li>
+<li><strong>22:16</strong> Deuxième erreur : oublier l’encodage de
+position. L’ordre des dates devient invisible.</li>
+<li><strong>22:24</strong> Troisième erreur : juger un réseau sur un
+seul départ. Il faut refaire l’apprentissage avec plusieurs
+graines.</li>
+<li><strong>22:36</strong> À vous. a : trois dates, un zéro, zéro un, et
+deux deux, avec des poids identité. Quels sont les poids de la ligne
+trois ?</li>
+<li><strong>22:46</strong> b : normaliser le jeton deux, quatre, six,
+douze. c : combien de paramètres pour d égale seize et d f f égale
+trente-deux ?</li>
+<li><strong>22:58</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>23:03</strong> a : 0,0140, 0,0140 et 0,9721 : la date trois,
+la plus grande, se regarde presque seule. b :</li>
+<li><strong>23:11</strong> le même jeton que pour un, deux, trois, six :
+moins 1,0690, moins 0,5345, zéro, 1,6036. c : deux mille cent
+quarante-cinq.</li>
+<li><strong>23:24</strong> La séance 2.7 portera sur l’évaluation : la
+validation glissante,</li>
+<li><strong>23:30</strong> qui multiplie les origines de prévision au
+lieu d’un seul découpage,</li>
+<li><strong>23:37</strong> et le test de Diebold-Mariano, pour savoir si
+un écart d’erreur est significatif.</li>
+<li><strong>23:45</strong> Les références sont dans le chapitre de
+cours. Merci, et à la séance 2.7.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

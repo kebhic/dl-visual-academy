@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 17 — Descente de gradient (gradient descent) : corriger les paramètres, pas à pas · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-C">Partie C</a> › Épisode 17</nav>
+<article class="fiche partie-z">
+<p class="surtitre">Épisode 17 · Partie C · 10 min 04 s</p>
+<h1>Descente de gradient (gradient descent) : corriger les paramètres, pas à pas</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e17/affiche.jpg" data-hls="../../media/e17/index.m3u8" aria-label="Descente de gradient (gradient descent) : corriger les paramètres, pas à pas">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e17/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e16/">← Épisode 16 · Calcul matriciel de la rétropropagation : les quatre équations, et leurs dimensions</a>
+<a class="suiv" href="../e18/">Épisode 18 · Optimiseurs : SGD, Momentum, RMSProp et Adam →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:06</strong> Depuis trois épisodes, nous apprenons à
+calculer un gradient.</li>
+<li><strong>00:11</strong> Nous savons qu’il indique, pour chaque
+paramètre, dans quel sens la perte augmente.</li>
+<li><strong>00:19</strong> Mais un gradient ne corrige rien tout seul.
+Il reste à s’en servir : de combien modifier chaque paramètre, et
+combien de fois recommencer ?</li>
+<li><strong>00:32</strong> La réponse est l’algorithme le plus simple de
+l’optimisation, et le moteur de tout l’apprentissage profond : la
+descente de gradient.</li>
+<li><strong>00:46</strong> Premier objectif : écrire et appliquer la
+règle de mise à jour.</li>
+<li><strong>00:52</strong> Deuxième objectif : comprendre le rôle du
+taux d’apprentissage, noté êta.</li>
+<li><strong>00:59</strong> Troisième objectif : suivre la descente sur
+notre réseau, et voir ses limites.</li>
+<li><strong>01:08</strong> Ouvrons nos quatre espaces, et reprenons la
+perte de l’épisode 14 : w moins 2, au carré. Nous partons de w égale
+3,5.</li>
+<li><strong>01:19</strong> La règle du signe disait : aller à l’opposé
+de la dérivée. La descente de gradient précise de combien :</li>
+<li><strong>01:28</strong> on retire à w la dérivée, multipliée par un
+petit nombre positif, êta.</li>
+<li><strong>01:35</strong> Ce nombre s’appelle le taux d’apprentissage.
+Il règle la longueur du pas. Prenons êta égale 0,25.</li>
+<li><strong>01:48</strong> Au départ : w vaut 3,5 ; la dérivée, 3 ; la
+perte, 2,25.</li>
+<li><strong>01:54</strong> Premier pas : 3,5, moins 0,25 fois 3. Le
+nouveau w vaut 2,75. La perte tombe à 0,563.</li>
+<li><strong>02:02</strong> Deuxième pas. La dérivée n’est plus que de
+1,5 : le pas est donc plus court. w vaut 2,375.</li>
+<li><strong>02:10</strong> Troisième pas : la dérivée vaut 0,75. w vaut
+2,1875, et la perte, 0,035.</li>
+<li><strong>02:17</strong> Observez deux choses. La perte baisse à
+chaque pas. Et les pas raccourcissent d’eux-mêmes :</li>
+<li><strong>02:25</strong> près du minimum, la dérivée s’annule, et la
+descente ralentit toute seule.</li>
+<li><strong>02:33</strong> Avec plusieurs paramètres, la règle est la
+même, appliquée à tous en même temps : thêta, moins êta fois le gradient
+du coût.</li>
+<li><strong>02:45</strong> Tout dépend donc du choix de êta. Pour le
+voir, cherchons ce que devient l’écart au minimum après un pas.</li>
+<li><strong>02:55</strong> On remplace la dérivée par sa valeur, 2 fois
+w moins 2, et on factorise. À chaque pas, l’écart au minimum est
+multiplié par 1 moins 2 êta.</li>
+<li><strong>03:17</strong> Êta égale 0,05. Le facteur vaut 0,9 : chaque
+pas ne réduit l’écart que de dix pour cent. La descente est sûre, mais
+lente.</li>
+<li><strong>03:28</strong> Êta égale 0,25, notre choix précédent. Le
+facteur vaut 0,5 : l’écart est divisé par deux à chaque pas.</li>
+<li><strong>03:38</strong> Êta égale 0,9. Le facteur vaut moins 0,8 : il
+est négatif.</li>
+<li><strong>03:43</strong> À chaque pas, on saute de l’autre côté du
+minimum. La descente oscille, mais converge encore.</li>
+<li><strong>03:52</strong> Êta égale 1,1. Le facteur vaut moins 1,2 : en
+valeur absolue, il dépasse 1.</li>
+<li><strong>03:58</strong> À chaque saut, on retombe plus loin. La perte
+augmente : la descente diverge.</li>
+<li><strong>04:06</strong> Pour cette perte, la descente converge si êta
+est compris entre 0 et 1. Ce seuil n’est pas universel :</li>
+<li><strong>04:15</strong> il dépend de la courbure de la perte. Plus la
+vallée est étroite, plus le pas doit être petit.</li>
+<li><strong>04:24</strong> Trop petit, on n’avance pas. Trop grand, on
+diverge.</li>
+<li><strong>04:28</strong> Choisir êta est le premier réglage de tout
+apprentissage ; nous y reviendrons à l’épisode 20.</li>
+<li><strong>04:38</strong> Appliquons la règle à notre réseau de
+référence. Ses neuf dérivées sont connues depuis l’épisode 15. Prenons
+un petit taux : êta égale 0,02.</li>
+<li><strong>04:51</strong> Le poids 0,6 de la sortie, dont la dérivée
+valait moins 0,675 : 0,6, plus 0,0135. Il passe à 0,6135.</li>
+<li><strong>05:01</strong> Le poids 0,4 de la première couche, de
+dérivée moins 0,45 : il passe à 0,409.</li>
+<li><strong>05:08</strong> Le biais de sortie, de dérivée moins 0,45 :
+il passe à 0,109.</li>
+<li><strong>05:14</strong> Les six autres paramètres se corrigent de la
+même façon. Toutes les dérivées étaient négatives : tous les paramètres
+augmentent un peu.</li>
+<li><strong>05:27</strong> Le réseau a-t-il progressé ? Refaisons une
+propagation avant, avec les nouveaux paramètres.</li>
+<li><strong>05:35</strong> La prévision passe de 1,55 à 1,6238 : elle se
+rapproche de la cible.</li>
+<li><strong>05:41</strong> Et la perte baisse, de 0,101 à 0,0708. Un pas
+: trente pour cent d’erreur en moins.</li>
+<li><strong>05:49</strong> Et si l’on recommence ? Laissons l’ordinateur
+répéter ce cycle trente fois, et traçons la perte à chaque
+itération.</li>
+<li><strong>06:00</strong> La perte s’effondre. Après dix itérations,
+elle vaut 0,0018 ;</li>
+<li><strong>06:05</strong> après vingt, deux cent-millièmes. Le réseau a
+appris à prévoir 2 pour l’entrée 1, 2.</li>
+<li><strong>06:14</strong> Restons prudents : il n’y a ici qu’une
+observation. Le réseau la reproduit ;</li>
+<li><strong>06:20</strong> cela ne dit rien de sa capacité à prévoir
+d’autres cas. Ce sera l’objet des épisodes 20 et 21.</li>
+<li><strong>06:30</strong> Jusqu’ici, nos pertes avaient la forme d’une
+cuvette : un seul creux.</li>
+<li><strong>06:36</strong> La perte d’un réseau n’a pas cette forme
+simple. Illustrons-le sur une courbe à deux creux.</li>
+<li><strong>06:45</strong> À gauche, le creux le plus profond : le
+minimum global. À droite, un creux moins profond : un minimum
+local.</li>
+<li><strong>06:55</strong> Lançons une descente depuis w égale moins
+0,3, avec êta égale 0,1.</li>
+<li><strong>07:01</strong> La pente y est positive : la bille part à
+gauche, et s’arrête au fond du grand creux.</li>
+<li><strong>07:09</strong> Recommençons depuis w égale 0,4, à peine plus
+à droite. La pente y est négative :</li>
+<li><strong>07:16</strong> la bille part de l’autre côté, et s’arrête
+dans le petit creux. Elle n’en sortira plus : au fond, la dérivée est
+nulle.</li>
+<li><strong>07:27</strong> La descente de gradient ne voit que la pente
+sous ses pieds. Elle trouve un minimum, pas forcément le meilleur.</li>
+<li><strong>07:37</strong> Le point de départ compte : c’est pourquoi
+l’initialisation des poids aura son épisode, le dix-neuvième.</li>
+<li><strong>07:48</strong> Assemblons tout ce que nous savons.
+L’apprentissage d’un réseau est une boucle de quatre étapes.</li>
+<li><strong>07:57</strong> La propagation avant calcule les prévisions :
+épisodes 11 et 12.</li>
+<li><strong>08:04</strong> Le coût mesure l’erreur : épisode 13.</li>
+<li><strong>08:08</strong> La rétropropagation calcule le gradient :
+épisodes 15 et 16.</li>
+<li><strong>08:14</strong> La mise à jour corrige les paramètres. Et
+l’on recommence.</li>
+<li><strong>08:19</strong> En pseudo-code : cinq lignes. Chaque tour de
+boucle s’appelle une itération.</li>
+<li><strong>08:30</strong> Dans cette version, chaque pas utilise toutes
+les observations pour calculer le gradient :</li>
+<li><strong>08:37</strong> c’est la descente par lot complet. Sûre, mais
+coûteuse quand les données sont nombreuses.</li>
+<li><strong>08:46</strong> Car le coût d’un pas est proportionnel au
+nombre d’observations, fois le nombre de poids. D’où des variantes plus
+économes, et plus rapides.</li>
+<li><strong>09:00</strong> Résumons.</li>
+<li><strong>09:04</strong> Une seule règle : chaque paramètre est
+déplacé à l’opposé de sa dérivée, d’une longueur réglée par le taux
+d’apprentissage.</li>
+<li><strong>09:15</strong> Un taux trop petit ralentit tout ; un taux
+trop grand fait osciller, puis diverger.</li>
+<li><strong>09:23</strong> Les pas raccourcissent d’eux-mêmes près d’un
+minimum, où le gradient s’annule.</li>
+<li><strong>09:31</strong> Et l’on atteint un minimum, qui dépend du
+point de départ.</li>
+<li><strong>09:37</strong> Le tout dans une boucle : avant, coût,
+rétropropagation, mise à jour.</li>
+<li><strong>09:44</strong> Cette descente simple a deux défauts : elle
+coûte cher sur de grands échantillons, et elle peine dans les vallées
+étroites.</li>
+<li><strong>09:55</strong> Les optimiseurs modernes corrigent l’un et
+l’autre.</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3
+id="descente-de-gradient-gradient-descent-corriger-les-paramètres-pas-à-pas">Descente
+de gradient (gradient descent) : corriger les paramètres, pas à pas</h3>
+<p><strong>Durée</strong> : environ 10 min · <strong>Prérequis</strong>
+: épisodes 14, 15, 16 · <strong>Suite</strong> : épisode 18
+(optimiseurs)</p>
+<h4 id="objectifs">1. Objectifs</h4>
+<ol type="1">
+<li>Écrire et appliquer la règle de mise à jour.</li>
+<li>Comprendre le rôle du taux d’apprentissage
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>.</li>
+<li>Suivre la descente sur le réseau de référence et voir ses
+limites.</li>
+</ol>
+<h4 id="plan-du-film">2. Plan du film</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scène</th>
+<th>Contenu</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>Du gradient à la correction ; objectifs</td>
+<td>introduction</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>←</mo><mi>w</mi><mo>−</mo><mi>η</mi><mi>L</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w\leftarrow w-\eta L&#39;(w)</annotation></semantics></math>
+sur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L=(w-2)^2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}25</annotation></semantics></math></td>
+<td>démonstration + calcul</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>Facteur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>η</mi></mrow><annotation encoding="application/x-tex">1-2\eta</annotation></semantics></math>
+: lent, rapide, oscillant, divergent</td>
+<td>démonstration + simulation</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>Un pas sur le réseau de référence
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>02</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}02</annotation></semantics></math>)
+; courbe de la perte</td>
+<td>calcul + simulation</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>Paysage à deux minima : le point de départ compte</td>
+<td>illustration</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>La boucle d’apprentissage ; lot complet</td>
+<td>concept</td>
+</tr>
+<tr class="odd">
+<td>S7</td>
+<td>Synthèse, annonce de l’épisode 18</td>
+<td>synthèse</td>
+</tr>
+</tbody>
+</table>
+<h4 id="règle">3. Règle</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>←</mo><mi>θ</mi><mo>−</mo><mi>η</mi><mspace width="0.167em"></mspace><mi>∇</mi><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>η</mi><mo>&gt;</mo><mn>0</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">: taux d’apprentissage (learning rate).</mtext></mrow><annotation encoding="application/x-tex">\theta\leftarrow\theta-\eta\,\nabla J(\theta),\qquad \eta&gt;0\ \text{: taux d&#39;apprentissage (learning rate).}</annotation></semantics></math></p>
+<h4 id="exemples-numériques-vérifiés-par-calculsverification_ep17.py">4.
+Exemples numériques (vérifiés par
+<code>calculs/verification_ep17.py</code>)</h4>
+<p><strong>Parabole
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L(w)=(w-2)^2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}25</annotation></semantics></math>,
+départ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">3{,}5</annotation></semantics></math>.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></td>
+<td>3,5</td>
+<td>2,75</td>
+<td>2,375</td>
+<td>2,1875</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L&#39;(w)</annotation></semantics></math></td>
+<td>3</td>
+<td>1,5</td>
+<td>0,75</td>
+<td>0,375</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L(w)</annotation></semantics></math></td>
+<td>2,25</td>
+<td>0,563</td>
+<td>0,141</td>
+<td>0,035</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Démonstration.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><mn>2</mn><mo>=</mo><msub><mi>w</mi><mi>t</mi></msub><mo>−</mo><mn>2</mn><mi>η</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w_{t+1}-2=w_t-2\eta(w_t-2)-2=(1-2\eta)(w_t-2)</annotation></semantics></math>
+: convergence si et seulement si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>η</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|1-2\eta|&lt;1</annotation></semantics></math>,
+soit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>η</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\eta&lt;1</annotation></semantics></math>
+(pour cette perte).</p>
+<table>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>η</mi></mrow><annotation encoding="application/x-tex">1-2\eta</annotation></semantics></math></th>
+<th>Suite depuis 3,5</th>
+<th>Comportement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0,05</td>
+<td>0,9</td>
+<td>3,35 ; 3,215 ; 3,0935</td>
+<td>lent</td>
+</tr>
+<tr class="even">
+<td>0,25</td>
+<td>0,5</td>
+<td>2,75 ; 2,375 ; 2,1875</td>
+<td>rapide</td>
+</tr>
+<tr class="odd">
+<td>0,9</td>
+<td>−0,8</td>
+<td>0,8 ; 2,96 ; 1,232</td>
+<td>oscille, puis converge</td>
+</tr>
+<tr class="even">
+<td>1,1</td>
+<td>−1,2</td>
+<td>0,2 ; 4,16 ; −0,592</td>
+<td>diverge</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Réseau de référence, un pas avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>02</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}02</annotation></semantics></math></strong>
+(gradients de l’épisode 15) :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn><mo>,</mo><mn>2045</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn><mo>,</mo><mn>409</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn><mo>,</mo><mn>7054</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn><mo>,</mo><mn>3108</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W^{(1)}=\begin{pmatrix}0{,}2045&amp;0{,}409\\0{,}7054&amp;0{,}3108\end{pmatrix}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1045</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>2054</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b^{(1)}=(0{,}1045;\,0{,}2054)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>5099</mn><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mn>0</mn><mo>,</mo><mn>6135</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W^{(2)}=(0{,}5099\ \ 0{,}6135)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mn>0</mn><mo>,</mo><mn>109</mn></mrow><annotation encoding="application/x-tex">b^{(2)}=0{,}109</annotation></semantics></math>.
+Nouvelle propagation avant :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>127</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>1</mn><mo>,</mo><mn>5324</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z=(1{,}127;\,1{,}5324)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>1</mn><mo>,</mo><mn>6238</mn></mrow><annotation encoding="application/x-tex">\hat y=1{,}6238</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>0708</mn></mrow><annotation encoding="application/x-tex">L=0{,}0708</annotation></semantics></math>
+(contre
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>10125</mn></mrow><annotation encoding="application/x-tex">0{,}10125</annotation></semantics></math>).
+Suite (simulation) :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≈</mo><mn>0</mn><mo>,</mo><mn>0018</mn></mrow><annotation encoding="application/x-tex">L\approx0{,}0018</annotation></semantics></math>
+à l’itération 10,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>0</mn><mo>,</mo><mn>00002</mn></mrow><annotation encoding="application/x-tex">\approx0{,}00002</annotation></semantics></math>
+à l’itération 20.</p>
+<p><strong>Paysage à deux minima</strong> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><msup><mi>w</mi><mn>4</mn></msup><mo>−</mo><msup><mi>w</mi><mn>2</mn></msup><mo>+</mo><mn>0</mn><mo>,</mo><mn>3</mn><mi>w</mi></mrow><annotation encoding="application/x-tex">L(w)=\tfrac14w^4-w^2+0{,}3w</annotation></semantics></math>
+; minimum global en
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≈</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">w\approx-1{,}48</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≈</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>43</mn></mrow><annotation encoding="application/x-tex">L\approx-1{,}43</annotation></semantics></math>),
+minimum local en
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≈</mo><mn>1</mn><mo>,</mo><mn>33</mn></mrow><annotation encoding="application/x-tex">w\approx1{,}33</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≈</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>59</mn></mrow><annotation encoding="application/x-tex">L\approx-0{,}59</annotation></semantics></math>)
+; avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}1</annotation></semantics></math>,
+le départ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">-0{,}3</annotation></semantics></math>
+mène au premier, le départ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">0{,}4</annotation></semantics></math>
+au second.</p>
+<h4 id="statut-des-contenus">5. Statut des contenus</h4>
+<ul>
+<li><strong>Démonstration</strong> : facteur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>η</mi></mrow><annotation encoding="application/x-tex">1-2\eta</annotation></semantics></math>
+et condition de convergence, pour la parabole de l’exemple.</li>
+<li><strong>Simulations</strong> : les trajectoires pour les quatre
+valeurs de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>
+; la courbe de perte du réseau (30 itérations) ; les deux descentes dans
+le paysage à deux creux.</li>
+<li><strong>Illustration conceptuelle</strong> : le paysage à deux
+minima est une fonction d’une variable choisie pour l’exemple ; ce n’est
+pas la perte d’un réseau. Le film n’affirme rien sur la fréquence ou la
+gravité des minima locaux dans les grands réseaux.</li>
+<li><strong>Mise en garde</strong> : l’apprentissage du réseau porte sur
+<strong>une seule observation</strong> ; la perte tend vers 0 parce que
+le réseau reproduit ce point, ce qui ne dit rien de la généralisation
+(épisodes 20 et 21).</li>
+<li><strong>Énoncé qualitatif</strong> : « le seuil dépend de la
+courbure de la perte » (pour une perte quadratique de courbure
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>,
+la condition est
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>η</mi><mo>&lt;</mo><mn>2</mn><mi>/</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">0&lt;\eta&lt;2/c</annotation></semantics></math>
+; ici
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">c=2</annotation></semantics></math>).</li>
+</ul>
+<h4 id="questions-de-contrôle">6. Questions de contrôle</h4>
+<ol type="1">
+<li>Faire deux pas de descente sur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L(w)=(w-2)^2</annotation></semantics></math>
+depuis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w=0</annotation></semantics></math>
+avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}25</annotation></semantics></math>.
+(Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">1{,}5</annotation></semantics></math>)</li>
+<li>Que se passe-t-il pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}5</annotation></semantics></math>
+? Pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta=1</annotation></semantics></math>
+? (Rép. : minimum atteint en un pas ; oscillation perpétuelle entre deux
+points)</li>
+<li>Calculer la nouvelle valeur de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>w</mi><mn>1</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">w^{(2)}_1</annotation></semantics></math>
+après un pas avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>02</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}02</annotation></semantics></math>.
+(Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>5</mn><mo>−</mo><mn>0</mn><mo>,</mo><mn>02</mn><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>495</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>5099</mn></mrow><annotation encoding="application/x-tex">0{,}5-0{,}02\times(-0{,}495)=0{,}5099</annotation></semantics></math>)</li>
+<li>Pourquoi les pas raccourcissent-ils près d’un minimum, même à
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>
+constant ?</li>
+<li>Pourquoi la descente par lot complet devient-elle coûteuse sur de
+grands échantillons ?</li>
+</ol>
+<h4 id="bibliographie">7. Bibliographie</h4>
+<ul>
+<li>Goodfellow, I., Bengio, Y., Courville, A. (2016). <em>Deep
+Learning</em>. MIT Press, §4.3 et chap. 8.</li>
+<li>Bishop, C. M. (2006). <em>Pattern Recognition and Machine
+Learning</em>. Springer, §5.2.</li>
+</ul>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

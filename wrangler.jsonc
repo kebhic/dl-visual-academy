@@ -1,0 +1,12 @@
+{
+  // Site statique « Deep Learning Visual Academy » sur Cloudflare Workers (sans script serveur).
+  // Adresse : https://dl.kebhic.workers.dev
+  "name": "dl",
+  "account_id": "094986ded2651147b956d9376fe0b1ce",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

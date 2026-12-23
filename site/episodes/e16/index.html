@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 16 — Calcul matriciel de la rétropropagation : les quatre équations, et leurs dimensions · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-C">Partie C</a> › Épisode 16</nav>
+<article class="fiche partie-z">
+<p class="surtitre">Épisode 16 · Partie C · 10 min 17 s</p>
+<h1>Calcul matriciel de la rétropropagation : les quatre équations, et leurs dimensions</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e16/affiche.jpg" data-hls="../../media/e16/index.m3u8" aria-label="Calcul matriciel de la rétropropagation : les quatre équations, et leurs dimensions">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e16/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e15/">← Épisode 15 · Rétropropagation (backpropagation) : la règle de chaîne, de la sortie vers l&#x27;entrée</a>
+<a class="suiv" href="../e17/">Épisode 17 · Descente de gradient (gradient descent) : corriger les paramètres, pas à pas →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> À l’épisode précédent, nous avons obtenu neuf
+dérivées, une par une, en suivant chaque connexion du réseau.</li>
+<li><strong>00:17</strong> Rangées ainsi, elles ont la forme des
+matrices de poids. Ce n’est pas un hasard : derrière ces calculs se
+cachent des produits matriciels.</li>
+<li><strong>00:30</strong> L’intérêt : la méthode tient alors en quatre
+lignes, pour n’importe quel réseau, et l’ordinateur la calcule très
+vite.</li>
+<li><strong>00:42</strong> Premier objectif : écrire la rétropropagation
+sous forme matricielle.</li>
+<li><strong>00:49</strong> Deuxième objectif : contrôler chaque équation
+par ses dimensions.</li>
+<li><strong>00:56</strong> Troisième objectif : passer d’une observation
+à un lot, puis au code.</li>
+<li><strong>01:03</strong> Ouvrons nos quatre espaces. Voici le réseau
+de l’épisode 15, avec ses activations et ses signaux d’erreur.</li>
+<li><strong>01:13</strong> Rappelons la règle : le gradient d’un poids,
+c’est le signal d’erreur à l’arrivée, fois l’activation au départ.</li>
+<li><strong>01:23</strong> Écrivons les quatre gradients de la première
+couche à leur place dans la matrice.</li>
+<li><strong>01:31</strong> Regardez la structure. Chaque ligne porte le
+même delta ; chaque colonne porte le même x.</li>
+<li><strong>01:39</strong> C’est exactement le produit d’une colonne par
+une ligne : le vecteur delta, fois le vecteur x transposé.</li>
+<li><strong>01:49</strong> Avec les nombres : la colonne moins 0,225,
+moins 0,27 ; fois la ligne 1, 2.</li>
+<li><strong>01:55</strong> Chaque coefficient est le produit d’un
+élément de la colonne par un élément de la ligne.</li>
+<li><strong>02:04</strong> Contrôle des dimensions : 2 fois 1, par 1
+fois 2. Le résultat est 2 fois 2 :</li>
+<li><strong>02:10</strong> la forme de W 1. Le gradient a toujours la
+forme du paramètre qu’il corrige.</li>
+<li><strong>02:18</strong> Même structure pour la couche de sortie : le
+signal d’erreur, moins 0,45, fois la ligne des activations cachées, 1,1
+et 1,5.</li>
+<li><strong>02:29</strong> Une seule équation pour toutes les couches
+:</li>
+<li><strong>02:33</strong> le gradient des poids est le signal d’erreur
+de la couche, fois la transposée des activations qui y entrent.</li>
+<li><strong>02:43</strong> Et le gradient des biais est le signal
+d’erreur lui-même.</li>
+<li><strong>02:49</strong> Reste la remontée du signal d’erreur. À
+l’épisode 15, chaque delta caché valait : poids, fois delta de sortie,
+fois pente de l’activation.</li>
+<li><strong>03:02</strong> Les poids 0,5 et 0,6 sont ceux de la matrice
+W 2, qui est une ligne : 1 fois 2. À l’aller, elle transformait deux
+activations en une sortie.</li>
+<li><strong>03:15</strong> Au retour, il faut faire l’inverse :
+distribuer une erreur vers deux neurones. On transpose : la ligne
+devient une colonne, 2 fois 1.</li>
+<li><strong>03:27</strong> Retenons cette image : W fait avancer les
+activations ; W transposée fait reculer les signaux d’erreur, par les
+mêmes connexions.</li>
+<li><strong>03:39</strong> Calculons. W 2 transposée, fois delta 2 : la
+colonne 0,5 ; 0,6, multipliée par moins 0,45. On obtient moins 0,225 et
+moins 0,27.</li>
+<li><strong>03:51</strong> Reste la pente de l’activation, neurone par
+neurone. Ce n’est pas un produit matriciel :</li>
+<li><strong>03:59</strong> on multiplie terme à terme. Ce produit
+s’appelle le produit de Hadamard, et se note par un point cerclé.</li>
+<li><strong>04:09</strong> Ici, les deux pré-activations sont positives
+: la pente de ReLU vaut 1 pour les deux. Le signal n’est pas
+modifié.</li>
+<li><strong>04:20</strong> En une ligne : le signal d’erreur d’une
+couche, c’est la transposée des poids suivants, fois le signal suivant
+;</li>
+<li><strong>04:29</strong> le tout multiplié, terme à terme, par la
+dérivée de l’activation.</li>
+<li><strong>04:37</strong> Rassemblons. La rétropropagation, pour un
+réseau de L couches, tient en quatre équations.</li>
+<li><strong>04:45</strong> La première donne le signal d’erreur de la
+sortie. Avec notre perte et une sortie sans activation : y chapeau moins
+y.</li>
+<li><strong>04:56</strong> La deuxième le fait remonter d’une
+couche.</li>
+<li><strong>05:01</strong> La troisième en tire le gradient des
+poids.</li>
+<li><strong>05:05</strong> La quatrième, celui des biais.</li>
+<li><strong>05:09</strong> Dessinons le trajet complet. À l’aller, de
+gauche à droite : l’entrée, les couches, la perte.</li>
+<li><strong>05:18</strong> Au retour, de droite à gauche : le signal
+d’erreur de sortie ;</li>
+<li><strong>05:24</strong> puis celui de la couche cachée ; et, à chaque
+couche, les gradients des poids et des biais.</li>
+<li><strong>05:32</strong> Et comme toujours, contrôlons les dimensions.
+Le signal d’erreur a la forme de z : une valeur par neurone de la
+couche.</li>
+<li><strong>05:43</strong> La transposée a n l lignes et n l plus 1
+colonnes : son produit par le signal suivant redonne bien n l
+valeurs.</li>
+<li><strong>05:54</strong> Et le produit colonne par ligne donne une
+matrice n l fois n l moins 1 :</li>
+<li><strong>06:00</strong> exactement la forme de W l. Si les dimensions
+ne s’emboîtent pas, c’est qu’il y a une erreur.</li>
+<li><strong>06:10</strong> Dans notre exemple, le produit de Hadamard ne
+changeait rien.</li>
+<li><strong>06:15</strong> Pour voir son rôle, modifions un seul
+paramètre : le biais du second neurone caché passe de 0,2 à moins
+1,6.</li>
+<li><strong>06:26</strong> Refaisons l’aller. z 2 vaut 0,7, plus 0,6,
+moins 1,6 : moins 0,3. Négatif : ReLU l’éteint, a 2 vaut zéro.</li>
+<li><strong>06:36</strong> La sortie devient 0,55, plus 0, plus 0,1 :
+0,65. Et le signal d’erreur de sortie : 0,65 moins 2, soit moins
+1,35.</li>
+<li><strong>06:46</strong> Remontons. W 2 transposée, fois moins 1,35 :
+moins 0,675 et moins 0,81.</li>
+<li><strong>06:52</strong> Puis le produit de Hadamard, avec les pentes
+de ReLU : 1 pour le premier neurone, 0 pour le second.</li>
+<li><strong>07:02</strong> Le signal d’erreur du neurone éteint est
+annulé. Et comme le gradient est le produit de ce signal par les
+entrées, toute sa ligne est nulle.</li>
+<li><strong>07:15</strong> Pour cette observation, ce neurone ne reçoit
+aucune correction : ses poids ne bougeront pas.</li>
+<li><strong>07:23</strong> S’il est éteint pour toutes les observations,
+il ne bougera plus jamais : c’est le neurone mort de l’épisode 9.</li>
+<li><strong>07:34</strong> Dernière étape : le lot. En pratique, on
+corrige le réseau après un lot de n observations, rangées en
+colonnes.</li>
+<li><strong>07:45</strong> Le coût est la moyenne des pertes. Et la
+dérivée d’une moyenne est la moyenne des dérivées :</li>
+<li><strong>07:53</strong> le gradient du coût est donc la moyenne des
+gradients de chaque observation.</li>
+<li><strong>08:00</strong> Les équations gardent leur forme. Le signal
+d’erreur devient une matrice : une colonne par observation.</li>
+<li><strong>08:09</strong> Et le produit par la transposée des
+activations fait la somme sur les observations ; il reste à diviser par
+n.</li>
+<li><strong>08:20</strong> Remarquez la dimension du résultat : n a
+disparu. Qu’il y ait une observation ou mille, le gradient garde la
+forme de la matrice des poids.</li>
+<li><strong>08:32</strong> Voici le tout en code, pour notre réseau à
+deux couches. En Python, avec NumPy : six lignes.</li>
+<li><strong>08:41</strong> Le signal d’erreur de sortie.</li>
+<li><strong>08:45</strong> Les gradients de la couche 2.</li>
+<li><strong>08:49</strong> La remontée : transposée, puis produit terme
+à terme avec la pente de ReLU.</li>
+<li><strong>08:56</strong> Et les gradients de la couche 1.</li>
+<li><strong>09:00</strong> Et en R : les mêmes six lignes, avec t pour
+la transposée, et rowMeans pour la moyenne par ligne.</li>
+<li><strong>09:09</strong> Exécuté sur notre exemple, avec une seule
+observation, le code Python redonne exactement les neuf dérivées de
+l’épisode 15.</li>
+<li><strong>09:22</strong> Résumons.</li>
+<li><strong>09:25</strong> Un : le signal d’erreur de la sortie.</li>
+<li><strong>09:29</strong> Deux : sa remontée, par la transposée des
+poids, puis le produit de Hadamard avec la pente de l’activation.</li>
+<li><strong>09:40</strong> Trois : le gradient des poids, produit d’une
+colonne par une ligne.</li>
+<li><strong>09:46</strong> Quatre : le gradient des biais.</li>
+<li><strong>09:50</strong> Pour un lot : on divise par n. Et chaque
+gradient a la forme du paramètre qu’il corrige.</li>
+<li><strong>09:59</strong> Nous savons désormais calculer le gradient de
+n’importe quel réseau.</li>
+<li><strong>10:05</strong> Il indique dans quel sens corriger chaque
+paramètre. Il reste à faire le pas.</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3
+id="calcul-matriciel-de-la-rétropropagation-les-quatre-équations-et-leurs-dimensions">Calcul
+matriciel de la rétropropagation : les quatre équations, et leurs
+dimensions</h3>
+<p><strong>Durée</strong> : environ 10 min · <strong>Prérequis</strong>
+: épisodes 04, 05, 11, 15 · <strong>Suite</strong> : épisode 17
+(descente de gradient)</p>
+<h4 id="objectifs">1. Objectifs</h4>
+<ol type="1">
+<li>Écrire la rétropropagation sous forme matricielle.</li>
+<li>Contrôler chaque équation par ses dimensions.</li>
+<li>Passer d’une observation à un lot, puis au code.</li>
+</ol>
+<h4 id="plan-du-film">2. Plan du film</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scène</th>
+<th>Contenu</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>Des neuf nombres aux matrices ; objectifs</td>
+<td>introduction</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mi>L</mi><mi>/</mi><mi>∂</mi><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><msup><mi>A</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\partial L/\partial W^{(l)}=\delta^{(l)}A^{(l-1)\top}</annotation></semantics></math>
+: produit colonne × ligne</td>
+<td>démonstration + calcul</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>W</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></mrow></msup><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊙</mo><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta^{(1)}=(W^{(2)\top}\delta^{(2)})\odot f&#39;(Z^{(1)})</annotation></semantics></math>
+: transposée, produit de Hadamard</td>
+<td>démonstration + calcul</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>Les quatre équations ; schéma aller / retour ; tableau des
+dimensions</td>
+<td>synthèse formelle</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>Un neurone éteint : ligne nulle dans le gradient</td>
+<td>calcul</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>Lot de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+observations ; code Python (NumPy) et R</td>
+<td>application</td>
+</tr>
+<tr class="odd">
+<td>S7</td>
+<td>Synthèse, annonce de l’épisode 17</td>
+<td>synthèse</td>
+</tr>
+</tbody>
+</table>
+<h4 id="les-quatre-équations-une-observation">3. Les quatre équations
+(une observation)</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow></mfrac><mo>⊙</mo><mi>f</mi><mi>′</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></mrow></msup><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>⊙</mo><mi>f</mi><mi>′</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow></mfrac><mo>=</mo><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><msup><mi>A</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow></mfrac><mo>=</mo><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\delta^{(L)}=\frac{\partial L}{\partial A^{(L)}}\odot f&#39;\big(Z^{(L)}\big),\qquad
+\delta^{(l)}=\big(W^{(l+1)\top}\delta^{(l+1)}\big)\odot f&#39;\big(Z^{(l)}\big),\qquad
+\frac{\partial L}{\partial W^{(l)}}=\delta^{(l)}A^{(l-1)\top},\qquad
+\frac{\partial L}{\partial b^{(l)}}=\delta^{(l)}.</annotation></semantics></math>
+Avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L=\tfrac12(\hat y-y)^2</annotation></semantics></math>
+et une sortie identité :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">\delta^{(L)}=\hat y-y</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⊙</mo><annotation encoding="application/x-tex">\odot</annotation></semantics></math>
+: produit terme à terme (Hadamard).</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Objet</th>
+<th>Dimensions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">\delta^{(l)}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>l</mi></msub><mo>×</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n_l\times1</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></mrow></msup><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">W^{(l+1)\top}\delta^{(l+1)}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mi>l</mi></msub><mo>×</mo><msub><mi>n</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>×</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><msub><mi>n</mi><mi>l</mi></msub><mo>×</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(n_l\times n_{l+1})(n_{l+1}\times1)\to n_l\times1</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><msup><mi>A</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\delta^{(l)}A^{(l-1)\top}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mi>l</mi></msub><mo>×</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>×</mo><msub><mi>n</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><msub><mi>n</mi><mi>l</mi></msub><mo>×</mo><msub><mi>n</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">(n_l\times1)(1\times n_{l-1})\to n_l\times n_{l-1}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lot de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+observations (colonnes)</strong>, coût
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>L</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">J=\frac1n\sum_iL_i</annotation></semantics></math>
+:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>J</mi></mrow><mrow><mi>∂</mi><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mspace width="0.167em"></mspace><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><msup><mi>A</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mrow><mi>∂</mi><mi>J</mi></mrow><mrow><mi>∂</mi><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mi>δ</mi><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\partial J}{\partial W^{(l)}}=\frac1n\,\Delta^{(l)}A^{(l-1)\top},\qquad \frac{\partial J}{\partial b^{(l)}}=\frac1n\sum_{i=1}^n\delta^{(l)}_i.</annotation></semantics></math></p>
+<h4 id="exemples-numériques-vérifiés-par-calculsverification_ep16.py">4.
+Exemples numériques (vérifiés par
+<code>calculs/verification_ep16.py</code>)</h4>
+<p><strong>Réseau de référence</strong> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>45</mn></mrow><annotation encoding="application/x-tex">\delta^{(2)}=-0{,}45</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></mrow></msup><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>225</mn><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>0</mn><mo>,</mo><mn>27</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W^{(2)\top}\delta^{(2)}=(-0{,}225;\,-0{,}27)</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>;</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f&#39;(Z^{(1)})=(1;1)</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="true"><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow></mfrac><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0</mn><mo>,</mo><mn>225</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0</mn><mo>,</mo><mn>27</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0</mn><mo>,</mo><mn>225</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0</mn><mo>,</mo><mn>45</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0</mn><mo>,</mo><mn>27</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0</mn><mo>,</mo><mn>54</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\dfrac{\partial L}{\partial W^{(1)}}=\begin{pmatrix}-0{,}225\\-0{,}27\end{pmatrix}\begin{pmatrix}1&amp;2\end{pmatrix}=\begin{pmatrix}-0{,}225&amp;-0{,}45\\-0{,}27&amp;-0{,}54\end{pmatrix}</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="true"><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow></mfrac><mo>=</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>45</mn><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mo>,</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn><mo>,</mo><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0</mn><mo>,</mo><mn>495</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0</mn><mo>,</mo><mn>675</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\dfrac{\partial L}{\partial W^{(2)}}=-0{,}45\begin{pmatrix}1{,}1&amp;1{,}5\end{pmatrix}=\begin{pmatrix}-0{,}495&amp;-0{,}675\end{pmatrix}</annotation></semantics></math>.</p>
+<p><strong>Neurone éteint</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>b</mi><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mo>=</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">b^{(1)}_2=-1{,}6</annotation></semantics></math>)
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">z_2=-0{,}3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_2=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>0</mn><mo>,</mo><mn>65</mn></mrow><annotation encoding="application/x-tex">\hat y=0{,}65</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>35</mn></mrow><annotation encoding="application/x-tex">\delta^{(2)}=-1{,}35</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></mrow></msup><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>675</mn><mo>;</mo><mspace width="0.167em"></mspace><mo>−</mo><mn>0</mn><mo>,</mo><mn>81</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W^{(2)\top}\delta^{(2)}=(-0{,}675;\,-0{,}81)</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>;</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f&#39;(Z^{(1)})=(1;0)</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>0</mn><mo>,</mo><mn>675</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta^{(1)}=(-0{,}675;\,0)</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="true"><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow></mfrac><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0</mn><mo>,</mo><mn>675</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn><mo>,</mo><mn>35</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\dfrac{\partial L}{\partial W^{(1)}}=\begin{pmatrix}-0{,}675&amp;-1{,}35\\0&amp;0\end{pmatrix}</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="true"><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow></mfrac><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn><mo>,</mo><mn>485</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\dfrac{\partial L}{\partial W^{(2)}}=\begin{pmatrix}-1{,}485&amp;0\end{pmatrix}</annotation></semantics></math>.</p>
+<h4 id="code">5. Code</h4>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> retro(X, Y, W1, b1, W2, b2):           <span class="co"># observations en colonnes</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> X.shape[<span class="dv">1</span>]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    Z1 <span class="op">=</span> W1 <span class="op">@</span> X <span class="op">+</span> b1<span class="op">;</span> A1 <span class="op">=</span> np.maximum(<span class="dv">0</span>, Z1)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    A2 <span class="op">=</span> W2 <span class="op">@</span> A1 <span class="op">+</span> b2</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    dZ2 <span class="op">=</span> A2 <span class="op">-</span> Y</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    dW2 <span class="op">=</span> dZ2 <span class="op">@</span> A1.T <span class="op">/</span> n</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    db2 <span class="op">=</span> dZ2.mean(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    dZ1 <span class="op">=</span> (W2.T <span class="op">@</span> dZ2) <span class="op">*</span> (Z1 <span class="op">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    dW1 <span class="op">=</span> dZ1 <span class="op">@</span> X.T <span class="op">/</span> n</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    db1 <span class="op">=</span> dZ1.mean(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> dW1, db1, dW2, db2</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>retro <span class="ot">&lt;-</span> <span class="cf">function</span>(X, Y, W1, b1, W2, b2) {  <span class="co"># observations en colonnes ; b1, b2 : vecteurs</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  n  <span class="ot">&lt;-</span> <span class="fu">ncol</span>(X)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  Z1 <span class="ot">&lt;-</span> W1 <span class="sc">%*%</span> X <span class="sc">+</span> b1;  A1 <span class="ot">&lt;-</span> <span class="fu">pmax</span>(Z1, <span class="dv">0</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  A2 <span class="ot">&lt;-</span> W2 <span class="sc">%*%</span> A1 <span class="sc">+</span> b2</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  dZ2 <span class="ot">&lt;-</span> A2 <span class="sc">-</span> Y</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  dW2 <span class="ot">&lt;-</span> dZ2 <span class="sc">%*%</span> <span class="fu">t</span>(A1) <span class="sc">/</span> n</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  db2 <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(dZ2)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  dZ1 <span class="ot">&lt;-</span> (<span class="fu">t</span>(W2) <span class="sc">%*%</span> dZ2) <span class="sc">*</span> (Z1 <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  dW1 <span class="ot">&lt;-</span> dZ1 <span class="sc">%*%</span> <span class="fu">t</span>(X) <span class="sc">/</span> n</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  db1 <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(dZ1)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">dW1 =</span> dW1, <span class="at">db1 =</span> db1, <span class="at">dW2 =</span> dW2, <span class="at">db2 =</span> db2)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>Statut du code</strong> : la version Python a été exécutée
+(une observation : on retrouve l’épisode 15 ; lot de 5 observations
+aléatoires : égalité avec la moyenne des gradients individuels et avec
+les différences finies). La version R n’a <strong>pas</strong> été
+exécutée ici (R absent) : à tester sous RStudio ; <code>b1</code> et
+<code>b2</code> doivent être des vecteurs pour que l’addition se fasse
+colonne par colonne.</p>
+<h4 id="statut-des-contenus">6. Statut des contenus</h4>
+<ul>
+<li><strong>Démonstration</strong> : passage des formules scalaires de
+l’épisode 15 à l’écriture matricielle, sur le réseau de référence ; la
+forme générale est énoncée.</li>
+<li><strong>Propriété utilisée</strong> : la dérivée d’une moyenne est
+la moyenne des dérivées (linéarité).</li>
+<li><strong>Précision</strong> : <code>(Z1 &gt; 0)</code> code la pente
+de ReLU, avec la convention
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f&#39;(0)=0</annotation></semantics></math>.</li>
+</ul>
+<h4 id="questions-de-contrôle">7. Questions de contrôle</h4>
+<ol type="1">
+<li>Dimensions de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">\delta^{(2)}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></mrow></msup><annotation encoding="application/x-tex">W^{(3)\top}</annotation></semantics></math>
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mi>L</mi><mi>/</mi><mi>∂</mi><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\partial L/\partial W^{(2)}</annotation></semantics></math>
+pour l’architecture
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,3,2,1)</annotation></semantics></math>.
+(Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2\times1</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2\times1</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2\times3</annotation></semantics></math>)</li>
+<li>Pourquoi utilise-t-on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mi>⊤</mi></msup><annotation encoding="application/x-tex">W^{\top}</annotation></semantics></math>
+au retour ?</li>
+<li>Pourquoi le produit avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f&#39;(Z)</annotation></semantics></math>
+est-il terme à terme et non matriciel ?</li>
+<li>Dans l’exemple du neurone éteint, pourquoi le second coefficient de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mi>L</mi><mi>/</mi><mi>∂</mi><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\partial L/\partial W^{(2)}</annotation></semantics></math>
+est-il nul ?</li>
+<li>Pour un lot de 32 observations, quelle est la dimension de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">\Delta^{(1)}</annotation></semantics></math>
+dans le réseau
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,2,1)</annotation></semantics></math>
+? Et celle de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mi>J</mi><mi>/</mi><mi>∂</mi><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\partial J/\partial W^{(1)}</annotation></semantics></math>
+? (Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">2\times32</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>)</li>
+</ol>
+<h4 id="bibliographie">8. Bibliographie</h4>
+<ul>
+<li>Goodfellow, I., Bengio, Y., Courville, A. (2016). <em>Deep
+Learning</em>. MIT Press, §6.5.</li>
+<li>Bishop, C. M. (2006). <em>Pattern Recognition and Machine
+Learning</em>. Springer, §5.3.</li>
+<li>Rumelhart, D. E., Hinton, G. E., Williams, R. J. (1986). Learning
+representations by back-propagating errors. <em>Nature</em>, 323,
+533–536.</li>
+</ul>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 6 — Initialisation et entraînement · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#cours">Module 1 · Cours MLP</a> › Séance 6</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 1 · Séance 6 sur 8 · 26 min 39 s</p>
+<h1>Initialisation et entraînement</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/s06/affiche.jpg" data-hls="../../media/s06/index.m3u8" aria-label="Initialisation et entraînement">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/s06/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/seance06_cours.pdf' download>Chapitre de cours</a> <span>seance06_cours.pdf · 422 Ko</span></li>
+<li><a href='docs/MLP_V2_S06_documents.zip' download>Archive des sources (zip)</a> <span>MLP_V2_S06_documents.zip · 1,3 Mo</span></li>
+</ul></section>
+<section class='bloc'><h2>Pour revoir une étape</h2><p class='chapo'>Les épisodes de la série dont cette séance reprend des scènes.</p><ul class='documents'>
+<li><a href='../../episodes/e19/index.html'>Épisode 19 · Initialisation des poids : Xavier (Glorot) et He</a> <span>10 min 08 s</span></li>
+<li><a href='../../episodes/e20/index.html'>Épisode 20 · L&#x27;entraînement : epochs, batches, learning rate</a> <span>10 min 13 s</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Faisons le point. À la séance 5, nous avons
+appris à descendre : chaque paramètre recule de êta fois sa
+dérivée.</li>
+<li><strong>00:17</strong> Mais toute descente part d’un point : les
+valeurs initiales des poids. Et nous avons vu que le point de départ
+décide du minimum atteint.</li>
+<li><strong>00:30</strong> Deux questions restent donc ouvertes. D’où
+partir ? Et comment conduire l’entraînement :</li>
+<li><strong>00:38</strong> combien d’époques, quels lots, quel taux
+d’apprentissage ?</li>
+<li><strong>00:45</strong> À la fin de cette séance, vous saurez : un,
+expliquer pourquoi des poids tous égaux ne peuvent pas convenir.</li>
+<li><strong>00:55</strong> Deux : établir les deux règles
+d’initialisation les plus utilisées, celle de Xavier Glorot et celle de
+Kaiming He.</li>
+<li><strong>01:06</strong> Trois : écrire la boucle d’entraînement par
+mini-lots.</li>
+<li><strong>01:12</strong> Quatre : lire une courbe d’apprentissage, et
+régler la taille du lot et le taux d’apprentissage.</li>
+<li><strong>01:21</strong> La séance se déroule en cinq temps.</li>
+<li><strong>01:25</strong> D’abord la symétrie : ce qui arrive quand
+tous les poids sont égaux.</li>
+<li><strong>01:32</strong> Puis l’amplitude des poids aléatoires, avec
+deux règles démontrées : Xavier et He.</li>
+<li><strong>01:40</strong> Ensuite un geste préalable, souvent oublié :
+mettre les entrées à la même échelle.</li>
+<li><strong>01:48</strong> Puis la boucle d’entraînement, sur un exemple
+complet, et son outil de suivi : la courbe d’apprentissage.</li>
+<li><strong>01:58</strong> Enfin les deux réglages principaux : la
+taille du lot et le taux d’apprentissage.</li>
+<li><strong>02:07</strong> Commençons par une expérience. Un petit
+réseau : deux entrées, deux neurones cachés ReLU, une sortie.</li>
+<li><strong>02:15</strong> Donnons la même valeur à tous les poids :
+0,5. Les biais sont nuls.</li>
+<li><strong>02:22</strong> Présentons-lui x égale 1, 2, de cible y égale
+2. Le premier neurone caché calcule 0,5 fois 1, plus 0,5 fois 2 :
+1,5.</li>
+<li><strong>02:33</strong> Le second fait exactement le même calcul :
+1,5. Et la sortie vaut 1,5.</li>
+<li><strong>02:40</strong> Rétropropageons. Le signal d’erreur de sortie
+vaut moins 0,5. Il revient par deux poids égaux : chaque neurone caché
+reçoit moins 0,25.</li>
+<li><strong>02:52</strong> Le gradient des poids de la première couche a
+donc deux lignes identiques.</li>
+<li><strong>03:00</strong> Faisons un pas de descente, avec êta égale
+0,1. Les deux neurones reçoivent la même correction.</li>
+<li><strong>03:08</strong> Ils étaient identiques : ils le restent, pas
+après pas.</li>
+<li><strong>03:13</strong> C’est le problème de la symétrie : deux
+neurones cachés, mais un seul utile.</li>
+<li><strong>03:20</strong> Avec des poids tous nuls, c’est pire : ici,
+tous les gradients des poids seraient nuls.</li>
+<li><strong>03:28</strong> Le remède : briser la symétrie, en tirant les
+poids au hasard. Reste une question : avec quelle amplitude ?</li>
+<li><strong>03:40</strong> Faisons une expérience. Un réseau profond :
+dix couches de cent neurones, activation tangente hyperbolique.</li>
+<li><strong>03:49</strong> Les poids suivent une loi normale, de moyenne
+nulle et d’écart-type sigma.</li>
+<li><strong>03:56</strong> Nous lui présentons mille observations
+aléatoires.</li>
+<li><strong>04:01</strong> À chaque couche, mesurons la taille des
+activations : la racine de la moyenne de leurs carrés.</li>
+<li><strong>04:13</strong> Premier essai : de petits poids, sigma égale
+0,01.</li>
+<li><strong>04:18</strong> La taille vaut 0,099 à la première couche,
+puis elle est divisée par dix à chaque couche. Le signal s’éteint.</li>
+<li><strong>04:28</strong> Second essai : de grands poids, sigma égale
+1. La taille reste collée à 0,96, tout près de la borne de la tangente
+hyperbolique.</li>
+<li><strong>04:40</strong> À la dixième couche, 88 pour cent des
+activations dépassent 0,9 en valeur absolue.</li>
+<li><strong>04:47</strong> Les neurones sont saturés : la dérivée y est
+presque nulle, les gradients ne passent plus.</li>
+<li><strong>04:56</strong> Trop petits, le signal s’éteint. Trop grands,
+les neurones saturent. Cherchons la bonne amplitude par le calcul.</li>
+<li><strong>05:07</strong> Regardons un seul neurone, avant l’activation
+: la somme pondérée de ses n entrées. Laissons le biais à zéro.</li>
+<li><strong>05:18</strong> Les poids sont indépendants, de moyenne
+nulle, de variance sigma carré. Ils ne dépendent pas des entrées.</li>
+<li><strong>05:27</strong> Prenons un seul terme. Sa moyenne est nulle ;
+sa variance est donc la moyenne de son carré.</li>
+<li><strong>05:35</strong> Par indépendance : sigma carré, fois la
+moyenne de x carré.</li>
+<li><strong>05:41</strong> Les n termes sont indépendants : leurs
+variances s’ajoutent. La variance de z vaut n, fois sigma carré, fois la
+moyenne de x carré.</li>
+<li><strong>05:54</strong> Autrement dit : chaque couche multiplie la
+variance du signal par n sigma carré.</li>
+<li><strong>06:01</strong> Vérifions, avec n égale 100. Pour sigma égale
+0,01 : le facteur vaut un centième.</li>
+<li><strong>06:08</strong> La variance est divisée par cent, donc la
+taille par dix. C’est bien la courbe rouge.</li>
+<li><strong>06:17</strong> Pour sigma égale 1 : le facteur vaut
+cent.</li>
+<li><strong>06:20</strong> Le signal décuple à chaque couche, et la
+tangente hyperbolique l’écrase contre ses bornes. C’est la courbe
+orange.</li>
+<li><strong>06:31</strong> Il faut donc un facteur égal à 1 : sigma
+carré égale 1 sur n. Plus un neurone a d’entrées, plus ses poids doivent
+être petits.</li>
+<li><strong>06:44</strong> Ce raisonnement fonde la règle proposée en
+2010 par Xavier Glorot et Yoshua Bengio. Ils remarquent qu’il y a deux
+signaux à préserver.</li>
+<li><strong>06:56</strong> À l’aller, les activations : la condition
+porte sur le nombre d’entrées, n in.</li>
+<li><strong>07:04</strong> Au retour, les gradients : le même calcul,
+que nous démontrerons juste après, donne une condition sur le nombre de
+sorties, n out.</li>
+<li><strong>07:16</strong> On ne peut pas toujours satisfaire les deux.
+La règle de Xavier est un compromis : sigma carré égale 2, sur n in plus
+n out.</li>
+<li><strong>07:27</strong> On peut aussi tirer les poids uniformément
+entre moins a et a.</li>
+<li><strong>07:33</strong> La variance vaut alors a carré sur 3 : d’où a
+égale racine de 6, sur n in plus n out.</li>
+<li><strong>07:41</strong> Un exemple : 4 entrées, 2 sorties. Sigma
+carré vaut 2 sur 6 : un tiers.</li>
+<li><strong>07:47</strong> Et a vaut racine de 6 sur 6 : 1. Entre moins
+1 et 1, la variance vaut bien un tiers.</li>
+<li><strong>07:55</strong> Revenons à notre réseau : cent entrées, cent
+sorties. Sigma carré vaut 2 sur 200 : un centième. Simulons.</li>
+<li><strong>08:05</strong> La taille vaut 0,63, puis 0,33, puis 0,23 à
+la dixième couche.</li>
+<li><strong>08:11</strong> Elle diminue lentement, car la tangente
+hyperbolique comprime le signal ; mais rien ne s’éteint, rien ne
+sature.</li>
+<li><strong>08:22</strong> Nous avons annoncé une condition pour le
+retour. Démontrons-la : elle explique la forme de la règle de
+Xavier.</li>
+<li><strong>08:33</strong> Prenons une couche de 4 entrées et 2 sorties.
+À l’aller, chaque sortie additionne 4 termes : un par entrée.</li>
+<li><strong>08:43</strong> Au retour, c’est l’inverse : chaque entrée
+reçoit le signal d’erreur de ses 2 sorties. Elle additionne 2
+termes.</li>
+<li><strong>08:53</strong> Écrivons-le. C’est la récurrence de la séance
+4 :</li>
+<li><strong>08:58</strong> le signal d’erreur d’un neurone est la somme,
+pondérée par les poids, des signaux de la couche suivante.</li>
+<li><strong>09:07</strong> Près de zéro, la dérivée de la tangente
+hyperbolique vaut à peu près 1.</li>
+<li><strong>09:14</strong> Et si les poids sont indépendants des
+signaux, le calcul de variance est le même qu’à l’aller : la somme
+compte n out termes.</li>
+<li><strong>09:25</strong> Il y a donc deux conditions. À l’aller : n
+in, fois sigma carré, égale 1. Au retour : n out, fois sigma carré,
+égale 1.</li>
+<li><strong>09:36</strong> Quand n in et n out diffèrent, on ne peut pas
+satisfaire les deux.</li>
+<li><strong>09:42</strong> Xavier prend la moyenne : sigma carré égale
+2, sur n in plus n out. Ici, un tiers.</li>
+<li><strong>09:50</strong> Le facteur de l’aller vaut alors quatre tiers
+; celui du retour, deux tiers.</li>
+<li><strong>09:57</strong> Aucun n’est exactement 1 ; mais leur moyenne
+l’est. C’est un compromis.</li>
+<li><strong>10:04</strong> Retenez l’hypothèse : des poids indépendants
+des signaux. Elle est exacte au départ ; elle ne l’est plus après
+quelques pas d’entraînement.</li>
+<li><strong>10:18</strong> Notre calcul supposait que l’activation
+laisse passer le signal.</li>
+<li><strong>10:23</strong> C’est à peu près vrai pour la tangente
+hyperbolique, près de zéro. Pas pour la ReLU.</li>
+<li><strong>10:31</strong> La ReLU annule les valeurs négatives. Or z
+est aussi souvent négatif que positif : la moitié du carré du signal
+disparaît.</li>
+<li><strong>10:43</strong> D’une couche à la suivante, le facteur n’est
+donc plus n sigma carré, mais sa moitié.</li>
+<li><strong>10:51</strong> Pour qu’il vaille 1, il faut doubler la
+variance des poids : sigma carré égale 2 sur n in.</li>
+<li><strong>10:59</strong> C’est la règle proposée en 2015 par Kaiming
+He et ses coauteurs.</li>
+<li><strong>11:05</strong> Vérifions sur le même réseau, avec des ReLU.
+D’abord avec sigma carré égale 1 sur n : un facteur un demi par
+couche.</li>
+<li><strong>11:16</strong> La taille passe de 0,70 à 0,035 en dix
+couches : le signal s’éteint, lentement mais sûrement.</li>
+<li><strong>11:25</strong> Avec la règle de He, sigma carré égale 0,02 :
+la taille reste voisine de 1.</li>
+<li><strong>11:32</strong> Elle fluctue, car le tirage est aléatoire ;
+mais elle ne s’éteint plus.</li>
+<li><strong>11:40</strong> Nous avons dit que la ReLU fait disparaître
+la moitié du carré du signal. Voici pourquoi.</li>
+<li><strong>11:48</strong> Avant l’activation, z est une somme de termes
+de moyenne nulle : il est aussi souvent négatif que positif. Sa
+répartition est symétrique.</li>
+<li><strong>12:01</strong> La ReLU garde la moitié droite telle quelle,
+et remplace la moitié gauche par zéro.</li>
+<li><strong>12:09</strong> Écrivons-le. La moyenne de z carré se partage
+en deux parts :</li>
+<li><strong>12:14</strong> celle des z positifs, et celle des z
+négatifs. Par symétrie, elles sont égales.</li>
+<li><strong>12:22</strong> Or le carré de la ReLU vaut z carré quand z
+est positif, et zéro sinon. Sa moyenne est donc la première part
+seulement : la moitié.</li>
+<li><strong>12:34</strong> Conséquence. Avec sigma carré égale 1 sur n,
+chaque couche multiplie le carré du signal par un demi.</li>
+<li><strong>12:43</strong> Après dix couches, la taille est divisée par
+32.</li>
+<li><strong>12:48</strong> Soit environ 0,031 : la simulation donnait
+0,035. Avec la règle de He, sigma carré égale 2 sur n : le facteur
+revient à 1.</li>
+<li><strong>13:00</strong> En pratique, cela tient en une ligne. En
+Python, avec NumPy :</li>
+<li><strong>13:06</strong> on tire une matrice de n out lignes et n in
+colonnes, d’écart-type racine de 2 sur n in.</li>
+<li><strong>13:14</strong> Les biais, eux, peuvent partir de zéro : les
+poids aléatoires suffisent à briser la symétrie.</li>
+<li><strong>13:23</strong> En R, l’écriture est la même. Pour la règle
+de Xavier, on remplace la variance par 2, sur n in plus n out.</li>
+<li><strong>13:34</strong> Les règles d’initialisation supposent des
+entrées de taille comparable.</li>
+<li><strong>13:40</strong> Il y a donc un geste à faire avant même
+d’initialiser : normaliser les entrées.</li>
+<li><strong>13:48</strong> On retranche à chaque variable sa moyenne,
+puis on divise par son écart-type. Un exemple : quatre valeurs, 2, 4, 6
+et 8.</li>
+<li><strong>13:59</strong> La moyenne vaut 5 ; l’écart-type, racine de
+5, soit 2,236. Les valeurs normalisées :</li>
+<li><strong>14:06</strong> moins 1,342 ; moins 0,447 ; 0,447 ; 1,342.
+Moyenne nulle, écart-type 1.</li>
+<li><strong>14:13</strong> Pourquoi est-ce utile ? Prenons deux entrées
+d’échelles différentes : un taux d’intérêt, d’écart-type 1 ; et un
+revenu, d’écart-type 5.</li>
+<li><strong>14:26</strong> Pour un modèle linéaire, avec des entrées
+centrées et non corrélées, le</li>
+<li><strong>14:32</strong> coût est quadratique, et ses courbures sont
+les variances des entrées :</li>
+<li><strong>14:38</strong> 1 et 25.</li>
+<li><strong>14:40</strong> C’est exactement la vallée étroite de la
+séance 5 : un conditionnement de 25, et un taux d’apprentissage limité à
+0,08.</li>
+<li><strong>14:51</strong> Après normalisation, les deux variances
+valent 1. La vallée devient une cuvette ronde :</li>
+<li><strong>14:59</strong> le conditionnement vaut 1, et la descente
+simple, avec êta égale 1, atteint le minimum en un seul pas.</li>
+<li><strong>15:08</strong> Pour un réseau, le coût n’est pas
+quadratique, et le gain n’est pas aussi net.</li>
+<li><strong>15:15</strong> Mais l’idée demeure : des entrées à la même
+échelle rendent la descente plus facile.</li>
+<li><strong>15:24</strong> Écrivons la procédure. Pour chaque époque :
+on mélange les données. Puis, pour chaque lot :</li>
+<li><strong>15:32</strong> propagation avant ; calcul du coût ;
+rétropropagation ; mise à jour des paramètres.</li>
+<li><strong>15:40</strong> Faisons-la tourner. Deux cents points simulés
+: un sinus, plus du bruit.</li>
+<li><strong>15:47</strong> Un réseau d’une couche cachée de seize
+neurones, initialisé selon Xavier. Des lots de 20, et êta égale
+0,1.</li>
+<li><strong>15:57</strong> Avant l’entraînement, avec ses poids
+aléatoires, la courbe du modèle ignore le nuage. Le coût vaut
+0,127.</li>
+<li><strong>16:07</strong> Après une époque, soit dix mises à jour, elle
+s’est inclinée dans le bon sens : 0,077.</li>
+<li><strong>16:15</strong> Cinq époques, puis dix : elle commence à se
+courber.</li>
+<li><strong>16:20</strong> Vingt, cinquante, cent époques : la courbe
+épouse le nuage. Le coût est tombé à 0,022.</li>
+<li><strong>16:28</strong> Mille mises à jour ont suffi. Personne n’a
+donné au réseau la forme de la courbe : il l’a trouvée en répétant la
+même boucle.</li>
+<li><strong>16:41</strong> Pour suivre un entraînement, on trace le coût
+en fonction du nombre d’époques. C’est la courbe d’apprentissage.</li>
+<li><strong>16:52</strong> La voici, pour notre exemple. Une chute
+rapide dès la première époque ; un palier ;</li>
+<li><strong>16:59</strong> une seconde chute entre la cinquième et la
+vingtième époque ; puis un lent aplatissement.</li>
+<li><strong>17:07</strong> Quand la courbe s’aplatit, les époques
+supplémentaires rapportent peu.</li>
+<li><strong>17:13</strong> Ici, nous savons même pourquoi : le bruit que
+nous avons ajouté aux données pèse 0,016 dans le coût.</li>
+<li><strong>17:23</strong> Descendre nettement en dessous, ce ne serait
+plus apprendre la courbe : ce serait apprendre le bruit. Ce sera le
+sujet de la séance 7.</li>
+<li><strong>17:35</strong> Dernière remarque : un entraînement dépend du
+hasard, par l’initialisation et par les mélanges.</li>
+<li><strong>17:44</strong> Recommençons trois fois, avec d’autres
+tirages, sur les mêmes données.</li>
+<li><strong>17:51</strong> Les débuts diffèrent ; mais les quatre
+courbes finissent au même niveau : entre 0,021 et 0,022.</li>
+<li><strong>17:59</strong> Quand on compare deux réglages, il faut
+garder cette variabilité en tête.</li>
+<li><strong>18:07</strong> Premier réglage : la taille du lot. Refaisons
+l’entraînement trois fois, pendant trente époques, en ne changeant que B
+: 200, 20, puis 1.</li>
+<li><strong>18:20</strong> Avec B égale 200, le lot complet : une seule
+mise à jour par époque, trente en tout. Le gradient est exact, mais on
+avance peu : 0,069.</li>
+<li><strong>18:32</strong> Avec B égale 20 : dix mises à jour par
+époque, trois cents en tout. Le coût descend à 0,026.</li>
+<li><strong>18:41</strong> Avec B égale 1 : six mille mises à jour. Le
+départ est fulgurant :</li>
+<li><strong>18:47</strong> 0,037 dès la première époque. Mais ensuite la
+courbe s’agite, sans se poser : 0,031.</li>
+<li><strong>18:55</strong> C’est le compromis vu à la séance 5. Un petit
+lot donne beaucoup de pas, mais bruités. Un grand lot donne des pas
+précis, mais rares.</li>
+<li><strong>19:07</strong> Prudence : c’est un seul exemple, avec le
+même êta pour les trois.</li>
+<li><strong>19:13</strong> En pratique, on choisit souvent des lots de
+quelques dizaines à quelques centaines d’observations.</li>
+<li><strong>19:24</strong> Second réglage : le taux d’apprentissage.
+Gardons des lots de 20, et essayons quatre valeurs de êta.</li>
+<li><strong>19:34</strong> Êta égale 0,001 : le coût descend, mais avec
+une lenteur désespérante. Après trente époques, il n’est qu’à
+0,084.</li>
+<li><strong>19:45</strong> Êta égale 0,1, notre réglage : 0,026.</li>
+<li><strong>19:50</strong> Êta égale 0,5 : le coût descend à 0,07,
+remonte à 0,11, redescend.</li>
+<li><strong>19:55</strong> Il finit à 0,025, mais la courbe est instable
+: on est au bord de la divergence.</li>
+<li><strong>20:03</strong> Êta égale 1 : dès la première époque, le coût
+dépasse le million.</li>
+<li><strong>20:09</strong> Les pas sont trop grands : comme sur la
+parabole de la séance 5, l’entraînement diverge.</li>
+<li><strong>20:17</strong> Comment choisir ? L’usage est d’essayer
+plusieurs ordres de grandeur, et de comparer les courbes
+d’apprentissage.</li>
+<li><strong>20:27</strong> Trop plate : êta est trop petit. Elle
+explose, ou s’agite : il est trop grand.</li>
+<li><strong>20:36</strong> Faut-il garder le même êta du début à la fin
+? Pas nécessairement. Une idée courante :</li>
+<li><strong>20:43</strong> de grands pas au début, pour avancer vite ;
+de petits pas à la fin, pour se poser.</li>
+<li><strong>20:51</strong> Par exemple, on multiplie êta par un facteur
+gamma, un peu inférieur à 1, à chaque époque. Prenons 0,1 au départ, et
+gamma égale 0,9.</li>
+<li><strong>21:04</strong> Êta part de 0,1 ; à la trentième époque, il
+ne vaut plus que 0,0047.</li>
+<li><strong>21:14</strong> Reprenons le cas le plus agité : des lots
+d’une seule observation. Avec êta constant, la courbe ne se pose pas :
+0,031 après trente époques.</li>
+<li><strong>21:27</strong> Avec le taux décroissant : même départ rapide
+; puis le bruit s’apaise à mesure que les pas raccourcissent. Le coût
+finit à 0,022.</li>
+<li><strong>21:39</strong> Là encore, c’est un exemple, pas une règle :
+gamma est un réglage de plus à choisir.</li>
+<li><strong>21:48</strong> En code, la boucle d’entraînement tient en
+quelques lignes. En Python :</li>
+<li><strong>21:54</strong> une boucle sur les époques, un mélange, une
+boucle sur les lots, et les fonctions des séances 2 et 4.</li>
+<li><strong>22:04</strong> En R, la structure est identique : sample
+pour le mélange, seq pour parcourir les lots.</li>
+<li><strong>22:13</strong> Rassemblons ce que nous avons appris en une
+marche à suivre. Cinq gestes.</li>
+<li><strong>22:20</strong> Un : normaliser les entrées.</li>
+<li><strong>22:24</strong> Deux : initialiser. La règle de He pour la
+ReLU, celle de Xavier pour la tangente hyperbolique ;</li>
+<li><strong>22:32</strong> des biais nuls ; et une graine fixée, pour
+pouvoir refaire le calcul.</li>
+<li><strong>22:39</strong> Trois : choisir un lot de quelques dizaines
+d’observations, et essayer le taux d’apprentissage par ordres de
+grandeur :</li>
+<li><strong>22:50</strong> un millième, un centième, un dixième,
+un.</li>
+<li><strong>22:54</strong> Quatre : tracer la courbe d’apprentissage, à
+chaque essai.</li>
+<li><strong>23:00</strong> Cinq : répéter avec plusieurs graines, avant
+de conclure qu’un réglage est meilleur qu’un autre.</li>
+<li><strong>23:10</strong> Et quand l’entraînement se passe mal, la
+courbe d’apprentissage dit souvent pourquoi. Trois symptômes.</li>
+<li><strong>23:19</strong> Le coût ne bouge pas : le taux est sans doute
+trop petit ;</li>
+<li><strong>23:24</strong> ou bien les poids sont restés symétriques, ou
+les neurones saturés. On augmente êta, et l’on vérifie
+l’initialisation.</li>
+<li><strong>23:36</strong> Le coût explose : le taux est trop grand. On
+le divise par dix.</li>
+<li><strong>23:42</strong> La courbe s’agite sans se poser : les lots
+sont petits et le taux reste constant. On essaie un taux
+décroissant.</li>
+<li><strong>23:52</strong> Ce sont des repères, non des règles : chaque
+cause se vérifie par un essai.</li>
+<li><strong>24:01</strong> Résumons la séance en cinq points.</li>
+<li><strong>24:05</strong> Un : des poids tous égaux laissent les
+neurones identiques. On les tire au hasard, avec une moyenne nulle.</li>
+<li><strong>24:15</strong> Deux : la règle de Xavier, 2 sur n in plus n
+out, pour la tangente hyperbolique ;</li>
+<li><strong>24:22</strong> la règle de He, 2 sur n in, pour la ReLU. Le
+but : que le signal traverse le réseau sans s’éteindre ni saturer.</li>
+<li><strong>24:33</strong> Trois : normaliser les entrées. Des échelles
+égales facilitent la descente.</li>
+<li><strong>24:40</strong> Quatre : la boucle d’entraînement. Pour
+chaque époque, on mélange ;</li>
+<li><strong>24:46</strong> pour chaque lot : propagation avant, coût,
+rétropropagation, mise à jour.</li>
+<li><strong>24:53</strong> Cinq : la courbe d’apprentissage est l’outil
+de réglage. Trop plate, êta est trop petit ; elle explose, il est trop
+grand.</li>
+<li><strong>25:05</strong> Trois erreurs reviennent souvent.</li>
+<li><strong>25:09</strong> Première erreur : initialiser tous les poids
+à zéro, ou à une même valeur. Seuls les biais peuvent partir de
+zéro.</li>
+<li><strong>25:20</strong> Deuxième erreur : comparer deux réglages sur
+un seul tirage. L’écart observé peut venir du hasard.</li>
+<li><strong>25:29</strong> Troisième erreur : croire qu’un coût
+d’entraînement faible garantit de bonnes prévisions. Il est mesuré sur
+les données déjà vues.</li>
+<li><strong>25:42</strong> À vous, maintenant. Une couche reçoit 50
+entrées et compte 30 neurones.</li>
+<li><strong>25:49</strong> Calculez la variance et l’écart-type des
+poids, selon la règle de Xavier, puis selon la règle de He.</li>
+<li><strong>25:58</strong> Puis, pour 1 000 observations et des lots de
+64, le nombre d’itérations par époque, et la taille du dernier lot.</li>
+<li><strong>26:08</strong> Le corrigé se trouve dans la fiche
+d’exercices.</li>
+<li><strong>26:15</strong> Jusqu’ici, nous avons mesuré le coût sur les
+données d’entraînement. Mais un réseau peut les apprendre trop bien,
+bruit compris.</li>
+<li><strong>26:26</strong> Comment le détecter, et jusqu’où un réseau
+peut-il approcher une fonction ? C’est la séance 7.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

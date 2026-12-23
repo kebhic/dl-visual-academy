@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 0.6 — Le logit : probabilité, vraisemblance, prévision · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 0 · De l&#x27;économétrie au neurone</a> › Séance 0.6</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 0 · Séance 0.6 sur 6 · 22 min 17 s</p>
+<h1>Le logit : probabilité, vraisemblance, prévision</h1>
+<p class='avertissement' role='note'><strong>Données simulées.</strong> Le logit est estimé sur 600 ménages fictifs (menages_fictifs.csv, produit par simuler_donnees.py) ; la variable à expliquer vaut 1 si la consommation dépasse la médiane des ménages d&#x27;estimation. Aucun résultat ne décrit une économie réelle.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m0-s06/affiche.jpg" data-hls="../../../media/m0-s06/index.m3u8" aria-label="Le logit : probabilité, vraisemblance, prévision">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m0-s06/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M0_S06_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M0_S06_cours.pdf · 391 Ko</span></li>
+<li><a href='docs/DLVA_M0_S06_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M0_S06_exercices.pdf · 238 Ko</span></li>
+<li><a href='docs/DLVA_M0_S06_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M0_S06_tp.pdf · 343 Ko</span></li>
+<li><a href='docs/DLVA_M0_S06_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M0_S06_synthese.pdf · 219 Ko</span></li>
+<li><a href='docs/menages_fictifs.csv' download>Données</a> <span>menages_fictifs.csv · 40 Ko</span></li>
+<li><a href='docs/simuler_donnees.py' download>Programme Python</a> <span>simuler_donnees.py · 1 Ko</span></li>
+<li><a href='docs/tp_m0s06.R' download>Programme R</a> <span>tp_m0s06.R · 4 Ko</span></li>
+<li><a href='docs/tp_m0s06.py' download>Programme Python</a> <span>tp_m0s06.py · 4 Ko</span></li>
+<li><a href='docs/DLVA_M0_S06_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M0_S06_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Sixième et dernière séance du module 0. Elle
+réunit tout ce que nous avons vu, et nous conduit au seuil du module
+1.</li>
+<li><strong>00:18</strong> La question : que faire quand la variable à
+expliquer ne vaut que 0 ou 1 ? Un ménage consomme beaucoup, ou non
+;</li>
+<li><strong>00:27</strong> un crédit est remboursé, ou non. Et pourquoi,
+contrairement aux moindres carrés, n’y a-t-il plus de formule pour
+estimer le modèle ?</li>
+<li><strong>00:40</strong> La réponse est un modèle à sigmoïde, estimé
+pas à pas. C’est exactement ce que fait un neurone : le module 1
+commencera là.</li>
+<li><strong>00:53</strong> À la fin de cette séance, vous saurez : un,
+écrire le modèle logit et lire ses coefficients.</li>
+<li><strong>01:02</strong> Deux : écrire sa vraisemblance et sa
+log-vraisemblance, et les relier à l’entropie croisée.</li>
+<li><strong>01:10</strong> Trois : expliquer pourquoi il n’y a pas de
+formule, et qu’il faut un algorithme itératif.</li>
+<li><strong>01:19</strong> Quatre : calculer un effet marginal sur la
+probabilité.</li>
+<li><strong>01:24</strong> Cinq : évaluer les prévisions sur un
+échantillon de test.</li>
+<li><strong>01:32</strong> D’abord la variable à expliquer, qui vaut 0
+ou 1, et pourquoi les moindres carrés ne conviennent pas.</li>
+<li><strong>01:41</strong> Puis le modèle logit, construit avec la
+sigmoïde de la séance 0.2.</li>
+<li><strong>01:48</strong> Ensuite la vraisemblance, qui mesure l’accord
+entre le modèle et les données.</li>
+<li><strong>01:55</strong> Puis l’estimation, sans formule :
+l’algorithme de Newton et la descente de gradient.</li>
+<li><strong>02:04</strong> Enfin les prévisions, jugées sur un
+échantillon de test, et le lien avec le neurone.</li>
+<li><strong>02:13</strong> Une variable binaire vaut 1 si un événement a
+lieu, et 0 sinon. Sa loi s’appelle la loi de Bernoulli : elle vaut 1
+avec la probabilité p.</li>
+<li><strong>02:25</strong> Avec les outils de la séance 0.4 :
+l’espérance vaut p. Ainsi, prévoir la moyenne de y, c’est prévoir une
+probabilité.</li>
+<li><strong>02:36</strong> Et la variance vaut p fois 1 moins p, puisque
+y carré égale y.</li>
+<li><strong>02:42</strong> Notre exemple, sur les ménages simulés des
+séances précédentes.</li>
+<li><strong>02:47</strong> Un ménage est dit à forte consommation si sa
+consommation dépasse 84,10, la médiane des 360 ménages
+d’estimation.</li>
+<li><strong>02:57</strong> Par construction, la moitié sont à 1 : 180
+sur 360. Dans l’échantillon de test, 62 sur 120.</li>
+<li><strong>03:05</strong> Question : le revenu permet-il de prévoir ce
+statut ?</li>
+<li><strong>03:12</strong> Première idée : appliquer les moindres carrés
+de la séance 0.5 à cette variable 0 ou 1. On obtient le modèle de
+probabilité linéaire.</li>
+<li><strong>03:24</strong> Voici les 360 ménages : en bas, ceux à 0 ; en
+haut, ceux à 1.</li>
+<li><strong>03:29</strong> Les ménages riches sont presque tous en haut,
+les plus pauvres en bas, et au milieu les deux se mêlent.</li>
+<li><strong>03:39</strong> La droite des moindres carrés, en rouge,
+monte avec le revenu. Mais elle dépasse 1 pour les hauts revenus.</li>
+<li><strong>03:49</strong> L’équation : moins 0,178 plus 0,0926 fois le
+revenu divisé par 10. Pour un revenu de 200, la « probabilité » prévue
+vaut 1,673 :</li>
+<li><strong>04:00</strong> c’est impossible. Et pour 8,6 pour cent des
+ménages d’estimation, la prévision sort de l’intervalle 0, 1.</li>
+<li><strong>04:10</strong> Il faut donc transformer la combinaison
+linéaire pour qu’elle reste entre 0 et 1. Nous avons déjà l’outil : la
+sigmoïde de la séance 0.2.</li>
+<li><strong>04:24</strong> Le modèle logit écrit la probabilité comme la
+sigmoïde d’une combinaison linéaire des variables.</li>
+<li><strong>04:33</strong> P de y égale 1 sachant x vaut sigma de bêta
+zéro plus bêta un x. La probabilité reste toujours entre 0 et 1.</li>
+<li><strong>04:42</strong> Avec le logit de la séance 0.2, on peut
+l’écrire autrement :</li>
+<li><strong>04:48</strong> le logarithme de la cote est linéaire en x.
+C’est ce qui donne son nom au modèle.</li>
+<li><strong>04:58</strong> La courbe : quand la combinaison linéaire est
+très négative, la probabilité est presque nulle ;</li>
+<li><strong>05:06</strong> quand elle est très positive, presque 1 ;
+elle vaut 0,5 quand la combinaison est nulle.</li>
+<li><strong>05:15</strong> Comment lire bêta un ? Quand x augmente de 1,
+le logarithme de la cote augmente de bêta un :</li>
+<li><strong>05:23</strong> la cote est multipliée par e puissance bêta
+un. Bêta un agit sur la cote, pas directement sur la probabilité. Nous y
+reviendrons.</li>
+<li><strong>05:36</strong> Comment choisir bêta ? Plus de somme des
+carrés :</li>
+<li><strong>05:40</strong> on cherche le modèle qui donne la plus grande
+probabilité aux observations réellement vues. C’est la
+vraisemblance.</li>
+<li><strong>05:51</strong> Un petit exemple. Quatre observations : 0, 1,
+0, 1. Un modèle leur attribue les probabilités 0,2 ; 0,4 ; 0,6 ; 0,8
+d’être à 1.</li>
+<li><strong>06:03</strong> La probabilité que le modèle donne à ce qui
+s’est produit : p si y vaut 1, et 1 moins p si y vaut 0.</li>
+<li><strong>06:11</strong> Soit 0,8 ; 0,4 ; 0,4 ; 0,8. Leurs logarithmes
+: moins 0,2231 ; moins 0,9163 ; moins 0,9163 ; moins 0,2231.</li>
+<li><strong>06:21</strong> Les observations étant indépendantes, la
+vraisemblance est le produit : 0,1024.</li>
+<li><strong>06:28</strong> Un produit de petits nombres devient vite
+minuscule ; on prend donc son logarithme, qui transforme le produit en
+somme :</li>
+<li><strong>06:39</strong> moins 2,279. Divisée par n et changée de
+signe, elle donne 0,570 :</li>
+<li><strong>06:45</strong> c’est l’entropie croisée de la séance 0.2, la
+moyenne des coûts moins logarithme de p.</li>
+<li><strong>06:53</strong> Maximiser la vraisemblance, c’est donc
+exactement minimiser l’entropie croisée :</li>
+<li><strong>07:00</strong> la perte qu’utilisent les réseaux de neurones
+qui classent, à la séance 3 du module 1.</li>
+<li><strong>07:09</strong> Pour maximiser, on annule le gradient, comme
+à la séance 0.3. Calculons-le.</li>
+<li><strong>07:17</strong> Pour une observation, grâce à la dérivée de
+la sigmoïde, sigma fois 1 moins sigma, la</li>
+<li><strong>07:24</strong> dérivée de la log-vraisemblance par rapport
+au score z se simplifie en y moins p :</li>
+<li><strong>07:31</strong> l’observation moins la probabilité
+prévue.</li>
+<li><strong>07:35</strong> Par la règle de chaîne, le gradient vaut la
+somme de y moins p, fois x : X transposée, fois le vecteur y moins
+p.</li>
+<li><strong>07:46</strong> Comparons. Aux moindres carrés, la condition
+était X transposée fois les résidus égale zéro ;</li>
+<li><strong>07:54</strong> les résidus étant linéaires en bêta, on
+isolait bêta : c’était la formule.</li>
+<li><strong>08:00</strong> Pour le logit, la condition a la même forme,
+avec les résidus y moins p.</li>
+<li><strong>08:07</strong> Mais p dépend de bêta à travers la sigmoïde,
+qui n’est pas linéaire : on ne peut pas isoler bêta. Il n’y a pas de
+formule.</li>
+<li><strong>08:18</strong> La solution : partir d’une valeur de bêta,
+puis l’améliorer pas à pas jusqu’à ce que le gradient s’annule. Deux
+algorithmes :</li>
+<li><strong>08:29</strong> celui de Newton, utilisé par les logiciels
+d’économétrie, et la descente de gradient, utilisée par les réseaux de
+neurones.</li>
+<li><strong>08:41</strong> L’algorithme de Newton :</li>
+<li><strong>08:44</strong> à chaque étape, on remplace la
+log-vraisemblance par la parabole qui la touche au point actuel, et on
+saute au sommet de cette parabole.</li>
+<li><strong>08:56</strong> La mise à jour ajoute à bêta le gradient, X
+transposée fois y moins p, corrigé par l’inverse d’une matrice :</li>
+<li><strong>09:06</strong> X transposée W X, où W contient les variances
+de Bernoulli p fois 1 moins p.</li>
+<li><strong>09:12</strong> Tout le module 0 est là : les matrices de la
+séance 0.1, les dérivées de la séance 0.3, les variances de la séance
+0.4.</li>
+<li><strong>09:26</strong> Sur les 360 ménages, avec x égale le revenu
+divisé par 10. Départ de bêta nul :</li>
+<li><strong>09:33</strong> toutes les probabilités valent 0,5, et
+l’entropie croisée vaut logarithme de 2, 0,6931.</li>
+<li><strong>09:41</strong> Première étape : 0,4012. Puis 0,2980, puis
+0,2525. Après sept étapes, l’entropie se stabilise à 0,2365, et bêta à
+moins 11,447 et 1,744.</li>
+<li><strong>09:54</strong> Sept étapes suffisent. C’est ce que fait la
+fonction glm de R. Après ces sept étapes, le gradient est de l’ordre de
+10 puissance moins 6 :</li>
+<li><strong>10:06</strong> pratiquement nul. Chaque étape est en fait
+une régression des moindres carrés pondérés :</li>
+<li><strong>10:13</strong> le logit est estimé par une suite de moindres
+carrés.</li>
+<li><strong>10:20</strong> Les réseaux de neurones n’utilisent pas
+Newton : ils ont trop de paramètres pour inverser une matrice.</li>
+<li><strong>10:29</strong> Ils utilisent la descente de gradient de la
+séance 0.3.</li>
+<li><strong>10:34</strong> On minimise l’entropie croisée moyenne J. Son
+gradient vaut un sur n, X transposée, fois p moins y.</li>
+<li><strong>10:43</strong> Le pas retire êta fois ce gradient. Aucune
+matrice à inverser : chaque pas ne coûte presque rien.</li>
+<li><strong>10:55</strong> Avec un taux de 0,05, depuis zéro. Après 10
+pas, l’entropie vaut encore 0,6315. Après 100 pas : 0,5564. Après 1000
+:</li>
+<li><strong>11:05</strong> 0,3376. Après dix mille : 0,2415. Il faut
+cent mille pas pour retrouver 0,2365, et bêta égale moins 11,443 et
+1,744.</li>
+<li><strong>11:16</strong> Même solution, mais cent mille pas contre
+sept. Pourquoi si lent ? La variable n’est pas centrée :</li>
+<li><strong>11:25</strong> la fonction à minimiser forme une vallée très
+allongée, où la descente zigzague.</li>
+<li><strong>11:32</strong> Le remède, que le module 1 appliquera :
+centrer et réduire les entrées, comme à la séance 0.4.</li>
+<li><strong>11:42</strong> Lisons le résultat de l’estimation.</li>
+<li><strong>11:47</strong> La constante vaut moins 11,447, avec une
+erreur type de 1,417.</li>
+<li><strong>11:53</strong> Le coefficient du revenu divisé par 10 vaut
+1,744, avec une erreur type de 0,216.</li>
+<li><strong>12:00</strong> Le rapport z vaut 8,06 : le revenu est très
+significatif. Ce rapport se lit comme le t de Student de la séance 0.5,
+avec la loi normale.</li>
+<li><strong>12:13</strong> Lecture. Dix unités de revenu en plus
+multiplient la cote d’être à forte consommation par e puissance 1,744,
+soit 5,72.</li>
+<li><strong>12:23</strong> Et la probabilité vaut un demi quand la
+combinaison linéaire est nulle, c’est-à-dire pour un revenu de 65,6
+:</li>
+<li><strong>12:33</strong> c’est la frontière entre les deux
+classes.</li>
+<li><strong>12:39</strong> Sur le graphique, la courbe en S estimée
+passe au milieu du nuage, monte vite autour de 65,6, et reste toujours
+entre 0 et 1.</li>
+<li><strong>12:52</strong> Un coefficient de 1,744 ne veut pas dire que
+la probabilité augmente de 1,744 :</li>
+<li><strong>12:59</strong> une probabilité ne dépasse jamais 1. De
+combien change-t-elle vraiment ?</li>
+<li><strong>13:06</strong> Par la règle de chaîne et la dérivée de la
+sigmoïde de la séance 0.3 :</li>
+<li><strong>13:12</strong> la dérivée de p par rapport à x vaut bêta un
+fois p fois 1 moins p. Elle est maximale quand p vaut un demi : bêta un
+sur 4, soit 0,436.</li>
+<li><strong>13:27</strong> Pour un revenu de 40, la probabilité vaut
+0,011, et l’effet marginal 0,020. Près de la frontière, en 65,6 : 0,499
+et 0,436. À 80 :</li>
+<li><strong>13:39</strong> 0,925 et 0,122. À 100 : 0,998 et 0,004.
+L’effet est fort au milieu, presque nul aux extrémités : c’est la
+saturation de la sigmoïde.</li>
+<li><strong>13:51</strong> D’où une erreur fréquente : lire bêta comme
+un effet sur la probabilité. Bêta agit sur le logarithme de la
+cote.</li>
+<li><strong>14:01</strong> L’effet sur la probabilité vaut bêta fois p
+fois 1 moins p, et dépend du ménage considéré.</li>
+<li><strong>14:11</strong> Pour prévoir, on classe un ménage à 1 si sa
+probabilité estimée dépasse 0,5.</li>
+<li><strong>14:17</strong> Et, comme à la séance 0.5, on juge les
+prévisions sur les 120 ménages de test, que l’estimation n’a jamais
+vus.</li>
+<li><strong>14:28</strong> La matrice de confusion croise les prévisions
+et la réalité.</li>
+<li><strong>14:33</strong> 51 ménages à 0 sont bien prévus à 0, et 55
+ménages à 1 bien prévus à 1. Il y a 7 erreurs de chaque côté.</li>
+<li><strong>14:43</strong> L’entropie croisée vaut 0,2365 sur
+l’échantillon d’estimation, et 0,2495 sur le test :</li>
+<li><strong>14:50</strong> un peu plus, comme toujours hors échantillon,
+mais proche.</li>
+<li><strong>14:55</strong> Sans aucune variable, elle vaudrait
+logarithme de 2, 0,6931. Le pseudo R deux de McFadden compare les deux :
+0,659.</li>
+<li><strong>15:06</strong> Attention : le seuil 0,5 est un choix, pas
+une règle.</li>
+<li><strong>15:11</strong> Pour un crédit, accorder un prêt qui ne sera
+pas remboursé coûte souvent plus que refuser un bon client :</li>
+<li><strong>15:20</strong> on déplace alors le seuil. Le modèle donne
+des probabilités ; la décision est une autre étape.</li>
+<li><strong>15:30</strong> Deux compléments. D’abord, ajoutons la taille
+du ménage, T.</li>
+<li><strong>15:36</strong> Avec le revenu seul : coefficient 1,744, et
+88,3 pour cent de bonnes prévisions. Avec le revenu et la taille :</li>
+<li><strong>15:46</strong> le coefficient du revenu passe à 2,525, celui
+de la taille vaut 1,013, et les bonnes prévisions montent à 95 pour
+cent.</li>
+<li><strong>15:56</strong> La taille, qui entre dans la consommation
+simulée, rend les classes presque séparables.</li>
+<li><strong>16:04</strong> Le cas limite, de niveau doctorat.</li>
+<li><strong>16:07</strong> Si une frontière sépare parfaitement les 0 et
+les 1, comme ici, où les deux</li>
+<li><strong>16:14</strong> premiers points sont à 0 et les deux derniers
+à 1, alors en rendant la</li>
+<li><strong>16:20</strong> pente de plus en plus raide, toutes les
+probabilités s’approchent de la</li>
+<li><strong>16:26</strong> vérité et la log-vraisemblance s’approche de
+zéro, sans jamais l’atteindre.</li>
+<li><strong>16:33</strong> Le maximum n’existe pas : les coefficients
+partent à l’infini.</li>
+<li><strong>16:42</strong> Sur le graphique, la courbe devient de plus
+en plus raide, jusqu’à ressembler à une marche.</li>
+<li><strong>16:50</strong> Les logiciels signalent ce cas par un
+avertissement, et les réseaux le corrigent par une pénalité sur les
+poids :</li>
+<li><strong>17:00</strong> la régularisation de la séance 7 du module
+1.</li>
+<li><strong>17:06</strong> Prenons du recul. Le modèle que nous venons
+d’estimer a un autre nom.</li>
+<li><strong>17:13</strong> Des entrées x, multipliées par des poids w,
+sont additionnées avec un biais :</li>
+<li><strong>17:19</strong> c’est le score z, la combinaison linéaire.
+Puis la sigmoïde transforme ce score en probabilité p.</li>
+<li><strong>17:29</strong> C’est un neurone artificiel. Le logit écrit p
+égale sigma de x transposé bêta ;</li>
+<li><strong>17:36</strong> le neurone écrit a égale sigma de w transposé
+x plus b. Les coefficients deviennent des poids et un biais ;</li>
+<li><strong>17:45</strong> la log-vraisemblance devient l’entropie
+croisée ; l’algorithme de Newton cède la place à la descente de
+gradient.</li>
+<li><strong>17:55</strong> L’économètre qui estime un logit a déjà
+entraîné un neurone.</li>
+<li><strong>18:02</strong> En code : R estime le logit en une
+ligne.</li>
+<li><strong>18:06</strong> En Python, avec NumPy seul, on écrit
+l’algorithme de Newton en quelques lignes, ce qui permet de voir ce qui
+se passe.</li>
+<li><strong>18:17</strong> En R : la fonction glm, avec family égale
+binomial. Elle renvoie les coefficients moins 11,447 et 1,744.</li>
+<li><strong>18:26</strong> La fonction predict, avec type égale
+response, donne les probabilités pour les ménages de test.</li>
+<li><strong>18:35</strong> En Python : partir de bêta nul ; à chaque
+étape, calculer les probabilités, les poids p fois 1 moins p, puis
+résoudre le système de Newton.</li>
+<li><strong>18:47</strong> Huit étapes donnent les mêmes coefficients
+que R.</li>
+<li><strong>18:53</strong> Un piège en R : sans l’option type égale
+response, predict renvoie le score z, et non la probabilité.</li>
+<li><strong>19:01</strong> Un score de 2 correspond à une probabilité de
+0,88.</li>
+<li><strong>19:08</strong> Faisons le bilan.</li>
+<li><strong>19:11</strong> Un : pour une variable 0 ou 1, l’espérance
+est une probabilité, et les moindres carrés peuvent sortir de 0, 1.</li>
+<li><strong>19:22</strong> Deux : le logit écrit p comme la sigmoïde
+d’une combinaison linéaire ; un coefficient multiplie la cote.</li>
+<li><strong>19:32</strong> Trois : la log-vraisemblance est l’opposée de
+l’entropie croisée ; son gradient s’annule sans formule explicite.</li>
+<li><strong>19:42</strong> Quatre : Newton converge en quelques étapes ;
+la descente demande beaucoup de pas si les entrées ne sont pas
+centrées.</li>
+<li><strong>19:53</strong> Cinq : l’effet marginal vaut bêta p fois 1
+moins p ; on juge les prévisions sur le test.</li>
+<li><strong>20:03</strong> Première erreur : lire bêta comme un effet
+sur la probabilité. L’effet vaut bêta fois p fois 1 moins p.</li>
+<li><strong>20:13</strong> Deuxième erreur : appliquer le seuil 0,5 sans
+le discuter. Il dépend des coûts des deux erreurs.</li>
+<li><strong>20:22</strong> Troisième erreur : comparer des
+log-vraisemblances calculées sur des échantillons de tailles
+différentes.</li>
+<li><strong>20:31</strong> On compare l’entropie croisée moyenne.</li>
+<li><strong>20:37</strong> À vous. a : avec les coefficients estimés,
+quelle est la probabilité pour un revenu de 70 ?</li>
+<li><strong>20:45</strong> b : par combien la cote est-elle multipliée
+pour 20 unités de revenu en plus ?</li>
+<li><strong>20:52</strong> c : une observation à 0 reçoit une
+probabilité 0,9 d’être à 1 ; quelle est sa contribution à la
+log-vraisemblance ?</li>
+<li><strong>21:03</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>21:07</strong> a : le score vaut moins 11,447 plus 1,744
+fois 7, soit 0,763 ; la probabilité, sigma de 0,763, vaut 0,682.</li>
+<li><strong>21:17</strong> b : e puissance 2 fois 1,744, soit 32,7 : la
+cote est multipliée par 5,72 au carré.</li>
+<li><strong>21:24</strong> c : la probabilité donnée à ce qui s’est
+produit vaut 0,1 ;</li>
+<li><strong>21:29</strong> sa contribution est logarithme de 0,1, soit
+moins 2,303 : se tromper avec assurance coûte cher.</li>
+<li><strong>21:40</strong> Le module 0 s’achève. Les matrices,
+l’exponentielle et la sigmoïde, les dérivées,</li>
+<li><strong>21:48</strong> la variance, les moindres carrés et le logit
+: vous avez tous les outils.</li>
+<li><strong>21:55</strong> Le module 1 commence exactement là : à sa
+première séance, le logit devient un neurone, puis les neurones
+deviennent un réseau.</li>
+<li><strong>22:07</strong> Les références sont dans le chapitre de
+cours. Merci, et rendez-vous au module 1.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

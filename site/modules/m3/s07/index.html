@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 3.7 — Qu&#x27;est-ce qui annonce un changement de niveau ? · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 3 · Projet : prévoir l&#x27;inflation d&#x27;Alger</a> › Séance 3.7</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 3 · Séance 3.7 sur 7 · 17 min 03 s</p>
+<h1>Qu&#x27;est-ce qui annonce un changement de niveau ?</h1>
+<p class='avertissement' role='note'><strong>Données réelles (ONS, Banque d&#x27;Algérie), et deux simulations.</strong> Indice des prix d&#x27;Alger et ses huit groupes (janvier 2002 à septembre 2026), masse monétaire M2 (jusqu&#x27;à décembre 2024), dollar et euro en dinars, d&#x27;après les classeurs de la Banque d&#x27;Algérie. Les marches au hasard et les bornes du test sont simulées, et signalées comme telles. Le test 2021-2025 n&#x27;est pas entièrement neuf : deux petits essais ont précédé la séance, qui le dit. Les prix à l&#x27;importation et les prix agricoles n&#x27;ont pas été essayés. Les résultats n&#x27;engagent ni l&#x27;ONS ni la Banque d&#x27;Algérie.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m3-s07/affiche.jpg" data-hls="../../../media/m3-s07/index.m3u8" aria-label="Qu&#x27;est-ce qui annonce un changement de niveau ?">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m3-s07/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M3_S07_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M3_S07_cours.pdf · 274 Ko</span></li>
+<li><a href='docs/DLVA_M3_S07_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M3_S07_exercices.pdf · 227 Ko</span></li>
+<li><a href='docs/DLVA_M3_S07_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M3_S07_tp.pdf · 450 Ko</span></li>
+<li><a href='docs/DLVA_M3_S07_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M3_S07_synthese.pdf · 181 Ko</span></li>
+<li><a href='docs/ipc_groupes_2002_2026.csv' download>Données</a> <span>ipc_groupes_2002_2026.csv · 20 Ko</span></li>
+<li><a href='docs/ipc_m2_annuels_1990_2025.csv' download>Données</a> <span>ipc_m2_annuels_1990_2025.csv · 1 Ko</span></li>
+<li><a href='docs/monnaie_change_2001_2026.csv' download>Données</a> <span>monnaie_change_2001_2026.csv · 10 Ko</span></li>
+<li><a href='docs/tp_m3s07.R' download>Programme R</a> <span>tp_m3s07.R · 13 Ko</span></li>
+<li><a href='docs/tp_m3s07.py' download>Programme Python</a> <span>tp_m3s07.py · 14 Ko</span></li>
+<li><a href='docs/DLVA_M3_S07_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M3_S07_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Séance 3.7. Notre référence connaît le
+calendrier. Mais trois fois, elle s’est trompée de niveau.</li>
+<li><strong>00:16</strong> De 2021 à 2023, elle a prévu trop bas.</li>
+<li><strong>00:20</strong> En 2024 et 2025, trop haut.</li>
+<li><strong>00:24</strong> Et en 2026, de nouveau trop bas.</li>
+<li><strong>00:28</strong> Peut-on voir venir ces changements ? Deux
+idées. Regarder à l’intérieur de l’indice :</li>
+<li><strong>00:35</strong> ses huit groupes. Et regarder autour : la
+monnaie et le dinar.</li>
+<li><strong>00:43</strong> À la fin, vous saurez : un, décomposer
+l’inflation par groupes, et prévoir une somme par ses parties.</li>
+<li><strong>00:53</strong> Deux : reconnaître une régression
+fallacieuse.</li>
+<li><strong>00:57</strong> Trois : lire un modèle à correction d’erreur,
+qu’on appelle aussi ARDL.</li>
+<li><strong>01:04</strong> Quatre : distinguer expliquer et prévoir.
+C’est le cœur de la séance.</li>
+<li><strong>01:12</strong> La règle, écrite d’avance. On choisit sur
+2002 à 2020, on juge sur 2021 à 2025. Le critère est l’erreur sur
+l’inflation cumulée.</li>
+<li><strong>01:24</strong> Une réserve, par honnêteté. Deux petits
+essais ont précédé cette séance : le test n’est donc pas entièrement
+neuf.</li>
+<li><strong>01:35</strong> Commençons par l’intérieur.</li>
+<li><strong>01:38</strong> Comme à la séance 3.6, la contribution d’un
+groupe est son poids, fois la</li>
+<li><strong>01:44</strong> hausse de son indice, divisé par l’indice
+d’ensemble de l’année d’avant.</li>
+<li><strong>01:51</strong> En 2019 et 2020, l’alimentation ne compte
+presque pas : l’inflation est de 2 %.</li>
+<li><strong>01:59</strong> Puis, de 2021 à 2023, elle ajoute à elle
+seule de 4 à 6 points par an.</li>
+<li><strong>02:06</strong> En 2025, elle fait baisser l’indice. Et en
+2026, elle repart. Le groupe divers, lui, pèse de plus en plus : 3,65
+points sur 6,34.</li>
+<li><strong>02:18</strong> Les six autres groupes restent entre un
+demi-point et 2 points. Le niveau change donc d’abord avec
+l’alimentation.</li>
+<li><strong>02:30</strong> Première idée : prévoir chaque groupe, puis
+additionner. Attention aux poids. Faisons le calcul à la main, avec deux
+groupes.</li>
+<li><strong>02:41</strong> Le premier pèse 0,4 et son indice vaut 110 :
+44. Son poids effectif est 44 sur 98, soit 0,449. On prévoit plus 2
+%.</li>
+<li><strong>02:52</strong> Le second pèse 0,6 et son indice vaut 90 :
+54. Poids effectif : 0,551. On prévoit plus un demi pour cent.</li>
+<li><strong>03:02</strong> L’indice d’ensemble vaut 98. L’inflation
+prévue : 0,449 fois 2, plus 0,551 fois un demi : 1,17 %.</li>
+<li><strong>03:11</strong> Avec les poids fixes, on trouverait 1,10 :
+c’est faux. Un groupe devenu cher pèse davantage.</li>
+<li><strong>03:19</strong> Dans l’indice d’Alger, le poids effectif des
+divers est passé de 8,9 % à 17,2 %.</li>
+<li><strong>03:28</strong> On estime la référence sur chacun des huit
+groupes, on prévoit, on additionne.</li>
+<li><strong>03:35</strong> Et l’on compare à la référence sur
+l’ensemble. À douze mois, l’erreur se mesure en points d’inflation.</li>
+<li><strong>03:45</strong> En validation, à douze mois : 2,26 pour
+l’ensemble, 2,40 pour la somme.</li>
+<li><strong>03:52</strong> Au test, à trois mois : égalité.</li>
+<li><strong>03:55</strong> Au test, à douze mois : 4,23 contre 4,19.
+Presque la même chose.</li>
+<li><strong>04:02</strong> Pourquoi si peu de différence ? Niveau
+doctorat. La prévision des moindres carrés est linéaire.</li>
+<li><strong>04:10</strong> Si les huit régressions ont les mêmes
+variables, additionner les prévisions, ou prévoir la somme, donne
+exactement le même résultat.</li>
+<li><strong>04:22</strong> Ici, quatorze variables sur seize sont
+communes : les mois et le Ramadan. Pour gagner, il faudrait une
+information propre à un groupe :</li>
+<li><strong>04:34</strong> les prix agricoles, par exemple. La première
+idée n’apporte presque rien.</li>
+<li><strong>04:42</strong> Deuxième idée : la monnaie et le dinar.</li>
+<li><strong>04:46</strong> Si l’on régresse les prix sur ces deux
+variables, en niveau, de 2002 à 2020, le R deux vaut 0,992. Magnifique ?
+Méfiance.</li>
+<li><strong>04:57</strong> Faisons une expérience. Voici deux séries
+tirées au hasard, sans aucun lien entre elles.</li>
+<li><strong>05:05</strong> Chacune ajoute, chaque mois, un choc à sa
+valeur d’avant. Ce sont des marches au hasard.</li>
+<li><strong>05:13</strong> Régressons l’une sur l’autre. R deux : 0,60.
+Statistique t : 18,4. Le test crie qu’il y a un lien. Il n’y en a
+aucun.</li>
+<li><strong>05:24</strong> Recommençons cinq cents fois. En niveau, le
+test voit un lien dans 84 % des cas.</li>
+<li><strong>05:31</strong> En variations, dans 3 % des cas : c’est
+normal. Granger et Newbold l’ont montré en 1974.</li>
+<li><strong>05:40</strong> Deux séries qui montent se ressemblent
+toujours. Un R deux de 0,992 ne prouve donc rien. Il faut un autre
+modèle, et un autre test.</li>
+<li><strong>05:53</strong> Le modèle à correction d’erreur suppose un
+niveau de long terme des prix.</li>
+<li><strong>05:59</strong> Il dépend de la monnaie, m, et du cours des
+devises, e. Chaque mois, les prix corrigent une part de leur retard :
+ici, 10 %.</li>
+<li><strong>06:11</strong> La monnaie augmente de 10 %, les devises de 5
+%. À long terme, les prix monteront de 3 plus 2, soit 5 %.</li>
+<li><strong>06:21</strong> Mois un : le retard est de 5. On en corrige
+un dixième : plus 0,50.</li>
+<li><strong>06:28</strong> Mois deux : il reste 4,50. Un dixième : 0,45.
+Total : 0,95.</li>
+<li><strong>06:34</strong> Mois trois : il reste 4,05. Un dixième :
+0,405. Total : 1,355.</li>
+<li><strong>06:40</strong> Et ainsi de suite. La moitié du retard est
+corrigée en logarithme de 0,5 sur logarithme de 0,9 : 6,6 mois. C’est la
+demi-vie.</li>
+<li><strong>06:53</strong> Voici le modèle, sur nos données. La
+variation des prix dépend de l’écart à un niveau de long terme, de la
+saison, et du Ramadan.</li>
+<li><strong>07:05</strong> On l’estime par moindres carrés, avec trois
+niveaux : les prix, la monnaie, le cours des devises.</li>
+<li><strong>07:13</strong> Le coefficient a est la vitesse de rappel.
+Les rapports donnent les élasticités de long terme.</li>
+<li><strong>07:23</strong> Sur 2002 à 2020 : 9 % de l’écart est corrigé
+chaque mois. Demi-vie : sept mois et demi.</li>
+<li><strong>07:31</strong> Si la monnaie augmente de 10 %, les prix
+montent de 2,9 % à long terme.</li>
+<li><strong>07:38</strong> Si les devises montent de 10 %, les prix
+montent de 4,2 %. Les signes sont bons, les tailles raisonnables.</li>
+<li><strong>07:48</strong> En bleu, le logarithme des prix. En orangé,
+le niveau de long terme calculé par le modèle. Ils avancent
+ensemble.</li>
+<li><strong>08:00</strong> Cette relation de long terme existe-t-elle
+vraiment ? On teste ensemble les trois niveaux.</li>
+<li><strong>08:09</strong> L’hypothèse nulle : les trois coefficients
+sont nuls.</li>
+<li><strong>08:13</strong> On compare la somme des carrés des résidus
+sans les niveaux, 107,85, et avec eux, 100,66. F vaut 4,81.</li>
+<li><strong>08:23</strong> Mais la table de Fisher ne convient pas : les
+niveaux ne sont pas stationnaires. Pesaran, Shin et Smith donnent deux
+bornes. À 10 % :</li>
+<li><strong>08:35</strong> 3,17 et 4,14. Sous la première, aucune
+relation détectée. Au-dessus de la seconde, il y en a une. Entre les
+deux, on ne conclut pas.</li>
+<li><strong>08:47</strong> Notre F, 4,81, est au-dessus. À 10 %, il y a
+une relation. À 5 %, la borne haute est 4,85 : il s’en faut de très
+peu.</li>
+<li><strong>08:58</strong> Bons signes, bon test : l’explication semble
+solide.</li>
+<li><strong>09:02</strong> Et ces valeurs ressemblent à celles d’une
+étude de la Banque d’Algérie, publiée en 2022 avec un modèle plus riche.
+Alors, prévoyons.</li>
+<li><strong>09:16</strong> Pour prévoir, il faut une hypothèse sur
+l’avenir de la monnaie et du dinar.</li>
+<li><strong>09:22</strong> Nous supposons le dinar inchangé, et la
+monnaie au rythme de ses douze derniers mois. Les modèles sont réestimés
+chaque janvier.</li>
+<li><strong>09:34</strong> À un mois : 0,70 pour la référence, 0,64 pour
+l’ARDL.</li>
+<li><strong>09:40</strong> À trois mois : 1,25 contre 1,11.</li>
+<li><strong>09:43</strong> À douze mois : 2,26 contre 1,95. L’ARDL gagne
+partout.</li>
+<li><strong>09:49</strong> Il explique bien, et il gagne en validation.
+Beaucoup de travaux s’arrêteraient là.</li>
+<li><strong>09:56</strong> Adopteriez-vous ce modèle ? Mettez la vidéo
+en pause, et décidez.</li>
+<li><strong>10:05</strong> Voici le test, de 2021 à 2025. Même méthode,
+mêmes couleurs, même échelle.</li>
+<li><strong>10:12</strong> À un mois : 0,70 contre 0,85. L’ARDL est
+derrière.</li>
+<li><strong>10:17</strong> À trois mois : 1,56 contre 2,05.</li>
+<li><strong>10:21</strong> À douze mois : 4,23 contre 6,07. Il perd
+partout, et nettement.</li>
+<li><strong>10:28</strong> Son erreur moyenne est de plus 4,66 points :
+il a prévu beaucoup trop bas.</li>
+<li><strong>10:36</strong> Pourquoi la validation nous a-t-elle trompés
+? Regardons les prévisions elles-mêmes. Chaque point donne l’inflation
+des douze mois suivants.</li>
+<li><strong>10:49</strong> En validation, l’inflation est basse. La
+référence, en jaune, prévoit trop haut. L’ARDL, en vert, prévoit plus
+bas en moyenne : il gagne.</li>
+<li><strong>11:01</strong> Puis l’inflation monte. L’ARDL, lui, continue
+de prévoir bas. Le même penchant, qui l’avait fait gagner, le fait
+perdre.</li>
+<li><strong>11:13</strong> Trois ans de validation, c’est un seul
+épisode d’inflation. On y juge le modèle, mais aussi la chance.</li>
+<li><strong>11:23</strong> Une objection : le modèle s’est peut-être
+trompé parce que nous avons mal deviné la monnaie et le dinar.</li>
+<li><strong>11:32</strong> Vérifions. Donnons-lui leurs vraies valeurs
+futures. C’est de la triche, bien sûr ; c’est une expérience.</li>
+<li><strong>11:42</strong> Sur trente-sept prévisions à douze mois : la
+référence, 4,28.</li>
+<li><strong>11:48</strong> L’ARDL, 6,84.</li>
+<li><strong>11:52</strong> Et l’ARDL qui connaît l’avenir : 7,16. Il ne
+fait pas mieux. Il fait pire.</li>
+<li><strong>11:59</strong> Ce ne sont donc pas les valeurs futures qui
+manquaient. C’est la relation elle-même qui n’a pas tenu.</li>
+<li><strong>12:08</strong> Meese et Rogoff ont fait cette expérience en
+1983, sur les taux de change.</li>
+<li><strong>12:17</strong> Regardons la relation se défaire. Voici
+l’écart, en pour cent, entre les prix et le niveau de long terme estimé
+sur 2002 à 2020.</li>
+<li><strong>12:28</strong> Pendant dix-neuf ans, l’écart monte, descend,
+et revient vers zéro : c’est le rappel.</li>
+<li><strong>12:37</strong> Puis il part, et ne revient plus. Fin 2024,
+les prix sont 16 % au-dessus de ce que la monnaie et le dinar
+expliquaient.</li>
+<li><strong>12:48</strong> Réestimons le modèle en ajoutant une année à
+la fois.</li>
+<li><strong>12:53</strong> Avec les données jusqu’à 2020, puis 2021, F
+est au-dessus de la borne haute. Ensuite, il tombe.</li>
+<li><strong>13:01</strong> Avec les données jusqu’à 2024, il vaut 2,35 :
+on ne détecte plus aucune relation. Et le rappel est divisé par près de
+quatre.</li>
+<li><strong>13:13</strong> Autre chose a poussé les prix : nous l’avons
+vu, d’abord l’alimentation.</li>
+<li><strong>13:19</strong> La Banque d’Algérie, pour 2021, met en avant
+les prix à l’importation. Ils ne sont pas dans notre modèle.</li>
+<li><strong>13:30</strong> Prenons du recul. L’ancien indice, en base
+1989, permet de remonter à 1991.</li>
+<li><strong>13:38</strong> Au début des années 1990, l’inflation atteint
+32 %. En 2000, elle est de 0,3 %.</li>
+<li><strong>13:45</strong> Le plus grand changement de niveau de la
+série est donc une baisse, en 1996 et 1997.</li>
+<li><strong>13:53</strong> La monnaie l’annonçait-elle ? Voici la
+croissance de M2.</li>
+<li><strong>13:58</strong> En 1998 et 1999, elle bondit de 29 puis 39 %.
+L’inflation, elle, reste à 5, puis 2,6 %.</li>
+<li><strong>14:06</strong> Sur 1991 à 2024, la corrélation est de 0,22
+la même année, et de 0,08 avec l’année d’avant.</li>
+<li><strong>14:14</strong> D’une année à l’autre, la monnaie n’annonce
+pas l’inflation. Cela ne dit rien d’un lien sur plusieurs
+décennies.</li>
+<li><strong>14:26</strong> Que répondre à notre question ?</li>
+<li><strong>14:29</strong> Rien de ce que nous avons essayé n’annonce un
+changement de niveau.</li>
+<li><strong>14:35</strong> Ni les groupes, ni la monnaie, ni le dinar.
+C’est un résultat, avec ses limites.</li>
+<li><strong>14:43</strong> Nous n’avons pas essayé les prix à
+l’importation, ni les prix agricoles. Ce sont les pistes les plus
+sérieuses.</li>
+<li><strong>14:53</strong> Il y a eu peu de changements de niveau depuis
+2002 : c’est peu d’exemples pour apprendre.</li>
+<li><strong>15:02</strong> Et ne pas prévoir ne veut pas dire ne pas
+agir. Une variable peut agir sur les prix, sans les annoncer à
+temps.</li>
+<li><strong>15:12</strong> En pratique :</li>
+<li><strong>15:14</strong> garder la référence pour prévoir, élargir les
+intervalles annuels, et suivre chaque mois les contributions de
+l’alimentation et des divers.</li>
+<li><strong>15:26</strong> Elles disent vite où le niveau change, même
+si elles ne disent pas quand.</li>
+<li><strong>15:34</strong> Retenons quatre idées.</li>
+<li><strong>15:38</strong> Un : deux séries qui montent se ressemblent
+toujours.</li>
+<li><strong>15:43</strong> Deux : une relation de long terme se teste
+avec les bornes, pas avec la table de Fisher.</li>
+<li><strong>15:52</strong> Trois : une validation courte juge aussi la
+chance.</li>
+<li><strong>15:57</strong> Quatre : expliquer n’est pas prévoir. Seul un
+test sur des données neuves peut le dire.</li>
+<li><strong>16:07</strong> À vous. a : deux groupes de même poids,
+d’indices 300 et 100. On prévoit plus 4 % et zéro. Quelle inflation
+d’ensemble ? b :</li>
+<li><strong>16:18</strong> un rappel de moins 0,2 et un retard de 4 %.
+De combien montent les prix aux mois un et deux ?</li>
+<li><strong>16:26</strong> c : F vaut 3,59. Que conclure avec les bornes
+à 10 % ?</li>
+<li><strong>16:31</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>16:36</strong> a : le premier groupe pèse 150 sur 200, soit
+0,75. Fois 4 : 3 %. b : un cinquième de 4, soit 0,80 ;</li>
+<li><strong>16:45</strong> puis un cinquième de 3,2, soit 0,64. c : 3,59
+est entre les deux bornes : on ne conclut pas.</li>
+<li><strong>16:53</strong> Les références sont dans le chapitre de
+cours. Merci, et à bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

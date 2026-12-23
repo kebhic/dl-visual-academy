@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 2.8 — Application : prévoir l&#x27;inflation · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 2 · Séquences et attention</a> › Séance 2.8</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 2 · Séance 2.8 sur 8 · 20 min 36 s</p>
+<h1>Application : prévoir l&#x27;inflation</h1>
+<p class='avertissement' role='note'><strong>Données simulées.</strong> La série d&#x27;inflation de cette séance est simulée (288 mois, janvier 2002 à décembre 2025, générateur de Park et Miller, graine 2801) : elle imite une inflation mensuelle avec saison et chocs, mais ne décrit aucune économie réelle. Les programmes du TP lisent un fichier serie_inflation.csv s&#x27;il est présent, pour refaire la même étude sur une série réelle.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m2-s08/affiche.jpg" data-hls="../../../media/m2-s08/index.m3u8" aria-label="Application : prévoir l&#x27;inflation">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m2-s08/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M2_S08_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M2_S08_cours.pdf · 291 Ko</span></li>
+<li><a href='docs/DLVA_M2_S08_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M2_S08_exercices.pdf · 223 Ko</span></li>
+<li><a href='docs/DLVA_M2_S08_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M2_S08_tp.pdf · 410 Ko</span></li>
+<li><a href='docs/DLVA_M2_S08_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M2_S08_synthese.pdf · 210 Ko</span></li>
+<li><a href='docs/DLVA_M2_S08_projet.pdf' download>Projet : cahier des charges et grille</a> <span>DLVA_M2_S08_projet.pdf · 213 Ko</span></li>
+<li><a href='docs/tp_m2s08.R' download>Programme R</a> <span>tp_m2s08.R · 15 Ko</span></li>
+<li><a href='docs/tp_m2s08.py' download>Programme Python</a> <span>tp_m2s08.py · 13 Ko</span></li>
+<li><a href='docs/DLVA_M2_S08_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M2_S08_documents.zip · 1,4 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Séance 2.8, la dernière du module 2.</li>
+<li><strong>00:10</strong> Nous avons construit des réseaux récurrents,
+l’attention, un petit Transformer, et un protocole d’évaluation.</li>
+<li><strong>00:19</strong> Il est temps de tout appliquer à une série
+économique.</li>
+<li><strong>00:25</strong> Question : sur une série d’inflation
+mensuelle, le réseau bat-il le modèle autorégressif ?</li>
+<li><strong>00:34</strong> Les données sont simulées : elles imitent une
+inflation mensuelle, de janvier 2002 à décembre 2025.</li>
+<li><strong>00:42</strong> Les mêmes programmes s’appliqueront sans
+modification à la série réelle.</li>
+<li><strong>00:51</strong> À la fin de cette séance, vous saurez : un,
+préparer une série d’inflation, avec sa saison, son découpage et sa
+standardisation.</li>
+<li><strong>01:03</strong> Deux : choisir les modèles sur une période de
+validation, jamais sur le test.</li>
+<li><strong>01:10</strong> Trois : comparer l’AR, l’AR saisonnier, le
+LSTM et le Transformer à un, trois et douze mois.</li>
+<li><strong>01:19</strong> Quatre : lire les résultats de façon critique
+: gain, test, stabilité selon la graine, coût en paramètres.</li>
+<li><strong>01:29</strong> Cinq : reprendre le tout comme gabarit pour
+le projet du module 3.</li>
+<li><strong>01:37</strong> D’abord la série et sa saison.</li>
+<li><strong>01:41</strong> Ensuite le protocole, et les choix faits sur
+la validation.</li>
+<li><strong>01:47</strong> Puis les deux réseaux, et leur
+apprentissage.</li>
+<li><strong>01:52</strong> Ensuite les résultats, à trois horizons, avec
+leurs tests.</li>
+<li><strong>01:58</strong> Enfin une lecture critique, et le gabarit du
+projet.</li>
+<li><strong>02:04</strong> La variable : pi t, la variation de l’indice
+des prix d’un mois à l’autre, en pour cent.</li>
+<li><strong>02:12</strong> Ici, deux cent quatre-vingt-huit mois
+simulés, de janvier 2002 à décembre 2025.</li>
+<li><strong>02:19</strong> La simulation :</li>
+<li><strong>02:21</strong> une moyenne de 0,40 % par mois, un profil
+saisonnier fixe, deux chocs, et un écart</li>
+<li><strong>02:28</strong> qui persiste à moitié d’un mois sur l’autre,
+avec un bruit d’écart-type 0,25.</li>
+<li><strong>02:35</strong> L’inflation que l’on cite dans la presse est
+le glissement annuel : le produit des douze dernières variations.</li>
+<li><strong>02:46</strong> En image, le glissement annuel simulé. Il
+oscille autour de 5 %, avec deux bosses, en rouge pâle : les deux
+chocs.</li>
+<li><strong>02:57</strong> Quelques valeurs : 2,06 % en décembre 2011,
+5,91 % en décembre 2012 ; 7,45 % en décembre 2021, 10,16 % en décembre
+2022.</li>
+<li><strong>03:07</strong> Notez que le second choc tombera dans la
+période de test :</li>
+<li><strong>03:12</strong> aucun modèle ne l’aura vu pendant son
+estimation. C’est la situation réelle d’un prévisionniste.</li>
+<li><strong>03:22</strong> Une inflation mensuelle a une saison :
+certains mois, les prix montent plus que d’autres. Il faut la voir avant
+de modéliser.</li>
+<li><strong>03:34</strong> Moyenne des seize mois de janvier de 2002 à
+2017 : 0,779 %. L’autocorrélation d’ordre un vaut 0,398, celle d’ordre
+douze 0,327 :</li>
+<li><strong>03:45</strong> la série se souvient du mois précédent et du
+même mois l’an dernier. D’où l’AR saisonnier :</li>
+<li><strong>03:53</strong> une constante par mois, les indicatrices de
+l’économètre, plus quelques retards.</li>
+<li><strong>04:02</strong> Les seize années d’estimation, mois par mois.
+Janvier et août dominent, juin est le plus calme.</li>
+<li><strong>04:10</strong> En jaune, le profil qui a servi à simuler :
+les moyennes le retrouvent, au bruit près.</li>
+<li><strong>04:18</strong> Un AR sur les retards ne voit la saison
+qu’indirectement, à travers la valeur d’il y a douze mois, elle-même
+bruitée.</li>
+<li><strong>04:29</strong> Les indicatrices la donnent directement, avec
+douze constantes.</li>
+<li><strong>04:34</strong> Un réseau, lui, devra l’apprendre seul, dans
+ses fenêtres de vingt-quatre mois.</li>
+<li><strong>04:43</strong> Le protocole, fixé avant de regarder le
+test.</li>
+<li><strong>04:47</strong> Estimation : de 2002 à 2017, cent
+quatre-vingt-douze mois. Validation : 2018 à 2020, trente-six mois. Test
+: 2021 à 2025, soixante mois.</li>
+<li><strong>05:00</strong> Cinq règles. Un : on centre et on réduit avec
+la moyenne et l’écart-type de l’estimation seulement.</li>
+<li><strong>05:09</strong> Deux : tous les choix se font sur la
+validation : l’ordre des AR, le pas où l’on arrête les réseaux.</li>
+<li><strong>05:19</strong> Trois : pendant le test, les paramètres sont
+fixés ; l’origine avance de décembre 2020 à fin 2025, et seules les
+données s’ajoutent.</li>
+<li><strong>05:31</strong> Quatre : on prévoit à un, trois et douze
+mois, en itérant ; cela donne soixante, cinquante-huit et quarante-neuf
+prévisions.</li>
+<li><strong>05:43</strong> Cinq : deux références, le naïf et le naïf
+saisonnier, et des écarts testés comme à la séance 2.7.</li>
+<li><strong>05:53</strong> Premier choix : l’ordre des modèles
+autorégressifs, sur la validation.</li>
+<li><strong>06:00</strong> Les AR de un à treize retards. Le meilleur en
+validation est l’AR un, 0,384.</li>
+<li><strong>06:07</strong> Ajouter des retards n’aide pas : l’AR douze
+fait 0,417, l’AR treize 0,490.</li>
+<li><strong>06:14</strong> L’AR saisonnier, avec zéro à trois retards :
+0,327, 0,315, 0,3125 et 0,3127. On retient deux retards :</li>
+<li><strong>06:23</strong> douze indicatrices plus deux coefficients,
+quatorze paramètres. Il fait nettement mieux que tous les AR sans
+indicatrices.</li>
+<li><strong>06:34</strong> Les coefficients estimés : janvier 0,679,
+août 0,529, juin moins 0,050 ;</li>
+<li><strong>06:40</strong> et les deux retards, 0,432 et 0,187. Ces
+choix ont été faits sur 2018 à 2020, sans jamais regarder le test.</li>
+<li><strong>06:52</strong> Deux réseaux des séances précédentes, repris
+sans retouche : le LSTM de la séance 2.4, et le bloc Transformer de la
+séance 2.6.</li>
+<li><strong>07:03</strong> Les entrées : la série centrée-réduite, avec
+la moyenne 0,378 et l’écart-type 0,360 de l’estimation.</li>
+<li><strong>07:12</strong> Chaque réseau lit les vingt-quatre derniers
+mois et prévoit le suivant.</li>
+<li><strong>07:18</strong> Cela fait cent soixante-huit fenêtres
+d’estimation et trente-six de validation.</li>
+<li><strong>07:25</strong> Pour prévoir plus loin, la prévision rentre
+dans la fenêtre, comme pour l’AR.</li>
+<li><strong>07:33</strong> Les tailles. Le LSTM à huit cellules a trois
+cent soixante et un paramètres ; PyTorch compte deux vecteurs de
+biais.</li>
+<li><strong>07:43</strong> Le Transformer en a cinq cent soixante et un.
+L’AR saisonnier, quatorze. Pour cent quatre-vingt-douze mois
+d’estimation.</li>
+<li><strong>07:55</strong> L’apprentissage : Adam, pas de 0,01, cinq
+cents pas.</li>
+<li><strong>07:59</strong> Tous les vingt-cinq pas, on mesure l’erreur
+de validation et l’on garde le meilleur pas :</li>
+<li><strong>08:07</strong> l’arrêt précoce. D’abord avec la graine 2801,
+puis avec cinq graines. Aucun réglage n’est fait au vu du test.</li>
+<li><strong>08:18</strong> Regardons le LSTM apprendre, avec la graine
+2801.</li>
+<li><strong>08:23</strong> En bleu, l’erreur sur les données
+d’estimation : elle descend sans cesse. En pointillé, le niveau du bruit
+de la simulation, 0,25 :</li>
+<li><strong>08:35</strong> aucun modèle ne peut prévoir mieux en
+moyenne. Le LSTM passe en dessous dès trois cents pas : il apprend le
+bruit.</li>
+<li><strong>08:46</strong> En orange, la validation. Elle baisse
+jusqu’au pas deux cent vingt-cinq, 0,360, puis remonte à plus de
+0,5.</li>
+<li><strong>08:55</strong> L’arrêt précoce garde le pas deux cent
+vingt-cinq.</li>
+<li><strong>09:00</strong> Trois cent soixante et un paramètres pour
+cent soixante-huit fenêtres :</li>
+<li><strong>09:06</strong> c’est le sur-apprentissage du module 1, en
+accéléré. Le Transformer, lui, s’arrête dès le pas cinquante.</li>
+<li><strong>09:15</strong> Un détail technique :</li>
+<li><strong>09:17</strong> au-delà de trois cent cinquante pas, les
+trajectoires de R, NumPy et PyTorch se séparent, car les arrondis
+s’amplifient ;</li>
+<li><strong>09:28</strong> les pas retenus sont tous antérieurs, et
+identiques.</li>
+<li><strong>09:34</strong> Calculons à la main une prévision itérée.
+L’AR saisonnier, à l’origine décembre 2020, prévoit janvier, février et
+mars 2021.</li>
+<li><strong>09:46</strong> Les données : novembre 2020, moins 0,0087 ;
+décembre 2020, 0,0443. Les coefficients :</li>
+<li><strong>09:53</strong> les effets de janvier, février et mars, et
+les deux retards, 0,4317 et 0,1875.</li>
+<li><strong>10:01</strong> Janvier : l’effet de janvier, plus 0,4317
+fois décembre, plus 0,1875 fois novembre :</li>
+<li><strong>10:09</strong> 0,6968. Février : on n’a pas janvier, alors
+on prend sa prévision, 0,6968 :</li>
+<li><strong>10:15</strong> résultat 0,3254. Mars : on réutilise les deux
+prévisions : 0,3504. Chaque pas ajoute l’incertitude du précédent.</li>
+<li><strong>10:26</strong> Les valeurs simulées réalisées : 0,4583,
+0,0166 et 0,6894. Les erreurs sont donc de moins 0,24, moins 0,31 et
+plus 0,34.</li>
+<li><strong>10:36</strong> Le réseau procède de même : sa prévision
+entre dans sa fenêtre. À douze mois, on itère douze fois.</li>
+<li><strong>10:47</strong> Le test, à un mois, sur les soixante mois de
+2021 à 2025.</li>
+<li><strong>10:52</strong> En blanc, la série réalisée, en pour cent par
+mois. La zone rouge pâle marque le choc de 2022, que personne n’a vu
+pendant l’estimation.</li>
+<li><strong>11:05</strong> En vert, l’AR saisonnier : il suit le rythme
+des mois, et rattrape le choc avec un mois de retard, par ses
+retards.</li>
+<li><strong>11:16</strong> En violet, le LSTM de graine 2801. Il a
+appris une saison, mais il s’écarte plus souvent.</li>
+<li><strong>11:24</strong> Les erreurs moyennes : 0,267 pour l’AR
+saisonnier, 0,424 pour ce LSTM, 0,356 pour le naïf.</li>
+<li><strong>11:32</strong> Et comme la série est simulée, on connaît le
+vrai modèle : 0,236. L’AR saisonnier en est tout proche.</li>
+<li><strong>11:43</strong> Le tableau complet, à un, trois et douze
+mois. Les réseaux sont ceux de la graine 2801.</li>
+<li><strong>11:51</strong> Le naïf : 0,356 à un mois, 0,475 à trois
+mois, 0,347 à douze mois.</li>
+<li><strong>11:58</strong> Le naïf saisonnier : 0,408, 0,407, 0,347. À
+douze mois, il donne exactement la même prévision que le naïf.</li>
+<li><strong>12:08</strong> L’AR un : 0,326, 0,385, 0,372.</li>
+<li><strong>12:11</strong> L’AR saisonnier : 0,267, 0,339, 0,342. Le
+meilleur, à chaque horizon, en jaune.</li>
+<li><strong>12:19</strong> Le LSTM : 0,424, 0,549, 0,411 : moins bon que
+le naïf à un et trois mois.</li>
+<li><strong>12:26</strong> Le Transformer : 0,293, 0,364, 0,361 : le
+meilleur des réseaux ici, sans atteindre l’AR saisonnier.</li>
+<li><strong>12:35</strong> À douze mois, tous les modèles se resserrent
+: la persistance s’est éteinte, il ne reste que la saison.</li>
+<li><strong>12:44</strong> La MASE de l’AR saisonnier, qui compare au
+naïf saisonnier dans l’échantillon, vaut 0,62, 0,86 et 0,85.</li>
+<li><strong>12:55</strong> Point de niveau doctorat : ces écarts
+sont-ils significatifs ?</li>
+<li><strong>13:01</strong> Test de Diebold et Mariano corrigé, avec les
+autocovariances jusqu’à l’ordre h moins un.</li>
+<li><strong>13:09</strong> L’AR saisonnier contre le naïf :
+significativement meilleur à un et trois mois, avec des p-valeurs de
+0,004 et 0,001.</li>
+<li><strong>13:19</strong> À douze mois, p égale 0,87 : on ne les
+distingue plus.</li>
+<li><strong>13:25</strong> Le LSTM contre l’AR saisonnier : statistique
+positive, le LSTM fait pire ;</li>
+<li><strong>13:31</strong> significatif à un mois, p égale 0,002, et
+tout juste à trois mois, 0,050.</li>
+<li><strong>13:39</strong> Le Transformer contre l’AR saisonnier : il
+fait pire aussi, mais sans écart significatif : p égale 0,25, 0,46 et
+0,056.</li>
+<li><strong>13:50</strong> Rappel de lecture : une statistique positive
+veut dire que le premier modèle fait pire.</li>
+<li><strong>13:57</strong> Et avec quarante-neuf à soixante prévisions,
+un écart non significatif veut dire : on ne sait pas. Pas : les deux
+modèles se valent.</li>
+<li><strong>14:11</strong> Une seule graine ne suffit pas. Refaisons
+l’apprentissage avec cinq graines par réseau, tout le reste
+identique.</li>
+<li><strong>14:21</strong> En violet, les cinq LSTM : de 0,323 à 0,424,
+médiane 0,334. En bleu, les cinq Transformer :</li>
+<li><strong>14:29</strong> de 0,293 à 0,401, médiane 0,387. Entourée en
+jaune, la graine que la validation aurait choisie : 2802 dans les deux
+cas.</li>
+<li><strong>14:40</strong> Les repères : le vrai modèle, 0,236 ; l’AR
+saisonnier, 0,267 ; le naïf, 0,356.</li>
+<li><strong>14:47</strong> Aucun des dix réseaux ne bat l’AR saisonnier.
+Six sur dix battent le naïf.</li>
+<li><strong>14:54</strong> Avec la graine choisie par la validation, le
+LSTM fait 0,329 et le Transformer 0,387.</li>
+<li><strong>15:02</strong> Le meilleur réseau au test, le Transformer
+2801, à 0,293, n’aurait pas été choisi :</li>
+<li><strong>15:09</strong> sa validation était moins bonne. C’est
+l’instabilité selon la graine, et elle compte autant que l’erreur.</li>
+<li><strong>15:21</strong> Lecture critique. Le gain d’abord : aucun
+réseau ne bat l’AR saisonnier, à aucun horizon.</li>
+<li><strong>15:30</strong> Le test : l’écart est significatif contre le
+LSTM à un mois ; ailleurs, on ne sait pas.</li>
+<li><strong>15:38</strong> La stabilité : d’une graine à l’autre,
+l’erreur d’un même réseau varie de trente et un à trente-sept pour
+cent.</li>
+<li><strong>15:48</strong> Le coût : quatorze paramètres contre trois
+cent soixante et un et cinq cent soixante et un, pour cent
+quatre-vingt-douze mois.</li>
+<li><strong>16:00</strong> Pourquoi ? La série est courte, et sa
+structure est linéaire : c’est exactement la case de la séance 2.7 où
+l’AR gagne.</li>
+<li><strong>16:13</strong> Sur la série réelle, plusieurs choses peuvent
+changer.</li>
+<li><strong>16:18</strong> Le Ramadan se déplace d’environ onze jours
+par an dans le calendrier : douze indicatrices fixes le captent
+mal.</li>
+<li><strong>16:28</strong> Il y a des prix administrés, des changements
+de base de l’indice, des ruptures.</li>
+<li><strong>16:36</strong> Avant de conclure en faveur d’un réseau, il
+faudra donc donner à l’AR une variable pour le Ramadan.</li>
+<li><strong>16:45</strong> Le protocole et les programmes restent les
+mêmes : seul le fichier de données change.</li>
+<li><strong>16:54</strong> Voici le gabarit que le module 3 reprendra
+tel quel : une note de prévision de quatre pages, avec son script.</li>
+<li><strong>17:05</strong> Un : la question, quelle variable, quel
+horizon, pour qui. Deux : les données, leur source, leur période, leur
+transformation, leur saison.</li>
+<li><strong>17:18</strong> Trois : le découpage, daté. Quatre : les
+références, dont l’AR saisonnier.</li>
+<li><strong>17:25</strong> Cinq : les modèles et leurs tailles. Six : le
+protocole, avec les choix faits sur la validation.</li>
+<li><strong>17:34</strong> Sept : les résultats par horizon, testés.
+Huit : la lecture critique, gain, stabilité, coût, et limites.</li>
+<li><strong>17:44</strong> Côté programme, rien à réécrire :</li>
+<li><strong>17:47</strong> les deux scripts du TP lisent un fichier
+serie inflation point csv s’il existe, avec la date et la variation
+mensuelle ;</li>
+<li><strong>17:57</strong> sinon, ils simulent. La règle du module 3
+tient en une phrase :</li>
+<li><strong>18:03</strong> un réseau n’est retenu que s’il bat l’AR et
+le naïf, écart testé ; sinon, on explique pourquoi.</li>
+<li><strong>18:13</strong> Faisons le bilan de la séance, et du
+module.</li>
+<li><strong>18:17</strong> Un : voir la saison avant de modéliser ; l’AR
+saisonnier en tient compte avec douze indicatrices.</li>
+<li><strong>18:27</strong> Deux : tout choisir sur la validation, et
+fixer les paramètres pendant le test.</li>
+<li><strong>18:34</strong> Trois : sur cette série simulée, l’AR
+saisonnier gagne à un, trois et douze mois.</li>
+<li><strong>18:42</strong> Quatre : un réseau se juge sur plusieurs
+graines, pas sur la meilleure.</li>
+<li><strong>18:49</strong> Cinq : le gabarit et les programmes servent
+tels quels au projet du module 3.</li>
+<li><strong>18:58</strong> À vous. a : un effet du mois de 0,5, des
+retards 0,4 et 0,2, une dernière valeur de un et une avant-dernière de
+zéro.</li>
+<li><strong>19:08</strong> Quelle prévision ? b : douze mois de suite à
+0,5 % :</li>
+<li><strong>19:13</strong> quel glissement annuel ? c :</li>
+<li><strong>19:15</strong> combien de paramètres pour un LSTM à quatre
+cellules et une entrée, avec deux vecteurs de biais et une sortie
+linéaire ?</li>
+<li><strong>19:27</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>19:32</strong> a : 0,5 plus 0,4 fois un, plus 0,2 fois zéro
+: 0,9. b : 1,005 puissance douze, moins un : 6,17 %, un peu plus que
+six. c :</li>
+<li><strong>19:42</strong> quatre fois quatre fois cinq, quatre-vingts,
+plus deux vecteurs de seize biais, plus cinq pour la sortie : cent
+dix-sept.</li>
+<li><strong>19:55</strong> Le module 2 s’achève. Nous avons vu les
+séquences : fenêtres, réseaux récurrents, LSTM et GRU, puis l’attention
+et le Transformer ;</li>
+<li><strong>20:07</strong> puis l’évaluation, avec l’origine mobile et
+le test de Diebold et Mariano, et enfin une application complète.</li>
+<li><strong>20:18</strong> Le module 3 sera le projet : une série
+réelle, une question économique, et ce gabarit.</li>
+<li><strong>20:26</strong> Les références sont dans le chapitre de
+cours. Merci d’avoir suivi ce module.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

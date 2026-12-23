@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 10 — Paramètres du réseau : matrices de poids, vecteurs de biais et nombre de paramètres · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-B">Partie B</a> › Épisode 10</nav>
+<article class="fiche partie-a">
+<p class="surtitre">Épisode 10 · Partie B · 9 min 53 s</p>
+<h1>Paramètres du réseau : matrices de poids, vecteurs de biais et nombre de paramètres</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e10/affiche.jpg" data-hls="../../media/e10/index.m3u8" aria-label="Paramètres du réseau : matrices de poids, vecteurs de biais et nombre de paramètres">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e10/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e09/">← Épisode 09 · Fonctions d&#x27;activation : ReLU, Sigmoid, Tanh, Leaky ReLU et Softmax</a>
+<a class="suiv" href="../e11/">Épisode 11 · Propagation avant (forward propagation) : de l&#x27;entrée à la prédiction →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:06</strong> Entraîner un réseau, c’est lui faire choisir
+des nombres : ses poids et ses biais. Mais combien y en a-t-il ?</li>
+<li><strong>00:16</strong> Voici le réseau de l’épisode 8. Chaque trait
+porte un poids ; chaque neurone qui calcule porte un biais.</li>
+<li><strong>00:26</strong> Savoir les compter, c’est mesurer la taille
+du modèle, et donc ce qu’il faudra de données pour l’estimer.</li>
+<li><strong>00:37</strong> Premier objectif : donner les dimensions de
+chaque matrice de poids et de chaque vecteur de biais.</li>
+<li><strong>00:47</strong> Deuxième objectif : établir la formule du
+nombre total de paramètres.</li>
+<li><strong>00:53</strong> Troisième objectif : comparer des
+architectures, et les situer face à la régression linéaire.</li>
+<li><strong>01:03</strong> Ouvrons nos quatre espaces, et revenons à une
+seule couche : deux entrées, trois neurones.</li>
+<li><strong>01:12</strong> Écrivons la matrice des poids. Chaque
+coefficient correspond à un trait :</li>
+<li><strong>01:18</strong> la ligne désigne le neurone d’arrivée, la
+colonne l’entrée de départ.</li>
+<li><strong>01:25</strong> Trois neurones, donc trois lignes. Deux
+entrées, donc deux colonnes. Trois fois deux : six poids.</li>
+<li><strong>01:34</strong> Le vecteur des biais, maintenant : un biais
+par neurone qui calcule. Trois neurones, trois biais.</li>
+<li><strong>01:43</strong> Au total, cette couche possède neuf
+paramètres.</li>
+<li><strong>01:48</strong> Généralisons. Une couche de n l neurones, qui
+reçoit n l moins 1 valeurs, possède une matrice à n l lignes et n l
+moins 1 colonnes.</li>
+<li><strong>02:01</strong> Son nombre de paramètres est donc : n l fois
+n l moins 1, plus n l. Soit n l, facteur de n l moins 1, plus un.</li>
+<li><strong>02:11</strong> Cette forme se lit bien : chaque neurone
+possède un poids par valeur reçue, plus un biais.</li>
+<li><strong>02:19</strong> Exactement comme une régression avec sa
+constante.</li>
+<li><strong>02:25</strong> Appliquons cette formule au réseau complet :
+2, 3, 3, 2, 1. Reconstruisons-le.</li>
+<li><strong>02:37</strong> Première couche : 3 neurones, 2 entrées. 3
+fois 2, six poids ; 3 biais. Neuf paramètres.</li>
+<li><strong>02:46</strong> Deuxième couche : 3 neurones, qui reçoivent 3
+valeurs. Neuf poids, 3 biais : douze paramètres.</li>
+<li><strong>02:55</strong> Troisième couche : 2 neurones, 3 valeurs
+reçues. Six poids, 2 biais : huit paramètres.</li>
+<li><strong>03:03</strong> Couche de sortie : 1 neurone, 2 valeurs
+reçues. Deux poids, 1 biais : trois paramètres.</li>
+<li><strong>03:11</strong> Additionnons chaque colonne. 23 poids, 9
+biais. Au total : 32 paramètres.</li>
+<li><strong>03:18</strong> Ce petit réseau, que l’on dessine en quelques
+secondes, contient déjà 32 nombres à apprendre.</li>
+<li><strong>03:28</strong> Écrivons le résultat général. Pour un réseau
+de L couches, on additionne les paramètres de toutes les couches.</li>
+<li><strong>03:39</strong> On range tous ces nombres dans un seul
+vecteur, noté thêta. C’est lui que l’apprentissage devra
+déterminer.</li>
+<li><strong>03:49</strong> Déroulons-le pour notre réseau. Les six poids
+de la première couche, puis ses trois biais.</li>
+<li><strong>03:57</strong> Les neuf poids et les trois biais de la
+deuxième.</li>
+<li><strong>04:02</strong> Ceux de la troisième couche.</li>
+<li><strong>04:06</strong> Et ceux de la sortie.</li>
+<li><strong>04:10</strong> Trente-deux cases : thêta est un vecteur de
+dimension 32. Apprendre, ce sera chercher un point dans cet espace.</li>
+<li><strong>04:20</strong> Vérifions la formule sur un autre réseau : 5
+entrées, puis 8, 4 et 1 neurones.</li>
+<li><strong>04:28</strong> 8 fois 6 : 48. 4 fois 9 : 36. 1 fois 5 :
+5.</li>
+<li><strong>04:33</strong> Au total : 89 paramètres.</li>
+<li><strong>04:37</strong> Comparons maintenant trois architectures.
+Toutes ont 10 entrées et une sortie.</li>
+<li><strong>04:45</strong> Réseau A : une seule couche cachée de 64
+neurones. 64 fois 11, plus 65 : 769 paramètres.</li>
+<li><strong>04:53</strong> Réseau B : les mêmes 64 neurones, répartis en
+deux couches de 32. 352, plus 1 056, plus 33 : 1 441 paramètres.</li>
+<li><strong>05:04</strong> Réseau C : deux couches de 64 neurones. 704,
+plus 4 160, plus 65 : 4 929 paramètres.</li>
+<li><strong>05:12</strong> Lisons ce résultat. A et B ont le même nombre
+de neurones cachés ; pourtant B a presque deux fois plus de
+paramètres.</li>
+<li><strong>05:23</strong> Quant au réseau C, il en compte plus de six
+fois plus que A.</li>
+<li><strong>05:29</strong> La raison est dans le produit n l fois n l
+moins 1.</li>
+<li><strong>05:33</strong> Entre deux couches cachées, chaque neurone
+est relié à tous ceux de la couche précédente.</li>
+<li><strong>05:42</strong> Entre deux couches de largeur n, il y a n au
+carré poids.</li>
+<li><strong>05:47</strong> Doubler la largeur quadruple ce bloc : 32
+fois 32 donne 1 024 ; 64 fois 64 donne 4 096.</li>
+<li><strong>05:56</strong> Situons ces nombres par rapport à
+l’économétrie. Prenons dix variables explicatives.</li>
+<li><strong>06:04</strong> La régression linéaire estime dix
+coefficients et une constante : 11 paramètres.</li>
+<li><strong>06:12</strong> Notre réseau A, le plus petit des trois, en
+compte 769 : soixante-dix fois plus.</li>
+<li><strong>06:20</strong> Supposons, à titre d’illustration, un
+échantillon de 200 observations : un ordre de grandeur courant pour des
+séries macroéconomiques.</li>
+<li><strong>06:32</strong> Pour la régression : 200 observations pour 11
+paramètres. Environ 18 observations par paramètre.</li>
+<li><strong>06:41</strong> Pour le réseau : les mêmes 200 observations,
+mais 769 paramètres. Environ un quart d’observation par paramètre.</li>
+<li><strong>06:52</strong> Le réseau a plus de paramètres que
+d’observations.</li>
+<li><strong>06:56</strong> Il a donc la capacité d’apprendre
+l’échantillon par cœur, au lieu d’en dégager la loi générale.</li>
+<li><strong>07:05</strong> Ce n’est pas interdit, et c’est même fréquent
+en pratique.</li>
+<li><strong>07:10</strong> Mais cela impose des précautions, que nous
+étudierons à l’épisode 21 : validation, régularisation, arrêt
+précoce.</li>
+<li><strong>07:22</strong> Dernière différence avec la régression :
+peut-on interpréter un poids comme on interprète un coefficient bêta
+?</li>
+<li><strong>07:32</strong> Reprenons les nombres de l’épisode 6. Pour
+l’entrée 1, 2, les trois neurones cachés produisent 1, 0 et 1,5.</li>
+<li><strong>07:42</strong> La sortie est une somme : chaque activation
+multipliée par son poids, plus le biais.</li>
+<li><strong>07:50</strong> Avec les poids 0,5 ; moins 1 ; et 2, et un
+biais de 0,1.</li>
+<li><strong>07:56</strong> Échangeons maintenant deux neurones cachés,
+le premier et le troisième, chacun emportant ses poids et son
+biais.</li>
+<li><strong>08:06</strong> Les matrices ont changé : les lignes de W 1
+sont permutées, les colonnes de W 2 aussi.</li>
+<li><strong>08:14</strong> Mais la somme contient les mêmes termes, dans
+un autre ordre.</li>
+<li><strong>08:20</strong> La sortie est identique : 3,6. Et c’est vrai
+pour toute entrée. Deux vecteurs thêta différents décrivent exactement
+la même fonction.</li>
+<li><strong>08:32</strong> Avec trois neurones cachés, il y a 3
+factorielle, soit 6 façons de les ordonner : au moins 6 écritures du
+même réseau.</li>
+<li><strong>08:43</strong> Conséquence : un poids pris isolément n’a pas
+de signification propre. On interprète ce que calcule le réseau, pas ses
+paramètres un à un.</li>
+<li><strong>08:57</strong> Résumons.</li>
+<li><strong>09:01</strong> Chaque couche possède une matrice de poids, à
+n l lignes et n l moins 1 colonnes, et un vecteur de n l biais.</li>
+<li><strong>09:11</strong> Le nombre total de paramètres est la somme,
+sur les couches, de n l fois n l moins 1 plus un.</li>
+<li><strong>09:20</strong> La largeur coûte cher : entre deux couches
+larges, le nombre de poids croît comme le carré.</li>
+<li><strong>09:28</strong> Enfin, thêta dépasse souvent le nombre
+d’observations, et ses composantes ne s’interprètent pas une à une.</li>
+<li><strong>09:39</strong> Nous savons ce que contient le réseau. Il est
+temps de le faire calculer, de l’entrée jusqu’à la sortie.</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3
+id="paramètres-du-réseau-matrices-de-poids-vecteurs-de-biais-et-nombre-de-paramètres">Paramètres
+du réseau : matrices de poids, vecteurs de biais et nombre de
+paramètres</h3>
+<p><strong>Durée</strong> : environ 10 min · <strong>Prérequis</strong>
+: épisodes 04, 06, 07, 08 · <strong>Suite</strong> : épisode 11
+(propagation avant)</p>
+<h4 id="objectifs">1. Objectifs</h4>
+<ol type="1">
+<li>Donner les dimensions de chaque matrice de poids et de chaque
+vecteur de biais.</li>
+<li>Établir la formule du nombre total de paramètres.</li>
+<li>Comparer des architectures et les situer face à la régression
+linéaire.</li>
+</ol>
+<h4 id="plan-du-film">2. Plan du film</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scène</th>
+<th>Contenu</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>Question : combien de nombres à apprendre ? Objectifs</td>
+<td>introduction</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>Une couche
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>→</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2 \to 3</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">W^{(1)}</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3\times2</annotation></semantics></math>),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">b^{(1)}</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>),
+9 paramètres ; formule par couche</td>
+<td>démonstration</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>Réseau
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3,3,2,1)</annotation></semantics></math>
+: comptage couche par couche, total 32</td>
+<td>calcul</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>Formule générale ; vecteur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>32</mn></msup></mrow><annotation encoding="application/x-tex">\theta \in \mathbb{R}^{32}</annotation></semantics></math>
+; second exemple
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5,8,4,1)</annotation></semantics></math>
+: 89</td>
+<td>démonstration + calcul</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>Largeur contre profondeur : 769, 1 441, 4 929</td>
+<td>comparaison</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>Régression (11) contre réseau (769) ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">n = 200</annotation></semantics></math>
+fictif</td>
+<td>illustration</td>
+</tr>
+<tr class="odd">
+<td>S6b</td>
+<td>Permuter deux neurones cachés ne change pas la sortie</td>
+<td>démonstration</td>
+</tr>
+<tr class="even">
+<td>S7</td>
+<td>Synthèse, annonce de l’épisode 11, références</td>
+<td>synthèse</td>
+</tr>
+</tbody>
+</table>
+<h4 id="résultats-à-retenir">3. Résultats à retenir</h4>
+<ul>
+<li>Couche
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>∈</mo><msup><mi>ℝ</mi><mrow><msub><mi>n</mi><mi>l</mi></msub><mo>×</mo><msub><mi>n</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></msup></mrow><annotation encoding="application/x-tex">W^{(l)} \in \mathbb{R}^{n_l \times n_{l-1}}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>∈</mo><msup><mi>ℝ</mi><msub><mi>n</mi><mi>l</mi></msub></msup></mrow><annotation encoding="application/x-tex">b^{(l)} \in \mathbb{R}^{n_l}</annotation></semantics></math>.</li>
+<li>Paramètres de la couche
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>l</mi></msub><mo>=</mo><msub><mi>n</mi><mi>l</mi></msub><mspace width="0.167em"></mspace><msub><mi>n</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>n</mi><mi>l</mi></msub><mo>=</mo><msub><mi>n</mi><mi>l</mi></msub><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_l = n_l\,n_{l-1} + n_l = n_l\,(n_{l-1}+1)</annotation></semantics></math>.</li>
+<li>Réseau complet :
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>l</mi><mo>=</mo><mn>1</mn></mrow><mi>L</mi></munderover><msub><mi>n</mi><mi>l</mi></msub><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>θ</mi><mo>=</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>,</mo><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>,</mo><mi>…</mi><mo>,</mo><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>,</mo><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>∈</mo><msup><mi>ℝ</mi><mi>P</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">P = \sum_{l=1}^{L} n_l\,(n_{l-1}+1), \qquad \theta = \big(W^{(1)}, b^{(1)}, \dots, W^{(L)}, b^{(L)}\big) \in \mathbb{R}^{P}.</annotation></semantics></math></li>
+<li>Entre deux couches cachées de largeur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math>
+poids (doubler
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+quadruple ce bloc).</li>
+</ul>
+<h4 id="exemples-numériques-vérifiés-par-calculsverification_ep10.py">4.
+Exemples numériques (vérifiés par
+<code>calculs/verification_ep10.py</code>)</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Architecture</th>
+<th>Détail</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">3\times(2+1)</annotation></semantics></math></td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3,3,2,1)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>+</mo><mn>12</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">9 + 12 + 8 + 3</annotation></semantics></math>
+(23 poids, 9 biais)</td>
+<td>32</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5,8,4,1)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48</mn><mo>+</mo><mn>36</mn><mo>+</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">48 + 36 + 5</annotation></semantics></math></td>
+<td>89</td>
+</tr>
+<tr class="even">
+<td>A :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(10,64,1)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>704</mn><mo>+</mo><mn>65</mn></mrow><annotation encoding="application/x-tex">704 + 65</annotation></semantics></math></td>
+<td>769</td>
+</tr>
+<tr class="odd">
+<td>B :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(10,32,32,1)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>352</mn><mo>+</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>056</mn><mo>+</mo><mn>33</mn></mrow><annotation encoding="application/x-tex">352 + 1\,056 + 33</annotation></semantics></math></td>
+<td>1 441</td>
+</tr>
+<tr class="even">
+<td>C :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(10,64,64,1)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>704</mn><mo>+</mo><mn>4</mn><mspace width="0.167em"></mspace><mn>160</mn><mo>+</mo><mn>65</mn></mrow><annotation encoding="application/x-tex">704 + 4\,160 + 65</annotation></semantics></math></td>
+<td>4 929</td>
+</tr>
+</tbody>
+</table>
+<p>Régression linéaire à 10 régresseurs et constante : 11 paramètres.
+Avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">n=200</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mi>/</mi><mn>11</mn><mo>≈</mo><mn>18</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">200/11 \approx 18{,}2</annotation></semantics></math>
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mi>/</mi><mn>769</mn><mo>≈</mo><mn>0</mn><mo>,</mo><mn>26</mn></mrow><annotation encoding="application/x-tex">200/769 \approx 0{,}26</annotation></semantics></math>
+observation par paramètre.</p>
+<h4 id="symétrie-de-permutation-démonstration">5. Symétrie de
+permutation (démonstration)</h4>
+<p>Pour un réseau à une couche cachée,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msubsup><mi>w</mi><mi>j</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mspace width="0.167em"></mspace><mi>f</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msubsup><mi>w</mi><mrow><mi>j</mi><mo>⋅</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mspace width="0.167em"></mspace><mi>x</mi><mo>+</mo><msubsup><mi>b</mi><mi>j</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>+</mo><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\hat y = \sum_{j} w^{(2)}_j\, f\big(w^{(1)}_{j\cdot}\,x + b^{(1)}_j\big) + b^{(2)}</annotation></semantics></math>.
+Permuter deux neurones cachés (lignes de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">W^{(1)}</annotation></semantics></math>
+et de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">b^{(1)}</annotation></semantics></math>,
+colonnes de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">W^{(2)}</annotation></semantics></math>)
+ne fait que réordonner les termes de la somme : la fonction calculée est
+inchangée pour tout
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+Avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+neurones cachés, il existe donc au moins
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">M!</annotation></semantics></math>
+vecteurs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+équivalents (Bishop, 2006, §5.1.1 ; avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>tanh</mo><annotation encoding="application/x-tex">\tanh</annotation></semantics></math>
+s’ajoutent les changements de signe). Exemple du film :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>5</mn><mo>×</mo><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mn>0</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>=</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo>×</mo><mn>1</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0{,}5\times1 + (-1)\times0 + 2\times1{,}5 + 0{,}1 = 3{,}6 = 2\times1{,}5 + (-1)\times0 + 0{,}5\times1 + 0{,}1</annotation></semantics></math>.</p>
+<h4 id="statut-des-contenus">6. Statut des contenus</h4>
+<ul>
+<li><strong>Démonstrations</strong> : formule de comptage ; invariance
+par permutation.</li>
+<li><strong>Calculs vérifiés</strong> : tous les nombres du
+tableau.</li>
+<li><strong>Illustration</strong> : l’échantillon
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">n = 200</annotation></semantics></math>
+est fictif (ordre de grandeur, pas un résultat empirique).</li>
+<li><strong>Formulation prudente</strong> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>&gt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">P &gt; n</annotation></semantics></math>
+« donne la capacité de mémoriser l’échantillon » ; ce n’est ni interdit
+ni rare, mais demande validation et régularisation (épisode 21). Aucune
+règle du type « tant d’observations par paramètre » n’est affirmée.</li>
+</ul>
+<h4 id="questions-de-contrôle">7. Questions de contrôle</h4>
+<ol type="1">
+<li>Dimensions de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">W^{(2)}</annotation></semantics></math>
+et de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">b^{(2)}</annotation></semantics></math>
+pour l’architecture
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,6,3,1)</annotation></semantics></math>
+? (Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">3\times6</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>)</li>
+<li>Nombre de paramètres de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,6,3,1)</annotation></semantics></math>
+? (Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mo>+</mo><mn>21</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>55</mn></mrow><annotation encoding="application/x-tex">30 + 21 + 4 = 55</annotation></semantics></math>)</li>
+<li>Combien de paramètres pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>,</mo><mn>128</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(10,128,1)</annotation></semantics></math>
+? Comparer à C. (Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>537</mn></mrow><annotation encoding="application/x-tex">1\,537</annotation></semantics></math>)</li>
+<li>Pourquoi B a-t-il plus de paramètres que A avec le même nombre de
+neurones cachés ?</li>
+<li>Un réseau
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(10,64,1)</annotation></semantics></math>
+estimé sur 200 observations : quel risque ? Quelles précautions ?</li>
+<li>Pourquoi ne peut-on pas lire un poids
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">w^{(1)}_{jk}</annotation></semantics></math>
+comme un effet marginal de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>k</mi></msub><annotation encoding="application/x-tex">x_k</annotation></semantics></math>
+sur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+?</li>
+</ol>
+<h4 id="bibliographie">8. Bibliographie</h4>
+<ul>
+<li>Goodfellow, I., Bengio, Y., Courville, A. (2016). <em>Deep
+Learning</em>. MIT Press, chap. 6.</li>
+<li>Bishop, C. M. (2006). <em>Pattern Recognition and Machine
+Learning</em>. Springer, §5.1 (dont §5.1.1, symétries de l’espace des
+poids).</li>
+</ul>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

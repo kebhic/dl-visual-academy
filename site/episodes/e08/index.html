@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 08 — L&#x27;architecture du perceptron multicouche · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-B">Partie B</a> › Épisode 08</nav>
+<article class="fiche partie-a">
+<p class="surtitre">Épisode 08 · Partie B · 10 min 10 s</p>
+<h1>L&#x27;architecture du perceptron multicouche</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e08/affiche.jpg" data-hls="../../media/e08/index.m3u8" aria-label="L&#x27;architecture du perceptron multicouche">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e08/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e07/">← Épisode 07 · La représentation matricielle</a>
+<a class="suiv" href="../e09/">Épisode 09 · Fonctions d&#x27;activation : ReLU, Sigmoid, Tanh, Leaky ReLU et Softmax →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:06</strong> Nous savons construire une couche, et
+l’écrire en deux lignes. Sa sortie est un vecteur.</li>
+<li><strong>00:14</strong> Et si ce vecteur devenait l’entrée d’une
+nouvelle couche ? Puis d’une autre encore ?</li>
+<li><strong>00:22</strong> Cet empilement porte un nom : le perceptron
+multicouche, en anglais Multi-Layer Perceptron. Il est temps de le
+regarder en entier.</li>
+<li><strong>00:36</strong> Premier objectif : le vocabulaire. Couche
+d’entrée, couches cachées, couche de sortie, profondeur, largeur.</li>
+<li><strong>00:46</strong> Deuxième objectif : une notation qui décrit
+n’importe quel réseau, avec une seule formule de récurrence.</li>
+<li><strong>00:56</strong> Troisième objectif : savoir choisir la couche
+de sortie, selon que l’on prédit un nombre ou une catégorie.</li>
+<li><strong>01:07</strong> Commençons par le réseau le plus simple. Deux
+entrées.</li>
+<li><strong>01:12</strong> Une couche de trois neurones, chacun relié
+aux deux entrées. Nous la connaissons bien.</li>
+<li><strong>01:21</strong> Et un neurone de sortie, relié aux trois
+précédents. Voilà un réseau à deux couches.</li>
+<li><strong>01:29</strong> Agrandissons-le. Écartons la sortie, et
+glissons une deuxième couche de trois neurones.</li>
+<li><strong>01:37</strong> Puis une troisième couche, de deux neurones.
+Chaque neurone est relié à tous ceux de la couche précédente.</li>
+<li><strong>01:47</strong> Enfin, on raccorde la sortie.</li>
+<li><strong>01:51</strong> Nommons les parties. À gauche, la couche
+d’entrée : elle ne calcule rien, elle présente les données.</li>
+<li><strong>02:00</strong> À droite, la couche de sortie : elle fournit
+la prédiction.</li>
+<li><strong>02:06</strong> Entre les deux, les couches cachées. Cachées,
+parce qu’on n’observe ni leurs entrées ni leurs sorties : elles sont
+internes au modèle.</li>
+<li><strong>02:19</strong> Deux nombres résument l’architecture. La
+profondeur : le nombre de couches qui calculent. Ici, quatre.</li>
+<li><strong>02:28</strong> Et la largeur de chaque couche : son nombre
+de neurones. Ici : 2, 3, 3, 2, 1.</li>
+<li><strong>02:36</strong> Convention : la couche d’entrée ne compte pas
+dans la profondeur, puisqu’elle n’a aucun paramètre.</li>
+<li><strong>02:45</strong> Dernier mot : l’information ne circule que de
+la gauche vers la droite. Aucun retour en arrière. On parle de réseau à
+propagation avant.</li>
+<li><strong>02:59</strong> Ouvrons nos quatre espaces, et retrouvons ce
+réseau : 2, 3, 3, 2, 1.</li>
+<li><strong>03:09</strong> Numérotons les couches par un indice l : zéro
+pour l’entrée, puis 1, 2, 3, et 4 pour la sortie.</li>
+<li><strong>03:18</strong> Chaque couche a sa matrice de poids et son
+vecteur de biais.</li>
+<li><strong>03:23</strong> On les distingue par un exposant entre
+parenthèses. Attention : ce n’est pas une puissance.</li>
+<li><strong>03:33</strong> Point de départ : l’entrée X, que l’on note A
+indice zéro. Comme si l’entrée était l’activation d’une couche numéro
+zéro.</li>
+<li><strong>03:44</strong> Puis, pour chaque couche l : on multiplie
+l’activation de la couche précédente par W, on ajoute b. C’est
+exactement l’épisode 7.</li>
+<li><strong>03:56</strong> On applique ensuite l’activation de la
+couche, terme à terme. Et l’on recommence, de l égale 1 jusqu’à L.</li>
+<li><strong>04:06</strong> La prédiction, notée y chapeau, est
+l’activation de la dernière couche.</li>
+<li><strong>04:13</strong> Ces quatre lignes décrivent n’importe quel
+perceptron multicouche. Seules changent la profondeur et les
+largeurs.</li>
+<li><strong>04:25</strong> Quelles sont les dimensions de chaque matrice
+?</li>
+<li><strong>04:29</strong> Autant de lignes que de neurones dans la
+couche, autant de colonnes que dans la couche précédente.</li>
+<li><strong>04:38</strong> Couche 1 : de 2 vers 3 neurones. W est 3 fois
+2.</li>
+<li><strong>04:44</strong> Couche 2 : de 3 vers 3. W est 3 fois 3.</li>
+<li><strong>04:48</strong> Couche 3 : de 3 vers 2. W est 2 fois 3.</li>
+<li><strong>04:53</strong> Couche 4 : de 2 vers 1. W est 1 fois 2 : une
+simple ligne.</li>
+<li><strong>04:59</strong> La règle générale : W de la couche l a autant
+de lignes que la couche l a de neurones, et autant de colonnes que la
+couche précédente.</li>
+<li><strong>05:12</strong> Lisez la colonne des W de haut en bas :</li>
+<li><strong>05:15</strong> le nombre de colonnes de chaque matrice est
+le nombre de lignes de la précédente. Les couches s’emboîtent.</li>
+<li><strong>05:26</strong> Regardons le réseau autrement. Chaque couche
+est une fonction : elle prend un vecteur, et en rend un autre.</li>
+<li><strong>05:36</strong> Faisons entrer X dans la première couche : on
+obtient g1 de X.</li>
+<li><strong>05:42</strong> Ce résultat entre dans la deuxième couche :
+g2 de g1 de X.</li>
+<li><strong>05:48</strong> Puis dans la troisième.</li>
+<li><strong>05:53</strong> Et enfin dans la quatrième : c’est la
+prédiction.</li>
+<li><strong>05:58</strong> On écrit cela avec le symbole de composition
+: y chapeau égale g4 rond g3 rond g2 rond g1, appliqué à X.</li>
+<li><strong>06:08</strong> Regardez la chaîne des dimensions. Le
+résultat de chaque ligne, en vert, est le facteur de droite de la ligne
+suivante.</li>
+<li><strong>06:18</strong> C’est la règle des nombres du milieu,
+appliquée quatre fois.</li>
+<li><strong>06:24</strong> Cette structure en composée aura une
+conséquence capitale :</li>
+<li><strong>06:30</strong> pour dériver le réseau, il faudra la règle de
+dérivation des fonctions composées. Ce sera la rétropropagation.</li>
+<li><strong>06:41</strong> Les couches cachées se ressemblent toutes. La
+couche de sortie, elle, dépend du problème posé.</li>
+<li><strong>06:51</strong> Premier cas : la régression. On prédit un
+nombre, par exemple un taux d’inflation. Un seul neurone de sortie, sans
+activation : l’identité.</li>
+<li><strong>07:04</strong> Si la dernière pré-activation vaut 1,55, la
+prédiction est 1,55. Elle peut prendre n’importe quelle valeur
+réelle.</li>
+<li><strong>07:15</strong> Deuxième cas : la classification binaire. Oui
+ou non : défaut de paiement, ou pas. Toujours un neurone, mais avec une
+sigmoïde.</li>
+<li><strong>07:27</strong> La sigmoïde ramène 1,55 entre 0 et 1 :
+environ 0,825. On lit ce nombre comme une probabilité : 82,5 pour
+cent.</li>
+<li><strong>07:37</strong> Troisième cas : plusieurs catégories. Par
+exemple trois classes de risque. Cette fois, un neurone de sortie par
+classe.</li>
+<li><strong>07:48</strong> La fonction softmax transforme trois nombres
+quelconques en trois probabilités. Prenons 2, 1 et 0. D’abord,
+l’exponentielle de chacun.</li>
+<li><strong>08:00</strong> Leur somme : environ 11,107.</li>
+<li><strong>08:04</strong> Puis on divise chaque exponentielle par cette
+somme : 0,665 ; 0,245 ; 0,090. Trois nombres positifs, dont la somme
+vaut 1.</li>
+<li><strong>08:16</strong> La classe la plus probable est la première.
+Les détails de ces fonctions font l’objet du prochain épisode.</li>
+<li><strong>08:27</strong> Exerçons-nous à lire une architecture.
+Imaginons un réseau qui prédit l’inflation à partir de cinq
+variables.</li>
+<li><strong>08:37</strong> Cinq entrées. Puis une première couche cachée
+de huit neurones : quarante connexions.</li>
+<li><strong>08:45</strong> Une seconde couche cachée de quatre neurones
+: trente-deux connexions.</li>
+<li><strong>08:52</strong> Et un neurone de sortie. C’est une régression
+: son activation sera l’identité.</li>
+<li><strong>09:00</strong> Profondeur : trois. Largeurs : 5, 8, 4, 1.
+Les trois matrices s’emboîtent : 8 fois 5, puis 4 fois 8, puis 1 fois
+4.</li>
+<li><strong>09:10</strong> Ceci n’est qu’un schéma : aucun réseau n’a
+encore été entraîné.</li>
+<li><strong>09:16</strong> Le choix du nombre de couches et de neurones
+est une décision du modélisateur ; nous y reviendrons.</li>
+<li><strong>09:26</strong> Résumons. Un perceptron multicouche tient en
+quatre lignes.</li>
+<li><strong>09:34</strong> Le vocabulaire : entrée, couches cachées,
+sortie, profondeur et largeurs.</li>
+<li><strong>09:41</strong> Les dimensions : chaque matrice a autant de
+lignes que sa couche a de neurones.</li>
+<li><strong>09:48</strong> Et la couche de sortie, choisie selon le
+problème.</li>
+<li><strong>09:54</strong> Nous avons croisé trois activations de
+sortie, et ReLU dans les couches cachées. Il est temps de les étudier
+une par une.</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3
+id="architecture-complète-du-mlp-entrées-couches-cachées-et-sorties">Architecture
+complète du MLP : entrées, couches cachées et sorties</h3>
+<p>Dossier pédagogique : script scientifique, storyboard, équations
+LaTeX, exemples vérifiés, listes des visuels, bibliographie, fiche de
+synthèse.</p>
+<hr />
+<h3 id="script-scientifique">1. Script scientifique</h3>
+<p><strong>Question.</strong> La sortie d’une couche est un vecteur. Que
+se passe-t-il si ce vecteur devient l’entrée d’une nouvelle couche, puis
+d’une autre ?</p>
+<p><strong>Définition (perceptron multicouche, <em>Multi-Layer
+Perceptron</em>).</strong> Empilement de couches denses où chaque
+neurone d’une couche est relié à tous les neurones de la couche
+précédente, et où l’information ne circule que de l’entrée vers la
+sortie (réseau à propagation avant, <em>feedforward</em>).</p>
+<p><strong>Vocabulaire.</strong> - <em>Couche d’entrée</em> (<em>input
+layer</em>) : présente les données ; elle ne calcule rien et n’a aucun
+paramètre. - <em>Couches cachées</em> (<em>hidden layers</em>) : couches
+internes, dont on n’observe ni les entrées ni les sorties. - <em>Couche
+de sortie</em> (<em>output layer</em>) : fournit la prédiction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math>.
+- <em>Profondeur</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+: nombre de couches qui calculent (la couche d’entrée n’est pas
+comptée). - <em>Largeurs</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>0</mn></msub><mo>,</mo><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>n</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">n_0, n_1, \dots, n_L</annotation></semantics></math>
+: nombre de neurones de chaque couche.</p>
+<p><strong>Notation.</strong> L’exposant entre parenthèses numérote la
+couche :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">W^{(2)}</annotation></semantics></math>
+est la matrice de la couche 2, ce n’est pas un carré.</p>
+<p><strong>Formule de récurrence (valable pour tout MLP).</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mi>X</mi><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>+</mo><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><msup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">A^{(0)} = X, \qquad Z^{(l)} = W^{(l)}A^{(l-1)} + b^{(l)}, \qquad A^{(l)} = f^{(l)}\big(Z^{(l)}\big) \quad (l = 1, \dots, L), \qquad \hat{y} = A^{(L)}.</annotation></semantics></math></p>
+<p><strong>Règle des dimensions.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">W^{(l)}</annotation></semantics></math>
+est
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>l</mi></msub><mo>×</mo><msub><mi>n</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">n_l \times n_{l-1}</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">b^{(l)}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">Z^{(l)}</annotation></semantics></math>
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">A^{(l)}</annotation></semantics></math>
+sont
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>l</mi></msub><mo>×</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n_l \times 1</annotation></semantics></math>.
+Le nombre de colonnes de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">W^{(l+1)}</annotation></semantics></math>
+est le nombre de lignes de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">W^{(l)}</annotation></semantics></math>
+: les couches s’emboîtent.</p>
+<p><strong>Le réseau comme composée.</strong> En posant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>l</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mi>A</mi><mo>+</mo><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g_l(A) = f^{(l)}\big(W^{(l)}A + b^{(l)}\big)</annotation></semantics></math>
+:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>g</mi><mi>L</mi></msub><mo>∘</mo><mi>…</mi><mo>∘</mo><msub><mi>g</mi><mn>2</mn></msub><mo>∘</mo><msub><mi>g</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\hat{y} = (g_L \circ \dots \circ g_2 \circ g_1)(X).</annotation></semantics></math></p>
+<p>Conséquence annoncée : dériver le réseau demandera la règle de
+dérivation des fonctions composées (rétropropagation, épisodes 14 à
+16).</p>
+<p><strong>Couche de sortie selon le problème.</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Problème</th>
+<th>Neurones de sortie</th>
+<th>Activation</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>régression</td>
+<td>1</td>
+<td>identité</td>
+<td>un réel</td>
+</tr>
+<tr class="even">
+<td>classification binaire</td>
+<td>1</td>
+<td>sigmoïde
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="true"><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sigma(z) = \dfrac{1}{1+e^{-z}}</annotation></semantics></math></td>
+<td>une probabilité dans
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">]</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="prefix">[</mo></mrow><annotation encoding="application/x-tex">]0, 1[</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>classification à
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+classes</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></td>
+<td>softmax
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="true"><msup><mi>e</mi><msub><mi>z</mi><mi>k</mi></msub></msup><mrow><msub><mo>∑</mo><mi>j</mi></msub><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup></mrow></mfrac><annotation encoding="application/x-tex">\dfrac{e^{z_k}}{\sum_j e^{z_j}}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+probabilités de somme 1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Statut des énoncés.</strong> - <em>Définitions et
+conventions</em> : vocabulaire, exposants de couche, profondeur sans la
+couche d’entrée. - <em>Règle démontrable</em> (conséquence directe de la
+règle du produit matriciel, épisode 05) : dimensions de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">W^{(l)}</annotation></semantics></math>.
+- <em>Usage courant, non théorème</em> : association régression /
+identité, binaire / sigmoïde, multiclasse / softmax. - <em>Illustration
+conceptuelle</em> : le réseau 5-8-4-1 de prévision de l’inflation n’est
+pas entraîné ; il sert à lire une architecture. Le choix du nombre de
+couches et de neurones est une décision du modélisateur (épisodes 20 à
+22).</p>
+<hr />
+<h3 id="exemples-vérifiés-par-calculsverification_ep08.py">2. Exemples
+(vérifiés par <code>calculs/verification_ep08.py</code>)</h3>
+<p><strong>Architecture (2, 3, 3, 2, 1)</strong> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">L = 4</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>→</mo><msub><mi>n</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">n_{l-1} \to n_l</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">W^{(l)}</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">b^{(l)}</annotation></semantics></math></th>
+<th>produit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2 → 3</td>
+<td>3 × 2</td>
+<td>3 × 1</td>
+<td>(3×2)(2×1) = (3×1)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>3 → 3</td>
+<td>3 × 3</td>
+<td>3 × 1</td>
+<td>(3×3)(3×1) = (3×1)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>3 → 2</td>
+<td>2 × 3</td>
+<td>2 × 1</td>
+<td>(2×3)(3×1) = (2×1)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>2 → 1</td>
+<td>1 × 2</td>
+<td>1 × 1</td>
+<td>(1×2)(2×1) = (1×1)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Architecture (5, 8, 4, 1)</strong> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">W^{(1)}</annotation></semantics></math>
+: 8 × 5 (40 connexions),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">W^{(2)}</annotation></semantics></math>
+: 4 × 8 (32 connexions),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">W^{(3)}</annotation></semantics></math>
+: 1 × 4 (4 connexions).</p>
+<p><strong>Couche de sortie.</strong> - Régression :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>55</mn><mo>⇒</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>1</mn><mo>,</mo><mn>55</mn></mrow><annotation encoding="application/x-tex">z = 1{,}55 \Rightarrow \hat{y} = 1{,}55</annotation></semantics></math>.
+- Binaire :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>1</mn><mo>,</mo><mn>55</mn></mrow></msup><mo>≈</mo><mn>0</mn><mo>,</mo><mn>212</mn></mrow><annotation encoding="application/x-tex">e^{-1{,}55} \approx 0{,}212</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>1</mn><mi>/</mi><mn>1</mn><mo>,</mo><mn>212</mn><mo>≈</mo><mn>0</mn><mo>,</mo><mn>825</mn></mrow><annotation encoding="application/x-tex">\hat{y} = 1/1{,}212 \approx 0{,}825</annotation></semantics></math>.
+- Trois classes,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>;</mo><mn>1</mn><mo>;</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z = (2 ; 1 ; 0)</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>2</mn></msup><mo>≈</mo><mn>7</mn><mo>,</mo><mn>389</mn></mrow><annotation encoding="application/x-tex">e^2 \approx 7{,}389</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>1</mn></msup><mo>≈</mo><mn>2</mn><mo>,</mo><mn>718</mn></mrow><annotation encoding="application/x-tex">e^1 \approx 2{,}718</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e^0 = 1</annotation></semantics></math>,
+somme
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>11</mn><mo>,</mo><mn>107</mn></mrow><annotation encoding="application/x-tex">\approx 11{,}107</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>≈</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>665</mn><mo>;</mo><mn>0</mn><mo>,</mo><mn>245</mn><mo>;</mo><mn>0</mn><mo>,</mo><mn>090</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat{y} \approx (0{,}665 ; 0{,}245 ; 0{,}090)</annotation></semantics></math>,
+de somme 1.</p>
+<p>Contrôles : formes des tableaux NumPy le long d’une propagation avec
+des poids aléatoires ; valeurs de la sigmoïde et du softmax.</p>
+<hr />
+<h3 id="storyboard">3. Storyboard</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Scène</th>
+<th>Contenu</th>
+<th>Espaces</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Question et objectifs</td>
+<td><code>E08_S1_Question</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>W</mi><mi>X</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A = f(WX+b)</annotation></semantics></math>
+; chaîne de couches ; nom « MLP » ; objectifs</td>
+<td>plein écran</td>
+</tr>
+<tr class="even">
+<td>2. Construction</td>
+<td><code>E08_S2_Construction</code></td>
+<td>réseau 2-3-1 tracé pièce par pièce, puis étiré en 2-3-3-2-1 ;
+entrée, couches cachées, sortie ; profondeur ; largeurs ; propagation
+avant</td>
+<td>plein écran</td>
+</tr>
+<tr class="odd">
+<td>3. Notation</td>
+<td><code>E08_S3_Notation</code></td>
+<td>indice de couche ; récurrence en quatre lignes ; tableau des
+dimensions, chaque ligne allumant son faisceau de connexions ;
+règle</td>
+<td>les quatre</td>
+</tr>
+<tr class="even">
+<td>4. Composition</td>
+<td><code>E08_S4_Composition</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>l</mi></msub><annotation encoding="application/x-tex">g_l</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mn>4</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>g</mi><mn>3</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>g</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>g</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g_4(g_3(g_2(g_1(X))))</annotation></semantics></math>
+construit de l’intérieur ; chaîne des dimensions</td>
+<td>les quatre</td>
+</tr>
+<tr class="odd">
+<td>5. Couche de sortie</td>
+<td><code>E08_S5_Sortie</code></td>
+<td>trois cas : régression, binaire,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+classes ; la couche de sortie se transforme ; exemples chiffrés</td>
+<td>les quatre</td>
+</tr>
+<tr class="even">
+<td>6. Lire une architecture</td>
+<td><code>E08_S6_Lecture</code></td>
+<td>réseau 5-8-4-1 avec les cinq variables économiques</td>
+<td>plein écran</td>
+</tr>
+<tr class="odd">
+<td>7. Synthèse</td>
+<td><code>E08_S7_Synthese</code></td>
+<td>les quatre lignes ; trois points ; annonce de l’épisode 09</td>
+<td>plein écran</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figures</strong> : réseaux 2-3-1, 2-3-3-2-1, 5-8-4-1 ; chaîne
+de couches ; variantes de la couche de sortie. <strong>Tableaux</strong>
+: dimensions par couche ; couche de sortie selon le problème.</p>
+<hr />
+<h3 id="fiche-de-synthèse">4. Fiche de synthèse</h3>
+<ol type="1">
+<li>Un MLP : couche d’entrée, couches cachées, couche de sortie ;
+profondeur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>,
+largeurs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>n</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">n_0, \dots, n_L</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">A^{(0)} = X</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>+</mo><msup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">Z^{(l)} = W^{(l)}A^{(l-1)} + b^{(l)}</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><msup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A^{(l)} = f^{(l)}(Z^{(l)})</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\hat{y} = A^{(L)}</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">W^{(l)}</annotation></semantics></math>
+est
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>l</mi></msub><mo>×</mo><msub><mi>n</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">n_l \times n_{l-1}</annotation></semantics></math>
+: les matrices s’emboîtent.</li>
+<li>Le réseau est une composée de fonctions.</li>
+<li>Sortie : identité (régression), sigmoïde (binaire), softmax
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+classes).</li>
+</ol>
+<p><strong>Pour s’exercer.</strong> - Architecture (4, 6, 6, 3) :
+profondeur ? dimensions de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>,</mo><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>,</mo><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">W^{(1)}, W^{(2)}, W^{(3)}</annotation></semantics></math>
+? quel type de problème suggère la sortie ? (Réponse :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">L = 3</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">6\times 4</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">6\times 6</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">3\times 6</annotation></semantics></math>
+; trois neurones de sortie : une classification à trois classes, avec
+softmax.) - Calculer le softmax de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>;</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z = (1 ; 1)</annotation></semantics></math>.
+(Réponse :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo>;</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0{,}5 ; 0{,}5)</annotation></semantics></math>.)</p>
+<hr />
+<h3 id="bibliographie">5. Bibliographie</h3>
+<ul>
+<li>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). <em>Deep
+Learning</em>. MIT Press. (chap. 6)</li>
+<li>Bishop, C. M. (2006). <em>Pattern Recognition and Machine
+Learning</em>. Springer. (chap. 5)</li>
+<li>Haykin, S. (2009). <em>Neural Networks and Learning Machines</em>
+(3e éd.). Pearson.</li>
+</ul>
+<hr />
+<h3 id="reproduire-le-rendu">6. Reproduire le rendu</h3>
+<pre><code>python calculs/verification_ep08.py
+python montage.py E08_S1_Question E08_S2_Construction E08_S3_Notation E08_S4_Composition E08_S5_Sortie E08_S6_Lecture E08_S7_Synthese --nom E08</code></pre>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

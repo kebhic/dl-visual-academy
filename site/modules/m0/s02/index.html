@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 0.2 — Exponentielle, logarithme, logistique et suites géométriques · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 0 · De l&#x27;économétrie au neurone</a> › Séance 0.2</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 0 · Séance 0.2 sur 6 · 20 min 20 s</p>
+<h1>Exponentielle, logarithme, logistique et suites géométriques</h1>
+<p class='avertissement' role='note'><strong>Données simulées.</strong> L&#x27;exemple de l&#x27;élasticité (modèle en logarithmes) et la partie 6 du TP utilisent 600 ménages fictifs (menages_fictifs.csv, produit par simuler_donnees.py). Aucun résultat ne décrit une économie réelle.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m0-s02/affiche.jpg" data-hls="../../../media/m0-s02/index.m3u8" aria-label="Exponentielle, logarithme, logistique et suites géométriques">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m0-s02/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M0_S02_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M0_S02_cours.pdf · 389 Ko</span></li>
+<li><a href='docs/DLVA_M0_S02_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M0_S02_exercices.pdf · 235 Ko</span></li>
+<li><a href='docs/DLVA_M0_S02_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M0_S02_tp.pdf · 347 Ko</span></li>
+<li><a href='docs/DLVA_M0_S02_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M0_S02_synthese.pdf · 213 Ko</span></li>
+<li><a href='docs/menages_fictifs.csv' download>Données</a> <span>menages_fictifs.csv · 40 Ko</span></li>
+<li><a href='docs/simuler_donnees.py' download>Programme Python</a> <span>simuler_donnees.py · 1 Ko</span></li>
+<li><a href='docs/tp_m0s02.R' download>Programme R</a> <span>tp_m0s02.R · 3 Ko</span></li>
+<li><a href='docs/tp_m0s02.py' download>Programme Python</a> <span>tp_m0s02.py · 3 Ko</span></li>
+<li><a href='docs/DLVA_M0_S02_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M0_S02_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Deuxième séance du module 0. Elle réunit
+quatre fonctions que l’on retrouve partout, de la croissance économique
+aux réseaux de neurones.</li>
+<li><strong>00:19</strong> Deux questions guident la séance. Comment
+transformer un nombre quelconque, positif ou négatif, en une
+probabilité, comprise entre 0 et 1 ?</li>
+<li><strong>00:32</strong> Et que devient un nombre r, élevé à une
+puissance k de plus en plus grande ? Il peut s’éteindre, ou
+exploser.</li>
+<li><strong>00:43</strong> Les réponses serviront au module 1 :</li>
+<li><strong>00:46</strong> la fonction sigmoïde d’un neurone, la perte
+d’entropie croisée, et la vitesse de la descente de gradient.</li>
+<li><strong>00:57</strong> À la fin de cette séance, vous saurez : un,
+calculer avec l’exponentielle et le logarithme, et éviter leurs
+pièges.</li>
+<li><strong>01:08</strong> Deux : lire une élasticité et un taux de
+croissance écrits en logarithmes.</li>
+<li><strong>01:15</strong> Trois : transformer un nombre en probabilité,
+avec la fonction logistique, et revenir en arrière.</li>
+<li><strong>01:25</strong> Quatre : mesurer le coût d’une prévision de
+probabilité par moins logarithme de p.</li>
+<li><strong>01:33</strong> Cinq : dire quand une suite géométrique tend
+vers zéro, et en combien de pas.</li>
+<li><strong>01:42</strong> D’abord la croissance composée, qui conduit à
+l’exponentielle.</li>
+<li><strong>01:48</strong> Puis sa réciproque, le logarithme, et ses
+usages en économie.</li>
+<li><strong>01:54</strong> Ensuite la fonction logistique, qui fabrique
+des probabilités.</li>
+<li><strong>02:00</strong> Puis le coût d’une probabilité, moins
+logarithme de p.</li>
+<li><strong>02:06</strong> Enfin les suites géométriques : le
+multiplicateur keynésien, et la descente de gradient.</li>
+<li><strong>02:15</strong> Partons d’une question d’économiste.</li>
+<li><strong>02:18</strong> Un capital de 100 rapporte 5 pour cent par
+an, et les intérêts sont réinvestis. Que vaut-il après dix ans ?</li>
+<li><strong>02:28</strong> Année 0 : 100. Année 1 : 100 fois 1,05, soit
+105. Année 2 : 105 fois 1,05, soit 110,25 : les intérêts rapportent
+eux-mêmes des intérêts.</li>
+<li><strong>02:41</strong> Année 3 : 115,76. Et après dix ans : 100 fois
+1,05 puissance 10, soit 162,89.</li>
+<li><strong>02:51</strong> Sur vingt ans, la courbe s’incurve vers le
+haut :</li>
+<li><strong>02:55</strong> chaque année ajoute un peu plus que la
+précédente. C’est la marque d’une croissance exponentielle.</li>
+<li><strong>03:04</strong> D’où vient le nombre e ? Capitalisons de plus
+en plus souvent : un taux de 100 pour cent payé en une fois donne un
+facteur 2 ;</li>
+<li><strong>03:15</strong> en deux fois, 2,25 ; chaque mois, 2,613 ;
+chaque jour, 2,7146.</li>
+<li><strong>03:22</strong> Ces nombres s’approchent d’une limite : e,
+environ 2,71828.</li>
+<li><strong>03:27</strong> Avec une capitalisation continue, notre
+capital vaudrait 100 fois e puissance 0,5 après dix ans : 164,87, un peu
+plus que 162,89.</li>
+<li><strong>03:40</strong> La fonction exponentielle associe à tout
+nombre x le nombre e puissance x. Elle est définie pour tout x, toujours
+positive, et croissante.</li>
+<li><strong>03:53</strong> Sa courbe : très proche de zéro à gauche,
+sans jamais l’atteindre ; elle passe par 1 en zéro, puis monte de plus
+en plus vite.</li>
+<li><strong>04:07</strong> Quelques valeurs. e puissance moins 1 :
+0,3679. e puissance 0 : 1. e puissance 1 : 2,718. e puissance 2 :
+7,389.</li>
+<li><strong>04:18</strong> Trois règles de calcul. L’exponentielle d’une
+somme est le produit des exponentielles.</li>
+<li><strong>04:25</strong> e puissance moins a est l’inverse de e
+puissance a. Et une puissance d’exponentielle multiplie l’exposant.</li>
+<li><strong>04:35</strong> Un piège fréquent : l’exponentielle d’une
+somme n’est pas la somme des exponentielles.</li>
+<li><strong>04:43</strong> e puissance 1 plus 1 vaut 7,389, alors que e
+plus e vaut 5,437.</li>
+<li><strong>04:50</strong> Le logarithme népérien, noté l n, fait le
+chemin inverse de l’exponentielle. Le logarithme de e puissance x
+redonne x.</li>
+<li><strong>05:01</strong> Sa courbe est le reflet de celle de
+l’exponentielle, par rapport à la diagonale.</li>
+<li><strong>05:08</strong> Le logarithme n’est défini que pour les
+nombres strictement positifs, et il vaut zéro en 1.</li>
+<li><strong>05:17</strong> Ses règles transforment les produits en
+sommes :</li>
+<li><strong>05:21</strong> le logarithme d’un produit est la somme des
+logarithmes. Et une puissance devient une multiplication.</li>
+<li><strong>05:33</strong> Quelques valeurs : logarithme de 0,5, moins
+0,6931 ; de 1, zéro ; de 2, 0,6931 ; de 10, 2,3026.</li>
+<li><strong>05:41</strong> Logarithme de 0,5 est l’opposé de logarithme
+de 2, puisque 0,5 est l’inverse de 2.</li>
+<li><strong>05:49</strong> Le logarithme répond à la question restée
+ouverte : en combien d’années le capital double-t-il à 5 pour cent
+?</li>
+<li><strong>05:59</strong> On prend le logarithme des deux côtés : k
+égale logarithme de 2 sur logarithme de 1,05, soit 14,21 ans.</li>
+<li><strong>06:10</strong> Pourquoi les économistes aiment-ils tant les
+logarithmes ?</li>
+<li><strong>06:15</strong> Parce qu’ils transforment les variations
+relatives, en pour cent, en simples différences.</li>
+<li><strong>06:23</strong> Premier usage : un taux de croissance. Passer
+de 100 à 105, c’est une différence de logarithmes de 0,0488, presque
+exactement 5 pour cent.</li>
+<li><strong>06:36</strong> Second usage : l’élasticité.</li>
+<li><strong>06:39</strong> Si le logarithme de la consommation dépend
+linéairement du logarithme du revenu, le coefficient b est l’élasticité
+:</li>
+<li><strong>06:49</strong> la variation en pour cent de C quand R varie
+de 1 pour cent.</li>
+<li><strong>06:55</strong> Avec b égale 0,5, un revenu en hausse de 10
+pour cent multiplie la consommation par 1,1 puissance 0,5, soit 1,0488 :
+4,88 pour cent de plus.</li>
+<li><strong>07:08</strong> Essayons sur nos ménages simulés.</li>
+<li><strong>07:11</strong> Régressons le logarithme de la consommation
+sur le logarithme du revenu, la taille et l’âge, par les moindres carrés
+de la séance 0.5.</li>
+<li><strong>07:23</strong> L’élasticité au revenu estimée vaut 0,430 :
+un revenu plus élevé de 1 pour cent va avec une consommation plus élevée
+de 0,43 pour cent.</li>
+<li><strong>07:36</strong> Le coefficient de la taille, 0,029, se lit en
+pour cent : une personne de plus, environ 2,94 pour cent de consommation
+en plus.</li>
+<li><strong>07:48</strong> Et la relation qui a servi à simuler les
+données donne, au point moyen, une élasticité de 0,444. L’estimation en
+est proche.</li>
+<li><strong>07:59</strong> Avantage décisif : une élasticité n’a pas
+d’unité. Que le revenu soit compté en dinars ou en milliers de dinars,
+elle ne change pas.</li>
+<li><strong>08:13</strong> Revenons à la première question de la séance.
+Un modèle produit un score z, qui peut valoir n’importe quel
+nombre.</li>
+<li><strong>08:22</strong> Comment le transformer en probabilité, entre
+0 et 1 ?</li>
+<li><strong>08:28</strong> La réponse est la fonction logistique, ou
+sigmoïde : sigma de z égale 1 sur 1 plus e puissance moins z.</li>
+<li><strong>08:38</strong> Quand z est très grand, e puissance moins z
+s’éteint, et sigma approche 1.</li>
+<li><strong>08:44</strong> Quand z est très négatif, le dénominateur
+explose, et sigma approche 0. Elle n’atteint jamais ni 0 ni 1.</li>
+<li><strong>08:57</strong> Les valeurs. Pour z égale 0, e puissance 0
+vaut 1, et sigma vaut 1 sur 2 : 0,5.</li>
+<li><strong>09:03</strong> Pour 2 : 0,8808. Pour 4 : 0,982. Pour moins 2
+: 0,1192. Pour moins 4 : 0,018.</li>
+<li><strong>09:13</strong> La courbe a la forme d’un S : presque plate
+aux deux bouts, raide au milieu, autour de z égale zéro.</li>
+<li><strong>09:23</strong> Une symétrie utile : sigma de moins z égale 1
+moins sigma de z. On le voit dans le tableau : 0,1192 plus 0,8808 égale
+1.</li>
+<li><strong>09:35</strong> Faisons maintenant le chemin inverse :
+connaissant une probabilité p, quel score z l’a produite ?</li>
+<li><strong>09:44</strong> On isole e puissance moins z : il vaut 1
+moins p, sur p. Puis on prend le logarithme. z égale logarithme de p sur
+1 moins p.</li>
+<li><strong>09:56</strong> Le rapport p sur 1 moins p porte un nom : la
+cote, celle des parieurs. Une probabilité de 0,8 donne une cote de 4
+contre 1.</li>
+<li><strong>10:07</strong> Son logarithme, 1,3863, est le score. Et la
+sigmoïde de 1,3863 redonne bien 0,8.</li>
+<li><strong>10:14</strong> Retenez ces deux formules. À la séance 0.6,
+le modèle logit écrit une probabilité comme la sigmoïde d’une
+combinaison linéaire.</li>
+<li><strong>10:25</strong> Au module 1, un neurone à sigmoïde fait
+exactement le même calcul.</li>
+<li><strong>10:33</strong> Le logarithme sert aussi à juger une
+prévision. Un modèle annonce qu’un événement a une probabilité p.</li>
+<li><strong>10:42</strong> L’événement survient. Combien la prévision
+doit-elle coûter ?</li>
+<li><strong>10:48</strong> La réponse la plus utilisée : moins
+logarithme de p.</li>
+<li><strong>10:53</strong> Une prévision assurée et juste, p égale 0,99,
+coûte presque rien : 0,0101. Avec p égale 0,8 : 0,2231.</li>
+<li><strong>11:02</strong> Mais si le modèle n’accordait que 0,2 à ce
+qui est arrivé, le coût monte à 1,6094. Et avec 0,01, il atteint
+4,6052.</li>
+<li><strong>11:15</strong> La courbe le montre : le coût est nul quand p
+vaut 1, et il explose quand p approche 0. Se tromper avec assurance
+coûte très cher.</li>
+<li><strong>11:27</strong> Si l’événement ne survient pas, on mesure de
+même le coût de 1 moins p. Cette règle porte un nom :</li>
+<li><strong>11:36</strong> l’entropie croisée, la perte des réseaux qui
+classent, à la séance 3 du module 1. C’est aussi, au signe près, la
+log-vraisemblance du logit.</li>
+<li><strong>11:50</strong> Passons à la seconde question : que devient r
+puissance k quand k grandit ?</li>
+<li><strong>11:56</strong> Une suite géométrique multiplie à chaque pas
+par le même nombre r, la raison.</li>
+<li><strong>12:04</strong> Avec r égale 0,8, en vert : 1 ; 0,8 ; 0,64 ;
+0,512, et ainsi de suite. La suite s’éteint vers zéro.</li>
+<li><strong>12:13</strong> Avec r égale 1,2, en rouge : la suite part de
+1 et grimpe de plus en plus vite. Elle explose.</li>
+<li><strong>12:22</strong> Avec r égale moins 0,8, en bleu : le signe
+change à chaque pas.</li>
+<li><strong>12:28</strong> La suite oscille, mais ses écarts à zéro
+diminuent : elle tend encore vers zéro.</li>
+<li><strong>12:38</strong> Après dix pas : 0,8 puissance 10 vaut 0,1074
+; 1,2 puissance 10 vaut 6,1917.</li>
+<li><strong>12:45</strong> Tout se joue sur la valeur absolue de r :
+inférieure à 1, la suite s’éteint ; supérieure à 1, elle explose.</li>
+<li><strong>12:55</strong> Combien de pas faut-il pour passer sous un
+seuil epsilon ? Le logarithme répond :</li>
+<li><strong>13:02</strong> k doit dépasser logarithme d’epsilon sur
+logarithme de r. Attention, ce dernier est négatif, ce qui retourne
+l’inégalité.</li>
+<li><strong>13:14</strong> Les suites géométriques sont au cœur d’un
+résultat classique de macroéconomie :</li>
+<li><strong>13:21</strong> le multiplicateur keynésien. L’État dépense
+100. Ceux qui reçoivent ce revenu en dépensent 80 pour cent.</li>
+<li><strong>13:31</strong> Premier tour : 100. Deuxième tour : 80,
+dépensés par ceux qui ont reçu les 100.</li>
+<li><strong>13:38</strong> Troisième : 64. Puis 51,2. Chaque vague vaut
+0,8 fois la précédente.</li>
+<li><strong>13:45</strong> La dépense totale est la somme de toutes ces
+vagues. La somme d’une suite géométrique a une formule : 1 moins r
+puissance n, sur 1 moins r.</li>
+<li><strong>13:58</strong> Quand le nombre de tours grandit, 0,8
+puissance n s’éteint, puisque 0,8 est inférieur à 1. La somme tend vers
+100 sur 1 moins 0,8 : 500.</li>
+<li><strong>14:10</strong> Après dix tours, on en est à 446,31. À la
+limite, 100 de dépense initiale produisent 500 de dépense totale :</li>
+<li><strong>14:20</strong> le multiplicateur vaut 1 sur 1 moins la
+propension marginale à consommer, ici 5. Il n’existe que parce que la
+propension est inférieure à 1.</li>
+<li><strong>14:34</strong> Dernière apparition des suites géométriques,
+la plus importante pour la suite :</li>
+<li><strong>14:41</strong> la descente de gradient du module 1. Prenons
+le coût J égale w moins 1, au carré, dont le minimum est en 1.</li>
+<li><strong>14:51</strong> La dérivée de J vaut 2 fois w moins 1. Un pas
+de descente retire êta fois cette dérivée.</li>
+<li><strong>14:59</strong> Regardons l’écart w moins 1 : il est
+multiplié, à chaque pas, par 1 moins 2 êta.</li>
+<li><strong>15:06</strong> Avec êta égale 0,1, le facteur vaut 0,8.
+L’écart forme une suite géométrique de raison 0,8 : elle tend vers
+zéro.</li>
+<li><strong>15:20</strong> Partant de w égale 4, l’écart vaut 3. Les pas
+donnent 3,4 ; puis 2,92 ; puis 2,536.</li>
+<li><strong>15:27</strong> Après dix pas, l’écart ne vaut plus que 3
+fois 0,8 puissance 10, soit 0,322.</li>
+<li><strong>15:34</strong> Combien de pas pour un écart inférieur à 0,01
+? Avec la formule de tout à l’heure : k doit dépasser 25,56. Il faut 26
+pas.</li>
+<li><strong>15:48</strong> Le taux d’apprentissage êta fixe la raison.
+Avec 0,1, la raison 0,8 : une descente régulière.</li>
+<li><strong>15:57</strong> Avec 0,25, la raison 0,5 : l’écart est divisé
+par deux à chaque pas, la descente est plus rapide.</li>
+<li><strong>16:06</strong> Mais avec 1,1, la raison vaut moins 1,2 : sa
+valeur absolue dépasse 1. L’écart change de signe et grandit à chaque
+pas :</li>
+<li><strong>16:16</strong> la descente diverge. C’est la condition de
+convergence de la séance 5 du module 1.</li>
+<li><strong>16:25</strong> En code, ces fonctions s’appliquent à un
+nombre, ou à tout un vecteur d’un seul coup.</li>
+<li><strong>16:34</strong> En R : exp et log. Appliquées au vecteur z,
+elles calculent la sigmoïde des trois valeurs en une ligne.</li>
+<li><strong>16:43</strong> La suite géométrique s’obtient en élevant 0,8
+à toutes les puissances de 0 à 10.</li>
+<li><strong>16:50</strong> En Python, NumPy fournit np point exp et np
+point log. La puissance s’écrit avec deux étoiles.</li>
+<li><strong>16:59</strong> Un piège. Le logarithme de zéro vaut moins
+l’infini, et celui d’un nombre négatif donne NaN, « pas un nombre
+».</li>
+<li><strong>17:09</strong> Le programme ne s’arrête pas : il continue
+avec des valeurs absurdes. Avant de prendre un logarithme, on vérifie
+que le nombre est positif.</li>
+<li><strong>17:23</strong> Faisons le bilan.</li>
+<li><strong>17:27</strong> Un : l’exponentielle transforme les sommes en
+produits, le logarithme fait l’inverse, et il n’est défini que pour les
+nombres positifs.</li>
+<li><strong>17:39</strong> Deux : en logarithmes, les variations
+relatives deviennent des différences ; un coefficient devient une
+élasticité.</li>
+<li><strong>17:50</strong> Trois : la sigmoïde transforme tout nombre en
+probabilité, et le logit la ramène au score.</li>
+<li><strong>17:59</strong> Quatre : moins logarithme de p mesure le coût
+d’une prévision. C’est l’entropie croisée.</li>
+<li><strong>18:07</strong> Cinq : une suite géométrique s’éteint si la
+valeur absolue de la raison est inférieure à 1.</li>
+<li><strong>18:15</strong> D’où le multiplicateur, et la convergence de
+la descente.</li>
+<li><strong>18:23</strong> Première erreur : prendre le logarithme de
+zéro ou d’un nombre négatif. On obtient moins l’infini ou NaN, et le
+calcul continue, faux.</li>
+<li><strong>18:35</strong> Deuxième erreur :</li>
+<li><strong>18:36</strong> croire que l’exponentielle d’une somme est la
+somme des exponentielles, ou le logarithme d’une somme la somme des
+logarithmes.</li>
+<li><strong>18:48</strong> Troisième erreur : oublier le signe de la
+raison. Une raison négative fait osciller la suite ;</li>
+<li><strong>18:56</strong> c’est sa valeur absolue qui décide de la
+convergence.</li>
+<li><strong>19:04</strong> À vous. a : calculez sigma de 1. b : calculez
+le logit de p égale 0,25.</li>
+<li><strong>19:10</strong> c : combien de pas faut-il pour que 0,5
+puissance k passe sous 0,001 ?</li>
+<li><strong>19:17</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>19:21</strong> a : 1 sur 1 plus e puissance moins 1, soit
+0,7311. b : logarithme de 0,25 sur 0,75, soit moins 1,0986.</li>
+<li><strong>19:30</strong> c : 0,5 puissance 9 dépasse encore 0,001 ;
+0,5 puissance 10 vaut 0,000977. Il faut 10 pas.</li>
+<li><strong>19:41</strong> À la séance 0.3, nous dériverons ces
+fonctions : l’exponentielle, le logarithme et la sigmoïde.</li>
+<li><strong>19:50</strong> À la séance 0.6, le logit écrira une
+probabilité comme la sigmoïde d’une combinaison linéaire.</li>
+<li><strong>19:59</strong> Et le module 1 retrouvera tout : la sigmoïde
+à la séance 1, l’entropie croisée à la séance 3, la convergence à la
+séance 5.</li>
+<li><strong>20:10</strong> Les références sont dans le chapitre de
+cours. Merci, et à la prochaine séance.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

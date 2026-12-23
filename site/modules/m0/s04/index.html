@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 0.4 — Espérance, variance, covariance · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 0 · De l&#x27;économétrie au neurone</a> › Séance 0.4</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 0 · Séance 0.4 sur 6 · 23 min 40 s</p>
+<h1>Espérance, variance, covariance</h1>
+<p class='avertissement' role='note'><strong>Simulations et données simulées.</strong> Plusieurs scènes et les parties 2 à 4 du TP sont des simulations (générateur de Park et Miller) : elles illustrent les résultats sans les démontrer. Les corrélations sur les ménages utilisent 600 ménages fictifs (menages_fictifs.csv, produit par simuler_donnees.py). Aucun résultat ne décrit une économie réelle.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m0-s04/affiche.jpg" data-hls="../../../media/m0-s04/index.m3u8" aria-label="Espérance, variance, covariance">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m0-s04/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M0_S04_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M0_S04_cours.pdf · 404 Ko</span></li>
+<li><a href='docs/DLVA_M0_S04_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M0_S04_exercices.pdf · 237 Ko</span></li>
+<li><a href='docs/DLVA_M0_S04_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M0_S04_tp.pdf · 352 Ko</span></li>
+<li><a href='docs/DLVA_M0_S04_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M0_S04_synthese.pdf · 212 Ko</span></li>
+<li><a href='docs/menages_fictifs.csv' download>Données</a> <span>menages_fictifs.csv · 40 Ko</span></li>
+<li><a href='docs/simuler_donnees.py' download>Programme Python</a> <span>simuler_donnees.py · 1 Ko</span></li>
+<li><a href='docs/tp_m0s04.R' download>Programme R</a> <span>tp_m0s04.R · 4 Ko</span></li>
+<li><a href='docs/tp_m0s04.py' download>Programme Python</a> <span>tp_m0s04.py · 4 Ko</span></li>
+<li><a href='docs/DLVA_M0_S04_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M0_S04_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Quatrième séance du module 0. Elle passe du
+calcul à l’aléatoire : espérance, variance et covariance.</li>
+<li><strong>00:16</strong> La question de la séance : pourquoi une somme
+de 50 termes aléatoires varie-t-elle plus qu’un seul terme ? Et de
+combien ?</li>
+<li><strong>00:28</strong> Ce n’est pas une curiosité : un neurone
+additionne des dizaines de termes, poids fois entrée.</li>
+<li><strong>00:36</strong> La réponse fixe la taille des poids au départ
+de l’entraînement, à la séance 6 du module 1.</li>
+<li><strong>00:46</strong> À la fin de cette séance, vous saurez : un,
+calculer une espérance et une variance, avec leurs règles.</li>
+<li><strong>00:56</strong> Deux : connaître les lois uniforme et
+normale.</li>
+<li><strong>01:01</strong> Trois : calculer la variance d’une somme de
+termes indépendants.</li>
+<li><strong>01:07</strong> Quatre : calculer une covariance et une
+corrélation, et savoir les lire.</li>
+<li><strong>01:14</strong> Cinq : centrer et réduire une variable, et
+décomposer une erreur en biais et variance.</li>
+<li><strong>01:24</strong> D’abord l’espérance et la variance d’une
+variable aléatoire.</li>
+<li><strong>01:30</strong> Puis deux lois : l’uniforme et la normale,
+avec une simulation.</li>
+<li><strong>01:36</strong> Ensuite les sommes, qui répondent à la
+question.</li>
+<li><strong>01:41</strong> Puis la covariance et la corrélation, sur les
+ménages.</li>
+<li><strong>01:47</strong> Enfin centrer et réduire, et la décomposition
+de l’erreur en biais et variance.</li>
+<li><strong>01:55</strong> Une variable aléatoire est une quantité dont
+la valeur dépend du hasard.</li>
+<li><strong>02:02</strong> On la décrit par ses valeurs possibles, et la
+probabilité de chacune.</li>
+<li><strong>02:09</strong> Exemple : le rendement d’un placement sur un
+an. Moins 10 pour cent, avec la probabilité 0,2.</li>
+<li><strong>02:17</strong> Plus 5 pour cent, avec la probabilité 0,5.
+Plus 15 pour cent, avec la probabilité 0,3. Les probabilités font
+1.</li>
+<li><strong>02:27</strong> L’espérance est la moyenne des valeurs,
+pondérée par leurs probabilités.</li>
+<li><strong>02:33</strong> Chaque valeur est multipliée par sa
+probabilité, puis on additionne.</li>
+<li><strong>02:40</strong> Moins 2, plus 2,5, plus 4,5 : l’espérance
+vaut 5 pour cent.</li>
+<li><strong>02:45</strong> C’est le rendement moyen sur un grand nombre
+d’années semblables ; aucune année ne donne exactement 5.</li>
+<li><strong>02:55</strong> Distinguez deux choses. L’espérance est la
+moyenne de toute la population des valeurs possibles.</li>
+<li><strong>03:03</strong> La moyenne x barre d’un échantillon en est
+une estimation, qui change d’un échantillon à l’autre.</li>
+<li><strong>03:14</strong> L’espérance obéit à une règle très simple :
+elle traverse les sommes et les constantes.</li>
+<li><strong>03:22</strong> L’espérance de a X plus b vaut a fois
+l’espérance de X, plus b.</li>
+<li><strong>03:28</strong> Et l’espérance d’une somme est la somme des
+espérances, que les variables soient indépendantes ou non.</li>
+<li><strong>03:37</strong> Deux exemples. Un placement avec effet de
+levier rapporte 2 X moins 3 : son espérance vaut 2 fois 5 moins 3, soit
+7 pour cent.</li>
+<li><strong>03:48</strong> Et si la consommation vaut 5 plus 0,8 fois le
+revenu, la consommation moyenne vaut 5 plus 0,8 fois le revenu moyen
+:</li>
+<li><strong>03:58</strong> 85 pour un revenu moyen de 100.</li>
+<li><strong>04:02</strong> Attention : cette règle ne vaut que pour les
+sommes.</li>
+<li><strong>04:07</strong> L’espérance d’un carré n’est pas le carré de
+l’espérance, et l’espérance d’un produit n’est en général pas le produit
+des espérances.</li>
+<li><strong>04:18</strong> La différence entre les deux premiers, c’est
+justement la variance.</li>
+<li><strong>04:26</strong> La variance mesure la dispersion : c’est
+l’espérance du carré de l’écart à la moyenne.</li>
+<li><strong>04:33</strong> Sa racine carrée est l’écart-type, exprimé
+dans la même unité que la variable.</li>
+<li><strong>04:41</strong> En développant le carré, on obtient une
+seconde formule : l’espérance de X carré, moins le carré de
+l’espérance.</li>
+<li><strong>04:54</strong> Reprenons le placement. Les écarts au carré à
+5 : 225, zéro et 100. Pondérés par 0,2, 0,5 et 0,3 : 45, plus zéro, plus
+30, soit 75.</li>
+<li><strong>05:06</strong> Avec la seconde formule : l’espérance de X
+carré vaut 20 plus 12,5 plus 67,5, soit 100 ; moins 5 au carré, 75
+encore.</li>
+<li><strong>05:17</strong> Règle de calcul : la variance de a X plus b
+vaut a carré fois la variance de X.</li>
+<li><strong>05:24</strong> La constante b déplace la variable sans la
+disperser ; le facteur a compte au carré.</li>
+<li><strong>05:31</strong> Le placement avec levier a une variance de 4
+fois 75, soit 300, et un écart-type de 17,32 :</li>
+<li><strong>05:39</strong> deux fois plus de risque pour 2 points de
+rendement en plus.</li>
+<li><strong>05:46</strong> Passons aux variables continues, qui peuvent
+prendre toutes les valeurs d’un intervalle.</li>
+<li><strong>05:54</strong> La plus simple est la loi uniforme sur
+l’intervalle moins a, a : toutes les valeurs y sont également
+possibles.</li>
+<li><strong>06:04</strong> Pour a égale 1, la densité est un rectangle
+de hauteur un demi sur l’intervalle moins 1, 1.</li>
+<li><strong>06:12</strong> Son aire vaut 1 : c’est la probabilité
+totale. La probabilité d’un intervalle est l’aire au-dessus de lui.</li>
+<li><strong>06:22</strong> Par symétrie, l’espérance est nulle. Pour une
+variable continue, la somme pondérée devient une intégrale :</li>
+<li><strong>06:32</strong> la variance est l’intégrale de x carré fois
+la densité. On trouve a carré sur 3.</li>
+<li><strong>06:39</strong> Pour a égale 1 : un tiers, et un écart-type
+de 0,577.</li>
+<li><strong>06:45</strong> Les ordinateurs tirent d’abord des nombres
+uniformes entre 0 et 1, de variance un douzième.</li>
+<li><strong>06:53</strong> Pour passer à l’intervalle moins 1, 1, on
+prend 2 U moins 1 :</li>
+<li><strong>06:58</strong> la règle du facteur au carré redonne 4 fois
+un douzième, soit un tiers.</li>
+<li><strong>07:04</strong> Et pour obtenir un écart-type sigma voulu, on
+choisit a égale sigma racine de 3 : c’est ainsi que la séance 6 du
+module 1 tire ses poids.</li>
+<li><strong>07:18</strong> La loi la plus utilisée est la loi normale
+:</li>
+<li><strong>07:22</strong> une courbe en cloche, symétrique autour de sa
+moyenne mu, plus ou moins large selon son écart-type sigma.</li>
+<li><strong>07:32</strong> Voici la loi normale centrée réduite, de
+moyenne 0 et d’écart-type 1.</li>
+<li><strong>07:39</strong> Entre moins 1 et 1, à un écart-type de la
+moyenne, se trouvent 68,27 pour cent de la probabilité.</li>
+<li><strong>07:47</strong> Entre moins 2 et 2, 95,45 pour cent. Au-delà
+de trois écarts-types, presque rien.</li>
+<li><strong>07:55</strong> Toute loi normale se ramène à celle-ci. On
+centre, en retirant mu, et on réduit, en divisant par sigma :</li>
+<li><strong>08:04</strong> la variable Z obtenue est normale centrée
+réduite.</li>
+<li><strong>08:09</strong> Par exemple, pour une moyenne de 100 et un
+écart-type de 15, l’intervalle 70, 130 correspond à Z entre moins 2 et 2
+: 95,45 pour cent.</li>
+<li><strong>08:21</strong> Pourquoi la normale est-elle partout ? Parce
+qu’une somme de nombreux petits effets indépendants est presque
+normale.</li>
+<li><strong>08:31</strong> Nous le verrons dans quelques minutes, sur
+une simulation.</li>
+<li><strong>08:36</strong> C’est aussi l’hypothèse habituelle sur les
+résidus d’une régression, qui justifie le test de Student de la séance
+0.5.</li>
+<li><strong>08:49</strong> Ce qui suit est une simulation : un programme
+produit des nombres qui se comportent comme des tirages au hasard.</li>
+<li><strong>08:58</strong> Elle illustre un résultat ; elle ne le
+démontre pas.</li>
+<li><strong>09:04</strong> Le générateur utilisé dans tout le parcours
+est celui de Park et Miller.</li>
+<li><strong>09:10</strong> Un état entier s est multiplié par 16807,
+puis on garde le reste de la division par 2 puissance 31 moins 1.</li>
+<li><strong>09:19</strong> Divisé par ce même nombre, il donne un nombre
+entre 0 et 1. Comme la règle est fixée, R et Python produisent
+exactement les mêmes tirages.</li>
+<li><strong>09:34</strong> Tirons mille nombres uniformes, et suivons
+leur moyenne au fur et à mesure.</li>
+<li><strong>09:41</strong> La ligne pointillée marque l’espérance, 0,5.
+Au début, la moyenne saute ; puis elle se stabilise près de 0,5.</li>
+<li><strong>09:54</strong> En chiffres : avec 10 tirages, la moyenne
+vaut 0,3481. Avec 100 : 0,5147. Avec 1000 : 0,4987. Avec 10000 :
+0,5018.</li>
+<li><strong>10:05</strong> C’est la loi des grands nombres : la moyenne
+d’un échantillon se rapproche de l’espérance quand l’échantillon
+grandit.</li>
+<li><strong>10:15</strong> Nous verrons bientôt à quelle vitesse.</li>
+<li><strong>10:20</strong> Revenons à la question de la séance : que
+vaut la variance d’une somme ?</li>
+<li><strong>10:27</strong> En développant le carré, la variance de X
+plus Y vaut la variance de X, plus celle de Y, plus deux fois un terme
+croisé :</li>
+<li><strong>10:38</strong> la covariance, que nous verrons ensuite. Si
+les termes sont indépendants, la covariance est nulle et les variances
+s’ajoutent.</li>
+<li><strong>10:49</strong> Pour n termes indépendants de même variance
+sigma carré, la somme a une variance n fois sigma carré. Elle grandit
+avec le nombre de termes.</li>
+<li><strong>11:01</strong> Et la moyenne, qui divise la somme par n, a
+une variance sigma carré sur n :</li>
+<li><strong>11:08</strong> elle se resserre. C’est la vitesse de la loi
+des grands nombres.</li>
+<li><strong>11:17</strong> Vérifions avec des termes uniformes sur moins
+1, 1, de variance un tiers.</li>
+<li><strong>11:24</strong> Simulation : dix mille fois, on tire les
+termes et on calcule leur somme.</li>
+<li><strong>11:30</strong> Un seul terme : variance théorique 0,333,
+simulée 0,339. Quatre termes : 1,333, simulée 1,322.</li>
+<li><strong>11:39</strong> Et cinquante termes : variance 16,67 en
+théorie, 16,47 simulée.</li>
+<li><strong>11:45</strong> L’écart-type passe de 0,577 pour un terme à
+4,08 pour la somme : sept fois plus. Voilà la réponse à la
+question.</li>
+<li><strong>11:58</strong> Les histogrammes simulés le montrent : un
+terme reste entre moins 1 et 1, à plat.</li>
+<li><strong>12:05</strong> La somme de quatre termes s’étale de moins 4
+à 4, et prend déjà la forme d’une cloche.</li>
+<li><strong>12:14</strong> Une conséquence pratique, utilisée au module
+1 pour tirer des nombres normaux : additionner douze uniformes, et
+retirer 6.</li>
+<li><strong>12:26</strong> Pourquoi douze ? Par la linéarité,
+l’espérance vaut 12 fois un demi, moins 6 : zéro.</li>
+<li><strong>12:33</strong> Par la règle des sommes indépendantes, la
+variance vaut 12 fois un douzième : exactement 1. On obtient une
+variable centrée réduite.</li>
+<li><strong>12:47</strong> Simulation : dix mille valeurs de Z. Leur
+histogramme, en bleu, épouse la cloche de la loi normale, en jaune.
+Douze termes suffisent.</li>
+<li><strong>13:02</strong> Les chiffres : moyenne simulée 0,007 et
+variance 0,995. Part des valeurs entre moins 1 et 1 :</li>
+<li><strong>13:11</strong> 67,94 pour cent, contre 68,27 pour la loi
+normale. Entre moins 2 et 2 : 95,38 contre 95,45.</li>
+<li><strong>13:19</strong> C’est le théorème central limite à l’œuvre
+:</li>
+<li><strong>13:23</strong> une somme de nombreux termes indépendants est
+presque normale, quelle que soit la loi de chaque terme.</li>
+<li><strong>13:34</strong> Passons à deux variables. La covariance
+mesure si elles s’écartent de leur moyenne dans le même sens.</li>
+<li><strong>13:43</strong> La covariance est l’espérance du produit des
+écarts. Elle est positive si les grands X vont avec les grands Y.</li>
+<li><strong>13:53</strong> Mais elle dépend des unités. Divisée par les
+deux écarts-types, elle devient la corrélation, rho, toujours comprise
+entre moins 1 et 1.</li>
+<li><strong>14:09</strong> Reprenons les quatre points de la séance 0.5
+: x égale 1, 2, 3, 4 et y égale 2, 4, 5, 7.</li>
+<li><strong>14:16</strong> Moyennes : 2,5 et 4,5. Les écarts de x :
+moins 1,5 ;</li>
+<li><strong>14:21</strong> moins 0,5 ; 0,5 ; 1,5. Ceux de y : moins 2,5
+; moins 0,5 ; 0,5 ; 2,5. Les produits : 3,75 ; 0,25 ; 0,25 ; 3,75. Leur
+somme vaut 8.</li>
+<li><strong>14:33</strong> Divisée par 4, la somme donne une covariance
+de 2. Les variances valent 1,25 et 3,25.</li>
+<li><strong>14:40</strong> La corrélation vaut 0,992 : presque 1, les
+points sont presque alignés.</li>
+<li><strong>14:47</strong> Et voici le lien avec la séance 0.5 : la
+pente des moindres carrés est la covariance divisée par la variance de x
+:</li>
+<li><strong>14:57</strong> 2 sur 1,25, soit 1,6. Et le R deux d’une
+régression simple est le carré de la corrélation : 0,985. Les mêmes
+nombres, vus autrement.</li>
+<li><strong>15:11</strong> Appliquons la corrélation aux ménages des
+séances précédentes. Rappel :</li>
+<li><strong>15:17</strong> ce sont 600 ménages fictifs, simulés par un
+programme ; nous utilisons les 360 ménages d’estimation.</li>
+<li><strong>15:26</strong> Revenu et consommation : 0,940. Une relation
+forte et positive.</li>
+<li><strong>15:33</strong> Taille du ménage et consommation : 0,199.
+Positive, mais faible.</li>
+<li><strong>15:39</strong> Âge et consommation : moins 0,007.
+Pratiquement nulle.</li>
+<li><strong>15:47</strong> Pourtant, l’âge compte : dans la simulation,
+il agit par le terme moins 0,008 fois A moins 50 au carré.</li>
+<li><strong>15:56</strong> La consommation est la plus haute vers 50
+ans, et baisse des deux côtés.</li>
+<li><strong>16:02</strong> Les deux effets se compensent, et la
+corrélation, qui ne mesure qu’une tendance linéaire, est presque
+nulle.</li>
+<li><strong>16:12</strong> Leçon : une corrélation nulle ne veut pas
+dire indépendance. La corrélation ne voit que les relations
+linéaires.</li>
+<li><strong>16:22</strong> Si l’on retire d’abord l’effet du revenu et
+de la taille, la consommation</li>
+<li><strong>16:29</strong> restante a une corrélation de moins 0,314
+avec le terme A moins 50 au carré :</li>
+<li><strong>16:35</strong> l’effet est bien là. Un réseau de neurones,
+lui, peut apprendre une telle courbe : c’est l’enjeu de la séance 8 du
+module 1.</li>
+<li><strong>16:48</strong> Centrer et réduire une variable : on retire
+sa moyenne, puis on divise par son écart-type.</li>
+<li><strong>16:56</strong> Le résultat a une moyenne nulle et un
+écart-type égal à 1, quelle que soit l’unité de départ.</li>
+<li><strong>17:05</strong> Exemple de la séance 6 du module 1 : les
+valeurs 2, 4, 6, 8. Moyenne 5.</li>
+<li><strong>17:11</strong> Écarts au carré : 9, 1, 1, 9, de moyenne 5.
+Écart-type : racine de 5, soit 2,236.</li>
+<li><strong>17:19</strong> Les valeurs réduites : moins 1,342 ; moins
+0,447 ; 0,447 ; 1,342.</li>
+<li><strong>17:25</strong> Un piège : certains logiciels divisent par n
+moins 1 au lieu de n. Pour nos quatre valeurs :</li>
+<li><strong>17:33</strong> 20 sur 4, soit 5 et un écart-type de 2,236 ;
+ou 20 sur 3, soit 6,67 et un écart-type de 2,582.</li>
+<li><strong>17:42</strong> La division par n moins 1 donne un estimateur
+sans biais de la variance de la population ; c’est le choix de la
+fonction sd de R.</li>
+<li><strong>17:53</strong> La division par n décrit les valeurs
+elles-mêmes ; c’est le choix de NumPy. Il faut toujours dire lequel on
+utilise.</li>
+<li><strong>18:05</strong> Dernière notion, qui sert à juger un
+estimateur.</li>
+<li><strong>18:09</strong> Quand on estime un nombre inconnu mu par un
+calcul sur un échantillon, quelle erreur commet-on en moyenne ?</li>
+<li><strong>18:19</strong> L’erreur quadratique moyenne se décompose en
+deux parties : le biais au carré, l’écart entre la valeur moyenne de
+l’estimateur et la cible ;</li>
+<li><strong>18:31</strong> plus la variance, sa dispersion d’un
+échantillon à l’autre.</li>
+<li><strong>18:37</strong> On le montre en ajoutant et en retirant
+l’espérance de l’estimateur : le terme croisé a une espérance
+nulle.</li>
+<li><strong>18:50</strong> Exemple : on estime mu égale 2 à partir de
+quatre observations de variance 1.</li>
+<li><strong>18:57</strong> La moyenne x barre est sans biais ; sa
+variance vaut 1 sur 4. Son erreur : zéro plus 0,25.</li>
+<li><strong>19:05</strong> Rétrécissons-la un peu : 0,9 fois x barre.
+Elle devient biaisée : sa valeur moyenne est 1,8, d’où un biais au carré
+de 0,04.</li>
+<li><strong>19:16</strong> Mais sa variance tombe à 0,81 fois 0,25, soit
+0,2025. Erreur totale : 0,2425, plus petite que 0,25.</li>
+<li><strong>19:26</strong> Un estimateur biaisé peut donc être meilleur,
+s’il réduit assez la variance.</li>
+<li><strong>19:32</strong> C’est le principe de la régularisation des
+réseaux de neurones, à la séance 7 du module 1, qui reprend cet
+exemple.</li>
+<li><strong>19:44</strong> En code, toutes ces quantités ont leur
+fonction. Il faut seulement savoir par quoi chacune divise.</li>
+<li><strong>19:53</strong> En R : mean pour la moyenne, var et sd pour
+la variance et l’écart-type, cov et cor pour la covariance et la
+corrélation.</li>
+<li><strong>20:04</strong> Attention : var, sd et cov divisent par n
+moins 1. Pour diviser par n, on écrit la formule.</li>
+<li><strong>20:13</strong> En Python, NumPy divise par n par défaut.
+L’option ddof égale 1 divise par n moins 1.</li>
+<li><strong>20:20</strong> La corrélation, elle, ne dépend pas de ce
+choix : les deux divisions se simplifient.</li>
+<li><strong>20:28</strong> Le piège : mêmes données, deux résultats. sd
+en R donne 2,582 ; std en NumPy donne 2,236.</li>
+<li><strong>20:36</strong> Les TP du parcours divisent par n, comme le
+module 1, et l’écrivent explicitement.</li>
+<li><strong>20:45</strong> Faisons le bilan.</li>
+<li><strong>20:49</strong> Un : l’espérance est linéaire ; la variance
+d’une transformation affine fait apparaître le facteur au carré.</li>
+<li><strong>20:59</strong> Deux : l’uniforme sur moins a, a a une
+variance a carré sur 3 ; la normale a 68 et 95 pour cent à un et deux
+écarts-types.</li>
+<li><strong>21:10</strong> Trois : une somme de n termes indépendants a
+une variance n sigma carré ; leur moyenne, sigma carré sur n.</li>
+<li><strong>21:20</strong> Quatre : la corrélation normalise la
+covariance ; la pente des moindres carrés est la covariance sur la
+variance.</li>
+<li><strong>21:31</strong> Cinq : l’erreur d’un estimateur est le biais
+au carré plus la variance.</li>
+<li><strong>21:40</strong> Première erreur : additionner les variances
+de termes qui ne sont pas indépendants. Il manque alors deux fois la
+covariance.</li>
+<li><strong>21:51</strong> Deuxième erreur : confondre écart-type et
+variance. Doubler X double l’écart-type, mais multiplie la variance par
+4.</li>
+<li><strong>22:02</strong> Troisième erreur : mélanger les divisions par
+n et par n moins 1 sans le dire.</li>
+<li><strong>22:11</strong> À vous. a : X vaut 0 ou 10, avec les
+probabilités 0,6 et 0,4 ; calculez son espérance et sa variance. b
+:</li>
+<li><strong>22:20</strong> quelle est la variance de la somme de 30
+uniformes indépendants sur moins 1, 1 ? c : centrez et réduisez les
+valeurs 1 et 3.</li>
+<li><strong>22:32</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>22:37</strong> a : l’espérance vaut 0,4 fois 10, soit 4 ;
+l’espérance de X carré vaut 0,4 fois 100, soit 40 ; la variance vaut 40
+moins 16, soit 24.</li>
+<li><strong>22:48</strong> b : 30 fois un tiers, soit 10. c : moyenne 2,
+écart-type 1 : les valeurs réduites sont moins 1 et 1.</li>
+<li><strong>22:59</strong> À la séance 0.5, l’erreur type et le test de
+Student reposent sur ces variances.</li>
+<li><strong>23:07</strong> À la séance 0.6, la variable à expliquer
+vaudra 0 ou 1 : une loi de Bernoulli.</li>
+<li><strong>23:15</strong> Et au module 1, la variance des sommes fixera
+l’initialisation des poids, à la séance</li>
+<li><strong>23:22</strong> 6, et la décomposition biais-variance guidera
+la généralisation, à la séance 7.</li>
+<li><strong>23:30</strong> Les références sont dans le chapitre de
+cours. Merci, et à la prochaine séance.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 3.2 — Une référence honnête : la saison et le Ramadan · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 3 · Projet : prévoir l&#x27;inflation d&#x27;Alger</a> › Séance 3.2</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 3 · Séance 3.2 sur 7 · 20 min 04 s</p>
+<h1>Une référence honnête : la saison et le Ramadan</h1>
+<p class='avertissement' role='note'><strong>Données réelles (ONS, Banque d&#x27;Algérie).</strong> Séance refaite sur la série longue : indice des prix à la consommation de la ville d&#x27;Alger (ONS, base 2001 = 100), janvier 2002 à décembre 2025, et billets en circulation, d&#x27;après les classeurs de la Banque d&#x27;Algérie. Découpage : estimation 2002-2017, validation 2018-2020, test 2021-2025. Les dates du Ramadan et de l&#x27;Aïd el-Adha sont celles du calendrier hégirien arithmétique ; en Algérie, elles peuvent différer d&#x27;un jour. Le gain au test est régulier mais pas encore établi : la séance le dit et l&#x27;explique. Les années 2022-2025 avaient déjà été vues dans la première version du projet.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m3-s02/affiche.jpg" data-hls="../../../media/m3-s02/index.m3u8" aria-label="Une référence honnête : la saison et le Ramadan">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m3-s02/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M3_S02_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M3_S02_cours.pdf · 274 Ko</span></li>
+<li><a href='docs/DLVA_M3_S02_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M3_S02_exercices.pdf · 224 Ko</span></li>
+<li><a href='docs/DLVA_M3_S02_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M3_S02_tp.pdf · 426 Ko</span></li>
+<li><a href='docs/DLVA_M3_S02_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M3_S02_synthese.pdf · 188 Ko</span></li>
+<li><a href='docs/base_mensuelle_2002_2025.csv' download>Données</a> <span>base_mensuelle_2002_2025.csv · 13 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2025.csv' download>Données</a> <span>ipc_alger_2002_2025.csv · 21 Ko</span></li>
+<li><a href='docs/tp_m3s02.R' download>Programme R</a> <span>tp_m3s02.R · 10 Ko</span></li>
+<li><a href='docs/tp_m3s02.py' download>Programme Python</a> <span>tp_m3s02.py · 10 Ko</span></li>
+<li><a href='docs/DLVA_M3_S02_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M3_S02_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Séance 3.2 du module 3, le projet. Rappelons
+ce que la séance 3.1 a montré sur l’inflation mensuelle d’Alger, de 2002
+à 2025.</li>
+<li><strong>00:18</strong> Ce sont des données réelles de l’ONS,
+publiées par la Banque d’Algérie.</li>
+<li><strong>00:25</strong> Un : une saison marquée. Mars et août sont
+hauts.</li>
+<li><strong>00:30</strong> Deux : presque pas de mémoire d’un mois sur
+l’autre.</li>
+<li><strong>00:35</strong> Trois : un effet du Ramadan. Et un candidat
+inattendu : les billets en circulation.</li>
+<li><strong>00:43</strong> Quatre : un découpage fixé. 191 mois pour
+estimer, trente-six pour valider, soixante pour tester.</li>
+<li><strong>00:53</strong> Avant de faire travailler un réseau de
+neurones, il faut une référence honnête :</li>
+<li><strong>01:00</strong> le meilleur modèle simple qu’un économètre
+construirait avec ce qu’il sait de la série.</li>
+<li><strong>01:08</strong> Mais il y a un problème. Douze indicatrices
+de mois sont fixes. Le Ramadan, lui, se déplace.</li>
+<li><strong>01:19</strong> À la fin de cette séance, vous saurez : un,
+calculer les dates du Ramadan, et la part de chaque mois qui tombe en
+Ramadan.</li>
+<li><strong>01:30</strong> Deux : expliquer pourquoi des indicatrices de
+mois fixes échouent hors de l’échantillon.</li>
+<li><strong>01:39</strong> Trois : ajouter le Ramadan à l’AR saisonnier,
+choisir l’ordre et tester.</li>
+<li><strong>01:46</strong> Quatre : juger une variable candidate. Vous
+verrez qu’un test significatif ne suffit pas.</li>
+<li><strong>01:54</strong> Cinq : prévoir avec une variable connue
+d’avance, et lire honnêtement un gain.</li>
+<li><strong>02:03</strong> Le calendrier hégirien compte douze mois
+lunaires de vingt-neuf ou trente jours.</li>
+<li><strong>02:10</strong> Le Ramadan est le neuvième. Une année fait
+354 ou 355 jours.</li>
+<li><strong>02:16</strong> L’année hégirienne est plus courte que
+l’année civile de 10,88 jours. Le Ramadan avance donc d’environ onze
+jours chaque année.</li>
+<li><strong>02:28</strong> Le calendrier arithmétique donne le jour
+julien de chaque date hégirienne par une formule simple.</li>
+<li><strong>02:38</strong> Voici le Ramadan de chaque année, de 2002 à
+2025, placé dans l’année civile.</li>
+<li><strong>02:45</strong> Il commence le 6 novembre en 2002, le 18 juin
+en 2015, le premier mars en 2025.</li>
+<li><strong>02:53</strong> En vingt-quatre ans, le Ramadan a reculé de
+l’automne au début du printemps, en traversant tout l’été.</li>
+<li><strong>03:03</strong> Le Ramadan chevauche souvent deux mois
+civils. On mesure donc la part de chaque mois qui tombe en Ramadan.</li>
+<li><strong>03:13</strong> r t est le nombre de jours du mois en
+Ramadan, divisé par le nombre de jours du mois.</li>
+<li><strong>03:21</strong> Elle est comprise entre zéro et un, et elle
+est connue d’avance : elle se calcule.</li>
+<li><strong>03:31</strong> En 2015, le Ramadan va du 18 juin au 17
+juillet. Treize jours de juin sur trente :</li>
+<li><strong>03:38</strong> 0,433. Dix-sept jours de juillet sur trente
+et un : 0,548.</li>
+<li><strong>03:44</strong> En 2024, du 11 mars au 9 avril. Vingt et un
+jours de mars sur trente et un : 0,677. Neuf jours d’avril sur trente :
+0,300.</li>
+<li><strong>03:56</strong> De 2002 à 2025, quarante-six mois sur 288
+sont touchés. En Algérie, le début du Ramadan est fixé par l’observation
+de la lune :</li>
+<li><strong>04:07</strong> il peut différer d’un jour du calendrier
+calculé. r t change alors d’au plus un trentième.</li>
+<li><strong>04:16</strong> Comptons, pour chaque mois civil, les mois
+touchés par le Ramadan dans chaque période.</li>
+<li><strong>04:25</strong> Estimation, 2002 à 2017 : trente et un mois
+touchés, de mai à décembre.</li>
+<li><strong>04:32</strong> Validation, 2018 à 2020 : avril, mai et
+juin.</li>
+<li><strong>04:36</strong> Test, 2021 à 2025 : neuf mois, en mars, avril
+et mai.</li>
+<li><strong>04:42</strong> Regardez mars et avril. Aucun n’est touché
+dans l’estimation ; au test, sept mois de Ramadan sur neuf y
+tombent.</li>
+<li><strong>04:52</strong> Leurs effets ont été estimés sans Ramadan :
+ils ne peuvent pas annoncer la hausse.</li>
+<li><strong>04:59</strong> À l’inverse, les indicatrices de mai à
+décembre ont absorbé une partie de l’effet du Ramadan.</li>
+<li><strong>05:08</strong> C’est la géométrie du calendrier. Elle ne
+dépend pas du modèle.</li>
+<li><strong>05:16</strong> Première référence : l’AR saisonnier de la
+séance 2.8. Douze effets de mois et p retards. On choisit p sur la
+validation, 2018 à 2020.</li>
+<li><strong>05:29</strong> Validation : p égal zéro donne 0,7949 ; un,
+0,8063 ; deux, 0,7836 ; trois, 0,8034. On retient p égal deux.</li>
+<li><strong>05:42</strong> Voici les douze effets de mois, estimés sur
+2002 à 2017. Les deux retards sont petits : moins 0,08 et moins 0,12. Il
+y a peu de mémoire.</li>
+<li><strong>05:54</strong> Mars et avril ont été estimés sans aucun
+Ramadan. Les mois de mai à décembre, eux, contiennent une partie de son
+effet.</li>
+<li><strong>06:07</strong> Deuxième référence : on ajoute la part de
+Ramadan du mois, et celle du mois précédent. On estime par les moindres
+carrés sur 2002 à 2017.</li>
+<li><strong>06:21</strong> Sur la validation : 0,7392, 0,7494, 0,7364 et
+0,7531. On retient encore p égal deux, de très peu devant zéro.</li>
+<li><strong>06:31</strong> Les estimations. Les deux retards sont
+presque nuls. Bêta zéro vaut 0,65 :</li>
+<li><strong>06:38</strong> un mois complet de Ramadan ajoute environ
+deux tiers de point à l’inflation, à saison égale.</li>
+<li><strong>06:46</strong> Bêta un vaut moins 0,86 : le mois suivant,
+les prix reculent.</li>
+<li><strong>06:52</strong> Les écarts-types valent 0,27. Les
+statistiques t du Ramadan : 2,43 et moins 3,12.</li>
+<li><strong>07:02</strong> Comparons avec la première version du projet,
+estimée sur six années. En gris, les intervalles à deux écarts-types
+obtenus sur 2015 à 2020.</li>
+<li><strong>07:15</strong> En vert, ceux de 2002 à 2017. Seize années au
+lieu de six : les intervalles sont deux fois plus courts, et aucun ne
+contient zéro.</li>
+<li><strong>07:28</strong> Les deux variables Ramadan sont-elles utiles
+ensemble ? Le test F compare le modèle contraint, sans Ramadan, et le
+modèle libre.</li>
+<li><strong>07:40</strong> F égale la baisse de la somme des carrés des
+résidus, divisée par le nombre de contraintes, rapportée à la variance
+du modèle libre.</li>
+<li><strong>07:52</strong> Ici : 106,906 moins 98,009, divisé par deux,
+sur 98,009 divisé par 173. F vaut 7,85.</li>
+<li><strong>08:00</strong> Avec deux et 173 degrés de liberté, la
+probabilité critique vaut 0,0005. On rejette l’hypothèse nulle : l’effet
+du Ramadan est net.</li>
+<li><strong>08:13</strong> Dans la première version, sur 2015 à 2020, le
+même test donnait F égale 2,15 et p égale 0,126. On ne pouvait pas
+conclure.</li>
+<li><strong>08:24</strong> Avec la série longue : 7,85 et 0,0005.
+L’effet était là. Six années ne suffisaient pas à le voir.</li>
+<li><strong>08:35</strong> La séance 3.1 a laissé une question
+ouverte.</li>
+<li><strong>08:38</strong> Les billets en circulation semblent annoncer
+l’inflation. Est-ce la monnaie, ou un calendrier caché ?</li>
+<li><strong>08:48</strong> Une hypothèse : les billets sortent des
+banques avant les fêtes.</li>
+<li><strong>08:54</strong> Or notre modèle ne connaît que le Ramadan. Il
+ignore la seconde grande fête mobile, l’Aïd el-Adha.</li>
+<li><strong>09:03</strong> On construit donc a t : la part du mois qui
+tombe dans les dix premiers jours du mois du pèlerinage. Le dixième est
+le jour de l’Aïd.</li>
+<li><strong>09:15</strong> Elle est connue d’avance, comme r t. La
+fenêtre de dix jours est notre choix : il faut le dire.</li>
+<li><strong>09:25</strong> Testons les candidats sur la période
+d’estimation, tous sur les mêmes mois.</li>
+<li><strong>09:33</strong> L’Aïd el-Adha : F vaut 11,47, et p est
+inférieur à un dix-millième. Très significatif.</li>
+<li><strong>09:41</strong> Les billets du trimestre précédent : 7,22,
+significatif aussi. Une fois l’Aïd dans le modèle, F tombe à 4,01.</li>
+<li><strong>09:51</strong> Les billets d’il y a treize à quinze mois,
+les seuls connus à temps : F vaut 4,00.</li>
+<li><strong>09:58</strong> Et une fois l’Aïd dans le modèle, il ne reste
+rien : 0,87, p égale 0,46.</li>
+<li><strong>10:05</strong> L’hypothèse est renforcée. Ce que les billets
+connus à temps annonçaient, c’était surtout le calendrier.</li>
+<li><strong>10:16</strong> L’Aïd el-Adha est très significatif. Faut-il
+l’ajouter ? On demande à la validation.</li>
+<li><strong>10:23</strong> Elle ne regarde pas les tests : elle regarde
+les prévisions.</li>
+<li><strong>10:30</strong> Sans Ramadan : 0,784 à un mois.</li>
+<li><strong>10:33</strong> Avec Ramadan : 0,736. Le Ramadan est utile
+aux trois horizons.</li>
+<li><strong>10:40</strong> Avec l’Aïd en plus : 0,800. C’est pire que
+sans rien.</li>
+<li><strong>10:45</strong> Avec les billets récents : 0,793.</li>
+<li><strong>10:49</strong> Avec les billets connus à temps : 0,741. Un
+peu moins bien que le Ramadan seul.</li>
+<li><strong>10:57</strong> Verdict : le Ramadan est retenu. L’Aïd et les
+billets sont refusés, aux trois horizons, malgré leurs tests
+significatifs.</li>
+<li><strong>11:09</strong> Comment une variable aussi significative
+peut-elle dégrader les prévisions ?</li>
+<li><strong>11:19</strong> Regardons les coefficients, avec deux
+écarts-types. Sur 2003 à 2017 : plus 1,46 le mois de la fête, moins 2,80
+le mois suivant.</li>
+<li><strong>11:31</strong> Sur 2018 à 2025 : 0,04 et 0,44. L’effet n’est
+plus visible.</li>
+<li><strong>11:36</strong> Le test F demande : cet effet existait-il
+pendant l’estimation ? La validation demande :</li>
+<li><strong>11:44</strong> cet effet aide-t-il ensuite ? Ce sont deux
+questions différentes.</li>
+<li><strong>11:51</strong> Significatif ne veut pas dire utile. Une
+précision honnête :</li>
+<li><strong>11:56</strong> ce graphique utilise les années du test. Il
+explique le refus ; il ne l’a pas décidé.</li>
+<li><strong>12:05</strong> Le futur de r t ne se prévoit pas : il se
+calcule. C’est ce qui rend cette variable si utile. Exemple : prévoir
+mars 2024, depuis février.</li>
+<li><strong>12:18</strong> Les données : l’inflation de février vaut
+moins 0,58, celle de janvier moins 0,31.</li>
+<li><strong>12:25</strong> La part de mars en Ramadan vaut 0,677, celle
+de février zéro.</li>
+<li><strong>12:31</strong> On pose le calcul. L’effet de mars, 0,997.
+Les deux retards ajoutent 0,045 et 0,021.</li>
+<li><strong>12:39</strong> Le Ramadan ajoute 0,655 fois 0,677, soit
+0,444.</li>
+<li><strong>12:44</strong> Total : 1,507. Sans Ramadan, le modèle
+prévoit 1,115.</li>
+<li><strong>12:52</strong> Valeur réelle : 1,602. Erreur sans Ramadan :
+0,49. Avec Ramadan : 0,10.</li>
+<li><strong>12:58</strong> L’effet de mars avait été estimé sur seize
+mois de mars sans Ramadan.</li>
+<li><strong>13:06</strong> Passons au test. Les paramètres sont fixés
+sur 2002 à 2017. L’origine avance mois par mois, de décembre 2020 à la
+fin de 2025.</li>
+<li><strong>13:18</strong> Le naïf, qui répète le dernier mois : 1,27 à
+un mois, 1,57 à trois mois.</li>
+<li><strong>13:25</strong> Le naïf saisonnier, qui répète le même mois
+de l’an dernier : 0,98 aux trois horizons, ou presque.</li>
+<li><strong>13:34</strong> L’AR saisonnier seul : 0,87, 0,87, 0,88.</li>
+<li><strong>13:38</strong> L’AR saisonnier avec Ramadan : 0,83, 0,82,
+0,83. C’est le meilleur des quatre, aux trois horizons.</li>
+<li><strong>13:48</strong> Le Ramadan réduit l’erreur de cinq à six pour
+cent. Et les candidats refusés ?</li>
+<li><strong>13:54</strong> 0,88 pour l’Aïd, 0,90 et 0,87 pour les
+billets : tous font moins bien. La validation avait raison.</li>
+<li><strong>14:05</strong> Regardons les erreurs du modèle avec Ramadan,
+année par année. Prévoit-il trop bas, ou trop haut ?</li>
+<li><strong>14:14</strong> On calcule l’erreur moyenne de chaque année,
+réalisé moins prévu. Positive : le modèle prévoit trop bas. Négative :
+trop haut.</li>
+<li><strong>14:29</strong> De 2021 à 2023, pendant la poussée
+d’inflation : plus 0,38, plus 0,43, plus 0,33. Le modèle prévoit trop
+bas.</li>
+<li><strong>14:39</strong> En 2024 et 2025, pendant le reflux : moins
+0,12, moins 0,26. Il prévoit trop haut.</li>
+<li><strong>14:47</strong> La pire année est 2025 : la chute de mai,
+moins 2,86, n’était pas prévisible avec ces informations.</li>
+<li><strong>14:56</strong> Les paramètres sont figés en 2017. Le niveau
+de l’inflation, lui, change.</li>
+<li><strong>15:02</strong> Faut-il réestimer le modèle au fil du temps ?
+Ce sera la séance 3.4.</li>
+<li><strong>15:10</strong> Où se fait le gain ? Séparons les mois de
+Ramadan des autres mois du test.</li>
+<li><strong>15:17</strong> À un mois, sur les neuf mois de Ramadan du
+test : 1,30 sans Ramadan, 1,04 avec.</li>
+<li><strong>15:25</strong> À trois mois : 1,25 et 0,98.</li>
+<li><strong>15:29</strong> À douze mois, sur sept mois de Ramadan : 1,31
+et 1,03.</li>
+<li><strong>15:34</strong> Sur les cinquante et un autres mois, rien ne
+s’améliore : 0,774 et 0,783. Tout le gain vient des mois de
+Ramadan.</li>
+<li><strong>15:44</strong> Mais ils restent les plus mal prévus :
+l’effet a grandi depuis 2018, et le modèle l’a appris avant.</li>
+<li><strong>15:55</strong> Voici les soixante mois du test, avec les
+prévisions à un mois des deux modèles.</li>
+<li><strong>16:02</strong> En blanc, l’inflation réelle. Les bandes
+vertes marquent les mois de Ramadan.</li>
+<li><strong>16:10</strong> En orange, l’AR saisonnier seul : le même
+profil chaque année, celui de 2002 à 2017.</li>
+<li><strong>16:18</strong> En vert, avec Ramadan : la hausse suit le
+Ramadan, d’avril 2021 à mars 2025.</li>
+<li><strong>16:25</strong> Mais les deux modèles manquent la plupart des
+chocs. Leur erreur reste proche de l’écart-type de la série.</li>
+<li><strong>16:35</strong> Beaucoup de l’inflation mensuelle d’Alger
+reste imprévisible avec ces seules informations.</li>
+<li><strong>16:44</strong> Le gain est-il significatif ?</li>
+<li><strong>16:47</strong> On applique le test de Diebold et Mariano,
+avec la correction de Harvey, Leybourne et Newbold, vue à la séance
+2.7.</li>
+<li><strong>16:58</strong> Contre l’AR saisonnier seul : p vaut 0,145 à
+un mois, 0,069 à trois mois, et 0,003 à douze mois.</li>
+<li><strong>17:07</strong> Contre le naïf : 0,005, moins d’un millième,
+et 0,168.</li>
+<li><strong>17:12</strong> Contre le naïf saisonnier : 0,044, 0,082,
+0,168.</li>
+<li><strong>17:17</strong> Un 0,003 à douze mois : faut-il annoncer un
+gain établi ? Regardons comment il est calculé.</li>
+<li><strong>17:25</strong> Le test estime une variance de long terme,
+avec onze autocovariances, sur quarante-neuf erreurs seulement.</li>
+<li><strong>17:35</strong> Avec les poids habituels, cette variance vaut
+0,019. Avec les poids de Bartlett, tout aussi légitimes : 0,074. Et p
+passe de 0,003 à 0,117.</li>
+<li><strong>17:48</strong> La conclusion dépend donc de l’estimateur. On
+écrira : un gain régulier, prometteur, pas encore établi.</li>
+<li><strong>17:59</strong> Faisons le bilan de la séance.</li>
+<li><strong>18:03</strong> Un : le Ramadan avance de 10,88 jours par an.
+Douze indicatrices de mois ne le suivent pas.</li>
+<li><strong>18:11</strong> Deux : la part de chaque mois en Ramadan se
+calcule d’avance. On l’ajoute au modèle.</li>
+<li><strong>18:19</strong> Trois : sur seize années, l’effet du Ramadan
+est net.</li>
+<li><strong>18:25</strong> Quatre : l’Aïd et les billets sont
+significatifs, mais la validation les refuse. Significatif ne veut pas
+dire utile.</li>
+<li><strong>18:36</strong> Cinq : au test, le modèle avec Ramadan est le
+meilleur des quatre, aux trois horizons. Le gain est régulier, mais pas
+encore établi.</li>
+<li><strong>18:50</strong> À vous. a : le Ramadan de 2027 va du 8
+février au 9 mars. Que valent r de février et r de mars ? b :</li>
+<li><strong>18:58</strong> l’effet d’avril vaut 0,25, la part d’avril
+0,4, bêta zéro 1,0, la part de mars 0,6, bêta un moins 0,15 ;</li>
+<li><strong>19:08</strong> on néglige le retard. Quelle prévision pour
+avril ? c :</li>
+<li><strong>19:12</strong> une RMSE de 1,20 sur six mois et de 0,80 sur
+trente mois. Quelle RMSE sur les trente-six ?</li>
+<li><strong>19:21</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>19:26</strong> a : vingt et un jours sur vingt-huit, 0,750 ;
+neuf sur trente et un, 0,290.</li>
+<li><strong>19:32</strong> b : 0,25 plus 0,40 moins 0,09, soit 0,56. c :
+on recompose les carrés : 0,879.</li>
+<li><strong>19:42</strong> À la séance 3.3, trois réseaux affronteront
+cette référence, avec la même information : le mois et la part de
+Ramadan.</li>
+<li><strong>19:53</strong> La barre à franchir : 0,827 à un mois.</li>
+<li><strong>19:57</strong> Les références sont dans le chapitre de
+cours.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

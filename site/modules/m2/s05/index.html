@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 2.5 — L&#x27;attention · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 2 · Séquences et attention</a> › Séance 2.5</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 2 · Séance 2.5 sur 8 · 23 min 18 s</p>
+<h1>L&#x27;attention</h1>
+<p class='avertissement' role='note'><strong>Données simulées.</strong> La série mensuelle « saison12 » est produite par un programme (générateur de Park et Miller). Une seule série et un seul découpage : des ordres de grandeur, pas une preuve. Le TP utilise PyTorch en Python ; en R, tout est écrit à la main et donne les mêmes sorties. Aucun résultat ne décrit une économie réelle.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m2-s05/affiche.jpg" data-hls="../../../media/m2-s05/index.m3u8" aria-label="L&#x27;attention">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m2-s05/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M2_S05_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M2_S05_cours.pdf · 426 Ko</span></li>
+<li><a href='docs/DLVA_M2_S05_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M2_S05_exercices.pdf · 260 Ko</span></li>
+<li><a href='docs/DLVA_M2_S05_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M2_S05_tp.pdf · 371 Ko</span></li>
+<li><a href='docs/DLVA_M2_S05_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M2_S05_synthese.pdf · 230 Ko</span></li>
+<li><a href='docs/tp_m2s05.R' download>Programme R</a> <span>tp_m2s05.R · 6 Ko</span></li>
+<li><a href='docs/tp_m2s05.py' download>Programme Python</a> <span>tp_m2s05.py · 7 Ko</span></li>
+<li><a href='docs/DLVA_M2_S05_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M2_S05_documents.zip · 1,3 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:06</strong> Séance 2.5. Le réseau récurrent, même avec
+des portes, fait passer toute l’information par un seul état, transmis
+de date en date.</li>
+<li><strong>00:18</strong> Question : et si le réseau choisissait
+lui-même les dates qui comptent, au lieu de tout transporter jusqu’à la
+dernière ?</li>
+<li><strong>00:29</strong> L’idée : garder tous les états, et en faire
+une moyenne pondérée, avec des poids que le réseau calcule. C’est
+l’attention.</li>
+<li><strong>00:42</strong> À la fin de cette séance, vous saurez : un,
+écrire l’attention comme une moyenne pondérée, dont les poids viennent
+d’un softmax.</li>
+<li><strong>00:54</strong> Deux : calculer à la main des poids
+d’attention et la sortie qu’ils donnent.</li>
+<li><strong>01:01</strong> Trois : montrer que le softmax prolonge la
+fonction logistique du module 0.</li>
+<li><strong>01:09</strong> Quatre : lire les poids appris sur une série
+mensuelle simulée, avec une saison de douze mois.</li>
+<li><strong>01:18</strong> Cinq : relier l’attention à la régression à
+noyau de l’économètre, et comparer honnêtement les prévisions.</li>
+<li><strong>01:29</strong> D’abord l’idée : une moyenne pondérée de tous
+les états.</li>
+<li><strong>01:35</strong> Puis le softmax, qui transforme des scores en
+poids, calculé à la main.</li>
+<li><strong>01:42</strong> Ensuite d’où viennent les scores : requête,
+clés et valeurs.</li>
+<li><strong>01:48</strong> Puis une série saisonnière simulée, sur
+laquelle on lit les poids appris.</li>
+<li><strong>01:55</strong> Enfin le lien avec la régression à noyau, et
+une comparaison honnête des prévisions.</li>
+<li><strong>02:04</strong> Dans un réseau récurrent, tout ce que le
+réseau sait de la séquence doit tenir dans un seul état, h T : c’est un
+goulot.</li>
+<li><strong>02:15</strong> L’attention garde toutes les valeurs, v un à
+v T, et forme une moyenne pondérée, c égale somme des alpha j fois v
+j.</li>
+<li><strong>02:25</strong> Bahdanau, Cho et Bengio l’ont proposée en
+2014, pour la traduction.</li>
+<li><strong>02:31</strong> Les poids sont positifs et de somme un : c
+est donc une moyenne pondérée des valeurs. Les poids disent où
+regarder.</li>
+<li><strong>02:41</strong> Et ils ne sont pas fixés une fois pour toutes
+: le réseau les calcule pour chaque prévision.</li>
+<li><strong>02:51</strong> En image, avec des poids inventés pour
+l’exemple : cinq valeurs, et un trait d’autant plus épais que le poids
+est grand.</li>
+<li><strong>03:02</strong> Ici, la sortie regarde surtout la troisième
+date.</li>
+<li><strong>03:07</strong> Conséquence pour l’apprentissage. La dérivée
+de c par rapport à la valeur v j est simplement alpha j :</li>
+<li><strong>03:16</strong> une seule étape, quelle que soit l’ancienneté
+de la date.</li>
+<li><strong>03:21</strong> Dans le réseau récurrent, c’était un produit
+de T moins j facteurs. Pour l’attention, une date ancienne n’est plus
+loin : elle est à un pas.</li>
+<li><strong>03:35</strong> Le réseau ne produit pas directement des
+poids : il produit des scores, des nombres réels quelconques.</li>
+<li><strong>03:44</strong> Le softmax les transforme en poids positifs,
+de somme un.</li>
+<li><strong>03:49</strong> La formule : alpha j égale exponentielle de s
+j, divisée par la somme des exponentielles.</li>
+<li><strong>03:57</strong> Quatre propriétés. Un : chaque poids est
+strictement positif, car une exponentielle l’est. Deux :</li>
+<li><strong>04:06</strong> les poids somment à un, par construction.
+Trois : l’ordre des scores est conservé. Quatre :</li>
+<li><strong>04:14</strong> ajouter la même constante à tous les scores
+ne change rien, car le facteur e puissance a se simplifie en haut et en
+bas.</li>
+<li><strong>04:26</strong> Pourquoi l’exponentielle ? Elle rend tout
+positif, et elle accentue les écarts :</li>
+<li><strong>04:32</strong> un score plus grand d’une unité donne un
+poids multiplié par e, environ 2,7.</li>
+<li><strong>04:40</strong> En pratique, on retire d’abord le plus grand
+score. D’après la propriété quatre, le résultat est le même, mais on
+évite les débordements :</li>
+<li><strong>04:52</strong> exponentielle de mille n’est pas
+représentable en machine. Le nom vient de là : c’est une version douce
+du maximum.</li>
+<li><strong>05:04</strong> Un calcul à la main. Trois dates, de scores
+deux, un et zéro, et de valeurs dix, vingt et trente. Que vaut la sortie
+?</li>
+<li><strong>05:15</strong> Colonne par colonne. Les exponentielles :
+7,389, 2,718 et 1. Leur somme : 11,107.</li>
+<li><strong>05:23</strong> Les poids : chaque exponentielle divisée par
+la somme. 0,6652, 0,2447 et 0,0900 ; leur somme fait bien un.</li>
+<li><strong>05:33</strong> Puis chaque poids multiplie sa valeur :
+6,6524, 4,8946 et 2,7009. La sortie est la somme : 14,2479, soit environ
+14,25.</li>
+<li><strong>05:46</strong> Lecture : la sortie est proche de dix, la
+valeur qui a le plus grand score, mais pas égale : les autres dates
+comptent encore un peu.</li>
+<li><strong>05:58</strong> La moyenne simple aurait donné vingt ; le
+maximum seul, dix. La bibliothèque PyTorch donne les mêmes poids : c’est
+la partie 1 du TP.</li>
+<li><strong>06:11</strong> Jouons avec les scores. Multiplions-les par
+zéro, puis par trois. Puis ajoutons-leur dix.</li>
+<li><strong>06:20</strong> Trois cas, en barres. Scores multipliés par
+zéro :</li>
+<li><strong>06:24</strong> tous les scores sont nuls, les poids sont
+égaux, un tiers chacun, et la sortie est la moyenne simple, vingt.</li>
+<li><strong>06:34</strong> Scores inchangés : 14,25. Scores multipliés
+par trois :</li>
+<li><strong>06:39</strong> les poids deviennent 0,950, 0,047 et 0,002,
+et la sortie tombe à 10,52, presque la valeur du maximum.</li>
+<li><strong>06:48</strong> Et si l’on ajoute dix à tous les scores ?
+Douze, onze, dix : exactement les mêmes poids qu’avec deux, un,
+zéro.</li>
+<li><strong>06:58</strong> Décaler ne change rien ; multiplier règle la
+netteté de l’attention.</li>
+<li><strong>07:05</strong> Aux deux extrêmes : un facteur qui tend vers
+zéro donne la moyenne simple ;</li>
+<li><strong>07:11</strong> un facteur qui tend vers l’infini donne le
+maximum, un seul poids égal à un.</li>
+<li><strong>07:18</strong> Le softmax passe continûment de l’un à
+l’autre, et il reste dérivable : on peut donc l’apprendre par descente
+de gradient.</li>
+<li><strong>07:31</strong> Démonstration, de niveau master. Avec deux
+scores seulement, le softmax redonne la fonction logistique du module
+0.</li>
+<li><strong>07:41</strong> Puis nous calculerons sa dérivée.</li>
+<li><strong>07:44</strong> Divisons en haut et en bas par e puissance s
+un. Il reste un sur un plus e puissance moins s un moins s deux :</li>
+<li><strong>07:54</strong> c’est la logistique, appliquée à la
+différence des scores.</li>
+<li><strong>07:59</strong> Par exemple, scores deux et zéro : 0,8808,
+c’est sigma de deux. Le logit de la séance 0.6 était donc déjà un
+softmax à deux classes.</li>
+<li><strong>08:13</strong> La dérivée du poids i par rapport au score j
+: alpha i, fois delta i j moins alpha j, où delta i j vaut un si i égale
+j, et zéro sinon.</li>
+<li><strong>08:24</strong> Pour les scores deux, un, zéro, voici la
+matrice.</li>
+<li><strong>08:29</strong> Sur la diagonale, des nombres positifs :
+augmenter un score augmente son poids. Hors diagonale, des nombres
+négatifs :</li>
+<li><strong>08:39</strong> il prend du poids aux autres. Et chaque
+colonne somme à zéro, puisque les poids somment toujours à un.</li>
+<li><strong>08:49</strong> La preuve : la règle du quotient. On obtient
+alpha i fois delta i j, moins alpha i fois alpha j.</li>
+<li><strong>08:57</strong> PyTorch, en Python, et les différences
+finies, en R, retrouvent cette matrice à dix puissance moins huit
+près.</li>
+<li><strong>09:07</strong> C’est elle qui servira à apprendre les
+scores.</li>
+<li><strong>09:13</strong> D’où viennent les scores ? Le vocabulaire est
+celui d’un moteur de recherche.</li>
+<li><strong>09:19</strong> Une requête q, ce que l’on cherche, est
+comparée à des clés k j, les étiquettes de chaque date. Et l’on renvoie
+les valeurs v j, le contenu.</li>
+<li><strong>09:32</strong> Le score le plus courant est le produit
+scalaire de la requête et de la clé. Exemple : q égale un, zéro ;</li>
+<li><strong>09:42</strong> trois clés, deux zéro, un un, et zéro moins
+un. Les produits scalaires valent deux, un et zéro : on retrouve les
+poids du calcul à la main.</li>
+<li><strong>09:55</strong> Géométriquement : une clé alignée sur la
+requête, et longue, donne un grand score. Une clé perpendiculaire donne
+zéro.</li>
+<li><strong>10:05</strong> Le produit scalaire mesure la ressemblance
+entre ce que l’on cherche et ce que chaque date propose.</li>
+<li><strong>10:15</strong> En pratique, on divise le produit scalaire
+par la racine de la dimension, ici racine de deux.</li>
+<li><strong>10:23</strong> Cela évite des scores trop grands, donc des
+poids trop tranchés, quand la dimension augmente.</li>
+<li><strong>10:31</strong> Les poids deviennent 0,5760, 0,2840 et
+0,1400, et la sortie 15,6405.</li>
+<li><strong>10:37</strong> La fonction de PyTorch donne la même valeur.
+Nous y reviendrons à la séance 2.6.</li>
+<li><strong>10:46</strong> Passons à une série. Elle est simulée :</li>
+<li><strong>10:49</strong> trois cents mois, une tendance, un profil qui
+revient chaque année, et un bruit. Aucune donnée réelle.</li>
+<li><strong>10:59</strong> La formule : dix, plus 0,02 fois t, plus le
+profil du mois, plus 0,6 fois un bruit normal. Le profil a été tiré une
+fois pour toutes :</li>
+<li><strong>11:11</strong> douze nombres de moyenne nulle, pas une
+sinusoïde. Le mois de janvier ressemble donc à janvier, pas à
+février.</li>
+<li><strong>11:23</strong> La série, mois par mois. Elle monte
+lentement, avec un motif qui revient chaque année.</li>
+<li><strong>11:31</strong> Les deux cents premiers mois servent à
+estimer, les cinquante suivants à valider, les cinquante derniers au
+test.</li>
+<li><strong>11:42</strong> Deux prévisions naïves, mesurées au test.
+Prendre le mois précédent :</li>
+<li><strong>11:48</strong> erreur quadratique moyenne de 2,95. Prendre
+le même mois de l’année passée : 0,95.</li>
+<li><strong>11:55</strong> Sur cette série, le mois précédent ne dit
+presque rien ;</li>
+<li><strong>12:00</strong> le même mois de l’an passé dit beaucoup. Un
+réseau à attention saura-t-il le découvrir seul ?</li>
+<li><strong>12:10</strong> Premier modèle : une attention sur les
+vingt-quatre derniers mois.</li>
+<li><strong>12:15</strong> La prévision est une moyenne pondérée de ces
+vingt-quatre valeurs, plus une constante.</li>
+<li><strong>12:24</strong> La formule : y chapeau t égale c plus la
+somme des alpha k fois y t moins k.</li>
+<li><strong>12:30</strong> Les poids sont le softmax de vingt-quatre
+scores : vingt-cinq paramètres en tout.</li>
+<li><strong>12:38</strong> Au départ, tous les scores sont nuls, donc
+tous les poids égaux.</li>
+<li><strong>12:43</strong> Le gradient par rapport aux scores utilise la
+jacobienne du softmax que nous venons de calculer.</li>
+<li><strong>12:53</strong> On apprend par descente de gradient, pas de
+0,2, sur les deux cents premiers mois. Après un pas, l’erreur vaut
+encore 1,8 :</li>
+<li><strong>13:04</strong> la moyenne de tous les mois mélange les
+saisons. Après cent pas, 0,77.</li>
+<li><strong>13:10</strong> Après mille pas : 0,753 en estimation, 0,772
+en validation et 0,839 au test.</li>
+<li><strong>13:17</strong> Au test, 0,839, contre 0,950 pour le naïf
+saisonnier. La validation ne remonte pas :</li>
+<li><strong>13:25</strong> pas de surapprentissage net. Mais la vraie
+question est ailleurs : quels mois le modèle regarde-t-il ?</li>
+<li><strong>13:35</strong> Lisons les vingt-quatre poids appris.</li>
+<li><strong>13:39</strong> Presque tous les poids sont quasi nuls. Deux
+se détachent : le retard douze, 0,476, et le retard vingt-quatre,
+0,467.</li>
+<li><strong>13:50</strong> Le modèle a trouvé, sans qu’on le lui dise,
+que le meilleur prédicteur est le même mois, un an et deux ans plus
+tôt.</li>
+<li><strong>14:01</strong> Pourquoi deux pics plutôt qu’un ? Chaque mois
+passé porte son propre bruit.</li>
+<li><strong>14:07</strong> En moyennant deux observations du même mois,
+on divise la variance du bruit par deux.</li>
+<li><strong>14:15</strong> La constante, 0,381, rattrape la tendance.
+Comparaison :</li>
+<li><strong>14:19</strong> une régression par moindres carrés sur les
+vingt-quatre retards, sans</li>
+<li><strong>14:26</strong> contrainte, donne 0,57 et 0,31 sur ces
+retards, mais 1,04 d’erreur au test :</li>
+<li><strong>14:32</strong> avec vingt-cinq coefficients libres, elle
+surapprend. Le softmax, qui impose des poids positifs de somme un,
+régularise.</li>
+<li><strong>14:45</strong> Point de niveau doctorat. L’économètre
+connaît déjà l’attention, sous un autre nom :</li>
+<li><strong>14:52</strong> la régression à noyau de Nadaraya et Watson,
+publiée en 1964.</li>
+<li><strong>14:58</strong> L’estimateur de Nadaraya-Watson prédit en x
+par une moyenne des y i, pondérée par un noyau.</li>
+<li><strong>15:06</strong> Avec le noyau gaussien, le poids de chaque
+point est l’exponentielle de moins la distance au carré, sur deux h
+carré, divisée par la somme :</li>
+<li><strong>15:18</strong> c’est exactement un softmax. La requête est
+le point x, les clés sont les x i, les valeurs les y i.</li>
+<li><strong>15:27</strong> Le score est moins la distance au carré, et
+la largeur h joue le rôle du facteur d’échelle de tout à l’heure.</li>
+<li><strong>15:38</strong> Un exemple. Prédire en 0,5, à partir de trois
+points, x égale zéro, un et deux, de valeurs un, trois et cinq, avec h
+égale un.</li>
+<li><strong>15:49</strong> Les scores : moins 0,125, moins 0,125, moins
+1,125. Les poids : 0,4223, 0,4223 et 0,1554. La prévision : 2,4661.</li>
+<li><strong>16:00</strong> Ce qui change avec l’apprentissage profond :
+les requêtes et les clés ne sont plus les données brutes, mais des
+représentations apprises.</li>
+<li><strong>16:12</strong> Ce sera la séance 2.6. Ici, gardons le noyau
+tel quel, et essayons-le sur notre série.</li>
+<li><strong>16:21</strong> Second modèle : une attention sur le contenu.
+C’est la méthode des analogues :</li>
+<li><strong>16:28</strong> on cherche, dans le passé, les périodes qui
+ressemblent aux douze derniers mois, et l’on regarde ce qui les a
+suivies.</li>
+<li><strong>16:39</strong> La requête : les douze derniers mois, dont on
+retire la moyenne, pour neutraliser la tendance.</li>
+<li><strong>16:47</strong> Les clés : toutes les fenêtres passées de
+douze mois, centrées de la même façon.</li>
+<li><strong>16:54</strong> La valeur : le mois qui a suivi chaque
+fenêtre. Les poids : le noyau gaussien de Nadaraya-Watson.</li>
+<li><strong>17:03</strong> Aucun paramètre n’est appris ; seule la
+largeur h est choisie, par la validation.</li>
+<li><strong>17:11</strong> Le choix de h, sur les mois deux cent un à
+deux cent cinquante.</li>
+<li><strong>17:16</strong> Trop petit, 0,5 : 0,912 ; on ne regarde
+qu’une ou deux années, trop bruitées.</li>
+<li><strong>17:23</strong> Trop grand, trois : 0,844 ; tout se mélange.
+Au milieu, 1,5 et deux sont à égalité, 0,7391 et 0,7392. On retient
+1,5.</li>
+<li><strong>17:35</strong> Et les poids ?</li>
+<li><strong>17:36</strong> Pour la dernière prévision, les plus gros
+tombent sur des retards de deux cent</li>
+<li><strong>17:43</strong> soixante-quatre, quarante-huit, cent
+quatre-vingts, deux cent seize, quatre-vingt-seize mois :</li>
+<li><strong>17:51</strong> tous des multiples de douze. Au total, 99,98
+pour cent du poids est sur des multiples de douze.</li>
+<li><strong>18:00</strong> Par le contenu, sans connaître le calendrier,
+l’attention retrouve les mêmes mois des années passées.</li>
+<li><strong>18:10</strong> Comparons honnêtement, au test, sur les
+cinquante derniers mois, jamais vus pendant l’estimation ni la
+validation.</li>
+<li><strong>18:21</strong> Le naïf, mois précédent : 2,952.</li>
+<li><strong>18:25</strong> Le naïf saisonnier : 0,950.</li>
+<li><strong>18:28</strong> La régression sur vingt-quatre retards, par
+moindres carrés : 1,036.</li>
+<li><strong>18:34</strong> Elle fait moins bien que le naïf saisonnier :
+trop de coefficients libres.</li>
+<li><strong>18:42</strong> L’attention sur les retards : 0,839.</li>
+<li><strong>18:46</strong> L’attention sur le contenu, avec h égale 1,5
+: 0,689.</li>
+<li><strong>18:51</strong> Enfin, la régression sur une tendance et
+douze indicatrices de mois, estimée sur les deux cents premiers mois
+:</li>
+<li><strong>19:01</strong> 0,636. C’est le modèle qui a servi à simuler
+la série.</li>
+<li><strong>19:06</strong> Lecture honnête. Le vrai modèle gagne, ce qui
+est normal : c’est lui qui a produit la série.</li>
+<li><strong>19:14</strong> L’attention s’en approche, sans qu’on lui
+donne le calendrier.</li>
+<li><strong>19:20</strong> Mais ce n’est qu’une série simulée et un seul
+découpage : des ordres de grandeur, pas une preuve.</li>
+<li><strong>19:28</strong> Sur une série réelle courte, le naïf
+saisonnier reste la référence à battre.</li>
+<li><strong>19:37</strong> Le code tient en quelques lignes. Les deux
+programmes du TP, en R et en Python, donnent les mêmes sorties.</li>
+<li><strong>19:47</strong> En R : le softmax, avec le maximum retiré.
+Puis la prévision : la matrice des retards fois les poids, plus la
+constante.</li>
+<li><strong>19:58</strong> Avec PyTorch : la même chose, et le gradient
+des scores est calculé automatiquement.</li>
+<li><strong>20:06</strong> En R, on l’écrit à la main avec la jacobienne
+du softmax ;</li>
+<li><strong>20:11</strong> les deux trajectoires d’apprentissage
+coïncident à dix puissance moins quatre près.</li>
+<li><strong>20:19</strong> Une règle à ne jamais oublier : pour prévoir
+une date, les clés ne doivent contenir que le passé.</li>
+<li><strong>20:27</strong> Sinon, l’attention regarde la réponse, et
+l’erreur mesurée est fausse :</li>
+<li><strong>20:33</strong> c’est une fuite. À la séance 2.6, le masque
+causal l’interdira automatiquement.</li>
+<li><strong>20:42</strong> Faisons le bilan.</li>
+<li><strong>20:46</strong> Un : l’attention est une moyenne pondérée de
+toutes les dates.</li>
+<li><strong>20:52</strong> Deux : les poids viennent d’un softmax de
+scores ; ils sont positifs et de somme un.</li>
+<li><strong>21:00</strong> Trois : avec deux scores, le softmax est la
+logistique ; les scores sont des produits scalaires entre requête et
+clés.</li>
+<li><strong>21:11</strong> Quatre : sur la série simulée, les poids
+appris trouvent les retards douze et vingt-quatre.</li>
+<li><strong>21:20</strong> Cinq : la régression à noyau de
+Nadaraya-Watson est une attention avec un noyau gaussien.</li>
+<li><strong>21:30</strong> Première erreur : oublier de retirer le
+maximum avant l’exponentielle. Pour de grands scores, le calcul
+déborde.</li>
+<li><strong>21:41</strong> Deuxième erreur : laisser des dates futures
+parmi les clés. L’erreur mesurée devient trop belle, et fausse.</li>
+<li><strong>21:51</strong> Troisième erreur : lire un poids d’attention
+comme une cause. C’est une pondération utile à la prévision, pas un
+effet causal.</li>
+<li><strong>22:04</strong> À vous. a : scores un, un, zéro, valeurs dix,
+vingt, trente. Quels poids, et quelle sortie ? b :</li>
+<li><strong>22:13</strong> deux scores, zéro et logarithme de deux.
+Quels poids ? c : trois scores égaux à cinq. Quels poids, et pourquoi
+?</li>
+<li><strong>22:23</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>22:28</strong> a : 0,4223, 0,4223 et 0,1554, et la sortie
+vaut 17,33. b : un tiers et deux tiers, car e puissance logarithme de
+deux vaut deux.</li>
+<li><strong>22:39</strong> c : un tiers chacun : des scores égaux
+donnent des poids égaux, quelle que soit leur valeur.</li>
+<li><strong>22:49</strong> La séance 2.6 généralise : dans
+l’auto-attention, chaque date est à la fois requête, clé et valeur,</li>
+<li><strong>22:59</strong> et toutes les dates se comparent entre elles,
+en parallèle.</li>
+<li><strong>23:05</strong> Ce sera la base du Transformer.</li>
+<li><strong>23:09</strong> Les références sont dans le chapitre de
+cours. Merci, et à la séance 2.6.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

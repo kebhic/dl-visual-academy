@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 2.4 — LSTM et GRU · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 2 · Séquences et attention</a> › Séance 2.4</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 2 · Séance 2.4 sur 8 · 23 min 12 s</p>
+<h1>LSTM et GRU</h1>
+<p class='avertissement' role='note'><strong>Données simulées.</strong> La tâche de mémoire est produite par un programme (générateur de Park et Miller). Les taux de réussite portent sur huit départs : ce sont des tendances, pas des probabilités. Le TP utilise PyTorch en Python ; en R, le LSTM est écrit à la main et donne les mêmes sorties. Aucun résultat ne décrit une économie réelle.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m2-s04/affiche.jpg" data-hls="../../../media/m2-s04/index.m3u8" aria-label="LSTM et GRU">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m2-s04/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M2_S04_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M2_S04_cours.pdf · 402 Ko</span></li>
+<li><a href='docs/DLVA_M2_S04_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M2_S04_exercices.pdf · 237 Ko</span></li>
+<li><a href='docs/DLVA_M2_S04_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M2_S04_tp.pdf · 383 Ko</span></li>
+<li><a href='docs/DLVA_M2_S04_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M2_S04_synthese.pdf · 218 Ko</span></li>
+<li><a href='docs/tp_m2s04.R' download>Programme R</a> <span>tp_m2s04.R · 9 Ko</span></li>
+<li><a href='docs/tp_m2s04.py' download>Programme Python</a> <span>tp_m2s04.py · 10 Ko</span></li>
+<li><a href='docs/DLVA_M2_S04_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M2_S04_documents.zip · 1,3 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:06</strong> Séance 2.4. À la séance précédente, le réseau
+récurrent simple oubliait un signal vieux de soixante dates :</li>
+<li><strong>00:15</strong> le gradient s’évanouissait en remontant le
+temps.</li>
+<li><strong>00:20</strong> Question : comment garder une information
+pendant soixante dates, sans que le gradient s’évanouisse en chemin
+?</li>
+<li><strong>00:30</strong> L’idée du LSTM : une mémoire mise à jour par
+addition, plutôt que réécrite à chaque date, et des portes qui décident
+quoi garder.</li>
+<li><strong>00:44</strong> À la fin de cette séance, vous saurez : un,
+écrire les équations d’un LSTM, avec sa cellule et ses trois
+portes.</li>
+<li><strong>00:55</strong> Deux : calculer à la main un pas de LSTM,
+porte par porte, puis un pas de GRU.</li>
+<li><strong>01:02</strong> Trois : montrer pourquoi le gradient traverse
+la cellule sans s’évanouir, quand la porte d’oubli est ouverte.</li>
+<li><strong>01:12</strong> Quatre : compter les paramètres, et comparer
+les réseaux sur la tâche de mémoire.</li>
+<li><strong>01:20</strong> Cinq : utiliser pour la première fois une
+bibliothèque, PyTorch, et la contrôler par le calcul à la main.</li>
+<li><strong>01:32</strong> D’abord l’idée : une cellule, et trois
+portes.</li>
+<li><strong>01:37</strong> Puis un pas de LSTM calculé à la main.</li>
+<li><strong>01:41</strong> Ensuite la démonstration : pourquoi le
+gradient passe par la cellule.</li>
+<li><strong>01:48</strong> Puis le GRU, une version à deux portes, et le
+retour à la tâche de mémoire.</li>
+<li><strong>01:55</strong> Enfin la bibliothèque PyTorch, contrôlée par
+nos calculs.</li>
+<li><strong>02:02</strong> Le réseau récurrent simple réécrit toute sa
+mémoire à chaque date :</li>
+<li><strong>02:07</strong> l’état passe par une tangente et une
+multiplication par W. Le LSTM ajoute une cellule, notée c t, mise à jour
+par addition.</li>
+<li><strong>02:19</strong> Comparez. Le réseau simple : h t égale
+tangente de W h t moins un, plus U x t, plus b.</li>
+<li><strong>02:27</strong> Le LSTM : c t égale f t fois c t moins un,
+plus i t fois c tilde t.</li>
+<li><strong>02:32</strong> f t est la part de l’ancienne cellule que
+l’on garde. i t fois c tilde t, ce que l’on ajoute de nouveau.</li>
+<li><strong>02:42</strong> Le petit rond désigne le produit composante
+par composante.</li>
+<li><strong>02:48</strong> Image : la cellule est un tapis roulant qui
+traverse les dates.</li>
+<li><strong>02:53</strong> À chaque date, on multiplie ce qui est sur le
+tapis par la porte d’oubli f, puis on y dépose du nouveau, i fois c
+tilde.</li>
+<li><strong>03:04</strong> Rien n’oblige à tout réécrire.</li>
+<li><strong>03:07</strong> Pour l’économiste, c’est l’équation du stock
+de capital : K t égale un moins delta, fois K t moins un, plus
+l’investissement.</li>
+<li><strong>03:18</strong> La porte d’oubli joue le rôle de un moins
+delta, la part conservée ;</li>
+<li><strong>03:24</strong> l’ajout joue le rôle de l’investissement.
+Différence :</li>
+<li><strong>03:29</strong> ici, ces taux sont appris, et changent à
+chaque date. C’est une analogie, pas un modèle économique.</li>
+<li><strong>03:40</strong> Une porte est une sigmoïde, la fonction
+logistique du module 0 :</li>
+<li><strong>03:45</strong> elle donne un nombre entre zéro et un, qui
+dit quelle part laisser passer. Le LSTM a trois portes.</li>
+<li><strong>03:57</strong> La sigmoïde. En a égal zéro, elle vaut un
+demi : la porte est à moitié ouverte.</li>
+<li><strong>04:04</strong> En moins trois, 0,047 : presque fermée. En
+plus trois, 0,953 : presque grande ouverte.</li>
+<li><strong>04:12</strong> Les six équations. Trois portes, toutes de la
+même forme : une sigmoïde de l’état de la veille et de l’entrée.</li>
+<li><strong>04:22</strong> La porte d’oubli f, la porte d’entrée i, la
+porte de sortie o.</li>
+<li><strong>04:27</strong> Un candidat c tilde, avec une tangente. Puis
+la cellule, gardée en partie et complétée.</li>
+<li><strong>04:35</strong> Enfin l’état h, qui montre une partie de la
+cellule, filtrée par la porte de sortie.</li>
+<li><strong>04:43</strong> Deux remarques. Il y a quatre combinaisons de
+même forme : un LSTM a donc environ quatre fois les paramètres d’un
+réseau simple.</li>
+<li><strong>04:54</strong> Et deux états passent d’une date à l’autre :
+h, celui qu’on montre, et c, celui qu’on garde.</li>
+<li><strong>05:02</strong> Le LSTM date de 1997 ; la porte d’oubli a été
+ajoutée en 2000.</li>
+<li><strong>05:09</strong> Un pas de LSTM à la main. Un état scalaire, h
+zéro égale zéro, une cellule qui contient déjà 0,5, et une entrée égale
+à un.</li>
+<li><strong>05:20</strong> Tous les poids d’entrée valent un ;</li>
+<li><strong>05:23</strong> les biais : un pour la porte d’oubli, moins
+un pour la porte d’entrée, zéro pour les autres.</li>
+<li><strong>05:31</strong> Comme h zéro est nul, les poids récurrents
+n’interviennent pas.</li>
+<li><strong>05:38</strong> Les portes d’abord. f un : sigmoïde de un
+plus un, soit sigmoïde de deux, 0,8808. i un :</li>
+<li><strong>05:45</strong> sigmoïde de zéro, 0,5. Le candidat : tangente
+de un, 0,7616. o un : sigmoïde de un, 0,7311.</li>
+<li><strong>05:54</strong> Puis la cellule, en deux morceaux. Ce qu’on
+garde : f un fois c zéro, 0,8808 fois 0,5, soit 0,4404.</li>
+<li><strong>06:03</strong> Ce qu’on ajoute : i un fois le candidat, 0,5
+fois 0,7616, soit 0,3808. La nouvelle cellule est la somme :
+0,8212.</li>
+<li><strong>06:14</strong> Enfin l’état : o un fois tangente de c un,
+0,7311 fois 0,6757, soit 0,4940.</li>
+<li><strong>06:20</strong> La cellule a gardé 88 pour cent de son ancien
+contenu, et l’état n’en montre qu’une partie.</li>
+<li><strong>06:28</strong> La cellule de PyTorch, réglée avec les mêmes
+poids, donne exactement ces nombres : c’est la partie 1 du TP.</li>
+<li><strong>06:39</strong> Reprenons le même pas, en changeant seulement
+le biais de la porte d’oubli :</li>
+<li><strong>06:46</strong> moins trois, porte presque fermée, puis cinq,
+porte grande ouverte.</li>
+<li><strong>06:53</strong> Avec moins trois, f vaut sigmoïde de moins
+deux, 0,1192 :</li>
+<li><strong>06:58</strong> on ne garde que 0,0596 de l’ancien 0,5, et la
+cellule vaut 0,4404, presque uniquement du nouveau.</li>
+<li><strong>07:06</strong> Avec cinq, f vaut sigmoïde de six, 0,9975 :
+on garde 0,4988, et la cellule vaut 0,8796.</li>
+<li><strong>07:15</strong> En image : la part ajoutée, en bleu, ne
+change pas. La part gardée, en orange, grandit avec le biais de la porte
+d’oubli.</li>
+<li><strong>07:26</strong> Le cas limite : si la porte d’oubli vaut un
+et la porte d’entrée zéro, la cellule recopie son contenu à l’identique,
+date après date.</li>
+<li><strong>07:38</strong> C’est une mémoire intacte, aussi longue qu’on
+veut. Le réseau simple n’a pas ce mode :</li>
+<li><strong>07:45</strong> sa tangente et son poids récurrent
+transforment l’état à chaque date.</li>
+<li><strong>07:53</strong> Démonstration, de niveau master. Le gradient
+qui remonte le long de la cellule est un produit de portes d’oubli.</li>
+<li><strong>08:04</strong> Dérivons c t par rapport à c t moins un, en
+suivant le chemin direct de la cellule.</li>
+<li><strong>08:11</strong> La seule dépendance est le produit par f t :
+la dérivée est la matrice diagonale des portes d’oubli.</li>
+<li><strong>08:20</strong> En remontant de la date L à la date 1, ces
+dérivées se multiplient :</li>
+<li><strong>08:26</strong> sur ce chemin, le gradient est multiplié par
+le produit des portes d’oubli.</li>
+<li><strong>08:32</strong> Pas de tangente, pas de matrice W. Dans le
+réseau simple, chaque facteur contenait la dérivée de la tangente et la
+matrice W.</li>
+<li><strong>08:43</strong> Les portes dépendent aussi de h, par d’autres
+chemins : la démonstration porte sur le chemin direct, celui qui
+transporte la mémoire.</li>
+<li><strong>08:56</strong> Sur cinquante-neuf dates, celles qui séparent
+la date 1 de la date 60.</li>
+<li><strong>09:03</strong> Si les portes d’oubli valent un demi, biais
+nul, le produit vaut 1,7 fois dix puissance moins dix-huit :</li>
+<li><strong>09:12</strong> évanoui. Avec un biais de 1 : 0,73 par date,
+encore 9 fois dix puissance moins neuf.</li>
+<li><strong>09:19</strong> Avec un biais de 3 : 0,9526 par date, et il
+reste 5,7 pour cent. Avec 5 : 67 pour cent.</li>
+<li><strong>09:27</strong> Conclusion :</li>
+<li><strong>09:28</strong> le LSTM peut transporter le gradient sur de
+longues distances, à condition que les portes d’oubli restent proches de
+un. Rappel :</li>
+<li><strong>09:40</strong> le réseau simple de la séance 2.3 perdait en
+moyenne un facteur 0,43 par</li>
+<li><strong>09:46</strong> date, soit 2,4 fois dix puissance moins
+vingt-deux sur cinquante-neuf dates.</li>
+<li><strong>09:53</strong> Mais rien n’est automatique : tout dépend des
+portes, qui sont apprises.</li>
+<li><strong>10:01</strong> Vérifions sur la tâche de mémoire de la
+séance 2.3, données simulées : un signal à la date un, du bruit ensuite,
+et la cible est le signal.</li>
+<li><strong>10:13</strong> Au départ de l’entraînement, quelle part du
+gradient atteint la date un ? Pour le LSTM, on la mesure sur la
+cellule.</li>
+<li><strong>10:25</strong> En rouge, le réseau simple, déjà vu : la part
+tombe à 3 fois dix puissance moins trente pour quatre-vingts dates.</li>
+<li><strong>10:36</strong> En orange, un LSTM dont les portes d’oubli
+démarrent à un demi, biais nul : il fait à peine mieux, 4 fois dix
+puissance moins dix-huit.</li>
+<li><strong>10:48</strong> En vert, le même LSTM, biais de la porte
+d’oubli égal à trois :</li>
+<li><strong>10:54</strong> la part reste de l’ordre de un, quelle que
+soit la longueur. Le gradient traverse les quatre-vingts dates.</li>
+<li><strong>11:04</strong> Les nombres : pour dix, quarante et
+quatre-vingts dates. Le réseau simple et le LSTM à biais nul
+s’effondrent ensemble.</li>
+<li><strong>11:14</strong> Avec un biais de trois, le rapport reste
+entre 0,7 et 2,6.</li>
+<li><strong>11:19</strong> Ces rapports décrivent le départ de
+l’entraînement, pas son issue : il faut encore entraîner.</li>
+<li><strong>11:29</strong> Le GRU, proposé en 2014, simplifie le LSTM :
+pas de cellule séparée, et deux portes seulement.</li>
+<li><strong>11:37</strong> Une porte de mise à jour, z, et une porte de
+remise à zéro, r.</li>
+<li><strong>11:44</strong> Les équations, dans la convention de PyTorch.
+Les deux portes, des sigmoïdes.</li>
+<li><strong>11:50</strong> Un candidat n, où la porte r décide quelle
+part de l’état de la veille utiliser.</li>
+<li><strong>11:57</strong> Puis l’état : une moyenne pondérée du
+candidat et de l’ancien état. Quand z vaut un, l’état est recopié tel
+quel :</li>
+<li><strong>12:07</strong> c’est le même mécanisme de mémoire que la
+porte d’oubli. Attention :</li>
+<li><strong>12:13</strong> selon les textes, z et un moins z sont
+échangés, et la porte r n’est pas appliquée au même endroit.</li>
+<li><strong>12:22</strong> Il faut toujours vérifier la convention de sa
+bibliothèque.</li>
+<li><strong>12:29</strong> Un pas à la main. L’état de la veille vaut
+0,5, l’entrée vaut un. r un : sigmoïde de un, 0,7311. z un : sigmoïde de
+zéro, 0,5.</li>
+<li><strong>12:40</strong> Le candidat : tangente de un plus 0,7311 fois
+0,5, soit tangente de 1,3655, 0,8777. L’état : moitié candidat, moitié
+ancien état, 0,6888.</li>
+<li><strong>12:53</strong> Le rôle de la porte de mise à jour est le
+même que celui de la porte d’oubli :</li>
+<li><strong>12:59</strong> proche de un, elle recopie l’état et laisse
+passer le gradient.</li>
+<li><strong>13:05</strong> Et le GRU a trois combinaisons au lieu de
+quatre, donc moins de paramètres. La cellule de PyTorch donne la même
+valeur, 0,6888.</li>
+<li><strong>13:18</strong> Comptons les paramètres. Un état de dimension
+H, une entrée de dimension d.</li>
+<li><strong>13:25</strong> Une combinaison compte H au carré poids
+récurrents, H fois d poids d’entrée, et H biais.</li>
+<li><strong>13:33</strong> Le réseau simple en a une, le GRU trois, le
+LSTM quatre.</li>
+<li><strong>13:39</strong> Pour la tâche de mémoire, H égal quatre et
+deux entrées :</li>
+<li><strong>13:44</strong> vingt-huit paramètres pour le réseau simple,
+quatre-vingt-quatre pour le GRU, cent douze pour le LSTM, plus la
+sortie.</li>
+<li><strong>13:54</strong> PyTorch met deux vecteurs de biais par
+combinaison, qui s’additionnent :</li>
+<li><strong>14:00</strong> trente-deux, quatre-vingt-seize et cent
+vingt-huit. Pour un état de dimension soixante-quatre et une seule série
+en entrée :</li>
+<li><strong>14:11</strong> 4 224, 12 672 et 16 896, avec un biais par
+combinaison.</li>
+<li><strong>14:17</strong> Plus de paramètres demande plus de données.
+Sur une série économique courte, ce n’est pas gratuit :</li>
+<li><strong>14:25</strong> souvenez-vous du réseau tanh de la séance
+2.3, battu par le réseau linéaire à trois paramètres.</li>
+<li><strong>14:35</strong> Entraînons maintenant, sur la tâche de
+mémoire, comme à la séance 2.3 :</li>
+<li><strong>14:42</strong> deux mille pas de descente de gradient, pas
+de 0,1, écrêtage à un, et huit départs différents.</li>
+<li><strong>14:50</strong> Une réussite, c’est au moins 95 pour cent de
+bonnes réponses sur les séquences de test.</li>
+<li><strong>14:58</strong> Le réseau simple, relancé avec le même
+programme : six, deux et zéro réussites sur huit, pour trente, soixante
+et quatre-vingts dates.</li>
+<li><strong>15:11</strong> Le LSTM dont les portes d’oubli démarrent à
+un demi : sept réussites à trente dates, mais aucune à soixante ni à
+quatre-vingts.</li>
+<li><strong>15:23</strong> Le même LSTM, avec un biais de trois sur la
+porte d’oubli : huit, huit et sept réussites.</li>
+<li><strong>15:30</strong> Il retrouve le signal ancien que le réseau
+simple oubliait.</li>
+<li><strong>15:36</strong> Le GRU, biais nul : huit à trente dates, puis
+zéro.</li>
+<li><strong>15:42</strong> Le GRU, avec un biais de trois sur la porte
+de mise à jour : cinq réussites à soixante dates, et trois à
+quatre-vingts.</li>
+<li><strong>15:53</strong> Prudence habituelle : données simulées, huit
+départs, donc des tendances. Mais la tendance est nette :</li>
+<li><strong>16:02</strong> ce n’est pas seulement l’architecture qui
+compte, c’est le réglage de départ de la porte qui garde la
+mémoire.</li>
+<li><strong>16:13</strong> Regardons ce réglage de plus près. LSTM,
+soixante dates, et l’on fait varier le biais de départ de la porte
+d’oubli : zéro, un, deux, trois.</li>
+<li><strong>16:26</strong> Zéro réussite pour un biais nul, porte à 0,5.
+Zéro encore pour un biais de un, porte à 0,73.</li>
+<li><strong>16:34</strong> Six sur huit pour un biais de deux, porte à
+0,88. Huit sur huit pour trois, porte à 0,95.</li>
+<li><strong>16:43</strong> La leçon : démarrer avec la porte d’oubli
+ouverte permet au gradient d’atteindre la date un, et au réseau
+d’apprendre.</li>
+<li><strong>16:53</strong> Dans la littérature, on conseille souvent un
+biais de un.</li>
+<li><strong>16:58</strong> Sur cette tâche à soixante dates, cela ne
+suffit pas : la bonne valeur dépend de la distance à franchir.</li>
+<li><strong>17:07</strong> C’est un réglage à tester, pas une constante
+universelle.</li>
+<li><strong>17:14</strong> Pour la première fois du module, une
+bibliothèque : PyTorch. Elle calcule le passage avant et le gradient à
+notre place.</li>
+<li><strong>17:24</strong> Avant de lui faire confiance, on la contrôle
+par nos calculs à la main.</li>
+<li><strong>17:31</strong> En Python : on crée un LSTM, entrée de
+dimension deux, état de dimension quatre. On l’applique aux
+séquences.</li>
+<li><strong>17:41</strong> On écrit la perte. Et une seule instruction,
+backward, calcule tout le gradient : c’est la différentiation
+automatique.</li>
+<li><strong>17:52</strong> Il faut savoir où sont les poids. PyTorch
+empile les quatre combinaisons dans une seule matrice de seize lignes,
+dans l’ordre :</li>
+<li><strong>18:03</strong> porte d’entrée, porte d’oubli, candidat,
+porte de sortie.</li>
+<li><strong>18:08</strong> Les lignes cinq à huit sont donc celles de la
+porte d’oubli. Et il y a deux vecteurs de biais, qui
+s’additionnent.</li>
+<li><strong>18:19</strong> En R, le paquet torch existe, avec le même
+moteur.</li>
+<li><strong>18:23</strong> Dans ce TP, la partie R écrit le LSTM à la
+main, en R de base, avec la même disposition des poids que PyTorch.</li>
+<li><strong>18:33</strong> Les deux programmes donnent les mêmes
+sorties, à dix puissance moins quatre près. C’est notre contrôle de la
+bibliothèque.</li>
+<li><strong>18:46</strong> Contrôlons la bibliothèque. D’abord le
+gradient de PyTorch, contre notre rétropropagation écrite à la main.
+Puis un entraînement complet.</li>
+<li><strong>18:58</strong> La rétropropagation à la main du LSTM tient
+en quelques lignes. La dérivée par rapport à la cellule reçoit deux
+contributions :</li>
+<li><strong>19:09</strong> celle de la cellule suivante, multipliée par
+la porte d’oubli, et celle de l’état.</li>
+<li><strong>19:17</strong> Puis chaque porte reçoit sa part. Les barres
+notent la dérivée de la perte.</li>
+<li><strong>19:24</strong> Résultat du contrôle :</li>
+<li><strong>19:26</strong> sur deux cents séquences de cinq dates, le
+gradient de PyTorch et le nôtre</li>
+<li><strong>19:33</strong> coïncident, à dix puissance moins dix-sept
+près, l’erreur d’arrondi.</li>
+<li><strong>19:39</strong> Puis un entraînement de deux cents pas,
+soixante dates.</li>
+<li><strong>19:44</strong> Biais nul : la perte ne bouge pas, 0,99, et
+la précision reste au hasard. Biais de trois :</li>
+<li><strong>19:51</strong> la perte tombe à 0,0004 et la précision à
+cent pour cent. R et PyTorch donnent les mêmes nombres.</li>
+<li><strong>20:01</strong> Une nuance, honnêtement. Au pas cinquante, au
+milieu de la chute de la perte, R et PyTorch s’écartent :</li>
+<li><strong>20:10</strong> 0,8068 contre 0,7869. Ils se rejoignent
+ensuite.</li>
+<li><strong>20:14</strong> Comme à la séance 2.3, un passage brutal
+amplifie les écarts d’arrondi.</li>
+<li><strong>20:20</strong> La règle : une bibliothèque se contrôle, elle
+ne se croit pas sur parole.</li>
+<li><strong>20:28</strong> Faisons le bilan.</li>
+<li><strong>20:32</strong> Un : le LSTM met à jour une cellule par
+addition, sous le contrôle de trois portes sigmoïdes.</li>
+<li><strong>20:41</strong> Deux : le long de la cellule, le gradient est
+multiplié par les portes d’oubli, sans tangente ni matrice W.</li>
+<li><strong>20:51</strong> Trois : si ces portes restent proches de un,
+le gradient traverse des dizaines de dates.</li>
+<li><strong>21:00</strong> Quatre : le GRU fait la même chose avec deux
+portes, et moins de paramètres.</li>
+<li><strong>21:07</strong> Cinq : une bibliothèque se contrôle par le
+calcul à la main, avant de lui faire confiance.</li>
+<li><strong>21:17</strong> Première erreur : croire que le LSTM suffit.
+Sur notre tâche, avec un biais de départ nul, il échoue comme le réseau
+simple.</li>
+<li><strong>21:29</strong> Deuxième erreur : ignorer la convention de la
+bibliothèque, l’ordre des portes, ou le sens de la porte z du GRU.</li>
+<li><strong>21:39</strong> Troisième erreur : oublier le coût. Quatre
+fois plus de paramètres, donc plus de données nécessaires.</li>
+<li><strong>21:51</strong> À vous. a : si la porte d’oubli vaut 0,9 à
+chaque date, que reste-t-il du gradient après vingt dates, le long de la
+cellule ?</li>
+<li><strong>22:02</strong> b : un LSTM avec un état de dimension huit et
+trois entrées :</li>
+<li><strong>22:07</strong> combien de paramètres, avec un biais par
+porte ? c :</li>
+<li><strong>22:11</strong> c zéro égale deux, f un égale 0,5, i un égale
+un, le candidat vaut moins 0,4 : que vaut c un ?</li>
+<li><strong>22:21</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>22:25</strong> a : 0,9 puissance 20, soit 0,122. b : quatre
+fois, soixante-quatre plus vingt-quatre plus huit, soit 384.</li>
+<li><strong>22:34</strong> c : 0,5 fois 2, moins 0,4, soit 0,6.</li>
+<li><strong>22:40</strong> La séance 2.5 change de stratégie. Au lieu de
+tout résumer dans un seul état,</li>
+<li><strong>22:47</strong> on garde tous les états, et l’on en fait une
+moyenne pondérée : c’est l’attention.</li>
+<li><strong>22:55</strong> Le chemin vers une date ancienne n’a plus
+soixante étapes, mais une seule.</li>
+<li><strong>23:03</strong> Les références sont dans le chapitre de
+cours. Merci, et à la séance 2.5.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

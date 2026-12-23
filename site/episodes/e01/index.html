@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 01 — Introduction générale · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-A">Partie A</a> › Épisode 01</nav>
+<article class="fiche partie-x">
+<p class="surtitre">Épisode 01 · Partie A · 10 min 00 s</p>
+<h1>Introduction générale</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e01/affiche.jpg" data-hls="../../media/e01/index.m3u8" aria-label="Introduction générale">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e01/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="suiv" href="../e02/">Épisode 02 · Le neurone artificiel →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:06</strong> Voici deux cents points. Ils dessinent une
+vague, brouillée par du bruit.</li>
+<li><strong>00:13</strong> Et voici une machine. Elle ne connaît ni la
+formule de cette vague, ni même sa forme. Au départ, sa réponse ignore
+complètement les points.</li>
+<li><strong>00:26</strong> On lui montre les points. Une fois, cinq
+fois, vingt fois, cent fois. À chaque passage, elle corrige un peu sa
+réponse.</li>
+<li><strong>00:37</strong> Personne ne lui a dit quoi dessiner. Elle l’a
+appris, à partir d’exemples.</li>
+<li><strong>00:43</strong> Cette machine est un perceptron multicouche :
+en anglais, Multi-Layer Perceptron, ou MLP.</li>
+<li><strong>00:52</strong> Celle-ci n’a que 49 nombres réglables, et
+elle a fait mille corrections. Les points sont simulés.</li>
+<li><strong>01:00</strong> Mais le principe est celui des plus grands
+réseaux. Comment fait-elle ? C’est l’objet de cette série.</li>
+<li><strong>01:11</strong> Dans toute la série, l’écran sera divisé en
+quatre espaces, qui se répondent. Découvrons-les avec la brique de base
+: le neurone artificiel.</li>
+<li><strong>01:24</strong> En haut à gauche, la théorie : l’idée, en une
+phrase. Un neurone fait la somme pondérée de ses entrées, puis la
+transforme.</li>
+<li><strong>01:35</strong> En bas à gauche, le graphique : ce que l’on
+peut voir. Deux entrées ; deux poids, qui disent l’importance de chaque
+entrée ;</li>
+<li><strong>01:46</strong> un biais ; la somme, notée z ; puis une
+fonction d’activation, et la sortie a.</li>
+<li><strong>01:54</strong> En haut à droite, les mathématiques : la même
+chose, écrite. z égale w 1 x 1, plus w 2 x 2, plus b. Et a égale f de
+z.</li>
+<li><strong>02:05</strong> En bas à droite, le numérique : des nombres,
+que vous pouvez refaire à la main. 0,2 fois 1, plus 0,4 fois 2, plus 0,1
+:</li>
+<li><strong>02:15</strong> cela fait 1,1. Avec l’activation ReLU, qui
+garde les valeurs positives, la sortie vaut 1,1.</li>
+<li><strong>02:24</strong> Remarquez les couleurs. Elles ne changeront
+jamais :</li>
+<li><strong>02:28</strong> les entrées en bleu, les poids en orange, le
+biais en rose, la somme en violet, l’activation en vert, la sortie en
+jaune.</li>
+<li><strong>02:39</strong> Un même objet garde sa couleur dans les
+quatre espaces.</li>
+<li><strong>02:46</strong> Un neurone seul ne va pas loin. Mais on peut
+en placer plusieurs côte à côte, qui lisent tous les mêmes entrées.
+C’est une couche.</li>
+<li><strong>02:58</strong> Puis une seconde couche, qui lit les sorties
+de la première. Et enfin un neurone de sortie, qui donne la réponse du
+réseau.</li>
+<li><strong>03:09</strong> Voilà un perceptron multicouche. Les entrées
+; des couches dites cachées, parce qu’on n’observe pas leurs valeurs
+;</li>
+<li><strong>03:19</strong> et la sortie. L’information le traverse de
+gauche à droite.</li>
+<li><strong>03:25</strong> Pour le mathématicien, ce n’est qu’une
+fonction : à des entrées x, elle associe une réponse y chapeau.</li>
+<li><strong>03:34</strong> Mais une fonction à réglages : tous ses poids
+et tous ses biais, que l’on note thêta.</li>
+<li><strong>03:42</strong> Comptons-les, pour ce petit réseau : 9, plus
+12, plus 4. Vingt-cinq paramètres.</li>
+<li><strong>03:50</strong> Toute la question est là : quelles valeurs
+leur donner ? Apprendre, pour un réseau, c’est trouver de bonnes valeurs
+pour ses paramètres.</li>
+<li><strong>04:04</strong> Comment trouver ces valeurs ? En répétant
+trois gestes : prévoir, mesurer l’erreur, corriger.</li>
+<li><strong>04:12</strong> Voyons-le sur le modèle le plus simple qui
+soit : un seul poids.</li>
+<li><strong>04:18</strong> Quatre observations fictives. Et un modèle :
+y chapeau égale w fois x.</li>
+<li><strong>04:24</strong> Une droite qui passe par l’origine ; son seul
+réglage est sa pente, w.</li>
+<li><strong>04:31</strong> Premier geste : prévoir. Partons de w égale
+1. La droite passe trop bas.</li>
+<li><strong>04:38</strong> Deuxième geste : mesurer l’erreur. Les traits
+rouges sont les écarts entre les prévisions et les observations.</li>
+<li><strong>04:48</strong> On les résume par un seul nombre, la perte J
+: ici, 4,875.</li>
+<li><strong>04:54</strong> Troisième geste : corriger. La dérivée de la
+perte indique dans quel sens tourner la droite, et de combien.</li>
+<li><strong>05:03</strong> Un petit pas : w passe à 1,165, et la perte
+tombe à 3,616.</li>
+<li><strong>05:09</strong> Et l’on recommence. Cinq pas, dix pas, vingt
+pas.</li>
+<li><strong>05:13</strong> La droite se redresse, les traits rouges
+raccourcissent, la perte descend : 1,231 ; 0,513 ; 0,344.</li>
+<li><strong>05:23</strong> Elle ne tombera pas à zéro : aucune droite ne
+passe par ces quatre points. La meilleure pente est 2,1 ; et nous y
+sommes presque.</li>
+<li><strong>05:35</strong> Un réseau entier apprend exactement ainsi. Il
+a des milliers de poids au lieu d’un seul ;</li>
+<li><strong>05:42</strong> mais la boucle est la même. Toute la
+difficulté, et toute la beauté, est de calculer la correction de chaque
+poids.</li>
+<li><strong>05:54</strong> Cette idée a une histoire. En voici quelques
+repères.</li>
+<li><strong>06:00</strong> 1943 : McCulloch et Pitts décrivent un
+neurone formel, qui calcule par tout ou rien.</li>
+<li><strong>06:08</strong> 1958 : Rosenblatt propose le perceptron, une
+machine qui apprend ses poids.</li>
+<li><strong>06:15</strong> 1986 : Rumelhart, Hinton et Williams font
+connaître la rétropropagation, qui permet d’entraîner des réseaux à
+couches cachées.</li>
+<li><strong>06:27</strong> 1989 : le théorème d’approximation
+universelle établit ce que ces réseaux peuvent représenter.</li>
+<li><strong>06:36</strong> Entre 2010 et 2015, de meilleures
+initialisations et de meilleurs optimiseurs rendent l’entraînement des
+réseaux profonds bien plus sûr.</li>
+<li><strong>06:48</strong> Chacun de ces jalons a son épisode dans la
+série.</li>
+<li><strong>06:54</strong> Pourquoi un économiste, un statisticien,
+s’intéresserait-il à cet outil ?</li>
+<li><strong>07:01</strong> Parce que la régression linéaire impose la
+forme de la relation, alors que le perceptron multicouche la cherche
+dans les données.</li>
+<li><strong>07:13</strong> À l’épisode 23, sur des données simulées où
+la relation est courbe, l’erreur de prévision passera de 5,47 à
+4,17.</li>
+<li><strong>07:24</strong> Mais nous verrons aussi qu’il ne remplace ni
+la théorie économique, ni l’inférence statistique. Et cette série
+s’arrête au perceptron :</li>
+<li><strong>07:36</strong> les architectures plus récentes en reprennent
+les briques, mais elles ne sont pas traitées ici.</li>
+<li><strong>07:46</strong> Voici le parcours : vingt-quatre épisodes, en
+cinq parties.</li>
+<li><strong>07:52</strong> Partie A : le neurone, et les outils
+d’algèbre qui le décrivent.</li>
+<li><strong>07:57</strong> Nous les reconstruirons ; aucun prérequis
+n’est supposé au-delà du calcul élémentaire.</li>
+<li><strong>08:06</strong> Partie B : assembler les neurones en couches,
+puis en réseau.</li>
+<li><strong>08:12</strong> Partie C, la plus longue : comment le réseau
+prévoit, mesure son erreur, et se corrige.</li>
+<li><strong>08:20</strong> Partie D : bien entraîner, sans apprendre par
+cœur ; et ce que la théorie garantit.</li>
+<li><strong>08:28</strong> Partie E : une application à l’économie, puis
+un programme complet, en Python et en R.</li>
+<li><strong>08:37</strong> Et voici les règles que nous nous
+imposons.</li>
+<li><strong>08:42</strong> Un : aucun résultat n’est affiché sans le
+calcul qui y mène.</li>
+<li><strong>08:48</strong> Deux : rien n’apparaît tout fait. Équations,
+matrices, réseaux, figures : tout se construit sous vos yeux.</li>
+<li><strong>08:58</strong> Trois : une simulation n’est pas une
+démonstration. Nous dirons toujours laquelle des deux vous
+regardez.</li>
+<li><strong>09:08</strong> Quatre : les données fictives ou simulées
+sont toujours signalées.</li>
+<li><strong>09:14</strong> Cinq : les références citées sont
+vérifiables.</li>
+<li><strong>09:20</strong> Résumons.</li>
+<li><strong>09:24</strong> Un neurone : une somme pondérée, puis une
+activation.</li>
+<li><strong>09:29</strong> Un perceptron multicouche : des neurones
+rangés en couches. Une fonction à réglages.</li>
+<li><strong>09:37</strong> Apprendre : régler ces paramètres, en
+répétant trois gestes. Prévoir, mesurer, corriger.</li>
+<li><strong>09:46</strong> Commençons par le commencement. Que calcule
+exactement un neurone, et que change chacun de ses réglages ?</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3 id="introduction-quest-ce-quun-perceptron-multicouche">Introduction
+: qu’est-ce qu’un perceptron multicouche ?</h3>
+<p><strong>Durée</strong> : environ 10 min · <strong>Prérequis</strong>
+: aucun au-delà du calcul élémentaire · <strong>Suite</strong> : épisode
+2 (le neurone artificiel)</p>
+<blockquote>
+<p>Les données de cet épisode sont <strong>fictives ou simulées</strong>
+(nuage de l’ouverture : celui de l’épisode 20 ; quatre points de la
+scène 4 : ceux de l’épisode 18).</p>
+</blockquote>
+<h4 id="objectifs">1. Objectifs</h4>
+<ol type="1">
+<li>Voir ce que fait un perceptron multicouche (MLP) avant d’en étudier
+le mécanisme.</li>
+<li>Découvrir le neurone, le réseau, et l’idée d’apprentissage :
+prévoir, mesurer, corriger.</li>
+<li>Connaître le dispositif visuel, le parcours et les règles de la
+série.</li>
+</ol>
+<h4 id="plan-du-film">2. Plan du film</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scène</th>
+<th>Contenu</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>Une machine apprend une courbe à partir de 200 points simulés</td>
+<td>simulation</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>Le neurone ; les quatre espaces de l’écran ; le code des
+couleurs</td>
+<td>calcul</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>Du neurone à la couche, de la couche au réseau ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat y=f(x;\theta)</annotation></semantics></math>
+; 25 paramètres</td>
+<td>concept + calcul</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>Apprendre :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>w</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\hat y=wx</annotation></semantics></math>
+sur quatre points ; 20 pas de correction</td>
+<td>calcul</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>Repères historiques : 1943, 1958, 1986, 1989, 2010–2015</td>
+<td>repères</td>
+</tr>
+<tr class="even">
+<td>S5b</td>
+<td>Pourquoi s’y intéresser quand on est économiste ; ce que la série ne
+couvre pas</td>
+<td>mise en perspective</td>
+</tr>
+<tr class="odd">
+<td>S6</td>
+<td>Les cinq parties ; les cinq règles de la série</td>
+<td>plan</td>
+</tr>
+<tr class="even">
+<td>S7</td>
+<td>Synthèse, annonce de l’épisode 2, références</td>
+<td>synthèse</td>
+</tr>
+</tbody>
+</table>
+<h4 id="contenus-chiffrés-contrôlés-par-calculsverification_ep01.py">3.
+Contenus chiffrés (contrôlés par
+<code>calculs/verification_ep01.py</code>)</h4>
+<p><strong>Neurone.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=(1;\,2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w=(0{,}2;\,0{,}4)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b=0{,}1</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>×</mo><mn>1</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>=</mo><mn>1</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z=0{,}2\times1+0{,}4\times2+0{,}1=1{,}1</annotation></semantics></math>
+; avec ReLU,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=1{,}1</annotation></semantics></math>.</p>
+<p><strong>Réseau
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3,3,1)</annotation></semantics></math>.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>×</mo><mn>3</mn><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>×</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">(2\times3+3)+(3\times3+3)+(3\times1+1)=25</annotation></semantics></math>
+paramètres.</p>
+<p><strong>Apprendre.</strong> Modèle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>w</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\hat y=wx</annotation></semantics></math>,
+données fictives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=(1,2,3,4)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=(2,5,5,9)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mrow><mtext mathvariant="normal">moyenne de </mtext><mspace width="0.333em"></mspace></mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">J=\text{moyenne de }\tfrac12(\hat y-y)^2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>02</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}02</annotation></semantics></math>,
+départ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w=1</annotation></semantics></math>
+:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Pas</th>
+<th>0</th>
+<th>1</th>
+<th>5</th>
+<th>10</th>
+<th>20</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></td>
+<td>1</td>
+<td>1,165</td>
+<td>1,612</td>
+<td>1,883</td>
+<td>2,057</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math></td>
+<td>4,875</td>
+<td>3,616</td>
+<td>1,231</td>
+<td>0,513</td>
+<td>0,344</td>
+</tr>
+</tbody>
+</table>
+<p>Meilleure pente :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w=2{,}1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>3375</mn></mrow><annotation encoding="application/x-tex">J=0{,}3375</annotation></semantics></math>.</p>
+<p><strong>Ouverture.</strong> Réseau
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,16,1)</annotation></semantics></math>,
+49 paramètres, 100 passages sur les données par lots de 20, soit 1 000
+corrections ; perte de 0,127 à 0,022 (c’est l’entraînement de l’épisode
+20).</p>
+<p><strong>Mise en perspective.</strong> Sur les données simulées de
+l’épisode 23 : erreur de prévision (RMSE de test) 5,47 pour la
+régression linéaire, 4,17 pour le MLP.</p>
+<h4 id="le-dispositif-de-la-série">4. Le dispositif de la série</h4>
+<ul>
+<li><strong>Quatre espaces</strong> : théorie (l’idée en une phrase),
+mathématiques (l’écriture), graphique (ce que l’on voit), numérique (des
+nombres refaisables à la main).</li>
+<li><strong>Couleurs constantes</strong> : entrées en bleu, poids en
+orange, biais en rose, somme
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+en violet, activation en vert, sortie en jaune, gradients et pertes en
+rouge.</li>
+<li><strong>Cinq règles</strong> : aucun résultat sans son calcul ; rien
+n’apparaît tout fait ; une simulation n’est pas une démonstration ; les
+données fictives ou simulées sont signalées ; les références sont
+vérifiables.</li>
+</ul>
+<h4 id="statut-des-contenus-à-lire-avant-dutiliser-le-film">5. Statut
+des contenus — à lire avant d’utiliser le film</h4>
+<ul>
+<li><strong>L’ouverture est une simulation</strong> sur données
+simulées, annoncée comme telle à l’écran.</li>
+<li><strong>Repères historiques</strong> : cinq jalons choisis, sans
+prétention d’exhaustivité. Le film dit que Rumelhart, Hinton et Williams
+« font connaître » la rétropropagation : l’algorithme a des antécédents
+que l’épisode ne retrace pas. Les formulations d’une phrase (« calcule
+par tout ou rien », « une machine qui apprend ses poids ») sont des
+résumés de ma part, non des citations.</li>
+<li><strong>« Rendent l’entraînement des réseaux profonds bien plus sûr
+»</strong> (2010–2015) : appréciation générale, non démontrée dans la
+série.</li>
+<li><strong>« Le MLP cherche la forme dans les données »</strong> :
+illustré à l’épisode 23 sur un seul exemple simulé, où la relation est
+non linéaire par construction.</li>
+<li><strong>« Les architectures plus récentes en reprennent les briques
+»</strong> : affirmation générale, non développée.</li>
+<li><strong>Règle 5 (références vérifiables)</strong> : toutes les
+références affichées à partir de l’épisode 9 ont été vérifiées en ligne
+; je ne peux pas l’affirmer pour celles des épisodes 2 à 8, produites
+avant.</li>
+</ul>
+<h4 id="questions-de-contrôle">6. Questions de contrôle</h4>
+<ol type="1">
+<li>Calculer la sortie du neurone pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=(2;\,1)</annotation></semantics></math>,
+avec les mêmes poids et le même biais. (Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">z=0{,}9</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">a=0{,}9</annotation></semantics></math>)</li>
+<li>Combien de paramètres compte un réseau
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,4,1)</annotation></semantics></math>
+? (Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">12+4+4+1=21</annotation></semantics></math>)</li>
+<li>Dans la scène 4, pourquoi la perte ne peut-elle pas atteindre zéro
+?</li>
+<li>Citer les trois gestes de l’apprentissage et la partie de la série
+où chacun est étudié.</li>
+<li>Quelle différence fait-on, dans la série, entre une simulation et
+une démonstration ?</li>
+</ol>
+<h4 id="bibliographie-références-vérifiées-en-ligne">7. Bibliographie
+(références vérifiées en ligne)</h4>
+<ul>
+<li>McCulloch, W. S., Pitts, W. (1943). A logical calculus of the ideas
+immanent in nervous activity. <em>Bulletin of Mathematical
+Biophysics</em>, 5, 115–133.</li>
+<li>Rosenblatt, F. (1958). The perceptron: A probabilistic model for
+information storage and organization in the brain. <em>Psychological
+Review</em>, 65(6), 386–408.</li>
+<li>Rumelhart, D. E., Hinton, G. E., Williams, R. J. (1986). Learning
+representations by back-propagating errors. <em>Nature</em>, 323,
+533–536.</li>
+<li>Voir aussi les épisodes 19, 18 et 22 pour Glorot &amp; Bengio
+(2010), Kingma &amp; Ba (2015), Cybenko (1989) et Hornik, Stinchcombe
+&amp; White (1989).</li>
+</ul>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

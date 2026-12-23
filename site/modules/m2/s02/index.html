@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 2.2 — Le réseau récurrent · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 2 · Séquences et attention</a> › Séance 2.2</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 2 · Séance 2.2 sur 8 · 21 min 15 s</p>
+<h1>Le réseau récurrent</h1>
+<p class='avertissement' role='note'><strong>Données simulées.</strong> La série de travail est un signal AR(1) observé avec une erreur de mesure (serie_ar1_bruitee_simulee.csv, produit par simuler_series.R ou simuler_series.py). Le filtre de Kalman y est montré avec ses vrais paramètres, à titre d&#x27;illustration. Les comparaisons de modèles sont des résultats sur données simulées. Aucun résultat ne décrit une économie réelle.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m2-s02/affiche.jpg" data-hls="../../../media/m2-s02/index.m3u8" aria-label="Le réseau récurrent">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m2-s02/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M2_S02_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M2_S02_cours.pdf · 409 Ko</span></li>
+<li><a href='docs/DLVA_M2_S02_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M2_S02_exercices.pdf · 254 Ko</span></li>
+<li><a href='docs/DLVA_M2_S02_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M2_S02_tp.pdf · 367 Ko</span></li>
+<li><a href='docs/DLVA_M2_S02_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M2_S02_synthese.pdf · 213 Ko</span></li>
+<li><a href='docs/serie_ar1_bruitee_simulee.csv' download>Données</a> <span>serie_ar1_bruitee_simulee.csv · 8 Ko</span></li>
+<li><a href='docs/serie_ar1_simulee.csv' download>Données</a> <span>serie_ar1_simulee.csv · 5 Ko</span></li>
+<li><a href='docs/simuler_series.R' download>Programme R</a> <span>simuler_series.R · 1 Ko</span></li>
+<li><a href='docs/simuler_series.py' download>Programme Python</a> <span>simuler_series.py · 2 Ko</span></li>
+<li><a href='docs/tp_m2s02.R' download>Programme R</a> <span>tp_m2s02.R · 6 Ko</span></li>
+<li><a href='docs/tp_m2s02.py' download>Programme Python</a> <span>tp_m2s02.py · 7 Ko</span></li>
+<li><a href='docs/DLVA_M2_S02_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M2_S02_documents.zip · 1,3 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Séance 2.2. À la séance précédente, le réseau
+recevait une fenêtre de p valeurs passées. Tout ce qui était plus ancien
+était perdu.</li>
+<li><strong>00:19</strong> D’où la question : peut-on résumer tout le
+passé dans un seul vecteur, mis à jour à chaque date, avec les mêmes
+poids ?</li>
+<li><strong>00:30</strong> Ce vecteur s’appelle l’état caché.</li>
+<li><strong>00:33</strong> Le réseau qui le tient à jour est le réseau
+récurrent, proposé sous cette forme par Jeffrey Elman en 1990.</li>
+<li><strong>00:45</strong> À la fin de cette séance, vous saurez : un,
+écrire la récurrence qui met à jour l’état caché.</li>
+<li><strong>00:54</strong> Deux : calculer à la main un passage avant,
+date par date.</li>
+<li><strong>00:59</strong> Trois : déplier le réseau dans le temps, et y
+reconnaître un perceptron profond dont toutes les couches partagent les
+mêmes poids.</li>
+<li><strong>01:12</strong> Quatre : reconnaître le modèle AR(1) et le
+lissage exponentiel comme des réseaux récurrents linéaires.</li>
+<li><strong>01:21</strong> Cinq : estimer un réseau récurrent linéaire
+et le comparer honnêtement aux modèles autorégressifs.</li>
+<li><strong>01:32</strong> D’abord la limite de la fenêtre, sur une
+nouvelle série simulée.</li>
+<li><strong>01:39</strong> Puis l’état caché, et un calcul à la
+main.</li>
+<li><strong>01:43</strong> Ensuite le réseau déplié dans le temps, et le
+compte de ses paramètres.</li>
+<li><strong>01:50</strong> Puis le réseau récurrent linéaire, où l’on
+retrouve deux modèles connus.</li>
+<li><strong>01:57</strong> Enfin, l’estimation et la comparaison aux
+modèles autorégressifs, avec un détour par le filtre de Kalman.</li>
+<li><strong>02:08</strong> Une fenêtre a une longueur fixée. Au-delà de
+p dates, le passé est oublié, et chaque retard ajouté coûte un paramètre
+de plus.</li>
+<li><strong>02:20</strong> Nouvelle série de travail, simulée. Un signal
+s suit un AR(1) très persistant, de coefficient 0,9.</li>
+<li><strong>02:28</strong> On ne l’observe qu’avec une erreur de mesure,
+d’écart-type 1,5. C’est la situation d’un indicateur économique mesuré
+avec erreur.</li>
+<li><strong>02:43</strong> Sur les cent premières dates : en gris, la
+série observée y ;</li>
+<li><strong>02:48</strong> en bleu, le signal s, que l’on ne voit pas.
+Le bruit masque la persistance du signal.</li>
+<li><strong>03:00</strong> Estimons les AR(1) à AR(12), comme à la
+séance 2.1. La validation retient onze retards : douze
+coefficients.</li>
+<li><strong>03:10</strong> L’autocorrélation de y n’est que de 0,607,
+contre 0,891 pour le signal :</li>
+<li><strong>03:16</strong> le bruit dilue la mémoire, et il faut
+beaucoup de retards pour la retrouver.</li>
+<li><strong>03:24</strong> Peut-on garder une mémoire longue avec peu de
+paramètres ? C’est ce que promet l’état caché.</li>
+<li><strong>03:33</strong> Le principe : un vecteur h t, l’état caché,
+résume tout ce que le réseau a vu jusqu’à la date t.</li>
+<li><strong>03:42</strong> À chaque date, il est mis à jour par la même
+formule, avec les mêmes poids.</li>
+<li><strong>03:49</strong> La formule :</li>
+<li><strong>03:50</strong> le nouvel état est la tangente hyperbolique
+d’une combinaison de l’état précédent,</li>
+<li><strong>03:57</strong> multiplié par W, et de l’entrée du moment,
+multipliée par U, plus un biais.</li>
+<li><strong>04:04</strong> La prévision de la date suivante se lit sur
+l’état, par V. Au départ, l’état est nul.</li>
+<li><strong>04:13</strong> Le dessin :</li>
+<li><strong>04:14</strong> l’entrée x t monte vers l’état par U, la
+sortie se lit par V, et la boucle,</li>
+<li><strong>04:20</strong> marquée W, rappelle que l’état d’aujourd’hui
+dépend de celui d’hier.</li>
+<li><strong>04:27</strong> Comparé au perceptron sur fenêtres : il n’y a
+plus de longueur p à choisir. Le nombre de poids ne dépend pas de la
+durée de la série.</li>
+<li><strong>04:39</strong> Et l’entrée peut être un vecteur : plusieurs
+séries observées à la même date.</li>
+<li><strong>04:47</strong> Calculons à la main, avec un état d’une seule
+dimension. Le poids de l’entrée vaut 1, le biais 0.</li>
+<li><strong>04:56</strong> On envoie une impulsion : 1, puis 0, puis 0.
+Que reste-t-il de l’impulsion ?</li>
+<li><strong>05:03</strong> À la première date, l’état part de zéro : h1
+égale tangente hyperbolique de 1.</li>
+<li><strong>05:10</strong> Ensuite, l’entrée est nulle : l’état n’est
+plus nourri que par lui-même, multiplié par w.</li>
+<li><strong>05:21</strong> Avec w égal 0,5 : h1 vaut 0,7616, puis h2,
+tangente de 0,5 fois 0,7616, vaut 0,3634, puis h3 vaut 0,1797.
+L’impulsion s’efface vite.</li>
+<li><strong>05:34</strong> Avec w égal 0,9 : 0,7616, puis 0,5950, puis
+0,4896.</li>
+<li><strong>05:38</strong> L’état garde plus longtemps la trace de
+l’impulsion. Le poids récurrent règle la durée de la mémoire.</li>
+<li><strong>05:49</strong> Sur six dates, les deux trajectoires. Avec
+0,5, l’impulsion a presque disparu après quatre dates.</li>
+<li><strong>05:57</strong> Avec 0,9, elle est encore nettement
+présente.</li>
+<li><strong>06:03</strong> Déplions maintenant le réseau dans le temps :
+au lieu d’une boucle, on dessine une copie de la cellule par date.</li>
+<li><strong>06:13</strong> On part de l’état nul. La première entrée
+produit h1, qui avec la deuxième entrée produit h2, puis h3, d’où se lit
+la prévision.</li>
+<li><strong>06:25</strong> Les flèches portent toujours les mêmes
+lettres : W, U, V.</li>
+<li><strong>06:30</strong> En écrivant la composition, h3 est la
+tangente d’une expression qui</li>
+<li><strong>06:36</strong> contient la tangente d’une expression qui
+contient une troisième tangente.</li>
+<li><strong>06:43</strong> C’est exactement un perceptron à trois
+couches cachées.</li>
+<li><strong>06:48</strong> Avec une différence décisive : ses couches
+partagent les mêmes poids. Le même W relie chaque état au suivant.</li>
+<li><strong>07:00</strong> Trois conséquences. Un : sur T dates, le
+réseau déplié a T couches. Pour notre série, trois cents couches.</li>
+<li><strong>07:10</strong> Deux : il n’a pourtant qu’un seul jeu de
+poids. Le nombre de paramètres ne dépend pas de la durée de la
+série.</li>
+<li><strong>07:21</strong> Trois : pour apprendre W, il faudra dériver
+l’erreur à travers ces trois cents couches.</li>
+<li><strong>07:28</strong> C’est la rétropropagation dans le temps,
+objet de la séance 2.3, et la source d’une difficulté majeure.</li>
+<li><strong>07:39</strong> En pratique, l’état est un vecteur de
+dimension H. Alors W est une matrice carrée :</li>
+<li><strong>07:46</strong> chaque composante du nouvel état combine
+toutes les composantes de l’ancien.</li>
+<li><strong>07:54</strong> Exemple avec un état de dimension 2. Voici W
+et U. Première entrée 1, deuxième entrée 0, biais nul, état de départ
+nul.</li>
+<li><strong>08:05</strong> Première date : h1 vaut la tangente de U fois
+1, soit 0,7616 et 0,4621. Deuxième date, l’entrée est nulle : on
+multiplie h1 par W.</li>
+<li><strong>08:16</strong> Première composante : 0,5 fois 0,7616, moins
+0,3 fois 0,4621, soit 0,2422.</li>
+<li><strong>08:23</strong> Seconde composante : 0,3372. Puis la tangente
+: h2 vaut 0,2375 et 0,3249.</li>
+<li><strong>08:34</strong> Combien de paramètres pour un état de
+dimension 4 et une seule série en entrée ?</li>
+<li><strong>08:41</strong> 16 pour W, 4 pour U, 4 pour le biais, 4 pour
+V et 1 constante :</li>
+<li><strong>08:47</strong> 29. Indépendamment de la durée. C’est entre
+l’AR(12) et le perceptron sur fenêtres de douze valeurs.</li>
+<li><strong>08:57</strong> Pour comprendre ce que l’état retient,
+retirons la tangente : le réseau récurrent linéaire.</li>
+<li><strong>09:05</strong> h t égale w fois h t moins 1, plus u fois x
+t. Que contient l’état ?</li>
+<li><strong>09:12</strong> Démonstration. On remplace h t moins 1 par sa
+propre formule : u x t, plus w u x t moins 1, plus w carré h t moins
+2.</li>
+<li><strong>09:22</strong> En continuant jusqu’à l’état nul, l’état est
+la somme de toutes les entrées passées, chacune pondérée par w puissance
+son âge.</li>
+<li><strong>09:35</strong> Les poids, selon l’âge de l’entrée. En bleu,
+w égal 0,5 : les poids s’effondrent. En orange, w égal 0,9 :</li>
+<li><strong>09:44</strong> ils décroissent lentement. La mémoire est
+infinie en principe, mais elle s’efface comme une suite
+géométrique.</li>
+<li><strong>09:54</strong> On résume la durée de la mémoire par une
+demi-vie : l’âge auquel le poids tombe à un demi.</li>
+<li><strong>10:02</strong> C’est logarithme de 2 divisé par logarithme
+de 1 sur w.</li>
+<li><strong>10:07</strong> Une date pour w égal 0,5 ; 6,6 dates pour w
+égal 0,9. Deux paramètres seulement, et une mémoire aussi longue qu’on
+veut.</li>
+<li><strong>10:19</strong> Deux modèles bien connus de l’économètre
+sont, en fait, des réseaux récurrents linéaires.</li>
+<li><strong>10:28</strong> Premier cas : un poids récurrent nul.</li>
+<li><strong>10:31</strong> L’état ne garde que l’entrée du jour, et la
+prévision est une constante plus une pente fois y t. C’est l’AR(1) de la
+séance 2.1.</li>
+<li><strong>10:43</strong> Deuxième cas : w égal 1 moins alpha, u égal
+alpha, et la prévision est l’état lui-même.</li>
+<li><strong>10:51</strong> La nouvelle prévision est alpha fois la
+dernière observation, plus 1 moins alpha fois l’ancienne prévision.</li>
+<li><strong>11:00</strong> C’est le lissage exponentiel simple, l’un des
+plus anciens outils de prévision.</li>
+<li><strong>11:08</strong> Avec alpha égal 0,3, les poids des
+observations passées valent 0,3, puis 0,21, puis 0,147 :</li>
+<li><strong>11:16</strong> la même décroissance géométrique que tout à
+l’heure.</li>
+<li><strong>11:21</strong> Le réseau récurrent généralise donc ces deux
+références : il peut les retrouver, et faire autre chose si les données
+le demandent.</li>
+<li><strong>11:34</strong> Estimons un réseau récurrent linéaire sur la
+série bruitée. On fixe le poids d’entrée à 1 :</li>
+<li><strong>11:42</strong> la pente v absorbe l’échelle. Restent trois
+paramètres : w, c et v.</li>
+<li><strong>11:49</strong> La méthode n’a pas besoin de gradient. Pour
+chaque valeur de w sur une grille, de 0 à 0,95 :</li>
+<li><strong>11:57</strong> on calcule les états, on estime c et v par
+les moindres carrés, puisque</li>
+<li><strong>12:03</strong> la prévision est linéaire en l’état, et on
+mesure l’erreur de validation.</li>
+<li><strong>12:10</strong> On retient le meilleur w.</li>
+<li><strong>12:14</strong> La courbe de validation. À gauche, w égal 0 :
+2,2018, exactement l’erreur de l’AR(1), comme prévu.</li>
+<li><strong>12:22</strong> L’erreur baisse quand la mémoire s’allonge,
+jusqu’à un minimum à w égal 0,60.</li>
+<li><strong>12:29</strong> Mais le fond est plat : de 0,5 à 0,95, les
+erreurs de validation diffèrent de moins de 0,003.</li>
+<li><strong>12:37</strong> Sur 50 dates, la validation départage mal ces
+valeurs ; la séance 2.7 y reviendra.</li>
+<li><strong>12:45</strong> Le modèle retenu : w égal 0,6, une constante
+de 0,1441 et une pente de 0,3335 sur l’état.</li>
+<li><strong>12:53</strong> La demi-vie de sa mémoire est d’environ 1,4
+date, mais toutes les dates passées y contribuent.</li>
+<li><strong>13:03</strong> Passons au test, une seule fois, avec les
+modèles retenus par la validation.</li>
+<li><strong>13:10</strong> Le réseau récurrent linéaire, avec trois
+paramètres : 1,9897.</li>
+<li><strong>13:16</strong> L’AR(11), avec douze coefficients :
+2,0174.</li>
+<li><strong>13:21</strong> L’AR(1) : 2,0570.</li>
+<li><strong>13:25</strong> La moyenne : 2,1987.</li>
+<li><strong>13:28</strong> Et la prévision naïve : 2,3965. Sur une série
+bruitée, elle répète le bruit de la veille.</li>
+<li><strong>13:37</strong> Le réseau récurrent linéaire fait le mieux,
+avec quatre fois moins de paramètres que l’AR(11).</li>
+<li><strong>13:45</strong> Mais restons prudents. Les écarts sont
+modestes et ne portent que sur 50 dates :</li>
+<li><strong>13:52</strong> la séance 2.7 apprendra à dire s’ils sont
+significatifs.</li>
+<li><strong>13:57</strong> Et, comme à la séance 2.1, un modèle choisi
+sur le test, par exemple l’AR(3) à 1,9659, ne prouverait rien.</li>
+<li><strong>14:08</strong> Un point de niveau doctorat, qui explique ce
+résultat. Notre série est un modèle espace-état :</li>
+<li><strong>14:16</strong> un état caché, le signal, et une observation
+bruitée. Or le meilleur estimateur linéaire du signal est un réseau
+récurrent linéaire.</li>
+<li><strong>14:29</strong> Le filtre de Kalman corrige la prévision du
+signal par une fraction K de l’erreur commise sur y.</li>
+<li><strong>14:37</strong> En réarrangeant, le nouvel état est 1 moins K
+fois phi, fois l’ancien, plus K fois y : exactement un réseau récurrent
+linéaire.</li>
+<li><strong>14:49</strong> Le gain K découle des variances :</li>
+<li><strong>14:52</strong> en régime permanent, avec phi égal 0,9, un
+choc de variance 1 et un bruit de</li>
+<li><strong>14:59</strong> variance 2,25, on trouve K égal 0,4463, donc
+un poids récurrent de 0,4984.</li>
+<li><strong>15:06</strong> Comparons. Le filtre, avec les vrais
+paramètres, utiliserait un poids de 0,498.</li>
+<li><strong>15:13</strong> Le réseau, estimé sur les données, a retenu
+0,60 : proche, sur un fond plat. Sur le test, les deux font presque
+pareil :</li>
+<li><strong>15:23</strong> 1,9999 et 1,9897. Le réseau a retrouvé, à
+partir des données, la structure du filtre optimal.</li>
+<li><strong>15:31</strong> Le filtre de Kalman est une illustration :
+sur données réelles, on ne connaît pas ses paramètres.</li>
+<li><strong>15:43</strong> Sur les dates de test : en gris, y ; en bleu,
+le signal caché ; en jaune, l’état filtré.</li>
+<li><strong>15:51</strong> L’état suit le signal à 0,86 près en moyenne
+quadratique, contre 1,28 pour y lui-même : l’état est un résumé débruité
+du passé.</li>
+<li><strong>16:04</strong> Revenons au réseau non linéaire, avec un état
+de dimension 4 et la tangente hyperbolique.</li>
+<li><strong>16:11</strong> Pour l’instant, ses poids sont tirés au
+hasard, entre moins 0,5 et 0,5.</li>
+<li><strong>16:18</strong> Première date : l’état part de zéro, donc h1
+est la tangente de U fois y1, avec y1 égal 2,5632.</li>
+<li><strong>16:27</strong> Quatre nombres. Ensuite, chaque date mélange
+l’état précédent, par W, et l’entrée du jour.</li>
+<li><strong>16:38</strong> Les quatre composantes de l’état sur les
+soixante premières dates.</li>
+<li><strong>16:43</strong> Elles réagissent toutes à la série, chacune à
+sa manière, et restent entre moins 1 et 1, à cause de la tangente.</li>
+<li><strong>16:53</strong> Vers la date 40, deux d’entre elles se
+bloquent près de 1 : la tangente sature, et l’état ne réagit presque
+plus.</li>
+<li><strong>17:04</strong> Avec des poids au hasard, l’état bouge, mais
+il ne résume rien d’utile : rien ne l’a orienté vers la prévision. Il
+faut apprendre W, U et V.</li>
+<li><strong>17:16</strong> Le linéaire se passait de gradient ; ici non.
+Et chaque poids sert à chaque date :</li>
+<li><strong>17:23</strong> sa dérivée remonte tout le temps. C’est
+l’objet de la séance 2.3.</li>
+<li><strong>17:31</strong> En code, le passage avant est une simple
+boucle sur les dates. Chaque état attend celui de la veille :</li>
+<li><strong>17:40</strong> la boucle est séquentielle, on ne peut pas
+calculer toutes les dates en même temps.</li>
+<li><strong>17:48</strong> En R : on prépare une matrice des états, une
+ligne par date, et un état nul.</li>
+<li><strong>17:54</strong> Pour chaque date, le nouvel état est la
+tangente de W fois l’état, plus U fois l’entrée ; on le range dans la
+matrice.</li>
+<li><strong>18:05</strong> En Python, la même boucle, ligne pour ligne.
+Le produit matriciel s’écrit avec l’arobase.</li>
+<li><strong>18:14</strong> Contrôle : la première ligne des états est la
+même dans les deux langages. Un piège fréquent :</li>
+<li><strong>18:22</strong> oublier de remettre l’état à zéro entre deux
+séries. La seconde hérite alors de la mémoire de la première.</li>
+<li><strong>18:33</strong> Faisons le bilan.</li>
+<li><strong>18:37</strong> Un : l’état caché est mis à jour à chaque
+date par la même formule, avec les mêmes poids.</li>
+<li><strong>18:46</strong> Deux : déplié dans le temps, le réseau
+récurrent est un perceptron profond dont toutes les couches partagent
+les mêmes poids.</li>
+<li><strong>18:57</strong> Trois : sans la tangente, l’état est une
+moyenne géométrique de tout le passé.</li>
+<li><strong>19:05</strong> Quatre : l’AR(1), le lissage exponentiel et
+le filtre de Kalman sont des réseaux récurrents linéaires.</li>
+<li><strong>19:14</strong> Cinq : sur la série bruitée, le réseau
+linéaire bat l’AR(11) avec trois paramètres, de peu.</li>
+<li><strong>19:25</strong> Première erreur : oublier l’état initial. Les
+premières dates en dépendent, et il faut le remettre à zéro entre deux
+séries.</li>
+<li><strong>19:36</strong> Deuxième erreur : croire la mémoire infinie
+en pratique. Elle s’efface comme w puissance k.</li>
+<li><strong>19:45</strong> Troisième erreur : présenter un réseau
+récurrent sans le comparer à l’AR et à la prévision naïve.</li>
+<li><strong>19:56</strong> À vous. a : réseau linéaire, w égal 0,8, u
+égal 1, entrées 1, 0, 0 : que valent les trois états ? b :</li>
+<li><strong>20:05</strong> combien de paramètres pour un état de
+dimension 3 et deux séries en entrée, avec une sortie ?</li>
+<li><strong>20:13</strong> c : un lissage exponentiel avec alpha égal
+0,3 : quel est le poids récurrent ?</li>
+<li><strong>20:21</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>20:25</strong> a : 1, puis 0,8, puis 0,64. b : 9 pour W, 6
+pour U, 3 pour le biais, 3 pour V et une constante : 22. c : w égal 1
+moins alpha, soit 0,7.</li>
+<li><strong>20:39</strong> La séance 2.3 apprend les poids du réseau non
+linéaire : c’est la rétropropagation dans le temps.</li>
+<li><strong>20:49</strong> Le gradient y remonte les dates en se
+multipliant, à chaque date, par un même facteur,</li>
+<li><strong>20:57</strong> si bien qu’il s’évanouit ou qu’il explose.
+Nous verrons pourquoi, et ce que cela coûte.</li>
+<li><strong>21:05</strong> Les références sont dans le chapitre de
+cours. Merci, et à la séance 2.3.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 23 — Une application économique · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-E">Partie E</a> › Épisode 23</nav>
+<article class="fiche partie-g">
+<p class="surtitre">Épisode 23 · Partie E · 9 min 55 s</p>
+<h1>Une application économique</h1>
+<p class='avertissement' role='note'><strong>Données simulées.</strong> Les 600 ménages de cet épisode sont fictifs, produits par un programme. Aucun résultat ne décrit une économie réelle.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e23/affiche.jpg" data-hls="../../media/e23/index.m3u8" aria-label="Une application économique">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e23/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e22/">← Épisode 22 · Le théorème d&#x27;approximation universelle (Universal Approximation Theorem)</a>
+<a class="suiv" href="../e24/">Épisode 24 · Le projet final : un programme complet en Python et en R →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Nous avons tous les outils. Mettons-les au
+service d’une question d’économiste : de quoi dépend la consommation
+d’un ménage ?</li>
+<li><strong>00:18</strong> Une précision essentielle : les données de
+cet épisode sont simulées. Six cents ménages fictifs. Elles ne décrivent
+aucune économie réelle ;</li>
+<li><strong>00:31</strong> mais elles ont un avantage : nous connaissons
+la vraie relation, et nous pourrons donc juger nos modèles.</li>
+<li><strong>00:42</strong> Premier objectif : préparer les données.</li>
+<li><strong>00:47</strong> Deuxième objectif : poser une référence, la
+régression linéaire ; puis entraîner un perceptron multicouche, et
+l’évaluer honnêtement.</li>
+<li><strong>00:59</strong> Troisième objectif : lire le résultat en
+économiste, et en voir les limites.</li>
+<li><strong>01:07</strong> Ouvrons nos quatre espaces. Pour chaque
+ménage, quatre variables :</li>
+<li><strong>01:13</strong> le revenu R, la taille du ménage T, l’âge A
+de la personne de référence, et la consommation C, que l’on veut
+prévoir.</li>
+<li><strong>01:24</strong> Regardons d’abord. Voici la consommation en
+fonction du revenu, pour les six cents ménages.</li>
+<li><strong>01:32</strong> Le nuage monte, mais il s’incurve : chaque
+unité de revenu supplémentaire semble rapporter de moins en moins de
+consommation.</li>
+<li><strong>01:44</strong> Première étape, avant tout calcul : découper.
+360 ménages pour l’entraînement, 120 pour la validation, 120 pour le
+test.</li>
+<li><strong>01:54</strong> Le tirage est aléatoire ; et le jeu de test
+est mis de côté jusqu’à la fin.</li>
+<li><strong>02:02</strong> Deuxième étape : centrer et réduire. Le
+revenu se compte en dizaines, la taille du ménage en unités :</li>
+<li><strong>02:10</strong> sans mise à l’échelle, les gradients seraient
+déséquilibrés. On retranche la moyenne, on divise par l’écart-type.</li>
+<li><strong>02:21</strong> Attention : cette moyenne et cet écart-type
+se calculent sur le seul jeu d’entraînement.</li>
+<li><strong>02:29</strong> Sinon, de l’information du test fuirait vers
+le modèle.</li>
+<li><strong>02:34</strong> Pour le revenu : moyenne 73,3 ; écart-type
+37,6. Le premier ménage, de revenu 70, reçoit la valeur moins 0,09.</li>
+<li><strong>02:46</strong> Avant tout réseau, une règle de méthode :
+poser une référence simple.</li>
+<li><strong>02:52</strong> Pour un économiste, c’est la régression
+linéaire, estimée par les moindres carrés ordinaires sur le jeu
+d’entraînement.</li>
+<li><strong>03:03</strong> Voici l’équation estimée. Elle se lit
+directement : une unité de revenu en plus, c’est 0,485 unité de
+consommation en plus.</li>
+<li><strong>03:14</strong> Une propension marginale à consommer
+constante, quel que soit le revenu.</li>
+<li><strong>03:21</strong> Mesurons sa qualité par l’erreur quadratique
+moyenne, la RMSE, exprimée dans l’unité de la consommation.</li>
+<li><strong>03:30</strong> 5,15 sur l’entraînement ; 5,47 sur le test.
+Le R deux atteint 0,936 : à première vue, un bon modèle.</li>
+<li><strong>03:39</strong> Mais regardons les résidus du jeu de test, en
+fonction du revenu. S’ils étaient du pur hasard, ils se répartiraient
+autour de zéro, partout.</li>
+<li><strong>03:52</strong> Ce n’est pas le cas. La moyenne des résidus,
+par tranche de revenu, dessine une arche :</li>
+<li><strong>04:00</strong> près de moins 6 pour les bas revenus, près de
+plus 3 au milieu, et de nouveau près de moins 6 pour les hauts
+revenus.</li>
+<li><strong>04:10</strong> Le modèle linéaire se trompe de façon
+systématique : il manque la courbure.</li>
+<li><strong>04:19</strong> Passons au réseau. Trois entrées ; deux
+couches cachées de seize neurones ;</li>
+<li><strong>04:25</strong> une sortie. Sur le schéma, chaque couche
+cachée est abrégée à cinq neurones.</li>
+<li><strong>04:33</strong> Comptons : 64, plus 272, plus 17. 353
+paramètres, contre 4 pour la régression linéaire.</li>
+<li><strong>04:41</strong> Chaque réglage renvoie à un épisode.
+Activation tangente hyperbolique ; initialisation de Xavier ; optimiseur
+Adam ;</li>
+<li><strong>04:51</strong> lots de 32 ; une légère régularisation L2 ;
+et l’arrêt précoce, avec une patience de quarante époques.</li>
+<li><strong>05:01</strong> Entraînons. Traçons la perte, calculée sur
+les variables centrées et réduites : en bleu sur l’entraînement, en
+jaune sur la validation.</li>
+<li><strong>05:13</strong> Les deux courbes plongent, puis s’aplatissent
+ensemble : ici, pas de surapprentissage marqué.</li>
+<li><strong>05:21</strong> La meilleure perte de validation est atteinte
+à l’époque 144 ;</li>
+<li><strong>05:27</strong> quarante époques plus tard, rien de mieux :
+on arrête, et on garde les poids de l’époque 144.</li>
+<li><strong>05:37</strong> C’est le moment du verdict. Sortons le jeu de
+test : 120 ménages qui n’ont servi à rien jusqu’ici.</li>
+<li><strong>05:45</strong> Pour chacun, comparons la consommation prévue
+à la consommation observée.</li>
+<li><strong>05:52</strong> Sur la diagonale, la prévision serait
+parfaite. En orange, la régression linéaire : le nuage s’en écarte aux
+deux extrémités.</li>
+<li><strong>06:04</strong> En vert, le réseau : le nuage se resserre
+autour de la diagonale, d’un bout à l’autre.</li>
+<li><strong>06:12</strong> La régression linéaire : une RMSE de 5,47,
+une erreur absolue moyenne de 4,40.</li>
+<li><strong>06:20</strong> Le réseau : 4,17 et 3,38. L’erreur
+quadratique baisse de près d’un quart ; le R deux passe de 0,936 à
+0,963.</li>
+<li><strong>06:30</strong> Peut-on faire mieux encore ? Presque pas.
+Comme les données sont simulées, nous connaissons le bruit :</li>
+<li><strong>06:39</strong> même avec la vraie relation, la RMSE sur ce
+jeu de test serait de 4,01. C’est le plancher.</li>
+<li><strong>06:48</strong> Et le résultat est stable : avec quatre
+autres initialisations, la RMSE du réseau va de 4,11 à 4,29.</li>
+<li><strong>06:58</strong> Un économiste ne se contente pas d’une erreur
+de prévision. Il veut comprendre.</li>
+<li><strong>07:05</strong> Faisons donc varier le revenu seul, pour un
+ménage de trois personnes dont la personne de référence a 45 ans.</li>
+<li><strong>07:15</strong> La régression linéaire répond par une droite.
+Le réseau, par une courbe qui s’infléchit.</li>
+<li><strong>07:24</strong> Et voici, en pointillés, la vraie relation
+que nous avions cachée dans la simulation.</li>
+<li><strong>07:31</strong> Le réseau la suit de près. Personne ne lui
+avait dit qu’elle était courbe.</li>
+<li><strong>07:39</strong> Chiffrons : la propension marginale à
+consommer, c’est la pente de ces courbes. Pour le réseau, on la mesure
+en augmentant un peu le revenu.</li>
+<li><strong>07:52</strong> Le modèle linéaire donne 0,485 partout.</li>
+<li><strong>07:56</strong> Le réseau : 0,78 pour un revenu de 30 ; 0,44
+pour 100 ; 0,29 pour 180. Une propension marginale décroissante.</li>
+<li><strong>08:06</strong> Les vraies valeurs : 0,82 ; 0,45 ; 0,34. Le
+réseau est proche, un peu moins aux extrémités, là où les données sont
+rares.</li>
+<li><strong>08:17</strong> Dernière leçon, la plus importante pour un
+économètre.</li>
+<li><strong>08:22</strong> Si la théorie suggère la bonne forme, une
+racine du revenu et un effet d’âge en cloche,</li>
+<li><strong>08:30</strong> les moindres carrés, avec quatre paramètres
+lisibles, font un peu mieux que le réseau :</li>
+<li><strong>08:37</strong> 4,04 contre 4,17.</li>
+<li><strong>08:40</strong> Le réseau est utile quand on ignore la forme.
+Mais il a ses limites : ni écarts-types, ni tests sur ses coefficients
+;</li>
+<li><strong>08:50</strong> une bonne prévision n’établit aucune
+causalité ; et hors des revenus observés, il ne garantit rien.</li>
+<li><strong>09:00</strong> Résumons la démarche, en six étapes.</li>
+<li><strong>09:04</strong> Un : regarder les données, puis les
+découper.</li>
+<li><strong>09:09</strong> Deux : centrer et réduire, avec les moyennes
+du jeu d’entraînement.</li>
+<li><strong>09:16</strong> Trois : poser une référence simple.</li>
+<li><strong>09:19</strong> Quatre : entraîner le réseau, en réglant sur
+la validation.</li>
+<li><strong>09:25</strong> Cinq : juger une seule fois, sur le jeu de
+test.</li>
+<li><strong>09:30</strong> Six : interpréter, confronter à la théorie,
+et dire les limites.</li>
+<li><strong>09:37</strong> Il ne reste qu’à tout rassembler.</li>
+<li><strong>09:40</strong> Dans le dernier épisode, nous écrirons le
+programme complet, de la première à la dernière ligne, en Python puis en
+R.</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3
+id="application-une-régression-économique-des-données-à-la-lecture-du-résultat">Application
+: une régression économique, des données à la lecture du résultat</h3>
+<p><strong>Durée</strong> : environ 10 min · <strong>Prérequis</strong>
+: épisodes 9, 18 à 22 · <strong>Suite</strong> : épisode 24 (projet
+final Python et R)</p>
+<blockquote>
+<p><strong>Données simulées.</strong> 600 ménages
+<strong>fictifs</strong>. Aucune valeur ne décrit une économie réelle.
+Le processus générateur, connu parce que simulé, est :
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>5</mn><mo>+</mo><mn>9</mn><msqrt><mi>R</mi></msqrt><mo>+</mo><mn>2</mn><mo>,</mo><mn>5</mn><mspace width="0.167em"></mspace><mi>T</mi><mo>−</mo><mn>0</mn><mo>,</mo><mn>008</mn><mspace width="0.167em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>−</mo><mn>50</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>ε</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>ε</mi><mo>∼</mo><mi>𝒩</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>;</mo><mspace width="0.167em"></mspace><msup><mn>4</mn><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C=5+9\sqrt R+2{,}5\,T-0{,}008\,(A-50)^2+\varepsilon,\qquad\varepsilon\sim\mathcal N(0;\,4^2)</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+: revenu (unités monétaires fictives, entre 20 et 200) ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+: taille du ménage (1 à 6) ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+: âge de la personne de référence (25 à 75) ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+: consommation.</p>
+</blockquote>
+<h4 id="objectifs">1. Objectifs</h4>
+<ol type="1">
+<li>Préparer les données : découper, centrer, réduire.</li>
+<li>Poser une référence (régression linéaire), puis entraîner et évaluer
+un MLP.</li>
+<li>Lire le résultat en économiste, et en voir les limites.</li>
+</ol>
+<h4 id="plan-du-film">2. Plan du film</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scène</th>
+<th>Contenu</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>Le problème ; avertissement sur les données ; objectifs</td>
+<td>introduction</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>Tableau, nuage
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+contre
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+; découpage 360 / 120 / 120 ; centrage-réduction</td>
+<td>calcul</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>MCO : équation, RMSE,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+; résidus en arche</td>
+<td>calcul</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>MLP
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,16,16,1)</annotation></semantics></math>
+: 353 paramètres ; réglages ; courbes ; arrêt précoce</td>
+<td>simulation</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>Jeu de test : RMSE, MAE,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+; prévu contre observé ; plancher du bruit</td>
+<td>comparaison</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>C</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat C</annotation></semantics></math>
+selon
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+; propension marginale ; MCO bien spécifiée ; limites</td>
+<td>calcul + comparaison</td>
+</tr>
+<tr class="odd">
+<td>S7</td>
+<td>La démarche en six étapes ; annonce de l’épisode 24 ;
+références</td>
+<td>synthèse</td>
+</tr>
+</tbody>
+</table>
+<h4 id="résultats-contrôlés-par-calculsverification_ep23.py">3.
+Résultats (contrôlés par <code>calculs/verification_ep23.py</code>)</h4>
+<p><strong>Préparation.</strong> Moyennes et écarts-types du jeu
+d’entraînement :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+: 73,3 et 37,6 ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+: 3,5 et 1,7 ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+: 50,5 et 14,4 ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+: 86,8 et 19,3. Entrées et cible sont centrées-réduites avec ces valeurs
+; les prévisions sont ramenées dans l’unité de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.</p>
+<p><strong>Référence linéaire (MCO, entraînement).</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>C</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>44</mn><mo>,</mo><mn>66</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>485</mn><mspace width="0.167em"></mspace><mi>R</mi><mo>+</mo><mn>2</mn><mo>,</mo><mn>43</mn><mspace width="0.167em"></mspace><mi>T</mi><mo>−</mo><mn>0</mn><mo>,</mo><mn>038</mn><mspace width="0.167em"></mspace><mi>A</mi></mrow><annotation encoding="application/x-tex">\hat C=44{,}66+0{,}485\,R+2{,}43\,T-0{,}038\,A</annotation></semantics></math>.
+RMSE : 5,15 (entraînement), 5,47 (test). Résidus moyens du test par
+tranche de revenu (20–40, 40–60, 60–80, 80–110, 110–150, 150–200) :
+−5,97 ; −0,40 ; +2,92 ; +2,15 ; +1,44 ; −5,65.</p>
+<p><strong>MLP.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,16,16,1)</annotation></semantics></math>,
+tanh, Xavier (graine 0), Adam
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>005</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}005</annotation></semantics></math>,
+lots de 32, L2
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\lambda=10^{-4}</annotation></semantics></math>,
+arrêt précoce (patience 40, 500 époques au plus). Meilleure validation à
+l’époque 144, arrêt à 184 ; 12 itérations par époque, soit 1 728 mises à
+jour retenues. RMSE : 3,94 (entraînement), 3,85 (validation), 4,17
+(test).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Sur le test (120 ménages)</th>
+<th>RMSE</th>
+<th>MAE</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Régression linéaire</td>
+<td>5,47</td>
+<td>4,40</td>
+<td>0,936</td>
+</tr>
+<tr class="even">
+<td>MLP
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,16,16,1)</annotation></semantics></math></td>
+<td>4,17</td>
+<td>3,38</td>
+<td>0,963</td>
+</tr>
+<tr class="odd">
+<td>MCO bien spécifiée
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>R</mi></msqrt><annotation encoding="application/x-tex">\sqrt R</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>−</mo><mn>50</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">(A-50)^2</annotation></semantics></math>)</td>
+<td>4,04</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Vraie relation (plancher du bruit)</td>
+<td>4,01</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Quatre autres initialisations du MLP : RMSE test de 4,11 à 4,29.</p>
+<p><strong>Propension marginale à consommer</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">T=3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>45</mn></mrow><annotation encoding="application/x-tex">A=45</annotation></semantics></math>)
+:</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">R=30</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">R=100</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>180</mn></mrow><annotation encoding="application/x-tex">R=180</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Linéaire</td>
+<td>0,485</td>
+<td>0,485</td>
+<td>0,485</td>
+</tr>
+<tr class="even">
+<td>MLP (différence centrée, pas de 1)</td>
+<td>0,78</td>
+<td>0,44</td>
+<td>0,29</td>
+</tr>
+<tr class="odd">
+<td>Vraie relation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>,</mo><mn>5</mn><mi>/</mi><msqrt><mi>R</mi></msqrt></mrow><annotation encoding="application/x-tex">4{,}5/\sqrt R</annotation></semantics></math></td>
+<td>0,82</td>
+<td>0,45</td>
+<td>0,34</td>
+</tr>
+</tbody>
+</table>
+<p>MCO bien spécifiée :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>C</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>5</mn><mo>,</mo><mn>69</mn><mo>+</mo><mn>8</mn><mo>,</mo><mn>94</mn><msqrt><mi>R</mi></msqrt><mo>+</mo><mn>2</mn><mo>,</mo><mn>43</mn><mspace width="0.167em"></mspace><mi>T</mi><mo>−</mo><mn>0</mn><mo>,</mo><mn>0082</mn><mspace width="0.167em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>−</mo><mn>50</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\hat C=5{,}69+8{,}94\sqrt R+2{,}43\,T-0{,}0082\,(A-50)^2</annotation></semantics></math>.</p>
+<h4 id="statut-des-contenus-à-lire-avant-dutiliser-le-film">4. Statut
+des contenus — à lire avant d’utiliser le film</h4>
+<ul>
+<li><strong>Données simulées</strong>, annoncées à l’écran dès la
+première scène et rappelées en scène 2. Les noms « revenu », «
+consommation » ne renvoient à aucune enquête.</li>
+<li><strong>Le MLP l’emporte sur la régression linéaire parce que j’ai
+simulé une relation non linéaire.</strong> Sur un processus linéaire, il
+n’aurait rien apporté. Le film le dit indirectement, par la comparaison
+avec la MCO bien spécifiée (4,04 contre 4,17).</li>
+<li><strong>Hyperparamètres choisis à la main</strong>, sans recherche
+systématique ; un seul découpage aléatoire.</li>
+<li><strong>Le jeu de test n’a servi qu’une fois dans le récit du
+film.</strong> En production, j’ai vu les résultats du test dès le
+premier essai (cinq initialisations, vérifications). La graine 0 est
+celle par défaut et aucun réglage n’a été modifié ensuite ; ce n’est
+toutefois pas un protocole en aveugle.</li>
+<li><strong>PMC du réseau</strong> : c’est une pente mesurée sur la
+fonction estimée, sans intervalle de confiance. Les écarts aux vraies
+valeurs sont plus grands aux extrémités (0,29 contre 0,34 pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>180</mn></mrow><annotation encoding="application/x-tex">R=180</annotation></semantics></math>),
+où les observations sont rares.</li>
+<li><strong>Limites énoncées dans le film</strong> : pas d’écarts-types
+ni de tests ; prévision n’est pas causalité ; aucune garantie hors de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>≤</mo><mi>R</mi><mo>≤</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">20\le R\le200</annotation></semantics></math>.</li>
+<li><strong>Schéma du réseau</strong> : couches cachées dessinées à 5
+neurones, étiquetées « 16 ».</li>
+<li><strong>Pas de scène de code</strong> : le programme complet fera
+l’objet de l’épisode 24. Le code de cet épisode est
+<code>calculs/regression_ep23.py</code>.</li>
+</ul>
+<h4 id="questions-de-contrôle">5. Questions de contrôle</h4>
+<ol type="1">
+<li>Pourquoi calcule-t-on la moyenne et l’écart-type sur le seul jeu
+d’entraînement ?</li>
+<li>Un ménage a un revenu de 120. Quelle est sa valeur centrée-réduite ?
+(Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>120</mn><mo>−</mo><mn>73</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>37</mn><mo>,</mo><mn>6</mn><mo>≈</mo><mn>1</mn><mo>,</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">(120-73{,}3)/37{,}6\approx1{,}24</annotation></semantics></math>)</li>
+<li>Que révèle la forme en arche des résidus de la régression linéaire
+?</li>
+<li>Pourquoi le MLP ne peut-il pas descendre nettement sous une RMSE de
+4 ?</li>
+<li>Dans quel cas préférer la MCO bien spécifiée au MLP ? Dans quel cas
+l’inverse ?</li>
+</ol>
+<h4 id="bibliographie-références-vérifiées-en-ligne">6. Bibliographie
+(références vérifiées en ligne)</h4>
+<ul>
+<li>Kuan, C.-M., White, H. (1994). Artificial neural networks: An
+econometric perspective. <em>Econometric Reviews</em>, 13(1), 1–91.</li>
+<li>Varian, H. R. (2014). Big data: New tricks for econometrics.
+<em>Journal of Economic Perspectives</em>, 28(2), 3–28.</li>
+</ul>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

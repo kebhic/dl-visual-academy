@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 0.1 — Vecteurs et matrices : les données de l&#x27;économètre · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 0 · De l&#x27;économétrie au neurone</a> › Séance 0.1</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 0 · Séance 0.1 sur 6 · 23 min 22 s</p>
+<h1>Vecteurs et matrices : les données de l&#x27;économètre</h1>
+<p class='avertissement' role='note'><strong>Données simulées.</strong> Les exemples sur les ménages utilisent 600 ménages fictifs (menages_fictifs.csv, produit par simuler_donnees.py). Aucun résultat ne décrit une économie réelle.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m0-s01/affiche.jpg" data-hls="../../../media/m0-s01/index.m3u8" aria-label="Vecteurs et matrices : les données de l&#x27;économètre">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m0-s01/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M0_S01_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M0_S01_cours.pdf · 374 Ko</span></li>
+<li><a href='docs/DLVA_M0_S01_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M0_S01_exercices.pdf · 231 Ko</span></li>
+<li><a href='docs/DLVA_M0_S01_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M0_S01_tp.pdf · 324 Ko</span></li>
+<li><a href='docs/DLVA_M0_S01_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M0_S01_synthese.pdf · 218 Ko</span></li>
+<li><a href='docs/menages_fictifs.csv' download>Données</a> <span>menages_fictifs.csv · 40 Ko</span></li>
+<li><a href='docs/simuler_donnees.py' download>Programme Python</a> <span>simuler_donnees.py · 1 Ko</span></li>
+<li><a href='docs/tp_m0s01.R' download>Programme R</a> <span>tp_m0s01.R · 3 Ko</span></li>
+<li><a href='docs/tp_m0s01.py' download>Programme Python</a> <span>tp_m0s01.py · 3 Ko</span></li>
+<li><a href='docs/DLVA_M0_S01_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M0_S01_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue dans la première séance du module 0
+: de l’économétrie au neurone.</li>
+<li><strong>00:13</strong> Elle commence par les objets sur lesquels
+tout le reste repose : les vecteurs et les matrices.</li>
+<li><strong>00:22</strong> La question tient en deux phrases. Comment
+écrire six cents ménages, décrits par quatre variables, en un seul objet
+?</li>
+<li><strong>00:33</strong> Et comment écrire un modèle économétrique en
+une seule ligne, quel que soit le nombre de variables ?</li>
+<li><strong>00:43</strong> Pourquoi commencer par là ? Parce que les
+réseaux de neurones du module 1 s’écrivent entièrement avec ces
+objets.</li>
+<li><strong>00:53</strong> Une couche de neurones, c’est un produit
+matriciel.</li>
+<li><strong>01:00</strong> À la fin de cette séance, vous saurez : un,
+lire une observation comme un vecteur, et calculer avec : additionner,
+multiplier par un nombre.</li>
+<li><strong>01:13</strong> Deux : calculer un produit scalaire. C’est
+une somme pondérée, la brique du neurone.</li>
+<li><strong>01:21</strong> Trois : ranger des données dans une matrice,
+et la transposer.</li>
+<li><strong>01:27</strong> Quatre : multiplier des matrices, en
+contrôlant toujours les dimensions.</li>
+<li><strong>01:34</strong> Cinq : écrire le modèle linéaire en une
+ligne, y égale X bêta plus epsilon, puis le calculer en R et en
+Python.</li>
+<li><strong>01:46</strong> D’abord le vecteur, et ses deux
+opérations.</li>
+<li><strong>01:51</strong> Puis le produit scalaire, qui mesure une
+dépense ou une somme pondérée.</li>
+<li><strong>01:58</strong> Ensuite la matrice, qui range une base de
+données, et sa transposée.</li>
+<li><strong>02:04</strong> Puis le produit matriciel, et sa règle des
+dimensions.</li>
+<li><strong>02:10</strong> Enfin le modèle linéaire en une ligne, sur
+six cents ménages, et le code en R et en Python.</li>
+<li><strong>02:19</strong> Prenons un ménage. Pour l’économètre, il se
+résume à quelques nombres :</li>
+<li><strong>02:26</strong> son revenu, sa taille, l’âge de la personne
+de référence, sa consommation.</li>
+<li><strong>02:33</strong> Rangeons ces quatre nombres dans une colonne.
+Ce ménage devient un objet unique, un vecteur, que l’on note m.</li>
+<li><strong>02:43</strong> Définition. Un vecteur est une liste ordonnée
+de n nombres, ses composantes.</li>
+<li><strong>02:50</strong> L’ordre compte : la deuxième composante est
+toujours la taille du ménage.</li>
+<li><strong>02:57</strong> Ce ménage a quatre composantes : il
+appartient à R quatre. Sa deuxième composante, m deux, vaut 5.</li>
+<li><strong>03:06</strong> En général, un vecteur à n composantes
+s’écrit en colonne, et appartient à R n.</li>
+<li><strong>03:16</strong> Avec deux composantes, un vecteur se dessine
+: une flèche qui part de l’origine.</li>
+<li><strong>03:23</strong> Le vecteur a, de composantes 3 et 4, va de
+l’origine au point de coordonnées 3 et 4.</li>
+<li><strong>03:31</strong> Sa longueur, la norme, se calcule par
+Pythagore : racine de 3 au carré plus 4 au carré, racine de 25, soit
+5.</li>
+<li><strong>03:41</strong> Au-delà de trois composantes, on ne peut plus
+dessiner.</li>
+<li><strong>03:46</strong> Mais on calcule exactement de la même façon :
+c’est toute la force de l’écriture vectorielle.</li>
+<li><strong>03:56</strong> Deux opérations suffisent pour calculer avec
+des vecteurs. Toutes deux se font composante par composante.</li>
+<li><strong>04:06</strong> L’addition : on additionne les composantes de
+même rang. La multiplication par un nombre c : on multiplie chaque
+composante par c.</li>
+<li><strong>04:18</strong> Avec a égale 3 et 4, et b égale 1 et 2 : a
+plus b vaut 4 et 6. Et deux fois a vaut 6 et 8.</li>
+<li><strong>04:29</strong> Sur le dessin : a en bleu, b en orange. Pour
+additionner, on place b au bout de a. La somme va de l’origine au bout
+de ce chemin.</li>
+<li><strong>04:41</strong> Multiplier par 2 garde la direction et double
+la longueur : la flèche verte, de composantes 6 et 8, est deux fois
+a.</li>
+<li><strong>04:51</strong> En économie, un vecteur peut décrire un
+panier de biens. Le ménage 1 achète 2 unités du premier bien et 3 du
+second.</li>
+<li><strong>05:02</strong> Le ménage 2, une de chaque. Ensemble, ils
+achètent 3 et 4. Un ménage qui double ses achats multiplie son panier
+par 2.</li>
+<li><strong>05:14</strong> Une question d’économiste : combien coûte un
+panier ?</li>
+<li><strong>05:18</strong> Il faut multiplier chaque quantité par son
+prix, puis additionner. Cette opération porte un nom : le produit
+scalaire.</li>
+<li><strong>05:29</strong> Le produit scalaire de p et q se note p
+transposé q, ou p point q.</li>
+<li><strong>05:35</strong> C’est la somme des produits des composantes
+de même rang. Le résultat est un nombre, pas un vecteur.</li>
+<li><strong>05:45</strong> Prix : 5 pour le premier bien, 10 pour le
+second. Panier du ménage 1 : 2 et 3.</li>
+<li><strong>05:52</strong> Cinq fois deux, dix. Dix fois trois, trente.
+La somme : 40. Le panier du ménage 1 coûte 40.</li>
+<li><strong>06:01</strong> Le panier du ménage 2 coûte 15. Et le panier
+commun coûte 55 : exactement 40 plus 15.</li>
+<li><strong>06:08</strong> Le produit scalaire respecte l’addition. On
+dit qu’il est linéaire.</li>
+<li><strong>06:15</strong> Une autre lecture du même calcul : une somme
+pondérée. Des entrées x, des poids w, plus un terme b.</li>
+<li><strong>06:24</strong> Avec x égale 1 et 2, w égale 0,5 et moins 1,
+et b égale 1, on obtient moins 0,5. C’est exactement le calcul d’un
+neurone, au module 1.</li>
+<li><strong>06:36</strong> Enfin, le produit scalaire d’un vecteur avec
+lui-même donne le carré de sa norme :</li>
+<li><strong>06:43</strong> pour a égale 3 et 4, 9 plus 16, soit 25. On
+retrouve la longueur 5.</li>
+<li><strong>06:51</strong> Le produit scalaire donne aussi les
+statistiques les plus simples.</li>
+<li><strong>06:57</strong> Prenons le vecteur 1, dont toutes les
+composantes valent 1. Son produit scalaire avec y additionne les
+composantes de y.</li>
+<li><strong>07:08</strong> Divisé par n, c’est la moyenne : y barre
+égale un sur n, fois 1 transposé y.</li>
+<li><strong>07:15</strong> En retranchant la moyenne à chaque
+composante, on obtient le vecteur centré.</li>
+<li><strong>07:22</strong> Le carré de sa norme est la somme des carrés
+des écarts à la moyenne.</li>
+<li><strong>07:32</strong> Avec y égale 2, 4, 5 et 7 : la somme vaut 18,
+la moyenne 4,5.</li>
+<li><strong>07:38</strong> Le vecteur centré : moins 2,5 ; moins 0,5 ;
+0,5 ; 2,5. Sa somme est nulle. Ses carrés : 6,25 ; 0,25 ; 0,25 ; 6,25.
+Total : 13.</li>
+<li><strong>07:49</strong> Divisé par n, cela donne la variance : 13 sur
+4, soit 3,25 ; et l’écart-type, sa racine, 1,803.</li>
+<li><strong>07:58</strong> La séance 0.4 reviendra sur ces mesures ; la
+séance 0.5 réutilisera ce 13.</li>
+<li><strong>08:05</strong> Sur nos ménages simulés : la somme des
+revenus des 360 ménages d’estimation vaut 26 375,6 ;</li>
+<li><strong>08:13</strong> leur moyenne, 73,27. C’est la valeur qui
+servira à centrer le revenu à la séance 8 du module 1.</li>
+<li><strong>08:23</strong> Passons de un ménage à plusieurs. Une base de
+données est un tableau : une ligne par ménage, une colonne par
+variable.</li>
+<li><strong>08:34</strong> Voici trois ménages de nos données simulées,
+décrits par le revenu, la taille et l’âge.</li>
+<li><strong>08:42</strong> Rangeons-les dans un tableau de nombres entre
+crochets : c’est une matrice.</li>
+<li><strong>08:49</strong> Cette matrice a 3 lignes et 3 colonnes. Ses
+dimensions s’écrivent 3 fois 3 : toujours les lignes d’abord, les
+colonnes ensuite.</li>
+<li><strong>09:01</strong> Une ligne décrit un ménage : c’est un
+vecteur. Le deuxième ménage a un revenu de 109,9, une seule personne, et
+65 ans.</li>
+<li><strong>09:12</strong> Une colonne décrit une variable pour tous les
+ménages : c’est aussi un vecteur. La troisième colonne contient les
+âges.</li>
+<li><strong>09:23</strong> On repère chaque nombre par deux indices : x
+i j, à la ligne i et à la colonne j. Ainsi x deux trois, ligne 2 colonne
+3, vaut 65.</li>
+<li><strong>09:35</strong> Toutes nos données, six cents ménages et
+quatre variables, tiennent dans une seule matrice, de dimension 600 fois
+4.</li>
+<li><strong>09:45</strong> C’est la réponse à la première question de la
+séance.</li>
+<li><strong>09:52</strong> Une opération revient sans cesse : la
+transposition. Transposer une matrice, c’est échanger ses lignes et ses
+colonnes.</li>
+<li><strong>10:03</strong> Prenons la matrice Q des paniers de trois
+ménages : une ligne par ménage, une colonne par bien. Elle est de
+dimension 3 fois 2.</li>
+<li><strong>10:15</strong> Sa transposée : la première ligne devient la
+première colonne, et ainsi de suite. Q transposée est de dimension 2
+fois 3.</li>
+<li><strong>10:26</strong> Trois propriétés. Transposer deux fois
+redonne la matrice de départ. Un vecteur colonne, transposé, devient une
+ligne.</li>
+<li><strong>10:37</strong> Et c’est pourquoi le produit scalaire s’écrit
+u transposé v : une ligne fois une colonne donne un seul nombre.</li>
+<li><strong>10:47</strong> Les dimensions le confirment : une matrice 1
+fois 2, fois une matrice 2 fois 1, donne une matrice 1 fois 1. Un
+nombre.</li>
+<li><strong>10:59</strong> Combinons les deux objets. Nous avons les
+paniers de trois ménages, dans la matrice Q, et le vecteur des prix
+p.</li>
+<li><strong>11:09</strong> Combien dépense chaque ménage ?</li>
+<li><strong>11:13</strong> Chaque ménage, c’est une ligne de Q. Sa
+dépense est le produit scalaire de sa ligne avec p.</li>
+<li><strong>11:21</strong> Premier ménage : 2 fois 5 plus 3 fois 10,
+soit 40.</li>
+<li><strong>11:26</strong> Deuxième ménage : 1 fois 5 plus 1 fois 10,
+soit 15.</li>
+<li><strong>11:31</strong> Troisième : 4 fois 5 plus 0 fois 10, soit
+20.</li>
+<li><strong>11:36</strong> Les dimensions : 3 fois 2, fois 2 fois 1,
+donne 3 fois 1. Les deux nombres intérieurs doivent être égaux :</li>
+<li><strong>11:45</strong> autant de colonnes dans Q que de composantes
+dans p. Ils disparaissent ; restent les extérieurs.</li>
+<li><strong>11:55</strong> Même calcul pour une droite. Prenons y
+chapeau égale 1 plus 0,5 x, aux points x égale 2, 4 et 6.</li>
+<li><strong>12:03</strong> Rangeons une colonne de 1, puis les x, dans
+une matrice X ; et les deux coefficients dans bêta.</li>
+<li><strong>12:12</strong> La colonne de 1 multiplie la constante.
+Chaque ligne donne : 1 fois 1, plus 0,5 fois x. D’où 2, 3 et 4, en une
+seule opération.</li>
+<li><strong>12:27</strong> Sur le graphique, ce sont trois points de la
+droite.</li>
+<li><strong>12:31</strong> Avec six cents ménages, ce serait six cents
+valeurs prévues, toujours en une seule opération.</li>
+<li><strong>12:40</strong> Attention : sans la colonne de 1, il n’y a
+plus de constante, et la droite est forcée de passer par l’origine.
+C’est une erreur fréquente.</li>
+<li><strong>12:54</strong> Le produit de deux matrices généralise ce
+calcul.</li>
+<li><strong>12:58</strong> La case ligne i, colonne j, du produit A B
+est le produit scalaire de la ligne i de A avec la colonne j de B.</li>
+<li><strong>13:08</strong> En formule : la somme sur k des a i k fois b
+k j. Et la règle des dimensions : m fois n, fois n fois p, donne m fois
+p.</li>
+<li><strong>13:20</strong> Un produit qui reviendra souvent : X
+transposée fois X, avec la matrice X de tout à l’heure.</li>
+<li><strong>13:28</strong> Dimensions : 2 fois 3, fois 3 fois 2. Le
+résultat est 2 fois 2.</li>
+<li><strong>13:34</strong> Case 1, 1 : la première ligne de X
+transposée, fois la première colonne de X. 1 plus 1 plus 1 : 3, le
+nombre d’observations.</li>
+<li><strong>13:45</strong> Case 1, 2 : 2 plus 4 plus 6, soit 12, la
+somme des x.</li>
+<li><strong>13:51</strong> Case 2, 1 : le même calcul, 12. La matrice
+est symétrique.</li>
+<li><strong>13:57</strong> Case 2, 2 : 4 plus 16 plus 36, soit 56, la
+somme des x au carré.</li>
+<li><strong>14:03</strong> Cette matrice X transposée X reviendra à la
+séance 0.5 : elle est au cœur de la formule des moindres carrés.</li>
+<li><strong>14:13</strong> Une différence essentielle avec les nombres :
+en général, A B n’est pas égal à B A.</li>
+<li><strong>14:20</strong> Ici, A B vaut 2, 1, 4, 3 ; et B A vaut 3, 4,
+1, 2. L’ordre du produit compte.</li>
+<li><strong>14:29</strong> Pour les nombres, diviser par a, c’est
+multiplier par un sur a.</li>
+<li><strong>14:34</strong> Pour les matrices, il n’y a pas de division,
+mais il y a un équivalent : l’inverse.</li>
+<li><strong>14:43</strong> D’abord la matrice identité, I : des 1 sur la
+diagonale, des 0 ailleurs. Elle joue le rôle du nombre 1 : I fois A
+égale A.</li>
+<li><strong>14:54</strong> L’inverse de A, noté A moins un, est la
+matrice telle que A moins un fois A égale I.</li>
+<li><strong>15:01</strong> Pour une matrice deux sur deux, on calcule
+d’abord le déterminant : a d moins b c.</li>
+<li><strong>15:09</strong> Si le déterminant n’est pas nul, l’inverse
+s’obtient en échangeant a et</li>
+<li><strong>15:15</strong> d, en changeant le signe de b et c, et en
+divisant par le déterminant.</li>
+<li><strong>15:22</strong> Appliquons-le à la matrice X transposée X de
+tout à l’heure : 3, 12, 12, 56.</li>
+<li><strong>15:29</strong> Son déterminant vaut 3 fois 56 moins 12 fois
+12, soit 24. D’où son inverse.</li>
+<li><strong>15:36</strong> Prenons les valeurs 2, 3 et 4 de la droite :
+X transposée y vaut 9 et 40. Multiplions par l’inverse : on obtient 1 et
+0,5.</li>
+<li><strong>15:47</strong> On retrouve la constante et la pente de la
+droite. C’est, en miniature, la méthode de la séance 0.5.</li>
+<li><strong>15:57</strong> Attention : certaines matrices n’ont pas
+d’inverse. Ici le déterminant est nul, parce que la deuxième colonne
+vaut deux fois la première.</li>
+<li><strong>16:08</strong> En économétrie, cela arrive quand deux
+variables disent la même chose, comme un revenu en dinars et le même
+revenu en milliers de dinars.</li>
+<li><strong>16:22</strong> Une dernière lecture du produit, très utile.
+Le produit A x est une combinaison des colonnes de A :</li>
+<li><strong>16:31</strong> x un fois la première colonne, plus x deux
+fois la deuxième, et ainsi de suite.</li>
+<li><strong>16:39</strong> Exemple : la matrice 2, 1, 1, 3, fois le
+vecteur 1, 2.</li>
+<li><strong>16:43</strong> C’est une fois la première colonne, 2 et 1,
+plus deux fois la seconde, 1 et 3. Total : 4 et 7.</li>
+<li><strong>16:55</strong> Sur le dessin : la première colonne, en bleu
+; puis deux fois la seconde, en orange, mise bout à bout. On arrive au
+point 4, 7.</li>
+<li><strong>17:06</strong> En économétrie, X bêta est donc une
+combinaison des variables : bêta zéro fois la colonne de 1, plus bêta un
+fois la variable x.</li>
+<li><strong>17:18</strong> Les moindres carrés de la séance 0.5
+choisiront, parmi toutes ces combinaisons, la plus proche du vecteur
+y.</li>
+<li><strong>17:29</strong> Revenons à la seconde question de la séance :
+écrire un modèle économétrique en une seule ligne.</li>
+<li><strong>17:38</strong> Écrit ménage par ménage, le modèle de
+consommation est une équation répétée six cents fois :</li>
+<li><strong>17:46</strong> la consommation égale une constante, plus un
+effet du revenu, de la taille et de l’âge, plus un aléa.</li>
+<li><strong>17:56</strong> En matrices, ces six cents équations n’en
+font qu’une : C égale X bêta plus epsilon.</li>
+<li><strong>18:03</strong> X a six cents lignes et quatre colonnes : la
+colonne de 1, puis R, T et A. Bêta a quatre composantes.</li>
+<li><strong>18:13</strong> Rappel : ces ménages sont simulés. Ils ne
+décrivent aucune économie réelle.</li>
+<li><strong>18:21</strong> Prenons les coefficients que nous estimerons
+à la séance 0.5.</li>
+<li><strong>18:26</strong> Les prévisions de tous les ménages
+s’obtiennent par un seul produit : X fois bêta chapeau.</li>
+<li><strong>18:35</strong> Voici les trois premières lignes de X : la
+colonne de 1, puis le revenu, la taille et l’âge.</li>
+<li><strong>18:43</strong> Et le vecteur des coefficients : 44,66 ;
+0,4847 ; 2,431 ; moins 0,0384.</li>
+<li><strong>18:52</strong> Premier ménage : 44,66, plus 0,4847 fois
+40,6, plus 2,431 fois 5, moins 0,0384 fois 65,9.</li>
+<li><strong>19:00</strong> Soit 73,97. Il a consommé 74,21 : l’écart est
+de 0,24.</li>
+<li><strong>19:06</strong> Deuxième ménage : prévu 97,86, observé
+103,71.</li>
+<li><strong>19:11</strong> Troisième : prévu 63,98, observé 58,66. Les
+écarts sont les résidus de la séance 0.5.</li>
+<li><strong>19:19</strong> Retenez cette écriture. Au module 1, une
+couche de neurones s’écrit z égale W x plus b :</li>
+<li><strong>19:26</strong> exactement le même produit d’une matrice par
+un vecteur.</li>
+<li><strong>19:33</strong> Passons au code. Chaque objet de la séance
+s’écrit en quelques mots, en R comme en Python.</li>
+<li><strong>19:42</strong> En R : c crée un vecteur ; matrix crée une
+matrice, remplie colonne par colonne.</li>
+<li><strong>19:49</strong> Le produit matriciel s’écrit pour cent,
+étoile, pour cent. La transposée : t. Les dimensions : dim.</li>
+<li><strong>19:58</strong> En Python, avec la bibliothèque NumPy : np
+point array crée vecteurs et matrices, ligne par ligne.</li>
+<li><strong>20:07</strong> Le produit matriciel s’écrit arobase ; la
+transposée, point T ; les dimensions, point shape.</li>
+<li><strong>20:16</strong> Un piège classique. Dans les deux langages,
+l’étoile seule multiplie terme à terme : 1 et 2, étoile 3 et 4, donne 3
+et 8, un vecteur.</li>
+<li><strong>20:27</strong> Le produit scalaire, lui, donne 11. Pour le
+produit matriciel, il faut pour cent étoile pour cent en R, et arobase
+en Python.</li>
+<li><strong>20:39</strong> Le TP de la séance va plus loin :</li>
+<li><strong>20:42</strong> lire le fichier des six cents ménages,
+construire la matrice X avec sa</li>
+<li><strong>20:48</strong> colonne de 1, contrôler sa dimension, 600
+fois 4, et calculer X transposée X.</li>
+<li><strong>20:56</strong> Faisons le bilan.</li>
+<li><strong>21:00</strong> Un : un vecteur est une liste ordonnée de
+nombres. On l’additionne et on le multiplie par un nombre composante par
+composante.</li>
+<li><strong>21:12</strong> Deux : le produit scalaire est une somme
+pondérée. Son résultat est un nombre.</li>
+<li><strong>21:20</strong> Trois : une matrice range les données, une
+ligne par observation, une colonne par variable.</li>
+<li><strong>21:28</strong> Quatre : le produit matriciel exige des
+dimensions intérieures égales, et l’ordre compte.</li>
+<li><strong>21:37</strong> Cinq : le modèle linéaire tient en une ligne,
+y égale X bêta plus epsilon, avec une colonne de 1 dans X.</li>
+<li><strong>21:48</strong> Première erreur : multiplier dans le mauvais
+ordre. A B et B A diffèrent, et souvent l’un des deux n’existe même
+pas.</li>
+<li><strong>21:59</strong> Deuxième erreur : oublier la colonne de 1
+dans X. Le modèle perd sa constante.</li>
+<li><strong>22:07</strong> Troisième erreur : confondre l’étoile, qui
+multiplie terme à terme, avec le produit matriciel :</li>
+<li><strong>22:15</strong> pour cent étoile pour cent en R, arobase en
+Python.</li>
+<li><strong>22:22</strong> À vous. A vaut 1, 0, 2, 1 ; B vaut 1, 1, 0,
+1. Calculez A B, puis B A, case par case.</li>
+<li><strong>22:30</strong> Mettez la vidéo en pause. Voici la
+réponse.</li>
+<li><strong>22:35</strong> A B vaut 1, 1, 2, 3. B A vaut 3, 1, 2, 1. Les
+deux produits diffèrent : l’ordre compte.</li>
+<li><strong>22:45</strong> À la séance 0.2 : l’exponentielle, le
+logarithme, la fonction logistique et les suites géométriques.</li>
+<li><strong>22:54</strong> À la séance 0.5, nous estimerons le vecteur
+bêta par les moindres carrés, avec la matrice X transposée X.</li>
+<li><strong>23:04</strong> Et au module 1, séance 2, une couche de
+neurones s’écrira z égale W x plus b.</li>
+<li><strong>23:11</strong> Les références sont dans le chapitre de
+cours. Merci, et à la prochaine séance.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

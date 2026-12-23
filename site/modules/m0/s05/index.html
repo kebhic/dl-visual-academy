@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 0.5 — Les moindres carrés : estimer, tester, prévoir · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 0 · De l&#x27;économétrie au neurone</a> › Séance 0.5</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 0 · Séance 0.5 sur 6 · 26 min 50 s</p>
+<h1>Les moindres carrés : estimer, tester, prévoir</h1>
+<p class='avertissement' role='note'><strong>Données simulées.</strong> Les sections sur les ménages travaillent sur 600 ménages fictifs (menages_fictifs.csv, produit par simuler_donnees.py), les mêmes qu&#x27;à la séance 8 du module 1. Aucun résultat ne décrit une économie réelle.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m0-s05/affiche.jpg" data-hls="../../../media/m0-s05/index.m3u8" aria-label="Les moindres carrés : estimer, tester, prévoir">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m0-s05/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M0_S05_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M0_S05_cours.pdf · 422 Ko</span></li>
+<li><a href='docs/DLVA_M0_S05_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M0_S05_exercices.pdf · 235 Ko</span></li>
+<li><a href='docs/DLVA_M0_S05_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M0_S05_tp.pdf · 357 Ko</span></li>
+<li><a href='docs/DLVA_M0_S05_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M0_S05_synthese.pdf · 190 Ko</span></li>
+<li><a href='docs/menages_fictifs.csv' download>Données</a> <span>menages_fictifs.csv · 40 Ko</span></li>
+<li><a href='docs/simuler_donnees.py' download>Programme Python</a> <span>simuler_donnees.py · 1 Ko</span></li>
+<li><a href='docs/tp_m0s05.R' download>Programme R</a> <span>tp_m0s05.R · 4 Ko</span></li>
+<li><a href='docs/tp_m0s05.py' download>Programme Python</a> <span>tp_m0s05.py · 4 Ko</span></li>
+<li><a href='docs/DLVA_M0_S05_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M0_S05_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue dans le module 0 : de l’économétrie
+au neurone.</li>
+<li><strong>00:12</strong> Cette séance porte sur l’outil le plus
+utilisé de l’économètre : les moindres carrés.</li>
+<li><strong>00:20</strong> La question tient en deux phrases. Parmi
+toutes les droites possibles, laquelle choisir ?</li>
+<li><strong>00:28</strong> Et une fois choisie, que vaut-elle sur des
+ménages qu’elle n’a jamais vus ? Estimer, puis prévoir.</li>
+<li><strong>00:38</strong> Pourquoi cette séance avant les réseaux
+?</li>
+<li><strong>00:41</strong> Parce qu’à la fin du module 1, un réseau de
+neurones sera jugé contre les</li>
+<li><strong>00:48</strong> régressions que nous allons estimer
+aujourd’hui, sur les mêmes ménages.</li>
+<li><strong>00:57</strong> À la fin de cette séance, vous saurez : un,
+écrire le critère des moindres carrés, et le minimiser à la main.</li>
+<li><strong>01:07</strong> Deux : obtenir la même solution en matrices.
+C’est la formule bêta chapeau égale X transposée X, inverse, fois X
+transposée y.</li>
+<li><strong>01:19</strong> Trois : juger un ajustement, avec le R deux,
+l’erreur type et le test de Student.</li>
+<li><strong>01:26</strong> Quatre : prévoir hors échantillon, et
+comparer deux modèles par leur erreur de prévision.</li>
+<li><strong>01:36</strong> La séance se déroule en cinq temps.</li>
+<li><strong>01:40</strong> D’abord le critère : ce que veut dire la
+meilleure droite.</li>
+<li><strong>01:45</strong> Puis la solution, calculée à la main sur
+quatre points.</li>
+<li><strong>01:51</strong> Ensuite la même solution en matrices, puis
+retrouvée par une descente de gradient.</li>
+<li><strong>01:59</strong> Puis juger l’ajustement : le R deux, l’erreur
+type, le test de Student.</li>
+<li><strong>02:06</strong> Enfin six cents ménages : estimer, puis
+prévoir sur des ménages mis de côté.</li>
+<li><strong>02:14</strong> Partons de quatre observations. Chacune est
+un couple : une variable explicative x, et une variable à expliquer
+y.</li>
+<li><strong>02:25</strong> Les quatre points : x vaut 1, 2, 3 et 4 ; y
+vaut 2, 4, 5 et 7. Plaçons-les un par un.</li>
+<li><strong>02:33</strong> Les points montent, mais ne sont pas alignés.
+Aucune droite ne passe par les quatre. Il faut donc en choisir une, et
+accepter des écarts.</li>
+<li><strong>02:46</strong> Une droite se décrit par deux nombres : la
+constante bêta zéro, et la pente bêta un.</li>
+<li><strong>02:53</strong> Pour chaque point, elle donne une valeur
+prévue, y chapeau.</li>
+<li><strong>02:59</strong> L’écart entre l’observé et le prévu s’appelle
+le résidu : e égale y moins y chapeau.</li>
+<li><strong>03:06</strong> Il est positif quand le point est au-dessus
+de la droite.</li>
+<li><strong>03:12</strong> Essayons une droite simple : y chapeau égale
+1 plus x. Constante 1, pente 1.</li>
+<li><strong>03:20</strong> Au premier point, la droite prévoit 2, et
+l’on observe 2 : le résidu est nul.</li>
+<li><strong>03:27</strong> Au deuxième, elle prévoit 3 pour 4 observé :
+résidu 1. Puis 4 pour 5 : résidu 1. Puis 5 pour 7 : résidu 2.</li>
+<li><strong>03:37</strong> Tous les résidus sont positifs : la droite
+passe trop bas. Une autre droite donnerait d’autres résidus. Pour
+choisir, il faut un critère.</li>
+<li><strong>03:51</strong> Quel critère choisir ? Trois idées viennent
+naturellement. Examinons-les une à une.</li>
+<li><strong>03:59</strong> Première idée : additionner les résidus.
+Mauvaise idée : les écarts positifs et négatifs se compensent.</li>
+<li><strong>04:08</strong> La droite horizontale y égale 4,5 a une somme
+de résidus nulle, et elle est pourtant mauvaise.</li>
+<li><strong>04:17</strong> Deuxième idée : additionner les valeurs
+absolues.</li>
+<li><strong>04:21</strong> C’est possible, mais la valeur absolue n’est
+pas dérivable en zéro, et le calcul devient malaisé.</li>
+<li><strong>04:30</strong> Troisième idée : additionner les carrés.</li>
+<li><strong>04:34</strong> La somme est toujours positive, elle est
+dérivable, et elle pénalise fortement les grands écarts. C’est le choix
+des moindres carrés.</li>
+<li><strong>04:46</strong> La méthode a deux siècles :</li>
+<li><strong>04:49</strong> Legendre la publie en 1805, Gauss en 1809,
+tous deux pour calculer des orbites à partir d’observations
+imprécises.</li>
+<li><strong>05:00</strong> Définition. La somme des carrés des résidus,
+la SCR, dépend des deux paramètres.</li>
+<li><strong>05:07</strong> Les moindres carrés choisissent le couple qui
+la rend minimale.</li>
+<li><strong>05:13</strong> En remplaçant chaque résidu par son
+expression, la SCR devient une fonction de bêta zéro et bêta un, les
+données étant fixées.</li>
+<li><strong>05:24</strong> Le chapeau désigne la solution.</li>
+<li><strong>05:28</strong> Géométriquement, chaque terme de la somme est
+l’aire d’un carré construit sur un résidu.</li>
+<li><strong>05:36</strong> D’où le nom : la méthode cherche la droite
+qui rend la surface totale des carrés la plus petite.</li>
+<li><strong>05:45</strong> Calculons la SCR de notre droite d’essai, y
+chapeau égale 1 plus x. Les résidus valaient 0, 1, 1 et 2.</li>
+<li><strong>05:55</strong> Leurs carrés : 0, 1, 1 et 4. La somme vaut 6.
+Notre droite d’essai a une SCR de 6. Peut-on faire moins ? C’est ce que
+nous allons chercher.</li>
+<li><strong>06:08</strong> Comment trouver le minimum ? Par le principe
+de la séance 0.3 :</li>
+<li><strong>06:14</strong> au point le plus bas, la pente est nulle dans
+toutes les directions. Les deux dérivées partielles de la SCR
+s’annulent.</li>
+<li><strong>06:25</strong> Dérivons par rapport à bêta zéro. Chaque
+terme est un carré ;</li>
+<li><strong>06:30</strong> par la règle de chaîne, sa dérivée vaut deux
+fois la parenthèse, fois la dérivée de l’intérieur, qui vaut moins
+1.</li>
+<li><strong>06:41</strong> Par rapport à bêta un, la dérivée de
+l’intérieur vaut moins x i. D’où ce facteur x i dans la somme.</li>
+<li><strong>06:51</strong> Le chemin du calcul se dessine. Bêta zéro
+agit sur chaque résidu, avec une dérivée moins 1 ;</li>
+<li><strong>06:59</strong> le résidu agit sur son carré, avec une
+dérivée deux e i ;</li>
+<li><strong>07:04</strong> les carrés s’additionnent dans la SCR. On
+multiplie le long du chemin : c’est la règle que la rétropropagation
+appliquera à tout un réseau.</li>
+<li><strong>07:17</strong> Lisons ces deux conditions. La première dit
+que les résidus ont une somme nulle.</li>
+<li><strong>07:24</strong> La seconde, que les résidus ne sont pas liés
+à x. Ce sont les équations normales.</li>
+<li><strong>07:32</strong> Résolvons. La première condition, divisée par
+n, donne :</li>
+<li><strong>07:37</strong> la moyenne des y égale bêta zéro plus bêta un
+fois la moyenne des x. La droite passe par le point moyen.</li>
+<li><strong>07:47</strong> En reportant bêta zéro dans la seconde
+condition, on obtient la pente :</li>
+<li><strong>07:53</strong> la somme des produits croisés des écarts aux
+moyennes, divisée par la somme des carrés des écarts de x. On les note S
+x y et S x x.</li>
+<li><strong>08:05</strong> Est-ce bien un minimum, et pas un maximum ?
+Oui :</li>
+<li><strong>08:10</strong> la SCR est une somme de carrés, une parabole
+ouverte vers le haut en chaque paramètre. Nous le verrons dessiné dans
+un instant.</li>
+<li><strong>08:23</strong> Appliquons ces formules à nos quatre points.
+Le calcul tient dans un tableau, que nous remplissons cellule par
+cellule.</li>
+<li><strong>08:34</strong> Les moyennes d’abord : x barre vaut 10 sur 4,
+soit 2,5 ; y barre vaut 18 sur 4, soit 4,5.</li>
+<li><strong>08:42</strong> Première ligne : x égale 1, écart moins 1,5 ;
+y égale 2, écart moins 2,5. Le produit vaut 3,75 ; le carré de l’écart
+de x, 2,25.</li>
+<li><strong>08:54</strong> Les trois autres lignes se remplissent de la
+même façon.</li>
+<li><strong>09:01</strong> Les sommes : S x y vaut 3,75 plus 0,25 plus
+0,25 plus 3,75, soit 8. S x x vaut 2,25 plus 0,25 plus 0,25 plus 2,25,
+soit 5.</li>
+<li><strong>09:12</strong> D’où la pente : 8 divisé par 5, soit 1,6. Et
+la constante : 4,5 moins 1,6 fois 2,5, soit 0,5.</li>
+<li><strong>09:21</strong> La droite des moindres carrés est y chapeau
+égale 0,5 plus 1,6 x.</li>
+<li><strong>09:28</strong> Traçons-la. En gris, la droite d’essai ; en
+orange, la droite des moindres carrés. Elle passe au milieu des
+points.</li>
+<li><strong>09:39</strong> Les valeurs prévues : 2,1 ; 3,7 ; 5,3 ; 6,9.
+Les résidus : moins 0,1 ; 0,3 ; moins 0,3 ; et 0,1.</li>
+<li><strong>09:48</strong> Vérifions les deux équations normales. La
+somme des résidus est nulle.</li>
+<li><strong>09:54</strong> La somme des x fois e aussi : moins 0,1, plus
+0,6, moins 0,9, plus 0,4, égale zéro.</li>
+<li><strong>10:02</strong> Et la SCR : 0,01 plus 0,09 plus 0,09 plus
+0,01, soit 0,2. Contre 6 pour la droite d’essai. Aucune autre droite ne
+fait mieux.</li>
+<li><strong>10:15</strong> Avec deux paramètres, les formules à la main
+suffisent.</li>
+<li><strong>10:20</strong> Avec quatre, ou mille, il faut l’écriture
+matricielle de la séance 0.1. C’est aussi celle du module 1.</li>
+<li><strong>10:30</strong> Rangeons les quatre y dans un vecteur, et les
+x dans une matrice X, avec une première colonne de 1 pour la
+constante.</li>
+<li><strong>10:40</strong> Le modèle s’écrit alors en une ligne : y
+égale X bêta plus e.</li>
+<li><strong>10:46</strong> Contrôlons les dimensions : X a 4 lignes et 2
+colonnes, bêta 2 lignes. Le produit X bêta a 4 lignes, comme y.</li>
+<li><strong>10:56</strong> La SCR est la somme des carrés des résidus :
+e transposé fois e. Soit y moins X bêta, transposé, fois y moins X
+bêta.</li>
+<li><strong>11:08</strong> Annulons le gradient de la SCR, comme à la
+séance 0.3. Il vaut moins deux fois X transposée, fois le vecteur des
+résidus.</li>
+<li><strong>11:18</strong> Ses deux lignes sont exactement nos deux
+équations normales.</li>
+<li><strong>11:24</strong> Elles s’écrivent : X transposée X, fois bêta
+chapeau, égale X transposée y.</li>
+<li><strong>11:31</strong> Si la matrice X transposée X est inversible,
+on obtient la formule générale.</li>
+<li><strong>11:38</strong> Les nombres. X transposée X contient : 4, le
+nombre d’observations ; 10, la somme des x ; et 30, la somme des x au
+carré.</li>
+<li><strong>11:50</strong> X transposée y contient la somme des y, 18,
+et la somme des produits x y : 2 plus 8 plus 15 plus 28, soit 53.</li>
+<li><strong>12:00</strong> Le déterminant vaut 4 fois 30 moins 10 fois
+10, soit 20. L’inverse s’en déduit, comme pour toute matrice deux sur
+deux.</li>
+<li><strong>12:11</strong> Le produit donne 10 sur 20 et 32 sur 20 : 0,5
+et 1,6. Exactement les valeurs du calcul à la main. Les deux chemins
+mènent au même résultat.</li>
+<li><strong>12:24</strong> Deux remarques. Avec p variables, X a p plus
+une colonnes, et la formule ne change pas.</li>
+<li><strong>12:32</strong> Et en pratique, un logiciel résout le système
+sans calculer l’inverse : c’est plus sûr numériquement.</li>
+<li><strong>12:42</strong> Regardons la SCR comme un paysage. Pour la
+dessiner, remplaçons la constante par sa valeur optimale, y barre moins
+bêta un x barre.</li>
+<li><strong>12:54</strong> Il ne reste qu’une variable : la pente.</li>
+<li><strong>12:58</strong> En développant, on obtient une parabole : S y
+y, moins deux bêta un S x y, plus bêta un carré S x x.</li>
+<li><strong>13:07</strong> Avec nos nombres : 13, moins 16 bêta un, plus
+5 bêta un carré.</li>
+<li><strong>13:13</strong> Sa dérivée vaut 10 bêta un moins 16. Elle
+s’annule pour 1,6 : on retrouve la pente des moindres carrés.</li>
+<li><strong>13:26</strong> La parabole est ouverte vers le haut : son
+point bas, en 1,6, vaut 0,2. La tangente y est horizontale. C’est bien
+un minimum.</li>
+<li><strong>13:38</strong> Oublions la formule un instant. Partons d’une
+pente nulle, et descendons la pente pas à pas, comme le fera un réseau
+au module 1 :</li>
+<li><strong>13:49</strong> bêta un recule de 0,05 fois la dérivée.</li>
+<li><strong>13:53</strong> Premier pas : 0,8. Puis 1,2 ; 1,4 ; 1,5 ;
+1,55. La pente approche de 1,6.</li>
+<li><strong>14:01</strong> Regardez l’écart à 1,6 : il est divisé par
+deux à chaque pas. C’est une suite géométrique de raison 0,5, celle de
+la séance 0.2.</li>
+<li><strong>14:12</strong> Pourquoi descendre, quand une formule existe
+?</li>
+<li><strong>14:16</strong> Parce que pour le logit, à la séance 0.6, et
+pour un réseau, au module 1, il n’y a plus de formule. Il ne reste que
+la descente.</li>
+<li><strong>14:29</strong> La droite est choisie. Est-elle bonne ?
+Première mesure : quelle part de la variation de y la droite
+explique-t-elle ?</li>
+<li><strong>14:40</strong> La variation totale, la SCT, se partage en
+deux : la variation expliquée par la droite, la SCE, et la variation
+résiduelle, la SCR.</li>
+<li><strong>14:52</strong> Ce partage exact découle des deux équations
+normales.</li>
+<li><strong>14:57</strong> Le R deux est la part expliquée : SCE sur
+SCT. C’est aussi un moins SCR sur SCT.</li>
+<li><strong>15:08</strong> Les écarts de y à sa moyenne, au carré : 6,25
+; 0,25 ; 0,25 ; 6,25. Total : 13.</li>
+<li><strong>15:15</strong> Les écarts des valeurs prévues à la moyenne,
+au carré : 5,76 ; 0,64 ; 0,64 ; 5,76. Total : 12,8.</li>
+<li><strong>15:25</strong> Et les résidus au carré, déjà calculés :
+total 0,2. On vérifie : 12,8 plus 0,2 égale 13.</li>
+<li><strong>15:33</strong> Le R deux vaut 12,8 sur 13, soit 0,985. La
+droite explique 98,5 pour cent de la variation de y dans cet
+échantillon.</li>
+<li><strong>15:44</strong> Deux limites, essentielles pour la suite. Le
+R deux est mesuré sur les données qui ont servi à estimer.</li>
+<li><strong>15:53</strong> Et il ne baisse jamais quand on ajoute une
+variable, même inutile. Il ne dit donc rien de la qualité d’une
+prévision.</li>
+<li><strong>16:05</strong> Deuxième question. Avec seulement quatre
+points, une pente de 1,6 pourrait-elle venir du hasard ?</li>
+<li><strong>16:13</strong> Pour répondre, il faut un modèle de
+l’aléa.</li>
+<li><strong>16:18</strong> Supposons que les données viennent d’une
+vraie droite, plus un aléa.</li>
+<li><strong>16:24</strong> Les aléas sont indépendants, de moyenne nulle
+et de même variance sigma deux.</li>
+<li><strong>16:31</strong> Avec si peu de points, on suppose de plus
+qu’ils suivent une loi normale.</li>
+<li><strong>16:38</strong> Sous ces hypothèses, et seulement sous elles,
+le test qui suit est valide.</li>
+<li><strong>16:46</strong> La variance des aléas s’estime par s deux :
+la SCR divisée par n moins 2.</li>
+<li><strong>16:52</strong> On divise par n moins 2 parce que deux
+paramètres ont été estimés. L’erreur type de la pente en découle.</li>
+<li><strong>17:02</strong> La statistique t est la pente divisée par son
+erreur type.</li>
+<li><strong>17:07</strong> Sous l’hypothèse nulle d’une pente nulle,
+elle suit une loi de Student à n moins 2 degrés de liberté.</li>
+<li><strong>17:19</strong> Le calcul. s deux vaut 0,2 divisé par 2, soit
+0,1.</li>
+<li><strong>17:24</strong> L’erreur type de la pente : racine de 0,1 sur
+5, soit 0,141.</li>
+<li><strong>17:30</strong> La statistique t : 1,6 divisé par 0,141, soit
+11,31.</li>
+<li><strong>17:35</strong> Avec deux degrés de liberté, la valeur
+critique au seuil de 5 pour cent vaut 4,303. Elle est grande, parce que
+l’échantillon est minuscule.</li>
+<li><strong>17:48</strong> 11,31 dépasse largement 4,303 : on rejette
+l’hypothèse d’une pente nulle. L’intervalle de confiance à 95 pour cent
+va de 0,99 à 2,21.</li>
+<li><strong>18:01</strong> Même calcul pour la constante : 0,5, avec une
+erreur type de 0,387, donc t égale 1,29.</li>
+<li><strong>18:08</strong> C’est sous 4,303 : avec ces quatre points, la
+constante ne se distingue pas de zéro.</li>
+<li><strong>18:17</strong> Passons à des données de la taille d’une
+vraie étude. De quoi dépend la consommation d’un ménage ?</li>
+<li><strong>18:26</strong> La consommation C, expliquée par le revenu R,
+la taille du ménage T, et l’âge A de la personne de référence.</li>
+<li><strong>18:37</strong> Une précision essentielle : ces données sont
+simulées. Six cents ménages fictifs, qui ne décrivent aucune économie
+réelle.</li>
+<li><strong>18:47</strong> Avantage : nous connaissons la relation qui
+les a produits, et nous pourrons juger nos modèles.</li>
+<li><strong>18:56</strong> Les ménages sont répartis au hasard :</li>
+<li><strong>19:00</strong> 360 pour estimer, 120 pour la validation, qui
+servira au module 1, et 120 pour le test, mis de côté jusqu’à la
+fin.</li>
+<li><strong>19:11</strong> Estimons sur les 360 ménages d’estimation. La
+matrice X a 360 lignes, et 4 colonnes :</li>
+<li><strong>19:19</strong> la colonne de 1, puis R, T et A. La formule
+est celle que nous venons d’établir.</li>
+<li><strong>19:29</strong> La constante : 44,66.</li>
+<li><strong>19:33</strong> Le revenu : 0,4847, avec un t de 66,8. Une
+unité de revenu en plus va avec 0,485 unité de consommation en plus
+:</li>
+<li><strong>19:43</strong> c’est la propension marginale à consommer,
+constante dans ce modèle.</li>
+<li><strong>19:50</strong> La taille : 2,431. Une personne de plus dans
+le ménage, à revenu et âge donnés, va avec 2,43 unités de consommation
+en plus.</li>
+<li><strong>20:01</strong> L’âge : moins 0,0384, avec un t de moins
+2,03. L’effet linéaire de l’âge est faible, à peine significatif.
+Retenons ce point.</li>
+<li><strong>20:13</strong> Le R deux vaut 0,929. Un ajustement
+excellent, en apparence.</li>
+<li><strong>20:18</strong> Mais il est mesuré sur les ménages qui ont
+servi à estimer. Que vaut ce modèle sur des ménages qu’il n’a pas vus
+?</li>
+<li><strong>20:30</strong> Avant de prévoir, un diagnostic. Si le modèle
+est bien choisi, ses résidus ne doivent montrer aucune structure.</li>
+<li><strong>20:39</strong> Regardons leur moyenne selon le revenu.</li>
+<li><strong>20:44</strong> Bas revenus : résidu moyen moins 2,35.
+Revenus moyens : plus 1,78. Hauts revenus :</li>
+<li><strong>20:51</strong> moins 3,22. Le modèle surestime aux deux
+bouts et sous-estime au milieu.</li>
+<li><strong>20:58</strong> Cette arche est une signature : il manque une
+courbure.</li>
+<li><strong>21:03</strong> La consommation croît avec le revenu, mais de
+moins en moins vite. Une droite ne peut pas le dire.</li>
+<li><strong>21:12</strong> Jugeons maintenant sur les 120 ménages de
+test, jamais utilisés. La mesure est la RMSE :</li>
+<li><strong>21:20</strong> la racine de la moyenne des erreurs de
+prévision au carré. Elle s’exprime dans l’unité de la consommation.</li>
+<li><strong>21:33</strong> Le modèle linéaire fait une erreur type de
+prévision de 5,47.</li>
+<li><strong>21:39</strong> Corrigeons la forme : la racine du revenu,
+pour la courbure, et l’âge en écart à 50, au carré.</li>
+<li><strong>21:47</strong> Le modèle reste linéaire dans ses paramètres
+: ce sont encore des moindres carrés. Sa RMSE tombe à 4,04.</li>
+<li><strong>21:57</strong> Et la vraie relation, connue ici parce que
+les données sont simulées, fait 4,01.</li>
+<li><strong>22:04</strong> C’est un plancher : le bruit ajouté aux
+données ne se prévoit pas.</li>
+<li><strong>22:10</strong> Les coefficients estimés sont proches des
+vrais : 8,94 pour 9, 2,43 pour 2,5.</li>
+<li><strong>22:17</strong> Et l’âge, presque invisible dans le modèle
+linéaire, devient très significatif : t égale moins 7,24.</li>
+<li><strong>22:27</strong> Mais dans la réalité, personne ne nous dit
+d’utiliser la racine du revenu. La bonne forme est inconnue.</li>
+<li><strong>22:36</strong> C’est exactement ce qu’un réseau de neurones
+cherchera à notre place, à la séance 8 du module 1, contre ces deux
+références : 5,47 et 4,04.</li>
+<li><strong>22:49</strong> Tout ceci tient en quelques lignes. Dans
+chaque langage, deux façons :</li>
+<li><strong>22:56</strong> la fonction d’estimation toute faite, puis la
+formule matricielle, pour vérifier qu’elle donne la même chose.</li>
+<li><strong>23:06</strong> En R : lire le fichier, garder les ménages
+d’estimation, puis la fonction l m, pour linear model.</li>
+<li><strong>23:14</strong> La formule s’écrit ensuite avec solve, qui
+résout le système X transposée X, bêta, égale X transposée C.</li>
+<li><strong>23:24</strong> En Python, avec NumPy : on empile une colonne
+de 1 et les trois variables, puis linalg point solve résout le même
+système.</li>
+<li><strong>23:35</strong> Le symbole arobase est le produit
+matriciel.</li>
+<li><strong>23:40</strong> Exécutons. Les trois calculs, l m en R, la
+formule en R, et la formule en Python, donnent les mêmes quatre
+coefficients.</li>
+<li><strong>23:51</strong> Le TP de la séance reprend ces lignes, partie
+par partie, avec les mêmes sorties en R et en Python.</li>
+<li><strong>24:01</strong> Faisons le bilan.</li>
+<li><strong>24:05</strong> Un : les moindres carrés minimisent la somme
+des carrés des résidus. Au minimum, les résidus ont une somme nulle et
+ne sont pas liés à x.</li>
+<li><strong>24:18</strong> Deux : en matrices, les équations normales
+s’écrivent X transposée X bêta chapeau égale X transposée y. D’où la
+formule générale.</li>
+<li><strong>24:30</strong> Trois : une descente de gradient retrouve la
+même solution, pas à pas. C’est elle qui servira quand il n’y aura plus
+de formule.</li>
+<li><strong>24:42</strong> Quatre : le R deux et le test de Student
+jugent l’estimation ; seule l’erreur sur un échantillon de test juge la
+prévision.</li>
+<li><strong>24:55</strong> Première erreur : oublier la colonne de 1
+dans X.</li>
+<li><strong>24:59</strong> La droite est alors forcée de passer par
+l’origine, et les résidus n’ont plus une somme nulle.</li>
+<li><strong>25:08</strong> Deuxième erreur : juger une prévision par le
+R deux des données d’estimation. Il ne baisse jamais quand on ajoute des
+variables.</li>
+<li><strong>25:20</strong> Troisième erreur : lire un t sans ses
+hypothèses. Le test suppose des aléas indépendants, de même variance, et
+ici normaux.</li>
+<li><strong>25:33</strong> À vous. Trois points : x égale 1, 2, 3 ; y
+égale 2, 3, 7.</li>
+<li><strong>25:38</strong> Calculez la pente, la constante, les résidus
+et la SCR. Puis vérifiez les deux équations normales.</li>
+<li><strong>25:47</strong> Mettez la vidéo en pause. Voici la
+réponse.</li>
+<li><strong>25:52</strong> La pente vaut S x y sur S x x, 5 sur 2, soit
+2,5. La constante, 4 moins 2,5 fois 2, soit moins 1.</li>
+<li><strong>26:00</strong> Les résidus : 0,5 ; moins 1 ; 0,5. Leur somme
+est nulle, et la SCR vaut 1,5.</li>
+<li><strong>26:09</strong> À la séance 0.6, le logit : la variable à
+expliquer vaut 0 ou 1, et il n’y a plus de formule. Il faudra
+descendre.</li>
+<li><strong>26:20</strong> Au module 1, séance 1, cette régression
+deviendra un neurone : une somme pondérée, plus un biais.</li>
+<li><strong>26:29</strong> Et à la séance 8 du module 1, un réseau
+affrontera nos deux références, 5,47 et 4,04, sur ces mêmes
+ménages.</li>
+<li><strong>26:39</strong> Les références sont dans le chapitre de
+cours. Merci, et à la prochaine séance.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

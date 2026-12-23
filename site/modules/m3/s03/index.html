@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 3.3 — Les réseaux face à la référence · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 3 · Projet : prévoir l&#x27;inflation d&#x27;Alger</a> › Séance 3.3</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 3 · Séance 3.3 sur 7 · 16 min 16 s</p>
+<h1>Les réseaux face à la référence</h1>
+<p class='avertissement' role='note'><strong>Données réelles (ONS, Banque d&#x27;Algérie).</strong> Séance refaite sur la série longue : indice des prix à la consommation de la ville d&#x27;Alger (ONS, base 2001 = 100), janvier 2002 à décembre 2025, d&#x27;après les classeurs de la Banque d&#x27;Algérie. Découpage : estimation 2002-2017 (179 fenêtres), validation 2018-2020, test 2021-2025. Aucun des quinze réseaux ne bat la référence de la séance 3.2. Le codage du mois par douze cases, essayé après avoir vu le test, est une piste à confirmer sur 2026. Les années 2022-2025 avaient déjà été vues dans la première version du projet.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m3-s03/affiche.jpg" data-hls="../../../media/m3-s03/index.m3u8" aria-label="Les réseaux face à la référence">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m3-s03/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M3_S03_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M3_S03_cours.pdf · 289 Ko</span></li>
+<li><a href='docs/DLVA_M3_S03_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M3_S03_exercices.pdf · 241 Ko</span></li>
+<li><a href='docs/DLVA_M3_S03_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M3_S03_tp.pdf · 442 Ko</span></li>
+<li><a href='docs/DLVA_M3_S03_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M3_S03_synthese.pdf · 224 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2025.csv' download>Données</a> <span>ipc_alger_2002_2025.csv · 21 Ko</span></li>
+<li><a href='docs/tp_m3s03.R' download>Programme R</a> <span>tp_m3s03.R · 18 Ko</span></li>
+<li><a href='docs/tp_m3s03.py' download>Programme Python</a> <span>tp_m3s03.py · 15 Ko</span></li>
+<li><a href='docs/DLVA_M3_S03_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M3_S03_documents.zip · 1,3 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Séance 3.3 du module 3, le projet. À la
+séance 3.2, nous avons construit une référence honnête pour l’inflation
+d’Alger :</li>
+<li><strong>00:17</strong> l’AR saisonnier avec la part de Ramadan.</li>
+<li><strong>00:22</strong> Son erreur au test, à un mois, vaut 0,827.
+C’est la barre à franchir.</li>
+<li><strong>00:28</strong> Aujourd’hui, trois réseaux reçoivent la même
+information que la référence :</li>
+<li><strong>00:35</strong> le mois et la part de Ramadan. Font-ils
+mieux, sur les données réelles de l’ONS ?</li>
+<li><strong>00:44</strong> À la fin de cette séance, vous saurez : un,
+donner le calendrier à un réseau, à chaque pas.</li>
+<li><strong>00:53</strong> Deux : compter les paramètres, face au nombre
+d’exemples.</li>
+<li><strong>00:59</strong> Trois : entraîner trois réseaux sur cinq
+graines, et choisir sur la validation.</li>
+<li><strong>01:07</strong> Quatre : mesurer ce qu’apportent plus de
+données.</li>
+<li><strong>01:12</strong> Cinq : voir que la façon de coder une
+information compte autant que l’information elle-même.</li>
+<li><strong>01:21</strong> Que voit un réseau récurrent ? À chaque pas
+d’une fenêtre de douze mois, il voit la valeur du mois, et le calendrier
+du mois suivant.</li>
+<li><strong>01:33</strong> Au dernier pas, c’est donc le calendrier du
+mois à prévoir.</li>
+<li><strong>01:39</strong> Quatre nombres par pas : la valeur
+centrée-réduite, avec la moyenne 0,352 et l’écart-type 0,848 de la
+période d’estimation ;</li>
+<li><strong>01:50</strong> le sinus et le cosinus du mois suivant ; et
+sa part de Ramadan.</li>
+<li><strong>01:57</strong> Pourquoi un sinus et un cosinus ? Ils placent
+les mois sur un cercle.</li>
+<li><strong>02:03</strong> Décembre devient voisin de janvier, ce qu’un
+numéro de un à douze ne dit pas.</li>
+<li><strong>02:10</strong> Exemple :</li>
+<li><strong>02:11</strong> pour prévoir janvier 2018, le dernier pas
+porte la valeur de décembre 2017, moins 0,110,</li>
+<li><strong>02:19</strong> puis le sinus et le cosinus de janvier, zéro
+et un, et une part de Ramadan nulle.</li>
+<li><strong>02:27</strong> Le MLP, qui n’a pas de mémoire, reçoit seize
+nombres d’un coup :</li>
+<li><strong>02:32</strong> douze valeurs passées, le mois, et les parts
+de Ramadan du mois et du mois précédent.</li>
+<li><strong>02:42</strong> Avant les vrais réseaux, faisons le calcul à
+la main, avec un tout petit réseau :</li>
+<li><strong>02:49</strong> deux entrées, deux neurones. Les poids sont
+inventés ; les deux entrées sont réelles.</li>
+<li><strong>02:57</strong> Les entrées : l’inflation de février 2024,
+centrée et réduite, moins 1,099 ; et la part de Ramadan de mars,
+0,677.</li>
+<li><strong>03:08</strong> On multiplie par la matrice des poids, on
+ajoute les biais : 0,228 et 0,781.</li>
+<li><strong>03:15</strong> On applique la tangente hyperbolique : 0,224
+et 0,653. Puis la couche de sortie donne 0,759.</li>
+<li><strong>03:24</strong> Enfin, on revient en pour cent : 0,995. Le
+vrai MLP fait exactement cela, avec 289 nombres, appris par Adam.</li>
+<li><strong>03:35</strong> Comptons les paramètres de chaque
+modèle.</li>
+<li><strong>03:39</strong> Le MLP : seize entrées vers seize neurones,
+leurs biais, puis la sortie. 289 paramètres.</li>
+<li><strong>03:48</strong> Le LSTM à huit cellules : quatre blocs de
+poids, deux vecteurs de biais, puis la sortie. 457.</li>
+<li><strong>03:57</strong> Le Transformer de la séance 2.6, avec quatre
+entrées au lieu d’une : 585.</li>
+<li><strong>04:04</strong> Et la référence : douze effets de mois, deux
+retards, deux variables Ramadan. Seize.</li>
+<li><strong>04:12</strong> En face : 191 mois d’estimation, moins les
+douze de la fenêtre. Il reste 179 exemples, dont vingt-neuf mois touchés
+par le Ramadan.</li>
+<li><strong>04:24</strong> C’est trois fois plus que dans la première
+version du projet. Les réseaux, la fenêtre, les graines :</li>
+<li><strong>04:33</strong> tout le reste est identique. On verra donc ce
+qu’apportent les données.</li>
+<li><strong>04:41</strong> Le protocole est celui du module 2.</li>
+<li><strong>04:45</strong> Un : on minimise l’erreur quadratique
+moyenne, sur les 179 fenêtres d’estimation.</li>
+<li><strong>04:53</strong> Deux : avec Adam, pendant trois cents
+pas.</li>
+<li><strong>04:57</strong> Trois : tous les dix pas, on mesure l’erreur
+sur 2018 à 2020, et on garde le meilleur réseau. C’est l’arrêt
+précoce.</li>
+<li><strong>05:08</strong> Quatre : cinq graines par réseau. La graine
+se choisit sur la validation, jamais sur le test.</li>
+<li><strong>05:17</strong> Cinq : au test, les poids sont fixés, et le
+calendrier est connu d’avance, comme pour la référence.</li>
+<li><strong>05:27</strong> Entraînons le MLP, graine 3301, et suivons
+ses deux erreurs.</li>
+<li><strong>05:33</strong> L’erreur d’estimation descend sans cesse :
+0,790 au pas dix, 0,280 au pas cent, 0,005 au pas trois cents.</li>
+<li><strong>05:42</strong> À ce moment, le réseau récite presque
+exactement les 179 mois.</li>
+<li><strong>05:49</strong> L’erreur de validation, elle, est minimale
+dès le pas dix, à 0,773. Puis elle double presque :</li>
+<li><strong>05:57</strong> 1,49 au pas trois cents. L’arrêt précoce
+garde le réseau du pas dix.</li>
+<li><strong>06:03</strong> Un repère : l’erreur d’estimation de la
+référence vaut 0,720. Le MLP passe dessous entre les pas quarante et
+cinquante.</li>
+<li><strong>06:14</strong> À ce moment, sa validation se dégrade déjà :
+il apprend surtout le bruit.</li>
+<li><strong>06:22</strong> Même entraînement pour le LSTM et le
+Transformer, avec la même graine. Regardons leur erreur de
+validation.</li>
+<li><strong>06:32</strong> Le LSTM est à son minimum au pas vingt :
+0,820. Ensuite, il se dégrade fortement, jusqu’à 1,79.</li>
+<li><strong>06:41</strong> Le Transformer aussi s’arrête au pas vingt :
+0,806. Il monte ensuite, mais moins.</li>
+<li><strong>06:49</strong> La référence fait 0,736 en validation. Avec
+cette graine, aucun des deux ne l’approche. Mais une graine ne suffit
+pas pour juger un réseau.</li>
+<li><strong>07:03</strong> Chaque réseau est entraîné avec cinq graines.
+Dans chaque case, l’erreur de validation.</li>
+<li><strong>07:10</strong> En dessous, l’erreur de test, qu’on ne
+regarde pas pour choisir.</li>
+<li><strong>07:17</strong> Le MLP : la validation choisit la graine
+3302, à 0,764.</li>
+<li><strong>07:22</strong> Le LSTM : la graine 3302, à 0,809.</li>
+<li><strong>07:26</strong> Le Transformer : la graine 3303, à 0,741.
+C’est la meilleure validation des quinze réseaux.</li>
+<li><strong>07:35</strong> Maintenant, regardons le test. Ce
+Transformer, premier en validation, est aussi le premier au test :
+0,887.</li>
+<li><strong>07:44</strong> Dans la première version, avec douze mois de
+validation, le premier avait fini dernier. Trente-six mois jugent mieux
+que douze.</li>
+<li><strong>07:56</strong> Mais aucun des quinze réseaux ne passe sous
+la référence. Ni en validation, 0,736. Ni au test, 0,827.</li>
+<li><strong>08:07</strong> Voici le test complet, à un, trois et douze
+mois, avec les réseaux choisis sur la validation.</li>
+<li><strong>08:16</strong> Trois repères d’abord. Une simple constante :
+0,998 à un mois. Le naïf saisonnier : 0,983. La référence : 0,827.</li>
+<li><strong>08:26</strong> Le MLP : 0,921 à un mois, 0,905 à trois mois,
+0,877 à douze mois.</li>
+<li><strong>08:33</strong> Le LSTM : 1,041 à un mois. Il fait pire que
+la constante.</li>
+<li><strong>08:38</strong> Le Transformer : 0,887. C’est le plus proche
+de la référence.</li>
+<li><strong>08:44</strong> La référence est devant, aux trois horizons.
+Pourquoi ? Allons voir les prévisions elles-mêmes.</li>
+<li><strong>08:54</strong> Les soixante mois du test, avec les
+prévisions à un mois.</li>
+<li><strong>09:00</strong> En blanc, l’inflation réelle.</li>
+<li><strong>09:04</strong> En bleu, le LSTM. Ses prévisions bougent peu,
+et pas au bon moment.</li>
+<li><strong>09:11</strong> Le MLP suit une partie de la saison et des
+hausses du Ramadan.</li>
+<li><strong>09:17</strong> Le Transformer aussi. Mais, comme tous les
+modèles, il manque la chute de mai 2025 : moins 2,86.</li>
+<li><strong>09:26</strong> Une constante fait 0,998. Le LSTM, 1,041 : il
+fait pire que rien.</li>
+<li><strong>09:32</strong> Sans la constante, ce nombre n’alerterait
+personne. Le réflexe à garder : toujours comparer aussi à une
+constante.</li>
+<li><strong>09:43</strong> Les réseaux ont-ils appris l’effet du Ramadan
+? Séparons les neuf mois de Ramadan du test et les cinquante et un
+autres.</li>
+<li><strong>09:55</strong> Sur les mois de Ramadan : 1,303 sans la
+variable, 1,042 pour la référence. Surprise :</li>
+<li><strong>10:02</strong> le MLP fait aussi bien, 1,038, et le
+Transformer un peu mieux, 0,992. Ils ont appris le Ramadan. Le LSTM,
+non.</li>
+<li><strong>10:12</strong> Sur les mois ordinaires, tout s’inverse :
+0,783 pour la référence, 0,899 pour le MLP, 0,867 pour le
+Transformer.</li>
+<li><strong>10:23</strong> Les réseaux ne perdent donc pas à cause du
+Ramadan. Ils perdent sur la saison ordinaire.</li>
+<li><strong>10:31</strong> Gardons cette piste. Neuf mois, c’est peu :
+c’est un indice, pas une preuve.</li>
+<li><strong>10:39</strong> Plus de données aident-elles vraiment ?
+Faisons l’expérience. Mêmes réseaux, mêmes graines, même test.</li>
+<li><strong>10:48</strong> Une seule chose change : le nombre de
+fenêtres d’apprentissage.</li>
+<li><strong>10:54</strong> En gris, les soixante dernières fenêtres, de
+2013 à 2017. Un point par graine, un trait pour la moyenne : c’est
+l’erreur de test à un mois.</li>
+<li><strong>11:07</strong> En couleur, les 179 fenêtres. Le MLP passe de
+0,990 à 0,915. Le LSTM, de 1,025 à 1,004. Le Transformer, de 1,125 à
+0,954.</li>
+<li><strong>11:18</strong> Pour le MLP et le Transformer, la pire graine
+avec 179 fenêtres bat la meilleure avec soixante.</li>
+<li><strong>11:27</strong> Les données aident les trois réseaux. Elles
+ne suffisent pas à rattraper la référence.</li>
+<li><strong>11:36</strong> Pourquoi les réseaux perdent-ils sur les mois
+ordinaires ? Une piste.</li>
+<li><strong>11:42</strong> La référence reçoit le mois dans douze cases.
+Les réseaux le reçoivent comme un point sur un cercle.</li>
+<li><strong>11:52</strong> Sur le cercle, mars est un couple de nombres,
+proche de celui d’avril. Avec les cases, mars est un un dans la
+troisième case.</li>
+<li><strong>12:02</strong> Chaque mois devient indépendant. Le MLP a
+alors vingt-six entrées, et 449 paramètres.</li>
+<li><strong>12:11</strong> Or, à Alger, les mois voisins ne se
+ressemblent pas. Mars : 1,10 en moyenne.</li>
+<li><strong>12:18</strong> Avril : 0,31. Un cercle passe mal d’une
+valeur à l’autre. Des cases, si.</li>
+<li><strong>12:25</strong> Validation, et test entre parenthèses. Pour
+les cinq graines, les cases font mieux que le cercle, en validation
+comme au test.</li>
+<li><strong>12:39</strong> La graine 3302, avec ses douze cases, fait
+0,732 en validation. C’est, de très peu, sous la référence : 0,736.</li>
+<li><strong>12:50</strong> Au test, elle fait 0,872, 0,871 et 0,844.
+Toujours derrière la référence, mais plus près.</li>
+<li><strong>12:58</strong> L’écart n’est plus significatif, à aucun
+horizon.</li>
+<li><strong>13:03</strong> Et une précision honnête. Cette idée est
+venue après avoir vu le test. C’est une piste à confirmer sur l’année
+2026, pas une preuve.</li>
+<li><strong>13:16</strong> Point de niveau doctorat : ces écarts
+sont-ils significatifs ?</li>
+<li><strong>13:22</strong> On applique le test de Diebold et Mariano
+corrigé, chaque réseau contre la référence.</li>
+<li><strong>13:30</strong> Le MLP : 0,011 à un mois, puis 0,097 et
+0,328. À un mois, la référence est nettement devant.</li>
+<li><strong>13:39</strong> Le LSTM : 0,001, 0,016, 0,020. Le Transformer
+: 0,178 et 0,295 à un et trois mois :</li>
+<li><strong>13:46</strong> on ne peut pas le départager de la référence.
+À douze mois, 0,009. Et la moyenne des trois est derrière aussi.</li>
+<li><strong>13:56</strong> Huit tests sur douze passent sous cinq pour
+cent. Par hasard, on en attendrait 0,6.</li>
+<li><strong>14:04</strong> Dans l’ensemble, le retard des réseaux n’est
+donc pas un accident.</li>
+<li><strong>14:10</strong> Mais pris un par un, avec un seuil corrigé
+pour douze tests, un seul écart reste :</li>
+<li><strong>14:17</strong> le LSTM à un mois. Et rappelons-le : à douze
+mois, ces valeurs p sont fragiles.</li>
+<li><strong>14:26</strong> Faisons le bilan de la séance.</li>
+<li><strong>14:30</strong> Un : aucun des quinze réseaux ne bat la
+référence.</li>
+<li><strong>14:35</strong> Deux : le MLP et le Transformer ont appris le
+Ramadan. Ils perdent sur les mois ordinaires.</li>
+<li><strong>14:44</strong> Trois : trois fois plus de données améliorent
+les trois réseaux.</li>
+<li><strong>14:50</strong> Quatre : le codage compte. Pour le mois,
+douze cases valent mieux qu’un cercle.</li>
+<li><strong>14:58</strong> Cinq : toujours comparer aussi à une
+constante. Ici, le LSTM fait pire que rien.</li>
+<li><strong>15:05</strong> Tout cela ne prouve pas que les réseaux sont
+inutiles : la série reste courte.</li>
+<li><strong>15:14</strong> À vous. a : combien de paramètres pour un
+LSTM à seize cellules, quatre entrées et une sortie linéaire ? b :</li>
+<li><strong>15:23</strong> si sigma vaut 0,8, quel est l’écart-type de
+la RMSE sur cinquante mois ? c :</li>
+<li><strong>15:30</strong> deux réseaux font 0,80 et 0,85 en validation,
+0,90 et 0,82 au test. Lequel annoncer ?</li>
+<li><strong>15:38</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>15:43</strong> a : 1425. b : 0,8 sur racine de cent, soit
+0,08. c : le premier, choisi sur la validation.</li>
+<li><strong>15:51</strong> On annonce son erreur de test, 0,90, même si
+l’autre fait mieux.</li>
+<li><strong>15:59</strong> À la séance 3.4, nous évaluerons ces modèles
+plus finement : réestimation, sous-périodes, robustesse.</li>
+<li><strong>16:08</strong> Les références sont dans le chapitre de
+cours.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

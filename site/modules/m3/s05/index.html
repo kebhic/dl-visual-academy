@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 3.5 — Comprendre les erreurs · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 3 · Projet : prévoir l&#x27;inflation d&#x27;Alger</a> › Séance 3.5</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 3 · Séance 3.5 sur 7 · 22 min 37 s</p>
+<h1>Comprendre les erreurs</h1>
+<p class='avertissement' role='note'><strong>Données réelles (ONS, Banque d&#x27;Algérie) et laboratoire simulé.</strong> Séance refaite sur la série longue. La série A est l&#x27;indice des prix à la consommation de la ville d&#x27;Alger (ONS, base 2001 = 100), janvier 2002 à décembre 2025, d&#x27;après les classeurs de la Banque d&#x27;Algérie. La série B et les laboratoires sont simulés et étiquetés comme tels : ils servent à mesurer ce que les tests et le modèle hybride peuvent voir. Sur la série réelle, aucune forme n&#x27;est détectée ; ce qui reste dans les erreurs du test est un niveau. La coupure de fin 2023 a été choisie après avoir vu les erreurs : la séance le dit. Les années 2022-2025 avaient déjà été vues dans la première version du projet.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m3-s05/affiche.jpg" data-hls="../../../media/m3-s05/index.m3u8" aria-label="Comprendre les erreurs">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m3-s05/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M3_S05_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M3_S05_cours.pdf · 285 Ko</span></li>
+<li><a href='docs/DLVA_M3_S05_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M3_S05_exercices.pdf · 223 Ko</span></li>
+<li><a href='docs/DLVA_M3_S05_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M3_S05_tp.pdf · 435 Ko</span></li>
+<li><a href='docs/DLVA_M3_S05_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M3_S05_synthese.pdf · 188 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2025.csv' download>Données</a> <span>ipc_alger_2002_2025.csv · 21 Ko</span></li>
+<li><a href='docs/tp_m3s05.R' download>Programme R</a> <span>tp_m3s05.R · 16 Ko</span></li>
+<li><a href='docs/tp_m3s05.py' download>Programme Python</a> <span>tp_m3s05.py · 16 Ko</span></li>
+<li><a href='docs/DLVA_M3_S05_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M3_S05_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Séance 3.5 du module 3, le projet.</li>
+<li><strong>00:10</strong> Notre référence, mise à jour chaque janvier,
+prévoit l’inflation d’Alger à un mois avec une erreur de 0,787. Aucun
+réseau ne fait mieux.</li>
+<li><strong>00:22</strong> Reste-t-il quelque chose à apprendre dans ses
+erreurs ?</li>
+<li><strong>00:28</strong> Et si nous ne trouvons rien, est-ce parce
+qu’il n’y a rien, ou parce que nos outils ne voient pas assez loin
+?</li>
+<li><strong>00:40</strong> À la fin de cette séance, vous saurez : un,
+lire les erreurs d’un modèle, et savoir ce qu’elles cachent.</li>
+<li><strong>00:50</strong> Deux : appliquer trois tests, et dire ce que
+chacun cherche.</li>
+<li><strong>00:56</strong> Trois : mesurer la puissance d’un test avant
+de conclure qu’il n’y a rien.</li>
+<li><strong>01:03</strong> Quatre : construire un modèle hybride, la
+référence plus un petit réseau, et ouvrir sa boîte.</li>
+<li><strong>01:12</strong> Cinq : distinguer détecter et prévoir.</li>
+<li><strong>01:17</strong> L’erreur du mois t, c’est l’inflation
+réalisée moins la prévision faite un mois plus tôt.</li>
+<li><strong>01:25</strong> Voici les soixante erreurs du test, de
+janvier 2021 à décembre 2025.</li>
+<li><strong>01:32</strong> Un mois domine tous les autres : mai
+2025.</li>
+<li><strong>01:35</strong> L’indice a baissé de 2,86 %, la plus forte
+baisse depuis 2002, et la référence prévoyait moins 0,14.</li>
+<li><strong>01:44</strong> Viennent ensuite novembre et septembre 2025,
+avril 2023, septembre 2021 et avril 2022.</li>
+<li><strong>01:52</strong> Ces six mois font à eux seuls 46 % de la
+somme des carrés, et mai 2025, vingt pour cent.</li>
+<li><strong>02:00</strong> Sans lui, l’erreur serait de 0,710. Mais on
+ne l’enlève pas :</li>
+<li><strong>02:05</strong> un modèle se juge aussi sur les mauvais mois.
+L’indice seul ne dit pas pourquoi ils ont surpris.</li>
+<li><strong>02:14</strong> Nous pouvons seulement demander si les
+erreurs suivent une règle que le modèle a oubliée.</li>
+<li><strong>02:23</strong> Quelle trace laisse une règle oubliée ?
+Faisons le calcul à la main, sur cinq points inventés.</li>
+<li><strong>02:32</strong> La vraie relation est un seuil : zéro jusqu’à
+un, puis une pente de 0,8. Les valeurs de y sont donc zéro, zéro, zéro,
+0,4 et 0,8.</li>
+<li><strong>02:44</strong> Mais nous ajustons une droite. Les équations
+normales : cinq a plus cinq b égale 1,2 ; cinq a plus sept et demi b
+égale 2,2.</li>
+<li><strong>02:56</strong> On soustrait : b égale 0,4, puis a égale
+moins 0,16.</li>
+<li><strong>03:01</strong> Les erreurs : 0,16, moins 0,04, moins 0,24,
+moins 0,04, 0,16.</li>
+<li><strong>03:07</strong> Leur somme est nulle, et leur produit avec x
+aussi. Ce n’est pas une qualité du modèle : c’est la définition des
+moindres carrés.</li>
+<li><strong>03:19</strong> Pourtant les erreurs ont une forme :
+positives aux deux bouts, négatives au milieu. Un U. C’est la trace du
+seuil.</li>
+<li><strong>03:29</strong> De même, dans notre référence, qui contient
+douze indicatrices de mois,</li>
+<li><strong>03:36</strong> les douze moyennes mensuelles des résidus
+sont nulles par construction.</li>
+<li><strong>03:42</strong> Il faut chercher une forme, pas une
+moyenne.</li>
+<li><strong>03:48</strong> Comment tester cette forme ? On ajoute au
+modèle une parabole, et l’on regarde si la somme des carrés baisse
+assez.</li>
+<li><strong>03:58</strong> La statistique F compare la baisse de la
+somme des carrés, par terme ajouté, à ce qui reste, par degré de
+liberté.</li>
+<li><strong>04:09</strong> Voici nos cinq erreurs, en rouge. La parabole
+z vaut 2, moins 1, moins 2, moins 1, 2. Elle est orthogonale à la
+constante et à x.</li>
+<li><strong>04:21</strong> Ajustée aux erreurs, elle passe presque par
+tous les points.</li>
+<li><strong>04:27</strong> Sans la parabole, la somme des carrés vaut
+0,112.</li>
+<li><strong>04:32</strong> Le produit de z et des erreurs vaut 1,2 ; la
+somme des carrés de z, quatorze. La baisse est donc de 1,2 au carré sur
+quatorze, soit 0,1029.</li>
+<li><strong>04:45</strong> Il reste 0,0091.</li>
+<li><strong>04:49</strong> Un terme ajouté ; cinq points moins trois
+coefficients, deux degrés de liberté.</li>
+<li><strong>04:56</strong> F égale 22,5, au-dessus de la valeur critique
+à 5 %, 18,51. Le test voit la courbure.</li>
+<li><strong>05:05</strong> Appliquons trois tests classiques à
+l’inflation réelle d’Alger, sur les résidus de la référence, de 2002 à
+2020. Chacun cherche autre chose.</li>
+<li><strong>05:18</strong> Ljung et Box cherche si une erreur annonce la
+suivante. RESET ajoute le carré et le cube de la prévision.</li>
+<li><strong>05:28</strong> Le test de Teräsvirta, Lin et Granger vise
+les variables que l’on soupçonne :</li>
+<li><strong>05:34</strong> ici, l’inflation du mois précédent et la part
+de Ramadan. Sept termes d’ordre deux et trois, et le même F qu’à la
+main.</li>
+<li><strong>05:47</strong> Ljung et Box : Q égale 5,07, probabilité
+critique 0,955.</li>
+<li><strong>05:52</strong> RESET : F égale 0,60, probabilité critique
+0,550.</li>
+<li><strong>05:57</strong> Teräsvirta : F égale 0,44, probabilité
+critique 0,877.</li>
+<li><strong>06:03</strong> Le graphique le confirme : les douze
+autocorrélations des résidus restent dans la bande.</li>
+<li><strong>06:11</strong> Aucun test ne rejette, et de loin. Faut-il en
+conclure qu’il n’y a rien à apprendre ?</li>
+<li><strong>06:19</strong> Pas si vite. Il faut d’abord savoir ce que
+ces tests sont capables de voir.</li>
+<li><strong>06:27</strong> Pour le savoir, construisons un laboratoire :
+une série simulée où nous savons qu’il y a quelque chose à
+apprendre.</li>
+<li><strong>06:38</strong> La série B a le même calendrier, les mêmes
+retards, les mêmes effets de mois et de Ramadan que la série réelle, et
+un bruit de même taille.</li>
+<li><strong>06:50</strong> On lui ajoute un seuil : au-dessus de 0,7 %
+par mois, l’inflation devient plus persistante.</li>
+<li><strong>06:59</strong> Appliquons les mêmes trois tests. Ljung et
+Box : 0,444. RESET : 0,850. Tous deux laissent passer le seuil.</li>
+<li><strong>07:08</strong> Teräsvirta : 0,002. Lui le voit, parce qu’il
+vise la bonne variable. Chaque test ne voit que ce qu’il cherche.</li>
+<li><strong>07:19</strong> Combien de fois le test voit-il un seuil qui
+existe ? C’est sa puissance. On la mesure ainsi :</li>
+<li><strong>07:28</strong> on simule cinq cents séries, on applique le
+test à chacune, et l’on compte les rejets.</li>
+<li><strong>07:36</strong> D’abord un contrôle.</li>
+<li><strong>07:38</strong> Sans seuil, avec quatre-vingt-quatre mois,
+comme dans la première version du projet, le test rejette dans 5,8 % des
+cas :</li>
+<li><strong>07:48</strong> à peu près l’erreur permise.</li>
+<li><strong>07:52</strong> Avec un seuil de pente 0,4 : 9,6 %. Avec la
+pente 0,8, celle de la série B :</li>
+<li><strong>07:58</strong> 28,4 %. Le test manquait un seuil fort plus
+de deux fois sur trois.</li>
+<li><strong>08:05</strong> Avec deux cent vingt-huit mois, nos dix-neuf
+ans de données : 5,4 %, puis 19 %, puis 79 %. Le seuil fort est vu
+quatre fois sur cinq.</li>
+<li><strong>08:17</strong> Revenons à Alger. Le silence du test a gagné
+du sens : un seuil fort, il l’aurait probablement vu.</li>
+<li><strong>08:26</strong> Mais un seuil faible reste possible. Rien de
+détecté ne veut toujours pas dire rien à apprendre.</li>
+<li><strong>08:36</strong> Point de niveau doctorat : d’où vient ce test
+? D’un réseau de neurones.</li>
+<li><strong>08:43</strong> Supposons que la relation contienne un
+neurone caché :</li>
+<li><strong>08:48</strong> une partie linéaire, plus thêta fois psi de
+gamma zéro plus gamma un fois pi t moins un. Psi est la fonction
+logistique, centrée.</li>
+<li><strong>09:00</strong> La relation est linéaire si gamma un est nul.
+Mais alors thêta n’a plus aucun effet :</li>
+<li><strong>09:07</strong> il n’est pas identifié, et les tests usuels
+ne s’appliquent pas.</li>
+<li><strong>09:14</strong> L’astuce : développer psi autour de zéro. Psi
+de z vaut z sur quatre, moins z au cube sur quarante-huit, plus des
+termes plus petits.</li>
+<li><strong>09:26</strong> Développons z au cube.</li>
+<li><strong>09:28</strong> Il apparaît un terme en pi t moins un au
+carré, de coefficient proportionnel à gamma</li>
+<li><strong>09:35</strong> zéro fois gamma un au carré, et un terme au
+cube, proportionnel à gamma un au cube.</li>
+<li><strong>09:43</strong> Ces termes sont nuls quand gamma un est nul.
+Tester leurs coefficients, c’est tester la linéarité, sans estimer le
+réseau.</li>
+<li><strong>09:54</strong> Avec deux variables, on obtient les sept
+termes du test.</li>
+<li><strong>10:00</strong> C’est le test de Teräsvirta, Lin et Granger,
+de 1993, dans la lignée du test de réseau de neurones de Lee, White et
+Granger.</li>
+<li><strong>10:10</strong> Il est inspiré d’un réseau, mais il n’en
+estime aucun.</li>
+<li><strong>10:17</strong> Le test ne voit rien ; essayons quand même,
+directement, de corriger la référence. Faut-il la remplacer par un
+réseau ?</li>
+<li><strong>10:27</strong> Non : on la garde, et on lui ajoute une
+correction. C’est le modèle hybride, proposé par Zhang en 2003.</li>
+<li><strong>10:37</strong> Entrées du réseau : l’inflation des deux mois
+précédents, centrée et réduite, et la part de Ramadan du mois et du mois
+précédent.</li>
+<li><strong>10:49</strong> Un petit perceptron : quatre entrées, huit
+neurones tanh, une sortie. Quarante-neuf paramètres.</li>
+<li><strong>10:58</strong> Il est entraîné sur les résidus de la
+référence, réduits. Sa sortie, multipliée par l’écart-type de
+l’estimation, est la correction.</li>
+<li><strong>11:10</strong> On l’ajoute à la prévision de la référence,
+qui ne change pas.</li>
+<li><strong>11:17</strong> En formule : pi chapeau égale la prévision de
+la référence, plus s chapeau fois g de x t, où g est ajusté sur les
+résidus réduits.</li>
+<li><strong>11:29</strong> L’intérêt : la partie linéaire, saison et
+Ramadan compris, reste à la référence.</li>
+<li><strong>11:36</strong> Le réseau ne cherche que ce qu’elle a laissé.
+Il n’a pas à tout réapprendre.</li>
+<li><strong>11:44</strong> Entraînons ce modèle, à armes égales avec la
+référence.</li>
+<li><strong>11:49</strong> Chaque janvier, le réseau apprend les résidus
+des années connues, sauf les trois dernières, qui servent de
+validation.</li>
+<li><strong>12:00</strong> Cinq graines, trente points d’arrêt : cent
+cinquante essais. On garde le meilleur sur la validation.</li>
+<li><strong>12:10</strong> Sur l’inflation d’Alger, en validation :
+0,715 contre 0,736 en janvier 2021.</li>
+<li><strong>12:17</strong> 0,608 contre 0,619 en 2022.</li>
+<li><strong>12:21</strong> 0,644 contre 0,669 en 2023.</li>
+<li><strong>12:25</strong> 0,700 contre 0,733 en 2024.</li>
+<li><strong>12:28</strong> 0,698 contre 0,724 en 2025. L’hybride gagne
+cinq fois sur cinq.</li>
+<li><strong>12:34</strong> Mais c’est le meilleur de cent cinquante
+essais : il y a de la chance là-dedans.</li>
+<li><strong>12:42</strong> Au test, qui n’a rien choisi : 0,777 pour
+l’hybride, 0,787 pour la référence.</li>
+<li><strong>12:49</strong> Un gain de 1,2 %, avec une probabilité
+critique de 0,487. C’est un jeu égal.</li>
+<li><strong>12:56</strong> Et sur la série B, où il y a un seuil, et où
+le test l’a vu : 0,901 contre 0,914. Un gain de 1,4 % seulement, non
+significatif.</li>
+<li><strong>13:08</strong> Et pour Alger, ce petit gain dépend de la
+graine : si on l’impose, une seule sur cinq bat la référence.</li>
+<li><strong>13:18</strong> Et sur la série B, ce gain si faible, est-ce
+le hasard d’une série ? Nous avons un laboratoire : recommençons.</li>
+<li><strong>13:29</strong> On simule quarante nouvelles séries, et l’on
+refait tout pour chacune : référence, cinq graines, cinq années de
+test.</li>
+<li><strong>13:39</strong> Un point représente une série : le rapport
+des deux erreurs. À gauche de un, l’hybride gagne.</li>
+<li><strong>13:48</strong> Cent quarante-quatre mois, avec un seuil :
+l’hybride gagne dix-sept fois sur quarante.</li>
+<li><strong>13:56</strong> Trop peu de données : il perd plus souvent
+qu’il ne gagne.</li>
+<li><strong>14:02</strong> Deux cent quatre-vingt-huit mois, sans seuil
+: il n’y a rien à apprendre. Quatre victoires sur quarante. La
+correction nuit.</li>
+<li><strong>14:13</strong> Deux cent quatre-vingt-huit mois, avec seuil
+: vingt-quatre victoires sur quarante. Mais la médiane n’est qu’à 0,994
+: un gain de 0,6 %.</li>
+<li><strong>14:26</strong> Avec ces 228 mois connus au départ, le test
+voit le seuil presque quatre fois sur cinq, et l’hybride n’en tire
+presque rien.</li>
+<li><strong>14:37</strong> Détecter n’est pas prévoir.</li>
+<li><strong>14:39</strong> Et l’inflation d’Alger, en rouge ? Un rapport
+de 0,988 :</li>
+<li><strong>14:44</strong> rare quand il n’y a rien à apprendre, courant
+avec un seuil. C’est un indice, pas une preuve.</li>
+<li><strong>14:54</strong> Pourquoi l’hybride n’en profite-t-il pas ?
+Donnons à la référence la vraie forme :</li>
+<li><strong>15:01</strong> un seul terme de plus, le seuil, estimé par
+moindres carrés, sur les mêmes séries.</li>
+<li><strong>15:09</strong> L’hybride gagne dix-sept et vingt-quatre fois
+sur quarante.</li>
+<li><strong>15:15</strong> Avec la vraie forme donnée : trente-deux et
+trente-sept fois.</li>
+<li><strong>15:21</strong> Mais le gain médian n’est que de 2,8 et 4,5
+%. Même en connaissant la réponse, il y a peu à gagner.</li>
+<li><strong>15:30</strong> Un réseau de quarante-neuf paramètres doit en
+plus découvrir la forme, au milieu du bruit.</li>
+<li><strong>15:38</strong> Cela coûte ici presque autant que ce que la
+forme rapporte.</li>
+<li><strong>15:45</strong> Que fait le réseau ? Première façon d’ouvrir
+la boîte : l’importance par permutation.</li>
+<li><strong>15:53</strong> On prend une entrée du réseau, par exemple pi
+t moins un sur les mois de test.</li>
+<li><strong>16:01</strong> On la mélange au hasard, en laissant les
+autres entrées en place. Le lien entre cette entrée et la cible est
+cassé.</li>
+<li><strong>16:12</strong> L’importance, c’est la hausse de l’erreur de
+test qui en résulte, en moyenne sur cinquante mélanges.</li>
+<li><strong>16:20</strong> Si l’erreur ne bouge pas, le réseau
+n’utilisait pas cette entrée.</li>
+<li><strong>16:28</strong> Série B : le réseau s’appuie surtout sur pi t
+moins deux et sur le Ramadan du mois précédent.</li>
+<li><strong>16:36</strong> Or la règle cachée, nous l’avons écrite :
+elle ne dépend que de pi t moins un. Le réseau se trompe de
+variable.</li>
+<li><strong>16:47</strong> Série réelle : quatre petites hausses, 0,013
+au plus. Le réseau corrige peu, et aucune entrée ne domine.</li>
+<li><strong>16:56</strong> Sur une série réelle, personne ne nous dirait
+que le réseau se trompe de variable.</li>
+<li><strong>17:04</strong> L’importance décrit ce que le modèle utilise.
+Elle ne dit pas que c’est vrai.</li>
+<li><strong>17:12</strong> Comment le réseau utilise-t-il pi t moins un
+? Deuxième outil : la dépendance partielle, proposée par Friedman en
+2001.</li>
+<li><strong>17:23</strong> Pour une valeur x, on remplace pi t moins un
+par x dans tous les mois connus,</li>
+<li><strong>17:30</strong> en gardant les autres entrées, et l’on fait
+la moyenne des corrections.</li>
+<li><strong>17:38</strong> Sur la série B, on reconnaît à peu près le U
+de notre calcul à la main : une descente, un creux de moins 0,292, puis
+une remontée.</li>
+<li><strong>17:49</strong> Et ce creux est à 0,7 : justement le seuil.
+Personne ne l’avait dit au réseau.</li>
+<li><strong>17:57</strong> Sur l’inflation d’Alger, une courbe de même
+allure, plus de deux fois moins ample. Tentant d’y voir un seuil.</li>
+<li><strong>18:06</strong> Mais c’est le seul des cinq réseaux entraîné
+aussi longtemps, et le test de Teräsvirta ne voit aucune courbure.</li>
+<li><strong>18:16</strong> On ne raconte donc pas d’histoire.</li>
+<li><strong>18:20</strong> Prudence : on fait varier une entrée en
+gardant les autres, ce qui crée des mois qui n’existent pas. C’est une
+lecture, pas une preuve.</li>
+<li><strong>18:33</strong> Qu’est-ce que nos tests n’ont pas cherché ?
+Regardons de nouveau les erreurs du test, année par année. Ont-elles la
+même moyenne ?</li>
+<li><strong>18:46</strong> Trois années trop bas : 0,405 ; 0,425 ;
+0,287. Puis deux années trop haut : moins 0,144 et moins 0,255.</li>
+<li><strong>18:55</strong> Le même F qu’à la main. D’un côté, une seule
+moyenne pour les soixante erreurs. De l’autre, deux :</li>
+<li><strong>19:04</strong> 0,372 sur les trente-six premiers mois, moins
+0,199 sur les vingt-quatre derniers.</li>
+<li><strong>19:12</strong> La baisse de la somme des carrés vaut 4,70 ;
+il reste 31,22. F égale 8,73, et p vaut 0,0045.</li>
+<li><strong>19:21</strong> Prudence : nous avons choisi la coupure après
+avoir vu les erreurs. Ce p est trop beau.</li>
+<li><strong>19:28</strong> Le test par année, qui ne choisit rien, donne
+0,084. L’indice est sérieux, pas définitif.</li>
+<li><strong>19:38</strong> Pourquoi le test de Teräsvirta n’a-t-il rien
+dit ?</li>
+<li><strong>19:42</strong> Au laboratoire, nous avons ajouté un
+changement de niveau de même taille à cinq cents séries.</li>
+<li><strong>19:50</strong> Le test rejette dans 5 % des cas : exactement
+l’erreur permise. Il ne le voit pas, parce qu’il cherche une
+courbe.</li>
+<li><strong>20:01</strong> L’hybride garde le même défaut que la
+référence.</li>
+<li><strong>20:05</strong> Aucune de nos variables ne mesure le niveau
+de l’inflation : un réseau ne peut pas l’inventer.</li>
+<li><strong>20:15</strong> Faisons le bilan de la séance.</li>
+<li><strong>20:19</strong> Un : des erreurs de moyenne nulle peuvent
+garder une forme.</li>
+<li><strong>20:25</strong> Deux : sur l’inflation d’Alger, aucune forme
+détectée ; avec 228 mois, un seuil fort est devenu peu plausible.</li>
+<li><strong>20:35</strong> Trois : l’hybride fait jeu égal avec la
+référence. À performance égale, nous gardons le modèle le plus
+simple.</li>
+<li><strong>20:46</strong> Quatre : détecter n’est pas prévoir. Au
+laboratoire, le seuil est vu, et le gain médian n’est que de 0,6 %.</li>
+<li><strong>20:56</strong> Cinq : ce qui reste est un niveau, et aucun
+des trois tests ne le cherchait.</li>
+<li><strong>21:05</strong> À vous. a : un modèle avec douze indicatrices
+de mois, estimé sur trois ans ;</li>
+<li><strong>21:11</strong> les résidus de mars valent 0,10 et 0,04 les
+deux premières années : que vaut le troisième ? b :</li>
+<li><strong>21:20</strong> la somme des carrés passe de dix à huit avec
+deux termes de plus, il reste quarante degrés de liberté : que vaut F
+?</li>
+<li><strong>21:30</strong> c : la référence prévoit 0,50, le réseau sort
+moins 0,2, et s chapeau vaut 0,8 : quelle est la prévision hybride
+?</li>
+<li><strong>21:41</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>21:45</strong> a : les trois résidus de mars ont une somme
+nulle : moins 0,14. b :</li>
+<li><strong>21:51</strong> un, divisé par 0,2, égale cinq, au-dessus de
+3,23 : on rejette la linéarité. c : 0,50 moins 0,16, soit 0,34.</li>
+<li><strong>22:03</strong> La référence du projet reste l’AR saisonnier
+avec Ramadan : 0,787 à un mois.</li>
+<li><strong>22:10</strong> Trois pistes attendent des mois jamais vus :
+les douze cases, la correction de niveau, et l’hybride.</li>
+<li><strong>22:20</strong> À la séance 3.6, nous prévoirons 2026, nous
+rédigerons la note de prévision, et nous présenterons le projet.</li>
+<li><strong>22:30</strong> Les références sont dans le chapitre de
+cours.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

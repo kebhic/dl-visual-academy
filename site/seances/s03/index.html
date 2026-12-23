@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 3 — Activations et fonctions de perte · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#cours">Module 1 · Cours MLP</a> › Séance 3</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 1 · Séance 3 sur 8 · 27 min 33 s</p>
+<h1>Activations et fonctions de perte</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/s03/affiche.jpg" data-hls="../../media/s03/index.m3u8" aria-label="Activations et fonctions de perte">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/s03/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/seance03_cours.pdf' download>Chapitre de cours</a> <span>seance03_cours.pdf · 396 Ko</span></li>
+<li><a href='docs/MLP_V2_S03_documents.zip' download>Archive des sources (zip)</a> <span>MLP_V2_S03_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<section class='bloc'><h2>Pour revoir une étape</h2><p class='chapo'>Les épisodes de la série dont cette séance reprend des scènes.</p><ul class='documents'>
+<li><a href='../../episodes/e08/index.html'>Épisode 08 · L&#x27;architecture du perceptron multicouche</a> <span>10 min 10 s</span></li>
+<li><a href='../../episodes/e09/index.html'>Épisode 09 · Fonctions d&#x27;activation : ReLU, Sigmoid, Tanh, Leaky ReLU et Softmax</a> <span>9 min 55 s</span></li>
+<li><a href='../../episodes/e13/index.html'>Épisode 13 · Fonctions de perte : MSE, MAE et entropie croisée (cross-entropy)</a> <span>10 min 13 s</span></li>
+<li><a href='../../episodes/e14/index.html'>Épisode 14 · Dérivées, gradients et règle de chaîne</a> <span>10 min 16 s</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Faisons le point. À la séance 2, nous avons
+appris à calculer la sortie d’un réseau :</li>
+<li><strong>00:14</strong> c’est la propagation avant, une ligne de
+calcul par couche.</li>
+<li><strong>00:20</strong> Sur notre réseau de référence, pour l’entrée
+1, 2, la prédiction vaut 1,55. C’était l’exercice de fin de séance.</li>
+<li><strong>00:31</strong> Il reste deux questions. La première : quelle
+fonction d’activation choisir, dans les couches cachées, et à la sortie
+?</li>
+<li><strong>00:42</strong> La seconde : cette sortie est-elle bonne ?
+Pour le dire, il faut la comparer à ce qui a été observé, et résumer
+l’écart par un nombre.</li>
+<li><strong>00:56</strong> À la fin de cette séance, vous saurez : un,
+tracer les activations usuelles, et calculer leurs dérivées.</li>
+<li><strong>01:06</strong> Deux : choisir la couche de sortie selon le
+problème posé.</li>
+<li><strong>01:12</strong> Trois : distinguer l’erreur, la perte et le
+coût, et calculer les pertes usuelles.</li>
+<li><strong>01:19</strong> Quatre : lire une dérivée et un gradient,
+pour savoir dans quel sens corriger un poids.</li>
+<li><strong>01:29</strong> La séance se déroule en cinq temps.</li>
+<li><strong>01:32</strong> D’abord les activations des couches cachées :
+la sigmoïde, la tangente hyperbolique, ReLU.</li>
+<li><strong>01:41</strong> Puis la couche de sortie, qui dépend du
+problème : régression, ou classification.</li>
+<li><strong>01:49</strong> Ensuite la mesure de l’erreur : les pertes de
+la régression, puis l’entropie croisée.</li>
+<li><strong>01:57</strong> Puis la convention retenue dans ce cours,
+appliquée à notre réseau de référence.</li>
+<li><strong>02:05</strong> Enfin deux outils pour la suite : la dérivée,
+et le gradient.</li>
+<li><strong>02:12</strong> Commençons par les couches cachées, et par la
+plus ancienne des activations : la sigmoïde, ou fonction
+logistique.</li>
+<li><strong>02:25</strong> Calculons cinq valeurs. En moins 4 : 0,018.
+En moins 2 : 0,119. En zéro : exactement un demi. Puis 0,881 et
+0,982.</li>
+<li><strong>02:35</strong> Relions les points : une courbe en S,
+toujours croissante, coincée entre deux droites horizontales, zéro et
+un.</li>
+<li><strong>02:46</strong> Son ensemble image est l’intervalle ouvert de
+0 à 1. C’est pourquoi on peut lire sa sortie comme une probabilité.</li>
+<li><strong>02:58</strong> Sa dérivée, maintenant. On dérive l’inverse
+de 1 plus e puissance moins z.</li>
+<li><strong>03:05</strong> On sépare la fraction en deux facteurs. Le
+premier est sigma. Le second vaut 1 moins sigma.</li>
+<li><strong>03:13</strong> D’où une formule remarquable : la dérivée de
+la sigmoïde est sigma, fois 1 moins sigma. Elle se calcule à partir de
+la sortie elle-même.</li>
+<li><strong>03:27</strong> En zéro : un demi fois un demi. La pente vaut
+un quart. C’est sa valeur maximale.</li>
+<li><strong>03:35</strong> En 4 : 0,982 fois 0,018. La pente tombe à
+0,018 : la courbe est presque plate.</li>
+<li><strong>03:42</strong> C’est la limite de la sigmoïde : dès que z
+s’éloigne de zéro, elle sature.</li>
+<li><strong>03:49</strong> Sa dérivée s’écrase, et l’apprentissage, qui
+repose sur cette dérivée, ralentit.</li>
+<li><strong>03:57</strong> On la réserve donc surtout à la couche de
+sortie d’une classification binaire.</li>
+<li><strong>04:05</strong> Deuxième fonction : la tangente hyperbolique,
+notée tanh.</li>
+<li><strong>04:16</strong> Cinq valeurs encore : moins 0,964 ; moins
+0,762 ; zéro ; 0,762 ; 0,964.</li>
+<li><strong>04:23</strong> La courbe a la même forme en S que la
+sigmoïde. Mais elle varie entre moins 1 et 1, et elle passe par
+l’origine.</li>
+<li><strong>04:34</strong> Ses sorties sont centrées sur zéro : autant
+de valeurs positives que négatives. C’est un avantage pour les couches
+qui suivent.</li>
+<li><strong>04:47</strong> Sa dérivée est tout aussi simple : 1 moins
+tanh au carré.</li>
+<li><strong>04:52</strong> En zéro, la pente vaut 1 : quatre fois plus
+que la sigmoïde. Mais en 2, elle n’est déjà plus que de 0,071. Tanh
+sature elle aussi.</li>
+<li><strong>05:05</strong> En réalité, tanh et la sigmoïde sont cousines
+: tanh de z égale 2 sigma de 2 z, moins 1. Une sigmoïde étirée et
+recentrée.</li>
+<li><strong>05:16</strong> On la rencontre surtout dans les couches
+cachées de réseaux peu profonds, et dans les réseaux récurrents.</li>
+<li><strong>05:27</strong> Troisième fonction, que nous connaissons
+depuis la séance 1 : ReLU, le maximum entre 0 et z.</li>
+<li><strong>05:36</strong> Sa dérivée vaut 1 dès que z est positif.
+Aucune saturation de ce côté : la pente ne faiblit jamais. Et le calcul
+est immédiat.</li>
+<li><strong>05:47</strong> En 2011, Glorot, Bordes et Bengio ont montré
+son intérêt pour entraîner des réseaux profonds.</li>
+<li><strong>05:59</strong> Son défaut est de l’autre côté. Pour z
+négatif, la sortie est nulle, et la dérivée aussi.</li>
+<li><strong>06:07</strong> Un neurone dont z reste négatif pour toutes
+les observations ne reçoit plus aucun signal de correction.</li>
+<li><strong>06:16</strong> Il cesse d’apprendre : on parle de neurone
+mort.</li>
+<li><strong>06:21</strong> D’où une variante : Leaky ReLU. Au lieu de
+zéro, on garde une petite pente alpha du côté négatif.</li>
+<li><strong>06:30</strong> En pratique, alpha est très petit, souvent
+0,01. Nous prenons 0,1 pour que la pente se voie sur le dessin.</li>
+<li><strong>06:40</strong> Pour z négatif, on multiplie par 0,1 : moins
+0,2 ; moins 0,1. Pour z positif, rien ne change.</li>
+<li><strong>06:49</strong> La dérivée vaut alpha à gauche, 1 à droite :
+elle ne s’annule jamais. Le neurone ne peut plus mourir.</li>
+<li><strong>07:00</strong> Comparons. Traçons les quatre fonctions
+scalaires sur le même repère.</li>
+<li><strong>07:07</strong> La sigmoïde : bornée entre 0 et 1.</li>
+<li><strong>07:10</strong> Tanh : bornée entre moins 1 et 1,
+centrée.</li>
+<li><strong>07:15</strong> ReLU : nulle à gauche, sans borne à
+droite.</li>
+<li><strong>07:19</strong> Leaky ReLU : comme ReLU, avec une légère
+pente à gauche.</li>
+<li><strong>07:26</strong> Rassemblons leurs propriétés dans un tableau
+: l’ensemble image, la plus grande valeur de la dérivée, et l’usage
+courant.</li>
+<li><strong>07:38</strong> Pourquoi regarder la dérivée maximale ?</li>
+<li><strong>07:42</strong> Parce que la rétropropagation, nous le
+verrons, multiplie les dérivées des activations, couche après
+couche.</li>
+<li><strong>07:52</strong> Avec la sigmoïde, chaque couche multiplie au
+mieux par un quart. Sur quatre couches :</li>
+<li><strong>07:59</strong> 0,0039. Le signal de correction s’évanouit
+avant d’atteindre les premières couches.</li>
+<li><strong>08:08</strong> Avec ReLU, sur les neurones actifs, chaque
+facteur vaut 1 : le signal traverse intact.</li>
+<li><strong>08:15</strong> C’est la raison principale de son succès dans
+les couches cachées des réseaux profonds.</li>
+<li><strong>08:23</strong> Un repère, donc, et non une loi : ReLU pour
+les couches cachées ;</li>
+<li><strong>08:29</strong> pour la sortie, l’activation que dicte le
+problème. Aucune fonction n’est la meilleure en toutes
+circonstances.</li>
+<li><strong>08:41</strong> Les couches cachées se ressemblent toutes. La
+couche de sortie, elle, dépend du problème posé.</li>
+<li><strong>08:51</strong> Premier cas : la régression. On prédit un
+nombre, par exemple un taux d’inflation. Un seul neurone de sortie, sans
+activation : l’identité.</li>
+<li><strong>09:04</strong> Si la dernière pré-activation vaut 1,55, la
+prédiction est 1,55. Elle peut prendre n’importe quelle valeur
+réelle.</li>
+<li><strong>09:14</strong> Deuxième cas : la classification binaire. Oui
+ou non : défaut de paiement, ou pas. Toujours un neurone, mais avec une
+sigmoïde.</li>
+<li><strong>09:26</strong> La sigmoïde ramène 1,55 entre 0 et 1 :
+environ 0,825. On lit ce nombre comme une probabilité : 82,5 pour
+cent.</li>
+<li><strong>09:36</strong> Troisième cas : plusieurs catégories. Par
+exemple trois classes de risque. Cette fois, un neurone de sortie par
+classe.</li>
+<li><strong>09:48</strong> La fonction softmax transforme trois nombres
+quelconques en trois probabilités. Prenons 2, 1 et 0. D’abord,
+l’exponentielle de chacun.</li>
+<li><strong>10:00</strong> Leur somme : environ 11,107.</li>
+<li><strong>10:04</strong> Puis on divise chaque exponentielle par cette
+somme : 0,665 ; 0,245 ; 0,090. Trois nombres positifs, dont la somme
+vaut 1.</li>
+<li><strong>10:15</strong> La classe la plus probable est la première.
+Regardons cette fonction softmax de plus près.</li>
+<li><strong>10:25</strong> Dernière fonction, d’une nature différente.
+Les quatre précédentes transforment un nombre. Softmax transforme tout
+un vecteur.</li>
+<li><strong>10:37</strong> Chaque composante est une exponentielle,
+divisée par la somme de toutes les exponentielles.</li>
+<li><strong>10:45</strong> Premier cas, déjà calculé il y a un instant :
+z égale 2, 1, 0. Les probabilités sont 0,665 ; 0,245 ; 0,090.</li>
+<li><strong>10:55</strong> Deuxième cas : ajoutons 1 à chaque
+composante. z devient 3, 2, 1. Que deviennent les probabilités ?</li>
+<li><strong>11:05</strong> Ajouter une constante c revient à multiplier
+chaque exponentielle par e puissance c. Ce facteur se simplifie entre le
+haut et le bas.</li>
+<li><strong>11:17</strong> Les probabilités ne changent donc pas. Seuls
+comptent les écarts entre les composantes, pas leur niveau.</li>
+<li><strong>11:27</strong> Troisième cas : doublons les écarts. z égale
+4, 2, 0. Les exponentielles valent 54,598 ; 7,389 ; et 1. Leur somme :
+62,987.</li>
+<li><strong>11:38</strong> On divise : 0,867 ; 0,117 ; 0,016. La
+première classe écrase maintenant les deux autres.</li>
+<li><strong>11:47</strong> Plus les écarts sont grands, plus la
+distribution est tranchée.</li>
+<li><strong>11:52</strong> Softmax s’emploie à la couche de sortie d’une
+classification à plusieurs classes.</li>
+<li><strong>12:01</strong> Passons à la mesure de l’erreur.</li>
+<li><strong>12:04</strong> Prenons quatre trimestres, avec pour chacun
+l’inflation observée et l’inflation prévue. Ces données sont
+fictives.</li>
+<li><strong>12:15</strong> Plaçons-les sur un graphique. En blanc, les
+valeurs observées. En or, les prévisions du réseau.</li>
+<li><strong>12:24</strong> L’erreur, pour une observation, c’est l’écart
+entre l’observé et le prévu. Sur le graphique : la longueur du trait
+rouge.</li>
+<li><strong>12:35</strong> 0,4 ; moins 0,5 ; 0,2 ; et moins 2 : au
+quatrième trimestre, le réseau s’est lourdement trompé.</li>
+<li><strong>12:44</strong> Première idée : faire la moyenne des erreurs.
+Leur somme vaut moins 1,9 ; leur moyenne, moins 0,475.</li>
+<li><strong>12:54</strong> Mauvaise idée : les erreurs positives et
+négatives se compensent.</li>
+<li><strong>12:59</strong> Un modèle qui se trompe de plus 10, puis de
+moins 10, aurait une moyenne nulle.</li>
+<li><strong>13:07</strong> Il faut donc une mesure qui ne soit jamais
+négative.</li>
+<li><strong>13:12</strong> On l’appelle la perte, pour une observation ;
+et sa moyenne sur l’échantillon s’appelle le coût.</li>
+<li><strong>13:21</strong> Le coût est noté J de thêta, car les
+prévisions dépendent des paramètres du réseau. Changer thêta, c’est
+changer le coût.</li>
+<li><strong>13:33</strong> Première perte : le carré de l’erreur. Un
+carré n’est jamais négatif, et la compensation disparaît.</li>
+<li><strong>13:42</strong> Calculons. On élève chaque erreur au carré :
+0,16 ; 0,25 ; 0,04 ; et 4.</li>
+<li><strong>13:53</strong> Sur le graphique, chaque carré a pour côté
+l’erreur. Regardez le quatrième : il est bien plus grand que tous les
+autres réunis.</li>
+<li><strong>14:05</strong> La somme des carrés vaut 4,45. On divise par
+4 : la MSE vaut 1,1125.</li>
+<li><strong>14:12</strong> Deux remarques. La première : le quatrième
+trimestre pèse 4 sur 4,45, soit 90 pour cent du total.</li>
+<li><strong>14:20</strong> La MSE punit très sévèrement les grandes
+erreurs.</li>
+<li><strong>14:25</strong> La seconde : son unité est le carré de celle
+de y. Pour revenir à des points de pourcentage, on prend la racine
+carrée : la RMSE, ici 1,055.</li>
+<li><strong>14:39</strong> Seconde perte : la valeur absolue de
+l’erreur. Elle non plus n’est jamais négative.</li>
+<li><strong>14:48</strong> Reprenons nos quatre erreurs. Leurs valeurs
+absolues : 0,4 ; 0,5 ; 0,2 ; et 2. Leur somme : 3,1. La MAE vaut
+0,775.</li>
+<li><strong>14:59</strong> Elle s’exprime directement dans l’unité de y
+: en moyenne, le réseau se trompe de 0,775 point.</li>
+<li><strong>15:07</strong> Et la grosse erreur pèse 2 sur 3,1 : 65 pour
+cent, au lieu de 90.</li>
+<li><strong>15:14</strong> Pour comprendre cette différence, traçons les
+deux pénalités en fonction de l’erreur.</li>
+<li><strong>15:22</strong> La valeur absolue : deux demi-droites. La
+pénalité croît au même rythme, que l’erreur soit petite ou grande.</li>
+<li><strong>15:32</strong> Le carré : une parabole. Presque plate près
+de zéro, de plus en plus raide ensuite.</li>
+<li><strong>15:40</strong> Pour une erreur de 0,4, le carré pénalise
+moins que la valeur absolue. Pour une erreur de moins 2, il pénalise
+deux fois plus.</li>
+<li><strong>15:52</strong> Leurs dérivées le confirment. Celle du carré
+est proportionnelle à l’erreur :</li>
+<li><strong>15:59</strong> plus on se trompe, plus la correction sera
+forte. Celle de la valeur absolue est constante.</li>
+<li><strong>16:07</strong> D’où le choix. La MSE est la perte usuelle de
+la régression ; mais une seule valeur aberrante peut la dominer.</li>
+<li><strong>16:17</strong> La MAE est plus robuste : comme la médiane
+face à la moyenne.</li>
+<li><strong>16:24</strong> Changeons de problème. En classification
+binaire, on ne prévoit pas une quantité, mais une probabilité : celle
+que y vaille 1.</li>
+<li><strong>16:36</strong> Par exemple : une entreprise fera-t-elle
+défaut ? y vaut 1 si oui. Le réseau annonce une probabilité, entre 0 et
+1.</li>
+<li><strong>16:47</strong> La perte adaptée s’appelle l’entropie
+croisée. Sa formule paraît compliquée. Elle est simple, car y ne peut
+valoir que 0 ou 1.</li>
+<li><strong>16:58</strong> Si y vaut 1, le second terme disparaît : il
+reste moins le logarithme de la probabilité annoncée.</li>
+<li><strong>17:08</strong> Si y vaut 0, c’est le premier terme qui
+disparaît : il reste moins le logarithme de 1 moins cette
+probabilité.</li>
+<li><strong>17:18</strong> Prenons le cas où y vaut 1 : l’entreprise a
+bien fait défaut. Traçons la perte en fonction de la probabilité
+annoncée.</li>
+<li><strong>17:29</strong> Le réseau annonce 90 pour cent. Il avait
+raison, et il en était sûr. La perte est faible : 0,105.</li>
+<li><strong>17:38</strong> Il annonce 50 pour cent : il n’en savait
+rien. La perte monte à 0,693.</li>
+<li><strong>17:45</strong> Il annonce 10 pour cent : il était presque
+sûr du contraire. La perte bondit à 2,303.</li>
+<li><strong>17:53</strong> Relions.</li>
+<li><strong>17:54</strong> La perte est nulle pour une prévision
+parfaite, et elle tend vers l’infini quand le réseau affirme avec
+certitude le contraire de la vérité.</li>
+<li><strong>18:07</strong> D’où vient cette formule ? L’économètre la
+connaît. Dans un modèle logit, y suit une loi de Bernoulli de paramètre
+y chapeau.</li>
+<li><strong>18:19</strong> Prenons le logarithme, changeons de signe :
+on retrouve exactement l’entropie croisée. C’est l’opposé de la
+log-vraisemblance.</li>
+<li><strong>18:30</strong> Minimiser l’entropie croisée, c’est donc
+maximiser la vraisemblance. Le réseau à sortie sigmoïde est estimé comme
+un modèle logit.</li>
+<li><strong>18:43</strong> Avec plus de deux classes, la sortie est une
+softmax : une probabilité par classe. Reprenons celle de tout à
+l’heure.</li>
+<li><strong>18:54</strong> La vraie classe est codée par un vecteur de
+zéros, avec un seul 1.</li>
+<li><strong>19:00</strong> La perte additionne, sur les classes, y k
+fois le logarithme de y chapeau k.</li>
+<li><strong>19:08</strong> Comme tous les y k sont nuls sauf un, il ne
+reste qu’un terme : moins le logarithme de la probabilité donnée à la
+vraie classe.</li>
+<li><strong>19:19</strong> Si la vraie classe est la première, celle que
+le réseau jugeait la plus probable : la perte vaut 0,408.</li>
+<li><strong>19:29</strong> Si c’est la troisième, à laquelle il ne
+donnait que 9 pour cent : la perte vaut 2,408. Six fois plus.</li>
+<li><strong>19:39</strong> Seule compte la probabilité attribuée à la
+vraie classe. Et avec deux classes, on retombe exactement sur la formule
+binaire.</li>
+<li><strong>19:51</strong> Fixons maintenant la convention de ce cours,
+pour la régression. La perte d’une observation sera la moitié du carré
+de l’écart.</li>
+<li><strong>20:03</strong> On la note petit l. Pourquoi ce facteur un
+demi ? Parce qu’en dérivant le carré, le 2 qui descend se
+simplifie.</li>
+<li><strong>20:14</strong> La dérivée de la perte par rapport à la
+prédiction est alors l’écart lui-même : y chapeau moins y. Rien de plus
+simple à propager.</li>
+<li><strong>20:26</strong> Et le coût, noté J, est la moyenne des pertes
+sur l’échantillon :</li>
+<li><strong>20:31</strong> c’est la moitié de la MSE. Le minimum est le
+même ; seule l’échelle change.</li>
+<li><strong>20:39</strong> Sur nos quatre trimestres, la MSE valait
+1,1125. Le coût, avec notre convention, vaut donc la moitié :
+0,55625.</li>
+<li><strong>20:49</strong> Appliquons-la à notre réseau de référence.
+Pour l’entrée 1, 2, il prévoit 1,55. Supposons que la valeur observée
+soit 2.</li>
+<li><strong>21:00</strong> L’écart : 1,55 moins 2, soit moins 0,45. Le
+réseau prévoit trop bas.</li>
+<li><strong>21:07</strong> La perte : la moitié de 0,2025. Soit
+0,10125.</li>
+<li><strong>21:12</strong> Retenez ces deux nombres : la perte, 0,10125,
+et sa dérivée, moins 0,45. La séance 4 partira d’eux pour corriger
+chacun des neuf paramètres.</li>
+<li><strong>21:26</strong> Pour réduire le coût, il faut savoir comment
+il varie. Commençons par le cas le plus simple : un coût qui ne dépend
+que d’un seul poids.</li>
+<li><strong>21:38</strong> Sa courbe est une parabole, dont le minimum
+est en w égale 2. Plaçons-nous en w égale 3,5 : le coût y vaut
+2,25.</li>
+<li><strong>21:49</strong> Augmentons w de 1. Le coût passe de 2,25 à
+6,25 : il augmente de 4. Le taux de variation vaut 4 divisé par 1 :
+4.</li>
+<li><strong>21:59</strong> Réduisons le pas. Avec h égale 0,5, le taux
+vaut 3,5.</li>
+<li><strong>22:05</strong> Avec h égale 0,1 : 3,1. Le taux se rapproche
+de 3.</li>
+<li><strong>22:10</strong> Quand le pas tend vers zéro, la sécante
+devient la tangente à la courbe, et le taux de variation devient la
+dérivée.</li>
+<li><strong>22:21</strong> Ici, la dérivée vaut 2 fois w moins 2. En 3,5
+: 2 fois 1,5, soit 3. Exactement la limite que nous devinions.</li>
+<li><strong>22:31</strong> Le plus précieux, c’est le signe. Ici la
+dérivée est positive : augmenter w augmente le coût. Pour le réduire, il
+faut donc diminuer w.</li>
+<li><strong>22:44</strong> En w égale 1, la dérivée vaut moins 2 : elle
+est négative. Pour réduire le coût, il faut cette fois augmenter w.</li>
+<li><strong>22:54</strong> Et en w égale 2, la dérivée est nulle : la
+tangente est horizontale. Nous sommes au minimum ; il n’y a plus rien à
+corriger.</li>
+<li><strong>23:06</strong> Retenons la règle : pour faire baisser le
+coût, on déplace w dans le sens opposé au signe de la dérivée.</li>
+<li><strong>23:16</strong> Un réseau n’a pas un poids, mais des
+milliers. Passons déjà à deux. Voici un coût qui dépend de w 1 et de w
+2.</li>
+<li><strong>23:27</strong> L’idée est simple : on fait varier un seul
+poids à la fois, en bloquant l’autre. On obtient une dérivée partielle
+par poids.</li>
+<li><strong>23:38</strong> Par rapport à w 1 : le terme en w 2 est une
+constante, sa dérivée est nulle ; il reste 2 w 1. Par rapport à w 2 : il
+reste 4 w 2.</li>
+<li><strong>23:50</strong> Plaçons-nous au point 1,5 ; 0,5. Le coût y
+vaut 2,75. Les deux dérivées partielles valent 3 et 2.</li>
+<li><strong>24:00</strong> On range ces deux nombres dans un vecteur :
+le gradient, noté nabla J. Il a autant de composantes que le réseau a de
+paramètres.</li>
+<li><strong>24:12</strong> Vérifions-le numériquement. Augmentons w 1 de
+0,01 : le coût passe à 2,7801.</li>
+<li><strong>24:18</strong> Le taux vaut 3,01. Puis w 2 de 0,01 : le coût
+passe à 2,7702. Le taux vaut 2,02.</li>
+<li><strong>24:26</strong> Que représente ce vecteur ? Dessinons le coût
+vu de dessus, comme une carte : chaque courbe relie les points où le
+coût a la même valeur.</li>
+<li><strong>24:39</strong> Au centre, le minimum. Notre point est sur la
+courbe de niveau 2,75.</li>
+<li><strong>24:45</strong> Traçons le gradient à partir de ce
+point.</li>
+<li><strong>24:49</strong> Il est perpendiculaire à la courbe de niveau,
+et il pointe vers l’extérieur : là où le coût augmente le plus
+vite.</li>
+<li><strong>25:00</strong> Pour descendre, on part donc à l’opposé :
+dans la direction de moins le gradient. C’est la généralisation de la
+règle du signe.</li>
+<li><strong>25:13</strong> Résumons la séance. À chaque problème
+correspondent une couche de sortie et une perte.</li>
+<li><strong>25:21</strong> En régression : une sortie sans activation,
+et la moitié du carré de l’écart. Ce sont les moindres carrés.</li>
+<li><strong>25:31</strong> En classification binaire : une sigmoïde, et
+l’entropie croisée. C’est la vraisemblance du modèle logit.</li>
+<li><strong>25:41</strong> Avec plusieurs classes : une softmax, et
+l’entropie croisée. C’est le logit multinomial.</li>
+<li><strong>25:49</strong> Pour les couches cachées, un repère : ReLU.
+Sa dérivée vaut 0 ou 1, alors que celle de la sigmoïde ne dépasse jamais
+un quart.</li>
+<li><strong>26:02</strong> Trois erreurs reviennent souvent.</li>
+<li><strong>26:05</strong> Première erreur : mesurer la qualité par la
+moyenne des erreurs. Les erreurs positives et négatives se
+compensent.</li>
+<li><strong>26:16</strong> Deuxième erreur : confondre la perte, qui
+porte sur une observation, et le coût, qui est leur moyenne sur
+l’échantillon.</li>
+<li><strong>26:27</strong> Troisième erreur : oublier que la sigmoïde
+sature. Loin de zéro, sa dérivée s’écrase, et l’apprentissage
+ralentit.</li>
+<li><strong>26:39</strong> À vous, maintenant. Reprenez le réseau de
+référence, dont la dernière pré-activation vaut 1,55.</li>
+<li><strong>26:48</strong> D’abord en régression, avec une cible égale à
+1 : calculez la perte et sa dérivée.</li>
+<li><strong>26:56</strong> Puis en classification : passez cette
+pré-activation dans une sigmoïde, et calculez l’entropie croisée quand y
+vaut 1, puis quand y vaut 0.</li>
+<li><strong>27:08</strong> Le corrigé se trouve dans la fiche
+d’exercices.</li>
+<li><strong>27:15</strong> Nous savons mesurer l’erreur, et lire une
+dérivée.</li>
+<li><strong>27:19</strong> Reste à calculer la dérivée du coût par
+rapport à chacun des poids du réseau. C’est la rétropropagation.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

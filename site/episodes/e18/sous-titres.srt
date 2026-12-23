@@ -1,0 +1,288 @@
+1
+00:00:06,000 --> 00:00:14,600
+La descente de gradient de l'épisode précédent fonctionne. Mais, telle quelle, elle a deux défauts.
+
+2
+00:00:15,400 --> 00:00:25,367
+Premier défaut : elle coûte cher. Pour faire un seul pas, il faut calculer le gradient sur toutes les observations.
+
+3
+00:00:26,167 --> 00:00:30,969
+Second défaut : elle avance mal dans certains paysages.
+
+4
+00:00:30,969 --> 00:00:40,400
+Un seul taux d'apprentissage pour tous les paramètres : trop grand pour les uns, trop petit pour les autres.
+
+5
+00:00:41,200 --> 00:00:47,867
+Les optimiseurs corrigent ces défauts. Construisons les quatre plus répandus.
+
+6
+00:00:50,367 --> 00:00:56,867
+Premier objectif : réduire le coût d'un pas, avec la descente stochastique.
+
+7
+00:00:57,667 --> 00:01:02,433
+Deuxième objectif : garder de l'élan, avec le Momentum.
+
+8
+00:01:03,233 --> 00:01:09,900
+Troisième objectif : adapter le pas à chaque paramètre, avec RMSProp et Adam.
+
+9
+00:01:11,700 --> 00:01:18,523
+Ouvrons nos quatre espaces. Pour bien voir, prenons le modèle le plus simple :
+
+10
+00:01:18,523 --> 00:01:26,133
+une droite passant par l'origine, y chapeau égale w x, et quatre observations fictives.
+
+11
+00:01:26,933 --> 00:01:36,900
+Avec la perte quadratique, chaque observation a son propre gradient : l'erreur, fois x. Calculons-les en w égale 1.
+
+12
+00:01:37,700 --> 00:01:42,200
+On trouve moins 1 ; moins 6 ; moins 6 ; et moins 20.
+
+13
+00:01:43,000 --> 00:01:54,033
+La descente par lot complet utilise leur moyenne : moins 8,25. C'est le vrai gradient du coût ; mais il a fallu quatre calculs.
+
+14
+00:01:54,833 --> 00:02:05,137
+L'idée de la descente stochastique, ou SGD : tirer une seule observation au hasard, et faire le pas avec son gradient.
+
+15
+00:02:05,137 --> 00:02:12,733
+Une estimation grossière, mais quatre fois moins chère, et qui pointe dans le bon sens.
+
+16
+00:02:13,533 --> 00:02:23,333
+Entre les deux, le mini-lot : la moyenne sur quelques observations. Avec la première et la troisième : moins 3,5.
+
+17
+00:02:24,133 --> 00:02:34,367
+Simulons quarante pas, avec êta égale 0,02, depuis w égale 1. La meilleure valeur, celle des moindres carrés, est 2,1.
+
+18
+00:02:35,167 --> 00:02:40,367
+En vert, le lot complet : une courbe lisse, qui rejoint 2,1.
+
+19
+00:02:41,167 --> 00:02:52,633
+En orange, la descente stochastique : une trajectoire heurtée, qui s'agite autour de 2,1. Mais chaque pas a coûté quatre fois moins.
+
+20
+00:02:53,433 --> 00:03:04,533
+C'est un compromis : moins de calcul par pas, au prix d'un peu de bruit. En pratique, on utilise presque toujours des mini-lots.
+
+21
+00:03:06,333 --> 00:03:16,233
+Passons au second défaut. Voici une perte à deux paramètres, vingt-cinq fois plus courbée selon w 2 que selon w 1.
+
+22
+00:03:17,033 --> 00:03:21,844
+Ses lignes de niveau sont des ellipses très allongées :
+
+23
+00:03:21,844 --> 00:03:30,067
+une vallée étroite, aux parois raides, au fond presque plat. Nous partons du point moins 4, 1.
+
+24
+00:03:30,867 --> 00:03:42,767
+Comme à l'épisode 17, chaque pas multiplie chaque coordonnée par un facteur. Avec êta égale 0,07 : 0,93 pour w 1, et moins 0,75 pour w 2.
+
+25
+00:03:43,567 --> 00:03:53,567
+Résultat : selon w 2, on rebondit d'une paroi à l'autre. Selon w 1, on n'avance que de sept pour cent à chaque pas.
+
+26
+00:03:54,367 --> 00:04:01,346
+Après trente pas, on n'est toujours pas au fond. Et impossible d'augmenter êta :
+
+27
+00:04:01,346 --> 00:04:12,600
+au-delà de 0,08, les rebonds s'amplifient et la descente diverge. Le paramètre le plus raide impose son rythme à tous les autres.
+
+28
+00:04:14,400 --> 00:04:25,867
+Première réponse : le Momentum. L'image est celle d'une bille lourde. Elle ne suit pas la pente de l'instant : elle garde de l'élan.
+
+29
+00:04:26,667 --> 00:04:31,214
+On ajoute une variable, la vitesse v. À chaque pas :
+
+30
+00:04:31,214 --> 00:04:40,833
+on garde une fraction bêta de l'ancienne vitesse, et on y ajoute le gradient. Puis on avance selon la vitesse.
+
+31
+00:04:41,633 --> 00:04:51,600
+Pourquoi cela aide-t-il ? Prenons bêta égale 0,9, et regardons deux cas. Premier cas : le gradient vaut toujours 1.
+
+32
+00:04:52,400 --> 00:04:58,251
+La vitesse vaut 1 ; puis 0,9 plus 1 : 1,9 ; puis 2,71 ; puis 3,439.
+
+33
+00:04:58,251 --> 00:05:06,633
+Elle s'accumule, et tend vers 10 : dans une direction constante, le pas est dix fois plus grand.
+
+34
+00:05:07,433 --> 00:05:15,559
+Second cas : le gradient change de signe à chaque pas. La vitesse vaut 1 ; puis 0,9 moins 1 :
+
+35
+00:05:15,559 --> 00:05:24,033
+moins 0,1 ; puis 0,91 ; puis moins 0,181. Les contributions s'annulent : la vitesse reste petite.
+
+36
+00:05:24,833 --> 00:05:29,374
+C'est exactement ce qu'il nous faut dans la vallée :
+
+37
+00:05:29,374 --> 00:05:38,367
+amortir les rebonds selon w 2, où le gradient alterne ; accélérer selon w 1, où il garde le même signe.
+
+38
+00:05:39,167 --> 00:05:50,033
+Simulons, avec bêta égale 0,7 et êta égale 0,03. La trajectoire s'incurve vers le fond de la vallée, et file vers le minimum.
+
+39
+00:05:50,833 --> 00:05:57,767
+Après trente pas, la perte vaut 0,0009 : cent fois moins que la descente simple.
+
+40
+00:05:59,567 --> 00:06:06,477
+Seconde réponse, d'une autre nature : donner à chaque paramètre son propre pas.
+
+41
+00:06:06,477 --> 00:06:12,600
+Grand, là où les gradients sont petits ; petit, là où ils sont grands.
+
+42
+00:06:13,400 --> 00:06:19,259
+C'est l'idée de RMSProp. Pour chaque paramètre, on tient à jour s :
+
+43
+00:06:19,259 --> 00:06:27,567
+une moyenne glissante du carré de ses gradients. Puis on divise le gradient par la racine de s.
+
+44
+00:06:28,367 --> 00:06:36,406
+Un gradient vingt-cinq fois plus grand est divisé par un nombre vingt-cinq fois plus grand :
+
+45
+00:06:36,406 --> 00:06:41,300
+les deux coordonnées avancent à des rythmes comparables.
+
+46
+00:06:42,100 --> 00:06:50,318
+Adam réunit les deux idées : une moyenne glissante des gradients, comme le Momentum, notée m ;
+
+47
+00:06:50,318 --> 00:06:56,000
+et une moyenne glissante de leurs carrés, comme RMSProp, notée v.
+
+48
+00:06:56,800 --> 00:07:02,915
+Ces deux moyennes partent de zéro : au début, elles sont trop petites.
+
+49
+00:07:02,915 --> 00:07:10,167
+Adam les corrige en les divisant par 1 moins bêta puissance t. Puis il fait le pas.
+
+50
+00:07:10,967 --> 00:07:21,467
+Faisons le premier pas à la main, avec bêta 1 égale 0,9 et bêta 2 égale 0,999. Au départ, le gradient vaut moins 4 et 25.
+
+51
+00:07:22,267 --> 00:07:29,517
+m vaut un dixième du gradient ; après correction, on retrouve le gradient lui-même.
+
+52
+00:07:29,517 --> 00:07:34,933
+v vaut un millième de son carré ; après correction, 16 et 625.
+
+53
+00:07:35,733 --> 00:07:45,440
+Et le rapport vaut moins 1 et 1. Le premier pas d'Adam a donc la même longueur, êta, pour les deux paramètres :
+
+54
+00:07:45,440 --> 00:07:50,600
+la taille du gradient a disparu, il ne reste que son signe.
+
+55
+00:07:51,400 --> 00:07:57,567
+Avec êta égale 0,2 : on passe à moins 3,8 ; 0,8. Laissons-le continuer.
+
+56
+00:07:59,367 --> 00:08:07,267
+Comparons les quatre méthodes sur la même vallée, depuis le même point, pendant trente pas.
+
+57
+00:08:08,067 --> 00:08:12,667
+La descente simple : elle zigzague, et finit à 0,103.
+
+58
+00:08:13,467 --> 00:08:17,467
+Le Momentum : 0,0009.
+
+59
+00:08:18,267 --> 00:08:22,867
+RMSProp : une trajectoire presque directe, et 0,0003.
+
+60
+00:08:23,667 --> 00:08:30,924
+Adam : il part droit vers le minimum, mais son élan le fait dépasser, puis revenir.
+
+61
+00:08:30,924 --> 00:08:36,433
+Après trente pas : 0,106, à peine mieux que la descente simple.
+
+62
+00:08:37,233 --> 00:08:46,228
+Gardons-nous d'en tirer un classement. C'est un seul exemple, avec des réglages que nous avons choisis.
+
+63
+00:08:46,228 --> 00:08:55,833
+D'autres réglages, ou une autre perte, donneraient un autre ordre. Aucun optimiseur n'est le meilleur partout.
+
+64
+00:08:56,633 --> 00:09:06,953
+Ce que l'on peut dire : Adam est très utilisé, parce que ses réglages par défaut conviennent souvent sans ajustement :
+
+65
+00:09:06,953 --> 00:09:11,500
+êta égale un millième ; bêta 1, 0,9 ; bêta 2, 0,999.
+
+66
+00:09:12,300 --> 00:09:19,233
+Et dans tous les cas, le taux d'apprentissage reste le réglage le plus sensible.
+
+67
+00:09:21,033 --> 00:09:26,167
+Résumons.
+
+68
+00:09:26,967 --> 00:09:35,133
+SGD : le gradient est estimé sur un mini-lot tiré au hasard. Moins de calcul, un peu de bruit.
+
+69
+00:09:35,933 --> 00:09:44,267
+Momentum : une vitesse, qui amortit les oscillations et accélère dans les directions constantes.
+
+70
+00:09:45,067 --> 00:09:50,967
+RMSProp : un pas par paramètre, ajusté à la taille de ses gradients.
+
+71
+00:09:51,767 --> 00:09:57,300
+Adam : les deux idées réunies, avec une correction de démarrage.
+
+72
+00:09:58,900 --> 00:10:10,433
+Tous ces algorithmes partent d'un point de départ : les valeurs initiales des poids. Nous avons vu qu'il compte. Comment le choisir ?
+

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 24 — Le projet final : un programme complet en Python et en R · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-E">Partie E</a> › Épisode 24</nav>
+<article class="fiche partie-g">
+<p class="surtitre">Épisode 24 · Partie E · 10 min 15 s</p>
+<h1>Le projet final : un programme complet en Python et en R</h1>
+<p class='avertissement' role='note'><strong>Données simulées.</strong> Le programme travaille sur menages_fictifs.csv, 600 ménages fictifs produits par simuler_donnees.py. Aucun résultat ne décrit une économie réelle.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e24/affiche.jpg" data-hls="../../media/e24/index.m3u8" aria-label="Le projet final : un programme complet en Python et en R">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e24/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e23/">← Épisode 23 · Une application économique</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:06</strong> Vingt-trois épisodes ; et, au bout du chemin,
+un seul programme.</li>
+<li><strong>00:11</strong> Quatre-vingt-six lignes de Python,
+commentaires compris, avec pour seule bibliothèque NumPy.</li>
+<li><strong>00:20</strong> Aucune bibliothèque d’apprentissage profond :
+tout ce que fait ce programme, nous l’avons construit à la main, pièce
+par pièce.</li>
+<li><strong>00:33</strong> Premier objectif : lire le programme, bloc
+par bloc. Chaque bloc est un épisode.</li>
+<li><strong>00:41</strong> Deuxième objectif : l’exécuter, et retrouver
+les résultats de l’épisode 23.</li>
+<li><strong>00:49</strong> Troisième objectif : le traduire en R.</li>
+<li><strong>00:54</strong> Voici le plan. Sept blocs, dans l’ordre où
+l’ordinateur les exécute.</li>
+<li><strong>01:00</strong> On lit les données.</li>
+<li><strong>01:04</strong> On les centre et on les réduit.</li>
+<li><strong>01:08</strong> On initialise les poids.</li>
+<li><strong>01:12</strong> On écrit la propagation avant et la
+perte.</li>
+<li><strong>01:16</strong> Puis la rétropropagation, qui donne les
+gradients.</li>
+<li><strong>01:21</strong> La boucle d’entraînement répète avant,
+arrière, mise à jour.</li>
+<li><strong>01:27</strong> Enfin, on évalue sur le jeu de test.</li>
+<li><strong>01:31</strong> Les blocs 4 et 5 sont deux fonctions ; le
+bloc 6 les appelle des milliers de fois.</li>
+<li><strong>01:40</strong> Bloc 1. On lit un fichier de six cents
+ménages fictifs :</li>
+<li><strong>01:45</strong> revenu, taille, âge, consommation, et une
+colonne qui indique le jeu de chaque ménage.</li>
+<li><strong>01:53</strong> Trois listes d’indices : entraînement,
+validation, test.</li>
+<li><strong>02:00</strong> Bloc 2. Trois lignes. Moyennes et
+écarts-types, calculés sur le seul jeu d’entraînement ;</li>
+<li><strong>02:08</strong> puis on centre et on réduit les entrées et la
+cible.</li>
+<li><strong>02:14</strong> Bloc 3. L’architecture tient dans une liste :
+3 entrées, 16, 16, et 1 sortie.</li>
+<li><strong>02:20</strong> Pour chaque couche, une matrice de poids de p
+lignes et n colonnes, tirée selon la règle de Xavier ; et des biais
+nuls.</li>
+<li><strong>02:33</strong> Bloc 4 : la propagation avant. La liste A
+garde les activations de toutes les couches :</li>
+<li><strong>02:40</strong> c’est le cache de l’épisode 11. Elle commence
+par les entrées.</li>
+<li><strong>02:46</strong> Puis, pour chaque couche : produit matriciel,
+biais, tangente hyperbolique. Sauf à la dernière, où la sortie reste
+linéaire.</li>
+<li><strong>02:57</strong> Ici, chaque ligne de A est une observation :
+le produit s’écrit donc A fois W transposée.</li>
+<li><strong>03:06</strong> La perte : la moitié de la moyenne des carrés
+des écarts.</li>
+<li><strong>03:12</strong> Bloc 5 : la rétropropagation. Neuf lignes,
+pour ce qui nous a demandé trois épisodes.</li>
+<li><strong>03:20</strong> D’abord le signal d’erreur de la sortie : la
+prévision moins la cible, divisée par le nombre d’observations.</li>
+<li><strong>03:30</strong> Puis on remonte, de la dernière couche à la
+première. Le gradient des poids :</li>
+<li><strong>03:37</strong> le signal d’erreur, fois les activations de
+la couche précédente, plus la pénalité L2. Celui des biais : la somme du
+signal.</li>
+<li><strong>03:48</strong> Et le signal passe à la couche d’avant : on
+le multiplie par les poids, puis par la dérivée de la tangente
+hyperbolique, 1 moins A au carré.</li>
+<li><strong>04:02</strong> Bloc 6 : la boucle d’entraînement. D’abord
+les réglages :</li>
+<li><strong>04:07</strong> le taux d’apprentissage, la taille des lots,
+la pénalité, la patience. Et la mémoire d’Adam, initialisée à zéro.</li>
+<li><strong>04:18</strong> À chaque époque : on mélange l’entraînement,
+puis on le parcourt par lots de 32. Pour chaque lot : avant, arrière.
+Deux appels de fonction.</li>
+<li><strong>04:31</strong> Puis la mise à jour d’Adam, pour les poids et
+pour les biais :</li>
+<li><strong>04:36</strong> la moyenne glissante des gradients, celle de
+leurs carrés, les deux corrections de démarrage, et le pas.</li>
+<li><strong>04:47</strong> À la fin de chaque époque : la perte de
+validation. Si elle s’améliore, on garde une copie des poids.</li>
+<li><strong>04:55</strong> Si rien ne s’améliore pendant quarante
+époques, on sort de la boucle. C’est l’arrêt précoce.</li>
+<li><strong>05:05</strong> Ouvrons nos quatre espaces, et lançons le
+programme. Ce que vous allez voir est sa sortie réelle.</li>
+<li><strong>05:15</strong> Tous les vingt pas, le programme affiche les
+deux pertes. Elles baissent ensemble.</li>
+<li><strong>05:22</strong> Arrêt à l’époque 184 ; les poids retenus sont
+ceux de l’époque 144.</li>
+<li><strong>05:29</strong> Et le verdict, sur le jeu de test : 5,47 pour
+la régression linéaire ; 4,17 pour le réseau. Exactement les nombres de
+l’épisode 23.</li>
+<li><strong>05:41</strong> Ce n’est pas un hasard. Les mêmes données et
+les mêmes tirages aléatoires donnent les mêmes résultats :</li>
+<li><strong>05:50</strong> le programme est reproductible. C’est une
+exigence scientifique, pas un luxe.</li>
+<li><strong>05:59</strong> Et en R ? Le programme a la même structure,
+bloc pour bloc. Seule l’écriture change. Voici les correspondances
+essentielles.</li>
+<li><strong>06:10</strong> Le produit matriciel s’écrit pourcent,
+étoile, pourcent ; et le biais s’ajoute colonne par colonne, avec
+sweep.</li>
+<li><strong>06:21</strong> La transposée : la fonction t.</li>
+<li><strong>06:25</strong> Le mélange : sample.</li>
+<li><strong>06:28</strong> Attention à l’écart-type : la fonction sd de
+R divise par n moins 1, NumPy par n. Nous définissons donc notre propre
+fonction.</li>
+<li><strong>06:40</strong> Et pour la régression linéaire, R a son outil
+naturel : lm.</li>
+<li><strong>06:46</strong> Deux pièges classiques : en R, les indices
+commencent à 1 ; et il faut écrire drop égale FALSE pour qu’une seule
+ligne reste une matrice.</li>
+<li><strong>06:59</strong> Exécutons-le, sur le même fichier de
+données.</li>
+<li><strong>07:04</strong> La régression linéaire donne 5,47 :
+exactement comme en Python. C’est normal :</li>
+<li><strong>07:11</strong> sur les mêmes données, les moindres carrés
+n’ont qu’une solution.</li>
+<li><strong>07:17</strong> Le réseau, lui, donne 4,09 au lieu de 4,17,
+et s’arrête à une autre époque. Le programme est le même ;</li>
+<li><strong>07:26</strong> mais le générateur aléatoire de R ne tire pas
+les mêmes poids initiaux ni les mêmes mélanges que celui de NumPy.</li>
+<li><strong>07:37</strong> Vérification : avec les mêmes poids, les deux
+programmes donnent la même perte et les mêmes gradients.</li>
+<li><strong>07:48</strong> Un programme que l’on comprend, on peut le
+modifier. Changeons une seule ligne à la fois, et relançons-le.</li>
+<li><strong>07:57</strong> Tous les résultats qui suivent sont des
+exécutions réelles.</li>
+<li><strong>08:03</strong> Le programme d’origine : 4,17.</li>
+<li><strong>08:07</strong> Sans couche cachée, le réseau n’est plus
+qu’une régression linéaire : 5,46. Presque exactement les 5,47 des
+moindres carrés.</li>
+<li><strong>08:18</strong> Une seule couche cachée de quatre neurones :
+4,20. Vingt et un paramètres font presque aussi bien que 353.</li>
+<li><strong>08:28</strong> Deux couches de 64 neurones : 4,15. Voir plus
+grand n’apporte presque rien : le bruit fixe le plancher, à 4,01.</li>
+<li><strong>08:39</strong> Un taux d’apprentissage cent fois plus grand
+: 6,71. Pire que la régression linéaire.</li>
+<li><strong>08:47</strong> Une pénalité L2 mille fois plus forte : 5,46.
+Les poids sont écrasés, et le réseau redevient presque linéaire.</li>
+<li><strong>08:58</strong> Regardons le chemin parcouru.</li>
+<li><strong>09:02</strong> Partie A : le neurone, et l’algèbre qui le
+décrit.</li>
+<li><strong>09:07</strong> Partie B : la couche, l’architecture, les
+activations.</li>
+<li><strong>09:12</strong> Partie C : le cœur de l’apprentissage.</li>
+<li><strong>09:17</strong> Partie D : bien démarrer, bien entraîner, ne
+pas surapprendre.</li>
+<li><strong>09:23</strong> Partie E : une application, et ce
+programme.</li>
+<li><strong>09:28</strong> Les bibliothèques d’apprentissage profond
+font ces mêmes calculs à votre place :</li>
+<li><strong>09:35</strong> elles dérivent automatiquement, et
+fournissent les optimiseurs.</li>
+<li><strong>09:41</strong> Vous savez désormais ce qu’elles font. Vous
+pouvez les utiliser sans les subir.</li>
+<li><strong>09:48</strong> Un dernier conseil : changez une ligne du
+programme, et regardez ce qui se passe.</li>
+<li><strong>09:55</strong> Le nombre de neurones, le taux
+d’apprentissage, l’activation. C’est ainsi que l’on apprend.</li>
+<li><strong>10:05</strong> Merci de nous avoir suivis jusqu’ici.</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3
+id="projet-final-un-perceptron-multicouche-complet-en-python-et-en-r">Projet
+final : un perceptron multicouche complet, en Python et en R</h3>
+<p><strong>Durée</strong> : environ 10 min · <strong>Prérequis</strong>
+: toute la série, en particulier l’épisode 23 · <strong>Suite</strong> :
+fin de la série</p>
+<blockquote>
+<p>Les données sont <strong>simulées</strong> :
+<code>menages_fictifs.csv</code>, 600 ménages fictifs produits par
+<code>simuler_donnees.py</code> (même processus qu’à l’épisode 23).
+Aucune valeur ne décrit une économie réelle.</p>
+</blockquote>
+<h4 id="objectifs">1. Objectifs</h4>
+<ol type="1">
+<li>Lire le programme bloc par bloc : chaque bloc est un épisode.</li>
+<li>L’exécuter et retrouver les résultats de l’épisode 23.</li>
+<li>Le traduire en R.</li>
+</ol>
+<h4 id="fichiers-du-projet-dossier-projet_final-de-larchive">2. Fichiers
+du projet (dossier <code>projet_final/</code> de l’archive)</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fichier</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>simuler_donnees.py</code></td>
+<td>crée <code>menages_fictifs.csv</code> (360 lignes d’entraînement,
+120 de validation, 120 de test)</td>
+</tr>
+<tr class="even">
+<td><code>menages_fictifs.csv</code></td>
+<td>les données, communes aux deux programmes</td>
+</tr>
+<tr class="odd">
+<td><code>mlp_projet_final.py</code></td>
+<td>le programme Python, 86 lignes, NumPy seul</td>
+</tr>
+<tr class="even">
+<td><code>mlp_projet_final.R</code></td>
+<td>le programme R, 91 lignes, R de base</td>
+</tr>
+</tbody>
+</table>
+<p>Lancer : <code>python simuler_donnees.py</code>, puis
+<code>python mlp_projet_final.py</code> ou
+<code>Rscript mlp_projet_final.R</code>, depuis le dossier
+<code>projet_final/</code>.</p>
+<h4 id="les-sept-blocs">3. Les sept blocs</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Bloc</th>
+<th>Contenu</th>
+<th>Épisodes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Lire les données ; indices des trois jeux</td>
+<td>23</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Centrer et réduire avec les statistiques du jeu d’entraînement</td>
+<td>23</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Architecture <code>[3, 16, 16, 1]</code> ; initialisation de Xavier
+; biais nuls</td>
+<td>8, 10, 19</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>avant</code> (cache des activations) et
+<code>perte</code></td>
+<td>11, 13</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>arriere</code> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>Y</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\Delta^{(L)}=(\hat Y-Y)/n</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mi>J</mi><mi>/</mi><mi>∂</mi><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><msup><mi>Δ</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></mrow></msup><msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>+</mo><mi>λ</mi><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\partial J/\partial W^{(\ell)}=\Delta^{(\ell)\top}A^{(\ell-1)}+\lambda W^{(\ell)}</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow></msup><msup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊙</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>A</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta^{(\ell-1)}=(\Delta^{(\ell)}W^{(\ell)})\odot(1-A^{(\ell-1)2})</annotation></semantics></math></td>
+<td>14 à 16, 21</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Boucle : mélange, mini-lots de 32, Adam, arrêt précoce (patience
+40)</td>
+<td>17, 18, 20, 21</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>RMSE sur le test ; régression linéaire de référence</td>
+<td>13, 23</td>
+</tr>
+</tbody>
+</table>
+<p>Convention : une ligne par observation, d’où <code>A @ W.T</code>
+(les épisodes 11 et 16 utilisaient des vecteurs colonnes).</p>
+<h4 id="sorties-réelles">4. Sorties réelles</h4>
+<p><strong>Python</strong> (NumPy 2.5.5) :</p>
+<pre><code>époque  20   J entraînement = 0.0274   J validation = 0.0251
+...
+époque 180   J entraînement = 0.0205   J validation = 0.0203
+arrêt à l&#39;époque 184 ; poids retenus : époque 144
+RMSE test, régression linéaire : 5.47
+RMSE test, MLP (3, 16, 16, 1) : 4.17</code></pre>
+<p>Ce sont exactement les nombres de l’épisode 23.</p>
+<p><strong>R</strong> (version 4.3.3) :</p>
+<pre><code>arrêt à l&#39;époque 158 ; poids retenus : époque 118
+RMSE test, régression linéaire : 5.47
+RMSE test, MLP (3, 16, 16, 1) : 4.09</code></pre>
+<p>La régression linéaire coïncide ; le MLP diffère parce que le
+générateur aléatoire de R ne tire ni les mêmes poids initiaux ni les
+mêmes mélanges que NumPy.</p>
+<p><strong>Changer une ligne</strong> (programme Python réellement
+relancé) :</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ligne modifiée</th>
+<th>RMSE test</th>
+<th>Lecture</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(programme d’origine)</td>
+<td>4,17</td>
+<td>référence</td>
+</tr>
+<tr class="even">
+<td><code>couches = [3, 1]</code></td>
+<td>5,46</td>
+<td>sans couche cachée : une régression linéaire (MCO : 5,47)</td>
+</tr>
+<tr class="odd">
+<td><code>couches = [3, 4, 1]</code></td>
+<td>4,20</td>
+<td>21 paramètres font presque aussi bien que 353</td>
+</tr>
+<tr class="even">
+<td><code>couches = [3, 64, 64, 1]</code></td>
+<td>4,15</td>
+<td>voir grand n’apporte presque rien (plancher du bruit : 4,01)</td>
+</tr>
+<tr class="odd">
+<td><code>eta = 0.5</code></td>
+<td>6,71</td>
+<td>pas trop grands</td>
+</tr>
+<tr class="even">
+<td><code>lam = 0.1</code></td>
+<td>5,46</td>
+<td>pénalité trop forte : réseau presque linéaire</td>
+</tr>
+</tbody>
+</table>
+<h4 id="correspondances-python-r">5. Correspondances Python → R</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Python (NumPy)</th>
+<th>R</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>A[-1] @ W[l].T + b[l]</code></td>
+<td><code>sweep(A[[l]] %*% t(W[[l]]), 2, b[[l]], "+")</code></td>
+</tr>
+<tr class="even">
+<td><code>D.T @ A[l]</code></td>
+<td><code>t(D) %*% A[[l]]</code></td>
+</tr>
+<tr class="odd">
+<td><code>D.sum(0)</code></td>
+<td><code>colSums(D)</code></td>
+</tr>
+<tr class="even">
+<td><code>rng.permutation(tr)</code></td>
+<td><code>sample(tr)</code></td>
+</tr>
+<tr class="odd">
+<td><code>X[tr].std(0)</code></td>
+<td><code>apply(X[tr, ], 2, ect)</code> (<code>sd()</code> divise par
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>)</td>
+</tr>
+<tr class="even">
+<td><code>np.linalg.lstsq(Xc, C[tr])</code></td>
+<td><code>lm(C ~ R + T + A, data = d[tr, ])</code></td>
+</tr>
+</tbody>
+</table>
+<p>Pièges : indices à partir de 1 ; <code>Z[lot, , drop = FALSE]</code>
+pour qu’une seule ligne reste une matrice.</p>
+<h4 id="vérification-calculsverification_ep24.py">6. Vérification
+(<code>calculs/verification_ep24.py</code>)</h4>
+<ul>
+<li>Exécute le programme Python et contrôle sa sortie ; exécute le
+programme R et contrôle la sortie affichée dans le film.</li>
+<li>Relance les cinq variantes « une ligne modifiée ».</li>
+<li>Contrôle les gradients Python par différences finies.</li>
+<li><strong>Contrôle croisé</strong> : avec les mêmes poids initiaux
+transmis de Python à R, la perte et plusieurs composantes des gradients
+coïncident à
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo>−</mo><mn>10</mn></mrow></msup><annotation encoding="application/x-tex">10^{-10}</annotation></semantics></math>
+près.</li>
+</ul>
+<h4 id="statut-des-contenus-à-lire-avant-dutiliser-le-film">7. Statut
+des contenus — à lire avant d’utiliser le film</h4>
+<ul>
+<li><strong>Code affiché</strong> : lu directement dans les fichiers du
+projet au moment du rendu ; les commentaires de fin de ligne sont
+retirés à l’écran, et l’affichage tous les 20 pas est omis dans la scène
+du bloc 6 (signalé à l’écran).</li>
+<li><strong>Le code R a été exécuté</strong> (R 4.3.3 a pu être installé
+pour cet épisode). En revanche, les extraits R montrés dans les épisodes
+précédents (11, 12, 19, 20…) n’avaient pas été exécutés au moment de
+leur production.</li>
+<li><strong>Les variantes</strong> sont des exécutions uniques (une
+graine) : les écarts entre 4,15 ; 4,17 et 4,20 sont de l’ordre de la
+variabilité entre initialisations (4,11 à 4,29 à l’épisode 23) et ne
+sont pas des différences établies. Le film dit « presque aussi bien » et
+« presque rien ».</li>
+<li><strong>« 86 lignes »</strong> compte les commentaires et les lignes
+vides.</li>
+<li><strong>Affirmation générale non démontrée</strong> : les
+bibliothèques d’apprentissage profond « dérivent automatiquement et
+fournissent les optimiseurs » (description d’usage).</li>
+<li><strong>Simplifications du programme</strong> : pas de sauvegarde
+des poids, pas de gestion des erreurs, pas de recherche
+d’hyperparamètres, un seul découpage. C’est un programme d’enseignement,
+non un outil de production.</li>
+</ul>
+<h4 id="exercices">8. Exercices</h4>
+<ol type="1">
+<li>Remplacer tanh par ReLU dans <code>avant</code> et
+<code>arriere</code> (que devient <code>1 - A[l] ** 2</code> ?) et
+comparer.</li>
+<li>Ajouter une quatrième variable explicative simulée, sans effet sur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+: la RMSE de test change-t-elle ?</li>
+<li>Remplacer Adam par la descente simple : combien d’époques faut-il
+?</li>
+<li>Refaire tourner le programme avec cinq graines d’initialisation et
+donner l’intervalle des RMSE.</li>
+<li>En R, remplacer <code>ect</code> par <code>sd</code> : la sortie
+change-t-elle ? Expliquer.</li>
+</ol>
+<h4 id="bibliographie-références-vérifiées-en-ligne">9. Bibliographie
+(références vérifiées en ligne)</h4>
+<ul>
+<li>Goodfellow, I., Bengio, Y., Courville, A. (2016). <em>Deep
+Learning</em>. Cambridge (MA) : The MIT Press.</li>
+<li>Harris, C. R., et al. (2020). Array programming with NumPy.
+<em>Nature</em>, 585(7825), 357–362.</li>
+<li>R Core Team (2024). <em>R: A Language and Environment for
+Statistical Computing</em>, version 4.3.3. R Foundation for Statistical
+Computing (référence d’usage, non vérifiée en ligne).</li>
+</ul>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

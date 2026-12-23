@@ -1,0 +1,272 @@
+1
+00:00:06,000 --> 00:00:17,100
+Nous avons maintenant toutes les pièces : l'initialisation, la propagation avant, la perte, la rétropropagation, la mise à jour.
+
+2
+00:00:17,900 --> 00:00:25,367
+Il reste à les assembler en une procédure : l'entraînement. Et à régler trois boutons.
+
+3
+00:00:26,167 --> 00:00:32,067
+Le nombre d'époques, la taille des lots, et le taux d'apprentissage.
+
+4
+00:00:34,567 --> 00:00:39,600
+Premier objectif : le vocabulaire. Lot, itération, époque.
+
+5
+00:00:40,400 --> 00:00:46,400
+Deuxième objectif : la boucle d'entraînement, sur un exemple complet.
+
+6
+00:00:47,200 --> 00:00:53,867
+Troisième objectif : l'effet de la taille du lot, et du taux d'apprentissage.
+
+7
+00:00:55,667 --> 00:01:03,833
+Ouvrons nos quatre espaces. Voici un jeu de 200 observations : chaque point en représente une.
+
+8
+00:01:04,633 --> 00:01:16,700
+Comme à l'épisode 18, on ne calcule pas le gradient sur toutes à la fois. On les mélange, puis on les découpe en lots. Ici, des lots de 20.
+
+9
+00:01:17,500 --> 00:01:28,600
+Premier lot : vingt observations tirées au hasard. Propagation avant, perte, rétropropagation, mise à jour. C'est une itération.
+
+10
+00:01:29,400 --> 00:01:38,500
+Deuxième lot : vingt autres observations, une deuxième mise à jour. Puis le troisième. Et ainsi de suite.
+
+11
+00:01:39,300 --> 00:01:46,500
+Après dix itérations, toutes les observations ont servi une fois. C'est une époque.
+
+12
+00:01:47,300 --> 00:01:56,667
+Le nombre d'itérations par époque est donc N sur B, arrondi à l'entier supérieur. Ici : 200 sur 20, soit 10.
+
+13
+00:01:57,467 --> 00:02:07,100
+Puis on recommence : nouveau mélange, nouvelle époque. Le nombre total de mises à jour est le produit des deux.
+
+14
+00:02:07,900 --> 00:02:15,844
+Avec cent époques : mille mises à jour. Autre exemple : mille observations, par lots de 32.
+
+15
+00:02:15,844 --> 00:02:23,700
+Mille sur 32 donne 31,25 : il faut 32 lots, dont un dernier, incomplet, de 8 observations.
+
+16
+00:02:25,499 --> 00:02:33,440
+Écrivons la procédure. Pour chaque époque : on mélange les données. Puis, pour chaque lot :
+
+17
+00:02:33,440 --> 00:02:41,032
+propagation avant ; calcul de la perte ; rétropropagation ; mise à jour des paramètres.
+
+18
+00:02:41,832 --> 00:02:48,120
+Faisons-la tourner. Deux cents points simulés : un sinus, plus du bruit.
+
+19
+00:02:48,120 --> 00:02:57,465
+Un réseau d'une couche cachée de seize neurones, initialisé selon Xavier. Des lots de 20, et êta égale 0,1.
+
+20
+00:02:58,265 --> 00:03:07,465
+Avant l'entraînement, avec ses poids aléatoires, la courbe du modèle ignore le nuage. La perte vaut 0,127.
+
+21
+00:03:08,265 --> 00:03:15,732
+Après une époque, soit dix mises à jour, elle s'est inclinée dans le bon sens : 0,077.
+
+22
+00:03:16,532 --> 00:03:21,032
+Cinq époques, puis dix : elle commence à se courber.
+
+23
+00:03:21,832 --> 00:03:29,465
+Vingt, cinquante, cent époques : la courbe épouse le nuage. La perte est tombée à 0,022.
+
+24
+00:03:30,265 --> 00:03:41,132
+Mille mises à jour ont suffi. Personne n'a donné au réseau la forme de la courbe : il l'a trouvée en répétant la même boucle.
+
+25
+00:03:42,932 --> 00:03:52,665
+Pour suivre un entraînement, on trace la perte en fonction du nombre d'époques. C'est la courbe d'apprentissage.
+
+26
+00:03:53,465 --> 00:04:00,720
+La voici, pour notre exemple. Une chute rapide dès la première époque ; un palier ;
+
+27
+00:04:00,720 --> 00:04:08,499
+une seconde chute entre la cinquième et la vingtième époque ; puis un lent aplatissement.
+
+28
+00:04:09,299 --> 00:04:15,412
+Quand la courbe s'aplatit, les époques supplémentaires rapportent peu.
+
+29
+00:04:15,412 --> 00:04:24,232
+Ici, nous savons même pourquoi : le bruit que nous avons ajouté aux données pèse 0,016 dans la perte.
+
+30
+00:04:25,032 --> 00:04:37,099
+Descendre nettement en dessous, ce ne serait plus apprendre la courbe : ce serait apprendre le bruit. Ce sera le sujet du prochain épisode.
+
+31
+00:04:37,899 --> 00:04:46,209
+Dernière remarque : un entraînement dépend du hasard, par l'initialisation et par les mélanges.
+
+32
+00:04:46,209 --> 00:04:52,332
+Recommençons trois fois, avec d'autres tirages, sur les mêmes données.
+
+33
+00:04:53,132 --> 00:05:01,426
+Les débuts diffèrent ; mais les quatre courbes finissent au même niveau : entre 0,021 et 0,022.
+
+34
+00:05:01,426 --> 00:05:07,799
+Quand on compare deux réglages, il faut garder cette variabilité en tête.
+
+35
+00:05:09,599 --> 00:05:21,499
+Premier réglage : la taille du lot. Refaisons l'entraînement trois fois, pendant trente époques, en ne changeant que B : 200, 20, puis 1.
+
+36
+00:05:22,299 --> 00:05:34,032
+Avec B égale 200, le lot complet : une seule mise à jour par époque, trente en tout. Le gradient est exact, mais on avance peu : 0,069.
+
+37
+00:05:34,832 --> 00:05:42,899
+Avec B égale 20 : dix mises à jour par époque, trois cents en tout. La perte descend à 0,026.
+
+38
+00:05:43,699 --> 00:05:49,463
+Avec B égale 1 : six mille mises à jour. Le départ est fulgurant :
+
+39
+00:05:49,463 --> 00:05:56,799
+0,037 dès la première époque. Mais ensuite la courbe s'agite, sans se poser : 0,031.
+
+40
+00:05:57,599 --> 00:06:09,065
+C'est le compromis de l'épisode 18. Un petit lot donne beaucoup de pas, mais bruités. Un grand lot donne des pas précis, mais rares.
+
+41
+00:06:09,865 --> 00:06:15,634
+Prudence : c'est un seul exemple, avec le même êta pour les trois.
+
+42
+00:06:15,634 --> 00:06:24,199
+En pratique, on choisit souvent des lots de quelques dizaines à quelques centaines d'observations.
+
+43
+00:06:25,999 --> 00:06:35,599
+Second réglage : le taux d'apprentissage. Gardons des lots de 20, et essayons quatre valeurs de êta.
+
+44
+00:06:36,399 --> 00:06:46,465
+Êta égale 0,001 : la perte descend, mais avec une lenteur désespérante. Après trente époques, elle n'est qu'à 0,084.
+
+45
+00:06:47,265 --> 00:06:51,465
+Êta égale 0,1, notre réglage : 0,026.
+
+46
+00:06:52,265 --> 00:06:58,126
+Êta égale 0,5 : la perte descend à 0,07, remonte à 0,11, redescend.
+
+47
+00:06:58,126 --> 00:07:05,299
+Elle finit à 0,025, mais la courbe est instable : on est au bord de la divergence.
+
+48
+00:07:06,099 --> 00:07:11,861
+Êta égale 1 : dès la première époque, la perte dépasse le million.
+
+49
+00:07:11,861 --> 00:07:19,632
+Les pas sont trop grands : comme sur la parabole de l'épisode 17, l'entraînement diverge.
+
+50
+00:07:20,432 --> 00:07:30,292
+Comment choisir ? L'usage est d'essayer plusieurs ordres de grandeur, et de comparer les courbes d'apprentissage.
+
+51
+00:07:30,292 --> 00:07:37,099
+Trop plate : êta est trop petit. Elle explose, ou s'agite : il est trop grand.
+
+52
+00:07:38,899 --> 00:07:46,407
+Faut-il garder le même êta du début à la fin ? Pas nécessairement. Une idée courante :
+
+53
+00:07:46,407 --> 00:07:53,565
+de grands pas au début, pour avancer vite ; de petits pas à la fin, pour se poser.
+
+54
+00:07:54,365 --> 00:08:05,899
+Par exemple, on multiplie êta par un facteur gamma, un peu inférieur à 1, à chaque époque. Prenons 0,1 au départ, et gamma égale 0,9.
+
+55
+00:08:06,699 --> 00:08:12,599
+Êta part de 0,1 ; à la trentième époque, il ne vaut plus que 0,0047.
+
+56
+00:08:16,799 --> 00:08:28,965
+Reprenons le cas le plus agité : des lots d'une seule observation. Avec êta constant, la courbe ne se pose pas : 0,031 après trente époques.
+
+57
+00:08:29,765 --> 00:08:41,132
+Avec le taux décroissant : même départ rapide ; puis le bruit s'apaise à mesure que les pas raccourcissent. La perte finit à 0,022.
+
+58
+00:08:41,932 --> 00:08:49,232
+Là encore, c'est un exemple, pas une règle : gamma est un réglage de plus à choisir.
+
+59
+00:08:51,032 --> 00:08:57,239
+En code, la boucle d'entraînement tient en quelques lignes. En Python :
+
+60
+00:08:57,239 --> 00:09:06,332
+une boucle sur les époques, un mélange, une boucle sur les lots, et les fonctions des épisodes 11 et 16.
+
+61
+00:09:07,132 --> 00:09:14,665
+En R, la structure est identique : sample pour le mélange, seq pour parcourir les lots.
+
+62
+00:09:16,465 --> 00:09:20,099
+Résumons.
+
+63
+00:09:20,899 --> 00:09:25,999
+Un lot : les B observations utilisées pour une mise à jour.
+
+64
+00:09:26,799 --> 00:09:34,799
+Une époque : un passage complet sur les données, soit N sur B itérations, arrondi au-dessus.
+
+65
+00:09:35,599 --> 00:09:43,765
+Le taux d'apprentissage : la longueur du pas. Trop petit, on piétine ; trop grand, on diverge.
+
+66
+00:09:44,565 --> 00:09:52,532
+Et la courbe d'apprentissage, la perte au fil des époques : c'est notre outil de diagnostic.
+
+67
+00:09:54,132 --> 00:10:00,157
+Jusqu'ici, nous avons mesuré la perte sur les données d'entraînement.
+
+68
+00:10:00,157 --> 00:10:08,365
+Mais un réseau peut les apprendre trop bien, bruit compris. Comment le détecter, et l'éviter ?
+

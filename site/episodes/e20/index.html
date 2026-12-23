@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 20 — L&#x27;entraînement : epochs, batches, learning rate · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-D">Partie D</a> › Épisode 20</nav>
+<article class="fiche partie-y">
+<p class="surtitre">Épisode 20 · Partie D · 10 min 13 s</p>
+<h1>L&#x27;entraînement : epochs, batches, learning rate</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e20/affiche.jpg" data-hls="../../media/e20/index.m3u8" aria-label="L&#x27;entraînement : epochs, batches, learning rate">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e20/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e19/">← Épisode 19 · Initialisation des poids : Xavier (Glorot) et He</a>
+<a class="suiv" href="../e21/">Épisode 21 · Surapprentissage (overfitting) et régularisation : arrêt précoce, L2, dropout →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:06</strong> Nous avons maintenant toutes les pièces :
+l’initialisation, la propagation avant, la perte, la rétropropagation,
+la mise à jour.</li>
+<li><strong>00:17</strong> Il reste à les assembler en une procédure :
+l’entraînement. Et à régler trois boutons.</li>
+<li><strong>00:26</strong> Le nombre d’époques, la taille des lots, et
+le taux d’apprentissage.</li>
+<li><strong>00:34</strong> Premier objectif : le vocabulaire. Lot,
+itération, époque.</li>
+<li><strong>00:40</strong> Deuxième objectif : la boucle d’entraînement,
+sur un exemple complet.</li>
+<li><strong>00:47</strong> Troisième objectif : l’effet de la taille du
+lot, et du taux d’apprentissage.</li>
+<li><strong>00:55</strong> Ouvrons nos quatre espaces. Voici un jeu de
+200 observations : chaque point en représente une.</li>
+<li><strong>01:04</strong> Comme à l’épisode 18, on ne calcule pas le
+gradient sur toutes à la fois. On les mélange, puis on les découpe en
+lots. Ici, des lots de 20.</li>
+<li><strong>01:17</strong> Premier lot : vingt observations tirées au
+hasard. Propagation avant, perte, rétropropagation, mise à jour. C’est
+une itération.</li>
+<li><strong>01:29</strong> Deuxième lot : vingt autres observations, une
+deuxième mise à jour. Puis le troisième. Et ainsi de suite.</li>
+<li><strong>01:39</strong> Après dix itérations, toutes les observations
+ont servi une fois. C’est une époque.</li>
+<li><strong>01:47</strong> Le nombre d’itérations par époque est donc N
+sur B, arrondi à l’entier supérieur. Ici : 200 sur 20, soit 10.</li>
+<li><strong>01:57</strong> Puis on recommence : nouveau mélange,
+nouvelle époque. Le nombre total de mises à jour est le produit des
+deux.</li>
+<li><strong>02:07</strong> Avec cent époques : mille mises à jour. Autre
+exemple : mille observations, par lots de 32.</li>
+<li><strong>02:15</strong> Mille sur 32 donne 31,25 : il faut 32 lots,
+dont un dernier, incomplet, de 8 observations.</li>
+<li><strong>02:25</strong> Écrivons la procédure. Pour chaque époque :
+on mélange les données. Puis, pour chaque lot :</li>
+<li><strong>02:33</strong> propagation avant ; calcul de la perte ;
+rétropropagation ; mise à jour des paramètres.</li>
+<li><strong>02:41</strong> Faisons-la tourner. Deux cents points simulés
+: un sinus, plus du bruit.</li>
+<li><strong>02:48</strong> Un réseau d’une couche cachée de seize
+neurones, initialisé selon Xavier. Des lots de 20, et êta égale
+0,1.</li>
+<li><strong>02:58</strong> Avant l’entraînement, avec ses poids
+aléatoires, la courbe du modèle ignore le nuage. La perte vaut
+0,127.</li>
+<li><strong>03:08</strong> Après une époque, soit dix mises à jour, elle
+s’est inclinée dans le bon sens : 0,077.</li>
+<li><strong>03:16</strong> Cinq époques, puis dix : elle commence à se
+courber.</li>
+<li><strong>03:21</strong> Vingt, cinquante, cent époques : la courbe
+épouse le nuage. La perte est tombée à 0,022.</li>
+<li><strong>03:30</strong> Mille mises à jour ont suffi. Personne n’a
+donné au réseau la forme de la courbe : il l’a trouvée en répétant la
+même boucle.</li>
+<li><strong>03:42</strong> Pour suivre un entraînement, on trace la
+perte en fonction du nombre d’époques. C’est la courbe
+d’apprentissage.</li>
+<li><strong>03:53</strong> La voici, pour notre exemple. Une chute
+rapide dès la première époque ; un palier ;</li>
+<li><strong>04:00</strong> une seconde chute entre la cinquième et la
+vingtième époque ; puis un lent aplatissement.</li>
+<li><strong>04:09</strong> Quand la courbe s’aplatit, les époques
+supplémentaires rapportent peu.</li>
+<li><strong>04:15</strong> Ici, nous savons même pourquoi : le bruit que
+nous avons ajouté aux données pèse 0,016 dans la perte.</li>
+<li><strong>04:25</strong> Descendre nettement en dessous, ce ne serait
+plus apprendre la courbe : ce serait apprendre le bruit. Ce sera le
+sujet du prochain épisode.</li>
+<li><strong>04:37</strong> Dernière remarque : un entraînement dépend du
+hasard, par l’initialisation et par les mélanges.</li>
+<li><strong>04:46</strong> Recommençons trois fois, avec d’autres
+tirages, sur les mêmes données.</li>
+<li><strong>04:53</strong> Les débuts diffèrent ; mais les quatre
+courbes finissent au même niveau : entre 0,021 et 0,022.</li>
+<li><strong>05:01</strong> Quand on compare deux réglages, il faut
+garder cette variabilité en tête.</li>
+<li><strong>05:09</strong> Premier réglage : la taille du lot. Refaisons
+l’entraînement trois fois, pendant trente époques, en ne changeant que B
+: 200, 20, puis 1.</li>
+<li><strong>05:22</strong> Avec B égale 200, le lot complet : une seule
+mise à jour par époque, trente en tout. Le gradient est exact, mais on
+avance peu : 0,069.</li>
+<li><strong>05:34</strong> Avec B égale 20 : dix mises à jour par
+époque, trois cents en tout. La perte descend à 0,026.</li>
+<li><strong>05:43</strong> Avec B égale 1 : six mille mises à jour. Le
+départ est fulgurant :</li>
+<li><strong>05:49</strong> 0,037 dès la première époque. Mais ensuite la
+courbe s’agite, sans se poser : 0,031.</li>
+<li><strong>05:57</strong> C’est le compromis de l’épisode 18. Un petit
+lot donne beaucoup de pas, mais bruités. Un grand lot donne des pas
+précis, mais rares.</li>
+<li><strong>06:09</strong> Prudence : c’est un seul exemple, avec le
+même êta pour les trois.</li>
+<li><strong>06:15</strong> En pratique, on choisit souvent des lots de
+quelques dizaines à quelques centaines d’observations.</li>
+<li><strong>06:25</strong> Second réglage : le taux d’apprentissage.
+Gardons des lots de 20, et essayons quatre valeurs de êta.</li>
+<li><strong>06:36</strong> Êta égale 0,001 : la perte descend, mais avec
+une lenteur désespérante. Après trente époques, elle n’est qu’à
+0,084.</li>
+<li><strong>06:47</strong> Êta égale 0,1, notre réglage : 0,026.</li>
+<li><strong>06:52</strong> Êta égale 0,5 : la perte descend à 0,07,
+remonte à 0,11, redescend.</li>
+<li><strong>06:58</strong> Elle finit à 0,025, mais la courbe est
+instable : on est au bord de la divergence.</li>
+<li><strong>07:06</strong> Êta égale 1 : dès la première époque, la
+perte dépasse le million.</li>
+<li><strong>07:11</strong> Les pas sont trop grands : comme sur la
+parabole de l’épisode 17, l’entraînement diverge.</li>
+<li><strong>07:20</strong> Comment choisir ? L’usage est d’essayer
+plusieurs ordres de grandeur, et de comparer les courbes
+d’apprentissage.</li>
+<li><strong>07:30</strong> Trop plate : êta est trop petit. Elle
+explose, ou s’agite : il est trop grand.</li>
+<li><strong>07:38</strong> Faut-il garder le même êta du début à la fin
+? Pas nécessairement. Une idée courante :</li>
+<li><strong>07:46</strong> de grands pas au début, pour avancer vite ;
+de petits pas à la fin, pour se poser.</li>
+<li><strong>07:54</strong> Par exemple, on multiplie êta par un facteur
+gamma, un peu inférieur à 1, à chaque époque. Prenons 0,1 au départ, et
+gamma égale 0,9.</li>
+<li><strong>08:06</strong> Êta part de 0,1 ; à la trentième époque, il
+ne vaut plus que 0,0047.</li>
+<li><strong>08:16</strong> Reprenons le cas le plus agité : des lots
+d’une seule observation. Avec êta constant, la courbe ne se pose pas :
+0,031 après trente époques.</li>
+<li><strong>08:29</strong> Avec le taux décroissant : même départ rapide
+; puis le bruit s’apaise à mesure que les pas raccourcissent. La perte
+finit à 0,022.</li>
+<li><strong>08:41</strong> Là encore, c’est un exemple, pas une règle :
+gamma est un réglage de plus à choisir.</li>
+<li><strong>08:51</strong> En code, la boucle d’entraînement tient en
+quelques lignes. En Python :</li>
+<li><strong>08:57</strong> une boucle sur les époques, un mélange, une
+boucle sur les lots, et les fonctions des épisodes 11 et 16.</li>
+<li><strong>09:07</strong> En R, la structure est identique : sample
+pour le mélange, seq pour parcourir les lots.</li>
+<li><strong>09:16</strong> Résumons.</li>
+<li><strong>09:20</strong> Un lot : les B observations utilisées pour
+une mise à jour.</li>
+<li><strong>09:26</strong> Une époque : un passage complet sur les
+données, soit N sur B itérations, arrondi au-dessus.</li>
+<li><strong>09:35</strong> Le taux d’apprentissage : la longueur du pas.
+Trop petit, on piétine ; trop grand, on diverge.</li>
+<li><strong>09:44</strong> Et la courbe d’apprentissage, la perte au fil
+des époques : c’est notre outil de diagnostic.</li>
+<li><strong>09:54</strong> Jusqu’ici, nous avons mesuré la perte sur les
+données d’entraînement.</li>
+<li><strong>10:00</strong> Mais un réseau peut les apprendre trop bien,
+bruit compris. Comment le détecter, et l’éviter ?</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3
+id="lentraînement-époques-epochs-lots-batches-et-taux-dapprentissage-learning-rate">L’entraînement
+: époques (epochs), lots (batches) et taux d’apprentissage (learning
+rate)</h3>
+<p><strong>Durée</strong> : environ 10 min · <strong>Prérequis</strong>
+: épisodes 11, 16, 17, 18, 19 · <strong>Suite</strong> : épisode 21
+(surapprentissage et régularisation)</p>
+<blockquote>
+<p>Toutes les données de cet épisode sont <strong>simulées</strong> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo>sin</mo><mi>x</mi><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">y=\sin x+\varepsilon</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>∼</mo><mi>𝒩</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><msup><mn>2</mn><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\varepsilon\sim\mathcal N(0;\,0{,}2^2)</annotation></semantics></math>,
+200 points,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+uniforme sur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mo>−</mo><mn>3</mn><mo>;</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-3;3]</annotation></semantics></math>
+(graine 1). Ce ne sont pas des données réelles.</p>
+</blockquote>
+<h4 id="objectifs">1. Objectifs</h4>
+<ol type="1">
+<li>Fixer le vocabulaire : lot (<em>batch</em>), itération, époque
+(<em>epoch</em>).</li>
+<li>Écrire la boucle d’entraînement et la voir tourner sur un exemple
+complet.</li>
+<li>Observer l’effet de la taille du lot et du taux
+d’apprentissage.</li>
+</ol>
+<h4 id="plan-du-film">2. Plan du film</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scène</th>
+<th>Contenu</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>Les pièces sont réunies ; trois réglages ; objectifs</td>
+<td>introduction</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>200 observations, lots de 20 ; itération, époque ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><mi>N</mi><mi>/</mi><mi>B</mi><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil N/B\rceil</annotation></semantics></math></td>
+<td>concept + calcul</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>La boucle d’entraînement ; le modèle s’ajuste aux données (époques 0
+à 100)</td>
+<td>simulation</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>Courbe d’apprentissage ; plancher du bruit ; variabilité entre
+tirages</td>
+<td>simulation</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>Taille du lot :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">B=200</annotation></semantics></math>,
+20, 1</td>
+<td>simulation</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>Taux d’apprentissage :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>001</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}001</annotation></semantics></math>
+; 0,1 ; 0,5 ; 1</td>
+<td>simulation</td>
+</tr>
+<tr class="odd">
+<td>S6a</td>
+<td>Taux décroissant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>e</mi></msub><mo>=</mo><msub><mi>η</mi><mn>0</mn></msub><msup><mi>γ</mi><mi>e</mi></msup></mrow><annotation encoding="application/x-tex">\eta_e=\eta_0\gamma^e</annotation></semantics></math></td>
+<td>simulation</td>
+</tr>
+<tr class="even">
+<td>S6b</td>
+<td>Code Python (NumPy) et R</td>
+<td>pratique</td>
+</tr>
+<tr class="odd">
+<td>S7</td>
+<td>Synthèse, annonce de l’épisode 21, références</td>
+<td>synthèse</td>
+</tr>
+</tbody>
+</table>
+<h4 id="définitions-et-formules">3. Définitions et formules</h4>
+<ul>
+<li><strong>Lot</strong> (<em>batch</em>) : les
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+observations utilisées pour une mise à jour.</li>
+<li><strong>Itération</strong> : une mise à jour des paramètres.</li>
+<li><strong>Époque</strong> (<em>epoch</em>) : un passage complet sur
+les
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+observations, soit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><mi>N</mi><mi>/</mi><mi>B</mi><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil N/B\rceil</annotation></semantics></math>
+itérations.</li>
+<li>Nombre total de mises à jour :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">époques</mtext><mo>×</mo><mo stretchy="false" form="prefix">⌈</mo><mi>N</mi><mi>/</mi><mi>B</mi><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\text{époques}\times\lceil N/B\rceil</annotation></semantics></math>.</li>
+<li>Exemples :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">N=200</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">B=20</annotation></semantics></math>
+: 10 itérations par époque, 1 000 mises à jour en 100 époques.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>000</mn></mrow><annotation encoding="application/x-tex">N=1\,000</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">B=32</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>31</mn><mo>,</mo><mn>25</mn><mo>→</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">31{,}25\to32</annotation></semantics></math>
+lots (31 lots de 32 et un lot de 8).</li>
+<li>Coût suivi :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mfrac displaystyle="true"><mn>1</mn><mi>N</mi></mfrac><msub><mo>∑</mo><mi>i</mi></msub><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">J=\dfrac1N\sum_i\tfrac12(\hat y_i-y_i)^2</annotation></semantics></math>,
+calculé sur l’ensemble des 200 points à la fin de chaque époque.</li>
+</ul>
+<h4 id="protocole-de-la-simulation">4. Protocole de la simulation</h4>
+<p>Réseau
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,16,1)</annotation></semantics></math>,
+activation tanh, sortie linéaire ; initialisation de Xavier (variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>+</mo><msub><mi>n</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2/(n_{in}+n_{out})</annotation></semantics></math>),
+biais nuls (graine 0) ; descente de gradient par mini-lots, données
+mélangées à chaque époque ; sauf mention contraire
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">B=20</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}1</annotation></semantics></math>.</p>
+<p><strong>Entraînement de référence</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">B=20</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}1</annotation></semantics></math>)
+:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Époque</th>
+<th>0</th>
+<th>1</th>
+<th>5</th>
+<th>10</th>
+<th>20</th>
+<th>50</th>
+<th>100</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math></td>
+<td>0,127</td>
+<td>0,077</td>
+<td>0,068</td>
+<td>0,045</td>
+<td>0,030</td>
+<td>0,024</td>
+<td>0,022</td>
+</tr>
+</tbody>
+</table>
+<p>Part du bruit dans
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+sur cet échantillon :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mspace width="0.167em"></mspace><mover><msup><mi>ε</mi><mn>2</mn></msup><mo accent="true">¯</mo></mover><mo>=</mo><mn>0</mn><mo>,</mo><mn>016</mn></mrow><annotation encoding="application/x-tex">\tfrac12\,\overline{\varepsilon^2}=0{,}016</annotation></semantics></math>
+(valeur théorique
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn><mo>,</mo><mn>02</mn></mrow><annotation encoding="application/x-tex">\tfrac12\sigma^2=0{,}02</annotation></semantics></math>).
+Trois autres tirages (graines 1, 2, 3 pour l’initialisation et les
+mélanges, mêmes données) :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+final = 0,021 ; 0,022 ; 0,022.</p>
+<p><strong>Taille du lot</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}1</annotation></semantics></math>,
+30 époques) :</p>
+<table>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math></th>
+<th>Itérations / époque</th>
+<th>Mises à jour</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+final</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>200</td>
+<td>1</td>
+<td>30</td>
+<td>0,069</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>10</td>
+<td>300</td>
+<td>0,026</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>200</td>
+<td>6 000</td>
+<td>0,031 (0,037 dès l’époque 1)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Taux d’apprentissage</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">B=20</annotation></semantics></math>,
+30 époques) :</p>
+<table>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+après 30 époques</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0,001</td>
+<td>0,084</td>
+<td>trop lent</td>
+</tr>
+<tr class="even">
+<td>0,1</td>
+<td>0,026</td>
+<td>convient</td>
+</tr>
+<tr class="odd">
+<td>0,5</td>
+<td>0,025 (après 0,07 puis 0,11 aux époques 1 et 2)</td>
+<td>instable</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>&gt; 10⁶ dès l’époque 1</td>
+<td>diverge</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Taux décroissant</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">B=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta_0=0{,}1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\gamma=0{,}9</annotation></semantics></math>,
+30 époques ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e=0</annotation></semantics></math>
+pour la première époque) :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>η</mi><mi>e</mi></msub><annotation encoding="application/x-tex">\eta_e</annotation></semantics></math>
+= 0,1 ; 0,035 ; 0,012 ; 0,0047 pour
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+= 0, 10, 20, 29.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+final : 0,022 contre 0,031 avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>
+constant.</p>
+<h4 id="statut-des-contenus-à-lire-avant-dutiliser-le-film">5. Statut
+des contenus — à lire avant d’utiliser le film</h4>
+<ul>
+<li><strong>Tout est simulation</strong>, sur un seul jeu de données
+simulé et un seul réseau. Aucun des tableaux n’est un classement général
+; le film le dit pour la taille du lot et pour le taux décroissant.</li>
+<li><strong>Comparaison des tailles de lot</strong> : faite à
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>
+identique et à nombre d’époques identique. À nombre de mises à jour
+identique, ou avec un
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>
+ajusté à chaque
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>,
+les conclusions peuvent changer. Le temps de calcul réel n’est pas
+mesuré.</li>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}5</annotation></semantics></math></strong>
+finit légèrement plus bas que
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}1</annotation></semantics></math>
+(0,025 contre 0,026) : le verdict « instable » porte sur la forme de la
+courbe, pas sur la valeur finale. Le film l’affiche tel quel.</li>
+<li><strong>Le graphique de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta=1</annotation></semantics></math></strong>
+est une flèche hors échelle (la valeur dépasse 10⁶) ; ce n’est pas une
+courbe tracée à l’échelle.</li>
+<li><strong>Affirmations d’usage, non démontrées</strong> : « lots de
+quelques dizaines à quelques centaines d’observations » ; « essayer
+plusieurs ordres de grandeur de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>
+». Elles reflètent des recommandations pratiques (Bengio, 2012), que je
+cite de mémoire pour leur contenu précis.</li>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+est mesuré sur les données d’entraînement</strong> : il ne dit rien de
+la capacité à généraliser (épisode 21).</li>
+<li><strong>Aucun des réglages n’a été optimisé</strong> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">B=20</annotation></semantics></math>
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\gamma=0{,}9</annotation></semantics></math>
+ont été choisis pour la lisibilité.</li>
+<li><strong>Code R</strong> : non exécuté (R absent de l’environnement
+de production).</li>
+</ul>
+<h4 id="vérification">6. Vérification</h4>
+<p><code>calculs/verification_ep20.py</code> refait tous les
+entraînements avec une <strong>implémentation indépendante</strong>
+(gradients calculés observation par observation, par boucles), contrôlée
+par différences finies, et retrouve les valeurs affichées.</p>
+<h4 id="code">7. Code</h4>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoque <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">100</span>):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    perm <span class="op">=</span> rng.permutation(N)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, N, B):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        i <span class="op">=</span> perm[d:d<span class="op">+</span>B]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        cache <span class="op">=</span> avant(X[i], theta)            <span class="co"># épisode 11</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        grad  <span class="op">=</span> arriere(cache, y[i], theta)   <span class="co"># épisode 16</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> p <span class="kw">in</span> theta: theta[p] <span class="op">-=</span> eta <span class="op">*</span> grad[p]</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (epoque <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>) {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  perm <span class="ot">&lt;-</span> <span class="fu">sample</span>(N)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (d <span class="cf">in</span> <span class="fu">seq</span>(<span class="dv">1</span>, N, <span class="at">by =</span> B)) {</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> perm[d<span class="sc">:</span><span class="fu">min</span>(d <span class="sc">+</span> B <span class="sc">-</span> <span class="dv">1</span>, N)]</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># avant, arriere, mise à jour</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Le programme complet et exécutable de la simulation est la fonction
+<code>entrainer</code> de
+<code>episodes/ep20_entrainement.py</code>.</p>
+<h4 id="questions-de-contrôle">8. Questions de contrôle</h4>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>5</mn><mspace width="0.167em"></mspace><mn>000</mn></mrow><annotation encoding="application/x-tex">N=5\,000</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">B=64</annotation></semantics></math>
+: combien d’itérations par époque ? Taille du dernier lot ? (Rép. : 79 ;
+8)</li>
+<li>Combien de mises à jour pour 20 époques dans ce cas ? (Rép. : 1
+580)</li>
+<li>Avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\eta_0=0{,}2</annotation></semantics></math>
+et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\gamma=0{,}5</annotation></semantics></math>,
+que vaut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>η</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\eta_3</annotation></semantics></math>
+? (Rép. : 0,025)</li>
+<li>Une courbe d’apprentissage presque plate dès le début : que
+soupçonner ? Et si elle explose ?</li>
+<li>Pourquoi mélange-t-on les données à chaque époque ?</li>
+</ol>
+<h4 id="bibliographie-références-vérifiées-en-ligne">9. Bibliographie
+(références vérifiées en ligne)</h4>
+<ul>
+<li>Bottou, L. (2010). Large-scale machine learning with stochastic
+gradient descent. <em>Proceedings of COMPSTAT’2010</em>, Springer,
+177–186. (Le site de l’auteur indique 177–187 ; Springer indique
+177–186.)</li>
+<li>Bengio, Y. (2012). Practical recommendations for gradient-based
+training of deep architectures. In <em>Neural Networks: Tricks of the
+Trade</em> (2ᵉ éd.), LNCS 7700, Springer, 437–478. arXiv:1206.5533.</li>
+<li>Goodfellow, I., Bengio, Y., Courville, A. (2016). <em>Deep
+Learning</em>. MIT Press, chap. 8 (cité de mémoire).</li>
+</ul>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

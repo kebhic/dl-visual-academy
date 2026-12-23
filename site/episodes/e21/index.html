@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épisode 21 — Surapprentissage (overfitting) et régularisation : arrêt précoce, L2, dropout · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../#cours">Cours MLP</a>
+    <a href="../../#serie">Série MLP</a>
+    <a href="../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../">Accueil</a> › <a href="../../#serie">Série MLP</a> › <a href="../../#partie-D">Partie D</a> › Épisode 21</nav>
+<article class="fiche partie-y">
+<p class="surtitre">Épisode 21 · Partie D · 10 min 12 s</p>
+<h1>Surapprentissage (overfitting) et régularisation : arrêt précoce, L2, dropout</h1>
+
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../media/e21/affiche.jpg" data-hls="../../media/e21/index.m3u8" aria-label="Surapprentissage (overfitting) et régularisation : arrêt précoce, L2, dropout">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../media/e21/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<nav class="suite" aria-label="Épisodes voisins">
+<a class="prec" href="../e20/">← Épisode 20 · L&#x27;entraînement : epochs, batches, learning rate</a>
+<a class="suiv" href="../e22/">Épisode 22 · Le théorème d&#x27;approximation universelle (Universal Approximation Theorem) →</a>
+</nav>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Jusqu’ici, nous avons jugé un réseau sur sa
+perte d’entraînement : plus elle est basse, mieux c’est.</li>
+<li><strong>00:16</strong> Est-ce si sûr ? Un réseau n’est pas fait pour
+réciter les données qu’il a vues. Il est fait pour bien répondre sur des
+données nouvelles.</li>
+<li><strong>00:29</strong> Apprendre n’est pas apprendre par cœur. Et un
+réseau trop libre apprend par cœur.</li>
+<li><strong>00:38</strong> Premier objectif : reconnaître le
+surapprentissage.</li>
+<li><strong>00:44</strong> Deuxième objectif : le détecter, grâce à un
+jeu de validation.</li>
+<li><strong>00:50</strong> Troisième objectif : le combattre, avec trois
+remèdes. L’arrêt précoce, la régularisation L2, et le dropout.</li>
+<li><strong>01:01</strong> Ouvrons nos quatre espaces. Voici vingt
+observations simulées : toujours un sinus, mais avec un bruit plus
+fort.</li>
+<li><strong>01:11</strong> Et un réseau bien plus gros que nécessaire :
+deux couches cachées de 64 neurones.</li>
+<li><strong>01:19</strong> Comptons, comme à l’épisode 10 : 4 353
+paramètres, pour vingt observations. Entraînons-le longuement : trois
+mille époques, avec Adam.</li>
+<li><strong>01:31</strong> Après 86 époques, la courbe du modèle est
+lisse. La perte d’entraînement vaut 0,106.</li>
+<li><strong>01:39</strong> Continuons. Six cents époques : 0,052. Mille
+deux cents : 0,015. La courbe se tord pour s’approcher de chaque
+point.</li>
+<li><strong>01:50</strong> Trois mille époques : elle passe par les
+vingt points. La perte d’entraînement est nulle. Un modèle parfait
+?</li>
+<li><strong>02:00</strong> Présentons-lui deux cents observations
+nouvelles, tirées de la même loi, qu’il n’a jamais vues. C’est un jeu de
+validation.</li>
+<li><strong>02:12</strong> Sur elles, la perte vaut 0,41. Et en
+remontant le temps : 0,17 ; 0,11 ; et 0,073 à l’époque 86.</li>
+<li><strong>02:20</strong> Pendant que la perte d’entraînement baissait,
+celle de validation n’a fait que monter.</li>
+<li><strong>02:28</strong> C’est le surapprentissage. Le réseau a appris
+le bruit de ses vingt points, pas la loi qui les a produits.</li>
+<li><strong>02:38</strong> Sa perte d’entraînement ne nous disait rien
+de cela.</li>
+<li><strong>02:44</strong> Traçons les deux pertes au fil des époques.
+L’axe horizontal est logarithmique : chaque graduation multiplie le
+nombre d’époques par dix.</li>
+<li><strong>02:57</strong> En bleu, la perte d’entraînement : elle
+descend sans cesse, jusqu’à zéro.</li>
+<li><strong>03:04</strong> En jaune, la perte de validation : elle
+descend d’abord, passe par un minimum, puis remonte.</li>
+<li><strong>03:12</strong> L’écart entre les deux courbes mesure le
+surapprentissage.</li>
+<li><strong>03:18</strong> Le minimum est atteint à l’époque 86. Avant,
+le réseau apprenait la loi générale. Après, il s’est mis à apprendre le
+bruit.</li>
+<li><strong>03:29</strong> D’où le premier remède, le plus simple :
+l’arrêt précoce. On s’arrête quand la perte de validation cesse de
+baisser.</li>
+<li><strong>03:40</strong> En pratique, on ne sait pas d’avance où est
+le minimum. On mesure donc la perte de validation à chaque époque ;</li>
+<li><strong>03:50</strong> on garde une copie des poids quand elle
+s’améliore ;</li>
+<li><strong>03:54</strong> et, sans progrès pendant P époques, la
+patience, on arrête et on reprend la meilleure copie.</li>
+<li><strong>04:03</strong> Avec une patience de cent époques : la
+meilleure valeur, 0,073, est atteinte à l’époque 86.</li>
+<li><strong>04:11</strong> Cent époques plus tard, rien de mieux : on
+arrête à l’époque 186, et on revient aux poids de l’époque 86.</li>
+<li><strong>04:22</strong> Deuxième remède. Pour se tordre comme elle
+l’a fait, la courbe du modèle a besoin de grands poids.</li>
+<li><strong>04:31</strong> Dans notre simulation, la somme de leurs
+carrés a atteint 500.</li>
+<li><strong>04:37</strong> L’idée de la régularisation L2 : ajouter à la
+perte une pénalité, proportionnelle à cette somme. Le coefficient lambda
+règle sa force.</li>
+<li><strong>04:49</strong> Dérivons par rapport à un poids. La pénalité
+ajoute au gradient un terme très simple : lambda fois w.</li>
+<li><strong>04:59</strong> Reportons dans la descente de gradient, et
+regroupons.</li>
+<li><strong>05:04</strong> À chaque pas, le poids est d’abord multiplié
+par 1 moins êta lambda, un nombre un peu inférieur à 1 ;</li>
+<li><strong>05:12</strong> puis corrigé comme d’habitude. D’où l’autre
+nom de la méthode : weight decay, le déclin des poids.</li>
+<li><strong>05:22</strong> Un exemple. Un poids égal à 2 ; êta, 0,1 ;
+lambda, 0,5 ; gradient, 0,3. Le facteur vaut 0,95 :</li>
+<li><strong>05:30</strong> le poids passe à 1,9. Puis on retire 0,03 :
+1,87. Sans pénalité, on aurait obtenu 1,97.</li>
+<li><strong>05:38</strong> Refaisons notre entraînement avec lambda
+égale 0,01.</li>
+<li><strong>05:43</strong> La perte de validation descend, puis reste
+basse : 0,090 après trois mille époques, au lieu de 0,41.</li>
+<li><strong>05:53</strong> Et la somme des carrés des poids n’est plus
+que de 7,8.</li>
+<li><strong>05:57</strong> Le réseau a toujours ses 4 353 paramètres ;
+mais il n’a plus le droit de s’en servir sans retenue.</li>
+<li><strong>06:08</strong> Troisième remède, plus surprenant : le
+dropout.</li>
+<li><strong>06:12</strong> Pendant l’entraînement, à chaque itération,
+on éteint au hasard une partie des neurones cachés.</li>
+<li><strong>06:21</strong> À l’itération suivante, on en tire d’autres.
+Puis d’autres encore. Le réseau qui apprend n’est jamais tout à fait le
+même.</li>
+<li><strong>06:32</strong> Précisément : chaque activation est
+multipliée par un masque m, qui vaut zéro avec la probabilité p, et 1
+sinon.</li>
+<li><strong>06:42</strong> Et l’on divise par 1 moins p.</li>
+<li><strong>06:45</strong> Pourquoi cette division ? Calculons
+l’espérance. Avec la probabilité 1 moins p, on obtient a sur 1 moins p
+;</li>
+<li><strong>06:55</strong> sinon, zéro. En moyenne : exactement a. Le
+signal garde la même taille, avec ou sans dropout.</li>
+<li><strong>07:04</strong> Un exemple, avec p égale un demi. Quatre
+activations ;</li>
+<li><strong>07:08</strong> le masque éteint la deuxième et la quatrième.
+Les deux autres sont doublées : 1,6 et 1,2.</li>
+<li><strong>07:17</strong> Une fois l’entraînement terminé, on ne masque
+plus rien : tous les neurones travaillent. Aucun n’a pu compter sur un
+voisin précis ;</li>
+<li><strong>07:29</strong> selon les auteurs de la méthode, c’est ce qui
+les empêche de s’ajuster ensemble au bruit.</li>
+<li><strong>07:37</strong> Sur notre exemple, avec p égale 0,2 : après
+trois mille époques, la perte de validation vaut 0,086, au lieu de
+0,41.</li>
+<li><strong>07:49</strong> Rassemblons les quatre entraînements. Sur le
+graphique, les pertes de validation.</li>
+<li><strong>08:03</strong> Sans remède : zéro à l’entraînement, 0,41 en
+validation.</li>
+<li><strong>08:08</strong> Arrêt précoce : 0,073 en validation.</li>
+<li><strong>08:12</strong> L2 : 0,090.</li>
+<li><strong>08:16</strong> Dropout : 0,086.</li>
+<li><strong>08:20</strong> Mais attention. Le jeu de validation nous a
+servi à décider : quand s’arrêter, quel lambda, quel p.</li>
+<li><strong>08:28</strong> Il n’est donc plus tout à fait neutre. Pour
+le verdict final, il faut un troisième jeu, qui n’a servi à rien : le
+jeu de test.</li>
+<li><strong>08:40</strong> Sur deux cents observations de test : 0,34
+sans remède ;</li>
+<li><strong>08:45</strong> et 0,089, 0,103, 0,100 avec chacun des trois.
+Les trois divisent l’erreur par plus de trois.</li>
+<li><strong>08:54</strong> Gardons-nous de les classer : c’est un seul
+exemple, avec des réglages que nous avons choisis. En pratique, on les
+combine souvent.</li>
+<li><strong>09:07</strong> Résumons.</li>
+<li><strong>09:12</strong> Le surapprentissage : la perte d’entraînement
+baisse, la perte de validation remonte.</li>
+<li><strong>09:20</strong> L’arrêt précoce : garder les poids du minimum
+de validation.</li>
+<li><strong>09:26</strong> La régularisation L2 : pénaliser les grands
+poids, qui rétrécissent à chaque pas.</li>
+<li><strong>09:34</strong> Le dropout : éteindre des neurones au hasard
+pendant l’entraînement, et aucun à l’usage.</li>
+<li><strong>09:42</strong> Et trois jeux de données : l’entraînement
+pour apprendre, la validation pour régler, le test pour juger.</li>
+<li><strong>09:53</strong> Un réseau peut donc épouser n’importe quel
+nuage de points, bruit compris.</li>
+<li><strong>09:59</strong> Mais jusqu’où va ce pouvoir ? Existe-t-il des
+fonctions qu’un réseau ne peut pas approcher ?</li>
+</ul>
+</details>
+<details class='bloc'><summary>Dossier pédagogique</summary><div class='texte'><h3
+id="surapprentissage-overfitting-et-régularisation-arrêt-précoce-l2-dropout">Surapprentissage
+(overfitting) et régularisation : arrêt précoce, L2, dropout</h3>
+<p><strong>Durée</strong> : environ 10 min · <strong>Prérequis</strong>
+: épisodes 10, 18, 19, 20 · <strong>Suite</strong> : épisode 22
+(théorème d’approximation universelle)</p>
+<blockquote>
+<p>Toutes les données sont <strong>simulées</strong> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo>sin</mo><mi>x</mi><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">y=\sin x+\varepsilon</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>∼</mo><mi>𝒩</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><msup><mn>4</mn><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\varepsilon\sim\mathcal N(0;\,0{,}4^2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+uniforme sur
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mo>−</mo><mn>3</mn><mo>;</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-3;3]</annotation></semantics></math>
+(graine 1) : 20 points d’entraînement, 200 de validation, 200 de
+test.</p>
+</blockquote>
+<h4 id="objectifs">1. Objectifs</h4>
+<ol type="1">
+<li>Reconnaître le surapprentissage.</li>
+<li>Le détecter grâce à un jeu de validation.</li>
+<li>Le combattre : arrêt précoce, régularisation L2, dropout.</li>
+</ol>
+<h4 id="plan-du-film">2. Plan du film</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scène</th>
+<th>Contenu</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>Apprendre n’est pas apprendre par cœur ; objectifs</td>
+<td>introduction</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>20 points, 4 353 paramètres : la courbe se tord ; jeu de
+validation</td>
+<td>simulation</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>Courbes d’entraînement et de validation ; arrêt précoce,
+patience</td>
+<td>simulation</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>L2 : pénalité, gradient, déclin des poids ; exemple ;
+simulation</td>
+<td>démonstration + simulation</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>Dropout : masque, division par
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">1-p</annotation></semantics></math>,
+espérance ; exemple ; simulation</td>
+<td>démonstration + simulation</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>Tableau comparatif ; jeu de test ; prudence</td>
+<td>comparaison</td>
+</tr>
+<tr class="odd">
+<td>S7</td>
+<td>Synthèse, annonce de l’épisode 22, références</td>
+<td>synthèse</td>
+</tr>
+</tbody>
+</table>
+<h4 id="formules">3. Formules</h4>
+<ul>
+<li><strong>L2</strong> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>λ</mi></msub><mo>=</mo><mi>J</mi><mo>+</mo><mfrac displaystyle="true"><mi>λ</mi><mn>2</mn></mfrac><mo>∑</mo><msup><mi>w</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">J_\lambda=J+\dfrac\lambda2\sum w^2</annotation></semantics></math>
+;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="true"><mrow><mi>∂</mi><msub><mi>J</mi><mi>λ</mi></msub></mrow><mrow><mi>∂</mi><mi>w</mi></mrow></mfrac><mo>=</mo><mfrac displaystyle="true"><mrow><mi>∂</mi><mi>J</mi></mrow><mrow><mi>∂</mi><mi>w</mi></mrow></mfrac><mo>+</mo><mi>λ</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">\dfrac{\partial J_\lambda}{\partial w}=\dfrac{\partial J}{\partial w}+\lambda w</annotation></semantics></math>
+; avec la descente simple :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>←</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>η</mi><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>w</mi><mo>−</mo><mi>η</mi><mspace width="0.167em"></mspace><mfrac displaystyle="true"><mrow><mi>∂</mi><mi>J</mi></mrow><mrow><mi>∂</mi><mi>w</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">w\leftarrow(1-\eta\lambda)\,w-\eta\,\dfrac{\partial J}{\partial w}</annotation></semantics></math>.
+Exemple :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">w=2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\lambda=0{,}5</annotation></semantics></math>,
+gradient 0,3 :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>←</mo><mn>0</mn><mo>,</mo><mn>95</mn><mo>×</mo><mn>2</mn><mo>−</mo><mn>0</mn><mo>,</mo><mn>03</mn><mo>=</mo><mn>1</mn><mo>,</mo><mn>87</mn></mrow><annotation encoding="application/x-tex">w\leftarrow0{,}95\times2-0{,}03=1{,}87</annotation></semantics></math>
+(sans pénalité : 1,97).</li>
+<li><strong>Dropout (inversé)</strong> :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>a</mi><mo accent="true">̃</mo></mover><mi>j</mi></msub><mo>=</mo><mfrac displaystyle="true"><mrow><msub><mi>m</mi><mi>j</mi></msub><msub><mi>a</mi><mi>j</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tilde a_j=\dfrac{m_ja_j}{1-p}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>j</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m_j=0</annotation></semantics></math>
+avec la probabilité
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>,
+1 sinon ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mover><mi>a</mi><mo accent="true">̃</mo></mover><mi>j</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msub><mi>a</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\mathrm E[\tilde a_j]=a_j</annotation></semantics></math>.
+À l’usage : aucun masque. Exemple :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">p=0{,}5</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>8</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>4</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>6</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a=(0{,}8;\,0{,}4;\,0{,}6;\,0{,}2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>;</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo>;</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m=(1;0;1;0)</annotation></semantics></math>
+:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>a</mi><mo accent="true">̃</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>6</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>1</mn><mo>,</mo><mn>2</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tilde a=(1{,}6;\,0;\,1{,}2;\,0)</annotation></semantics></math>.</li>
+<li><strong>Arrêt précoce</strong> : mesurer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mrow><mi>v</mi><mi>a</mi><mi>l</mi></mrow></msub><annotation encoding="application/x-tex">J_{val}</annotation></semantics></math>
+à chaque époque ; garder une copie des poids quand il s’améliore ;
+arrêter après
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+époques sans progrès et reprendre la meilleure copie.</li>
+</ul>
+<h4 id="protocole-et-résultats-de-la-simulation">4. Protocole et
+résultats de la simulation</h4>
+<p>Réseau
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,64,64,1)</annotation></semantics></math>,
+soit 4 353 paramètres ; tanh ; initialisation de Xavier (graine 0) ;
+Adam
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>001</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}001</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\beta_1=0{,}9</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>999</mn></mrow><annotation encoding="application/x-tex">\beta_2=0{,}999</annotation></semantics></math>)
+; lot complet ; 3 000 époques ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mrow><mtext mathvariant="normal">moyenne de </mtext><mspace width="0.333em"></mspace></mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">J=\text{moyenne de }\tfrac12(\hat y-y)^2</annotation></semantics></math>.
+Les pertes de validation et de test sont calculées sans dropout et sans
+le terme de pénalité.</p>
+<p>Sans remède :</p>
+<table>
+<thead>
+<tr class="header">
+<th>Époque</th>
+<th>86</th>
+<th>600</th>
+<th>1 200</th>
+<th>3 000</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+entraînement</td>
+<td>0,106</td>
+<td>0,052</td>
+<td>0,015</td>
+<td>0,000</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+validation</td>
+<td>0,073</td>
+<td>0,11</td>
+<td>0,17</td>
+<td>0,41</td>
+</tr>
+</tbody>
+</table>
+<p>Comparaison :</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Méthode</th>
+<th>Entraînement</th>
+<th>Validation</th>
+<th>Test</th>
+<th>Remarque</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sans remède (3 000 époques)</td>
+<td>0,000</td>
+<td>0,41</td>
+<td>0,34</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msup><mi>w</mi><mn>2</mn></msup><mo>≈</mo><mn>500</mn></mrow><annotation encoding="application/x-tex">\sum w^2\approx500</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Arrêt précoce
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">P=100</annotation></semantics></math>)</td>
+<td>0,106</td>
+<td>0,073</td>
+<td>0,089</td>
+<td>meilleure époque 86, arrêt à 186</td>
+</tr>
+<tr class="odd">
+<td>L2,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>01</mn></mrow><annotation encoding="application/x-tex">\lambda=0{,}01</annotation></semantics></math>
+(3 000 époques)</td>
+<td>0,079</td>
+<td>0,090</td>
+<td>0,103</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msup><mi>w</mi><mn>2</mn></msup><mo>=</mo><mn>7</mn><mo>,</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\sum w^2=7{,}8</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Dropout,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p=0{,}2</annotation></semantics></math>
+(3 000 époques)</td>
+<td>0,084</td>
+<td>0,086</td>
+<td>0,100</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Repère : la part du bruit dans
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+vaut en théorie
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn><mo>,</mo><mn>08</mn></mrow><annotation encoding="application/x-tex">\tfrac12\sigma^2=0{,}08</annotation></semantics></math>.</p>
+<h4 id="statut-des-contenus-à-lire-avant-dutiliser-le-film">5. Statut
+des contenus — à lire avant d’utiliser le film</h4>
+<ul>
+<li><strong>Un seul exemple, des réglages choisis par moi</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">P=100</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>01</mn></mrow><annotation encoding="application/x-tex">\lambda=0{,}01</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p=0{,}2</annotation></semantics></math>),
+sans recherche systématique. Le tableau n’est pas un classement des
+méthodes ; le film le dit.</li>
+<li><strong>Les valeurs « sans remède » en fin d’entraînement</strong>
+(0,41 ; 0,34 ;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msup><mi>w</mi><mn>2</mn></msup><mo>≈</mo><mn>500</mn></mrow><annotation encoding="application/x-tex">\sum w^2\approx500</annotation></semantics></math>)
+sont données avec deux chiffres seulement : dans ce régime, deux
+implémentations numériquement équivalentes diffèrent à la troisième
+décimale.</li>
+<li><strong>Validation et test</strong> : les pertes de test sont un peu
+plus élevées que celles de validation pour toutes les méthodes (y
+compris à l’époque 86 sans remède). Cela tient surtout à l’échantillon
+de test tiré, et pas seulement au biais de sélection ; le film ne
+commente pas cet écart.</li>
+<li><strong>L’équivalence L2 = déclin des poids</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>η</mi><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1-\eta\lambda)</annotation></semantics></math>
+est démontrée pour la descente de gradient simple. Dans la simulation,
+l’optimiseur est Adam et
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">\lambda w</annotation></semantics></math>
+est ajouté au gradient : ce n’est pas exactement un déclin multiplicatif
+(c’est la différence entre Adam avec L2 et AdamW, non traitée dans le
+film).</li>
+<li><strong>Affirmation attribuée, non démontrée</strong> : le dropout
+empêche les neurones de « s’ajuster ensemble » (co-adaptation) — c’est
+l’interprétation de Srivastava et al. (2014), présentée comme
+telle.</li>
+<li><strong>« Pour se tordre, la courbe a besoin de grands poids
+»</strong> : appuyé ici par une seule observation
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msup><mi>w</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum w^2</annotation></semantics></math>
+: 500 contre 7,8), pas par une démonstration.</li>
+<li><strong>Schéma du dropout</strong> : les neurones éteints à l’écran
+sont choisis pour l’illustration, non tirés avec
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p=0{,}2</annotation></semantics></math>.</li>
+<li><strong>Pas de scène de code</strong> dans cet épisode (durée) ; le
+programme complet est <code>calculs/reseau_ep21.py</code>. Aucun code
+R.</li>
+</ul>
+<h4 id="vérification">6. Vérification</h4>
+<p><code>calculs/verification_ep21.py</code> refait les trois
+entraînements avec une implémentation distincte (convention « colonnes =
+observations »), contrôle les gradients avec L2 par différences finies,
+l’espérance du dropout par simulation, et retrouve les valeurs
+affichées.</p>
+<h4 id="questions-de-contrôle">7. Questions de contrôle</h4>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">w=-3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\eta=0{,}2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda=0{,}1</annotation></semantics></math>,
+gradient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">-0{,}5</annotation></semantics></math>
+: nouvelle valeur de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+? (Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>98</mn><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>=</mo><mo>−</mo><mn>2</mn><mo>,</mo><mn>84</mn></mrow><annotation encoding="application/x-tex">0{,}98\times(-3)+0{,}1=-2{,}84</annotation></semantics></math>)</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p=0{,}2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>2</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a=(1;\,2;\,3)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>1</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m=(1;\,1;\,0)</annotation></semantics></math>
+: que vaut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>a</mi><mo accent="true">̃</mo></mover><annotation encoding="application/x-tex">\tilde a</annotation></semantics></math>
+? (Rép. :
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>25</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>2</mn><mo>,</mo><mn>5</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1{,}25;\,2{,}5;\,0)</annotation></semantics></math>)</li>
+<li>Pourquoi divise-t-on par
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">1-p</annotation></semantics></math>
+?</li>
+<li>La meilleure perte de validation est atteinte à l’époque 40 ;
+patience
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">P=25</annotation></semantics></math>.
+À quelle époque s’arrête-t-on, et quels poids garde-t-on ? (Rép. : 65 ;
+ceux de l’époque 40)</li>
+<li>Pourquoi faut-il un jeu de test distinct du jeu de validation ?</li>
+</ol>
+<h4 id="bibliographie-références-vérifiées-en-ligne">8. Bibliographie
+(références vérifiées en ligne)</h4>
+<ul>
+<li>Krogh, A., Hertz, J. A. (1992). A simple weight decay can improve
+generalization. <em>Advances in Neural Information Processing
+Systems</em> 4, 950–957.</li>
+<li>Prechelt, L. (1998). Early stopping — but when? In <em>Neural
+Networks: Tricks of the Trade</em>, LNCS 1524, Springer, 55–69.</li>
+<li>Srivastava, N., Hinton, G., Krizhevsky, A., Sutskever, I.,
+Salakhutdinov, R. (2014). Dropout: A simple way to prevent neural
+networks from overfitting. <em>Journal of Machine Learning
+Research</em>, 15(56), 1929–1958.</li>
+<li>Goodfellow, I., Bengio, Y., Courville, A. (2016). <em>Deep
+Learning</em>. MIT Press, chap. 7 (cité de mémoire).</li>
+</ul>
+</div></details>
+<p class='telecharger'><a href='sous-titres.srt' download>Télécharger les sous-titres (.srt)</a></p>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/lecteur.js" defer></script>
+</body>
+</html>

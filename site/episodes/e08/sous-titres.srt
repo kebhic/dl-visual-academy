@@ -1,0 +1,276 @@
+1
+00:00:06,000 --> 00:00:13,633
+Nous savons construire une couche, et l'écrire en deux lignes. Sa sortie est un vecteur.
+
+2
+00:00:14,433 --> 00:00:21,733
+Et si ce vecteur devenait l'entrée d'une nouvelle couche ? Puis d'une autre encore ?
+
+3
+00:00:22,533 --> 00:00:33,833
+Cet empilement porte un nom : le perceptron multicouche, en anglais Multi-Layer Perceptron. Il est temps de le regarder en entier.
+
+4
+00:00:36,333 --> 00:00:45,633
+Premier objectif : le vocabulaire. Couche d'entrée, couches cachées, couche de sortie, profondeur, largeur.
+
+5
+00:00:46,433 --> 00:00:55,467
+Deuxième objectif : une notation qui décrit n'importe quel réseau, avec une seule formule de récurrence.
+
+6
+00:00:56,267 --> 00:01:05,467
+Troisième objectif : savoir choisir la couche de sortie, selon que l'on prédit un nombre ou une catégorie.
+
+7
+00:01:07,267 --> 00:01:11,933
+Commençons par le réseau le plus simple. Deux entrées.
+
+8
+00:01:12,733 --> 00:01:20,200
+Une couche de trois neurones, chacun relié aux deux entrées. Nous la connaissons bien.
+
+9
+00:01:21,000 --> 00:01:28,300
+Et un neurone de sortie, relié aux trois précédents. Voilà un réseau à deux couches.
+
+10
+00:01:29,100 --> 00:01:36,633
+Agrandissons-le. Écartons la sortie, et glissons une deuxième couche de trois neurones.
+
+11
+00:01:37,433 --> 00:01:46,633
+Puis une troisième couche, de deux neurones. Chaque neurone est relié à tous ceux de la couche précédente.
+
+12
+00:01:47,433 --> 00:01:50,433
+Enfin, on raccorde la sortie.
+
+13
+00:01:51,233 --> 00:01:59,900
+Nommons les parties. À gauche, la couche d'entrée : elle ne calcule rien, elle présente les données.
+
+14
+00:02:00,700 --> 00:02:05,800
+À droite, la couche de sortie : elle fournit la prédiction.
+
+15
+00:02:06,600 --> 00:02:18,233
+Entre les deux, les couches cachées. Cachées, parce qu'on n'observe ni leurs entrées ni leurs sorties : elles sont internes au modèle.
+
+16
+00:02:19,033 --> 00:02:27,900
+Deux nombres résument l'architecture. La profondeur : le nombre de couches qui calculent. Ici, quatre.
+
+17
+00:02:28,700 --> 00:02:35,367
+Et la largeur de chaque couche : son nombre de neurones. Ici : 2, 3, 3, 2, 1.
+
+18
+00:02:36,167 --> 00:02:44,667
+Convention : la couche d'entrée ne compte pas dans la profondeur, puisqu'elle n'a aucun paramètre.
+
+19
+00:02:45,467 --> 00:02:57,267
+Dernier mot : l'information ne circule que de la gauche vers la droite. Aucun retour en arrière. On parle de réseau à propagation avant.
+
+20
+00:02:59,067 --> 00:03:08,667
+Ouvrons nos quatre espaces, et retrouvons ce réseau : 2, 3, 3, 2, 1.
+
+21
+00:03:09,467 --> 00:03:17,700
+Numérotons les couches par un indice l : zéro pour l'entrée, puis 1, 2, 3, et 4 pour la sortie.
+
+22
+00:03:18,500 --> 00:03:23,745
+Chaque couche a sa matrice de poids et son vecteur de biais.
+
+23
+00:03:23,745 --> 00:03:31,700
+On les distingue par un exposant entre parenthèses. Attention : ce n'est pas une puissance.
+
+24
+00:03:33,500 --> 00:03:44,000
+Point de départ : l'entrée X, que l'on note A indice zéro. Comme si l'entrée était l'activation d'une couche numéro zéro.
+
+25
+00:03:44,800 --> 00:03:55,900
+Puis, pour chaque couche l : on multiplie l'activation de la couche précédente par W, on ajoute b. C'est exactement l'épisode 7.
+
+26
+00:03:56,700 --> 00:04:05,800
+On applique ensuite l'activation de la couche, terme à terme. Et l'on recommence, de l égale 1 jusqu'à L.
+
+27
+00:04:06,600 --> 00:04:12,767
+La prédiction, notée y chapeau, est l'activation de la dernière couche.
+
+28
+00:04:13,567 --> 00:04:23,367
+Ces quatre lignes décrivent n'importe quel perceptron multicouche. Seules changent la profondeur et les largeurs.
+
+29
+00:04:25,167 --> 00:04:29,272
+Quelles sont les dimensions de chaque matrice ?
+
+30
+00:04:29,272 --> 00:04:37,833
+Autant de lignes que de neurones dans la couche, autant de colonnes que dans la couche précédente.
+
+31
+00:04:38,633 --> 00:04:42,800
+Couche 1 : de 2 vers 3 neurones. W est 3 fois 2.
+
+32
+00:04:44,100 --> 00:04:47,467
+Couche 2 : de 3 vers 3. W est 3 fois 3.
+
+33
+00:04:48,767 --> 00:04:52,133
+Couche 3 : de 3 vers 2. W est 2 fois 3.
+
+34
+00:04:53,433 --> 00:04:58,467
+Couche 4 : de 2 vers 1. W est 1 fois 2 : une simple ligne.
+
+35
+00:04:59,767 --> 00:05:11,400
+La règle générale : W de la couche l a autant de lignes que la couche l a de neurones, et autant de colonnes que la couche précédente.
+
+36
+00:05:12,200 --> 00:05:15,607
+Lisez la colonne des W de haut en bas :
+
+37
+00:05:15,607 --> 00:05:24,867
+le nombre de colonnes de chaque matrice est le nombre de lignes de la précédente. Les couches s'emboîtent.
+
+38
+00:05:26,666 --> 00:05:35,966
+Regardons le réseau autrement. Chaque couche est une fonction : elle prend un vecteur, et en rend un autre.
+
+39
+00:05:36,766 --> 00:05:42,133
+Faisons entrer X dans la première couche : on obtient g1 de X.
+
+40
+00:05:42,933 --> 00:05:47,966
+Ce résultat entre dans la deuxième couche : g2 de g1 de X.
+
+41
+00:05:48,766 --> 00:05:52,866
+Puis dans la troisième.
+
+42
+00:05:53,666 --> 00:05:57,899
+Et enfin dans la quatrième : c'est la prédiction.
+
+43
+00:05:58,699 --> 00:06:07,733
+On écrit cela avec le symbole de composition : y chapeau égale g4 rond g3 rond g2 rond g1, appliqué à X.
+
+44
+00:06:08,533 --> 00:06:18,926
+Regardez la chaîne des dimensions. Le résultat de chaque ligne, en vert, est le facteur de droite de la ligne suivante.
+
+45
+00:06:18,926 --> 00:06:24,166
+C'est la règle des nombres du milieu, appliquée quatre fois.
+
+46
+00:06:24,966 --> 00:06:30,121
+Cette structure en composée aura une conséquence capitale :
+
+47
+00:06:30,121 --> 00:06:39,733
+pour dériver le réseau, il faudra la règle de dérivation des fonctions composées. Ce sera la rétropropagation.
+
+48
+00:06:41,532 --> 00:06:50,899
+Les couches cachées se ressemblent toutes. La couche de sortie, elle, dépend du problème posé.
+
+49
+00:06:51,699 --> 00:07:03,766
+Premier cas : la régression. On prédit un nombre, par exemple un taux d'inflation. Un seul neurone de sortie, sans activation : l'identité.
+
+50
+00:07:04,566 --> 00:07:14,466
+Si la dernière pré-activation vaut 1,55, la prédiction est 1,55. Elle peut prendre n'importe quelle valeur réelle.
+
+51
+00:07:15,266 --> 00:07:26,299
+Deuxième cas : la classification binaire. Oui ou non : défaut de paiement, ou pas. Toujours un neurone, mais avec une sigmoïde.
+
+52
+00:07:27,099 --> 00:07:36,632
+La sigmoïde ramène 1,55 entre 0 et 1 : environ 0,825. On lit ce nombre comme une probabilité : 82,5 pour cent.
+
+53
+00:07:37,432 --> 00:07:47,766
+Troisième cas : plusieurs catégories. Par exemple trois classes de risque. Cette fois, un neurone de sortie par classe.
+
+54
+00:07:48,566 --> 00:08:00,199
+La fonction softmax transforme trois nombres quelconques en trois probabilités. Prenons 2, 1 et 0. D'abord, l'exponentielle de chacun.
+
+55
+00:08:00,999 --> 00:08:03,999
+Leur somme : environ 11,107.
+
+56
+00:08:04,799 --> 00:08:15,399
+Puis on divise chaque exponentielle par cette somme : 0,665 ; 0,245 ; 0,090. Trois nombres positifs, dont la somme vaut 1.
+
+57
+00:08:16,199 --> 00:08:25,399
+La classe la plus probable est la première. Les détails de ces fonctions font l'objet du prochain épisode.
+
+58
+00:08:27,199 --> 00:08:36,666
+Exerçons-nous à lire une architecture. Imaginons un réseau qui prédit l'inflation à partir de cinq variables.
+
+59
+00:08:37,466 --> 00:08:44,832
+Cinq entrées. Puis une première couche cachée de huit neurones : quarante connexions.
+
+60
+00:08:45,632 --> 00:08:51,699
+Une seconde couche cachée de quatre neurones : trente-deux connexions.
+
+61
+00:08:52,499 --> 00:08:59,366
+Et un neurone de sortie. C'est une régression : son activation sera l'identité.
+
+62
+00:09:00,166 --> 00:09:10,166
+Profondeur : trois. Largeurs : 5, 8, 4, 1. Les trois matrices s'emboîtent : 8 fois 5, puis 4 fois 8, puis 1 fois 4.
+
+63
+00:09:10,966 --> 00:09:16,475
+Ceci n'est qu'un schéma : aucun réseau n'a encore été entraîné.
+
+64
+00:09:16,475 --> 00:09:25,132
+Le choix du nombre de couches et de neurones est une décision du modélisateur ; nous y reviendrons.
+
+65
+00:09:26,932 --> 00:09:33,332
+Résumons. Un perceptron multicouche tient en quatre lignes.
+
+66
+00:09:34,132 --> 00:09:40,466
+Le vocabulaire : entrée, couches cachées, sortie, profondeur et largeurs.
+
+67
+00:09:41,266 --> 00:09:48,132
+Les dimensions : chaque matrice a autant de lignes que sa couche a de neurones.
+
+68
+00:09:48,932 --> 00:09:53,266
+Et la couche de sortie, choisie selon le problème.
+
+69
+00:09:54,866 --> 00:10:05,366
+Nous avons croisé trois activations de sortie, et ReLU dans les couches cachées. Il est temps de les étudier une par une.
+

@@ -1,0 +1,284 @@
+1
+00:00:07,200 --> 00:00:17,800
+Nous avons vu un réseau épouser un sinus, puis se tordre jusqu'à passer par vingt points bruités. Jusqu'où va ce pouvoir ?
+
+2
+00:00:18,600 --> 00:00:24,013
+La réponse est un théorème, démontré en 1989. Il est célèbre ;
+
+3
+00:00:24,013 --> 00:00:32,133
+il est aussi souvent mal compris. Regardons précisément ce qu'il dit, et ce qu'il ne dit pas.
+
+4
+00:00:34,633 --> 00:00:39,300
+Premier objectif : énoncer le théorème avec précision.
+
+5
+00:00:40,100 --> 00:00:50,167
+Deuxième objectif : le voir à l'œuvre, en construisant nous-mêmes l'approximation, pour une fonction d'une variable.
+
+6
+00:00:50,967 --> 00:00:56,000
+Troisième objectif : savoir ce que le théorème ne dit pas.
+
+7
+00:00:57,800 --> 00:01:04,448
+Ouvrons nos quatre espaces. Le théorème porte sur le réseau le plus simple :
+
+8
+00:01:04,448 --> 00:01:10,833
+n entrées, une seule couche cachée de N neurones, et une sortie linéaire.
+
+9
+00:01:11,633 --> 00:01:22,374
+Sa sortie s'écrit ainsi. Chaque neurone caché calcule une somme pondérée, w j x plus b j, puis applique l'activation sigma.
+
+10
+00:01:22,374 --> 00:01:27,700
+La sortie additionne ces N résultats, avec les poids alpha j.
+
+11
+00:01:28,500 --> 00:01:34,709
+Voici le théorème de Cybenko. Prenons pour sigma une sigmoïde continue.
+
+12
+00:01:34,709 --> 00:01:41,967
+Et une fonction f, continue sur le cube unité : chaque variable varie entre 0 et 1.
+
+13
+00:01:42,767 --> 00:01:50,230
+Alors, pour toute précision epsilon, aussi petite soit-elle, il existe un nombre fini
+
+14
+00:01:50,230 --> 00:01:57,254
+de neurones, et des poids, tels que le réseau s'écarte de f de moins de epsilon.
+
+15
+00:01:57,254 --> 00:01:59,000
+Partout sur le cube.
+
+16
+00:01:59,800 --> 00:02:11,267
+Voyons ce que cela signifie, en dimension 1. Voici une fonction f. Traçons autour d'elle un tube de demi-largeur epsilon : ici, 0,1.
+
+17
+00:02:12,067 --> 00:02:20,667
+Le théorème affirme qu'un réseau peut rester tout entier dans le tube. En voici un, à dix neurones.
+
+18
+00:02:21,467 --> 00:02:27,496
+Resserrons le tube : epsilon égale 0,03. Le réseau précédent en sort.
+
+19
+00:02:27,496 --> 00:02:34,400
+Mais un autre, à vingt neurones, y tient. Et ainsi de suite, pour tout epsilon.
+
+20
+00:02:35,200 --> 00:02:45,240
+Le résultat a été établi la même année, par une autre voie, par Hornik, Stinchcombe et White. Puis étendu en 1993 :
+
+21
+00:02:45,240 --> 00:02:56,067
+il vaut pour toute activation continue qui n'est pas un polynôme. Donc aussi pour la tangente hyperbolique, et pour la ReLU.
+
+22
+00:02:57,867 --> 00:03:06,605
+La démonstration de Cybenko est abstraite : elle prouve que les poids existent, sans les construire.
+
+23
+00:03:06,605 --> 00:03:15,867
+Nous allons faire autre chose : construire une approximation, à la main, pour une fonction d'une variable.
+
+24
+00:03:16,667 --> 00:03:26,454
+La brique de base : un seul neurone sigmoïde. Augmentons son poids. Avec une pente de 10, la sigmoïde est douce.
+
+25
+00:03:26,454 --> 00:03:32,833
+Avec 40, elle se redresse. Avec 200, c'est presque une marche d'escalier.
+
+26
+00:03:33,633 --> 00:03:40,283
+En réécrivant w x plus b sous la forme s fois x moins t, on lit deux choses.
+
+27
+00:03:40,283 --> 00:03:46,933
+Le poids w règle la raideur. Et le saut se produit en t égale moins b sur w.
+
+28
+00:03:47,733 --> 00:03:55,344
+Prenons maintenant deux neurones. Le premier saute en 0,3, avec le poids de sortie 0,5.
+
+29
+00:03:55,344 --> 00:04:02,167
+Le second en 0,7, avec le poids moins 0,3. Ajoutons un biais de sortie de 0,2.
+
+30
+00:04:02,967 --> 00:04:08,215
+Le réseau dessine trois paliers : 0,2 ; puis 0,7 ; puis 0,4.
+
+31
+00:04:08,215 --> 00:04:16,700
+Chaque neurone caché ajoute une marche : sa position est réglée par w et b, sa hauteur par alpha.
+
+32
+00:04:18,500 --> 00:04:27,600
+Avec des marches, on peut bâtir un escalier qui suit n'importe quelle courbe. Reprenons notre fonction f.
+
+33
+00:04:28,400 --> 00:04:32,941
+Découpons l'intervalle en N marches de même largeur.
+
+34
+00:04:32,941 --> 00:04:42,633
+Sur chacune, le réseau prend la valeur de f au milieu de la marche. Avec cinq marches, l'escalier est grossier.
+
+35
+00:04:43,433 --> 00:04:50,248
+Mesurons le plus grand écart entre l'escalier et f : 0,319. Avec dix marches :
+
+36
+00:04:50,248 --> 00:04:56,800
+0,214. Vingt : 0,115. Cinquante : 0,047. L'escalier se fond dans la courbe.
+
+37
+00:04:57,600 --> 00:05:03,928
+Peut-on garantir cette erreur ? Oui. Notons L la plus grande pente de f.
+
+38
+00:05:03,928 --> 00:05:10,520
+Sur une marche, x est à moins d'une demi-largeur du milieu, soit 1 sur 2 N.
+
+39
+00:05:10,520 --> 00:05:17,067
+L'écart entre f de x et la hauteur de la marche est donc au plus L sur 2 N.
+
+40
+00:05:17,867 --> 00:05:29,867
+Comparons. Les bornes valent 0,471 ; 0,236 ; 0,118 ; 0,047. Les erreurs mesurées sont bien en dessous, et s'en approchent quand N grandit.
+
+41
+00:05:30,667 --> 00:05:41,669
+Et voici le théorème en miniature. Fixez un epsilon, par exemple 0,05. Il suffit de choisir N plus grand que L sur 2 epsilon :
+
+42
+00:05:41,669 --> 00:05:49,267
+48 marches. Pour chaque epsilon, il existe un N. C'est exactement la forme de l'énoncé.
+
+43
+00:05:51,067 --> 00:06:00,592
+Et avec des ReLU ? La brique change. Une ReLU décalée vaut zéro jusqu'au point t, puis monte en ligne droite.
+
+44
+00:06:00,592 --> 00:06:07,933
+En les additionnant, on ne fabrique plus des marches, mais des changements de pente.
+
+45
+00:06:08,733 --> 00:06:19,233
+Le réseau trace une ligne brisée, qui rejoint la courbe à chaque nœud. Avec cinq neurones, elle coupe encore les virages.
+
+46
+00:06:20,033 --> 00:06:26,244
+L'erreur maximale vaut 0,221. Avec dix neurones : 0,055. Vingt : 0,018.
+
+47
+00:06:26,244 --> 00:06:33,067
+Cinquante : 0,003. À nombre de neurones égal, c'est bien mieux que l'escalier.
+
+48
+00:06:33,867 --> 00:06:44,435
+Un résultat classique, que nous admettons, borne cette erreur par M sur 8 N carré, où M est la plus grande courbure de f.
+
+49
+00:06:44,435 --> 00:06:52,733
+Quand N double, l'erreur garantie est divisée par quatre ; pour l'escalier, seulement par deux.
+
+50
+00:06:54,533 --> 00:07:02,666
+Le théorème est donc vrai, et nous l'avons vu à l'œuvre. Mais il faut le lire avec prudence :
+
+51
+00:07:02,666 --> 00:07:09,400
+il affirme une existence, rien de plus. Voici quatre choses qu'il ne dit pas.
+
+52
+00:07:10,200 --> 00:07:17,276
+Un : il ne dit pas combien de neurones il faut. Notre escalier en donne une idée.
+
+53
+00:07:17,276 --> 00:07:27,933
+Avec dix marches par variable, il faut dix cases pour une variable ; cent pour deux ; et dix milliards pour dix variables.
+
+54
+00:07:28,733 --> 00:07:40,874
+Deux : il ne dit pas comment trouver les poids. Entraînons un réseau de vingt neurones ReLU sur notre fonction, par la méthode habituelle :
+
+55
+00:07:40,874 --> 00:07:45,067
+initialisation de He, Adam, vingt mille époques.
+
+56
+00:07:45,867 --> 00:07:55,301
+Résultat : une ligne presque droite. L'erreur maximale vaut 0,36. Et de même pour quatre tirages différents.
+
+57
+00:07:55,301 --> 00:08:02,900
+Pourtant, nous le savons : il existe des poids, pour ce même réseau, qui donnent 0,018.
+
+58
+00:08:03,700 --> 00:08:12,426
+Avec la tangente hyperbolique, le même entraînement fait mieux : entre 0,02 et 0,12 selon le tirage.
+
+59
+00:08:12,426 --> 00:08:22,200
+Exister n'est pas être trouvé : cela dépend de l'activation, de l'initialisation, de l'optimiseur, et du hasard.
+
+60
+00:08:23,000 --> 00:08:32,077
+Trois : il ne dit rien hors du domaine. Prolongeons notre réseau construit au-delà de l'intervalle 0, 1.
+
+61
+00:08:32,077 --> 00:08:41,067
+À gauche, il reste constant ; à droite, il file en ligne droite. La fonction, elle, continue d'onduler.
+
+62
+00:08:41,867 --> 00:08:49,813
+Quatre : il ne dit rien de la généralisation. Approcher une fonction connue est une chose ;
+
+63
+00:08:49,813 --> 00:08:58,633
+l'apprendre à partir de quelques données bruitées en est une autre. C'était tout l'épisode précédent.
+
+64
+00:09:00,433 --> 00:09:03,400
+Résumons.
+
+65
+00:09:04,200 --> 00:09:06,125
+Le théorème dit ceci :
+
+66
+00:09:06,125 --> 00:09:18,200
+une seule couche cachée suffit, en principe, pour approcher toute fonction continue sur un domaine borné, avec la précision que l'on veut.
+
+67
+00:09:19,000 --> 00:09:25,466
+Il ne dit pas combien de neurones il faut ; ni comment trouver les poids ;
+
+68
+00:09:25,466 --> 00:09:31,233
+ni ce qui se passe hors du domaine ; ni si le réseau généralisera.
+
+69
+00:09:32,033 --> 00:09:41,400
+C'est une garantie de possibilité, pas une recette. La recette, ce sont les vingt et un épisodes précédents.
+
+70
+00:09:43,000 --> 00:09:46,321
+Il est temps de la mettre à l'épreuve.
+
+71
+00:09:46,321 --> 00:09:57,333
+Dans le prochain épisode, nous appliquerons un perceptron multicouche à un problème de régression économique, de bout en bout.
+
