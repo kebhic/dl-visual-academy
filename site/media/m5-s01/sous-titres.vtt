@@ -1,0 +1,361 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:18.067
+Bienvenue. Un modèle ne lit pas : il calcule. Pour travailler sur un rapport, il faut donc d'abord le transformer en nombres.
+
+2
+00:00:18.867 --> 00:00:23.733
+Des rapports, on tire des mots. Et des mots, un tableau.
+
+3
+00:00:24.533 --> 00:00:30.067
+Ce passage paraît banal. Il décide pourtant de tout ce qui suit.
+
+4
+00:00:32.567 --> 00:00:39.667
+À la fin, vous saurez : un, nettoyer un texte, et mesurer l'effet de chaque règle.
+
+5
+00:00:40.467 --> 00:00:44.533
+Deux : construire une matrice documents-termes.
+
+6
+00:00:45.333 --> 00:00:49.567
+Trois : reconnaître les lois de Zipf et de Heaps.
+
+7
+00:00:50.367 --> 00:00:54.533
+Quatre : mesurer la ressemblance de deux textes.
+
+8
+00:00:56.333 --> 00:01:03.200
+Voici un texte, tel qu'un PDF nous le donne. Il paraît propre. Il ne l'est pas.
+
+9
+00:01:04.500 --> 00:01:14.400
+Comptons les mots : des suites d'au moins deux lettres minuscules. On trouve 20 mots, et zéro fois « inflation » !
+
+10
+00:01:15.200 --> 00:01:20.536
+Pourquoi ? Dans un PDF, « fl » est parfois un seul caractère.
+
+11
+00:01:20.536 --> 00:01:27.533
+L'ordinateur lit « in », puis « ation ». Première règle : séparer les ligatures.
+
+12
+00:01:28.333 --> 00:01:36.500
+« ali- », « mentaires » : un mot coupé en fin de ligne. Deuxième règle : recoller les césures.
+
+13
+00:01:37.300 --> 00:01:46.167
+Enfin, « Inflation » avec une majuscule n'est pas « inflation ». Troisième règle : tout en minuscules.
+
+14
+00:01:46.967 --> 00:01:55.567
+« Inflation » est passé de zéro à deux, sans que le texte ait changé. Seules nos règles ont changé.
+
+15
+00:01:57.367 --> 00:02:05.167
+Et sur les 23 rapports de la Banque d'Algérie ? Oublions une règle à la fois, et mesurons.
+
+16
+00:02:05.967 --> 00:02:11.600
+Avec toutes les règles : 779 287 mots, et 10 631 mots différents.
+
+17
+00:02:12.400 --> 00:02:20.033
+Sans recoller les césures : un seul mot d'écart. L'outil d'extraction l'avait déjà fait.
+
+18
+00:02:20.833 --> 00:02:26.300
+Sans les ligatures : aucun écart. Ces PDF n'en contiennent pas.
+
+19
+00:02:27.100 --> 00:02:31.700
+Sans les minuscules : on perd 200 fois « inflation ».
+
+20
+00:02:32.500 --> 00:02:41.800
+Et si l'on oublie les lettres accentuées ? Les mots français sont coupés. Il y en a presque 50 000 de trop.
+
+21
+00:02:42.600 --> 00:02:49.700
+Deux règles ne servaient à rien ici. Mais on ne le savait pas avant de le mesurer.
+
+22
+00:02:51.500 --> 00:02:58.600
+Un piège bien français. On écrit souvent « Etat », avec une capitale, sans accent.
+
+23
+00:02:59.400 --> 00:03:08.867
+Résultat : « etat » apparaît 435 fois, et « état » 166 fois. Pour l'ordinateur, ce sont deux mots différents.
+
+24
+00:03:09.667 --> 00:03:18.600
+Faut-il alors enlever tous les accents ? « Etat » serait réparé. Mais regardez ce que l'on confondrait.
+
+25
+00:03:19.400 --> 00:03:22.367
+La marche, et le marché.
+
+26
+00:03:23.167 --> 00:03:28.900
+« Ou », et « où ». En tout, 565 formes réuniraient plusieurs mots.
+
+27
+00:03:29.700 --> 00:03:38.733
+Aucune règle n'est neutre. On écrit celle que l'on choisit, et l'on vérifie que le résultat lui résiste.
+
+28
+00:03:40.533 --> 00:03:47.733
+Nous avons des mots. Construisons maintenant le tableau. Voici trois petits textes.
+
+29
+00:03:49.033 --> 00:03:54.715
+Une ligne par texte, une colonne par mot. Dans le premier texte :
+
+30
+00:03:54.715 --> 00:04:01.533
+« inflation » deux fois, « monte » une fois, « prix » une fois. Zéro ailleurs.
+
+31
+00:04:02.333 --> 00:04:08.767
+Dans le deuxième : « prix » deux fois, « baisse » et « pétrole » une fois.
+
+32
+00:04:09.567 --> 00:04:12.533
+Et le troisième.
+
+33
+00:04:13.333 --> 00:04:21.733
+On a perdu quelque chose : l'ordre des mots. « L'inflation monte, pas les prix », ou l'inverse :
+
+34
+00:04:21.733 --> 00:04:26.633
+le tableau serait presque le même. C'est un sac de mots.
+
+35
+00:04:28.433 --> 00:04:35.300
+La vraie matrice a 23 lignes, une par rapport, et 10 631 colonnes, une par mot.
+
+36
+00:04:36.100 --> 00:04:48.167
+70 % de ses cases sont nulles. La plupart des mots ne sont pas dans la plupart des rapports. On n'enregistre donc que les cases non nulles.
+
+37
+00:04:48.967 --> 00:04:57.133
+Et les mots rares ? Plus d'un mot sur quatre n'est vu qu'une seule fois : 27 % du vocabulaire.
+
+38
+00:04:57.933 --> 00:05:08.600
+Mais ensemble, ils ne font que 0,37 % du texte. Certains sont des fautes de frappe. On peut les écarter presque sans perte.
+
+39
+00:05:09.400 --> 00:05:18.267
+Avec les seuls mots vus au moins vingt fois, il reste quatre fois moins de colonnes, et 95 % du texte.
+
+40
+00:05:20.067 --> 00:05:27.367
+Rangeons les mots, du plus fréquent au plus rare. Une régularité étonnante apparaît.
+
+41
+00:05:28.167 --> 00:05:37.174
+À la main : si le premier mot apparaît 100 fois, le deuxième apparaît 50 fois, et le quatrième 25 fois.
+
+42
+00:05:37.174 --> 00:05:41.633
+Le rang, multiplié par la fréquence, ne change pas.
+
+43
+00:05:42.433 --> 00:05:47.733
+Voici les 10 631 mots des rapports, en échelle logarithmique.
+
+44
+00:05:49.733 --> 00:05:57.267
+La droite de pente moins 1, c'est la loi de Zipf. Les données la suivent bien au début.
+
+45
+00:05:58.067 --> 00:06:04.359
+La pente est de moins 0,93 pour les cent premiers mots, puis moins 1,12.
+
+46
+00:06:04.359 --> 00:06:12.400
+Pour les mots rares, la courbe plonge : moins 1,80. La loi décrit bien le début, mal la fin.
+
+47
+00:06:14.200 --> 00:06:19.567
+Quelle conséquence ? Quelques mots font presque tout le texte.
+
+48
+00:06:20.367 --> 00:06:26.167
+Les dix premiers mots, sur plus de dix mille, font 30,6 % du texte.
+
+49
+00:06:26.967 --> 00:06:29.967
+Les cent premiers, 57 %.
+
+50
+00:06:30.767 --> 00:06:33.733
+Les mille premiers, 87,4 %.
+
+51
+00:06:34.533 --> 00:06:42.500
+Et ces premiers mots, les voici : « de », « la », « des », « en ». Ils n'ont pas de contenu.
+
+52
+00:06:43.300 --> 00:06:53.267
+Compter sans pondérer, c'est surtout compter des articles et des prépositions. Gardons cette idée : elle va servir.
+
+53
+00:06:55.067 --> 00:07:02.967
+Lisons les rapports, l'un après l'autre. Combien de mots différents avons-nous rencontrés ?
+
+54
+00:07:03.767 --> 00:07:09.400
+La courbe monte de moins en moins vite. Mais elle monte toujours.
+
+55
+00:07:10.200 --> 00:07:17.400
+C'est la loi de Heaps : une puissance, d'exposant 0,38. En bleu, la courbe ajustée.
+
+56
+00:07:18.200 --> 00:07:23.400
+Quand le texte double, le vocabulaire est multiplié par 1,3.
+
+57
+00:07:24.200 --> 00:07:33.500
+Un modèle rencontrera donc toujours des mots qu'il n'a jamais vus. Nous retrouverons ce problème plus tard.
+
+58
+00:07:35.300 --> 00:07:43.074
+À quoi sert ce tableau ? À comparer des textes, par exemple. Chaque ligne est un vecteur.
+
+59
+00:07:43.074 --> 00:07:49.800
+Deux textes se ressemblent si leurs vecteurs pointent dans la même direction.
+
+60
+00:07:50.600 --> 00:07:53.567
+Reprenons les textes 1 et 3.
+
+61
+00:07:54.367 --> 00:07:58.800
+Le produit : 2 fois 1, plus 1, plus 1. Cela fait 4.
+
+62
+00:07:59.600 --> 00:08:02.567
+Les longueurs : racine de 6, et 2.
+
+63
+00:08:03.367 --> 00:08:10.667
+Le cosinus vaut 4, divisé par 2 racine de 6 : 0,816. Les deux textes se ressemblent.
+
+64
+00:08:11.467 --> 00:08:18.554
+Pour les textes 1 et 2, qui n'ont en commun que le mot « prix », on trouve 0,333.
+
+65
+00:08:18.554 --> 00:08:24.767
+Un cosinus de 1 veut dire : mêmes proportions. Zéro : aucun mot commun.
+
+66
+00:08:26.567 --> 00:08:38.200
+Comparons maintenant les 23 rapports, deux à deux. Chaque case est un cosinus. Plus elle est claire, plus les rapports se ressemblent.
+
+67
+00:08:39.000 --> 00:08:45.197
+Sur les comptages bruts, tout est clair : les cosinus vont de 0,95 à 1.
+
+68
+00:08:45.197 --> 00:08:55.233
+Tous les rapports se ressemblent, parce qu'ils partagent « de », « la » et « des ». On mesure la langue française !
+
+69
+00:08:56.033 --> 00:09:03.724
+Pondérons. Un mot présent dans tous les rapports reçoit un poids nul : « de » disparaît.
+
+70
+00:09:03.724 --> 00:09:10.367
+C'est le tf-idf, que nous étudierons à la séance 5.2. Et une carte apparaît.
+
+71
+00:09:11.167 --> 00:09:22.700
+Trois blocs : 2002 à 2014, 2015 à 2018, 2019 à 2024. À l'intérieur, les rapports se ressemblent. D'un bloc à l'autre, beaucoup moins.
+
+72
+00:09:23.500 --> 00:09:32.760
+Prudence. J'ai dessiné ces blocs en regardant la carte. Ils la résument ; ils ne prouvent pas une rupture.
+
+73
+00:09:32.760 --> 00:09:41.233
+Mais comparer un rapport de 2010 et un rapport de 2020, c'est comparer deux documents différents.
+
+74
+00:09:43.033 --> 00:09:46.033
+Que retenir ?
+
+75
+00:09:46.833 --> 00:09:52.467
+Un : aucune règle de nettoyage n'est neutre. On mesure son effet.
+
+76
+00:09:53.267 --> 00:09:59.767
+Deux : un texte devient une ligne ; un mot, une colonne. L'ordre est perdu.
+
+77
+00:10:00.567 --> 00:10:08.300
+Trois : peu de mots font presque tout le texte, et les mots nouveaux ne finissent jamais.
+
+78
+00:10:09.100 --> 00:10:12.400
+Quatre : on pondère avant de comparer.
+
+79
+00:10:14.600 --> 00:10:17.567
+Nous avons maintenant un tableau.
+
+80
+00:10:18.367 --> 00:10:22.533
+La séance 5.2 l'utilise pour compter et mesurer.
+
+81
+00:10:23.333 --> 00:10:32.258
+Il lui manque pourtant une chose. Pour lui, « prix » et « inflation » sont deux colonnes sans rapport.
+
+82
+00:10:32.258 --> 00:10:36.633
+La séance 5.3 apprendra que ces mots sont voisins.
+
+83
+00:10:39.233 --> 00:10:46.786
+À vous. a : le texte A contient « prix, prix, dinar » ; le texte B, « dinar, change ».
+
+84
+00:10:46.786 --> 00:10:51.792
+Quel est leur cosinus ? b : on recopie un texte dix fois.
+
+85
+00:10:51.792 --> 00:10:56.095
+Que devient son cosinus avec un autre texte ? c :
+
+86
+00:10:56.095 --> 00:11:04.700
+selon la loi de Zipf, si le premier mot apparaît 600 fois, combien de fois apparaît le troisième ?
+
+87
+00:11:05.500 --> 00:11:09.400
+Mettez la vidéo en pause. Voici les réponses.
+
+88
+00:11:10.200 --> 00:11:17.710
+a : un seul mot commun, « dinar ». 1, divisé par racine de 5 fois racine de 2 : 0,316.
+
+89
+00:11:17.710 --> 00:11:25.133
+b : rien ne change ; seules les proportions comptent. c : 600 divisé par 3, soit 200.
+
+90
+00:11:25.933 --> 00:11:30.867
+Les références sont dans le chapitre de cours. À bientôt.

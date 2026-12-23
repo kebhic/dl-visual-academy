@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 5.1 — Du rapport au tableau · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 5 · Le texte comme donnée économique</a> › Séance 5.1</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 5 · Séance 5.1 sur 6 · 11 min 34 s</p>
+<h1>Du rapport au tableau</h1>
+<p class='avertissement' role='note'><strong>Données réelles (Banque d&#x27;Algérie), et un petit texte inventé.</strong> Comptages de tous les mots des 23 rapports annuels de la Banque d&#x27;Algérie, 2002 à 2024. Seuls les comptages sont publiés ici, pas les textes. La page à nettoyer (texte_brut.txt) et les textes des calculs à la main sont inventés. Les trois périodes de la carte ont été choisies en la regardant : elles la résument, elles ne prouvent pas une rupture.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m5-s01/affiche.jpg" data-hls="../../../media/m5-s01/index.m3u8" aria-label="Du rapport au tableau">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m5-s01/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M5_S01_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M5_S01_cours.pdf · 257 Ko</span></li>
+<li><a href='docs/DLVA_M5_S01_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M5_S01_exercices.pdf · 211 Ko</span></li>
+<li><a href='docs/DLVA_M5_S01_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M5_S01_tp.pdf · 396 Ko</span></li>
+<li><a href='docs/DLVA_M5_S01_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M5_S01_synthese.pdf · 155 Ko</span></li>
+<li><a href='docs/croissance.csv' download>Données</a> <span>croissance.csv · 1 Ko</span></li>
+<li><a href='docs/effets_regles.csv' download>Données</a> <span>effets_regles.csv · 1 Ko</span></li>
+<li><a href='docs/matrice_rapports.csv' download>Données</a> <span>matrice_rapports.csv · 1,2 Mo</span></li>
+<li><a href='docs/preparer_matrice.py' download>Programme Python</a> <span>preparer_matrice.py · 2 Ko</span></li>
+<li><a href='docs/texte_brut.txt' download>Texte</a> <span>texte_brut.txt · 1 Ko</span></li>
+<li><a href='docs/tp_m5s01.R' download>Programme R</a> <span>tp_m5s01.R · 7 Ko</span></li>
+<li><a href='docs/tp_m5s01.py' download>Programme Python</a> <span>tp_m5s01.py · 7 Ko</span></li>
+<li><a href='docs/DLVA_M5_S01_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M5_S01_documents.zip · 1,3 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Un modèle ne lit pas : il calcule.
+Pour travailler sur un rapport, il faut donc d’abord le transformer en
+nombres.</li>
+<li><strong>00:18</strong> Des rapports, on tire des mots. Et des mots,
+un tableau.</li>
+<li><strong>00:24</strong> Ce passage paraît banal. Il décide pourtant
+de tout ce qui suit.</li>
+<li><strong>00:32</strong> À la fin, vous saurez : un, nettoyer un
+texte, et mesurer l’effet de chaque règle.</li>
+<li><strong>00:40</strong> Deux : construire une matrice
+documents-termes.</li>
+<li><strong>00:45</strong> Trois : reconnaître les lois de Zipf et de
+Heaps.</li>
+<li><strong>00:50</strong> Quatre : mesurer la ressemblance de deux
+textes.</li>
+<li><strong>00:56</strong> Voici un texte, tel qu’un PDF nous le donne.
+Il paraît propre. Il ne l’est pas.</li>
+<li><strong>01:04</strong> Comptons les mots : des suites d’au moins
+deux lettres minuscules. On trouve 20 mots, et zéro fois « inflation »
+!</li>
+<li><strong>01:15</strong> Pourquoi ? Dans un PDF, « fl » est parfois un
+seul caractère.</li>
+<li><strong>01:20</strong> L’ordinateur lit « in », puis « ation ».
+Première règle : séparer les ligatures.</li>
+<li><strong>01:28</strong> « ali- », « mentaires » : un mot coupé en fin
+de ligne. Deuxième règle : recoller les césures.</li>
+<li><strong>01:37</strong> Enfin, « Inflation » avec une majuscule n’est
+pas « inflation ». Troisième règle : tout en minuscules.</li>
+<li><strong>01:46</strong> « Inflation » est passé de zéro à deux, sans
+que le texte ait changé. Seules nos règles ont changé.</li>
+<li><strong>01:57</strong> Et sur les 23 rapports de la Banque d’Algérie
+? Oublions une règle à la fois, et mesurons.</li>
+<li><strong>02:05</strong> Avec toutes les règles : 779 287 mots, et 10
+631 mots différents.</li>
+<li><strong>02:12</strong> Sans recoller les césures : un seul mot
+d’écart. L’outil d’extraction l’avait déjà fait.</li>
+<li><strong>02:20</strong> Sans les ligatures : aucun écart. Ces PDF
+n’en contiennent pas.</li>
+<li><strong>02:27</strong> Sans les minuscules : on perd 200 fois «
+inflation ».</li>
+<li><strong>02:32</strong> Et si l’on oublie les lettres accentuées ?
+Les mots français sont coupés. Il y en a presque 50 000 de trop.</li>
+<li><strong>02:42</strong> Deux règles ne servaient à rien ici. Mais on
+ne le savait pas avant de le mesurer.</li>
+<li><strong>02:51</strong> Un piège bien français. On écrit souvent «
+Etat », avec une capitale, sans accent.</li>
+<li><strong>02:59</strong> Résultat : « etat » apparaît 435 fois, et «
+état » 166 fois. Pour l’ordinateur, ce sont deux mots différents.</li>
+<li><strong>03:09</strong> Faut-il alors enlever tous les accents ? «
+Etat » serait réparé. Mais regardez ce que l’on confondrait.</li>
+<li><strong>03:19</strong> La marche, et le marché.</li>
+<li><strong>03:23</strong> « Ou », et « où ». En tout, 565 formes
+réuniraient plusieurs mots.</li>
+<li><strong>03:29</strong> Aucune règle n’est neutre. On écrit celle que
+l’on choisit, et l’on vérifie que le résultat lui résiste.</li>
+<li><strong>03:40</strong> Nous avons des mots. Construisons maintenant
+le tableau. Voici trois petits textes.</li>
+<li><strong>03:49</strong> Une ligne par texte, une colonne par mot.
+Dans le premier texte :</li>
+<li><strong>03:54</strong> « inflation » deux fois, « monte » une fois,
+« prix » une fois. Zéro ailleurs.</li>
+<li><strong>04:02</strong> Dans le deuxième : « prix » deux fois, «
+baisse » et « pétrole » une fois.</li>
+<li><strong>04:09</strong> Et le troisième.</li>
+<li><strong>04:13</strong> On a perdu quelque chose : l’ordre des mots.
+« L’inflation monte, pas les prix », ou l’inverse :</li>
+<li><strong>04:21</strong> le tableau serait presque le même. C’est un
+sac de mots.</li>
+<li><strong>04:28</strong> La vraie matrice a 23 lignes, une par
+rapport, et 10 631 colonnes, une par mot.</li>
+<li><strong>04:36</strong> 70 % de ses cases sont nulles. La plupart des
+mots ne sont pas dans la plupart des rapports. On n’enregistre donc que
+les cases non nulles.</li>
+<li><strong>04:48</strong> Et les mots rares ? Plus d’un mot sur quatre
+n’est vu qu’une seule fois : 27 % du vocabulaire.</li>
+<li><strong>04:57</strong> Mais ensemble, ils ne font que 0,37 % du
+texte. Certains sont des fautes de frappe. On peut les écarter presque
+sans perte.</li>
+<li><strong>05:09</strong> Avec les seuls mots vus au moins vingt fois,
+il reste quatre fois moins de colonnes, et 95 % du texte.</li>
+<li><strong>05:20</strong> Rangeons les mots, du plus fréquent au plus
+rare. Une régularité étonnante apparaît.</li>
+<li><strong>05:28</strong> À la main : si le premier mot apparaît 100
+fois, le deuxième apparaît 50 fois, et le quatrième 25 fois.</li>
+<li><strong>05:37</strong> Le rang, multiplié par la fréquence, ne
+change pas.</li>
+<li><strong>05:42</strong> Voici les 10 631 mots des rapports, en
+échelle logarithmique.</li>
+<li><strong>05:49</strong> La droite de pente moins 1, c’est la loi de
+Zipf. Les données la suivent bien au début.</li>
+<li><strong>05:58</strong> La pente est de moins 0,93 pour les cent
+premiers mots, puis moins 1,12.</li>
+<li><strong>06:04</strong> Pour les mots rares, la courbe plonge : moins
+1,80. La loi décrit bien le début, mal la fin.</li>
+<li><strong>06:14</strong> Quelle conséquence ? Quelques mots font
+presque tout le texte.</li>
+<li><strong>06:20</strong> Les dix premiers mots, sur plus de dix mille,
+font 30,6 % du texte.</li>
+<li><strong>06:26</strong> Les cent premiers, 57 %.</li>
+<li><strong>06:30</strong> Les mille premiers, 87,4 %.</li>
+<li><strong>06:34</strong> Et ces premiers mots, les voici : « de », «
+la », « des », « en ». Ils n’ont pas de contenu.</li>
+<li><strong>06:43</strong> Compter sans pondérer, c’est surtout compter
+des articles et des prépositions. Gardons cette idée : elle va
+servir.</li>
+<li><strong>06:55</strong> Lisons les rapports, l’un après l’autre.
+Combien de mots différents avons-nous rencontrés ?</li>
+<li><strong>07:03</strong> La courbe monte de moins en moins vite. Mais
+elle monte toujours.</li>
+<li><strong>07:10</strong> C’est la loi de Heaps : une puissance,
+d’exposant 0,38. En bleu, la courbe ajustée.</li>
+<li><strong>07:18</strong> Quand le texte double, le vocabulaire est
+multiplié par 1,3.</li>
+<li><strong>07:24</strong> Un modèle rencontrera donc toujours des mots
+qu’il n’a jamais vus. Nous retrouverons ce problème plus tard.</li>
+<li><strong>07:35</strong> À quoi sert ce tableau ? À comparer des
+textes, par exemple. Chaque ligne est un vecteur.</li>
+<li><strong>07:43</strong> Deux textes se ressemblent si leurs vecteurs
+pointent dans la même direction.</li>
+<li><strong>07:50</strong> Reprenons les textes 1 et 3.</li>
+<li><strong>07:54</strong> Le produit : 2 fois 1, plus 1, plus 1. Cela
+fait 4.</li>
+<li><strong>07:59</strong> Les longueurs : racine de 6, et 2.</li>
+<li><strong>08:03</strong> Le cosinus vaut 4, divisé par 2 racine de 6 :
+0,816. Les deux textes se ressemblent.</li>
+<li><strong>08:11</strong> Pour les textes 1 et 2, qui n’ont en commun
+que le mot « prix », on trouve 0,333.</li>
+<li><strong>08:18</strong> Un cosinus de 1 veut dire : mêmes
+proportions. Zéro : aucun mot commun.</li>
+<li><strong>08:26</strong> Comparons maintenant les 23 rapports, deux à
+deux. Chaque case est un cosinus. Plus elle est claire, plus les
+rapports se ressemblent.</li>
+<li><strong>08:39</strong> Sur les comptages bruts, tout est clair : les
+cosinus vont de 0,95 à 1.</li>
+<li><strong>08:45</strong> Tous les rapports se ressemblent, parce
+qu’ils partagent « de », « la » et « des ». On mesure la langue
+française !</li>
+<li><strong>08:56</strong> Pondérons. Un mot présent dans tous les
+rapports reçoit un poids nul : « de » disparaît.</li>
+<li><strong>09:03</strong> C’est le tf-idf, que nous étudierons à la
+séance 5.2. Et une carte apparaît.</li>
+<li><strong>09:11</strong> Trois blocs : 2002 à 2014, 2015 à 2018, 2019
+à 2024. À l’intérieur, les rapports se ressemblent. D’un bloc à l’autre,
+beaucoup moins.</li>
+<li><strong>09:23</strong> Prudence. J’ai dessiné ces blocs en regardant
+la carte. Ils la résument ; ils ne prouvent pas une rupture.</li>
+<li><strong>09:32</strong> Mais comparer un rapport de 2010 et un
+rapport de 2020, c’est comparer deux documents différents.</li>
+<li><strong>09:43</strong> Que retenir ?</li>
+<li><strong>09:46</strong> Un : aucune règle de nettoyage n’est neutre.
+On mesure son effet.</li>
+<li><strong>09:53</strong> Deux : un texte devient une ligne ; un mot,
+une colonne. L’ordre est perdu.</li>
+<li><strong>10:00</strong> Trois : peu de mots font presque tout le
+texte, et les mots nouveaux ne finissent jamais.</li>
+<li><strong>10:09</strong> Quatre : on pondère avant de comparer.</li>
+<li><strong>10:14</strong> Nous avons maintenant un tableau.</li>
+<li><strong>10:18</strong> La séance 5.2 l’utilise pour compter et
+mesurer.</li>
+<li><strong>10:23</strong> Il lui manque pourtant une chose. Pour lui, «
+prix » et « inflation » sont deux colonnes sans rapport.</li>
+<li><strong>10:32</strong> La séance 5.3 apprendra que ces mots sont
+voisins.</li>
+<li><strong>10:39</strong> À vous. a : le texte A contient « prix, prix,
+dinar » ; le texte B, « dinar, change ».</li>
+<li><strong>10:46</strong> Quel est leur cosinus ? b : on recopie un
+texte dix fois.</li>
+<li><strong>10:51</strong> Que devient son cosinus avec un autre texte ?
+c :</li>
+<li><strong>10:56</strong> selon la loi de Zipf, si le premier mot
+apparaît 600 fois, combien de fois apparaît le troisième ?</li>
+<li><strong>11:05</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>11:10</strong> a : un seul mot commun, « dinar ». 1, divisé
+par racine de 5 fois racine de 2 : 0,316.</li>
+<li><strong>11:17</strong> b : rien ne change ; seules les proportions
+comptent. c : 600 divisé par 3, soit 200.</li>
+<li><strong>11:25</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

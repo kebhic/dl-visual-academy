@@ -281,6 +281,10 @@
   "m5-s02": {
    "titre": "Données réelles (Banque d'Algérie, ONS), et des séries simulées.",
    "texte": "Comptages de mots dans les 23 rapports annuels (2002 à 2024) et dans 32 notes de conjoncture de la Banque d'Algérie ; indice des prix à la consommation de la ville d'Alger. Seuls les comptages sont publiés ici, pas les textes. Les séries sans lien et les tirages de blocs sont simulés, et signalés comme tels. Les résultats n'engagent ni la Banque d'Algérie ni l'ONS."
+  },
+  "m5-s01": {
+   "titre": "Données réelles (Banque d'Algérie), et un petit texte inventé.",
+   "texte": "Comptages de tous les mots des 23 rapports annuels de la Banque d'Algérie, 2002 à 2024. Seuls les comptages sont publiés ici, pas les textes. La page à nettoyer (texte_brut.txt) et les textes des calculs à la main sont inventés. Les trois périodes de la carte ont été choisies en la regardant : elles la résument, elles ne prouvent pas une rupture."
   }
  },
  "parties": [
