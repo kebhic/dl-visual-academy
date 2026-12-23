@@ -1,0 +1,261 @@
+WEBVTT
+
+1
+00:00:06.000 --> 00:00:16.433
+À la fin de l'épisode précédent, notre réseau prévoyait une inflation de 3,5 pour cent, pour une valeur observée de 3,9.
+
+2
+00:00:17.233 --> 00:00:23.440
+Un écart de 0,4. Mais un réseau ne s'entraîne pas sur une observation :
+
+3
+00:00:23.440 --> 00:00:30.433
+il en voit des centaines. Comment résumer toutes ses erreurs en un seul nombre ?
+
+4
+00:00:31.233 --> 00:00:43.233
+Ce nombre s'appelle la perte. Il est essentiel, car c'est lui, et lui seul, que l'apprentissage cherchera à rendre le plus petit possible.
+
+5
+00:00:45.733 --> 00:00:50.933
+Premier objectif : distinguer l'erreur, la perte et le coût.
+
+6
+00:00:51.733 --> 00:00:59.733
+Deuxième objectif : calculer et comparer les deux pertes de la régression, la MSE et la MAE.
+
+7
+00:01:00.533 --> 00:01:07.633
+Troisième objectif : comprendre l'entropie croisée, la perte de la classification.
+
+8
+00:01:09.433 --> 00:01:11.795
+Ouvrons nos quatre espaces.
+
+9
+00:01:11.795 --> 00:01:21.767
+Prenons quatre trimestres, avec pour chacun l'inflation observée et l'inflation prévue. Ces données sont fictives.
+
+10
+00:01:22.567 --> 00:01:30.800
+Plaçons-les sur un graphique. En blanc, les valeurs observées. En or, les prévisions du réseau.
+
+11
+00:01:31.600 --> 00:01:42.100
+L'erreur, pour une observation, c'est l'écart entre l'observé et le prévu. Sur le graphique : la longueur du trait rouge.
+
+12
+00:01:42.900 --> 00:01:51.133
+0,4 ; moins 0,5 ; 0,2 ; et moins 2 : au quatrième trimestre, le réseau s'est lourdement trompé.
+
+13
+00:01:51.933 --> 00:02:00.600
+Première idée : faire la moyenne des erreurs. Leur somme vaut moins 1,9 ; leur moyenne, moins 0,475.
+
+14
+00:02:01.400 --> 00:02:07.087
+Mauvaise idée : les erreurs positives et négatives se compensent.
+
+15
+00:02:07.087 --> 00:02:14.000
+Un modèle qui se trompe de plus 10, puis de moins 10, aurait une moyenne nulle.
+
+16
+00:02:14.800 --> 00:02:19.344
+Il faut donc une mesure qui ne soit jamais négative.
+
+17
+00:02:19.344 --> 00:02:27.733
+On l'appelle la perte, pour une observation ; et sa moyenne sur l'échantillon s'appelle le coût.
+
+18
+00:02:28.533 --> 00:02:39.033
+Le coût est noté J de thêta, car les prévisions dépendent des paramètres du réseau. Changer thêta, c'est changer le coût.
+
+19
+00:02:40.833 --> 00:02:49.433
+Première perte : le carré de l'erreur. Un carré n'est jamais négatif, et la compensation disparaît.
+
+20
+00:02:50.233 --> 00:03:00.033
+Calculons. On élève chaque erreur au carré : 0,16 ; 0,25 ; 0,04 ; et 4.
+
+21
+00:03:00.833 --> 00:03:11.867
+Sur le graphique, chaque carré a pour côté l'erreur. Regardez le quatrième : il est bien plus grand que tous les autres réunis.
+
+22
+00:03:12.667 --> 00:03:18.567
+La somme des carrés vaut 4,45. On divise par 4 : la MSE vaut 1,1125.
+
+23
+00:03:19.367 --> 00:03:27.849
+Deux remarques. La première : le quatrième trimestre pèse 4 sur 4,45, soit 90 pour cent du total.
+
+24
+00:03:27.849 --> 00:03:32.133
+La MSE punit très sévèrement les grandes erreurs.
+
+25
+00:03:32.933 --> 00:03:45.100
+La seconde : son unité est le carré de celle de y. Pour revenir à des points de pourcentage, on prend la racine carrée : la RMSE, ici 1,055.
+
+26
+00:03:46.900 --> 00:03:55.200
+Seconde perte : la valeur absolue de l'erreur. Elle non plus n'est jamais négative.
+
+27
+00:03:56.000 --> 00:04:06.000
+Reprenons nos quatre erreurs. Leurs valeurs absolues : 0,4 ; 0,5 ; 0,2 ; et 2. Leur somme : 3,1. La MAE vaut 0,775.
+
+28
+00:04:06.800 --> 00:04:15.018
+Elle s'exprime directement dans l'unité de y : en moyenne, le réseau se trompe de 0,775 point.
+
+29
+00:04:15.018 --> 00:04:20.700
+Et la grosse erreur pèse 2 sur 3,1 : 65 pour cent, au lieu de 90.
+
+30
+00:04:21.500 --> 00:04:28.867
+Pour comprendre cette différence, traçons les deux pénalités en fonction de l'erreur.
+
+31
+00:04:29.667 --> 00:04:39.033
+La valeur absolue : deux demi-droites. La pénalité croît au même rythme, que l'erreur soit petite ou grande.
+
+32
+00:04:39.833 --> 00:04:47.033
+Le carré : une parabole. Presque plate près de zéro, de plus en plus raide ensuite.
+
+33
+00:04:47.833 --> 00:04:58.767
+Pour une erreur de 0,4, le carré pénalise moins que la valeur absolue. Pour une erreur de moins 2, il pénalise deux fois plus.
+
+34
+00:04:59.567 --> 00:05:06.289
+Leurs dérivées le confirment. Celle du carré est proportionnelle à l'erreur :
+
+35
+00:05:06.289 --> 00:05:14.233
+plus on se trompe, plus la correction sera forte. Celle de la valeur absolue est constante.
+
+36
+00:05:15.033 --> 00:05:24.640
+D'où le choix. La MSE est la perte usuelle de la régression ; mais une seule valeur aberrante peut la dominer.
+
+37
+00:05:24.640 --> 00:05:29.967
+La MAE est plus robuste : comme la médiane face à la moyenne.
+
+38
+00:05:31.767 --> 00:05:42.700
+Changeons de problème. En classification binaire, on ne prévoit pas une quantité, mais une probabilité : celle que y vaille 1.
+
+39
+00:05:43.500 --> 00:05:53.500
+Par exemple : une entreprise fera-t-elle défaut ? y vaut 1 si oui. Le réseau annonce une probabilité, entre 0 et 1.
+
+40
+00:05:54.300 --> 00:06:05.233
+La perte adaptée s'appelle l'entropie croisée. Sa formule paraît compliquée. Elle est simple, car y ne peut valoir que 0 ou 1.
+
+41
+00:06:06.033 --> 00:06:14.467
+Si y vaut 1, le second terme disparaît : il reste moins le logarithme de la probabilité annoncée.
+
+42
+00:06:15.267 --> 00:06:24.800
+Si y vaut 0, c'est le premier terme qui disparaît : il reste moins le logarithme de 1 moins cette probabilité.
+
+43
+00:06:25.600 --> 00:06:35.833
+Prenons le cas où y vaut 1 : l'entreprise a bien fait défaut. Traçons la perte en fonction de la probabilité annoncée.
+
+44
+00:06:36.633 --> 00:06:45.067
+Le réseau annonce 90 pour cent. Il avait raison, et il en était sûr. La perte est faible : 0,105.
+
+45
+00:06:45.867 --> 00:06:51.933
+Il annonce 50 pour cent : il n'en savait rien. La perte monte à 0,693.
+
+46
+00:06:52.733 --> 00:07:00.100
+Il annonce 10 pour cent : il était presque sûr du contraire. La perte bondit à 2,303.
+
+47
+00:07:00.900 --> 00:07:01.599
+Relions.
+
+48
+00:07:01.599 --> 00:07:13.833
+La perte est nulle pour une prévision parfaite, et elle tend vers l'infini quand le réseau affirme avec certitude le contraire de la vérité.
+
+49
+00:07:14.633 --> 00:07:25.500
+D'où vient cette formule ? L'économètre la connaît. Dans un modèle logit, y suit une loi de Bernoulli de paramètre y chapeau.
+
+50
+00:07:26.300 --> 00:07:37.233
+Prenons le logarithme, changeons de signe : on retrouve exactement l'entropie croisée. C'est l'opposé de la log-vraisemblance.
+
+51
+00:07:38.033 --> 00:07:49.333
+Minimiser l'entropie croisée, c'est donc maximiser la vraisemblance. Le réseau à sortie sigmoïde est estimé comme un modèle logit.
+
+52
+00:07:51.133 --> 00:08:01.033
+Avec plus de deux classes, la sortie est une softmax : une probabilité par classe. Reprenons celle de l'épisode 9.
+
+53
+00:08:01.833 --> 00:08:07.612
+La vraie classe est codée par un vecteur de zéros, avec un seul 1.
+
+54
+00:08:07.612 --> 00:08:14.267
+La perte additionne, sur les classes, y k fois le logarithme de y chapeau k.
+
+55
+00:08:15.067 --> 00:08:26.100
+Comme tous les y k sont nuls sauf un, il ne reste qu'un terme : moins le logarithme de la probabilité donnée à la vraie classe.
+
+56
+00:08:26.900 --> 00:08:35.833
+Si la vraie classe est la première, celle que le réseau jugeait la plus probable : la perte vaut 0,408.
+
+57
+00:08:36.633 --> 00:08:45.400
+Si c'est la troisième, à laquelle il ne donnait que 9 pour cent : la perte vaut 2,408. Six fois plus.
+
+58
+00:08:46.200 --> 00:08:56.967
+Seule compte la probabilité attribuée à la vraie classe. Et avec deux classes, on retombe exactement sur la formule binaire.
+
+59
+00:08:58.767 --> 00:09:04.400
+Résumons. À chaque problème, sa couche de sortie et sa perte.
+
+60
+00:09:05.200 --> 00:09:16.067
+En régression : sortie identité et MSE. C'est le maximum de vraisemblance sous des erreurs gaussiennes : les moindres carrés.
+
+61
+00:09:16.867 --> 00:09:23.367
+Si l'on craint les valeurs extrêmes : la MAE, associée à la loi de Laplace.
+
+62
+00:09:24.167 --> 00:09:34.333
+En classification binaire : sortie sigmoïde et entropie croisée. C'est la vraisemblance de Bernoulli, celle du logit.
+
+63
+00:09:35.133 --> 00:09:42.767
+Et à plusieurs classes : sortie softmax et entropie croisée, celle du logit multinomial.
+
+64
+00:09:43.567 --> 00:09:55.200
+Une remarque de notation : on rencontre souvent un demi devant le carré. Ce facteur simplifie la dérivée, et ne change pas le minimum.
+
+65
+00:09:56.800 --> 00:10:08.867
+Nous savons mesurer l'erreur. Pour la réduire, il faut savoir comment elle varie quand on modifie un poids. C'est une question de dérivées.

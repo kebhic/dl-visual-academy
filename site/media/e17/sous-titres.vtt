@@ -1,0 +1,277 @@
+WEBVTT
+
+1
+00:00:06.000 --> 00:00:11.337
+Depuis trois épisodes, nous apprenons à calculer un gradient.
+
+2
+00:00:11.337 --> 00:00:18.600
+Nous savons qu'il indique, pour chaque paramètre, dans quel sens la perte augmente.
+
+3
+00:00:19.400 --> 00:00:31.467
+Mais un gradient ne corrige rien tout seul. Il reste à s'en servir : de combien modifier chaque paramètre, et combien de fois recommencer ?
+
+4
+00:00:32.267 --> 00:00:43.800
+La réponse est l'algorithme le plus simple de l'optimisation, et le moteur de tout l'apprentissage profond : la descente de gradient.
+
+5
+00:00:46.300 --> 00:00:51.767
+Premier objectif : écrire et appliquer la règle de mise à jour.
+
+6
+00:00:52.567 --> 00:00:58.900
+Deuxième objectif : comprendre le rôle du taux d'apprentissage, noté êta.
+
+7
+00:00:59.700 --> 00:01:06.467
+Troisième objectif : suivre la descente sur notre réseau, et voir ses limites.
+
+8
+00:01:08.267 --> 00:01:18.433
+Ouvrons nos quatre espaces, et reprenons la perte de l'épisode 14 : w moins 2, au carré. Nous partons de w égale 3,5.
+
+9
+00:01:19.233 --> 00:01:28.224
+La règle du signe disait : aller à l'opposé de la dérivée. La descente de gradient précise de combien :
+
+10
+00:01:28.224 --> 00:01:34.333
+on retire à w la dérivée, multipliée par un petit nombre positif, êta.
+
+11
+00:01:35.133 --> 00:01:43.567
+Ce nombre s'appelle le taux d'apprentissage. Il règle la longueur du pas. Prenons êta égale 0,25.
+
+12
+00:01:48.467 --> 00:01:53.333
+Au départ : w vaut 3,5 ; la dérivée, 3 ; la perte, 2,25.
+
+13
+00:01:54.133 --> 00:02:01.500
+Premier pas : 3,5, moins 0,25 fois 3. Le nouveau w vaut 2,75. La perte tombe à 0,563.
+
+14
+00:02:02.300 --> 00:02:10.100
+Deuxième pas. La dérivée n'est plus que de 1,5 : le pas est donc plus court. w vaut 2,375.
+
+15
+00:02:10.900 --> 00:02:17.133
+Troisième pas : la dérivée vaut 0,75. w vaut 2,1875, et la perte, 0,035.
+
+16
+00:02:17.933 --> 00:02:25.894
+Observez deux choses. La perte baisse à chaque pas. Et les pas raccourcissent d'eux-mêmes :
+
+17
+00:02:25.894 --> 00:02:32.367
+près du minimum, la dérivée s'annule, et la descente ralentit toute seule.
+
+18
+00:02:33.167 --> 00:02:43.933
+Avec plusieurs paramètres, la règle est la même, appliquée à tous en même temps : thêta, moins êta fois le gradient du coût.
+
+19
+00:02:45.733 --> 00:02:54.833
+Tout dépend donc du choix de êta. Pour le voir, cherchons ce que devient l'écart au minimum après un pas.
+
+20
+00:02:55.633 --> 00:03:07.633
+On remplace la dérivée par sa valeur, 2 fois w moins 2, et on factorise. À chaque pas, l'écart au minimum est multiplié par 1 moins 2 êta.
+
+21
+00:03:17.033 --> 00:03:27.633
+Êta égale 0,05. Le facteur vaut 0,9 : chaque pas ne réduit l'écart que de dix pour cent. La descente est sûre, mais lente.
+
+22
+00:03:28.433 --> 00:03:37.300
+Êta égale 0,25, notre choix précédent. Le facteur vaut 0,5 : l'écart est divisé par deux à chaque pas.
+
+23
+00:03:38.100 --> 00:03:43.170
+Êta égale 0,9. Le facteur vaut moins 0,8 : il est négatif.
+
+24
+00:03:43.170 --> 00:03:51.300
+À chaque pas, on saute de l'autre côté du minimum. La descente oscille, mais converge encore.
+
+25
+00:03:52.100 --> 00:03:58.663
+Êta égale 1,1. Le facteur vaut moins 1,2 : en valeur absolue, il dépasse 1.
+
+26
+00:03:58.663 --> 00:04:05.400
+À chaque saut, on retombe plus loin. La perte augmente : la descente diverge.
+
+27
+00:04:06.200 --> 00:04:15.099
+Pour cette perte, la descente converge si êta est compris entre 0 et 1. Ce seuil n'est pas universel :
+
+28
+00:04:15.099 --> 00:04:23.300
+il dépend de la courbure de la perte. Plus la vallée est étroite, plus le pas doit être petit.
+
+29
+00:04:24.100 --> 00:04:28.643
+Trop petit, on n'avance pas. Trop grand, on diverge.
+
+30
+00:04:28.643 --> 00:04:36.767
+Choisir êta est le premier réglage de tout apprentissage ; nous y reviendrons à l'épisode 20.
+
+31
+00:04:38.567 --> 00:04:50.733
+Appliquons la règle à notre réseau de référence. Ses neuf dérivées sont connues depuis l'épisode 15. Prenons un petit taux : êta égale 0,02.
+
+32
+00:04:51.533 --> 00:05:00.200
+Le poids 0,6 de la sortie, dont la dérivée valait moins 0,675 : 0,6, plus 0,0135. Il passe à 0,6135.
+
+33
+00:05:01.000 --> 00:05:07.667
+Le poids 0,4 de la première couche, de dérivée moins 0,45 : il passe à 0,409.
+
+34
+00:05:08.467 --> 00:05:13.767
+Le biais de sortie, de dérivée moins 0,45 : il passe à 0,109.
+
+35
+00:05:14.567 --> 00:05:26.300
+Les six autres paramètres se corrigent de la même façon. Toutes les dérivées étaient négatives : tous les paramètres augmentent un peu.
+
+36
+00:05:27.100 --> 00:05:35.000
+Le réseau a-t-il progressé ? Refaisons une propagation avant, avec les nouveaux paramètres.
+
+37
+00:05:35.800 --> 00:05:41.744
+La prévision passe de 1,55 à 1,6238 : elle se rapproche de la cible.
+
+38
+00:05:41.744 --> 00:05:49.000
+Et la perte baisse, de 0,101 à 0,0708. Un pas : trente pour cent d'erreur en moins.
+
+39
+00:05:49.800 --> 00:05:59.800
+Et si l'on recommence ? Laissons l'ordinateur répéter ce cycle trente fois, et traçons la perte à chaque itération.
+
+40
+00:06:00.600 --> 00:06:05.929
+La perte s'effondre. Après dix itérations, elle vaut 0,0018 ;
+
+41
+00:06:05.929 --> 00:06:13.267
+après vingt, deux cent-millièmes. Le réseau a appris à prévoir 2 pour l'entrée 1, 2.
+
+42
+00:06:14.067 --> 00:06:20.713
+Restons prudents : il n'y a ici qu'une observation. Le réseau la reproduit ;
+
+43
+00:06:20.713 --> 00:06:28.933
+cela ne dit rien de sa capacité à prévoir d'autres cas. Ce sera l'objet des épisodes 20 et 21.
+
+44
+00:06:30.733 --> 00:06:36.771
+Jusqu'ici, nos pertes avaient la forme d'une cuvette : un seul creux.
+
+45
+00:06:36.771 --> 00:06:44.733
+La perte d'un réseau n'a pas cette forme simple. Illustrons-le sur une courbe à deux creux.
+
+46
+00:06:45.533 --> 00:06:54.900
+À gauche, le creux le plus profond : le minimum global. À droite, un creux moins profond : un minimum local.
+
+47
+00:06:55.700 --> 00:07:01.470
+Lançons une descente depuis w égale moins 0,3, avec êta égale 0,1.
+
+48
+00:07:01.470 --> 00:07:08.900
+La pente y est positive : la bille part à gauche, et s'arrête au fond du grand creux.
+
+49
+00:07:09.700 --> 00:07:16.774
+Recommençons depuis w égale 0,4, à peine plus à droite. La pente y est négative :
+
+50
+00:07:16.774 --> 00:07:27.167
+la bille part de l'autre côté, et s'arrête dans le petit creux. Elle n'en sortira plus : au fond, la dérivée est nulle.
+
+51
+00:07:27.967 --> 00:07:37.656
+La descente de gradient ne voit que la pente sous ses pieds. Elle trouve un minimum, pas forcément le meilleur.
+
+52
+00:07:37.656 --> 00:07:46.733
+Le point de départ compte : c'est pourquoi l'initialisation des poids aura son épisode, le dix-neuvième.
+
+53
+00:07:48.533 --> 00:07:56.867
+Assemblons tout ce que nous savons. L'apprentissage d'un réseau est une boucle de quatre étapes.
+
+54
+00:07:57.667 --> 00:08:03.200
+La propagation avant calcule les prévisions : épisodes 11 et 12.
+
+55
+00:08:04.000 --> 00:08:07.200
+Le coût mesure l'erreur : épisode 13.
+
+56
+00:08:08.000 --> 00:08:13.200
+La rétropropagation calcule le gradient : épisodes 15 et 16.
+
+57
+00:08:14.000 --> 00:08:19.033
+La mise à jour corrige les paramètres. Et l'on recommence.
+
+58
+00:08:19.833 --> 00:08:29.333
+En pseudo-code : cinq lignes. Chaque tour de boucle s'appelle une itération.
+
+59
+00:08:30.133 --> 00:08:37.994
+Dans cette version, chaque pas utilise toutes les observations pour calculer le gradient :
+
+60
+00:08:37.994 --> 00:08:45.767
+c'est la descente par lot complet. Sûre, mais coûteuse quand les données sont nombreuses.
+
+61
+00:08:46.567 --> 00:08:58.733
+Car le coût d'un pas est proportionnel au nombre d'observations, fois le nombre de poids. D'où des variantes plus économes, et plus rapides.
+
+62
+00:09:00.533 --> 00:09:03.500
+Résumons.
+
+63
+00:09:04.300 --> 00:09:14.967
+Une seule règle : chaque paramètre est déplacé à l'opposé de sa dérivée, d'une longueur réglée par le taux d'apprentissage.
+
+64
+00:09:15.767 --> 00:09:22.967
+Un taux trop petit ralentit tout ; un taux trop grand fait osciller, puis diverger.
+
+65
+00:09:23.767 --> 00:09:30.533
+Les pas raccourcissent d'eux-mêmes près d'un minimum, où le gradient s'annule.
+
+66
+00:09:31.333 --> 00:09:36.367
+Et l'on atteint un minimum, qui dépend du point de départ.
+
+67
+00:09:37.167 --> 00:09:43.167
+Le tout dans une boucle : avant, coût, rétropropagation, mise à jour.
+
+68
+00:09:44.767 --> 00:09:55.511
+Cette descente simple a deux défauts : elle coûte cher sur de grands échantillons, et elle peine dans les vallées étroites.
+
+69
+00:09:55.511 --> 00:09:59.967
+Les optimiseurs modernes corrigent l'un et l'autre.

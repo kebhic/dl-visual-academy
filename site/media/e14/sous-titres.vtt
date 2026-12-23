@@ -1,0 +1,269 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:17.367
+Nous savons mesurer l'erreur d'un réseau : c'est la perte. Apprendre, c'est la faire baisser en retouchant les poids.
+
+2
+00:00:18.167 --> 00:00:24.022
+Mais dans quel sens retoucher ? Prenons un poids, n'importe lequel.
+
+3
+00:00:24.022 --> 00:00:31.100
+Si je l'augmente un peu, la perte monte-t-elle, ou descend-elle ? Et de combien ?
+
+4
+00:00:31.900 --> 00:00:35.533
+Pour y répondre, il suffit de trois idées.
+
+5
+00:00:38.033 --> 00:00:44.700
+Première idée : la dérivée est une pente, et son signe indique une direction.
+
+6
+00:00:45.500 --> 00:00:54.967
+Deuxième idée : avec plusieurs paramètres, on rassemble les dérivées partielles dans un vecteur, le gradient.
+
+7
+00:00:55.767 --> 00:01:04.700
+Troisième idée : quand les calculs s'enchaînent, les dérivées se multiplient. C'est la règle de chaîne.
+
+8
+00:01:06.500 --> 00:01:16.133
+Ouvrons nos quatre espaces. Commençons par le cas le plus simple : une perte qui ne dépend que d'un seul poids.
+
+9
+00:01:16.933 --> 00:01:26.733
+Sa courbe est une parabole, dont le minimum est en w égale 2. Plaçons-nous en w égale 3,5 : la perte y vaut 2,25.
+
+10
+00:01:27.533 --> 00:01:37.600
+Augmentons w de 1. La perte passe de 2,25 à 6,25 : elle augmente de 4. Le taux de variation vaut 4 divisé par 1 : 4.
+
+11
+00:01:38.400 --> 00:01:43.000
+Réduisons le pas. Avec h égale 0,5, le taux vaut 3,5.
+
+12
+00:01:43.800 --> 00:01:48.133
+Avec h égale 0,1 : 3,1. Le taux se rapproche de 3.
+
+13
+00:01:48.933 --> 00:01:59.000
+Quand le pas tend vers zéro, la sécante devient la tangente à la courbe, et le taux de variation devient la dérivée.
+
+14
+00:01:59.800 --> 00:02:09.167
+Ici, la dérivée vaut 2 fois w moins 2. En 3,5 : 2 fois 1,5, soit 3. Exactement la limite que nous devinions.
+
+15
+00:02:09.967 --> 00:02:21.767
+Le plus précieux, c'est le signe. Ici la dérivée est positive : augmenter w augmente la perte. Pour la réduire, il faut donc diminuer w.
+
+16
+00:02:22.567 --> 00:02:32.367
+En w égale 1, la dérivée vaut moins 2 : elle est négative. Pour réduire la perte, il faut cette fois augmenter w.
+
+17
+00:02:33.167 --> 00:02:43.933
+Et en w égale 2, la dérivée est nulle : la tangente est horizontale. Nous sommes au minimum ; il n'y a plus rien à corriger.
+
+18
+00:02:44.733 --> 00:02:53.833
+Retenons la règle : pour faire baisser la perte, on déplace w dans le sens opposé au signe de la dérivée.
+
+19
+00:02:55.633 --> 00:03:05.367
+Un réseau n'a pas un poids, mais des milliers. Passons déjà à deux. Voici une perte qui dépend de w 1 et de w 2.
+
+20
+00:03:06.167 --> 00:03:16.933
+L'idée est simple : on fait varier un seul poids à la fois, en bloquant l'autre. On obtient une dérivée partielle par poids.
+
+21
+00:03:17.733 --> 00:03:28.933
+Par rapport à w 1 : le terme en w 2 est une constante, sa dérivée est nulle ; il reste 2 w 1. Par rapport à w 2 : il reste 4 w 2.
+
+22
+00:03:29.733 --> 00:03:38.233
+Plaçons-nous au point 1,5 ; 0,5. La perte y vaut 2,75. Les deux dérivées partielles valent 3 et 2.
+
+23
+00:03:39.033 --> 00:03:50.133
+On range ces deux nombres dans un vecteur : le gradient, noté nabla L. Il a autant de composantes que le réseau a de paramètres.
+
+24
+00:03:50.933 --> 00:03:57.659
+Vérifions-le numériquement. Augmentons w 1 de 0,01 : la perte passe à 2,7801.
+
+25
+00:03:57.659 --> 00:04:04.733
+Le taux vaut 3,01. Puis w 2 de 0,01 : la perte passe à 2,7702. Le taux vaut 2,02.
+
+26
+00:04:05.533 --> 00:04:17.700
+Que représente ce vecteur ? Dessinons la perte vue de dessus, comme une carte : chaque courbe relie les points où la perte a la même valeur.
+
+27
+00:04:18.500 --> 00:04:24.400
+Au centre, le minimum. Notre point est sur la courbe de niveau 2,75.
+
+28
+00:04:25.200 --> 00:04:28.783
+Traçons le gradient à partir de ce point.
+
+29
+00:04:28.783 --> 00:04:38.833
+Il est perpendiculaire à la courbe de niveau, et il pointe vers l'extérieur : là où la perte augmente le plus vite.
+
+30
+00:04:39.633 --> 00:04:50.667
+Pour descendre, on part donc à l'opposé : dans la direction de moins le gradient. C'est la généralisation de la règle du signe.
+
+31
+00:04:52.467 --> 00:05:04.000
+Reste une difficulté. Dans un réseau, la perte ne dépend pas directement d'un poids : elle en dépend à travers une chaîne de calculs.
+
+32
+00:05:04.800 --> 00:05:13.667
+Exemple : z vaut 3 fois w, et la perte est le carré de z. En w égale 1 : z vaut 3, et la perte vaut 9.
+
+33
+00:05:14.467 --> 00:05:26.433
+Calculons les dérivées locales, maillon par maillon. Quand w bouge, z bouge trois fois plus vite : la dérivée de z par rapport à w vaut 3.
+
+34
+00:05:27.233 --> 00:05:32.700
+Quand z bouge, la perte bouge à la vitesse 2 z, c'est-à-dire 6.
+
+35
+00:05:33.500 --> 00:05:45.300
+Alors, si w augmente d'un petit pas, z augmente de trois pas, et la perte de six fois trois pas : dix-huit. Les vitesses se multiplient.
+
+36
+00:05:46.100 --> 00:05:55.467
+C'est la règle de chaîne : la dérivée d'une composée est le produit des dérivées locales, le long du chemin.
+
+37
+00:05:56.267 --> 00:06:06.700
+Contrôlons. D'abord par un calcul direct : la perte vaut 9 w au carré, dont la dérivée, 18 w, vaut bien 18 en w égale 1.
+
+38
+00:06:07.500 --> 00:06:16.533
+Puis numériquement : avec w égale 1,01, z vaut 3,03 et la perte 9,1809. Le taux de variation vaut 18,09.
+
+39
+00:06:18.333 --> 00:06:23.924
+Appliquons cette règle à un vrai neurone. Une entrée x égale 2 ;
+
+40
+00:06:23.924 --> 00:06:31.000
+un poids de 0,5 ; un biais de 0,5 ; une activation ReLU ; et une cible y égale 2.
+
+41
+00:06:31.800 --> 00:06:37.333
+D'abord la propagation avant. z vaut 0,5 fois 2, plus 0,5 : 1,5.
+
+42
+00:06:38.133 --> 00:06:41.667
+L'activation : z est positif, a vaut 1,5.
+
+43
+00:06:42.467 --> 00:06:48.000
+Et la perte, le carré de l'écart : 1,5 moins 2, au carré : 0,25.
+
+44
+00:06:48.800 --> 00:06:56.058
+Maintenant, remontons la chaîne, de la perte vers les paramètres. Premier maillon :
+
+45
+00:06:56.058 --> 00:07:02.967
+la perte par rapport à a. La dérivée du carré : 2 fois a moins y, soit moins 1.
+
+46
+00:07:03.767 --> 00:07:11.400
+Deuxième maillon : a par rapport à z. Pour ReLU, quand z est positif, la dérivée vaut 1.
+
+47
+00:07:12.200 --> 00:07:23.233
+Troisième maillon : z par rapport à w. z vaut w x plus b : sa dérivée par rapport à w, c'est x, donc 2. Et par rapport à b : 1.
+
+48
+00:07:24.033 --> 00:07:32.967
+Il ne reste qu'à multiplier le long de chaque chemin. Pour le poids : moins 1, fois 1, fois 2. Moins 2.
+
+49
+00:07:33.767 --> 00:07:38.000
+Pour le biais : moins 1, fois 1, fois 1. Moins 1.
+
+50
+00:07:38.800 --> 00:07:47.197
+Lisons le résultat. La dérivée par rapport à w est négative : augmenter w fera baisser la perte.
+
+51
+00:07:47.197 --> 00:07:52.533
+C'est logique : le neurone prévoyait 1,5 pour une cible de 2.
+
+52
+00:07:53.333 --> 00:08:03.133
+Contrôle numérique : avec w égale 0,51, la perte tombe à 0,2304. Le taux de variation vaut moins 1,96 : conforme.
+
+53
+00:08:04.933 --> 00:08:15.533
+Dernier cas, indispensable pour les couches cachées : celui où une même variable influence la perte par plusieurs chemins.
+
+54
+00:08:16.333 --> 00:08:28.500
+Ici, h alimente deux variables : u égale 2 h, et v égale 3 h. La perte est leur produit. En h égale 1 : u vaut 2, v vaut 3, la perte vaut 6.
+
+55
+00:08:29.300 --> 00:08:34.367
+Les dérivées locales, sur chaque flèche : 2 et 3 à gauche.
+
+56
+00:08:34.367 --> 00:08:43.367
+À droite, la dérivée du produit par rapport à u, c'est v, soit 3 ; et par rapport à v, c'est u, soit 2.
+
+57
+00:08:44.167 --> 00:08:54.833
+Chemin du haut : 3 fois 2, six. Chemin du bas : 2 fois 3, six. Et la règle est celle-ci : on additionne les chemins. Douze.
+
+58
+00:08:55.633 --> 00:09:02.400
+Contrôle direct : la perte vaut 6 h au carré ; sa dérivée, 12 h, vaut bien 12.
+
+59
+00:09:03.200 --> 00:09:09.054
+On multiplie le long d'un chemin ; on additionne entre les chemins.
+
+60
+00:09:09.054 --> 00:09:17.267
+Un neurone caché alimente tous ceux de la couche suivante : nous aurons besoin de cette somme.
+
+61
+00:09:19.067 --> 00:09:22.033
+Résumons les trois idées.
+
+62
+00:09:22.833 --> 00:09:31.767
+La dérivée est une pente. Son signe indique dans quel sens bouger un poids pour faire baisser la perte.
+
+63
+00:09:32.567 --> 00:09:41.167
+Le gradient rassemble toutes les dérivées partielles. Pour descendre, on suit la direction opposée.
+
+64
+00:09:41.967 --> 00:09:48.733
+La règle de chaîne : le long d'un chemin, les dérivées locales se multiplient.
+
+65
+00:09:49.533 --> 00:09:55.167
+Et s'il y a plusieurs chemins, on additionne leurs contributions.
+
+66
+00:09:56.767 --> 00:10:00.609
+Sur un neurone, tout cela se fait à la main.
+
+67
+00:10:00.609 --> 00:10:11.700
+Sur un réseau entier, il faut une méthode pour organiser ces calculs sans rien recalculer deux fois. Elle porte un nom célèbre.

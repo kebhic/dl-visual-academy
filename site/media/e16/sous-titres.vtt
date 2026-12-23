@@ -1,0 +1,285 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:16.500
+À l'épisode précédent, nous avons obtenu neuf dérivées, une par une, en suivant chaque connexion du réseau.
+
+2
+00:00:17.300 --> 00:00:29.300
+Rangées ainsi, elles ont la forme des matrices de poids. Ce n'est pas un hasard : derrière ces calculs se cachent des produits matriciels.
+
+3
+00:00:30.100 --> 00:00:40.333
+L'intérêt : la méthode tient alors en quatre lignes, pour n'importe quel réseau, et l'ordinateur la calcule très vite.
+
+4
+00:00:42.833 --> 00:00:48.833
+Premier objectif : écrire la rétropropagation sous forme matricielle.
+
+5
+00:00:49.633 --> 00:00:55.267
+Deuxième objectif : contrôler chaque équation par ses dimensions.
+
+6
+00:00:56.067 --> 00:01:02.067
+Troisième objectif : passer d'une observation à un lot, puis au code.
+
+7
+00:01:03.867 --> 00:01:13.067
+Ouvrons nos quatre espaces. Voici le réseau de l'épisode 15, avec ses activations et ses signaux d'erreur.
+
+8
+00:01:13.867 --> 00:01:23.560
+Rappelons la règle : le gradient d'un poids, c'est le signal d'erreur à l'arrivée, fois l'activation au départ.
+
+9
+00:01:23.560 --> 00:01:30.633
+Écrivons les quatre gradients de la première couche à leur place dans la matrice.
+
+10
+00:01:31.433 --> 00:01:39.211
+Regardez la structure. Chaque ligne porte le même delta ; chaque colonne porte le même x.
+
+11
+00:01:39.211 --> 00:01:48.300
+C'est exactement le produit d'une colonne par une ligne : le vecteur delta, fois le vecteur x transposé.
+
+12
+00:01:49.100 --> 00:01:55.649
+Avec les nombres : la colonne moins 0,225, moins 0,27 ; fois la ligne 1, 2.
+
+13
+00:01:55.649 --> 00:02:03.333
+Chaque coefficient est le produit d'un élément de la colonne par un élément de la ligne.
+
+14
+00:02:04.133 --> 00:02:10.783
+Contrôle des dimensions : 2 fois 1, par 1 fois 2. Le résultat est 2 fois 2 :
+
+15
+00:02:10.783 --> 00:02:17.433
+la forme de W 1. Le gradient a toujours la forme du paramètre qu'il corrige.
+
+16
+00:02:18.233 --> 00:02:29.000
+Même structure pour la couche de sortie : le signal d'erreur, moins 0,45, fois la ligne des activations cachées, 1,1 et 1,5.
+
+17
+00:02:29.800 --> 00:02:33.667
+Une seule équation pour toutes les couches :
+
+18
+00:02:33.667 --> 00:02:43.157
+le gradient des poids est le signal d'erreur de la couche, fois la transposée des activations qui y entrent.
+
+19
+00:02:43.157 --> 00:02:48.133
+Et le gradient des biais est le signal d'erreur lui-même.
+
+20
+00:02:49.933 --> 00:03:01.899
+Reste la remontée du signal d'erreur. À l'épisode 15, chaque delta caché valait : poids, fois delta de sortie, fois pente de l'activation.
+
+21
+00:03:02.699 --> 00:03:14.866
+Les poids 0,5 et 0,6 sont ceux de la matrice W 2, qui est une ligne : 1 fois 2. À l'aller, elle transformait deux activations en une sortie.
+
+22
+00:03:15.666 --> 00:03:27.199
+Au retour, il faut faire l'inverse : distribuer une erreur vers deux neurones. On transpose : la ligne devient une colonne, 2 fois 1.
+
+23
+00:03:27.999 --> 00:03:39.199
+Retenons cette image : W fait avancer les activations ; W transposée fait reculer les signaux d'erreur, par les mêmes connexions.
+
+24
+00:03:39.999 --> 00:03:51.099
+Calculons. W 2 transposée, fois delta 2 : la colonne 0,5 ; 0,6, multipliée par moins 0,45. On obtient moins 0,225 et moins 0,27.
+
+25
+00:03:51.899 --> 00:03:59.584
+Reste la pente de l'activation, neurone par neurone. Ce n'est pas un produit matriciel :
+
+26
+00:03:59.584 --> 00:04:08.666
+on multiplie terme à terme. Ce produit s'appelle le produit de Hadamard, et se note par un point cerclé.
+
+27
+00:04:09.466 --> 00:04:19.366
+Ici, les deux pré-activations sont positives : la pente de ReLU vaut 1 pour les deux. Le signal n'est pas modifié.
+
+28
+00:04:20.166 --> 00:04:29.953
+En une ligne : le signal d'erreur d'une couche, c'est la transposée des poids suivants, fois le signal suivant ;
+
+29
+00:04:29.953 --> 00:04:35.633
+le tout multiplié, terme à terme, par la dérivée de l'activation.
+
+30
+00:04:37.433 --> 00:04:45.166
+Rassemblons. La rétropropagation, pour un réseau de L couches, tient en quatre équations.
+
+31
+00:04:45.966 --> 00:04:56.199
+La première donne le signal d'erreur de la sortie. Avec notre perte et une sortie sans activation : y chapeau moins y.
+
+32
+00:04:56.999 --> 00:05:00.633
+La deuxième le fait remonter d'une couche.
+
+33
+00:05:01.433 --> 00:05:05.166
+La troisième en tire le gradient des poids.
+
+34
+00:05:05.966 --> 00:05:08.933
+La quatrième, celui des biais.
+
+35
+00:05:09.733 --> 00:05:17.799
+Dessinons le trajet complet. À l'aller, de gauche à droite : l'entrée, les couches, la perte.
+
+36
+00:05:18.599 --> 00:05:24.016
+Au retour, de droite à gauche : le signal d'erreur de sortie ;
+
+37
+00:05:24.016 --> 00:05:31.966
+puis celui de la couche cachée ; et, à chaque couche, les gradients des poids et des biais.
+
+38
+00:05:32.766 --> 00:05:43.099
+Et comme toujours, contrôlons les dimensions. Le signal d'erreur a la forme de z : une valeur par neurone de la couche.
+
+39
+00:05:43.899 --> 00:05:53.533
+La transposée a n l lignes et n l plus 1 colonnes : son produit par le signal suivant redonne bien n l valeurs.
+
+40
+00:05:54.333 --> 00:06:00.631
+Et le produit colonne par ligne donne une matrice n l fois n l moins 1 :
+
+41
+00:06:00.631 --> 00:06:08.766
+exactement la forme de W l. Si les dimensions ne s'emboîtent pas, c'est qu'il y a une erreur.
+
+42
+00:06:10.566 --> 00:06:15.896
+Dans notre exemple, le produit de Hadamard ne changeait rien.
+
+43
+00:06:15.896 --> 00:06:25.333
+Pour voir son rôle, modifions un seul paramètre : le biais du second neurone caché passe de 0,2 à moins 1,6.
+
+44
+00:06:26.133 --> 00:06:35.233
+Refaisons l'aller. z 2 vaut 0,7, plus 0,6, moins 1,6 : moins 0,3. Négatif : ReLU l'éteint, a 2 vaut zéro.
+
+45
+00:06:36.033 --> 00:06:45.833
+La sortie devient 0,55, plus 0, plus 0,1 : 0,65. Et le signal d'erreur de sortie : 0,65 moins 2, soit moins 1,35.
+
+46
+00:06:46.633 --> 00:06:52.842
+Remontons. W 2 transposée, fois moins 1,35 : moins 0,675 et moins 0,81.
+
+47
+00:06:52.842 --> 00:07:01.499
+Puis le produit de Hadamard, avec les pentes de ReLU : 1 pour le premier neurone, 0 pour le second.
+
+48
+00:07:02.299 --> 00:07:14.466
+Le signal d'erreur du neurone éteint est annulé. Et comme le gradient est le produit de ce signal par les entrées, toute sa ligne est nulle.
+
+49
+00:07:15.266 --> 00:07:23.303
+Pour cette observation, ce neurone ne reçoit aucune correction : ses poids ne bougeront pas.
+
+50
+00:07:23.303 --> 00:07:32.999
+S'il est éteint pour toutes les observations, il ne bougera plus jamais : c'est le neurone mort de l'épisode 9.
+
+51
+00:07:34.799 --> 00:07:44.433
+Dernière étape : le lot. En pratique, on corrige le réseau après un lot de n observations, rangées en colonnes.
+
+52
+00:07:45.233 --> 00:07:53.264
+Le coût est la moyenne des pertes. Et la dérivée d'une moyenne est la moyenne des dérivées :
+
+53
+00:07:53.264 --> 00:07:59.899
+le gradient du coût est donc la moyenne des gradients de chaque observation.
+
+54
+00:08:00.699 --> 00:08:09.694
+Les équations gardent leur forme. Le signal d'erreur devient une matrice : une colonne par observation.
+
+55
+00:08:09.694 --> 00:08:19.299
+Et le produit par la transposée des activations fait la somme sur les observations ; il reste à diviser par n.
+
+56
+00:08:20.099 --> 00:08:32.166
+Remarquez la dimension du résultat : n a disparu. Qu'il y ait une observation ou mille, le gradient garde la forme de la matrice des poids.
+
+57
+00:08:32.966 --> 00:08:40.966
+Voici le tout en code, pour notre réseau à deux couches. En Python, avec NumPy : six lignes.
+
+58
+00:08:41.766 --> 00:08:44.766
+Le signal d'erreur de sortie.
+
+59
+00:08:45.566 --> 00:08:48.566
+Les gradients de la couche 2.
+
+60
+00:08:49.366 --> 00:08:55.866
+La remontée : transposée, puis produit terme à terme avec la pente de ReLU.
+
+61
+00:08:56.666 --> 00:08:59.666
+Et les gradients de la couche 1.
+
+62
+00:09:00.466 --> 00:09:08.899
+Et en R : les mêmes six lignes, avec t pour la transposée, et rowMeans pour la moyenne par ligne.
+
+63
+00:09:09.699 --> 00:09:20.366
+Exécuté sur notre exemple, avec une seule observation, le code Python redonne exactement les neuf dérivées de l'épisode 15.
+
+64
+00:09:22.166 --> 00:09:25.133
+Résumons.
+
+65
+00:09:25.933 --> 00:09:29.133
+Un : le signal d'erreur de la sortie.
+
+66
+00:09:29.933 --> 00:09:39.233
+Deux : sa remontée, par la transposée des poids, puis le produit de Hadamard avec la pente de l'activation.
+
+67
+00:09:40.033 --> 00:09:45.833
+Trois : le gradient des poids, produit d'une colonne par une ligne.
+
+68
+00:09:46.633 --> 00:09:49.599
+Quatre : le gradient des biais.
+
+69
+00:09:50.399 --> 00:09:58.033
+Pour un lot : on divise par n. Et chaque gradient a la forme du paramètre qu'il corrige.
+
+70
+00:09:59.633 --> 00:10:05.573
+Nous savons désormais calculer le gradient de n'importe quel réseau.
+
+71
+00:10:05.573 --> 00:10:12.299
+Il indique dans quel sens corriger chaque paramètre. Il reste à faire le pas.

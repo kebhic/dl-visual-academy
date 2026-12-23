@@ -1,0 +1,281 @@
+WEBVTT
+
+1
+00:00:06.000 --> 00:00:13.300
+Tous les optimiseurs répètent la même opération : partir d'un point, et le corriger.
+
+2
+00:00:14.100 --> 00:00:21.633
+Mais d'où partir ? Avant le premier pas, il faut bien donner une valeur à chaque poids.
+
+3
+00:00:22.433 --> 00:00:30.933
+Tous à zéro ? Tous égaux ? Au hasard ? Ce choix peut décider si un réseau profond apprend, ou non.
+
+4
+00:00:33.433 --> 00:00:40.733
+Premier objectif : comprendre pourquoi des poids tous égaux ne peuvent pas convenir.
+
+5
+00:00:41.533 --> 00:00:48.467
+Deuxième objectif : comprendre pourquoi l'amplitude des poids aléatoires compte.
+
+6
+00:00:49.267 --> 00:00:56.200
+Troisième objectif : établir deux règles, celle de Xavier Glorot et celle de He.
+
+7
+00:00:58.000 --> 00:01:06.573
+Ouvrons nos quatre espaces. Un petit réseau : deux entrées, deux neurones cachés ReLU, une sortie.
+
+8
+00:01:06.573 --> 00:01:12.433
+Donnons la même valeur à tous les poids : 0,5. Les biais sont nuls.
+
+9
+00:01:13.233 --> 00:01:23.300
+Présentons-lui x égale 1, 2, de cible y égale 2. Le premier neurone caché calcule 0,5 fois 1, plus 0,5 fois 2 : 1,5.
+
+10
+00:01:24.100 --> 00:01:30.167
+Le second fait exactement le même calcul : 1,5. Et la sortie vaut 1,5.
+
+11
+00:01:30.967 --> 00:01:42.700
+Rétropropageons. Le signal d'erreur de sortie vaut moins 0,5. Il revient par deux poids égaux : chaque neurone caché reçoit moins 0,25.
+
+12
+00:01:43.500 --> 00:01:49.933
+Le gradient des poids de la première couche a donc deux lignes identiques.
+
+13
+00:01:50.733 --> 00:01:59.030
+Faisons un pas de descente, avec êta égale 0,1. Les deux neurones reçoivent la même correction.
+
+14
+00:01:59.030 --> 00:02:03.833
+Ils étaient identiques : ils le restent, pas après pas.
+
+15
+00:02:04.633 --> 00:02:11.270
+C'est le problème de la symétrie : deux neurones cachés, mais un seul utile.
+
+16
+00:02:11.270 --> 00:02:18.867
+Avec des poids tous nuls, c'est pire : ici, tous les gradients des poids seraient nuls.
+
+17
+00:02:19.667 --> 00:02:28.967
+Le remède : briser la symétrie, en tirant les poids au hasard. Reste une question : avec quelle amplitude ?
+
+18
+00:02:30.767 --> 00:02:40.107
+Faisons une expérience. Un réseau profond : dix couches de cent neurones, activation tangente hyperbolique.
+
+19
+00:02:40.107 --> 00:02:46.567
+Les poids suivent une loi normale, de moyenne nulle et d'écart-type sigma.
+
+20
+00:02:47.367 --> 00:02:51.742
+Nous lui présentons mille observations aléatoires.
+
+21
+00:02:51.742 --> 00:02:59.967
+À chaque couche, mesurons la taille des activations : la racine de la moyenne de leurs carrés.
+
+22
+00:03:04.567 --> 00:03:08.938
+Premier essai : de petits poids, sigma égale 0,01.
+
+23
+00:03:08.938 --> 00:03:18.467
+La taille vaut 0,099 à la première couche, puis elle est divisée par dix à chaque couche. Le signal s'éteint.
+
+24
+00:03:19.267 --> 00:03:30.367
+Second essai : de grands poids, sigma égale 1. La taille reste collée à 0,96, tout près de la borne de la tangente hyperbolique.
+
+25
+00:03:31.167 --> 00:03:38.334
+À la dixième couche, 88 pour cent des activations dépassent 0,9 en valeur absolue.
+
+26
+00:03:38.334 --> 00:03:46.200
+Les neurones sont saturés : la dérivée y est presque nulle, les gradients ne passent plus.
+
+27
+00:03:47.000 --> 00:03:56.733
+Trop petits, le signal s'éteint. Trop grands, les neurones saturent. Cherchons la bonne amplitude par le calcul.
+
+28
+00:03:58.533 --> 00:04:08.000
+Regardons un seul neurone, avant l'activation : la somme pondérée de ses n entrées. Laissons le biais à zéro.
+
+29
+00:04:08.800 --> 00:04:17.900
+Les poids sont indépendants, de moyenne nulle, de variance sigma carré. Ils ne dépendent pas des entrées.
+
+30
+00:04:18.700 --> 00:04:26.647
+Prenons un seul terme. Sa moyenne est nulle ; sa variance est donc la moyenne de son carré.
+
+31
+00:04:26.647 --> 00:04:31.800
+Par indépendance : sigma carré, fois la moyenne de x carré.
+
+32
+00:04:32.600 --> 00:04:43.967
+Les n termes sont indépendants : leurs variances s'ajoutent. La variance de z vaut n, fois sigma carré, fois la moyenne de x carré.
+
+33
+00:04:44.767 --> 00:04:51.700
+Autrement dit : chaque couche multiplie la variance du signal par n sigma carré.
+
+34
+00:04:52.500 --> 00:04:59.575
+Vérifions, avec n égale 100. Pour sigma égale 0,01 : le facteur vaut un centième.
+
+35
+00:04:59.575 --> 00:05:07.000
+La variance est divisée par cent, donc la taille par dix. C'est bien la courbe rouge.
+
+36
+00:05:07.800 --> 00:05:11.471
+Pour sigma égale 1 : le facteur vaut cent.
+
+37
+00:05:11.471 --> 00:05:21.433
+Le signal décuple à chaque couche, et la tangente hyperbolique l'écrase contre ses bornes. C'est la courbe orange.
+
+38
+00:05:22.233 --> 00:05:33.167
+Il faut donc un facteur égal à 1 : sigma carré égale 1 sur n. Plus un neurone a d'entrées, plus ses poids doivent être petits.
+
+39
+00:05:34.967 --> 00:05:46.600
+Ce raisonnement fonde la règle proposée en 2010 par Xavier Glorot et Yoshua Bengio. Ils remarquent qu'il y a deux signaux à préserver.
+
+40
+00:05:47.400 --> 00:05:54.167
+À l'aller, les activations : la condition porte sur le nombre d'entrées, n in.
+
+41
+00:05:54.967 --> 00:06:04.933
+Au retour, les gradients : le même calcul, que nous admettons, donne une condition sur le nombre de sorties, n out.
+
+42
+00:06:05.733 --> 00:06:16.500
+On ne peut pas toujours satisfaire les deux. La règle de Xavier est un compromis : sigma carré égale 2, sur n in plus n out.
+
+43
+00:06:17.300 --> 00:06:22.727
+On peut aussi tirer les poids uniformément entre moins a et a.
+
+44
+00:06:22.727 --> 00:06:30.167
+La variance vaut alors a carré sur 3 : d'où a égale racine de 6, sur n in plus n out.
+
+45
+00:06:30.967 --> 00:06:37.166
+Un exemple : 4 entrées, 2 sorties. Sigma carré vaut 2 sur 6 : un tiers.
+
+46
+00:06:37.166 --> 00:06:44.500
+Et a vaut racine de 6 sur 6 : 1. Entre moins 1 et 1, la variance vaut bien un tiers.
+
+47
+00:06:45.300 --> 00:06:54.400
+Revenons à notre réseau : cent entrées, cent sorties. Sigma carré vaut 2 sur 200 : un centième. Simulons.
+
+48
+00:06:55.200 --> 00:07:00.616
+La taille vaut 0,63, puis 0,33, puis 0,23 à la dixième couche.
+
+49
+00:07:00.616 --> 00:07:10.400
+Elle diminue lentement, car la tangente hyperbolique comprime le signal ; mais rien ne s'éteint, rien ne sature.
+
+50
+00:07:12.200 --> 00:07:17.793
+Notre calcul supposait que l'activation laisse passer le signal.
+
+51
+00:07:17.793 --> 00:07:25.133
+C'est à peu près vrai pour la tangente hyperbolique, près de zéro. Pas pour la ReLU.
+
+52
+00:07:25.933 --> 00:07:36.533
+La ReLU annule les valeurs négatives. Or z est aussi souvent négatif que positif : la moitié du carré du signal disparaît.
+
+53
+00:07:37.333 --> 00:07:44.700
+D'une couche à la suivante, le facteur n'est donc plus n sigma carré, mais sa moitié.
+
+54
+00:07:45.500 --> 00:07:53.370
+Pour qu'il vaille 1, il faut doubler la variance des poids : sigma carré égale 2 sur n in.
+
+55
+00:07:53.370 --> 00:07:58.967
+C'est la règle proposée en 2015 par Kaiming He et ses coauteurs.
+
+56
+00:07:59.767 --> 00:08:09.833
+Vérifions sur le même réseau, avec des ReLU. D'abord avec sigma carré égale 1 sur n : un facteur un demi par couche.
+
+57
+00:08:10.633 --> 00:08:18.700
+La taille passe de 0,70 à 0,035 en dix couches : le signal s'éteint, lentement mais sûrement.
+
+58
+00:08:19.500 --> 00:08:26.058
+Avec la règle de He, sigma carré égale 0,02 : la taille reste voisine de 1.
+
+59
+00:08:26.058 --> 00:08:32.267
+Elle fluctue, car le tirage est aléatoire ; mais elle ne s'éteint plus.
+
+60
+00:08:34.067 --> 00:08:39.402
+En pratique, cela tient en une ligne. En Python, avec NumPy :
+
+61
+00:08:39.402 --> 00:08:47.100
+on tire une matrice de n out lignes et n in colonnes, d'écart-type racine de 2 sur n in.
+
+62
+00:08:47.900 --> 00:08:55.967
+Les biais, eux, peuvent partir de zéro : les poids aléatoires suffisent à briser la symétrie.
+
+63
+00:08:56.767 --> 00:09:05.967
+En R, l'écriture est la même. Pour la règle de Xavier, on remplace la variance par 2, sur n in plus n out.
+
+64
+00:09:07.767 --> 00:09:12.900
+Résumons.
+
+65
+00:09:13.700 --> 00:09:24.367
+Des poids tous égaux sont à proscrire : les neurones resteraient identiques. On les tire au hasard, avec une moyenne nulle.
+
+66
+00:09:25.167 --> 00:09:32.800
+Règle de Xavier : 2, sur n in plus n out ; pour la tangente hyperbolique et la sigmoïde.
+
+67
+00:09:33.600 --> 00:09:37.067
+Règle de He : 2 sur n in ; pour la ReLU.
+
+68
+00:09:37.867 --> 00:09:46.633
+Dans les deux cas, l'idée est la même : que le signal traverse le réseau sans s'éteindre ni exploser.
+
+69
+00:09:48.233 --> 00:09:55.140
+Nous savons d'où partir, et comment avancer. Reste à organiser l'entraînement :
+
+70
+00:09:55.140 --> 00:10:03.533
+combien de passages sur les données, par lots de quelle taille, avec quel taux d'apprentissage ?

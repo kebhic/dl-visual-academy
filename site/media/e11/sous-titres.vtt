@@ -1,0 +1,269 @@
+WEBVTT
+
+1
+00:00:06.000 --> 00:00:15.633
+Nous connaissons l'architecture du réseau, ses activations, et ses paramètres. Il reste à le faire fonctionner.
+
+2
+00:00:16.433 --> 00:00:25.533
+On présente une observation x à gauche. Comment le réseau produit-il, à droite, sa prédiction y chapeau ?
+
+3
+00:00:26.333 --> 00:00:33.967
+Ce calcul, mené de gauche à droite, couche après couche, s'appelle la propagation avant.
+
+4
+00:00:36.467 --> 00:00:41.933
+Premier objectif : écrire l'algorithme de la propagation avant.
+
+5
+00:00:42.733 --> 00:00:51.167
+Deuxième objectif : suivre les dimensions, pour une observation, puis pour un lot d'observations.
+
+6
+00:00:51.967 --> 00:00:59.267
+Troisième objectif : savoir ce que l'on garde en mémoire, et ce que le calcul coûte.
+
+7
+00:01:01.066 --> 00:01:08.699
+Ouvrons nos quatre espaces. Tout repose sur une brique que nous connaissons : la couche.
+
+8
+00:01:09.499 --> 00:01:18.866
+Une couche reçoit les activations de la couche précédente, et fait deux choses, toujours dans le même ordre.
+
+9
+00:01:19.666 --> 00:01:31.199
+Première étape : la transformation affine. On multiplie par la matrice des poids, on ajoute le biais. On obtient la pré-activation Z.
+
+10
+00:01:31.999 --> 00:01:41.199
+Seconde étape : l'activation, appliquée à chaque composante de Z. On obtient les activations de la couche.
+
+11
+00:01:41.999 --> 00:01:49.366
+Et ce qui sort d'une couche devient l'entrée de la suivante. C'est tout le mécanisme.
+
+12
+00:01:50.166 --> 00:02:00.766
+Deux conventions de départ et d'arrivée : l'entrée x est notée A zéro ; et la dernière activation, A L, est la prédiction.
+
+13
+00:02:02.566 --> 00:02:07.599
+Écrivons maintenant l'algorithme complet, ligne par ligne.
+
+14
+00:02:08.399 --> 00:02:11.399
+On part de l'entrée.
+
+15
+00:02:12.199 --> 00:02:17.066
+Puis, pour chaque couche, de la première à la dernière :
+
+16
+00:02:17.866 --> 00:02:20.833
+on calcule la pré-activation ;
+
+17
+00:02:21.633 --> 00:02:24.599
+puis l'activation.
+
+18
+00:02:25.399 --> 00:02:28.933
+La dernière activation est la prédiction.
+
+19
+00:02:29.733 --> 00:02:38.291
+Cinq lignes : c'est tout l'algorithme. On y reconnaît la composition de fonctions de l'épisode 8 :
+
+20
+00:02:38.291 --> 00:02:42.833
+chaque tour de boucle applique une fonction de plus.
+
+21
+00:02:43.633 --> 00:02:49.799
+Regardons-le se dérouler sur une chaîne de couches.
+
+22
+00:02:50.599 --> 00:02:56.399
+Le signal entre. Il traverse la couche 1 : affine, puis activation.
+
+23
+00:02:57.199 --> 00:03:04.733
+La couche 2 : affine, puis activation. Les mêmes deux lignes, avec d'autres paramètres.
+
+24
+00:03:05.533 --> 00:03:08.899
+Et ainsi de suite, jusqu'à la couche L.
+
+25
+00:03:09.699 --> 00:03:17.333
+La prédiction sort. Aucun retour en arrière : l'information ne circule que dans un sens.
+
+26
+00:03:18.133 --> 00:03:23.205
+Une précision : la fonction d'activation porte l'indice l.
+
+27
+00:03:23.205 --> 00:03:31.599
+Elle peut changer d'une couche à l'autre, et c'est le cas, en général, pour la couche de sortie.
+
+28
+00:03:33.399 --> 00:03:43.466
+Faisons tourner l'algorithme sur un petit réseau : 2 entrées, 3 neurones cachés avec ReLU, 1 sortie sans activation.
+
+29
+00:03:44.266 --> 00:03:50.599
+L'entrée : x égale 1, 2. Les poids et les biais sont ceux de l'épisode 6.
+
+30
+00:03:51.399 --> 00:03:57.033
+Premier neurone : 1 fois 1, plus 1 fois 2, moins 2. Résultat : 1.
+
+31
+00:03:57.833 --> 00:04:03.199
+Deuxième neurone : 1, moins 2, plus 0,5. Résultat : moins 0,5.
+
+32
+00:04:03.999 --> 00:04:09.366
+Troisième neurone : moins 1, plus 1, plus 1,5. Résultat : 1,5.
+
+33
+00:04:10.166 --> 00:04:19.899
+Deuxième ligne de l'algorithme : l'activation. ReLU garde les valeurs positives, et remplace moins 0,5 par zéro.
+
+34
+00:04:20.699 --> 00:04:28.766
+On recommence pour la couche de sortie. Les poids valent 0,5 ; moins 1 ; 2 ; et le biais 0,1.
+
+35
+00:04:29.566 --> 00:04:36.766
+0,5 fois 1, plus moins 1 fois 0, plus 2 fois 1,5, plus 0,1. La prédiction vaut 3,6.
+
+36
+00:04:37.566 --> 00:04:46.499
+L'observation a traversé le réseau : deux produits matriciels, une activation, et la prédiction est là.
+
+37
+00:04:47.299 --> 00:04:53.854
+Remarquez que rien, dans ce calcul, ne dit si 3,6 est une bonne prédiction.
+
+38
+00:04:53.854 --> 00:05:01.633
+La propagation avant calcule ; elle ne juge pas. Ce sera le rôle de la fonction de perte.
+
+39
+00:05:03.433 --> 00:05:12.366
+Un bon réflexe, à chaque étape : vérifier les dimensions. Dessinons les tableaux de la première couche.
+
+40
+00:05:13.166 --> 00:05:23.399
+La règle du produit, vue à l'épisode 5 : le nombre de colonnes de W doit égaler le nombre de lignes de A. Ici, 2 et 2.
+
+41
+00:05:24.199 --> 00:05:32.099
+Le résultat prend les dimensions extérieures : 3 lignes, 1 colonne. Une valeur par neurone.
+
+42
+00:05:32.899 --> 00:05:42.199
+Même contrôle pour la couche de sortie : 1 fois 3, par 3 fois 1. Le résultat est 1 fois 1 : un seul nombre.
+
+43
+00:05:42.999 --> 00:05:54.466
+Et si l'on présente plusieurs observations à la fois ? Rangeons-en deux en colonnes, comme à l'épisode 7 : x, et x prime égale 3, 1.
+
+44
+00:05:55.266 --> 00:06:05.433
+Les paramètres ne changent pas. Seule la seconde dimension change : chaque tableau gagne une colonne par observation.
+
+45
+00:06:06.233 --> 00:06:17.099
+Le calcul donne, pour x prime : activations 2 ; 2,5 ; 0, puis une prédiction de moins 1,4. La sortie est un tableau 1 fois 2.
+
+46
+00:06:17.899 --> 00:06:28.666
+Une colonne par observation, de l'entrée jusqu'à la sortie. Le même algorithme traite un lot entier, sans une ligne de plus.
+
+47
+00:06:30.466 --> 00:06:40.099
+Cet algorithme se traduit presque mot pour mot en code. Décrivons d'abord le réseau comme une liste de couches.
+
+48
+00:06:40.899 --> 00:06:50.099
+En Python, avec NumPy : on part de x ; pour chaque couche, on calcule Z, puis A ; on renvoie le dernier A.
+
+49
+00:06:50.899 --> 00:07:01.999
+En R, la même chose : le produit matriciel s'écrit pourcent-étoile-pourcent, et chaque couche est une liste contenant W, b et f.
+
+50
+00:07:02.799 --> 00:07:13.566
+Appelons la fonction avec x égale 1, 2, et les paramètres de notre exemple. Elle renvoie 3,6 : la valeur calculée à la main.
+
+51
+00:07:14.366 --> 00:07:23.299
+Pour un lot d'observations, il faut seulement veiller à ce que le biais s'ajoute bien à chaque colonne.
+
+52
+00:07:24.099 --> 00:07:34.599
+Quelle que soit la profondeur du réseau, le code ne change pas : c'est la liste des couches qui s'allonge, pas la boucle.
+
+53
+00:07:36.399 --> 00:07:45.066
+Deux questions pratiques pour finir. La première : que faut-il garder en mémoire pendant ce calcul ?
+
+54
+00:07:45.866 --> 00:07:55.399
+Pour prédire, il suffirait de garder le résultat final. Mais pour apprendre, on aura besoin de tout le chemin.
+
+55
+00:07:56.199 --> 00:08:08.366
+On conserve donc, pour chaque couche, la pré-activation Z et l'activation A. La rétropropagation, à l'épisode 15, les réutilisera une à une.
+
+56
+00:08:09.166 --> 00:08:20.033
+Seconde question : combien coûte une propagation avant ? L'essentiel du travail, ce sont les multiplications : une par poids.
+
+57
+00:08:20.833 --> 00:08:26.366
+Pour notre petit réseau : 6 poids, puis 3. Neuf multiplications.
+
+58
+00:08:27.166 --> 00:08:36.799
+Pour le réseau C de l'épisode précédent : 640, plus 4 096, plus 64. Soit 4 800 multiplications par observation.
+
+59
+00:08:37.599 --> 00:08:47.399
+Et pour 200 observations : 960 000. Moins d'un million d'opérations : une fraction de seconde pour un ordinateur.
+
+60
+00:08:48.199 --> 00:08:57.499
+À titre de comparaison, la régression linéaire à dix variables demande dix multiplications par observation.
+
+61
+00:08:58.299 --> 00:09:05.553
+La propagation avant est donc bon marché : son coût croît comme le nombre de poids.
+
+62
+00:09:05.553 --> 00:09:12.633
+Ce qui coûtera, c'est de la répéter des milliers de fois pendant l'apprentissage.
+
+63
+00:09:14.433 --> 00:09:20.533
+Résumons. La propagation avant tient en cinq lignes.
+
+64
+00:09:21.333 --> 00:09:29.999
+À chaque couche, les dimensions s'enchaînent ; et un lot de n observations se traite d'un seul coup.
+
+65
+00:09:30.799 --> 00:09:37.233
+On garde en mémoire les Z et les A de chaque couche, pour l'apprentissage.
+
+66
+00:09:38.033 --> 00:09:44.366
+Et le coût est modeste : une multiplication par poids et par observation.
+
+67
+00:09:45.966 --> 00:09:56.566
+L'algorithme est posé. Dans le prochain épisode, nous le déroulerons en entier, à la main, sur un exemple chiffré complet.
