@@ -1,0 +1,345 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:18.133
+Bienvenue. La dernière fois, nous avons appris à noter un intervalle. Le meilleur va d'un quantile à un autre : 10 %, et 90 %.
+
+2
+00:00:18.933 --> 00:00:29.800
+D'habitude, on apprend le centre, par moindres carrés, puis on ajoute une marge. Et si l'on apprenait directement les bords ?
+
+3
+00:00:32.300 --> 00:00:37.933
+À la fin, vous saurez : un, calculer la perte quantile à la main.
+
+4
+00:00:38.733 --> 00:00:43.833
+Deux : estimer des droites quantiles, et lire leurs pentes.
+
+5
+00:00:44.633 --> 00:00:50.267
+Trois : entraîner un réseau dont les sorties sont les deux bords.
+
+6
+00:00:51.067 --> 00:00:54.367
+Quatre : dire quand la méthode échoue.
+
+7
+00:00:56.167 --> 00:01:01.580
+Tout commence par une perte qui penche. Pensez à un boulanger.
+
+8
+00:01:01.580 --> 00:01:09.700
+Un pain qui manque lui coûte cher. Un pain invendu lui coûte moins. Il vise donc un peu haut.
+
+9
+00:01:10.500 --> 00:01:19.431
+Voici la perte quantile, de niveau tau. Si l'observation est au-dessus, l'écart est multiplié par tau.
+
+10
+00:01:19.431 --> 00:01:22.933
+Si elle est au-dessous, par 1 moins tau.
+
+11
+00:01:23.733 --> 00:01:27.700
+À tau égale 0,5, les deux côtés pèsent pareil.
+
+12
+00:01:28.500 --> 00:01:32.872
+À tau égale 0,9, le côté droit devient très raide.
+
+13
+00:01:32.872 --> 00:01:41.267
+Annoncer trop bas coûte neuf fois plus qu'annoncer trop haut. Le minimum va donc se placer haut.
+
+14
+00:01:43.067 --> 00:01:53.833
+Calculons à la main. Cinq observations : 1, 2, 3, 5 et 9. Quel nombre q rend la perte totale la plus petite, au niveau 0,7 ?
+
+15
+00:01:54.633 --> 00:02:01.667
+q égale 2. Au-dessus, les écarts sont 1, 3 et 7. Au-dessous, 1. Perte totale : 8.
+
+16
+00:02:02.467 --> 00:02:05.433
+q égale 3 : 6,5.
+
+17
+00:02:06.233 --> 00:02:11.333
+q égale 5 : un seul point au-dessus, trois au-dessous. 5,5.
+
+18
+00:02:12.133 --> 00:02:16.900
+q égale 9 : tout est au-dessous. 7,5. La perte remonte.
+
+19
+00:02:17.700 --> 00:02:29.233
+Le minimum est en 5 : la quatrième valeur sur cinq. C'est le quantile à 70 %. Nous n'avons rien trié : c'est la perte qui l'a trouvé.
+
+20
+00:02:31.033 --> 00:02:35.367
+Pourquoi le quantile ? Montons q d'un petit delta.
+
+21
+00:02:36.167 --> 00:02:41.533
+Chaque point au-dessus se rapproche : on gagne tau fois delta.
+
+22
+00:02:42.333 --> 00:02:48.233
+Chaque point au-dessous s'éloigne : on perd 1 moins tau, fois delta.
+
+23
+00:02:49.033 --> 00:02:56.114
+La variation totale vaut F de q moins tau. Elle s'annule quand F de q égale tau :
+
+24
+00:02:56.114 --> 00:03:02.933
+une proportion tau des points est au-dessous. C'est la définition du quantile.
+
+25
+00:03:03.733 --> 00:03:13.900
+La perte carrée donne la moyenne. La perte qui penche donne un quantile. Changer la perte, c'est changer la question.
+
+26
+00:03:15.700 --> 00:03:25.933
+Passons du nombre à la droite. Voici 400 points simulés. Plus x est grand, plus ils se dispersent : c'est un éventail.
+
+27
+00:03:26.733 --> 00:03:36.033
+Les moindres carrés donnent une droite, et une marge constante. Trop large à gauche. Trop étroite à droite.
+
+28
+00:03:36.833 --> 00:03:47.433
+Maintenant, trois droites quantiles : à 10, 50 et 90 %. Chacune minimise sa propre perte. Elles s'ouvrent avec les points.
+
+29
+00:03:48.233 --> 00:03:59.100
+Les pentes : 1,10 ; 1,89 et 3,35. Les vraies valent 0,72 ; 2 et 3,28. On est proche, sans être exact : on n'a que 400 points.
+
+30
+00:04:00.900 --> 00:04:08.267
+Jugeons sur 20 000 points neufs, avec le score de la séance 4.1. On vise 20 % dehors.
+
+31
+00:04:09.067 --> 00:04:20.433
+L'intervalle normal semble correct : 17 % dehors. Mais regardez de près. 1 % pour les petits x, 34 % pour les grands. Score : 5,86.
+
+32
+00:04:21.233 --> 00:04:26.267
+Les droites quantiles : 17 et 22 %. Le score tombe à 5,28.
+
+33
+00:04:27.067 --> 00:04:34.100
+Et les vrais bords, que personne ne connaît en pratique : 5,25. On y est presque.
+
+34
+00:04:34.900 --> 00:04:40.633
+Le bord a suivi la dispersion. Et nous n'avons supposé aucune loi.
+
+35
+00:04:42.433 --> 00:04:53.300
+Rien n'oblige à prendre une droite. Un réseau peut minimiser la même perte. Une entrée, dix neurones cachés, et deux sorties.
+
+36
+00:04:54.100 --> 00:05:03.282
+La première sortie est le bord bas. Le bord haut, c'est le bord bas, plus une quantité toujours positive.
+
+37
+00:05:03.282 --> 00:05:07.567
+Les deux bords ne peuvent donc jamais se croiser.
+
+38
+00:05:08.367 --> 00:05:17.233
+La perte additionne les deux pertes quantiles. C'est, à un facteur 10 près, le score de la séance 4.1.
+
+39
+00:05:18.033 --> 00:05:26.800
+Et le gradient est très simple. Il ne demande pas de combien on s'est trompé, seulement de quel côté.
+
+40
+00:05:27.600 --> 00:05:35.028
+Exemple : l'observation vaut 2, le bord à 90 % est à 1,5. La dérivée vaut moins 0,9 :
+
+41
+00:05:35.028 --> 00:05:40.533
+le bord monte. Le reste, c'est la rétropropagation du module 1.
+
+42
+00:05:42.333 --> 00:05:47.867
+Essayons sur une courbe : une vague, dont la dispersion grandit.
+
+43
+00:05:48.667 --> 00:05:59.700
+Les droites quantiles couvrent à peu près juste. Mais elles ne voient pas la vague : l'intervalle est très large. Score : 2,13.
+
+44
+00:06:00.500 --> 00:06:09.267
+Le réseau, après 3 000 pas de descente, épouse la forme. Score : 1,46. Le meilleur possible est 1,44.
+
+45
+00:06:10.067 --> 00:06:19.967
+Un détail, pourtant. Sur les nouveaux points, 22,7 % sortent, au lieu de 20. C'est un petit excès. Il a une cause.
+
+46
+00:06:21.767 --> 00:06:32.867
+La cause : une droite quantile à p coefficients passe exactement par p observations. Si p est grand, elle colle à l'échantillon.
+
+47
+00:06:33.667 --> 00:06:40.333
+Prenons 16 coefficients, et des données sans aucun lien. On vise 20 % dehors.
+
+48
+00:06:41.133 --> 00:06:52.233
+Avec 60 observations, 2 % dehors sur l'échantillon. Magnifique ! Et 44 % sur de nouvelles données. Une catastrophe, bien cachée.
+
+49
+00:06:53.033 --> 00:06:56.000
+Avec 120 : 9, et 31 %.
+
+50
+00:06:56.800 --> 00:06:59.800
+Avec 240 : 14, et 26.
+
+51
+00:07:00.600 --> 00:07:05.267
+Il faut 480 observations pour s'approcher de la cible.
+
+52
+00:07:06.067 --> 00:07:11.867
+Retenez-le : un intervalle se juge toujours sur des données neuves.
+
+53
+00:07:13.667 --> 00:07:25.532
+Passons à l'inflation d'Alger, à un mois. Trois intervalles. Normal : la référence du module 3, plus ou moins 1,28 écart-type. Complet :
+
+54
+00:07:25.532 --> 00:07:30.277
+une régression quantile avec les 16 variables. Sobre :
+
+55
+00:07:30.277 --> 00:07:37.833
+la référence, plus les quantiles de ses erreurs passées. Un seul coefficient par bord.
+
+56
+00:07:38.633 --> 00:07:42.600
+Le normal : 2,68. C'est la référence à battre.
+
+57
+00:07:43.400 --> 00:07:51.833
+Le complet : 3,05. Il perd. La simulation l'avait annoncé : 16 coefficients par bord, c'est trop.
+
+58
+00:07:52.633 --> 00:07:56.267
+Le sobre : 2,66. À égalité avec le normal.
+
+59
+00:07:57.067 --> 00:08:02.838
+Le sobre a une petite qualité : ses bords ne sont pas symétriques.
+
+60
+00:08:02.838 --> 00:08:11.233
+Il sort presque autant par le bas que par le haut. Le normal sortait deux fois plus par le haut.
+
+61
+00:08:13.033 --> 00:08:16.532
+À douze mois, une question d'économiste.
+
+62
+00:08:16.532 --> 00:08:26.067
+L'inflation de l'année passée annonce-t-elle celle de l'année qui vient ? Chaque point est un mois de départ.
+
+63
+00:08:26.867 --> 00:08:35.533
+La médiane : pente presque nulle. Une inflation forte n'annonce pas, au centre, une inflation forte.
+
+64
+00:08:36.333 --> 00:08:45.633
+Le bord haut, lui, monte. Quand l'inflation passée est forte, le risque d'une inflation très forte grandit.
+
+65
+00:08:46.433 --> 00:08:49.433
+Le bord bas monte aussi, un peu.
+
+66
+00:08:50.233 --> 00:09:00.878
+Une moyenne n'aurait rien vu. C'est l'idée de la croissance à risque, publiée en 2019 par Adrian, Boyarchenko et Giannone.
+
+67
+00:09:00.878 --> 00:09:09.167
+Prudence, tout de même : ces points se chevauchent. C'est une description, pas une loi établie.
+
+68
+00:09:10.967 --> 00:09:20.067
+Et pour prévoir ? Voici, de 2021 à 2025, l'intervalle appris chaque mois avec les seules données connues.
+
+69
+00:09:20.867 --> 00:09:32.400
+Et voici l'inflation observée. Elle passe au-dessus, puis au-dessous. Les bords ne l'ont pas vue venir : ils avaient appris le passé.
+
+70
+00:09:33.200 --> 00:09:39.055
+55 % des observations sortent, au lieu de 20. Le normal faisait 65.
+
+71
+00:09:39.055 --> 00:09:46.833
+C'est un peu mieux, mais l'écart n'est pas établi. Et c'est encore très loin de la cible.
+
+72
+00:09:48.633 --> 00:09:51.633
+Que retenir ?
+
+73
+00:09:52.433 --> 00:09:56.233
+Un : une perte qui penche donne un quantile.
+
+74
+00:09:57.033 --> 00:10:03.033
+Deux : avec une droite ou un réseau, les bords suivent la dispersion.
+
+75
+00:10:03.833 --> 00:10:09.200
+Trois : peu de coefficients, et des données neuves pour juger.
+
+76
+00:10:10.000 --> 00:10:17.200
+Quatre : les bords appris recopient le passé. Si le niveau change, ils se trompent.
+
+77
+00:10:19.500 --> 00:10:22.467
+Nous savons apprendre des bords.
+
+78
+00:10:23.267 --> 00:10:28.733
+Mais rien ne garantit leur couverture : nous venons de le voir.
+
+79
+00:10:29.533 --> 00:10:39.000
+Peut-on obtenir une garantie, sans supposer de loi ? Oui. Ce sont les intervalles conformes, à la séance 4.3.
+
+80
+00:10:41.600 --> 00:10:48.967
+À vous. a : tau vaut 0,9, et q vaut 3. Quelle est la perte si l'observation vaut 5 ?
+
+81
+00:10:48.967 --> 00:10:57.387
+Et si elle vaut 1 ? b : pour le boulanger, un pain manquant coûte 30 dinars, un pain invendu 10.
+
+82
+00:10:57.387 --> 00:11:07.767
+Quel tau choisir ? c : 16 coefficients, 60 mois, et 2 % seulement dehors sur l'échantillon. Est-ce une bonne nouvelle ?
+
+83
+00:11:08.567 --> 00:11:12.467
+Mettez la vidéo en pause. Voici les réponses.
+
+84
+00:11:13.267 --> 00:11:20.873
+a : 0,9 fois 2, soit 1,8. Puis 0,1 fois 2, soit 0,2. b : 30 sur 40, soit 0,75. c : non.
+
+85
+00:11:20.873 --> 00:11:29.267
+C'est le signe d'un modèle qui colle : dans notre simulation, 44 % des données neuves sortaient.
+
+86
+00:11:30.067 --> 00:11:35.000
+Les références sont dans le chapitre de cours. À bientôt.
