@@ -1,0 +1,481 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:17.787
+Séance 3.3 du module 3, le projet. À la séance 3.2, nous avons construit une référence honnête pour l'inflation d'Alger :
+
+2
+00:00:17.787 --> 00:00:21.287
+l'AR saisonnier avec la part de Ramadan.
+
+3
+00:00:22.087 --> 00:00:28.054
+Son erreur au test, à un mois, vaut 0,827. C'est la barre à franchir.
+
+4
+00:00:28.854 --> 00:00:35.408
+Aujourd'hui, trois réseaux reçoivent la même information que la référence :
+
+5
+00:00:35.408 --> 00:00:42.487
+le mois et la part de Ramadan. Font-ils mieux, sur les données réelles de l'ONS ?
+
+6
+00:00:44.987 --> 00:00:52.887
+À la fin de cette séance, vous saurez : un, donner le calendrier à un réseau, à chaque pas.
+
+7
+00:00:53.687 --> 00:00:58.620
+Deux : compter les paramètres, face au nombre d'exemples.
+
+8
+00:00:59.420 --> 00:01:06.287
+Trois : entraîner trois réseaux sur cinq graines, et choisir sur la validation.
+
+9
+00:01:07.087 --> 00:01:11.320
+Quatre : mesurer ce qu'apportent plus de données.
+
+10
+00:01:12.120 --> 00:01:20.120
+Cinq : voir que la façon de coder une information compte autant que l'information elle-même.
+
+11
+00:01:21.900 --> 00:01:33.514
+Que voit un réseau récurrent ? À chaque pas d'une fenêtre de douze mois, il voit la valeur du mois, et le calendrier du mois suivant.
+
+12
+00:01:33.514 --> 00:01:38.667
+Au dernier pas, c'est donc le calendrier du mois à prévoir.
+
+13
+00:01:39.467 --> 00:01:50.297
+Quatre nombres par pas : la valeur centrée-réduite, avec la moyenne 0,352 et l'écart-type 0,848 de la période d'estimation ;
+
+14
+00:01:50.297 --> 00:01:55.800
+le sinus et le cosinus du mois suivant ; et sa part de Ramadan.
+
+15
+00:01:57.400 --> 00:02:03.434
+Pourquoi un sinus et un cosinus ? Ils placent les mois sur un cercle.
+
+16
+00:02:03.434 --> 00:02:10.167
+Décembre devient voisin de janvier, ce qu'un numéro de un à douze ne dit pas.
+
+17
+00:02:10.967 --> 00:02:11.753
+Exemple :
+
+18
+00:02:11.753 --> 00:02:19.484
+pour prévoir janvier 2018, le dernier pas porte la valeur de décembre 2017, moins 0,110,
+
+19
+00:02:19.484 --> 00:02:26.600
+puis le sinus et le cosinus de janvier, zéro et un, et une part de Ramadan nulle.
+
+20
+00:02:27.400 --> 00:02:32.998
+Le MLP, qui n'a pas de mémoire, reçoit seize nombres d'un coup :
+
+21
+00:02:32.998 --> 00:02:40.433
+douze valeurs passées, le mois, et les parts de Ramadan du mois et du mois précédent.
+
+22
+00:02:42.233 --> 00:02:49.319
+Avant les vrais réseaux, faisons le calcul à la main, avec un tout petit réseau :
+
+23
+00:02:49.319 --> 00:02:56.755
+deux entrées, deux neurones. Les poids sont inventés ; les deux entrées sont réelles.
+
+24
+00:02:57.555 --> 00:03:07.455
+Les entrées : l'inflation de février 2024, centrée et réduite, moins 1,099 ; et la part de Ramadan de mars, 0,677.
+
+25
+00:03:08.255 --> 00:03:14.855
+On multiplie par la matrice des poids, on ajoute les biais : 0,228 et 0,781.
+
+26
+00:03:15.655 --> 00:03:23.655
+On applique la tangente hyperbolique : 0,224 et 0,653. Puis la couche de sortie donne 0,759.
+
+27
+00:03:24.455 --> 00:03:33.822
+Enfin, on revient en pour cent : 0,995. Le vrai MLP fait exactement cela, avec 289 nombres, appris par Adam.
+
+28
+00:03:35.600 --> 00:03:39.165
+Comptons les paramètres de chaque modèle.
+
+29
+00:03:39.965 --> 00:03:47.599
+Le MLP : seize entrées vers seize neurones, leurs biais, puis la sortie. 289 paramètres.
+
+30
+00:03:48.399 --> 00:03:56.465
+Le LSTM à huit cellules : quatre blocs de poids, deux vecteurs de biais, puis la sortie. 457.
+
+31
+00:03:57.265 --> 00:04:03.599
+Le Transformer de la séance 2.6, avec quatre entrées au lieu d'une : 585.
+
+32
+00:04:04.399 --> 00:04:11.699
+Et la référence : douze effets de mois, deux retards, deux variables Ramadan. Seize.
+
+33
+00:04:12.499 --> 00:04:23.865
+En face : 191 mois d'estimation, moins les douze de la fenêtre. Il reste 179 exemples, dont vingt-neuf mois touchés par le Ramadan.
+
+34
+00:04:24.665 --> 00:04:33.398
+C'est trois fois plus que dans la première version du projet. Les réseaux, la fenêtre, les graines :
+
+35
+00:04:33.398 --> 00:04:39.599
+tout le reste est identique. On verra donc ce qu'apportent les données.
+
+36
+00:04:41.367 --> 00:04:44.410
+Le protocole est celui du module 2.
+
+37
+00:04:45.210 --> 00:04:52.243
+Un : on minimise l'erreur quadratique moyenne, sur les 179 fenêtres d'estimation.
+
+38
+00:04:53.043 --> 00:04:56.677
+Deux : avec Adam, pendant trois cents pas.
+
+39
+00:04:57.477 --> 00:05:07.543
+Trois : tous les dix pas, on mesure l'erreur sur 2018 à 2020, et on garde le meilleur réseau. C'est l'arrêt précoce.
+
+40
+00:05:08.343 --> 00:05:16.410
+Quatre : cinq graines par réseau. La graine se choisit sur la validation, jamais sur le test.
+
+41
+00:05:17.210 --> 00:05:25.810
+Cinq : au test, les poids sont fixés, et le calendrier est connu d'avance, comme pour la référence.
+
+42
+00:05:27.600 --> 00:05:32.800
+Entraînons le MLP, graine 3301, et suivons ses deux erreurs.
+
+43
+00:05:33.600 --> 00:05:42.780
+L'erreur d'estimation descend sans cesse : 0,790 au pas dix, 0,280 au pas cent, 0,005 au pas trois cents.
+
+44
+00:05:42.780 --> 00:05:48.200
+À ce moment, le réseau récite presque exactement les 179 mois.
+
+45
+00:05:49.000 --> 00:05:57.220
+L'erreur de validation, elle, est minimale dès le pas dix, à 0,773. Puis elle double presque :
+
+46
+00:05:57.220 --> 00:06:03.167
+1,49 au pas trois cents. L'arrêt précoce garde le réseau du pas dix.
+
+47
+00:06:03.967 --> 00:06:14.359
+Un repère : l'erreur d'estimation de la référence vaut 0,720. Le MLP passe dessous entre les pas quarante et cinquante.
+
+48
+00:06:14.359 --> 00:06:20.733
+À ce moment, sa validation se dégrade déjà : il apprend surtout le bruit.
+
+49
+00:06:22.533 --> 00:06:31.833
+Même entraînement pour le LSTM et le Transformer, avec la même graine. Regardons leur erreur de validation.
+
+50
+00:06:32.633 --> 00:06:40.867
+Le LSTM est à son minimum au pas vingt : 0,820. Ensuite, il se dégrade fortement, jusqu'à 1,79.
+
+51
+00:06:41.667 --> 00:06:48.700
+Le Transformer aussi s'arrête au pas vingt : 0,806. Il monte ensuite, mais moins.
+
+52
+00:06:49.500 --> 00:07:01.567
+La référence fait 0,736 en validation. Avec cette graine, aucun des deux ne l'approche. Mais une graine ne suffit pas pour juger un réseau.
+
+53
+00:07:03.367 --> 00:07:10.972
+Chaque réseau est entraîné avec cinq graines. Dans chaque case, l'erreur de validation.
+
+54
+00:07:10.972 --> 00:07:16.567
+En dessous, l'erreur de test, qu'on ne regarde pas pour choisir.
+
+55
+00:07:17.367 --> 00:07:22.133
+Le MLP : la validation choisit la graine 3302, à 0,764.
+
+56
+00:07:22.933 --> 00:07:25.900
+Le LSTM : la graine 3302, à 0,809.
+
+57
+00:07:26.700 --> 00:07:34.600
+Le Transformer : la graine 3303, à 0,741. C'est la meilleure validation des quinze réseaux.
+
+58
+00:07:35.400 --> 00:07:44.743
+Maintenant, regardons le test. Ce Transformer, premier en validation, est aussi le premier au test : 0,887.
+
+59
+00:07:44.743 --> 00:07:55.833
+Dans la première version, avec douze mois de validation, le premier avait fini dernier. Trente-six mois jugent mieux que douze.
+
+60
+00:07:56.633 --> 00:08:05.400
+Mais aucun des quinze réseaux ne passe sous la référence. Ni en validation, 0,736. Ni au test, 0,827.
+
+61
+00:08:07.200 --> 00:08:15.267
+Voici le test complet, à un, trois et douze mois, avec les réseaux choisis sur la validation.
+
+62
+00:08:16.067 --> 00:08:25.800
+Trois repères d'abord. Une simple constante : 0,998 à un mois. Le naïf saisonnier : 0,983. La référence : 0,827.
+
+63
+00:08:26.600 --> 00:08:32.233
+Le MLP : 0,921 à un mois, 0,905 à trois mois, 0,877 à douze mois.
+
+64
+00:08:33.033 --> 00:08:37.967
+Le LSTM : 1,041 à un mois. Il fait pire que la constante.
+
+65
+00:08:38.767 --> 00:08:44.067
+Le Transformer : 0,887. C'est le plus proche de la référence.
+
+66
+00:08:44.867 --> 00:08:53.100
+La référence est devant, aux trois horizons. Pourquoi ? Allons voir les prévisions elles-mêmes.
+
+67
+00:08:54.900 --> 00:08:59.833
+Les soixante mois du test, avec les prévisions à un mois.
+
+68
+00:09:00.633 --> 00:09:03.633
+En blanc, l'inflation réelle.
+
+69
+00:09:04.433 --> 00:09:10.233
+En bleu, le LSTM. Ses prévisions bougent peu, et pas au bon moment.
+
+70
+00:09:11.033 --> 00:09:16.400
+Le MLP suit une partie de la saison et des hausses du Ramadan.
+
+71
+00:09:17.200 --> 00:09:25.533
+Le Transformer aussi. Mais, comme tous les modèles, il manque la chute de mai 2025 : moins 2,86.
+
+72
+00:09:26.333 --> 00:09:32.010
+Une constante fait 0,998. Le LSTM, 1,041 : il fait pire que rien.
+
+73
+00:09:32.010 --> 00:09:41.967
+Sans la constante, ce nombre n'alerterait personne. Le réflexe à garder : toujours comparer aussi à une constante.
+
+74
+00:09:43.767 --> 00:09:54.200
+Les réseaux ont-ils appris l'effet du Ramadan ? Séparons les neuf mois de Ramadan du test et les cinquante et un autres.
+
+75
+00:09:55.000 --> 00:10:02.425
+Sur les mois de Ramadan : 1,303 sans la variable, 1,042 pour la référence. Surprise :
+
+76
+00:10:02.425 --> 00:10:12.033
+le MLP fait aussi bien, 1,038, et le Transformer un peu mieux, 0,992. Ils ont appris le Ramadan. Le LSTM, non.
+
+77
+00:10:12.833 --> 00:10:22.567
+Sur les mois ordinaires, tout s'inverse : 0,783 pour la référence, 0,899 pour le MLP, 0,867 pour le Transformer.
+
+78
+00:10:23.367 --> 00:10:31.058
+Les réseaux ne perdent donc pas à cause du Ramadan. Ils perdent sur la saison ordinaire.
+
+79
+00:10:31.058 --> 00:10:37.700
+Gardons cette piste. Neuf mois, c'est peu : c'est un indice, pas une preuve.
+
+80
+00:10:39.500 --> 00:10:48.422
+Plus de données aident-elles vraiment ? Faisons l'expérience. Mêmes réseaux, mêmes graines, même test.
+
+81
+00:10:48.422 --> 00:10:53.933
+Une seule chose change : le nombre de fenêtres d'apprentissage.
+
+82
+00:10:54.733 --> 00:11:06.800
+En gris, les soixante dernières fenêtres, de 2013 à 2017. Un point par graine, un trait pour la moyenne : c'est l'erreur de test à un mois.
+
+83
+00:11:07.600 --> 00:11:18.100
+En couleur, les 179 fenêtres. Le MLP passe de 0,990 à 0,915. Le LSTM, de 1,025 à 1,004. Le Transformer, de 1,125 à 0,954.
+
+84
+00:11:18.900 --> 00:11:27.193
+Pour le MLP et le Transformer, la pire graine avec 179 fenêtres bat la meilleure avec soixante.
+
+85
+00:11:27.193 --> 00:11:34.700
+Les données aident les trois réseaux. Elles ne suffisent pas à rattraper la référence.
+
+86
+00:11:36.500 --> 00:11:42.529
+Pourquoi les réseaux perdent-ils sur les mois ordinaires ? Une piste.
+
+87
+00:11:42.529 --> 00:11:51.267
+La référence reçoit le mois dans douze cases. Les réseaux le reçoivent comme un point sur un cercle.
+
+88
+00:11:52.067 --> 00:12:02.979
+Sur le cercle, mars est un couple de nombres, proche de celui d'avril. Avec les cases, mars est un un dans la troisième case.
+
+89
+00:12:02.979 --> 00:12:10.400
+Chaque mois devient indépendant. Le MLP a alors vingt-six entrées, et 449 paramètres.
+
+90
+00:12:11.700 --> 00:12:18.341
+Or, à Alger, les mois voisins ne se ressemblent pas. Mars : 1,10 en moyenne.
+
+91
+00:12:18.341 --> 00:12:24.633
+Avril : 0,31. Un cercle passe mal d'une valeur à l'autre. Des cases, si.
+
+92
+00:12:25.433 --> 00:12:36.367
+Validation, et test entre parenthèses. Pour les cinq graines, les cases font mieux que le cercle, en validation comme au test.
+
+93
+00:12:39.667 --> 00:12:49.200
+La graine 3302, avec ses douze cases, fait 0,732 en validation. C'est, de très peu, sous la référence : 0,736.
+
+94
+00:12:50.000 --> 00:12:57.733
+Au test, elle fait 0,872, 0,871 et 0,844. Toujours derrière la référence, mais plus près.
+
+95
+00:12:58.533 --> 00:13:02.767
+L'écart n'est plus significatif, à aucun horizon.
+
+96
+00:13:03.567 --> 00:13:15.033
+Et une précision honnête. Cette idée est venue après avoir vu le test. C'est une piste à confirmer sur l'année 2026, pas une preuve.
+
+97
+00:13:16.833 --> 00:13:22.260
+Point de niveau doctorat : ces écarts sont-ils significatifs ?
+
+98
+00:13:22.260 --> 00:13:29.700
+On applique le test de Diebold et Mariano corrigé, chaque réseau contre la référence.
+
+99
+00:13:30.500 --> 00:13:38.500
+Le MLP : 0,011 à un mois, puis 0,097 et 0,328. À un mois, la référence est nettement devant.
+
+100
+00:13:39.300 --> 00:13:46.554
+Le LSTM : 0,001, 0,016, 0,020. Le Transformer : 0,178 et 0,295 à un et trois mois :
+
+101
+00:13:46.554 --> 00:13:56.167
+on ne peut pas le départager de la référence. À douze mois, 0,009. Et la moyenne des trois est derrière aussi.
+
+102
+00:13:56.967 --> 00:14:04.227
+Huit tests sur douze passent sous cinq pour cent. Par hasard, on en attendrait 0,6.
+
+103
+00:14:04.227 --> 00:14:10.000
+Dans l'ensemble, le retard des réseaux n'est donc pas un accident.
+
+104
+00:14:10.800 --> 00:14:17.964
+Mais pris un par un, avec un seuil corrigé pour douze tests, un seul écart reste :
+
+105
+00:14:17.964 --> 00:14:24.867
+le LSTM à un mois. Et rappelons-le : à douze mois, ces valeurs p sont fragiles.
+
+106
+00:14:26.667 --> 00:14:29.667
+Faisons le bilan de la séance.
+
+107
+00:14:30.467 --> 00:14:34.800
+Un : aucun des quinze réseaux ne bat la référence.
+
+108
+00:14:35.600 --> 00:14:43.500
+Deux : le MLP et le Transformer ont appris le Ramadan. Ils perdent sur les mois ordinaires.
+
+109
+00:14:44.300 --> 00:14:49.833
+Trois : trois fois plus de données améliorent les trois réseaux.
+
+110
+00:14:50.633 --> 00:14:57.500
+Quatre : le codage compte. Pour le mois, douze cases valent mieux qu'un cercle.
+
+111
+00:14:58.300 --> 00:15:05.287
+Cinq : toujours comparer aussi à une constante. Ici, le LSTM fait pire que rien.
+
+112
+00:15:05.287 --> 00:15:12.100
+Tout cela ne prouve pas que les réseaux sont inutiles : la série reste courte.
+
+113
+00:15:14.500 --> 00:15:23.913
+À vous. a : combien de paramètres pour un LSTM à seize cellules, quatre entrées et une sortie linéaire ? b :
+
+114
+00:15:23.913 --> 00:15:30.579
+si sigma vaut 0,8, quel est l'écart-type de la RMSE sur cinquante mois ? c :
+
+115
+00:15:30.579 --> 00:15:38.033
+deux réseaux font 0,80 et 0,85 en validation, 0,90 et 0,82 au test. Lequel annoncer ?
+
+116
+00:15:38.833 --> 00:15:42.733
+Mettez la vidéo en pause. Voici les réponses.
+
+117
+00:15:43.533 --> 00:15:51.403
+a : 1425. b : 0,8 sur racine de cent, soit 0,08. c : le premier, choisi sur la validation.
+
+118
+00:15:51.403 --> 00:15:57.000
+On annonce son erreur de test, 0,90, même si l'autre fait mieux.
+
+119
+00:15:59.400 --> 00:16:08.167
+À la séance 3.4, nous évaluerons ces modèles plus finement : réestimation, sous-périodes, robustesse.
+
+120
+00:16:08.967 --> 00:16:12.967
+Les références sont dans le chapitre de cours.

@@ -1,0 +1,841 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:13.587
+Faisons le point. À la séance 1, nous avons construit la brique de base :
+
+2
+00:00:13.587 --> 00:00:20.500
+le neurone. Une somme pondérée des entrées, plus un biais, puis une activation.
+
+3
+00:00:21.300 --> 00:00:28.035
+Nous avons vu aussi qu'un réseau range ces neurones en couches, et qu'il faut
+
+4
+00:00:28.035 --> 00:00:34.333
+une activation non linéaire pour que l'empilement serve à quelque chose.
+
+5
+00:00:35.133 --> 00:00:44.767
+Il nous manque une écriture efficace, pour calculer la sortie du réseau entier sans se perdre dans les indices.
+
+6
+00:00:46.367 --> 00:00:58.533
+Reprenons le réseau de la séance 1 : deux entrées, deux couches cachées de trois neurones, une sortie. Sept neurones, vingt-cinq paramètres.
+
+7
+00:00:59.333 --> 00:01:10.100
+Calculer sa sortie neurone par neurone, c'est écrire sept équations. Pour un réseau de mille neurones, il en faudrait mille.
+
+8
+00:01:10.900 --> 00:01:17.541
+Avec des matrices, on écrit une ligne par couche, quelle que soit sa taille.
+
+9
+00:01:17.541 --> 00:01:23.133
+Trois lignes ici ; et le même calcul pour n'importe quel réseau.
+
+10
+00:01:23.933 --> 00:01:32.800
+Voici l'idée de la séance : une couche, c'est un produit matriciel, une addition, puis une activation.
+
+11
+00:01:35.300 --> 00:01:44.933
+À la fin de cette séance, vous saurez : un, multiplier une matrice par un vecteur, et contrôler les dimensions.
+
+12
+00:01:45.733 --> 00:01:49.900
+Deux : écrire une couche sous forme matricielle.
+
+13
+00:01:50.700 --> 00:01:58.433
+Trois : dérouler à la main la propagation avant d'un réseau, de l'entrée à la prédiction.
+
+14
+00:01:59.233 --> 00:02:03.900
+Quatre : programmer cet algorithme, en R et en Python.
+
+15
+00:02:05.500 --> 00:02:08.533
+La séance se déroule en cinq temps.
+
+16
+00:02:09.333 --> 00:02:15.833
+D'abord les outils : la matrice, le produit scalaire, le produit matriciel.
+
+17
+00:02:16.633 --> 00:02:22.267
+Puis la couche : plusieurs neurones qui lisent les mêmes entrées.
+
+18
+00:02:23.067 --> 00:02:27.667
+Ensuite son écriture matricielle, en une seule ligne.
+
+19
+00:02:28.467 --> 00:02:35.500
+Puis le réseau : des couches qui s'emboîtent, et une notation pour les numéroter.
+
+20
+00:02:36.300 --> 00:02:43.600
+Enfin la propagation avant : l'algorithme complet, un exemple à la main, et le code.
+
+21
+00:02:45.400 --> 00:02:54.600
+Commençons par l'outil : la matrice, un tableau rectangulaire de nombres, rangés en lignes et en colonnes.
+
+22
+00:02:55.400 --> 00:03:04.333
+Construisons-en une : d'abord les crochets, puis la première ligne, 1, 2, 3 ; puis la seconde, 4, 5, 6.
+
+23
+00:03:05.133 --> 00:03:08.100
+Comptons. Deux lignes...
+
+24
+00:03:08.900 --> 00:03:16.867
+... et trois colonnes. Sa dimension est 2 fois 3 : les lignes d'abord, les colonnes ensuite.
+
+25
+00:03:17.667 --> 00:03:26.700
+Chaque coefficient a une adresse : a indice i j. Le premier indice est la ligne ; le second, la colonne.
+
+26
+00:03:27.500 --> 00:03:31.833
+a 1 2 : ligne 1, colonne 2. À leur croisement : 2.
+
+27
+00:03:33.133 --> 00:03:37.467
+a 2 1 : ligne 2, colonne 1. À leur croisement : 4.
+
+28
+00:03:38.767 --> 00:03:48.500
+Attention : a 1 2 et a 2 1 ne sont pas le même coefficient. Inverser les indices est l'erreur la plus fréquente.
+
+29
+00:03:50.100 --> 00:04:00.767
+Pourquoi tout cela ? Parce que les poids d'une couche forment exactement une matrice. Voici trois entrées et deux neurones.
+
+30
+00:04:01.567 --> 00:04:12.167
+Traçons chaque connexion, et inscrivons son poids à sa place. w j i : le poids qui arrive au neurone j, depuis l'entrée i.
+
+31
+00:04:12.967 --> 00:04:21.400
+Une ligne de W, c'est un neurone : la ligne 1 rassemble tous les poids qui arrivent au neurone 1.
+
+32
+00:04:22.800 --> 00:04:30.433
+Une colonne de W, c'est une entrée : la colonne 2 rassemble les poids qui partent de x2.
+
+33
+00:04:31.833 --> 00:04:36.933
+Retenons les quatre formats que nous croiserons sans cesse.
+
+34
+00:04:37.733 --> 00:04:42.400
+Le scalaire : 1 fois 1. Le vecteur colonne : n fois 1.
+
+35
+00:04:43.200 --> 00:04:47.867
+Le vecteur ligne : 1 fois n. Et la matrice : m fois n.
+
+36
+00:04:49.666 --> 00:04:57.999
+Une opération domine tout ce cours : le produit scalaire. Une ligne, multipliée par une colonne.
+
+37
+00:04:58.799 --> 00:05:06.266
+Prenons un vecteur u, écrit en ligne : 2, 1. Et un vecteur v, écrit en colonne : 1, 2.
+
+38
+00:05:07.066 --> 00:05:14.599
+En parallèle, un neurone à deux entrées, de poids 2 et 1, d'entrées 1 et 2, sans biais.
+
+39
+00:05:15.399 --> 00:05:24.333
+Premier coefficient de la ligne, avec le premier de la colonne : 2 fois 1. C'est la première connexion.
+
+40
+00:05:25.633 --> 00:05:30.666
+Second avec second : 1 fois 2. C'est la seconde connexion.
+
+41
+00:05:32.966 --> 00:05:38.699
+On additionne les produits : 2 plus 2. Le produit scalaire vaut 4.
+
+42
+00:05:39.499 --> 00:05:50.166
+Regardez les dimensions : 1 fois 2, puis 2 fois 1. Les deux nombres du milieu sont égaux ; il reste 1 fois 1 : un scalaire.
+
+43
+00:05:50.966 --> 00:06:01.833
+Cette règle des nombres du milieu gouvernera tout le produit matriciel. Et le produit scalaire en sera la brique élémentaire.
+
+44
+00:06:03.633 --> 00:06:08.933
+Passons au produit de deux matrices, et posons la définition.
+
+45
+00:06:09.733 --> 00:06:15.966
+Le produit A B n'existe que si A a autant de colonnes que B a de lignes.
+
+46
+00:06:16.766 --> 00:06:23.966
+Écrivons les dimensions côte à côte. Les deux nombres du milieu doivent être égaux.
+
+47
+00:06:24.766 --> 00:06:33.099
+Les deux nombres des extrémités donnent alors les dimensions du résultat : m lignes, p colonnes.
+
+48
+00:06:34.899 --> 00:06:43.766
+Voyons-le sur des formats. Une matrice 3 fois 2, fois un vecteur 2 fois 1 : le 2 du milieu est commun.
+
+49
+00:06:44.566 --> 00:06:52.733
+En revanche, 3 fois 2 par 3 fois 1 est impossible : 2 colonnes d'un côté, 3 lignes de l'autre.
+
+50
+00:06:54.533 --> 00:07:03.271
+Et la formule ? Le coefficient de la ligne i et de la colonne j du produit est un produit scalaire :
+
+51
+00:07:03.271 --> 00:07:06.766
+la ligne i de A, fois la colonne j de B.
+
+52
+00:07:07.566 --> 00:07:17.199
+Comptons, pour notre exemple 3 fois 2 par 2 fois 1. Trois coefficients à calculer, deux multiplications chacun.
+
+53
+00:07:17.999 --> 00:07:28.499
+Six multiplications. Retenez ce nombre : c'est exactement le nombre de connexions d'une couche à 2 entrées et 3 neurones.
+
+54
+00:07:30.299 --> 00:07:37.933
+Passons au calcul. Voici la couche : deux entrées, qui valent 1 et 2, et trois neurones.
+
+55
+00:07:38.733 --> 00:07:46.733
+Sa matrice de poids W, 3 fois 2 : une ligne par neurone. Et le vecteur d'entrée X, 2 fois 1.
+
+56
+00:07:47.533 --> 00:07:56.199
+Le produit existe : W a 2 colonnes, X a 2 lignes. Le résultat sera 3 fois 1 : un nombre par neurone.
+
+57
+00:07:57.999 --> 00:08:06.233
+Première ligne, premier neurone. Ses deux connexions s'allument, avec leurs poids : 0,2 et 0,4.
+
+58
+00:08:07.033 --> 00:08:16.533
+0,2 fois 1, plus 0,4 fois 2 : 0,2 plus 0,8. Le premier coefficient vaut 1.
+
+59
+00:08:18.033 --> 00:08:22.533
+Deuxième ligne, deuxième neurone : poids 0,7 et 0,3.
+
+60
+00:08:23.333 --> 00:08:32.099
+0,7 plus 0,6 : le deuxième coefficient vaut 1,3.
+
+61
+00:08:33.599 --> 00:08:38.266
+Troisième ligne, troisième neurone : poids 0,5 et 0,8.
+
+62
+00:08:39.066 --> 00:08:47.466
+0,5 plus 1,6 : le troisième coefficient vaut 2,1.
+
+63
+00:08:49.366 --> 00:09:00.466
+Trois produits scalaires, six multiplications, une seule écriture : W X. Le produit matriciel calcule toute la couche d'un coup.
+
+64
+00:09:01.266 --> 00:09:07.566
+Il reste à ajouter les biais : une addition de vecteurs, terme à terme.
+
+65
+00:09:08.366 --> 00:09:16.533
+1 plus 0,1 ; 1,3 plus 0,2 ; 2,1 plus 0,3. Le vecteur des pré-activations vaut 1,1 ; 1,5 ; 2,4.
+
+66
+00:09:17.333 --> 00:09:26.866
+Z égale W X plus b : toute la couche tient dans cette ligne. Nous allons maintenant la reconstruire en détail.
+
+67
+00:09:28.666 --> 00:09:32.199
+Construisons une couche, pièce par pièce.
+
+68
+00:09:32.999 --> 00:09:41.137
+Définition : une couche dense réunit plusieurs neurones qui reçoivent tous les mêmes entrées.
+
+69
+00:09:41.137 --> 00:09:45.599
+Chacun garde ses propres poids et son propre biais.
+
+70
+00:09:46.399 --> 00:09:49.366
+Deux entrées, x1 et x2.
+
+71
+00:09:50.166 --> 00:09:59.033
+Premier neurone. Deux connexions, une par entrée, avec leurs poids : w 1 1 et w 1 2. Et son biais, b1.
+
+72
+00:09:59.833 --> 00:10:08.066
+Son équation : z1 égale w 1 1 x1, plus w 1 2 x2, plus b1. Puis l'activation : a1 égale f de z1.
+
+73
+00:10:09.466 --> 00:10:19.266
+Deuxième neurone. Il reçoit les mêmes entrées, mais par ses propres connexions : w 2 1 et w 2 2. Et son biais b2.
+
+74
+00:10:20.066 --> 00:10:25.666
+Même forme d'équation, avec ses paramètres à lui.
+
+75
+00:10:27.066 --> 00:10:31.499
+Troisième neurone : poids w 3 1 et w 3 2, biais b3.
+
+76
+00:10:32.299 --> 00:10:37.233
+Et une troisième équation.
+
+77
+00:10:38.633 --> 00:10:47.499
+Trois équations de même forme. On les résume en une seule, avec un indice j qui numérote les neurones.
+
+78
+00:10:48.299 --> 00:10:56.966
+Convention : dans w j i, le premier indice est le neurone d'arrivée ; le second, l'entrée de départ.
+
+79
+00:10:58.766 --> 00:11:07.633
+Comptons les paramètres. Chaque neurone en a trois : deux poids et un biais. La couche en a donc neuf.
+
+80
+00:11:08.433 --> 00:11:14.333
+En général : m neurones, n entrées, donc m fois n plus 1 paramètres.
+
+81
+00:11:16.133 --> 00:11:25.066
+Passons aux nombres. L'activation sera ReLU. Et voici les paramètres de la couche, neurone par neurone.
+
+82
+00:11:25.866 --> 00:11:29.066
+Les entrées valent 1 et 2.
+
+83
+00:11:29.866 --> 00:11:33.833
+Premier neurone : poids 1 et 1, biais moins 2.
+
+84
+00:11:34.633 --> 00:11:46.399
+1 fois 1, plus 1 fois 2, moins 2 : z1 vaut 1.
+
+85
+00:11:47.199 --> 00:11:53.433
+z1 est positif : ReLU le laisse passer. a1 vaut 1. Le neurone est actif.
+
+86
+00:11:54.933 --> 00:11:59.166
+Deuxième neurone : poids 1 et moins 1, biais 0,5.
+
+87
+00:11:59.966 --> 00:12:10.666
+1 moins 2 plus 0,5 : z2 vaut moins 0,5.
+
+88
+00:12:11.466 --> 00:12:17.966
+z2 est négatif : ReLU le remplace par zéro. Le deuxième neurone est éteint.
+
+89
+00:12:19.466 --> 00:12:23.966
+Troisième neurone : poids moins 1 et 0,5, biais 1,5.
+
+90
+00:12:24.766 --> 00:12:35.099
+Moins 1, plus 1, plus 1,5 : z3 vaut 1,5.
+
+91
+00:12:35.899 --> 00:12:41.199
+z3 est positif : a3 vaut 1,5. Le troisième neurone est actif.
+
+92
+00:12:42.699 --> 00:12:53.066
+Rassemblons les trois résultats dans un tableau.
+
+93
+00:12:53.866 --> 00:13:04.533
+Même entrée, trois réponses différentes : chaque neurone regarde les données à sa manière. Deux sont actifs, un est éteint.
+
+94
+00:13:06.333 --> 00:13:14.833
+Retrouvons notre couche : deux entrées, trois neurones.
+
+95
+00:13:15.633 --> 00:13:21.533
+Et ses trois équations : une somme pondérée et un biais par neurone.
+
+96
+00:13:23.333 --> 00:13:31.666
+Commençons par les membres de gauche. z1, z2, z3 : rangeons-les dans un vecteur colonne, noté Z.
+
+97
+00:13:32.466 --> 00:13:40.199
+Les poids, maintenant. Ceux du premier neurone forment la première ligne d'une matrice W.
+
+98
+00:13:40.999 --> 00:13:47.666
+Ceux du deuxième neurone, la deuxième ligne. Ceux du troisième, la troisième.
+
+99
+00:13:48.466 --> 00:13:56.099
+Les entrées x1 et x2 sont les mêmes dans les trois équations : un seul vecteur X suffit.
+
+100
+00:13:56.899 --> 00:14:01.133
+Enfin les trois biais, dans un vecteur colonne b.
+
+101
+00:14:01.933 --> 00:14:10.599
+Contrôlons les dimensions. W : 3 fois 2. X : 2 fois 1. Leur produit : 3 fois 1, comme b, et comme Z.
+
+102
+00:14:11.399 --> 00:14:19.833
+En nommant chaque bloc par une seule lettre, les trois équations deviennent : Z égale W X plus b.
+
+103
+00:14:20.633 --> 00:14:28.699
+Est-ce bien la même chose ? Développons la deuxième ligne : la ligne 2 de W, fois X, plus b2.
+
+104
+00:14:29.499 --> 00:14:39.233
+w 2 1 x1, plus w 2 2 x2, plus b2 : c'est exactement la deuxième équation. Et il en va de même pour chaque ligne.
+
+105
+00:14:40.733 --> 00:14:52.533
+Proposition : les m équations d'une couche équivalent à une seule égalité matricielle. Que la couche ait trois neurones, ou trois mille.
+
+106
+00:14:54.333 --> 00:15:00.999
+Reste l'activation. Dans la couche, chaque neurone applique f à son propre z.
+
+107
+00:15:01.799 --> 00:15:07.966
+On écrit donc A égale f de Z. Mais attention au sens de cette écriture.
+
+108
+00:15:08.766 --> 00:15:18.133
+f s'applique à chaque composante, séparément : f de z1, f de z2, f de z3. C'est une opération terme à terme.
+
+109
+00:15:18.933 --> 00:15:26.725
+Ce n'est donc pas une opération d'algèbre linéaire : aucune matrice ne peut la remplacer.
+
+110
+00:15:26.725 --> 00:15:31.366
+C'est justement elle qui rend la couche non linéaire.
+
+111
+00:15:33.166 --> 00:15:41.333
+Une couche entière tient ainsi en deux lignes : une étape affine, puis une étape non linéaire.
+
+112
+00:15:43.133 --> 00:15:52.233
+Récapitulons les dimensions de chaque objet, pour n entrées et m neurones. Ici : n égale 2, m égale 3.
+
+113
+00:15:53.033 --> 00:16:00.566
+Retenez surtout W : autant de lignes que de neurones, autant de colonnes que d'entrées.
+
+114
+00:16:02.366 --> 00:16:10.166
+Vérifions sur les nombres de notre couche. La matrice W, le vecteur X, le vecteur b.
+
+115
+00:16:10.966 --> 00:16:15.949
+Avant de calculer, un réflexe : contrôler les dimensions.
+
+116
+00:16:15.949 --> 00:16:23.466
+3 fois 2, par 2 fois 1, donne 3 fois 1. Plus un vecteur 3 fois 1. Tout est compatible.
+
+117
+00:16:24.866 --> 00:16:36.866
+Première ligne : 1 fois 1, plus 1 fois 2, moins 2. On obtient 1.
+
+118
+00:16:38.266 --> 00:16:49.366
+Deuxième ligne : 1 moins 2 plus 0,5. On obtient moins 0,5.
+
+119
+00:16:50.766 --> 00:17:01.866
+Troisième ligne : moins 1 plus 1 plus 1,5. On obtient 1,5.
+
+120
+00:17:03.566 --> 00:17:11.566
+Comparons avec le calcul précédent, où chaque neurone était traité séparément.
+
+121
+00:17:12.366 --> 00:17:20.966
+Les deux colonnes sont identiques. L'écriture matricielle ne change rien au calcul : elle le range.
+
+122
+00:17:22.766 --> 00:17:29.699
+Puis l'activation, terme à terme : le maximum entre 0 et chaque composante de Z.
+
+123
+00:17:30.499 --> 00:17:37.699
+A vaut donc 1 ; 0 ; 1,5. Exactement les trois sorties obtenues neurone par neurone.
+
+124
+00:17:38.499 --> 00:17:45.145
+À l'ordinateur, la couche entière tient en une ligne. En Python, avec NumPy.
+
+125
+00:17:45.145 --> 00:17:51.266
+Et en R, avec le produit pourcent-étoile-pourcent et la fonction pmax.
+
+126
+00:17:53.066 --> 00:18:02.666
+Passons de la couche au réseau. Prenons celui-ci : 2, 3, 3, 2, 1.
+
+127
+00:18:03.466 --> 00:18:11.699
+Numérotons les couches par un indice l : zéro pour l'entrée, puis 1, 2, 3, et 4 pour la sortie.
+
+128
+00:18:12.499 --> 00:18:17.744
+Chaque couche a sa matrice de poids et son vecteur de biais.
+
+129
+00:18:17.744 --> 00:18:25.699
+On les distingue par un exposant entre parenthèses. Attention : ce n'est pas une puissance.
+
+130
+00:18:27.499 --> 00:18:37.999
+Point de départ : l'entrée X, que l'on note A indice zéro. Comme si l'entrée était l'activation d'une couche numéro zéro.
+
+131
+00:18:38.799 --> 00:18:50.866
+Puis, pour chaque couche l : on multiplie l'activation de la couche précédente par W, on ajoute b. C'est exactement le calcul d'une couche.
+
+132
+00:18:51.666 --> 00:19:00.766
+On applique ensuite l'activation de la couche, terme à terme. Et l'on recommence, de l égale 1 jusqu'à L.
+
+133
+00:19:01.566 --> 00:19:07.732
+La prédiction, notée y chapeau, est l'activation de la dernière couche.
+
+134
+00:19:08.532 --> 00:19:18.332
+Ces quatre lignes décrivent n'importe quel perceptron multicouche. Seules changent la profondeur et les largeurs.
+
+135
+00:19:20.132 --> 00:19:24.238
+Quelles sont les dimensions de chaque matrice ?
+
+136
+00:19:24.238 --> 00:19:32.799
+Autant de lignes que de neurones dans la couche, autant de colonnes que dans la couche précédente.
+
+137
+00:19:33.599 --> 00:19:37.766
+Couche 1 : de 2 vers 3 neurones. W est 3 fois 2.
+
+138
+00:19:39.066 --> 00:19:42.432
+Couche 2 : de 3 vers 3. W est 3 fois 3.
+
+139
+00:19:43.732 --> 00:19:47.099
+Couche 3 : de 3 vers 2. W est 2 fois 3.
+
+140
+00:19:48.399 --> 00:19:53.432
+Couche 4 : de 2 vers 1. W est 1 fois 2 : une simple ligne.
+
+141
+00:19:54.732 --> 00:20:06.366
+La règle générale : W de la couche l a autant de lignes que la couche l a de neurones, et autant de colonnes que la couche précédente.
+
+142
+00:20:07.166 --> 00:20:10.573
+Lisez la colonne des W de haut en bas :
+
+143
+00:20:10.573 --> 00:20:19.832
+le nombre de colonnes de chaque matrice est le nombre de lignes de la précédente. Les couches s'emboîtent.
+
+144
+00:20:21.632 --> 00:20:30.932
+Regardons le réseau autrement. Chaque couche est une fonction : elle prend un vecteur, et en rend un autre.
+
+145
+00:20:31.732 --> 00:20:37.098
+Faisons entrer X dans la première couche : on obtient g1 de X.
+
+146
+00:20:37.898 --> 00:20:42.932
+Ce résultat entre dans la deuxième couche : g2 de g1 de X.
+
+147
+00:20:43.732 --> 00:20:47.832
+Puis dans la troisième.
+
+148
+00:20:48.632 --> 00:20:52.865
+Et enfin dans la quatrième : c'est la prédiction.
+
+149
+00:20:53.665 --> 00:21:02.698
+On écrit cela avec le symbole de composition : y chapeau égale g4 rond g3 rond g2 rond g1, appliqué à X.
+
+150
+00:21:03.498 --> 00:21:13.891
+Regardez la chaîne des dimensions. Le résultat de chaque ligne, en vert, est le facteur de droite de la ligne suivante.
+
+151
+00:21:13.891 --> 00:21:19.132
+C'est la règle des nombres du milieu, appliquée quatre fois.
+
+152
+00:21:19.932 --> 00:21:25.087
+Cette structure en composée aura une conséquence capitale :
+
+153
+00:21:25.087 --> 00:21:34.698
+pour dériver le réseau, il faudra la règle de dérivation des fonctions composées. Ce sera la rétropropagation.
+
+154
+00:21:36.498 --> 00:21:41.531
+Écrivons maintenant l'algorithme complet, ligne par ligne.
+
+155
+00:21:42.331 --> 00:21:45.331
+On part de l'entrée.
+
+156
+00:21:46.131 --> 00:21:50.998
+Puis, pour chaque couche, de la première à la dernière :
+
+157
+00:21:51.798 --> 00:21:54.765
+on calcule la pré-activation ;
+
+158
+00:21:55.565 --> 00:21:58.531
+puis l'activation.
+
+159
+00:21:59.331 --> 00:22:02.865
+La dernière activation est la prédiction.
+
+160
+00:22:03.665 --> 00:22:15.465
+Cinq lignes : c'est tout l'algorithme. On y reconnaît la composition de fonctions : chaque tour de boucle applique une fonction de plus.
+
+161
+00:22:16.265 --> 00:22:22.431
+Regardons-le se dérouler sur une chaîne de couches.
+
+162
+00:22:23.231 --> 00:22:29.031
+Le signal entre. Il traverse la couche 1 : affine, puis activation.
+
+163
+00:22:29.831 --> 00:22:37.365
+La couche 2 : affine, puis activation. Les mêmes deux lignes, avec d'autres paramètres.
+
+164
+00:22:38.165 --> 00:22:41.531
+Et ainsi de suite, jusqu'à la couche L.
+
+165
+00:22:42.331 --> 00:22:49.965
+La prédiction sort. Aucun retour en arrière : l'information ne circule que dans un sens.
+
+166
+00:22:50.765 --> 00:22:55.837
+Une précision : la fonction d'activation porte l'indice l.
+
+167
+00:22:55.837 --> 00:23:04.231
+Elle peut changer d'une couche à l'autre, et c'est le cas, en général, pour la couche de sortie.
+
+168
+00:23:06.031 --> 00:23:16.098
+Faisons tourner l'algorithme sur un petit réseau : 2 entrées, 3 neurones cachés avec ReLU, 1 sortie sans activation.
+
+169
+00:23:16.898 --> 00:23:23.331
+L'entrée : x égale 1, 2. Les poids et les biais sont ceux de notre couche.
+
+170
+00:23:24.131 --> 00:23:29.765
+Premier neurone : 1 fois 1, plus 1 fois 2, moins 2. Résultat : 1.
+
+171
+00:23:30.565 --> 00:23:35.931
+Deuxième neurone : 1, moins 2, plus 0,5. Résultat : moins 0,5.
+
+172
+00:23:36.731 --> 00:23:42.098
+Troisième neurone : moins 1, plus 1, plus 1,5. Résultat : 1,5.
+
+173
+00:23:42.898 --> 00:23:52.631
+Deuxième ligne de l'algorithme : l'activation. ReLU garde les valeurs positives, et remplace moins 0,5 par zéro.
+
+174
+00:23:53.431 --> 00:24:01.498
+On recommence pour la couche de sortie. Les poids valent 0,5 ; moins 1 ; 2 ; et le biais 0,1.
+
+175
+00:24:02.298 --> 00:24:09.498
+0,5 fois 1, plus moins 1 fois 0, plus 2 fois 1,5, plus 0,1. La prédiction vaut 3,6.
+
+176
+00:24:10.298 --> 00:24:19.231
+L'observation a traversé le réseau : deux produits matriciels, une activation, et la prédiction est là.
+
+177
+00:24:20.031 --> 00:24:26.586
+Remarquez que rien, dans ce calcul, ne dit si 3,6 est une bonne prédiction.
+
+178
+00:24:26.586 --> 00:24:34.365
+La propagation avant calcule ; elle ne juge pas. Ce sera le rôle de la fonction de perte.
+
+179
+00:24:36.165 --> 00:24:45.098
+Un bon réflexe, à chaque étape : vérifier les dimensions. Dessinons les tableaux de la première couche.
+
+180
+00:24:45.898 --> 00:24:56.831
+La règle du produit, vue au début de la séance : le nombre de colonnes de W doit égaler le nombre de lignes de A. Ici, 2 et 2.
+
+181
+00:24:57.631 --> 00:25:05.531
+Le résultat prend les dimensions extérieures : 3 lignes, 1 colonne. Une valeur par neurone.
+
+182
+00:25:06.331 --> 00:25:15.631
+Même contrôle pour la couche de sortie : 1 fois 3, par 3 fois 1. Le résultat est 1 fois 1 : un seul nombre.
+
+183
+00:25:16.431 --> 00:25:26.065
+Et si l'on présente plusieurs observations à la fois ? Rangeons-en deux en colonnes : x, et x prime égale 3, 1.
+
+184
+00:25:26.865 --> 00:25:37.031
+Les paramètres ne changent pas. Seule la seconde dimension change : chaque tableau gagne une colonne par observation.
+
+185
+00:25:37.831 --> 00:25:48.698
+Le calcul donne, pour x prime : activations 2 ; 2,5 ; 0, puis une prédiction de moins 1,4. La sortie est un tableau 1 fois 2.
+
+186
+00:25:49.498 --> 00:26:00.265
+Une colonne par observation, de l'entrée jusqu'à la sortie. Le même algorithme traite un lot entier, sans une ligne de plus.
+
+187
+00:26:02.065 --> 00:26:11.698
+Cet algorithme se traduit presque mot pour mot en code. Décrivons d'abord le réseau comme une liste de couches.
+
+188
+00:26:12.498 --> 00:26:21.698
+En Python, avec NumPy : on part de x ; pour chaque couche, on calcule Z, puis A ; on renvoie le dernier A.
+
+189
+00:26:22.498 --> 00:26:33.598
+En R, la même chose : le produit matriciel s'écrit pourcent-étoile-pourcent, et chaque couche est une liste contenant W, b et f.
+
+190
+00:26:34.398 --> 00:26:45.165
+Appelons la fonction avec x égale 1, 2, et les paramètres de notre exemple. Elle renvoie 3,6 : la valeur calculée à la main.
+
+191
+00:26:45.965 --> 00:26:54.898
+Pour un lot d'observations, il faut seulement veiller à ce que le biais s'ajoute bien à chaque colonne.
+
+192
+00:26:55.698 --> 00:27:06.198
+Quelle que soit la profondeur du réseau, le code ne change pas : c'est la liste des couches qui s'allonge, pas la boucle.
+
+193
+00:27:07.998 --> 00:27:13.531
+Résumons la séance. La propagation avant tient en quatre lignes.
+
+194
+00:27:14.331 --> 00:27:18.398
+Un : on part de l'entrée, que l'on note A zéro.
+
+195
+00:27:19.198 --> 00:27:27.098
+Deux : pour chaque couche, l'étape affine. Un produit matriciel, puis l'addition des biais.
+
+196
+00:27:27.898 --> 00:27:31.865
+Trois : l'activation, appliquée terme à terme.
+
+197
+00:27:32.665 --> 00:27:37.765
+Quatre : la sortie de la dernière couche est la prédiction.
+
+198
+00:27:38.565 --> 00:27:41.016
+Et une règle de dimensions :
+
+199
+00:27:41.016 --> 00:27:51.431
+la matrice d'une couche a autant de lignes que la couche a de neurones, et autant de colonnes que la couche précédente.
+
+200
+00:27:53.031 --> 00:27:56.031
+Trois erreurs reviennent souvent.
+
+201
+00:27:56.831 --> 00:28:06.031
+Première erreur : inverser les lignes et les colonnes de W. Une ligne par neurone, une colonne par entrée.
+
+202
+00:28:06.831 --> 00:28:18.565
+Deuxième erreur : multiplier dans le mauvais ordre. Le produit matriciel n'est pas commutatif ; le contrôle des dimensions le rappelle.
+
+203
+00:28:19.365 --> 00:28:29.431
+Troisième erreur : prendre f de Z pour un produit. L'activation s'applique terme à terme, à chaque coefficient de Z.
+
+204
+00:28:31.031 --> 00:28:38.285
+À vous, maintenant. Voici un petit réseau qui nous suivra jusqu'à la fin du cours :
+
+205
+00:28:38.285 --> 00:28:44.665
+deux entrées, deux neurones cachés avec ReLU, une sortie sans activation.
+
+206
+00:28:45.465 --> 00:28:56.331
+Contrôlez d'abord les dimensions de chaque produit. Puis calculez les pré-activations et les activations de la couche cachée.
+
+207
+00:28:57.131 --> 00:29:01.856
+Enfin, calculez la prédiction. Gardez votre résultat :
+
+208
+00:29:01.856 --> 00:29:10.431
+nous en aurons besoin aux deux prochaines séances. Le corrigé se trouve dans la fiche d'exercices.
+
+209
+00:29:13.531 --> 00:29:20.339
+Nous savons calculer la sortie d'un réseau. Mais cette sortie est-elle bonne ?
+
+210
+00:29:20.339 --> 00:29:28.631
+Pour le dire, il faut choisir une activation de sortie, et mesurer l'erreur. C'est la séance 3.

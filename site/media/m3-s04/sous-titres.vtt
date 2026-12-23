@@ -1,0 +1,521 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:17.633
+Séance 3.4 du module 3, le projet. À la séance 3.3, sur l'inflation réelle d'Alger, aucun réseau n'a battu la référence.
+
+2
+00:00:18.433 --> 00:00:27.071
+Mais la référence prévoyait trop bas de 2021 à 2023, et tous les modèles étaient figés depuis 2017.
+
+3
+00:00:27.071 --> 00:00:35.533
+Un prévisionniste réel ne travaille pas ainsi : chaque janvier, il dispose de douze mois de plus.
+
+4
+00:00:36.333 --> 00:00:46.833
+Si l'on met les modèles à jour chaque année, le retard de la référence disparaît-il ? Et les réseaux passent-ils devant ?
+
+5
+00:00:49.333 --> 00:00:58.433
+À la fin de cette séance, vous saurez : un, réestimer un modèle en fenêtre fixe, croissante ou glissante.
+
+6
+00:00:59.233 --> 00:01:06.767
+Deux : lire les erreurs année par année, et calculer l'effet d'un changement de niveau.
+
+7
+00:01:07.567 --> 00:01:12.867
+Trois : corriger un niveau, et laisser la validation décider.
+
+8
+00:01:13.667 --> 00:01:20.967
+Quatre : tester le biais d'une prévision, et l'englobement d'un modèle par un autre.
+
+9
+00:01:21.767 --> 00:01:26.633
+Cinq : mesurer l'incertitude par un bootstrap par blocs.
+
+10
+00:01:28.433 --> 00:01:34.500
+Il y a trois façons d'estimer un modèle quand on avance dans le temps.
+
+11
+00:01:35.300 --> 00:01:44.067
+Fixe : on estime une fois, sur 2002 à 2017, et l'on garde ces paramètres pour prévoir de 2021 à 2025.
+
+12
+00:01:44.867 --> 00:01:52.167
+Croissante : chaque janvier, on réestime sur toutes les données connues depuis 2002.
+
+13
+00:01:52.967 --> 00:02:02.267
+Glissante : chaque janvier, on réestime sur les derniers mois seulement ; ici soixante-douze, soit six ans.
+
+14
+00:02:03.067 --> 00:02:09.532
+En rouge, l'année à prévoir : trois des cinq années de test sont montrées.
+
+15
+00:02:09.532 --> 00:02:18.967
+Dans les trois cas, l'ordre du modèle reste celui choisi sur la validation. Seuls les coefficients changent.
+
+16
+00:02:20.767 --> 00:02:28.400
+Que gagne la référence, l'AR saisonnier avec Ramadan, si on la réestime chaque janvier ?
+
+17
+00:02:29.200 --> 00:02:37.433
+Ce sont toujours les moindres carrés ; seule change la fenêtre F, l'ensemble des mois utilisés.
+
+18
+00:02:39.133 --> 00:02:42.600
+Au test. Fenêtre fixe : 0,827 à un mois.
+
+19
+00:02:43.400 --> 00:02:52.700
+Fenêtre croissante : 0,787. C'est environ cinq pour cent d'erreur en moins. Le gain est réel, mais modeste.
+
+20
+00:02:53.500 --> 00:03:01.833
+Fenêtre glissante de soixante-douze mois : pareil à un mois, moins bien à trois et à douze mois.
+
+21
+00:03:03.133 --> 00:03:09.952
+Suivons l'effet du mois de Ramadan, bêta zéro, selon la dernière année connue.
+
+22
+00:03:09.952 --> 00:03:15.633
+Avec tous les mois, en jaune, il monte doucement, de 0,65 à 1,00.
+
+23
+00:03:16.433 --> 00:03:26.645
+Avec soixante-douze mois, en bleu, il passe de 0,19 à 1,76. Une fenêtre courte ne contient que six ou sept Ramadans :
+
+24
+00:03:26.645 --> 00:03:32.667
+elle s'agite. On garde donc la fenêtre croissante, pour sa stabilité.
+
+25
+00:03:33.467 --> 00:03:42.285
+Pourquoi un gain si modeste ? Avec 191 mois, la première estimation connaissait déjà bien le Ramadan.
+
+26
+00:03:42.285 --> 00:03:50.667
+Dans la première version du projet, avec soixante-douze mois, le gain était de treize pour cent.
+
+27
+00:03:52.467 --> 00:04:04.633
+Si l'on met à jour la référence, il faut aussi mettre à jour les réseaux. Sinon, la comparaison mélange les modèles et le mode d'estimation.
+
+28
+00:04:05.433 --> 00:04:11.638
+Chaque janvier, on réentraîne donc chaque réseau avec ses cinq graines.
+
+29
+00:04:11.638 --> 00:04:19.067
+Les trente-six derniers mois connus servent de validation, et on y choisit la graine.
+
+30
+00:04:20.367 --> 00:04:23.467
+La référence passe de 0,827 à 0,787.
+
+31
+00:04:24.267 --> 00:04:28.167
+Le MLP ne s'améliore pas : 0,921, puis 0,952.
+
+32
+00:04:28.967 --> 00:04:33.200
+Le LSTM gagne un peu, mais reste dernier : 1,007.
+
+33
+00:04:34.000 --> 00:04:42.067
+Le Transformer ne bouge pas : 0,887 dans les deux cas. Et la référence mise à jour s'éloigne.
+
+34
+00:04:42.867 --> 00:04:54.600
+À trois et à douze mois aussi, la référence mise à jour est devant tous les réseaux mis à jour. Mettre à jour ne sauve pas les réseaux.
+
+35
+00:04:56.400 --> 00:05:03.913
+Lisons maintenant les erreurs année par année. L'erreur moyenne, réalisé moins prévu :
+
+36
+00:05:03.913 --> 00:05:09.067
+positive, le modèle prévoit trop bas ; négative, trop haut.
+
+37
+00:05:09.867 --> 00:05:17.233
+En 2021, tous prévoient trop bas, d'environ quatre à cinq dixièmes de point par mois.
+
+38
+00:05:18.033 --> 00:05:26.633
+En 2022, la référence figée se trompe de 0,43 ; la référence mise à jour, de 0,42. Rien n'a changé.
+
+39
+00:05:27.433 --> 00:05:34.633
+En 2023, encore trop bas : 0,33 et 0,29. Seul le Transformer mis à jour a rattrapé.
+
+40
+00:05:35.433 --> 00:05:40.633
+En 2024, tous prévoient trop haut. L'inflation est retombée.
+
+41
+00:05:41.433 --> 00:05:47.767
+En 2025, encore trop haut, et le Transformer paie sa hausse : moins 0,37.
+
+42
+00:05:48.567 --> 00:05:53.462
+De 2021 à 2023, l'erreur moyenne passe de 0,380 à 0,372.
+
+43
+00:05:53.462 --> 00:06:01.067
+Mettre à jour la référence ne corrige donc pas son retard. Il faut comprendre pourquoi.
+
+44
+00:06:02.867 --> 00:06:15.033
+Point de niveau master. Le niveau de l'inflation monte d'une quantité c, et aucune variable du modèle ne le mesure. Quelle erreur attendre ?
+
+45
+00:06:15.833 --> 00:06:23.347
+Seuls les deux retards peuvent en reprendre une partie : phi un plus phi deux, fois c.
+
+46
+00:06:23.347 --> 00:06:29.200
+L'erreur attendue vaut donc c fois, un moins phi un moins phi deux.
+
+47
+00:06:32.300 --> 00:06:41.933
+Les niveaux moyens : 0,352 pour cent par mois de 2002 à 2017, 0,689 de 2021 à 2023, puis 0,199 en 2024 et 2025.
+
+48
+00:06:42.733 --> 00:06:47.629
+Les deux phi sont négatifs : moins 0,078 et moins 0,067.
+
+49
+00:06:47.629 --> 00:06:55.933
+Les retards ne rattrapent rien, au contraire. On attend une erreur de 0,386 ; on observe 0,380.
+
+50
+00:06:56.733 --> 00:07:02.333
+Après la baisse, on attend moins 0,175 ; on observe moins 0,189.
+
+51
+00:07:02.333 --> 00:07:10.033
+Presque toute l'erreur moyenne de la référence figée vient donc du changement de niveau.
+
+52
+00:07:11.833 --> 00:07:21.033
+Pourquoi la mise à jour ne corrige-t-elle pas ce retard ? Regardons ce que contient la fenêtre croissante.
+
+53
+00:07:21.833 --> 00:07:30.867
+En janvier 2022, elle contient 239 mois d'inflation. Douze seulement, en orange, sont au nouveau niveau.
+
+54
+00:07:31.667 --> 00:07:38.867
+La moyenne estimée ne reprend donc que douze sur 239 : cinq pour cent de la hausse.
+
+55
+00:07:39.667 --> 00:07:49.833
+Deux ans plus tard, trente-six mois sur 263 : quatorze pour cent. Et c'est juste à ce moment que l'inflation retombe.
+
+56
+00:07:50.633 --> 00:08:00.533
+C'est un échange. Plus de données donne des coefficients stables, mais une mémoire lourde, lente à changer d'avis.
+
+57
+00:08:02.333 --> 00:08:12.807
+Voici une idée simple. Si le modèle vient de prévoir trop bas pendant un an, ajoutons à la prévision son erreur moyenne.
+
+58
+00:08:12.807 --> 00:08:17.433
+C'est une correction de niveau. Faisons-la à la main.
+
+59
+00:08:18.233 --> 00:08:30.133
+On ajoute une part a de l'erreur moyenne des douze derniers mois. Avec a égal zéro, on ne corrige rien ; avec a égal un, on corrige tout.
+
+60
+00:08:31.333 --> 00:08:38.967
+Les douze erreurs de la référence en 2021. Dix sont positives : elle prévoyait trop bas.
+
+61
+00:08:39.767 --> 00:08:43.567
+Leur somme vaut 4,460 ; leur moyenne, 0,372.
+
+62
+00:08:44.367 --> 00:08:53.300
+Pour janvier 2022, la référence prévoit 0,500. Correction entière : 0,871. Correction à moitié : 0,685.
+
+63
+00:08:54.100 --> 00:09:00.867
+Le réalisé vaut 1,084. Ce mois-là, corriger aide. Mais un mois ne prouve rien.
+
+64
+00:09:02.667 --> 00:09:13.767
+Faut-il corriger le niveau, et de quelle part ? La règle du projet ne change pas : c'est la validation, 2018 à 2020, qui décide.
+
+65
+00:09:14.567 --> 00:09:17.567
+Sans correction, 0,700.
+
+66
+00:09:18.367 --> 00:09:21.333
+Avec la moitié, 0,706.
+
+67
+00:09:22.133 --> 00:09:29.867
+Avec la correction entière, 0,722. La validation refuse de corriger. On s'arrête donc là.
+
+68
+00:09:30.667 --> 00:09:42.733
+Ouvrons quand même le test, pour comprendre. Sans correction, 0,787. Avec la moitié, 0,760 ; entière, 0,770. Au test, corriger aurait aidé.
+
+69
+00:09:43.533 --> 00:09:51.414
+Pourquoi la validation s'est-elle trompée ? Parce que 2018 à 2020 était une période calme.
+
+70
+00:09:51.414 --> 00:09:55.967
+Une validation ne juge bien que ce qu'elle contient.
+
+71
+00:09:56.767 --> 00:10:03.668
+Peut-on adopter la correction maintenant ? Non : ce serait choisir sur le test.
+
+72
+00:10:03.668 --> 00:10:11.967
+On la note comme une piste, à confirmer sur les mois de 2026, que personne n'a encore utilisés.
+
+73
+00:10:13.767 --> 00:10:21.833
+Une bonne prévision n'est pas biaisée : en moyenne, le réalisé suit la prévision, un pour un.
+
+74
+00:10:22.633 --> 00:10:34.433
+C'est la régression de Mincer et Zarnowitz : on régresse le réalisé sur la prévision. Sans biais, la constante vaut zéro et la pente un.
+
+75
+00:10:35.733 --> 00:10:43.700
+Référence figée, référence mise à jour, MLP et Transformer mis à jour : aucun biais détecté.
+
+76
+00:10:44.500 --> 00:10:48.400
+Le LSTM figé, lui, est rejeté : p vaut 0,044.
+
+77
+00:10:49.200 --> 00:11:00.933
+Sa pente vaut 0,16 : quand il annonce un point de plus, l'inflation n'augmente que de 0,16. Mais avec dix tests, ce n'est qu'un indice.
+
+78
+00:11:01.733 --> 00:11:12.635
+Et regardez la référence. Elle prévoit trop bas pendant trois ans, puis trop haut pendant deux ans, et le test ne voit rien :
+
+79
+00:11:12.635 --> 00:11:20.833
+les erreurs se compensent. Ne pas rejeter n'est pas prouver. Il faut toujours lire les années.
+
+80
+00:11:22.633 --> 00:11:33.667
+Point de niveau doctorat. Un réseau apporte-t-il une information que la référence n'a pas ? C'est la question de l'englobement.
+
+81
+00:11:34.467 --> 00:11:40.753
+On régresse l'erreur de la référence sur l'écart entre les deux erreurs.
+
+82
+00:11:40.753 --> 00:11:47.786
+Lambda est le poids du réseau dans la meilleure combinaison des deux prévisions.
+
+83
+00:11:47.786 --> 00:11:53.500
+S'il est nul, la référence englobe le réseau : il n'apporte rien.
+
+84
+00:11:55.200 --> 00:12:01.200
+Modèles mis à jour. Le MLP : lambda est négatif, et non significatif.
+
+85
+00:12:02.000 --> 00:12:11.800
+Le LSTM : négatif aussi, et p vaut 0,028. La meilleure combinaison irait à l'opposé du LSTM : il ajoute du bruit.
+
+86
+00:12:12.600 --> 00:12:17.967
+Le Transformer : 0,105, avec p égal 0,638. Rien de détectable.
+
+87
+00:12:18.767 --> 00:12:30.933
+Aucun réseau ne reçoit un poids positif significatif. La référence englobe les réseaux, pour autant que soixante mois permettent de le voir.
+
+88
+00:12:32.733 --> 00:12:36.753
+Quelle confiance accorder à un écart de RMSE ?
+
+89
+00:12:36.753 --> 00:12:44.967
+Le bootstrap par blocs répond sans loi théorique. Faisons-le à la main, sur six mois inventés.
+
+90
+00:12:45.767 --> 00:12:57.833
+En vert, les erreurs de la référence ; en violet, celles du réseau. Les RMSE valent 0,389 et 0,476. Écart : plus 0,087. La référence gagne.
+
+91
+00:12:58.633 --> 00:13:03.349
+On tire au hasard des blocs de deux mois consécutifs :
+
+92
+00:13:03.349 --> 00:13:13.567
+ici les mois cinq et six, deux et trois, puis encore cinq et six. Les blocs gardent la dépendance entre mois voisins.
+
+93
+00:13:14.367 --> 00:13:25.567
+Sur ce nouveau test, les RMSE valent 0,381 et 0,376. L'écart devient négatif : le réseau gagne. Un seul tirage a changé le signe.
+
+94
+00:13:26.367 --> 00:13:35.712
+On recommence neuf cent quatre-vingt-dix-neuf fois, on trie les écarts, et l'on garde les rangs 25 et 975 :
+
+95
+00:13:35.712 --> 00:13:40.167
+c'est l'intervalle à quatre-vingt-quinze pour cent.
+
+96
+00:13:41.967 --> 00:13:53.333
+Voici les vrais intervalles, avec soixante mois et des blocs de six. À gauche de zéro, le premier modèle gagne ; à droite, il perd.
+
+97
+00:13:54.133 --> 00:14:01.296
+La référence mise à jour contre la référence figée : de moins 0,090 à moins 0,001.
+
+98
+00:14:01.296 --> 00:14:08.633
+Zéro est dehors, mais de justesse, et p vaut 0,081 : l'amélioration est à la limite.
+
+99
+00:14:09.433 --> 00:14:14.367
+Le Transformer figé : l'intervalle est à cheval sur zéro.
+
+100
+00:14:15.167 --> 00:14:22.200
+Maintenant, les modèles mis à jour. Le MLP : de 0,084 à 0,258. Il perd nettement.
+
+101
+00:14:23.000 --> 00:14:26.633
+Le LSTM : de 0,126 à 0,314. Il perd aussi.
+
+102
+00:14:27.433 --> 00:14:35.233
+Le Transformer mis à jour : il est derrière de 0,10, mais l'intervalle touche encore zéro.
+
+103
+00:14:36.033 --> 00:14:47.464
+À droite, les p du test de Diebold et Mariano : ils racontent la même histoire. Prudence : le cours fait neuf comparaisons en tout.
+
+104
+00:14:47.464 --> 00:14:55.812
+Au seuil corrigé, 0,0056, le MLP et le LSTM mis à jour restent nettement derrière la référence.
+
+105
+00:14:55.812 --> 00:14:59.767
+Pour le Transformer, on ne peut pas trancher.
+
+106
+00:15:01.567 --> 00:15:03.146
+Première décision.
+
+107
+00:15:03.146 --> 00:15:14.731
+À partir de la séance 3.5, la référence du projet est l'AR saisonnier avec Ramadan, mis à jour chaque janvier en fenêtre croissante.
+
+108
+00:15:14.731 --> 00:15:23.100
+Et deux pistes attendent les mois de 2026 : coder le mois en douze cases, et corriger le niveau.
+
+109
+00:15:24.700 --> 00:15:31.033
+Et voici la grille d'évaluation que le projet appliquera à chaque modèle.
+
+110
+00:15:31.833 --> 00:15:37.567
+Un : les erreurs à un, trois et douze mois, à côté des références.
+
+111
+00:15:38.367 --> 00:15:42.600
+Deux : la même mise à jour pour tous les modèles.
+
+112
+00:15:43.400 --> 00:15:46.400
+Trois : une lecture par année.
+
+113
+00:15:47.200 --> 00:15:50.233
+Quatre : le biais et l'englobement.
+
+114
+00:15:51.033 --> 00:15:57.633
+Cinq : Diebold et Mariano, et le bootstrap par blocs, en comptant les tests.
+
+115
+00:15:58.433 --> 00:16:03.033
+Six : la stabilité, selon la graine et dans le temps.
+
+116
+00:16:03.833 --> 00:16:08.933
+Sept : une idée née du test est une piste, pas un résultat.
+
+117
+00:16:10.733 --> 00:16:13.733
+Faisons le bilan de la séance.
+
+118
+00:16:14.533 --> 00:16:23.200
+Un : mettre à jour la référence chaque janvier réduit son erreur d'environ cinq pour cent à un mois.
+
+119
+00:16:24.000 --> 00:16:35.100
+Deux : mais son retard de 2021 à 2023 demeure. Il vient d'un changement de niveau, et douze mois nouveaux pèsent cinq pour cent.
+
+120
+00:16:35.900 --> 00:16:41.433
+Trois : à armes égales, les réseaux mis à jour restent derrière.
+
+121
+00:16:42.233 --> 00:16:50.900
+Quatre : une validation ne juge bien que ce qu'elle contient. La correction de niveau attendra 2026.
+
+122
+00:16:51.700 --> 00:16:55.600
+Cinq : lire les années, et compter les tests.
+
+123
+00:16:58.000 --> 00:17:08.865
+À vous. a : phi un vaut 0,4, phi deux 0,2, et le niveau monte de 0,5. Quelle erreur attendre, une fois les retards remplis ?
+
+124
+00:17:08.865 --> 00:17:15.436
+b : une régression de Mincer et Zarnowitz donne a égale 0,1 et b égale 0,8.
+
+125
+00:17:15.436 --> 00:17:22.099
+Que vaut en moyenne le réalisé quand la prévision annonce un pour cent ? c :
+
+126
+00:17:22.099 --> 00:17:30.867
+avec soixante mois et des blocs de six, combien de débuts de blocs, et combien de blocs par tirage ?
+
+127
+00:17:31.667 --> 00:17:35.567
+Mettez la vidéo en pause. Voici les réponses.
+
+128
+00:17:36.367 --> 00:17:47.567
+a : 0,20. b : 0,9 ; la prévision est trop haute d'un dixième de point. c : cinquante-cinq débuts possibles, dix blocs par tirage.
+
+129
+00:17:49.967 --> 00:18:00.833
+À la séance 3.5, nous ouvrirons les erreurs de la référence mise à jour. Un réseau peut-il encore y apprendre quelque chose ?
+
+130
+00:18:01.633 --> 00:18:05.633
+Les références sont dans le chapitre de cours.

@@ -1,0 +1,681 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:14.104
+Faisons le point. À la séance 4, la rétropropagation nous a donné le gradient :
+
+2
+00:00:14.104 --> 00:00:20.133
+la dérivée de la perte par rapport à chacun des paramètres du réseau.
+
+3
+00:00:20.933 --> 00:00:31.800
+Sur notre réseau de référence, les neuf dérivées étaient négatives : augmenter chacun des paramètres ferait baisser la perte.
+
+4
+00:00:32.600 --> 00:00:42.600
+Mais un gradient ne corrige rien tout seul. De combien modifier chaque paramètre ? Et combien de fois recommencer ?
+
+5
+00:00:43.400 --> 00:00:54.933
+La réponse est l'algorithme le plus simple de l'optimisation, et le moteur de tout l'apprentissage profond : la descente de gradient.
+
+6
+00:00:57.433 --> 00:01:05.067
+À la fin de cette séance, vous saurez : un, écrire et appliquer la règle de mise à jour.
+
+7
+00:01:05.867 --> 00:01:13.233
+Deux : démontrer quand la descente converge, selon le taux d'apprentissage, noté êta.
+
+8
+00:01:14.033 --> 00:01:20.533
+Trois : distinguer le lot complet, le mini-lot et la descente stochastique.
+
+9
+00:01:21.333 --> 00:01:28.633
+Quatre : expliquer ce qu'apportent trois optimiseurs : le Momentum, RMSProp et Adam.
+
+10
+00:01:30.233 --> 00:01:33.267
+La séance se déroule en cinq temps.
+
+11
+00:01:34.067 --> 00:01:39.700
+D'abord la règle de mise à jour, sur un coût à un seul paramètre.
+
+12
+00:01:40.500 --> 00:01:49.700
+Puis le taux d'apprentissage : trop petit, on n'avance pas ; trop grand, on diverge. Nous le démontrerons.
+
+13
+00:01:50.500 --> 00:01:57.000
+Ensuite la descente sur notre réseau de référence, à la main, puis en code.
+
+14
+00:01:57.800 --> 00:02:03.600
+Puis les lots : faut-il toutes les observations pour faire un pas ?
+
+15
+00:02:04.400 --> 00:02:10.733
+Enfin trois optimiseurs, qui corrigent les défauts de la descente simple.
+
+16
+00:02:12.533 --> 00:02:20.333
+Reprenons le coût étudié à la séance 3 : w moins 2, au carré. Nous partons de w égale 3,5.
+
+17
+00:02:21.133 --> 00:02:30.124
+La règle du signe disait : aller à l'opposé de la dérivée. La descente de gradient précise de combien :
+
+18
+00:02:30.124 --> 00:02:36.233
+on retire à w la dérivée, multipliée par un petit nombre positif, êta.
+
+19
+00:02:37.033 --> 00:02:45.467
+Ce nombre s'appelle le taux d'apprentissage. Il règle la longueur du pas. Prenons êta égale 0,25.
+
+20
+00:02:50.367 --> 00:02:55.133
+Au départ : w vaut 3,5 ; la dérivée, 3 ; le coût, 2,25.
+
+21
+00:02:55.933 --> 00:03:03.233
+Premier pas : 3,5, moins 0,25 fois 3. Le nouveau w vaut 2,75. Le coût tombe à 0,563.
+
+22
+00:03:04.033 --> 00:03:11.833
+Deuxième pas. La dérivée n'est plus que de 1,5 : le pas est donc plus court. w vaut 2,375.
+
+23
+00:03:12.633 --> 00:03:18.800
+Troisième pas : la dérivée vaut 0,75. w vaut 2,1875, et le coût, 0,035.
+
+24
+00:03:19.600 --> 00:03:27.466
+Observez deux choses. Le coût baisse à chaque pas. Et les pas raccourcissent d'eux-mêmes :
+
+25
+00:03:27.466 --> 00:03:33.933
+près du minimum, la dérivée s'annule, et la descente ralentit toute seule.
+
+26
+00:03:34.733 --> 00:03:45.500
+Avec plusieurs paramètres, la règle est la même, appliquée à tous en même temps : thêta, moins êta fois le gradient du coût.
+
+27
+00:03:47.300 --> 00:03:56.400
+Tout dépend donc du choix de êta. Pour le voir, cherchons ce que devient l'écart au minimum après un pas.
+
+28
+00:03:57.200 --> 00:04:09.200
+On remplace la dérivée par sa valeur, 2 fois w moins 2, et on factorise. À chaque pas, l'écart au minimum est multiplié par 1 moins 2 êta.
+
+29
+00:04:18.600 --> 00:04:29.200
+Êta égale 0,05. Le facteur vaut 0,9 : chaque pas ne réduit l'écart que de dix pour cent. La descente est sûre, mais lente.
+
+30
+00:04:30.000 --> 00:04:38.867
+Êta égale 0,25, notre choix précédent. Le facteur vaut 0,5 : l'écart est divisé par deux à chaque pas.
+
+31
+00:04:39.667 --> 00:04:44.737
+Êta égale 0,9. Le facteur vaut moins 0,8 : il est négatif.
+
+32
+00:04:44.737 --> 00:04:52.867
+À chaque pas, on saute de l'autre côté du minimum. La descente oscille, mais converge encore.
+
+33
+00:04:53.667 --> 00:05:00.223
+Êta égale 1,1. Le facteur vaut moins 1,2 : en valeur absolue, il dépasse 1.
+
+34
+00:05:00.223 --> 00:05:06.867
+À chaque saut, on retombe plus loin. Le coût augmente : la descente diverge.
+
+35
+00:05:07.667 --> 00:05:16.233
+Pour ce coût, la descente converge si êta est compris entre 0 et 1. Ce seuil n'est pas universel :
+
+36
+00:05:16.233 --> 00:05:24.100
+il dépend de la courbure du coût. Plus la vallée est étroite, plus le pas doit être petit.
+
+37
+00:05:24.900 --> 00:05:29.450
+Trop petit, on n'avance pas. Trop grand, on diverge.
+
+38
+00:05:29.450 --> 00:05:37.500
+Choisir êta est le premier réglage de tout apprentissage ; nous y reviendrons à la séance 6.
+
+39
+00:05:39.300 --> 00:05:50.500
+Ce que nous venons d'observer se démontre, pour n'importe quel coût en forme de parabole. C'est le résultat central de la séance.
+
+40
+00:05:51.300 --> 00:06:03.300
+Le nombre a mesure la courbure de la parabole ; w étoile est son minimum. Dessinons deux cas : une courbure faible, et une courbure forte.
+
+41
+00:06:04.100 --> 00:06:09.567
+Démontrons. La dérivée du coût vaut a, fois l'écart au minimum.
+
+42
+00:06:10.367 --> 00:06:15.617
+Appliquons la règle de mise à jour, et retranchons w étoile.
+
+43
+00:06:15.617 --> 00:06:22.967
+L'écart au minimum est multiplié, à chaque pas, par le même facteur : 1 moins êta a.
+
+44
+00:06:23.767 --> 00:06:30.967
+Après t pas, l'écart de départ est donc multiplié par ce facteur, à la puissance t.
+
+45
+00:06:31.767 --> 00:06:41.039
+Cette puissance tend vers zéro si, et seulement si, le facteur est strictement compris entre moins 1 et 1.
+
+46
+00:06:41.039 --> 00:06:45.500
+C'est-à-dire : êta positif, et inférieur à 2 sur a.
+
+47
+00:06:46.300 --> 00:06:55.039
+Pour notre parabole, a vaut 2 : le seuil est bien 1. Pour une courbure de 25, le seuil tombe à 0,08.
+
+48
+00:06:55.039 --> 00:06:59.933
+Plus la courbure est forte, plus le pas doit être petit.
+
+49
+00:07:00.733 --> 00:07:08.367
+Retenez ce seuil de 0,08 : nous le retrouverons tout à l'heure, dans une vallée étroite.
+
+50
+00:07:10.167 --> 00:07:22.233
+Appliquons la règle à notre réseau de référence. Ses neuf dérivées sont connues depuis la séance 4. Prenons un petit taux : êta égale 0,02.
+
+51
+00:07:23.033 --> 00:07:31.700
+Le poids 0,6 de la sortie, dont la dérivée valait moins 0,675 : 0,6, plus 0,0135. Il passe à 0,6135.
+
+52
+00:07:32.500 --> 00:07:39.167
+Le poids 0,4 de la première couche, de dérivée moins 0,45 : il passe à 0,409.
+
+53
+00:07:39.967 --> 00:07:45.233
+Le biais de sortie, de dérivée moins 0,45 : il passe à 0,109.
+
+54
+00:07:46.033 --> 00:07:57.767
+Les six autres paramètres se corrigent de la même façon. Toutes les dérivées étaient négatives : tous les paramètres augmentent un peu.
+
+55
+00:07:58.567 --> 00:08:06.433
+Le réseau a-t-il progressé ? Refaisons une propagation avant, avec les nouveaux paramètres.
+
+56
+00:08:07.233 --> 00:08:13.178
+La prévision passe de 1,55 à 1,6238 : elle se rapproche de la cible.
+
+57
+00:08:13.178 --> 00:08:20.433
+Et la perte baisse, de 0,101 à 0,0708. Un pas : trente pour cent d'erreur en moins.
+
+58
+00:08:21.233 --> 00:08:31.233
+Et si l'on recommence ? Laissons l'ordinateur répéter ce cycle trente fois, et traçons la perte à chaque itération.
+
+59
+00:08:32.033 --> 00:08:37.362
+La perte s'effondre. Après dix itérations, elle vaut 0,0018 ;
+
+60
+00:08:37.362 --> 00:08:44.700
+après vingt, deux cent-millièmes. Le réseau a appris à prévoir 2 pour l'entrée 1, 2.
+
+61
+00:08:45.500 --> 00:08:52.144
+Restons prudents : il n'y a ici qu'une observation. Le réseau la reproduit ;
+
+62
+00:08:52.144 --> 00:09:00.100
+cela ne dit rien de sa capacité à prévoir d'autres cas. Ce sera l'objet des séances 6 et 7.
+
+63
+00:09:01.967 --> 00:09:14.033
+Cette descente tient en quelques lignes de code. Une boucle : à chaque tour, on calcule les gradients, puis on corrige tous les paramètres.
+
+64
+00:09:14.833 --> 00:09:23.753
+En Python : la fonction retro, écrite à la séance 4, renvoie la prédiction, la perte et les gradients.
+
+65
+00:09:23.753 --> 00:09:28.300
+Puis chaque paramètre recule de êta fois sa dérivée.
+
+66
+00:09:29.100 --> 00:09:37.600
+En R : la même boucle. La fonction Map applique la correction à chacun des paramètres de la liste.
+
+67
+00:09:38.400 --> 00:09:45.333
+Exécutons, avec êta égale 0,02. Les deux programmes affichent les mêmes nombres.
+
+68
+00:09:46.133 --> 00:09:56.467
+La prédiction part de 1,55. Après un pas : 1,6238. Après dix : 1,9405. Après trente : 1,9993. Elle rejoint la cible, 2.
+
+69
+00:09:57.267 --> 00:10:07.433
+Et la perte s'effondre : de 0,10125 à moins d'un cent-millième. Rappelons-le : il n'y a ici qu'une seule observation.
+
+70
+00:10:09.233 --> 00:10:15.173
+Jusqu'ici, nos coûts avaient la forme d'une cuvette : un seul creux.
+
+71
+00:10:15.173 --> 00:10:23.033
+Le coût d'un réseau n'a pas cette forme simple. Illustrons-le sur une courbe à deux creux.
+
+72
+00:10:23.833 --> 00:10:33.167
+À gauche, le creux le plus profond : le minimum global. À droite, un creux moins profond : un minimum local.
+
+73
+00:10:33.967 --> 00:10:39.736
+Lançons une descente depuis w égale moins 0,3, avec êta égale 0,1.
+
+74
+00:10:39.736 --> 00:10:47.167
+La pente y est positive : la bille part à gauche, et s'arrête au fond du grand creux.
+
+75
+00:10:47.967 --> 00:10:55.041
+Recommençons depuis w égale 0,4, à peine plus à droite. La pente y est négative :
+
+76
+00:10:55.041 --> 00:11:05.433
+la bille part de l'autre côté, et s'arrête dans le petit creux. Elle n'en sortira plus : au fond, la dérivée est nulle.
+
+77
+00:11:06.233 --> 00:11:15.899
+La descente de gradient ne voit que la pente sous ses pieds. Elle trouve un minimum, pas forcément le meilleur.
+
+78
+00:11:15.899 --> 00:11:24.433
+Le point de départ compte : c'est pourquoi l'initialisation des poids sera l'objet de la séance 6.
+
+79
+00:11:26.300 --> 00:11:34.633
+Assemblons tout ce que nous savons. L'apprentissage d'un réseau est une boucle de quatre étapes.
+
+80
+00:11:35.433 --> 00:11:40.200
+La propagation avant calcule les prévisions : séance 2.
+
+81
+00:11:41.000 --> 00:11:44.033
+Le coût mesure l'erreur : séance 3.
+
+82
+00:11:44.833 --> 00:11:49.267
+La rétropropagation calcule le gradient : séance 4.
+
+83
+00:11:50.067 --> 00:11:55.100
+La mise à jour corrige les paramètres. Et l'on recommence.
+
+84
+00:11:55.900 --> 00:12:05.400
+En pseudo-code : cinq lignes. Chaque tour de boucle s'appelle une itération.
+
+85
+00:12:06.200 --> 00:12:14.060
+Dans cette version, chaque pas utilise toutes les observations pour calculer le gradient :
+
+86
+00:12:14.060 --> 00:12:21.833
+c'est la descente par lot complet. Sûre, mais coûteuse quand les données sont nombreuses.
+
+87
+00:12:22.633 --> 00:12:34.800
+Car le coût d'un pas est proportionnel au nombre d'observations, fois le nombre de poids. D'où des variantes plus économes, et plus rapides.
+
+88
+00:12:36.600 --> 00:12:45.240
+Premier défaut de la descente simple : son prix. Pour bien voir, prenons le modèle le plus simple :
+
+89
+00:12:45.240 --> 00:12:52.833
+une droite passant par l'origine, y chapeau égale w x, et quatre observations fictives.
+
+90
+00:12:53.633 --> 00:13:03.600
+Avec la perte quadratique, chaque observation a son propre gradient : l'erreur, fois x. Calculons-les en w égale 1.
+
+91
+00:13:04.400 --> 00:13:08.900
+On trouve moins 1 ; moins 6 ; moins 6 ; et moins 20.
+
+92
+00:13:09.700 --> 00:13:20.733
+La descente par lot complet utilise leur moyenne : moins 8,25. C'est le vrai gradient du coût ; mais il a fallu quatre calculs.
+
+93
+00:13:21.533 --> 00:13:31.837
+L'idée de la descente stochastique, ou SGD : tirer une seule observation au hasard, et faire le pas avec son gradient.
+
+94
+00:13:31.837 --> 00:13:39.433
+Une estimation grossière, mais quatre fois moins chère, et qui pointe dans le bon sens.
+
+95
+00:13:40.233 --> 00:13:50.033
+Entre les deux, le mini-lot : la moyenne sur quelques observations. Avec la première et la troisième : moins 3,5.
+
+96
+00:13:50.833 --> 00:14:01.067
+Simulons quarante pas, avec êta égale 0,02, depuis w égale 1. La meilleure valeur, celle des moindres carrés, est 2,1.
+
+97
+00:14:01.867 --> 00:14:07.067
+En vert, le lot complet : une courbe lisse, qui rejoint 2,1.
+
+98
+00:14:07.867 --> 00:14:19.333
+En orange, la descente stochastique : une trajectoire heurtée, qui s'agite autour de 2,1. Mais chaque pas a coûté quatre fois moins.
+
+99
+00:14:20.133 --> 00:14:31.233
+C'est un compromis : moins de calcul par pas, au prix d'un peu de bruit. En pratique, on utilise presque toujours des mini-lots.
+
+100
+00:14:33.033 --> 00:14:41.033
+Précisons le vocabulaire. Voici un jeu de 200 observations : chaque point en représente une.
+
+101
+00:14:41.833 --> 00:14:48.916
+Comme nous venons de le voir, on ne calcule pas le gradient sur toutes à la fois.
+
+102
+00:14:48.916 --> 00:14:54.600
+On les mélange, puis on les découpe en lots. Ici, des lots de 20.
+
+103
+00:14:55.400 --> 00:15:06.500
+Premier lot : vingt observations tirées au hasard. Propagation avant, perte, rétropropagation, mise à jour. C'est une itération.
+
+104
+00:15:07.300 --> 00:15:16.400
+Deuxième lot : vingt autres observations, une deuxième mise à jour. Puis le troisième. Et ainsi de suite.
+
+105
+00:15:17.200 --> 00:15:24.400
+Après dix itérations, toutes les observations ont servi une fois. C'est une époque.
+
+106
+00:15:25.200 --> 00:15:34.567
+Le nombre d'itérations par époque est donc N sur B, arrondi à l'entier supérieur. Ici : 200 sur 20, soit 10.
+
+107
+00:15:35.367 --> 00:15:45.000
+Puis on recommence : nouveau mélange, nouvelle époque. Le nombre total de mises à jour est le produit des deux.
+
+108
+00:15:45.800 --> 00:15:53.744
+Avec cent époques : mille mises à jour. Autre exemple : mille observations, par lots de 32.
+
+109
+00:15:53.744 --> 00:16:01.600
+Mille sur 32 donne 31,25 : il faut 32 lots, dont un dernier, incomplet, de 8 observations.
+
+110
+00:16:03.399 --> 00:16:13.032
+Passons au second défaut. Voici un coût à deux paramètres, vingt-cinq fois plus courbé selon w 2 que selon w 1.
+
+111
+00:16:13.832 --> 00:16:18.643
+Ses lignes de niveau sont des ellipses très allongées :
+
+112
+00:16:18.643 --> 00:16:26.865
+une vallée étroite, aux parois raides, au fond presque plat. Nous partons du point moins 4, 1.
+
+113
+00:16:27.665 --> 00:16:39.565
+Comme tout à l'heure, chaque pas multiplie chaque coordonnée par un facteur. Avec êta égale 0,07 : 0,93 pour w 1, et moins 0,75 pour w 2.
+
+114
+00:16:40.365 --> 00:16:50.365
+Résultat : selon w 2, on rebondit d'une paroi à l'autre. Selon w 1, on n'avance que de sept pour cent à chaque pas.
+
+115
+00:16:51.165 --> 00:16:58.145
+Après trente pas, on n'est toujours pas au fond. Et impossible d'augmenter êta :
+
+116
+00:16:58.145 --> 00:17:09.399
+au-delà de 0,08, les rebonds s'amplifient et la descente diverge. Le paramètre le plus raide impose son rythme à tous les autres.
+
+117
+00:17:11.199 --> 00:17:22.665
+Première réponse : le Momentum. L'image est celle d'une bille lourde. Elle ne suit pas la pente de l'instant : elle garde de l'élan.
+
+118
+00:17:23.465 --> 00:17:28.013
+On ajoute une variable, la vitesse v. À chaque pas :
+
+119
+00:17:28.013 --> 00:17:37.632
+on garde une fraction bêta de l'ancienne vitesse, et on y ajoute le gradient. Puis on avance selon la vitesse.
+
+120
+00:17:38.432 --> 00:17:48.399
+Pourquoi cela aide-t-il ? Prenons bêta égale 0,9, et regardons deux cas. Premier cas : le gradient vaut toujours 1.
+
+121
+00:17:49.199 --> 00:17:55.049
+La vitesse vaut 1 ; puis 0,9 plus 1 : 1,9 ; puis 2,71 ; puis 3,439.
+
+122
+00:17:55.049 --> 00:18:03.432
+Elle s'accumule, et tend vers 10 : dans une direction constante, le pas est dix fois plus grand.
+
+123
+00:18:04.232 --> 00:18:12.357
+Second cas : le gradient change de signe à chaque pas. La vitesse vaut 1 ; puis 0,9 moins 1 :
+
+124
+00:18:12.357 --> 00:18:20.832
+moins 0,1 ; puis 0,91 ; puis moins 0,181. Les contributions s'annulent : la vitesse reste petite.
+
+125
+00:18:21.632 --> 00:18:26.172
+C'est exactement ce qu'il nous faut dans la vallée :
+
+126
+00:18:26.172 --> 00:18:35.165
+amortir les rebonds selon w 2, où le gradient alterne ; accélérer selon w 1, où il garde le même signe.
+
+127
+00:18:35.965 --> 00:18:46.832
+Simulons, avec bêta égale 0,7 et êta égale 0,03. La trajectoire s'incurve vers le fond de la vallée, et file vers le minimum.
+
+128
+00:18:47.632 --> 00:18:54.499
+Après trente pas, le coût vaut 0,0009 : cent fois moins que la descente simple.
+
+129
+00:18:56.299 --> 00:19:03.209
+Seconde réponse, d'une autre nature : donner à chaque paramètre son propre pas.
+
+130
+00:19:03.209 --> 00:19:09.332
+Grand, là où les gradients sont petits ; petit, là où ils sont grands.
+
+131
+00:19:10.132 --> 00:19:15.991
+C'est l'idée de RMSProp. Pour chaque paramètre, on tient à jour s :
+
+132
+00:19:15.991 --> 00:19:24.299
+une moyenne glissante du carré de ses gradients. Puis on divise le gradient par la racine de s.
+
+133
+00:19:25.099 --> 00:19:33.138
+Un gradient vingt-cinq fois plus grand est divisé par un nombre vingt-cinq fois plus grand :
+
+134
+00:19:33.138 --> 00:19:38.032
+les deux coordonnées avancent à des rythmes comparables.
+
+135
+00:19:38.832 --> 00:19:47.050
+Adam réunit les deux idées : une moyenne glissante des gradients, comme le Momentum, notée m ;
+
+136
+00:19:47.050 --> 00:19:52.732
+et une moyenne glissante de leurs carrés, comme RMSProp, notée v.
+
+137
+00:19:53.532 --> 00:19:59.648
+Ces deux moyennes partent de zéro : au début, elles sont trop petites.
+
+138
+00:19:59.648 --> 00:20:06.899
+Adam les corrige en les divisant par 1 moins bêta puissance t. Puis il fait le pas.
+
+139
+00:20:07.699 --> 00:20:18.199
+Faisons le premier pas à la main, avec bêta 1 égale 0,9 et bêta 2 égale 0,999. Au départ, le gradient vaut moins 4 et 25.
+
+140
+00:20:18.999 --> 00:20:26.249
+m vaut un dixième du gradient ; après correction, on retrouve le gradient lui-même.
+
+141
+00:20:26.249 --> 00:20:31.665
+v vaut un millième de son carré ; après correction, 16 et 625.
+
+142
+00:20:32.465 --> 00:20:42.172
+Et le rapport vaut moins 1 et 1. Le premier pas d'Adam a donc la même longueur, êta, pour les deux paramètres :
+
+143
+00:20:42.172 --> 00:20:47.332
+la taille du gradient a disparu, il ne reste que son signe.
+
+144
+00:20:48.132 --> 00:20:54.299
+Avec êta égale 0,2 : on passe à moins 3,8 ; 0,8. Laissons-le continuer.
+
+145
+00:20:56.099 --> 00:21:03.999
+Comparons les quatre méthodes sur la même vallée, depuis le même point, pendant trente pas.
+
+146
+00:21:04.799 --> 00:21:09.399
+La descente simple : elle zigzague, et finit à 0,103.
+
+147
+00:21:10.199 --> 00:21:14.199
+Le Momentum : 0,0009.
+
+148
+00:21:14.999 --> 00:21:19.599
+RMSProp : une trajectoire presque directe, et 0,0003.
+
+149
+00:21:20.399 --> 00:21:27.656
+Adam : il part droit vers le minimum, mais son élan le fait dépasser, puis revenir.
+
+150
+00:21:27.656 --> 00:21:33.165
+Après trente pas : 0,106, à peine mieux que la descente simple.
+
+151
+00:21:33.965 --> 00:21:42.964
+Gardons-nous d'en tirer un classement. C'est un seul exemple, avec des réglages que nous avons choisis.
+
+152
+00:21:42.964 --> 00:21:52.399
+D'autres réglages, ou un autre coût, donneraient un autre ordre. Aucun optimiseur n'est le meilleur partout.
+
+153
+00:21:53.199 --> 00:22:03.518
+Ce que l'on peut dire : Adam est très utilisé, parce que ses réglages par défaut conviennent souvent sans ajustement :
+
+154
+00:22:03.518 --> 00:22:08.065
+êta égale un millième ; bêta 1, 0,9 ; bêta 2, 0,999.
+
+155
+00:22:08.865 --> 00:22:15.799
+Et dans tous les cas, le taux d'apprentissage reste le réglage le plus sensible.
+
+156
+00:22:17.599 --> 00:22:20.565
+Résumons la séance en cinq points.
+
+157
+00:22:21.365 --> 00:22:28.032
+Un : la règle de mise à jour. Chaque paramètre recule de êta fois sa dérivée.
+
+158
+00:22:28.832 --> 00:22:39.599
+Deux : sur un coût quadratique de courbure a, la descente converge si êta est inférieur à 2 sur a. Trop grand, elle diverge.
+
+159
+00:22:40.399 --> 00:22:49.432
+Trois : on peut estimer le gradient sur un mini-lot. Moins de calcul par pas, au prix d'un peu de bruit.
+
+160
+00:22:50.232 --> 00:23:00.032
+Quatre : le Momentum ajoute une vitesse, qui amortit les oscillations et accélère dans les directions constantes.
+
+161
+00:23:00.832 --> 00:23:10.899
+Cinq : RMSProp et Adam adaptent le pas à chaque paramètre. Dans tous les cas, êta reste le réglage le plus sensible.
+
+162
+00:23:12.499 --> 00:23:15.499
+Trois erreurs reviennent souvent.
+
+163
+00:23:16.299 --> 00:23:24.965
+Première erreur : ajouter le gradient au lieu de le retrancher. On monte alors au lieu de descendre.
+
+164
+00:23:25.765 --> 00:23:35.765
+Deuxième erreur : croire qu'un grand taux d'apprentissage accélère toujours. Au-delà du seuil, la descente diverge.
+
+165
+00:23:36.565 --> 00:23:46.465
+Troisième erreur : classer les optimiseurs d'après un seul exemple. Leur ordre dépend du problème et des réglages.
+
+166
+00:23:48.065 --> 00:23:57.799
+À vous, maintenant. Un coût à un seul paramètre : w moins 1, au carré. On part de w égale 4, avec êta égale 0,1.
+
+167
+00:23:58.599 --> 00:24:07.799
+Calculez les trois premiers pas. Puis le facteur par lequel l'écart au minimum est multiplié à chaque pas.
+
+168
+00:24:08.599 --> 00:24:18.832
+Enfin, donnez les valeurs de êta pour lesquelles la descente converge. Le corrigé se trouve dans la fiche d'exercices.
+
+169
+00:24:21.932 --> 00:24:29.272
+Tous ces algorithmes partent d'un point de départ : les valeurs initiales des poids.
+
+170
+00:24:29.272 --> 00:24:36.699
+Comment les choisir, et comment conduire un entraînement complet ? C'est la séance 6.

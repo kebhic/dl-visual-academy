@@ -1,0 +1,805 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:13.533
+Voici deux cents points. Ils dessinent une vague, brouillée par du bruit.
+
+2
+00:00:14.333 --> 00:00:26.400
+Et voici une machine. Elle ne connaît ni la formule de cette vague, ni même sa forme. Au départ, sa réponse ignore complètement les points.
+
+3
+00:00:27.200 --> 00:00:37.533
+On lui montre les points. Une fois, cinq fois, vingt fois, cent fois. À chaque passage, elle corrige un peu sa réponse.
+
+4
+00:00:38.333 --> 00:00:44.795
+Personne ne lui a dit quoi dessiner. Elle l'a appris, à partir d'exemples.
+
+5
+00:00:44.795 --> 00:00:52.567
+Cette machine est un perceptron multicouche : en anglais, Multi-Layer Perceptron, ou MLP.
+
+6
+00:00:53.367 --> 00:01:01.840
+Celle-ci n'a que 49 nombres réglables, et elle a fait mille corrections. Les points sont simulés.
+
+7
+00:01:01.840 --> 00:01:10.400
+Mais le principe est celui des plus grands réseaux. Comment fait-elle ? C'est l'objet de ce cours.
+
+8
+00:01:12.200 --> 00:01:18.533
+Pourquoi un économiste, un statisticien, s'intéresserait-il à cet outil ?
+
+9
+00:01:19.333 --> 00:01:30.533
+Parce que la régression linéaire impose la forme de la relation, alors que le perceptron multicouche la cherche dans les données.
+
+10
+00:01:31.333 --> 00:01:41.067
+À la séance 8, sur des données simulées où la relation est courbe, l'erreur de prévision passera de 5,47 à 4,17.
+
+11
+00:01:41.867 --> 00:01:53.382
+Mais nous verrons aussi qu'il ne remplace ni la théorie économique, ni l'inférence statistique. Et ce cours s'arrête au perceptron :
+
+12
+00:01:53.382 --> 00:02:02.367
+les architectures plus récentes en reprennent les briques ; elles font l'objet de la suite du parcours.
+
+13
+00:02:04.167 --> 00:02:11.367
+Voici la question de cette première séance : pourquoi dépasser le modèle linéaire ?
+
+14
+00:02:12.167 --> 00:02:20.767
+Dans une régression linéaire, c'est vous qui imposez la forme de la relation : une droite, un plan.
+
+15
+00:02:21.567 --> 00:02:27.598
+Un perceptron multicouche, lui, cherche cette forme dans les données.
+
+16
+00:02:27.598 --> 00:02:34.067
+Pour comprendre comment, il faut partir de sa brique de base : le neurone.
+
+17
+00:02:36.567 --> 00:02:45.767
+À la fin de cette séance, vous saurez : un, lire une régression linéaire comme un neurone sans activation.
+
+18
+00:02:46.567 --> 00:02:51.067
+Deux : définir le neurone, et le calculer à la main.
+
+19
+00:02:51.867 --> 00:02:58.633
+Trois : expliquer le rôle d'un poids, du biais et de la fonction d'activation.
+
+20
+00:02:59.433 --> 00:03:07.233
+Quatre : démontrer que, sans activation non linéaire, empiler des neurones ne sert à rien.
+
+21
+00:03:08.833 --> 00:03:11.867
+La séance se déroule en cinq temps.
+
+22
+00:03:12.667 --> 00:03:20.733
+D'abord le modèle que vous connaissez, la régression linéaire, et ce qu'il ne sait pas faire.
+
+23
+00:03:21.533 --> 00:03:27.700
+Puis le neurone : son origine, sa définition, et des calculs à la main.
+
+24
+00:03:28.500 --> 00:03:35.433
+Ensuite le rôle de chaque pièce : les poids, le biais, la fonction d'activation.
+
+25
+00:03:36.233 --> 00:03:41.967
+Puis le passage du neurone à la couche, et de la couche au réseau.
+
+26
+00:03:42.767 --> 00:03:49.200
+Enfin un aperçu de l'apprentissage, sur le modèle le plus simple qui soit.
+
+27
+00:03:50.000 --> 00:04:00.600
+Un conseil, valable pour tout le cours : gardez une feuille et un crayon. Tous les calculs peuvent être refaits à la main.
+
+28
+00:04:02.400 --> 00:04:14.400
+Voici l'écran de travail du cours. Quatre espaces, qui se répondent : la théorie, les mathématiques, le graphique, et le calcul numérique.
+
+29
+00:04:15.200 --> 00:04:26.833
+Partons du modèle que vous connaissez : la régression linéaire. La prévision est une somme pondérée des variables, plus une constante.
+
+30
+00:04:27.633 --> 00:04:35.760
+Dessinons cette équation. Deux variables entrent. Chacune est multipliée par son coefficient.
+
+31
+00:04:35.760 --> 00:04:40.567
+On additionne, avec la constante, et la prévision sort.
+
+32
+00:04:41.367 --> 00:04:50.733
+Un exemple. Les coefficients valent moins 2 ; 0,5 ; et 2. Pour une observation où x 1 vaut 2 et x 2 vaut 1 :
+
+33
+00:04:51.533 --> 00:04:55.433
+moins 2, plus 1, plus 2. La prévision vaut 1.
+
+34
+00:04:56.233 --> 00:05:06.033
+Gardez ce schéma en tête. Vous le reverrez pendant tout le cours : c'est déjà un neurone, le plus simple de tous.
+
+35
+00:05:07.633 --> 00:05:18.400
+Ce modèle a une limite. La forme de la relation est imposée : une droite. Voyons ce qui arrive quand la relation est courbe.
+
+36
+00:05:19.200 --> 00:05:27.100
+Cinq observations fictives. Quand x s'éloigne de zéro, d'un côté ou de l'autre, y augmente.
+
+37
+00:05:27.900 --> 00:05:32.356
+Cherchons la droite des moindres carrés. Sa pente :
+
+38
+00:05:32.356 --> 00:05:41.267
+la somme des produits des écarts, divisée par la somme des carrés des écarts de x. Ici : zéro sur dix.
+
+39
+00:05:42.067 --> 00:05:47.367
+La pente est nulle. Et la constante est la moyenne des y : 2.
+
+40
+00:05:48.167 --> 00:05:57.033
+La meilleure droite possible est donc horizontale. Elle prévoit 2 partout : elle n'a rien appris de x.
+
+41
+00:05:57.833 --> 00:06:06.867
+Mesurons son échec. Les erreurs valent 2, moins 1, moins 2, moins 1 et 2. La somme de leurs carrés : 14.
+
+42
+00:06:07.667 --> 00:06:16.333
+Essayons autre chose : une ligne pliée en deux, en forme de V. Elle passe par trois des cinq points.
+
+43
+00:06:17.133 --> 00:06:24.600
+Ses erreurs : zéro, moins 1, zéro, moins 1, zéro. La somme des carrés tombe de 14 à 2.
+
+44
+00:06:25.400 --> 00:06:30.467
+Cette ligne brisée, deux neurones suffisent à la produire.
+
+45
+00:06:30.467 --> 00:06:40.600
+Mais il leur faut un ingrédient que la régression n'a pas : une fonction d'activation. Construisons donc le neurone.
+
+46
+00:06:42.400 --> 00:06:48.533
+D'où vient cette idée ? Trois dates suffisent pour situer le neurone artificiel.
+
+47
+00:06:49.033 --> 00:06:55.800
+1943 : McCulloch et Pitts décrivent un neurone logique. Il répond 0 ou 1 selon un seuil.
+
+48
+00:06:56.300 --> 00:07:03.133
+1958 : Rosenblatt propose le perceptron. Ses poids ne sont plus fixés : ils s'apprennent.
+
+49
+00:07:03.633 --> 00:07:11.467
+1986 : Rumelhart, Hinton et Williams popularisent la rétropropagation, qui entraîne plusieurs couches.
+
+50
+00:07:11.967 --> 00:07:18.633
+Le neurone historique compare une somme pondérée à un seuil : sa sortie saute de 0 à 1.
+
+51
+00:07:19.133 --> 00:07:26.800
+Ce saut brutal a un défaut : sa pente est nulle partout. Aucun gradient pour guider l'apprentissage.
+
+52
+00:07:27.300 --> 00:07:35.433
+Les réseaux modernes gardent la somme pondérée, mais remplacent le seuil par une activation f plus souple.
+
+53
+00:07:35.933 --> 00:07:44.533
+Attention : l'analogie biologique est une source d'inspiration. Le neurone artificiel est un objet mathématique.
+
+54
+00:07:46.033 --> 00:07:50.333
+Retrouvons notre espace de travail, et ses quatre zones.
+
+55
+00:07:50.833 --> 00:07:56.433
+La théorie et le schéma à gauche ; les équations et les calculs à droite.
+
+56
+00:07:56.933 --> 00:08:05.000
+La définition d'abord. Un neurone artificiel est une fonction : à un vecteur x, elle associe un nombre a.
+
+57
+00:08:05.500 --> 00:08:13.467
+Ses paramètres sont un vecteur de poids w et un biais b. Toute la suite de la séance déplie cette ligne.
+
+58
+00:08:13.967 --> 00:08:18.267
+Construisons-le. Trois variables d'entrée : x1, x2, x3.
+
+59
+00:08:18.767 --> 00:08:23.300
+Le neurone lui-même, puis une connexion pour chaque entrée.
+
+60
+00:08:23.800 --> 00:08:30.633
+Sur chaque connexion, un poids (weight) : w1, w2, w3. Ce sont les coefficients du modèle.
+
+61
+00:08:31.133 --> 00:08:38.567
+Enfin le biais (bias) b : une constante, l'équivalent de l'ordonnée à l'origine d'une régression.
+
+62
+00:08:39.067 --> 00:08:47.567
+Première étape du calcul : chaque entrée est multipliée par son poids.
+
+63
+00:08:48.067 --> 00:08:55.067
+On additionne les trois produits, puis le biais. Le résultat s'appelle la pré-activation z.
+
+64
+00:08:55.567 --> 00:09:01.867
+Les trois produits ont la même forme : on les regroupe sous un signe somme.
+
+65
+00:09:02.367 --> 00:09:06.900
+Allons plus loin. Rangeons les poids dans un vecteur ligne.
+
+66
+00:09:07.400 --> 00:09:11.000
+Et les entrées dans un vecteur colonne.
+
+67
+00:09:11.500 --> 00:09:21.033
+Ligne fois colonne : premier avec premier, deuxième avec deuxième, troisième avec troisième. Le résultat est un seul nombre.
+
+68
+00:09:21.533 --> 00:09:29.733
+Ce produit redonne exactement la somme pondérée. D'où la forme vectorielle : z égale w transposé x, plus b.
+
+69
+00:09:31.233 --> 00:09:37.333
+Seconde étape : z traverse une fonction d'activation f. Sa sortie est notée a.
+
+70
+00:09:37.833 --> 00:09:44.967
+Remplaçons z par son expression : nous retrouvons, terme pour terme, la définition de départ.
+
+71
+00:09:45.467 --> 00:09:53.667
+Sans la fonction f, le neurone serait une simple régression linéaire. C'est f qui apporte la non-linéarité.
+
+72
+00:09:55.163 --> 00:10:02.696
+Passons aux nombres. Il faut d'abord choisir l'activation : ce sera ReLU, le maximum entre 0 et z.
+
+73
+00:10:03.196 --> 00:10:06.196
+Les entrées valent 1, 2 et 3.
+
+74
+00:10:06.696 --> 00:10:11.363
+Les poids valent 0,5 ; moins 0,2 ; et 0,1. Le biais vaut 0,1.
+
+75
+00:10:11.863 --> 00:10:25.063
+Chaque nombre du calcul descend du schéma : poids fois entrée, trois fois, plus le biais.
+
+76
+00:10:25.563 --> 00:10:29.229
+z vaut 0,5. Le nombre s'inscrit dans le neurone.
+
+77
+00:10:29.729 --> 00:10:36.796
+z est positif : ReLU le laisse passer tel quel. La sortie a vaut 0,5 : le neurone est actif.
+
+78
+00:10:37.296 --> 00:10:44.663
+Deuxième exemple. Mêmes entrées, mais d'autres poids : moins 0,6 ; 0,1 ; moins 0,2. Biais : 0,2.
+
+79
+00:10:45.163 --> 00:10:57.363
+La mécanique ne change pas : trois produits, leur somme, puis le biais.
+
+80
+00:10:58.763 --> 00:11:04.829
+Cette fois z vaut moins 0,8. ReLU le remplace par zéro : le neurone est éteint.
+
+81
+00:11:05.329 --> 00:11:11.096
+Troisième exemple, le cas limite. Poids : 0,4 ; moins 0,5 ; 0,2. Biais nul.
+
+82
+00:11:11.596 --> 00:11:23.796
+Les produits positifs et négatifs se compensent exactement.
+
+83
+00:11:25.196 --> 00:11:31.629
+z vaut exactement zéro : nous sommes sur la cassure. Le maximum entre 0 et 0 vaut 0.
+
+84
+00:11:32.129 --> 00:11:44.829
+Rassemblons les trois exemples dans un tableau, pour les comparer.
+
+85
+00:11:45.329 --> 00:11:52.863
+Les entrées sont identiques. Seuls les paramètres diffèrent, et la réponse change du tout au tout.
+
+86
+00:11:53.363 --> 00:12:01.196
+Tout le savoir d'un neurone est donc logé dans ses poids et son biais. Apprendre, ce sera les ajuster.
+
+87
+00:12:02.696 --> 00:12:10.196
+Regardons maintenant la fonction ReLU elle-même. Construisons sa courbe, point par point.
+
+88
+00:12:10.696 --> 00:12:15.563
+Un tableau de valeurs : cinq valeurs de z, de moins 2 à 2.
+
+89
+00:12:16.063 --> 00:12:23.496
+Pour chaque z, on garde le plus grand des deux nombres, 0 ou z. Chaque résultat devient un point.
+
+90
+00:12:24.996 --> 00:12:32.763
+Relions les points. À gauche de zéro, une demi-droite horizontale. À droite, la première bissectrice.
+
+91
+00:12:33.263 --> 00:12:40.396
+Propriété : ReLU est continue et linéaire par morceaux. Sa pente vaut 0 à gauche, 1 à droite.
+
+92
+00:12:40.896 --> 00:12:47.663
+Cette dérivée, 0 ou 1, jouera un rôle central quand nous étudierons la rétropropagation.
+
+93
+00:12:49.963 --> 00:12:57.263
+Dernière lecture, géométrique. Prenons un neurone à deux entrées : poids 1 et 1, biais moins 2.
+
+94
+00:12:57.763 --> 00:13:04.063
+Où le neurone bascule-t-il ? Là où z s'annule : sur la droite x2 égale 2 moins x1.
+
+95
+00:13:04.563 --> 00:13:11.329
+D'un côté de la droite, z est positif : le neurone est actif. De l'autre, il est éteint.
+
+96
+00:13:11.829 --> 00:13:19.029
+Vérifions avec le point A, de coordonnées 3 et 2 : z vaut 3. Il est positif, la sortie vaut 3.
+
+97
+00:13:19.529 --> 00:13:26.596
+Et le point B, de coordonnées 0,5 et 1 : z vaut moins 0,5. Il est négatif, la sortie vaut 0.
+
+98
+00:13:27.096 --> 00:13:34.529
+Propriété : l'ensemble z égale 0 est un hyperplan. Un neurone coupe l'espace des entrées en deux.
+
+99
+00:13:35.029 --> 00:13:42.863
+Un seul neurone ne trace qu'une frontière droite. Pour des formes plus riches, il en faudra plusieurs.
+
+100
+00:13:44.363 --> 00:13:51.796
+Pour un économètre, ce neurone a un air de famille. Établissons la correspondance, terme à terme.
+
+101
+00:13:52.296 --> 00:13:55.296
+Les régresseurs sont les entrées.
+
+102
+00:13:55.796 --> 00:13:58.796
+Les coefficients sont les poids.
+
+103
+00:13:59.296 --> 00:14:02.263
+La constante est le biais.
+
+104
+00:14:02.763 --> 00:14:06.363
+Le prédicteur linéaire est la pré-activation z.
+
+105
+00:14:06.863 --> 00:14:15.063
+Et l'inverse de la fonction de lien, celle des modèles linéaires généralisés, joue le rôle de l'activation.
+
+106
+00:14:16.363 --> 00:14:22.796
+Deux cas connus. Avec l'activation identité, le neurone est une régression linéaire.
+
+107
+00:14:23.296 --> 00:14:28.829
+Avec l'activation sigmoïde, c'est exactement la formule du modèle logit.
+
+108
+00:14:29.329 --> 00:14:37.763
+La formule n'est donc pas nouvelle. La nouveauté, c'est d'empiler ces unités en couches : l'objet de ce cours.
+
+109
+00:14:39.263 --> 00:14:46.463
+Commençons par ranger les symboles. Dans un neurone, tous n'ont pas le même statut.
+
+110
+00:14:47.263 --> 00:14:55.263
+Les entrées x sont des variables : des données observées, qui changent à chaque observation.
+
+111
+00:14:56.063 --> 00:15:04.663
+Les poids w sont des paramètres : ils sont appris, puis restent fixes pour toutes les observations.
+
+112
+00:15:05.463 --> 00:15:11.429
+Le biais b est lui aussi un paramètre appris. C'est un simple nombre.
+
+113
+00:15:12.229 --> 00:15:20.463
+La pré-activation z n'est ni donnée ni apprise : elle se calcule à partir des trois précédents.
+
+114
+00:15:21.263 --> 00:15:28.296
+Et la sortie a se calcule à partir de z. L'économètre dirait : la valeur ajustée.
+
+115
+00:15:29.096 --> 00:15:34.729
+Comptons les paramètres. Avec n entrées : n poids, plus un biais.
+
+116
+00:15:35.529 --> 00:15:43.696
+Pour notre neurone à trois entrées : trois poids et un biais, donc quatre nombres à apprendre.
+
+117
+00:15:45.496 --> 00:15:54.596
+Retrouvons nos quatre espaces. Et un neurone plus simple, à deux entrées, pour isoler le rôle d'un poids.
+
+118
+00:15:55.396 --> 00:16:00.263
+Sa pré-activation : w1 fois x1, plus w2 fois x2, plus b.
+
+119
+00:16:01.063 --> 00:16:10.263
+Fixons les entrées : x1 vaut 2, x2 vaut 1. Et les paramètres : w1 vaut 0,5 ; w2 vaut moins 1 ; b vaut 0,5.
+
+120
+00:16:11.063 --> 00:16:18.963
+L'épaisseur du trait indique l'intensité du poids ; sa couleur, son signe. Rouge : négatif.
+
+121
+00:16:19.763 --> 00:16:30.963
+Calcul de référence : 1, moins 1, plus 0,5. z vaut 0,5.
+
+122
+00:16:31.763 --> 00:16:40.363
+Question : si un seul poids varie, de combien varie z ? Faisons la différence des deux expressions.
+
+123
+00:16:41.163 --> 00:16:46.896
+Tout se simplifie, sauf un terme : delta z égale x1 fois delta w1.
+
+124
+00:16:47.696 --> 00:16:56.729
+Propriété : la sensibilité de z à un poids est l'entrée correspondante. C'est la dérivée partielle de z.
+
+125
+00:16:58.529 --> 00:17:03.629
+Application : w1 passe de 0,5 à 0,8. La variation vaut 0,3.
+
+126
+00:17:04.429 --> 00:17:09.896
+Donc z augmente de 2 fois 0,3, soit 0,6. Il passe de 0,5 à 1,1.
+
+127
+00:17:10.696 --> 00:17:17.663
+Comparons trois valeurs de w1 dans un tableau. D'abord 0,8 : poids positif.
+
+128
+00:17:18.463 --> 00:17:26.696
+Un poids positif : quand x1 augmente, z augmente. L'entrée pousse dans le sens de l'activation.
+
+129
+00:17:27.496 --> 00:17:31.396
+Maintenant un poids nul.
+
+130
+00:17:32.196 --> 00:17:38.963
+Poids nul : le produit disparaît. Le neurone ignore complètement cette entrée.
+
+131
+00:17:39.763 --> 00:17:43.663
+Enfin un poids négatif : moins 0,5.
+
+132
+00:17:44.463 --> 00:17:52.463
+Poids négatif : quand x1 augmente, z diminue. L'entrée freine le neurone : effet inhibiteur.
+
+133
+00:17:53.263 --> 00:18:02.363
+Le signe donne le sens de l'effet ; la valeur absolue, son intensité. Comme un coefficient de régression.
+
+134
+00:18:04.163 --> 00:18:13.263
+Passons au biais. Pour le voir agir, prenons une seule entrée x, et traçons la sortie a en fonction de x.
+
+135
+00:18:14.063 --> 00:18:23.963
+Avec w égal 1 et b égal 0, c'est la fonction ReLU ordinaire. La cassure, le seuil, est en zéro.
+
+136
+00:18:24.763 --> 00:18:34.929
+Montons le biais à 1. Toute la courbe glisse vers la gauche : le seuil passe à moins 1. Le neurone s'active plus tôt.
+
+137
+00:18:35.729 --> 00:18:45.363
+Avec un biais de moins 1, elle glisse vers la droite : seuil à 1. Il faut une entrée plus forte pour l'activer.
+
+138
+00:18:46.163 --> 00:18:55.263
+Où se trouve le seuil, en général ? Là où z s'annule : w x plus b égale zéro, donc x égale moins b sur w.
+
+139
+00:18:56.063 --> 00:19:03.696
+Doublons le poids, en gardant b égal moins 1. La pente double, et le seuil recule à 0,5.
+
+140
+00:19:04.496 --> 00:19:15.263
+Enfin un poids négatif : w égal moins 1, b égal 1. La courbe se retourne. Le neurone s'active pour les petites valeurs de x.
+
+141
+00:19:16.063 --> 00:19:24.229
+À retenir : le poids règle la pente et le sens de la réponse. Le biais, lui, déplace le seuil.
+
+142
+00:19:25.029 --> 00:19:32.563
+Sans biais, le seuil resterait cloué en zéro. C'est toute l'utilité de cette constante.
+
+143
+00:19:34.363 --> 00:19:42.096
+Un mot sur la somme pondérée. Dans un cas particulier, vous la connaissez déjà très bien.
+
+144
+00:19:42.896 --> 00:19:56.863
+Trois entrées : 12, 8 et 10. Des poids positifs, de somme 1 : 0,5 ; 0,3 ; 0,2. Et un biais nul.
+
+145
+00:19:57.663 --> 00:20:06.263
+z vaut 10,4 : c'est la moyenne pondérée des entrées. Un indice de prix se calcule exactement ainsi.
+
+146
+00:20:07.063 --> 00:20:13.396
+Et avec trois poids égaux à un tiers, on retrouve la moyenne simple : 10.
+
+147
+00:20:14.196 --> 00:20:22.196
+Le neurone généralise cette idée : ses poids peuvent être négatifs, et leur somme est libre.
+
+148
+00:20:24.796 --> 00:20:33.996
+Reste l'activation. Comparons trois choix, sur les mêmes valeurs de z : moins 2, 0 et 2.
+
+149
+00:20:34.796 --> 00:20:43.896
+L'identité ne transforme rien : la sortie égale z. C'est le neurone de la régression linéaire.
+
+150
+00:20:44.696 --> 00:20:49.996
+La sigmoïde écrase z entre 0 et 1. Elle vaut un demi en zéro.
+
+151
+00:20:50.796 --> 00:20:57.729
+Détail pour z égal 2 : e puissance moins 2 vaut environ 0,135. On obtient 0,881.
+
+152
+00:20:58.529 --> 00:21:05.429
+Par symétrie, la sigmoïde de moins 2 vaut 1 moins 0,881, soit 0,119.
+
+153
+00:21:06.229 --> 00:21:15.329
+Et ReLU, que nous connaissons : zéro à gauche, z à droite.
+
+154
+00:21:16.129 --> 00:21:24.363
+Trois comportements : sans borne ; bornée entre 0 et 1 ; nulle à gauche et sans borne à droite.
+
+155
+00:21:25.163 --> 00:21:35.596
+Aucune n'est la meilleure dans l'absolu : le choix dépend de la couche et du problème. Nous y reviendrons à la séance 3.
+
+156
+00:21:37.396 --> 00:21:45.296
+Pourquoi tenir à une activation non linéaire ? La raison tient en une démonstration courte.
+
+157
+00:21:46.096 --> 00:21:55.129
+Plaçons deux neurones linéaires en série, sans activation : la sortie h du premier entre dans le second.
+
+158
+00:21:55.929 --> 00:22:00.263
+Remplaçons h par son expression, puis développons.
+
+159
+00:22:01.063 --> 00:22:11.129
+On reconnaît la forme w x plus b : un nouveau poids, w2 fois w1, et un nouveau biais. La composée est encore affine.
+
+160
+00:22:12.929 --> 00:22:17.163
+Autrement dit, ces deux neurones n'en font qu'un.
+
+161
+00:22:17.963 --> 00:22:26.296
+Vérifions avec des nombres : w1 égale 2, b1 égale 1, w2 égale 3, b2 égale moins 1, et x égale 1.
+
+162
+00:22:27.096 --> 00:22:33.763
+En série : le premier neurone donne 3 ; le second, 3 fois 3 moins 1, donne 8.
+
+163
+00:22:34.563 --> 00:22:42.296
+Avec le neurone unique : w égale 6, b égale 2. Et 6 fois 1 plus 2 donne 8. Même résultat.
+
+164
+00:22:43.096 --> 00:22:53.596
+Conséquence : sans activation non linéaire, empiler des couches ne sert à rien. C'est f qui donne sa puissance au réseau.
+
+165
+00:22:55.396 --> 00:23:06.696
+Un neurone seul ne va pas loin. Mais on peut en placer plusieurs côte à côte, qui lisent tous les mêmes entrées. C'est une couche.
+
+166
+00:23:07.496 --> 00:23:18.162
+Puis une seconde couche, qui lit les sorties de la première. Et enfin un neurone de sortie, qui donne la réponse du réseau.
+
+167
+00:23:18.962 --> 00:23:29.008
+Voilà un perceptron multicouche. Les entrées ; des couches dites cachées, parce qu'on n'observe pas leurs valeurs ;
+
+168
+00:23:29.008 --> 00:23:34.162
+et la sortie. L'information le traverse de gauche à droite.
+
+169
+00:23:34.962 --> 00:23:43.872
+Pour le mathématicien, ce n'est qu'une fonction : à des entrées x, elle associe une réponse y chapeau.
+
+170
+00:23:43.872 --> 00:23:51.296
+Mais une fonction à réglages : tous ses poids et tous ses biais, que l'on note thêta.
+
+171
+00:23:52.096 --> 00:23:58.962
+Comptons-les, pour ce petit réseau : 9, plus 12, plus 4. Vingt-cinq paramètres.
+
+172
+00:23:59.762 --> 00:24:11.562
+Toute la question est là : quelles valeurs leur donner ? Apprendre, pour un réseau, c'est trouver de bonnes valeurs pour ses paramètres.
+
+173
+00:24:13.362 --> 00:24:21.497
+Comment trouver ces valeurs ? En répétant trois gestes : prévoir, mesurer l'erreur, corriger.
+
+174
+00:24:21.497 --> 00:24:27.096
+Voyons-le sur le modèle le plus simple qui soit : un seul poids.
+
+175
+00:24:27.896 --> 00:24:34.012
+Quatre observations fictives. Et un modèle : y chapeau égale w fois x.
+
+176
+00:24:34.012 --> 00:24:40.129
+Une droite qui passe par l'origine ; son seul réglage est sa pente, w.
+
+177
+00:24:40.929 --> 00:24:47.162
+Premier geste : prévoir. Partons de w égale 1. La droite passe trop bas.
+
+178
+00:24:47.962 --> 00:24:57.579
+Deuxième geste : mesurer l'erreur. Les traits rouges sont les écarts entre les prévisions et les observations.
+
+179
+00:24:57.579 --> 00:25:02.562
+On les résume par un seul nombre, le coût J : ici, 4,875.
+
+180
+00:25:03.362 --> 00:25:12.375
+Troisième geste : corriger. La dérivée du coût indique dans quel sens tourner la droite, et de combien.
+
+181
+00:25:12.375 --> 00:25:17.362
+Un petit pas : w passe à 1,165, et le coût tombe à 3,616.
+
+182
+00:25:18.162 --> 00:25:22.447
+Et l'on recommence. Cinq pas, dix pas, vingt pas.
+
+183
+00:25:22.447 --> 00:25:30.929
+La droite se redresse, les traits rouges raccourcissent, le coût descend : 1,231 ; 0,513 ; 0,344.
+
+184
+00:25:31.729 --> 00:25:42.762
+Il ne tombera pas à zéro : aucune droite ne passe par ces quatre points. La meilleure pente est 2,1 ; et nous y sommes presque.
+
+185
+00:25:43.562 --> 00:25:51.328
+Un réseau entier apprend exactement ainsi. Il a des milliers de poids au lieu d'un seul ;
+
+186
+00:25:51.328 --> 00:26:01.362
+mais la boucle est la même. Toute la difficulté, et toute la beauté, est de calculer la correction de chaque poids.
+
+187
+00:26:03.162 --> 00:26:07.162
+Résumons cette première séance en cinq points.
+
+188
+00:26:07.962 --> 00:26:16.729
+Un : un neurone est une fonction. Une somme pondérée des entrées, plus un biais, puis une activation.
+
+189
+00:26:17.529 --> 00:26:27.696
+Deux : avec l'activation identité, c'est une régression linéaire. Avec la sigmoïde, c'est la formule du modèle logit.
+
+190
+00:26:28.496 --> 00:26:36.929
+Trois : un poids règle le sens et l'intensité de l'effet d'une entrée. Le biais déplace le seuil.
+
+191
+00:26:37.729 --> 00:26:48.329
+Quatre : sans activation non linéaire, empiler des neurones ne sert à rien. La composée de fonctions affines reste affine.
+
+192
+00:26:49.129 --> 00:26:56.229
+Cinq : apprendre, c'est répéter trois gestes. Prévoir, mesurer l'erreur, corriger.
+
+193
+00:26:57.829 --> 00:27:00.829
+Trois erreurs reviennent souvent.
+
+194
+00:27:01.629 --> 00:27:12.396
+Première erreur : confondre les variables et les paramètres. Les entrées sont observées ; les poids et le biais sont appris.
+
+195
+00:27:13.196 --> 00:27:20.662
+Deuxième erreur : oublier le biais. Sans lui, le seuil du neurone reste cloué en zéro.
+
+196
+00:27:21.462 --> 00:27:33.629
+Troisième erreur : croire qu'empiler des couches linéaires enrichit le modèle. Sans activation non linéaire, le réseau reste une régression.
+
+197
+00:27:35.229 --> 00:27:44.529
+À vous, maintenant. Un neurone à deux entrées : x égale 2 et 1 ; les poids, 0,5 et moins 1 ; le biais, 0,5.
+
+198
+00:27:45.329 --> 00:27:54.962
+Calculez la pré-activation. Puis la sortie, avec chacune des trois activations : l'identité, ReLU, la sigmoïde.
+
+199
+00:27:55.762 --> 00:28:06.262
+Enfin, faites passer le biais à moins 1, et recalculez les trois sorties. Le corrigé se trouve dans la fiche d'exercices.
+
+200
+00:28:09.362 --> 00:28:12.682
+Nous connaissons maintenant la brique.
+
+201
+00:28:12.682 --> 00:28:23.862
+À la prochaine séance, nous assemblerons ces neurones en couches, et nous écrirons le calcul du réseau entier avec des matrices.

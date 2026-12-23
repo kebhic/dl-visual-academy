@@ -1,0 +1,813 @@
+WEBVTT
+
+1
+00:00:06.000 --> 00:00:12.387
+Faisons le point. À la séance 2, nous avons appris la propagation avant :
+
+2
+00:00:12.387 --> 00:00:18.600
+couche après couche, le réseau transforme une entrée en une prédiction.
+
+3
+00:00:19.400 --> 00:00:29.900
+À la séance 3, nous avons mesuré l'erreur. Pour une observation : la perte, notée petit l, la moitié du carré de l'écart.
+
+4
+00:00:30.700 --> 00:00:36.433
+Pour tout un échantillon : le coût, noté J, la moyenne des pertes.
+
+5
+00:00:37.233 --> 00:00:43.344
+Apprendre, c'est réduire ce coût en corrigeant les poids et les biais.
+
+6
+00:00:43.344 --> 00:00:53.033
+Pour savoir dans quel sens corriger chacun, il nous faut la dérivée de la perte par rapport à chaque paramètre.
+
+7
+00:00:54.633 --> 00:01:00.494
+Voici le réseau qui nous servira d'exemple pendant toute la séance.
+
+8
+00:01:00.494 --> 00:01:06.967
+Six poids, trois biais : neuf paramètres. Il nous faut donc neuf dérivées.
+
+9
+00:01:07.767 --> 00:01:19.933
+On pourrait dérouler neuf chaînes de calcul séparées. Mais elles ont des maillons en commun : les recalculer à chaque fois serait un gâchis.
+
+10
+00:01:20.733 --> 00:01:25.188
+L'idée de la rétropropagation tient en une phrase :
+
+11
+00:01:25.188 --> 00:01:35.233
+partir de la perte, remonter le réseau couche par couche, et réutiliser à chaque étape ce qui vient d'être calculé.
+
+12
+00:01:37.733 --> 00:01:46.833
+À la fin de cette séance, vous saurez : un, appliquer la règle de chaîne à un calcul en plusieurs étapes.
+
+13
+00:01:47.633 --> 00:01:52.833
+Deux : calculer à la main les neuf dérivées de notre réseau.
+
+14
+00:01:53.633 --> 00:01:59.867
+Trois : démontrer les formules générales du signal d'erreur, noté delta.
+
+15
+00:02:00.667 --> 00:02:10.567
+Quatre : écrire la méthode en matrices, et contrôler le résultat par les dimensions, puis par un calcul numérique.
+
+16
+00:02:12.167 --> 00:02:15.200
+La séance se déroule en cinq temps.
+
+17
+00:02:16.000 --> 00:02:21.900
+D'abord l'outil : la règle de chaîne, sur des exemples très simples.
+
+18
+00:02:22.700 --> 00:02:28.867
+Puis le calcul complet, à la main, nombre par nombre, sur notre réseau.
+
+19
+00:02:29.667 --> 00:02:36.767
+Ensuite la démonstration : pourquoi ces calculs valent pour n'importe quel réseau.
+
+20
+00:02:37.567 --> 00:02:41.800
+Puis l'écriture matricielle, en quatre équations.
+
+21
+00:02:42.600 --> 00:02:47.967
+Enfin le code, en Python et en R, et les contrôles numériques.
+
+22
+00:02:48.767 --> 00:02:58.300
+Un conseil : gardez une feuille et un crayon. Tous les calculs de cette séance peuvent être refaits à la main.
+
+23
+00:03:00.100 --> 00:03:11.567
+Première difficulté. Dans un réseau, la perte ne dépend pas directement d'un poids : elle en dépend à travers une chaîne de calculs.
+
+24
+00:03:12.367 --> 00:03:21.233
+Exemple : z vaut 3 fois w, et la perte est le carré de z. En w égale 1 : z vaut 3, et la perte vaut 9.
+
+25
+00:03:22.033 --> 00:03:34.000
+Calculons les dérivées locales, maillon par maillon. Quand w bouge, z bouge trois fois plus vite : la dérivée de z par rapport à w vaut 3.
+
+26
+00:03:34.800 --> 00:03:40.267
+Quand z bouge, la perte bouge à la vitesse 2 z, c'est-à-dire 6.
+
+27
+00:03:41.067 --> 00:03:52.867
+Alors, si w augmente d'un petit pas, z augmente de trois pas, et la perte de six fois trois pas : dix-huit. Les vitesses se multiplient.
+
+28
+00:03:53.667 --> 00:04:03.033
+C'est la règle de chaîne : la dérivée d'une composée est le produit des dérivées locales, le long du chemin.
+
+29
+00:04:03.833 --> 00:04:14.267
+Contrôlons. D'abord par un calcul direct : la perte vaut 9 w au carré, dont la dérivée, 18 w, vaut bien 18 en w égale 1.
+
+30
+00:04:15.067 --> 00:04:24.100
+Puis numériquement : avec w égale 1,01, z vaut 3,03 et la perte 9,1809. Le taux de variation vaut 18,09.
+
+31
+00:04:25.900 --> 00:04:31.491
+Appliquons cette règle à un vrai neurone. Une entrée x égale 2 ;
+
+32
+00:04:31.491 --> 00:04:38.567
+un poids de 0,5 ; un biais de 0,5 ; une activation ReLU ; et une cible y égale 2.
+
+33
+00:04:39.367 --> 00:04:44.900
+D'abord la propagation avant. z vaut 0,5 fois 2, plus 0,5 : 1,5.
+
+34
+00:04:45.700 --> 00:04:49.233
+L'activation : z est positif, a vaut 1,5.
+
+35
+00:04:50.033 --> 00:04:56.367
+Et la perte, la moitié du carré de l'écart : un demi de 0,25, soit 0,125.
+
+36
+00:04:57.167 --> 00:05:04.425
+Maintenant, remontons la chaîne, de la perte vers les paramètres. Premier maillon :
+
+37
+00:05:04.425 --> 00:05:11.333
+la perte par rapport à a. La dérivée du demi-carré : a moins y, soit moins 0,5.
+
+38
+00:05:12.133 --> 00:05:19.767
+Deuxième maillon : a par rapport à z. Pour ReLU, quand z est positif, la dérivée vaut 1.
+
+39
+00:05:20.567 --> 00:05:31.600
+Troisième maillon : z par rapport à w. z vaut w x plus b : sa dérivée par rapport à w, c'est x, donc 2. Et par rapport à b : 1.
+
+40
+00:05:32.400 --> 00:05:41.500
+Il ne reste qu'à multiplier le long de chaque chemin. Pour le poids : moins 0,5, fois 1, fois 2. Moins 1.
+
+41
+00:05:42.300 --> 00:05:46.900
+Pour le biais : moins 0,5, fois 1, fois 1. Moins 0,5.
+
+42
+00:05:47.700 --> 00:05:56.097
+Lisons le résultat. La dérivée par rapport à w est négative : augmenter w fera baisser la perte.
+
+43
+00:05:56.097 --> 00:06:01.433
+C'est logique : le neurone prévoyait 1,5 pour une cible de 2.
+
+44
+00:06:02.233 --> 00:06:12.033
+Contrôle numérique : avec w égale 0,51, la perte tombe à 0,1152. Le taux de variation vaut moins 0,98 : conforme.
+
+45
+00:06:13.833 --> 00:06:24.433
+Dernier cas, indispensable pour les couches cachées : celui où une même variable influence la perte par plusieurs chemins.
+
+46
+00:06:25.233 --> 00:06:37.400
+Ici, h alimente deux variables : u égale 2 h, et v égale 3 h. La perte est leur produit. En h égale 1 : u vaut 2, v vaut 3, la perte vaut 6.
+
+47
+00:06:38.200 --> 00:06:43.267
+Les dérivées locales, sur chaque flèche : 2 et 3 à gauche.
+
+48
+00:06:43.267 --> 00:06:52.267
+À droite, la dérivée du produit par rapport à u, c'est v, soit 3 ; et par rapport à v, c'est u, soit 2.
+
+49
+00:06:53.067 --> 00:07:03.733
+Chemin du haut : 3 fois 2, six. Chemin du bas : 2 fois 3, six. Et la règle est celle-ci : on additionne les chemins. Douze.
+
+50
+00:07:04.533 --> 00:07:11.300
+Contrôle direct : la perte vaut 6 h au carré ; sa dérivée, 12 h, vaut bien 12.
+
+51
+00:07:12.100 --> 00:07:17.954
+On multiplie le long d'un chemin ; on additionne entre les chemins.
+
+52
+00:07:17.954 --> 00:07:26.167
+Un neurone caché alimente tous ceux de la couche suivante : nous aurons besoin de cette somme.
+
+53
+00:07:27.967 --> 00:07:33.915
+Ouvrons nos quatre espaces, et construisons le réseau de référence :
+
+54
+00:07:33.915 --> 00:07:40.300
+deux entrées, deux neurones cachés avec ReLU, une sortie sans activation.
+
+55
+00:07:41.100 --> 00:07:53.267
+Les poids sont inscrits sur les connexions, en orange ; les biais près des neurones, en rose. L'entrée : x égale 1, 2. La cible : y égale 2.
+
+56
+00:07:54.067 --> 00:08:03.167
+La perte est celle du cours : la moitié du carré de l'écart. Sa dérivée est simplement y chapeau moins y.
+
+57
+00:08:03.967 --> 00:08:11.700
+Première étape, toujours : la propagation avant. On calcule, et on garde tout en mémoire.
+
+58
+00:08:12.500 --> 00:08:20.733
+Premier neurone caché : 0,2, plus 0,8, plus 0,1. z 1 vaut 1,1. Positif : ReLU le laisse passer.
+
+59
+00:08:21.533 --> 00:08:26.300
+Second neurone : 0,7, plus 0,6, plus 0,2. z 2 vaut 1,5.
+
+60
+00:08:27.100 --> 00:08:32.133
+La sortie : 0,55, plus 0,9, plus 0,1. y chapeau vaut 1,55.
+
+61
+00:08:32.933 --> 00:08:38.233
+Et la perte : la moitié du carré de moins 0,45. Soit 0,10125.
+
+62
+00:08:39.033 --> 00:08:46.133
+Le réseau prévoit trop bas. Reste à savoir comment chaque paramètre y a contribué.
+
+63
+00:08:47.933 --> 00:08:58.367
+Commençons par la fin. La perte dépend directement de la sortie. Sa dérivée par rapport à y chapeau : y chapeau moins y.
+
+64
+00:08:59.167 --> 00:09:10.900
+Ce nombre mérite un nom. On appelle signal d'erreur d'un neurone, noté delta, la dérivée de la perte par rapport à sa pré-activation z.
+
+65
+00:09:11.700 --> 00:09:18.077
+Pour le neurone de sortie, sans activation, z et y chapeau se confondent.
+
+66
+00:09:18.077 --> 00:09:24.367
+Son signal d'erreur vaut donc moins 0,45. Inscrivons-le sous le neurone.
+
+67
+00:09:25.167 --> 00:09:33.557
+Passons aux paramètres de cette couche. Le poids 0,5 relie le premier neurone caché à la sortie.
+
+68
+00:09:33.557 --> 00:09:40.200
+Par la règle de chaîne : delta, fois la dérivée de z par rapport à ce poids.
+
+69
+00:09:41.000 --> 00:09:45.375
+Or z vaut ce poids fois a 1, plus d'autres termes.
+
+70
+00:09:45.375 --> 00:09:53.600
+Sa dérivée par rapport au poids, c'est a 1 : l'activation qui arrive par cette connexion. 1,1.
+
+71
+00:09:54.400 --> 00:09:57.867
+Donc : moins 0,45 fois 1,1. Moins 0,495.
+
+72
+00:09:58.667 --> 00:10:06.567
+Même raisonnement pour le poids 0,6 : delta, fois l'activation de départ, 1,5. Moins 0,675.
+
+73
+00:10:07.367 --> 00:10:18.667
+Et pour le biais : la dérivée de z par rapport au biais vaut 1. Le gradient du biais est le signal d'erreur lui-même : moins 0,45.
+
+74
+00:10:19.467 --> 00:10:23.054
+Retenons la règle, elle servira partout :
+
+75
+00:10:23.054 --> 00:10:33.467
+le gradient d'un poids, c'est le signal d'erreur du neurone d'arrivée, multiplié par l'activation du neurone de départ.
+
+76
+00:10:35.267 --> 00:10:46.567
+Remontons d'une couche. Pour appliquer la même règle aux poids de gauche, il nous faut le signal d'erreur de chaque neurone caché.
+
+77
+00:10:47.367 --> 00:10:54.975
+Comment la perte dépend-elle de z 1 ? Par un chemin : z 1 donne a 1, par l'activation ;
+
+78
+00:10:54.975 --> 00:11:02.233
+a 1 entre dans la sortie, multiplié par le poids 0,5 ; et la sortie donne la perte.
+
+79
+00:11:03.033 --> 00:11:08.013
+On multiplie le long de ce chemin, en partant de la fin :
+
+80
+00:11:08.013 --> 00:11:16.400
+le signal d'erreur de la sortie, fois le poids de la connexion, fois la dérivée de l'activation.
+
+81
+00:11:17.200 --> 00:11:28.933
+Pour le premier neurone caché : moins 0,45, fois 0,5, fois 1, car z 1 est positif et la pente de ReLU y vaut 1. Résultat : moins 0,225.
+
+82
+00:11:29.733 --> 00:11:34.767
+Pour le second : moins 0,45, fois 0,6, fois 1. Moins 0,27.
+
+83
+00:11:35.567 --> 00:11:47.733
+Voilà l'origine du nom. L'erreur de sortie se propage en arrière, à travers les mêmes connexions qu'à l'aller, pondérée par les mêmes poids.
+
+84
+00:11:48.533 --> 00:11:53.690
+Le plus dur est fait. Il ne reste qu'à appliquer la règle :
+
+85
+00:11:53.690 --> 00:12:03.567
+signal d'erreur à l'arrivée, fois activation au départ. Ici, les activations de départ sont les entrées : 1 et 2.
+
+86
+00:12:04.367 --> 00:12:14.867
+Vers le premier neurone caché : moins 0,225 fois 1 ; moins 0,225 fois 2, soit moins 0,45 ; et pour le biais, moins 0,225.
+
+87
+00:12:15.667 --> 00:12:21.833
+Vers le second : moins 0,27 ; moins 0,54 ; et moins 0,27 pour le biais.
+
+88
+00:12:23.632 --> 00:12:32.932
+Faisons le bilan. Remplaçons, sur le réseau, chaque paramètre par la dérivée de la perte par rapport à lui.
+
+89
+00:12:33.732 --> 00:12:45.465
+Neuf nombres : c'est le gradient de la perte, un vecteur de dimension 9. Une seule remontée du réseau a suffi pour l'obtenir en entier.
+
+90
+00:12:46.265 --> 00:12:56.313
+Lisons-le. Les neuf dérivées sont négatives : augmenter n'importe lequel de ces paramètres ferait baisser la perte.
+
+91
+00:12:56.313 --> 00:13:00.332
+C'est cohérent : le réseau prévoyait trop bas.
+
+92
+00:13:01.632 --> 00:13:07.662
+Un calcul aussi long mérite un contrôle. Prenons un poids au hasard :
+
+93
+00:13:07.662 --> 00:13:14.565
+celui qui relie x 2 au premier neurone caché. Sa dérivée annoncée : moins 0,45.
+
+94
+00:13:15.365 --> 00:13:25.365
+Passons-le de 0,4 à 0,41, et refaisons la propagation avant. z 1 devient 1,12 ; y chapeau, 1,56 ; la perte, 0,0968.
+
+95
+00:13:26.165 --> 00:13:35.899
+La perte a baissé de 0,00445 pour un pas de 0,01. Le taux vaut moins 0,445 : conforme à la valeur rétropropagée.
+
+96
+00:13:37.699 --> 00:13:46.565
+Pourquoi cette méthode est-elle si efficace ? Parce qu'elle ne calcule jamais deux fois la même chose.
+
+97
+00:13:47.365 --> 00:13:53.569
+Le signal d'erreur de sortie, moins 0,45, a été calculé une seule fois.
+
+98
+00:13:53.569 --> 00:14:01.432
+Il a servi cinq fois : pour trois gradients, et pour les deux signaux de la couche cachée.
+
+99
+00:14:02.232 --> 00:14:12.832
+Chaque signal caché a servi, à son tour, à trois gradients. À chaque couche, on réutilise le travail de la couche d'après.
+
+100
+00:14:13.632 --> 00:14:23.601
+Comparons avec la méthode naïve : modifier un paramètre, refaire toute la propagation avant, mesurer la variation.
+
+101
+00:14:23.601 --> 00:14:27.799
+Il faut une propagation par paramètre, plus une.
+
+102
+00:14:28.599 --> 00:14:37.899
+Pour notre réseau : dix passes. Pour un réseau de 4 929 paramètres : 4 930 passes, pour chaque observation.
+
+103
+00:14:38.699 --> 00:14:50.865
+La rétropropagation, elle, demande un aller et un retour, quelle que soit la taille du réseau. Et le retour coûte du même ordre que l'aller.
+
+104
+00:14:54.065 --> 00:15:01.217
+Un dernier mot sur le cas général. Notre neurone caché n'alimentait qu'une sortie.
+
+105
+00:15:01.217 --> 00:15:13.165
+S'il en alimente plusieurs, il reçoit un signal de chacune, et on les additionne : c'est la règle des chemins, vue au début de la séance.
+
+106
+00:15:14.965 --> 00:15:24.328
+Nous venons de calculer sur un exemple. Montrons maintenant que la méthode vaut pour n'importe quel réseau.
+
+107
+00:15:24.328 --> 00:15:28.265
+C'est la démonstration centrale de la séance.
+
+108
+00:15:29.065 --> 00:15:37.132
+Prenons un neurone quelconque, numéro j, dans une couche cachée l. Sa pré-activation est z j.
+
+109
+00:15:37.932 --> 00:15:49.299
+Ce neurone alimente tous les neurones de la couche suivante, numérotés k. Et c'est seulement à travers eux qu'il agit sur la perte.
+
+110
+00:15:50.099 --> 00:16:00.332
+Partons de la définition : le signal d'erreur du neurone j est la dérivée de la perte par rapport à sa pré-activation.
+
+111
+00:16:01.132 --> 00:16:08.728
+Plusieurs chemins mènent de z j à la perte : un par neurone k. La règle de chaîne dit :
+
+112
+00:16:08.728 --> 00:16:14.665
+on multiplie le long de chaque chemin, et on additionne les chemins.
+
+113
+00:16:15.465 --> 00:16:25.799
+Le premier facteur, nous le connaissons : c'est, par définition, le signal d'erreur du neurone k de la couche suivante.
+
+114
+00:16:26.599 --> 00:16:37.465
+Reste le second facteur. La pré-activation du neurone k est une somme pondérée des activations de la couche l, plus un biais.
+
+115
+00:16:38.265 --> 00:16:50.165
+Dans cette somme, un seul terme contient z j : celui où m vaut j. Sa dérivée est le poids de la connexion, fois la pente de l'activation.
+
+116
+00:16:50.965 --> 00:17:00.699
+Remplaçons. La pente de l'activation ne dépend pas de k : elle sort de la somme. Voici la formule de récurrence.
+
+117
+00:17:01.499 --> 00:17:03.159
+Elle se lit ainsi :
+
+118
+00:17:03.159 --> 00:17:09.580
+le signal d'un neurone est la somme des signaux qu'il reçoit de la couche
+
+119
+00:17:09.580 --> 00:17:16.265
+suivante, pondérés par les poids, multipliée par la pente de son activation.
+
+120
+00:17:17.065 --> 00:17:23.526
+Une seule hypothèse : l'activation doit être dérivable au point considéré.
+
+121
+00:17:23.526 --> 00:17:30.599
+Pour ReLU, c'est vrai partout sauf en zéro, où l'on fixe la pente par convention.
+
+122
+00:17:31.399 --> 00:17:43.299
+Second résultat : les gradients. La pré-activation du neurone j est elle-même une somme pondérée des activations de la couche précédente.
+
+123
+00:17:44.099 --> 00:17:49.699
+Le poids w j k n'apparaît que dans z j. Par la règle de chaîne :
+
+124
+00:17:49.699 --> 00:17:56.699
+le signal d'erreur du neurone d'arrivée, fois l'activation du neurone de départ.
+
+125
+00:17:57.499 --> 00:18:04.265
+Et pour le biais, dont la dérivée locale vaut 1 : le signal d'erreur lui-même.
+
+126
+00:18:05.065 --> 00:18:10.926
+Contrôlons la récurrence sur notre exemple. Premier neurone caché :
+
+127
+00:18:10.926 --> 00:18:18.799
+pente 1, fois le poids 0,5, fois le signal de sortie, moins 0,45. On retrouve moins 0,225.
+
+128
+00:18:19.599 --> 00:18:29.665
+Second neurone caché : pente 1, fois 0,6, fois moins 0,45 : moins 0,27. Ce sont bien les valeurs obtenues à la main.
+
+129
+00:18:30.465 --> 00:18:34.485
+Ces formules portent sur un neurone à la fois.
+
+130
+00:18:34.485 --> 00:18:43.399
+Rangées par couche, elles deviennent des produits de matrices : c'est le quatrième temps de la séance.
+
+131
+00:18:45.199 --> 00:18:53.632
+Ouvrons nos quatre espaces. Reprenons notre réseau, avec ses activations et ses signaux d'erreur.
+
+132
+00:18:54.432 --> 00:19:04.125
+Rappelons la règle : le gradient d'un poids, c'est le signal d'erreur à l'arrivée, fois l'activation au départ.
+
+133
+00:19:04.125 --> 00:19:11.199
+Écrivons les quatre gradients de la première couche à leur place dans la matrice.
+
+134
+00:19:11.999 --> 00:19:19.777
+Regardez la structure. Chaque ligne porte le même delta ; chaque colonne porte le même x.
+
+135
+00:19:19.777 --> 00:19:28.865
+C'est exactement le produit d'une colonne par une ligne : le vecteur delta, fois le vecteur x transposé.
+
+136
+00:19:29.665 --> 00:19:36.214
+Avec les nombres : la colonne moins 0,225, moins 0,27 ; fois la ligne 1, 2.
+
+137
+00:19:36.214 --> 00:19:43.899
+Chaque coefficient est le produit d'un élément de la colonne par un élément de la ligne.
+
+138
+00:19:44.699 --> 00:19:51.349
+Contrôle des dimensions : 2 fois 1, par 1 fois 2. Le résultat est 2 fois 2 :
+
+139
+00:19:51.349 --> 00:19:57.999
+la forme de W 1. Le gradient a toujours la forme du paramètre qu'il corrige.
+
+140
+00:19:58.799 --> 00:20:09.565
+Même structure pour la couche de sortie : le signal d'erreur, moins 0,45, fois la ligne des activations cachées, 1,1 et 1,5.
+
+141
+00:20:10.365 --> 00:20:14.232
+Une seule équation pour toutes les couches :
+
+142
+00:20:14.232 --> 00:20:23.723
+le gradient des poids est le signal d'erreur de la couche, fois la transposée des activations qui y entrent.
+
+143
+00:20:23.723 --> 00:20:28.699
+Et le gradient des biais est le signal d'erreur lui-même.
+
+144
+00:20:30.498 --> 00:20:38.463
+Reste la remontée du signal d'erreur. Dans le calcul à la main, chaque delta caché valait :
+
+145
+00:20:38.463 --> 00:20:43.365
+poids, fois delta de sortie, fois pente de l'activation.
+
+146
+00:20:44.165 --> 00:20:56.331
+Les poids 0,5 et 0,6 sont ceux de la matrice W 2, qui est une ligne : 1 fois 2. À l'aller, elle transformait deux activations en une sortie.
+
+147
+00:20:57.131 --> 00:21:08.665
+Au retour, il faut faire l'inverse : distribuer une erreur vers deux neurones. On transpose : la ligne devient une colonne, 2 fois 1.
+
+148
+00:21:09.465 --> 00:21:20.665
+Retenons cette image : W fait avancer les activations ; W transposée fait reculer les signaux d'erreur, par les mêmes connexions.
+
+149
+00:21:21.465 --> 00:21:32.565
+Calculons. W 2 transposée, fois delta 2 : la colonne 0,5 ; 0,6, multipliée par moins 0,45. On obtient moins 0,225 et moins 0,27.
+
+150
+00:21:33.365 --> 00:21:41.049
+Reste la pente de l'activation, neurone par neurone. Ce n'est pas un produit matriciel :
+
+151
+00:21:41.049 --> 00:21:50.131
+on multiplie terme à terme. Ce produit s'appelle le produit de Hadamard, et se note par un point cerclé.
+
+152
+00:21:50.931 --> 00:22:00.831
+Ici, les deux pré-activations sont positives : la pente de ReLU vaut 1 pour les deux. Le signal n'est pas modifié.
+
+153
+00:22:01.631 --> 00:22:11.418
+En une ligne : le signal d'erreur d'une couche, c'est la transposée des poids suivants, fois le signal suivant ;
+
+154
+00:22:11.418 --> 00:22:17.098
+le tout multiplié, terme à terme, par la dérivée de l'activation.
+
+155
+00:22:18.898 --> 00:22:26.631
+Rassemblons. La rétropropagation, pour un réseau de L couches, tient en quatre équations.
+
+156
+00:22:27.431 --> 00:22:37.665
+La première donne le signal d'erreur de la sortie. Avec notre perte et une sortie sans activation : y chapeau moins y.
+
+157
+00:22:38.465 --> 00:22:42.098
+La deuxième le fait remonter d'une couche.
+
+158
+00:22:42.898 --> 00:22:46.631
+La troisième en tire le gradient des poids.
+
+159
+00:22:47.431 --> 00:22:50.398
+La quatrième, celui des biais.
+
+160
+00:22:51.198 --> 00:22:59.265
+Dessinons le trajet complet. À l'aller, de gauche à droite : l'entrée, les couches, la perte.
+
+161
+00:23:00.065 --> 00:23:05.481
+Au retour, de droite à gauche : le signal d'erreur de sortie ;
+
+162
+00:23:05.481 --> 00:23:13.431
+puis celui de la couche cachée ; et, à chaque couche, les gradients des poids et des biais.
+
+163
+00:23:14.231 --> 00:23:24.565
+Et comme toujours, contrôlons les dimensions. Le signal d'erreur a la forme de z : une valeur par neurone de la couche.
+
+164
+00:23:25.365 --> 00:23:34.998
+La transposée a n l lignes et n l plus 1 colonnes : son produit par le signal suivant redonne bien n l valeurs.
+
+165
+00:23:35.798 --> 00:23:42.096
+Et le produit colonne par ligne donne une matrice n l fois n l moins 1 :
+
+166
+00:23:42.096 --> 00:23:50.231
+exactement la forme de W l. Si les dimensions ne s'emboîtent pas, c'est qu'il y a une erreur.
+
+167
+00:23:52.031 --> 00:23:57.361
+Dans notre exemple, le produit de Hadamard ne changeait rien.
+
+168
+00:23:57.361 --> 00:24:06.798
+Pour voir son rôle, modifions un seul paramètre : le biais du second neurone caché passe de 0,2 à moins 1,6.
+
+169
+00:24:07.598 --> 00:24:16.698
+Refaisons l'aller. z 2 vaut 0,7, plus 0,6, moins 1,6 : moins 0,3. Négatif : ReLU l'éteint, a 2 vaut zéro.
+
+170
+00:24:17.498 --> 00:24:27.298
+La sortie devient 0,55, plus 0, plus 0,1 : 0,65. Et le signal d'erreur de sortie : 0,65 moins 2, soit moins 1,35.
+
+171
+00:24:28.098 --> 00:24:34.307
+Remontons. W 2 transposée, fois moins 1,35 : moins 0,675 et moins 0,81.
+
+172
+00:24:34.307 --> 00:24:42.965
+Puis le produit de Hadamard, avec les pentes de ReLU : 1 pour le premier neurone, 0 pour le second.
+
+173
+00:24:43.765 --> 00:24:55.931
+Le signal d'erreur du neurone éteint est annulé. Et comme le gradient est le produit de ce signal par les entrées, toute sa ligne est nulle.
+
+174
+00:24:56.731 --> 00:25:04.768
+Pour cette observation, ce neurone ne reçoit aucune correction : ses poids ne bougeront pas.
+
+175
+00:25:04.768 --> 00:25:14.465
+S'il est éteint pour toutes les observations, il ne bougera plus jamais : c'est le neurone mort de la séance 3.
+
+176
+00:25:16.265 --> 00:25:25.898
+Dernière étape : le lot. En pratique, on corrige le réseau après un lot de n observations, rangées en colonnes.
+
+177
+00:25:26.698 --> 00:25:34.730
+Le coût est la moyenne des pertes. Et la dérivée d'une moyenne est la moyenne des dérivées :
+
+178
+00:25:34.730 --> 00:25:41.365
+le gradient du coût est donc la moyenne des gradients de chaque observation.
+
+179
+00:25:42.165 --> 00:25:51.159
+Les équations gardent leur forme. Le signal d'erreur devient une matrice : une colonne par observation.
+
+180
+00:25:51.159 --> 00:26:00.765
+Et le produit par la transposée des activations fait la somme sur les observations ; il reste à diviser par n.
+
+181
+00:26:01.565 --> 00:26:13.631
+Remarquez la dimension du résultat : n a disparu. Qu'il y ait une observation ou mille, le gradient garde la forme de la matrice des poids.
+
+182
+00:26:14.431 --> 00:26:22.431
+Voici le tout en code, pour notre réseau à deux couches. En Python, avec NumPy : six lignes.
+
+183
+00:26:23.231 --> 00:26:26.231
+Le signal d'erreur de sortie.
+
+184
+00:26:27.031 --> 00:26:30.031
+Les gradients de la couche 2.
+
+185
+00:26:30.831 --> 00:26:37.331
+La remontée : transposée, puis produit terme à terme avec la pente de ReLU.
+
+186
+00:26:38.131 --> 00:26:41.131
+Et les gradients de la couche 1.
+
+187
+00:26:41.931 --> 00:26:50.365
+Et en R : les mêmes six lignes, avec t pour la transposée, et rowMeans pour la moyenne par ligne.
+
+188
+00:26:51.165 --> 00:27:02.198
+Exécuté sur notre exemple, avec une seule observation, le code Python redonne exactement les neuf dérivées calculées à la main.
+
+189
+00:27:03.998 --> 00:27:15.541
+Résumons la séance. La rétropropagation commence par une propagation avant, où l'on mémorise les pré-activations et les activations.
+
+190
+00:27:15.541 --> 00:27:17.465
+Puis quatre équations.
+
+191
+00:27:18.265 --> 00:27:29.031
+Un : le signal d'erreur de la sortie. Avec notre perte : l'écart y chapeau moins y, fois la pente de l'activation de sortie.
+
+192
+00:27:29.831 --> 00:27:39.298
+Deux : la remontée, par la transposée des poids, puis le produit terme à terme avec la pente de l'activation.
+
+193
+00:27:40.098 --> 00:27:45.898
+Trois : le gradient des poids, produit d'une colonne par une ligne.
+
+194
+00:27:46.698 --> 00:27:56.598
+Quatre : le gradient des biais, le signal d'erreur lui-même. Pour un lot, on fait la moyenne sur les observations.
+
+195
+00:27:58.198 --> 00:28:01.198
+Trois erreurs reviennent souvent.
+
+196
+00:28:01.998 --> 00:28:11.798
+Première erreur : ne pas mémoriser les pré-activations et les activations pendant l'aller. Le retour en a besoin.
+
+197
+00:28:12.598 --> 00:28:21.031
+Deuxième erreur : oublier la transposée au retour. Le contrôle des dimensions la révèle aussitôt.
+
+198
+00:28:21.831 --> 00:28:28.765
+Troisième erreur : confondre le produit terme à terme avec un produit matriciel.
+
+199
+00:28:30.365 --> 00:28:38.965
+À vous, maintenant. Reprenez le réseau de la séance, avec la même entrée, mais une cible y égale 1.
+
+200
+00:28:39.765 --> 00:28:48.698
+Calculez le signal d'erreur de la sortie, puis ceux de la couche cachée. Déduisez-en les neuf dérivées.
+
+201
+00:28:49.498 --> 00:29:01.231
+Enfin, comparez leurs signes à ceux que nous avons obtenus, et expliquez la différence. Le corrigé se trouve dans la fiche d'exercices.
+
+202
+00:29:04.331 --> 00:29:10.269
+Nous savons désormais calculer le gradient de n'importe quel réseau.
+
+203
+00:29:10.269 --> 00:29:18.565
+Il indique dans quel sens corriger chaque paramètre. À la prochaine séance, nous ferons le pas.

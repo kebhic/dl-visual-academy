@@ -1,0 +1,717 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:17.548
+Séance 3.6, la dernière du projet. Le modèle est choisi. Il reste à prévoir, à dire l'incertitude, et à le communiquer.
+
+2
+00:00:18.348 --> 00:00:26.127
+Plaçons-nous à la fin de l'année 2025. Nos données vont de janvier 2002 à décembre 2025 :
+
+3
+00:00:26.127 --> 00:00:33.381
+vingt-quatre ans de prix de la ville d'Alger, d'après l'ONS et la Banque d'Algérie.
+
+4
+00:00:34.181 --> 00:00:37.281
+Combien vaudra l'inflation en 2026 ?
+
+5
+00:00:38.081 --> 00:00:46.194
+Aujourd'hui, les dix premiers mois de 2026 sont connus. Nous les gardons dans une enveloppe :
+
+6
+00:00:46.194 --> 00:00:50.938
+ils ne serviront ni à choisir, ni à estimer le modèle.
+
+7
+00:00:50.938 --> 00:00:58.581
+Nous l'ouvrirons à la fin de la séance, une fois les prévisions figées dans un fichier.
+
+8
+00:01:01.081 --> 00:01:09.603
+À la fin de cette séance, vous saurez : un, prévoir les douze mois suivants, avec des intervalles.
+
+9
+00:01:10.403 --> 00:01:15.533
+Deux : vérifier que ces intervalles ont tenu dans le passé.
+
+10
+00:01:16.333 --> 00:01:21.551
+Trois : passer à l'inflation annuelle, avec son incertitude.
+
+11
+00:01:22.351 --> 00:01:29.307
+Quatre : rédiger une note de deux pages, et préparer un exposé de douze minutes.
+
+12
+00:01:30.107 --> 00:01:37.041
+Cinq : figer ses prévisions, puis les comparer honnêtement à ce qui s'est passé.
+
+13
+00:01:38.733 --> 00:01:46.609
+Commençons par la fin : à quoi doit ressembler la note ? Le lecteur d'une note est pressé.
+
+14
+00:01:46.609 --> 00:01:52.559
+Il lit le début, il regarde le graphique, et souvent il s'arrête là.
+
+15
+00:01:53.359 --> 00:02:02.838
+En haut, ce qu'il faut retenir, en trois phrases au plus : le chiffre, son incertitude, la raison principale.
+
+16
+00:02:03.638 --> 00:02:07.377
+Ensuite, les chiffres clés et un graphique.
+
+17
+00:02:08.177 --> 00:02:13.916
+Puis la méthode : quel modèle, et pourquoi lui plutôt qu'un autre.
+
+18
+00:02:14.716 --> 00:02:20.890
+La vérification : les intervalles annoncés ont-ils tenu dans le passé ?
+
+19
+00:02:21.690 --> 00:02:25.951
+Les limites : ce que le modèle ne sait pas faire.
+
+20
+00:02:26.751 --> 00:02:32.055
+Enfin, comment reproduire chaque chiffre avec les programmes.
+
+21
+00:02:32.855 --> 00:02:44.736
+Deux règles. Un chiffre sans intervalle n'est pas une prévision. Et tout chiffre de la note doit pouvoir être refait par les programmes.
+
+22
+00:02:44.736 --> 00:02:51.551
+Construisons maintenant ces chiffres. D'abord à la main, sur un petit exemple.
+
+23
+00:02:53.233 --> 00:03:01.800
+La prévision d'un mois, c'est une partie connue d'avance, c, qui contient la saison et le Ramadan,
+
+24
+00:03:01.800 --> 00:03:09.667
+plus phi un fois l'inflation du mois d'avant, plus phi deux fois celle d'il y a deux mois.
+
+25
+00:03:10.467 --> 00:03:19.067
+Prenons phi un égale 0,5, phi deux égale 0,2, et les deux dernières valeurs connues : 0,5, puis un.
+
+26
+00:03:19.867 --> 00:03:27.167
+Premier mois : c vaut 0,2. Donc 0,2, plus 0,5 fois 1, plus 0,2 fois 0,5 : soit 0,80.
+
+27
+00:03:27.967 --> 00:03:39.680
+Deuxième mois, un mois de Ramadan : c vaut 2. On ne connaît pas encore l'inflation du premier mois, alors on prend sa prévision, 0,80.
+
+28
+00:03:39.680 --> 00:03:44.400
+Deux, plus 0,5 fois 0,80, plus 0,2 fois 1 : soit 2,60.
+
+29
+00:03:45.200 --> 00:03:53.633
+Troisième mois : c vaut moins 0,5. Moins 0,5, plus 0,5 fois 2,60, plus 0,2 fois 0,80 : soit 0,96.
+
+30
+00:03:54.433 --> 00:04:02.600
+C'est la prévision itérée : chaque prévision sert d'entrée à la suivante. Et son erreur aussi.
+
+31
+00:04:04.400 --> 00:04:15.443
+Point de niveau master : quelle est l'erreur à h mois ? Chaque mois apporte un choc, epsilon, que personne ne connaît d'avance.
+
+32
+00:04:16.243 --> 00:04:25.750
+Au premier mois, l'erreur est le choc du mois. Au deuxième, c'est le nouveau choc, plus psi un fois l'ancien.
+
+33
+00:04:25.750 --> 00:04:32.865
+Au troisième, psi deux fois le premier, et ainsi de suite. Psi un, c'est phi un :
+
+34
+00:04:32.865 --> 00:04:38.310
+0,5. Psi deux, c'est phi un fois psi un, plus phi deux : 0,45.
+
+35
+00:04:39.110 --> 00:04:44.438
+Les chocs sont indépendants : leurs variances s'additionnent.
+
+36
+00:04:44.438 --> 00:04:55.443
+L'écart-type de l'erreur est donc sigma, fois la racine de un plus psi un au carré, plus psi deux au carré, et ainsi de suite.
+
+37
+00:04:56.743 --> 00:05:08.743
+Avec sigma égale 0,6. Mois un : 0,600. L'intervalle à 95 % est la prévision plus ou moins 1,96 fois cet écart-type : de moins 0,38 à 1,98.
+
+38
+00:05:09.543 --> 00:05:13.977
+Mois deux : 0,6 fois la racine de 1,25, soit 0,671.
+
+39
+00:05:14.777 --> 00:05:19.443
+Mois trois : 0,6 fois la racine de 1,4525, soit 0,723.
+
+40
+00:05:20.243 --> 00:05:31.177
+L'incertitude grandit, mais elle plafonne, ici à 0,784. La formule est dans le cours. Un modèle stationnaire oublie les chocs.
+
+41
+00:05:32.967 --> 00:05:35.238
+Passons à la série réelle.
+
+42
+00:05:35.238 --> 00:05:41.658
+On garde le modèle choisi, l'AR saisonnier avec Ramadan, et l'on réestime
+
+43
+00:05:41.658 --> 00:05:48.167
+ses coefficients sur les deux cent quatre-vingt-huit mois, de 2002 à 2025.
+
+44
+00:05:48.967 --> 00:05:59.133
+Rappel : douze effets de mois, l'inflation des deux mois précédents, la part de Ramadan du mois et du mois précédent.
+
+45
+00:06:00.933 --> 00:06:08.033
+Avec les données de 2002 à 2020 : moins 0,049 ; moins 0,099 ; 0,889 ; moins 0,734.
+
+46
+00:06:08.833 --> 00:06:15.829
+Avec toutes les données : les deux phi sont presque nuls, 0,036 et moins 0,103 ;
+
+47
+00:06:15.829 --> 00:06:23.700
+l'effet du Ramadan, 1,033 le mois même, et moins 0,762 le mois suivant ; sigma vaut 0,744.
+
+48
+00:06:24.500 --> 00:06:33.160
+Le Ramadan ajoute environ un point pendant le mois, et en retire les trois quarts le mois suivant :
+
+49
+00:06:33.160 --> 00:06:36.833
+les prix montent, puis reviennent presque.
+
+50
+00:06:38.633 --> 00:06:47.133
+On itère, comme à la main, douze fois. La saison et le calendrier du Ramadan sont connus d'avance.
+
+51
+00:06:47.933 --> 00:06:54.967
+En 2026, le Ramadan est à cheval : 39 % du mois de février, 61 % du mois de mars.
+
+52
+00:06:55.767 --> 00:07:06.533
+Les prévisions : 0,33 en janvier ; 0,73 en février ; 1,43 en mars ; moins 0,24 en avril ; 0,97 en août et 0,68 en septembre.
+
+53
+00:07:07.333 --> 00:07:13.798
+En mars, deux effets se mêlent : 1,033 fois 0,613, moins 0,762 fois 0,393.
+
+54
+00:07:13.798 --> 00:07:20.000
+Le Ramadan ajoute seulement 0,33 point. En avril, il retire 0,47 point.
+
+55
+00:07:21.800 --> 00:07:28.300
+On rassemble la prévision et ses intervalles dans un graphique en éventail.
+
+56
+00:07:29.100 --> 00:07:33.967
+En bleu, l'inflation mensuelle observée en 2024 et 2025.
+
+57
+00:07:34.767 --> 00:07:37.733
+En rouge, la prévision de 2026.
+
+58
+00:07:38.533 --> 00:07:47.972
+Bande foncée : l'intervalle à 80 %. Bande claire : l'intervalle à 95 %. Leur largeur est presque constante :
+
+59
+00:07:47.972 --> 00:07:55.400
+le modèle a peu de mémoire, et l'écart-type passe de 0,744 à 0,748, puis s'arrête là.
+
+60
+00:07:56.200 --> 00:08:02.500
+Pour mars 2026 : 1,43 %, avec un intervalle à 95 % de moins 0,04 à 2,90.
+
+61
+00:08:02.500 --> 00:08:08.800
+On annonce une chance sur vingt d'en sortir. Encore faut-il le vérifier.
+
+62
+00:08:10.600 --> 00:08:21.100
+Les intervalles ont-ils tenu dans le passé ? Reprenons les soixante mois du test, avec le modèle réestimé chaque janvier.
+
+63
+00:08:21.900 --> 00:08:27.267
+En orangé, les limites à 95 % ; en violet, les limites à 80 %.
+
+64
+00:08:28.067 --> 00:08:34.093
+Et les soixante erreurs à un mois. Trois sortent des limites à 95 % :
+
+65
+00:08:34.093 --> 00:08:41.167
+on en attendait trois. Treize sortent des limites à 80 % : on en attendait douze.
+
+66
+00:08:41.967 --> 00:08:49.078
+Le test de Kupiec compare ces nombres à ce qu'on attend. Probabilités critiques :
+
+67
+00:08:49.078 --> 00:08:54.960
+un, et 0,749. Il ne rejette pas : la couverture est presque exacte.
+
+68
+00:08:54.960 --> 00:09:06.733
+Une réserve, tout de même. Ce test compte les mois un par un. Il ne dit rien des erreurs qui vont toutes dans le même sens. Retenez-la.
+
+69
+00:09:08.533 --> 00:09:13.300
+Le lecteur attend un chiffre annuel. Il en existe deux.
+
+70
+00:09:14.100 --> 00:09:23.099
+On reconstruit l'indice des prix. La moyenne annuelle compare les douze indices de 2026 à ceux de 2025.
+
+71
+00:09:23.099 --> 00:09:28.167
+Le glissement compare seulement les deux mois de décembre.
+
+72
+00:09:28.967 --> 00:09:37.900
+Autour de 9 % en 2022 et 2023, l'inflation moyenne est descendue à 4,0 % en 2024, puis à 1,4 % en 2025.
+
+73
+00:09:40.000 --> 00:09:44.867
+Pour 2026, la prévision donne 3,8 % en moyenne annuelle.
+
+74
+00:09:45.667 --> 00:09:55.200
+Et 4,4 % en glissement, après 1,7 % en 2025. Deux chiffres différents : il faut toujours dire lequel on donne.
+
+75
+00:09:57.000 --> 00:10:04.599
+Et l'incertitude de ce chiffre annuel ? On simule l'année 2026 un grand nombre de fois.
+
+76
+00:10:04.599 --> 00:10:16.565
+Chaque mois, on ajoute à la prévision une erreur tirée au hasard parmi les 285 erreurs passées du modèle. C'est le bootstrap des résidus.
+
+77
+00:10:17.365 --> 00:10:23.165
+Voici vingt des 999 trajectoires, autour de la prévision, en rouge.
+
+78
+00:10:23.965 --> 00:10:30.899
+Pour chaque trajectoire, on calcule la moyenne annuelle. Voici leur histogramme.
+
+79
+00:10:31.699 --> 00:10:39.390
+On trie les 999 valeurs. Rangs cent et neuf cents : l'intervalle à 80 %, de 1,9 à 5,7 %.
+
+80
+00:10:39.390 --> 00:10:46.732
+Rangs vingt-cinq et neuf cent soixante-quinze : l'intervalle à 95 %, de 1,1 à 6,7 %.
+
+81
+00:10:47.532 --> 00:10:56.565
+Voilà le message de la note : 3,8 % en moyenne en 2026, entre 1,9 et 5,7 % avec quatre chances sur cinq.
+
+82
+00:10:58.333 --> 00:11:07.967
+Avant d'ouvrir l'enveloppe, une précaution. Trois pistes des séances précédentes attendent aussi leur jugement.
+
+83
+00:11:08.767 --> 00:11:13.867
+La référence : une erreur de 0,787 au test, de 2021 à 2025.
+
+84
+00:11:14.667 --> 00:11:20.200
+Le réseau à douze cases, qui faisait moins bien au test : 0,885.
+
+85
+00:11:21.000 --> 00:11:25.233
+La correction de niveau, qui gagnait 3 % : 0,760.
+
+86
+00:11:26.033 --> 00:11:29.067
+L'hybride, qui gagnait 1 % : 0,777.
+
+87
+00:11:29.867 --> 00:11:37.674
+Combien de mois faudrait-il pour confirmer un tel gain ? Prenons la correction de niveau.
+
+88
+00:11:37.674 --> 00:11:44.516
+Son gain moyen en erreur quadratique vaut 0,0416, avec un écart-type de 0,253.
+
+89
+00:11:44.516 --> 00:11:55.067
+Pour que t atteigne deux, il faut n égale deux fois 0,253, divisé par 0,0416, le tout au carré : cent quarante-huit mois.
+
+90
+00:11:55.867 --> 00:12:00.237
+Plus de douze ans. Et quarante ans pour l'hybride.
+
+91
+00:12:00.237 --> 00:12:08.367
+Dix mois de 2026 peuvent donner un signe, pas une preuve. Il faut l'écrire avant de regarder.
+
+92
+00:12:09.667 --> 00:12:15.910
+Nous réestimons donc les quatre modèles avec les données allant jusqu'à
+
+93
+00:12:15.910 --> 00:12:22.154
+décembre 2025, et nous écrivons leurs douze prévisions dans un fichier.
+
+94
+00:12:22.154 --> 00:12:23.900
+Le fichier est daté.
+
+95
+00:12:24.700 --> 00:12:27.502
+On calcule aussi son empreinte :
+
+96
+00:12:27.502 --> 00:12:37.133
+une suite de caractères qui changerait entièrement si l'on modifiait un seul chiffre. Chacun peut la vérifier.
+
+97
+00:12:37.933 --> 00:12:46.764
+Une précision honnête. Janvier et février 2026 étaient déjà dans les fichiers de la Banque d'Algérie.
+
+98
+00:12:46.764 --> 00:12:53.933
+Nous les avons gardés à part. Les huit mois suivants, eux, ont été cherchés après.
+
+99
+00:12:55.733 --> 00:13:02.429
+Nous avons tous les chiffres. Voici la note qui les rassemble, en deux pages.
+
+100
+00:13:03.229 --> 00:13:11.996
+En haut, le message : 3,8 % en 2026, entre 1,9 et 5,7 % ; le profil du calendrier ; un modèle simple.
+
+101
+00:13:12.796 --> 00:13:15.996
+Puis les chiffres clés et l'éventail.
+
+102
+00:13:16.796 --> 00:13:27.729
+En deuxième page, pourquoi ce modèle : le tableau des erreurs, réseaux compris. Le plus simple est devant, aux trois horizons.
+
+103
+00:13:28.529 --> 00:13:31.529
+La vérification des intervalles.
+
+104
+00:13:32.329 --> 00:13:43.427
+Les limites : si l'inflation change de niveau, le modèle se trompe tous les mois, et les intervalles annuels sont trop étroits.
+
+105
+00:13:43.427 --> 00:13:45.262
+Retenez cette phrase.
+
+106
+00:13:46.062 --> 00:13:49.062
+Et comment tout refaire.
+
+107
+00:13:49.862 --> 00:13:58.096
+La note est finie. À partir de maintenant, on n'y touche plus. Nous pouvons ouvrir l'enveloppe.
+
+108
+00:13:59.867 --> 00:14:04.351
+Voici la prévision, telle que nous l'avons laissée.
+
+109
+00:14:04.351 --> 00:14:13.408
+Et voici, mois après mois, l'inflation observée de janvier à octobre 2026, d'après la Banque d'Algérie.
+
+110
+00:14:13.408 --> 00:14:18.300
+Octobre est calculé à partir des taux publiés par l'ONS.
+
+111
+00:14:19.100 --> 00:14:26.633
+Janvier : 1,35 % observé, 0,33 prévu. Hors de la bande à 80 %. Février : dans la bande.
+
+112
+00:14:27.433 --> 00:14:31.895
+Et mars. 3,51 % en un mois. Nous avions prévu 1,43.
+
+113
+00:14:31.895 --> 00:14:41.867
+Une partie de la hausse vient du Ramadan, et le modèle l'attendait. Le reste, non : l'écart vaut 2,8 écarts-types.
+
+114
+00:14:42.667 --> 00:14:54.300
+Avril, mai : au-dessus de la prévision, mais dans la bande. Juin et juillet : au-dessous. Puis août, septembre et octobre : tout près.
+
+115
+00:14:55.100 --> 00:15:01.660
+Au total, un mois sur dix sort de la bande à 95 %, deux de la bande à 80 %.
+
+116
+00:15:01.660 --> 00:15:07.433
+C'est ce qu'on attendait. Mois par mois, les intervalles ont tenu.
+
+117
+00:15:09.233 --> 00:15:18.767
+Et tous les mois ensemble ? Prenons les 999 trajectoires simulées, et la hausse moyenne des dix premiers mois.
+
+118
+00:15:19.567 --> 00:15:23.300
+Nous avions prévu 3,7 %. L'observé : 6,6 %.
+
+119
+00:15:24.100 --> 00:15:32.433
+Hors de l'intervalle à 95 %, de peu. Seulement 1,3 % des trajectoires simulées sont plus hautes.
+
+120
+00:15:33.233 --> 00:15:44.655
+Comment les mois peuvent-ils être justes, et l'ensemble faux ? Parce que janvier, mars, avril et mai se trompent dans le même sens.
+
+121
+00:15:44.655 --> 00:15:56.600
+L'indice additionne ces erreurs. L'inflation mensuelle moyenne est passée de 0,15 % en 2025 à 0,75 % en 2026 : le niveau a encore changé.
+
+122
+00:15:57.400 --> 00:16:04.220
+C'est la leçon de la séance 3.5, qui revient. Le modèle connaît le calendrier.
+
+123
+00:16:04.220 --> 00:16:13.400
+Il ne sait pas quand le niveau change. Et ce bilan s'écrit dans un addendum daté, sans retoucher la note.
+
+124
+00:16:15.200 --> 00:16:26.733
+D'où vient cette hausse ? L'indice des prix est une moyenne pondérée de huit groupes. On peut donc mesurer la contribution de chacun.
+
+125
+00:16:27.533 --> 00:16:37.700
+La contribution d'un groupe, c'est son poids, fois la hausse de son indice, divisé par l'indice d'ensemble de départ.
+
+126
+00:16:38.500 --> 00:16:46.011
+Calculons à la main, entre février et mars 2026. L'alimentation pèse 43 % de l'indice.
+
+127
+00:16:46.011 --> 00:16:51.600
+Son indice passe de 304,42 à 318,81. Contribution : 2,11 points.
+
+128
+00:16:52.400 --> 00:17:01.500
+Le groupe divers pèse moins de 9 %. Mais son indice bondit de 583,98 à 630,87. Contribution : 1,38 point.
+
+129
+00:17:02.300 --> 00:17:06.800
+En mars, les deux groupes font 3,49 points sur 3,51.
+
+130
+00:17:07.600 --> 00:17:18.200
+De décembre à septembre, 7,14 points sur 7,55. Les six autres groupes, la moitié du panier, ajoutent seulement 0,41 point.
+
+131
+00:17:19.400 --> 00:17:29.344
+Le changement de niveau n'est donc pas général. Il vient de deux groupes sur huit. C'est une piste pour la suite :
+
+132
+00:17:29.344 --> 00:17:39.200
+prévoir les groupes séparément. Le classeur, lui, ne dit pas quels produits, dans le groupe divers, ont augmenté.
+
+133
+00:17:41.000 --> 00:17:49.433
+Et les trois pistes ? Ouvrons le fichier figé, et calculons l'erreur de chacune sur les dix mois.
+
+134
+00:17:50.233 --> 00:17:53.233
+La référence : 0,829.
+
+135
+00:17:54.033 --> 00:17:57.033
+L'hybride : 0,847.
+
+136
+00:17:57.833 --> 00:18:00.800
+La correction de niveau : 0,886.
+
+137
+00:18:01.600 --> 00:18:04.567
+Le réseau à douze cases : 1,094.
+
+138
+00:18:05.367 --> 00:18:08.733
+Et deux repères : la constante, 1,156 ;
+
+139
+00:18:09.533 --> 00:18:12.500
+et le naïf saisonnier, 1,373.
+
+140
+00:18:13.300 --> 00:18:16.500
+Aucune des trois ne bat la référence.
+
+141
+00:18:17.300 --> 00:18:25.978
+Regardons la correction de niveau. En 2025, le modèle prévoyait trop haut, de 0,258 point par mois.
+
+142
+00:18:25.978 --> 00:18:32.465
+La correction a donc retiré la moitié, 0,129 point, à chaque mois de 2026.
+
+143
+00:18:32.465 --> 00:18:43.533
+Or le niveau est remonté : elle s'est trompée de sens. Elle suppose que l'erreur d'hier dure. Cette fois, elle s'est retournée.
+
+144
+00:18:44.333 --> 00:18:51.931
+Au test, ces pistes semblaient gagner un peu. Nous avions choisi de ne pas les adopter.
+
+145
+00:18:51.931 --> 00:19:01.800
+Dix mois ne prouvent pas qu'elles sont mauvaises. Mais ils montrent ce que vaut un petit gain, vu une seule fois.
+
+146
+00:19:03.600 --> 00:19:07.400
+L'exposé n'est pas la note lue à voix haute.
+
+147
+00:19:08.200 --> 00:19:15.567
+Première règle : un message par diapositive. Et le message principal dès la deuxième.
+
+148
+00:19:16.367 --> 00:19:20.433
+Deuxième : des phrases courtes, faciles à dire.
+
+149
+00:19:21.233 --> 00:19:27.617
+Troisième : chaque terme technique est suivi de son sens en mots simples.
+
+150
+00:19:27.617 --> 00:19:34.700
+Par exemple : intervalle de prévision, entre parenthèses, la bande d'incertitude.
+
+151
+00:19:35.500 --> 00:19:46.967
+Quatrième : douze minutes au plus, soit une douzaine de diapositives. Le diaporama de la séance suit ces règles ; il sert de modèle.
+
+152
+00:19:48.767 --> 00:19:53.967
+Voici la grille qui évaluera votre projet, sur vingt points.
+
+153
+00:19:54.767 --> 00:19:58.667
+Un : la question et les données, deux points.
+
+154
+00:19:59.467 --> 00:20:02.567
+Deux : les références, trois points.
+
+155
+00:20:03.367 --> 00:20:11.433
+Trois : les réseaux, sur le même découpage, avec arrêt précoce et cinq graines, trois points.
+
+156
+00:20:12.233 --> 00:20:15.433
+Quatre : l'évaluation, quatre points.
+
+157
+00:20:16.233 --> 00:20:20.200
+Cinq : le diagnostic des erreurs, deux points.
+
+158
+00:20:21.000 --> 00:20:26.300
+Six : la prévision et ses intervalles vérifiés, trois points.
+
+159
+00:20:27.100 --> 00:20:32.033
+Sept : la note, l'exposé et les programmes, trois points.
+
+160
+00:20:34.433 --> 00:20:41.242
+Et trois règles éliminatoires : présenter des données simulées comme réelles ;
+
+161
+00:20:41.242 --> 00:20:52.067
+remettre des résultats que les programmes ne refont pas ; inventer une référence. Dans ces trois cas, le projet reçoit zéro.
+
+162
+00:20:53.867 --> 00:20:56.867
+Faisons le bilan du projet.
+
+163
+00:20:57.667 --> 00:21:02.433
+Séance 3.1 : une question, et vingt-quatre ans de prix.
+
+164
+00:21:03.233 --> 00:21:08.867
+Séance 3.2 : une référence honnête, avec la saison et le Ramadan.
+
+165
+00:21:09.667 --> 00:21:13.833
+Séance 3.3 : des réseaux, qui ne la battent pas.
+
+166
+00:21:14.633 --> 00:21:22.367
+Séance 3.4 : la référence, réestimée chaque janvier, garde la plus petite erreur : 0,787.
+
+167
+00:21:23.167 --> 00:21:29.767
+Séance 3.5 : dans ses erreurs, il ne reste qu'un niveau, que rien n'annonce.
+
+168
+00:21:30.567 --> 00:21:38.367
+Séance 3.6 : une prévision, ses intervalles, et son verdict, sur dix mois jamais utilisés.
+
+169
+00:21:40.767 --> 00:21:48.142
+À vous. a : une prévision de 0,40 et un écart-type de 0,30. Quel intervalle à 95 % ?
+
+170
+00:21:48.142 --> 00:21:53.410
+b : douze intervalles à 80 %. Combien de sorties attend-on ?
+
+171
+00:21:53.410 --> 00:22:03.332
+c : l'indice vaut cent en décembre, puis l'inflation est de un pour cent en janvier et deux pour cent en février.
+
+172
+00:22:03.332 --> 00:22:05.967
+Que vaut l'indice en février ?
+
+173
+00:22:06.767 --> 00:22:10.667
+Mettez la vidéo en pause. Voici les réponses.
+
+174
+00:22:11.467 --> 00:22:22.667
+a : 0,40 plus ou moins 1,96 fois 0,30 : de moins 0,19 à 0,99. b : 20 % de douze, soit 2,4. c : cent fois 1,01 fois 1,02 : 103,02.
+
+175
+00:22:25.067 --> 00:22:28.967
+Chaque mois, l'ONS publie un nouveau chiffre.
+
+176
+00:22:29.767 --> 00:22:36.633
+Ajoutez une ligne au fichier, relancez le programme : le verdict se met à jour.
+
+177
+00:22:37.433 --> 00:22:46.523
+Et il reste une question ouverte, la plus intéressante : qu'est-ce qui annonce un changement de niveau ?
+
+178
+00:22:46.523 --> 00:22:52.467
+Le taux de change, les prix agricoles, la monnaie ? À vous de jouer.
+
+179
+00:22:53.267 --> 00:22:57.267
+Les références sont dans le chapitre de cours.
