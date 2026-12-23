@@ -1,0 +1,277 @@
+WEBVTT
+
+1
+00:00:06.000 --> 00:00:15.467
+Entraîner un réseau, c'est lui faire choisir des nombres : ses poids et ses biais. Mais combien y en a-t-il ?
+
+2
+00:00:16.267 --> 00:00:25.300
+Voici le réseau de l'épisode 8. Chaque trait porte un poids ; chaque neurone qui calcule porte un biais.
+
+3
+00:00:26.100 --> 00:00:35.200
+Savoir les compter, c'est mesurer la taille du modèle, et donc ce qu'il faudra de données pour l'estimer.
+
+4
+00:00:37.700 --> 00:00:46.200
+Premier objectif : donner les dimensions de chaque matrice de poids et de chaque vecteur de biais.
+
+5
+00:00:47.000 --> 00:00:53.000
+Deuxième objectif : établir la formule du nombre total de paramètres.
+
+6
+00:00:53.800 --> 00:01:01.867
+Troisième objectif : comparer des architectures, et les situer face à la régression linéaire.
+
+7
+00:01:03.667 --> 00:01:11.467
+Ouvrons nos quatre espaces, et revenons à une seule couche : deux entrées, trois neurones.
+
+8
+00:01:12.267 --> 00:01:18.658
+Écrivons la matrice des poids. Chaque coefficient correspond à un trait :
+
+9
+00:01:18.658 --> 00:01:24.700
+la ligne désigne le neurone d'arrivée, la colonne l'entrée de départ.
+
+10
+00:01:25.500 --> 00:01:33.933
+Trois neurones, donc trois lignes. Deux entrées, donc deux colonnes. Trois fois deux : six poids.
+
+11
+00:01:34.733 --> 00:01:43.167
+Le vecteur des biais, maintenant : un biais par neurone qui calcule. Trois neurones, trois biais.
+
+12
+00:01:43.967 --> 00:01:48.033
+Au total, cette couche possède neuf paramètres.
+
+13
+00:01:48.833 --> 00:02:00.200
+Généralisons. Une couche de n l neurones, qui reçoit n l moins 1 valeurs, possède une matrice à n l lignes et n l moins 1 colonnes.
+
+14
+00:02:01.000 --> 00:02:10.533
+Son nombre de paramètres est donc : n l fois n l moins 1, plus n l. Soit n l, facteur de n l moins 1, plus un.
+
+15
+00:02:11.333 --> 00:02:19.198
+Cette forme se lit bien : chaque neurone possède un poids par valeur reçue, plus un biais.
+
+16
+00:02:19.198 --> 00:02:23.567
+Exactement comme une régression avec sa constante.
+
+17
+00:02:25.365 --> 00:02:37.065
+Appliquons cette formule au réseau complet : 2, 3, 3, 2, 1. Reconstruisons-le.
+
+18
+00:02:37.865 --> 00:02:45.499
+Première couche : 3 neurones, 2 entrées. 3 fois 2, six poids ; 3 biais. Neuf paramètres.
+
+19
+00:02:46.299 --> 00:02:54.465
+Deuxième couche : 3 neurones, qui reçoivent 3 valeurs. Neuf poids, 3 biais : douze paramètres.
+
+20
+00:02:55.265 --> 00:03:02.732
+Troisième couche : 2 neurones, 3 valeurs reçues. Six poids, 2 biais : huit paramètres.
+
+21
+00:03:03.532 --> 00:03:11.065
+Couche de sortie : 1 neurone, 2 valeurs reçues. Deux poids, 1 biais : trois paramètres.
+
+22
+00:03:11.865 --> 00:03:18.199
+Additionnons chaque colonne. 23 poids, 9 biais. Au total : 32 paramètres.
+
+23
+00:03:18.999 --> 00:03:27.065
+Ce petit réseau, que l'on dessine en quelques secondes, contient déjà 32 nombres à apprendre.
+
+24
+00:03:28.865 --> 00:03:38.399
+Écrivons le résultat général. Pour un réseau de L couches, on additionne les paramètres de toutes les couches.
+
+25
+00:03:39.199 --> 00:03:48.499
+On range tous ces nombres dans un seul vecteur, noté thêta. C'est lui que l'apprentissage devra déterminer.
+
+26
+00:03:49.299 --> 00:03:57.099
+Déroulons-le pour notre réseau. Les six poids de la première couche, puis ses trois biais.
+
+27
+00:03:57.899 --> 00:04:02.132
+Les neuf poids et les trois biais de la deuxième.
+
+28
+00:04:02.932 --> 00:04:05.932
+Ceux de la troisième couche.
+
+29
+00:04:06.732 --> 00:04:09.732
+Et ceux de la sortie.
+
+30
+00:04:10.532 --> 00:04:20.165
+Trente-deux cases : thêta est un vecteur de dimension 32. Apprendre, ce sera chercher un point dans cet espace.
+
+31
+00:04:20.965 --> 00:04:27.732
+Vérifions la formule sur un autre réseau : 5 entrées, puis 8, 4 et 1 neurones.
+
+32
+00:04:28.532 --> 00:04:32.265
+8 fois 6 : 48. 4 fois 9 : 36. 1 fois 5 : 5.
+
+33
+00:04:33.065 --> 00:04:36.065
+Au total : 89 paramètres.
+
+34
+00:04:37.865 --> 00:04:44.632
+Comparons maintenant trois architectures. Toutes ont 10 entrées et une sortie.
+
+35
+00:04:45.432 --> 00:04:53.065
+Réseau A : une seule couche cachée de 64 neurones. 64 fois 11, plus 65 : 769 paramètres.
+
+36
+00:04:53.865 --> 00:05:03.399
+Réseau B : les mêmes 64 neurones, répartis en deux couches de 32. 352, plus 1 056, plus 33 : 1 441 paramètres.
+
+37
+00:05:04.199 --> 00:05:11.499
+Réseau C : deux couches de 64 neurones. 704, plus 4 160, plus 65 : 4 929 paramètres.
+
+38
+00:05:12.299 --> 00:05:22.465
+Lisons ce résultat. A et B ont le même nombre de neurones cachés ; pourtant B a presque deux fois plus de paramètres.
+
+39
+00:05:23.265 --> 00:05:28.465
+Quant au réseau C, il en compte plus de six fois plus que A.
+
+40
+00:05:29.265 --> 00:05:33.722
+La raison est dans le produit n l fois n l moins 1.
+
+41
+00:05:33.722 --> 00:05:41.499
+Entre deux couches cachées, chaque neurone est relié à tous ceux de la couche précédente.
+
+42
+00:05:42.299 --> 00:05:47.286
+Entre deux couches de largeur n, il y a n au carré poids.
+
+43
+00:05:47.286 --> 00:05:54.899
+Doubler la largeur quadruple ce bloc : 32 fois 32 donne 1 024 ; 64 fois 64 donne 4 096.
+
+44
+00:05:56.699 --> 00:06:03.999
+Situons ces nombres par rapport à l'économétrie. Prenons dix variables explicatives.
+
+45
+00:06:04.799 --> 00:06:11.732
+La régression linéaire estime dix coefficients et une constante : 11 paramètres.
+
+46
+00:06:12.532 --> 00:06:19.465
+Notre réseau A, le plus petit des trois, en compte 769 : soixante-dix fois plus.
+
+47
+00:06:20.265 --> 00:06:31.899
+Supposons, à titre d'illustration, un échantillon de 200 observations : un ordre de grandeur courant pour des séries macroéconomiques.
+
+48
+00:06:32.699 --> 00:06:41.032
+Pour la régression : 200 observations pour 11 paramètres. Environ 18 observations par paramètre.
+
+49
+00:06:41.832 --> 00:06:51.465
+Pour le réseau : les mêmes 200 observations, mais 769 paramètres. Environ un quart d'observation par paramètre.
+
+50
+00:06:52.265 --> 00:06:56.633
+Le réseau a plus de paramètres que d'observations.
+
+51
+00:06:56.633 --> 00:07:04.932
+Il a donc la capacité d'apprendre l'échantillon par cœur, au lieu d'en dégager la loi générale.
+
+52
+00:07:05.732 --> 00:07:10.797
+Ce n'est pas interdit, et c'est même fréquent en pratique.
+
+53
+00:07:10.797 --> 00:07:20.665
+Mais cela impose des précautions, que nous étudierons à l'épisode 21 : validation, régularisation, arrêt précoce.
+
+54
+00:07:22.465 --> 00:07:32.099
+Dernière différence avec la régression : peut-on interpréter un poids comme on interprète un coefficient bêta ?
+
+55
+00:07:32.899 --> 00:07:42.199
+Reprenons les nombres de l'épisode 6. Pour l'entrée 1, 2, les trois neurones cachés produisent 1, 0 et 1,5.
+
+56
+00:07:42.999 --> 00:07:50.339
+La sortie est une somme : chaque activation multipliée par son poids, plus le biais.
+
+57
+00:07:50.339 --> 00:07:55.232
+Avec les poids 0,5 ; moins 1 ; et 2, et un biais de 0,1.
+
+58
+00:07:56.032 --> 00:08:05.765
+Échangeons maintenant deux neurones cachés, le premier et le troisième, chacun emportant ses poids et son biais.
+
+59
+00:08:06.565 --> 00:08:14.093
+Les matrices ont changé : les lignes de W 1 sont permutées, les colonnes de W 2 aussi.
+
+60
+00:08:14.093 --> 00:08:19.432
+Mais la somme contient les mêmes termes, dans un autre ordre.
+
+61
+00:08:20.232 --> 00:08:31.765
+La sortie est identique : 3,6. Et c'est vrai pour toute entrée. Deux vecteurs thêta différents décrivent exactement la même fonction.
+
+62
+00:08:32.565 --> 00:08:42.799
+Avec trois neurones cachés, il y a 3 factorielle, soit 6 façons de les ordonner : au moins 6 écritures du même réseau.
+
+63
+00:08:43.599 --> 00:08:55.599
+Conséquence : un poids pris isolément n'a pas de signification propre. On interprète ce que calcule le réseau, pas ses paramètres un à un.
+
+64
+00:08:57.399 --> 00:09:00.365
+Résumons.
+
+65
+00:09:01.165 --> 00:09:10.632
+Chaque couche possède une matrice de poids, à n l lignes et n l moins 1 colonnes, et un vecteur de n l biais.
+
+66
+00:09:11.432 --> 00:09:19.499
+Le nombre total de paramètres est la somme, sur les couches, de n l fois n l moins 1 plus un.
+
+67
+00:09:20.299 --> 00:09:28.199
+La largeur coûte cher : entre deux couches larges, le nombre de poids croît comme le carré.
+
+68
+00:09:28.999 --> 00:09:38.199
+Enfin, thêta dépasse souvent le nombre d'observations, et ses composantes ne s'interprètent pas une à une.
+
+69
+00:09:39.799 --> 00:09:48.832
+Nous savons ce que contient le réseau. Il est temps de le faire calculer, de l'entrée jusqu'à la sortie.

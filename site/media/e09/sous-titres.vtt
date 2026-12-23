@@ -1,0 +1,273 @@
+WEBVTT
+
+1
+00:00:06.000 --> 00:00:12.560
+Depuis l'épisode 3, nous savons pourquoi une activation est indispensable :
+
+2
+00:00:12.560 --> 00:00:18.333
+sans elle, un réseau entier se réduit à une seule fonction affine.
+
+3
+00:00:19.133 --> 00:00:27.367
+Mais laquelle choisir ? Il en existe plusieurs, et elles ne se comportent pas de la même façon.
+
+4
+00:00:28.167 --> 00:00:39.633
+Pour chacune, nous poserons les mêmes questions : sa formule, sa courbe, les valeurs qu'elle peut prendre, sa dérivée, et son usage.
+
+5
+00:00:42.133 --> 00:00:47.500
+Premier objectif : tracer et lire les cinq fonctions usuelles.
+
+6
+00:00:48.300 --> 00:00:55.667
+Deuxième objectif : calculer leurs dérivées. Elles seront au cœur de l'apprentissage.
+
+7
+00:00:56.467 --> 00:01:00.700
+Troisième objectif : savoir où chacune s'emploie.
+
+8
+00:01:02.500 --> 00:01:14.600
+Ouvrons nos quatre espaces, et commençons par la plus ancienne : la sigmoïde, ou fonction logistique.
+
+9
+00:01:15.400 --> 00:01:25.300
+Calculons cinq valeurs. En moins 4 : 0,018. En moins 2 : 0,119. En zéro : exactement un demi. Puis 0,881 et 0,982.
+
+10
+00:01:26.100 --> 00:01:35.733
+Relions les points : une courbe en S, toujours croissante, coincée entre deux droites horizontales, zéro et un.
+
+11
+00:01:36.533 --> 00:01:46.333
+Son ensemble image est l'intervalle ouvert de 0 à 1. C'est pourquoi on peut lire sa sortie comme une probabilité.
+
+12
+00:01:48.133 --> 00:01:54.567
+Sa dérivée, maintenant. On dérive l'inverse de 1 plus e puissance moins z.
+
+13
+00:01:55.367 --> 00:02:03.267
+On sépare la fraction en deux facteurs. Le premier est sigma. Le second vaut 1 moins sigma.
+
+14
+00:02:04.067 --> 00:02:15.867
+D'où une formule remarquable : la dérivée de la sigmoïde est sigma, fois 1 moins sigma. Elle se calcule à partir de la sortie elle-même.
+
+15
+00:02:17.667 --> 00:02:24.700
+En zéro : un demi fois un demi. La pente vaut un quart. C'est sa valeur maximale.
+
+16
+00:02:25.500 --> 00:02:32.267
+En 4 : 0,982 fois 0,018. La pente tombe à 0,018 : la courbe est presque plate.
+
+17
+00:02:33.067 --> 00:02:39.538
+C'est la limite de la sigmoïde : dès que z s'éloigne de zéro, elle sature.
+
+18
+00:02:39.538 --> 00:02:46.533
+Sa dérivée s'écrase, et l'apprentissage, qui repose sur cette dérivée, ralentit.
+
+19
+00:02:47.333 --> 00:02:54.100
+On la réserve donc surtout à la couche de sortie d'une classification binaire.
+
+20
+00:02:55.900 --> 00:03:06.200
+Deuxième fonction : la tangente hyperbolique, notée tanh.
+
+21
+00:03:07.000 --> 00:03:13.167
+Cinq valeurs encore : moins 0,964 ; moins 0,762 ; zéro ; 0,762 ; 0,964.
+
+22
+00:03:13.967 --> 00:03:23.700
+La courbe a la même forme en S que la sigmoïde. Mais elle varie entre moins 1 et 1, et elle passe par l'origine.
+
+23
+00:03:24.500 --> 00:03:35.533
+Ses sorties sont centrées sur zéro : autant de valeurs positives que négatives. C'est un avantage pour les couches qui suivent.
+
+24
+00:03:37.333 --> 00:03:42.267
+Sa dérivée est tout aussi simple : 1 moins tanh au carré.
+
+25
+00:03:43.067 --> 00:03:54.367
+En zéro, la pente vaut 1 : quatre fois plus que la sigmoïde. Mais en 2, elle n'est déjà plus que de 0,071. Tanh sature elle aussi.
+
+26
+00:03:55.167 --> 00:04:05.767
+En réalité, tanh et la sigmoïde sont cousines : tanh de z égale 2 sigma de 2 z, moins 1. Une sigmoïde étirée et recentrée.
+
+27
+00:04:06.567 --> 00:04:15.667
+On la rencontre surtout dans les couches cachées de réseaux peu profonds, et dans les réseaux récurrents.
+
+28
+00:04:17.467 --> 00:04:25.467
+Troisième fonction, que nous connaissons depuis l'épisode 2 : ReLU, le maximum entre 0 et z.
+
+29
+00:04:26.267 --> 00:04:37.200
+Sa dérivée vaut 1 dès que z est positif. Aucune saturation de ce côté : la pente ne faiblit jamais. Et le calcul est immédiat.
+
+30
+00:04:38.000 --> 00:04:46.067
+En 2011, Glorot, Bordes et Bengio ont montré son intérêt pour entraîner des réseaux profonds.
+
+31
+00:04:49.267 --> 00:04:57.000
+Son défaut est de l'autre côté. Pour z négatif, la sortie est nulle, et la dérivée aussi.
+
+32
+00:04:57.800 --> 00:05:06.804
+Un neurone dont z reste négatif pour toutes les observations ne reçoit plus aucun signal de correction.
+
+33
+00:05:06.804 --> 00:05:11.000
+Il cesse d'apprendre : on parle de neurone mort.
+
+34
+00:05:11.800 --> 00:05:20.233
+D'où une variante : Leaky ReLU. Au lieu de zéro, on garde une petite pente alpha du côté négatif.
+
+35
+00:05:21.033 --> 00:05:30.233
+En pratique, alpha est très petit, souvent 0,01. Nous prenons 0,1 pour que la pente se voie sur le dessin.
+
+36
+00:05:31.033 --> 00:05:39.100
+Pour z négatif, on multiplie par 0,1 : moins 0,2 ; moins 0,1. Pour z positif, rien ne change.
+
+37
+00:05:39.900 --> 00:05:48.667
+La dérivée vaut alpha à gauche, 1 à droite : elle ne s'annule jamais. Le neurone ne peut plus mourir.
+
+38
+00:05:50.467 --> 00:06:01.400
+Dernière fonction, d'une nature différente. Les quatre précédentes transforment un nombre. Softmax transforme tout un vecteur.
+
+39
+00:06:02.200 --> 00:06:10.100
+Chaque composante est une exponentielle, divisée par la somme de toutes les exponentielles.
+
+40
+00:06:10.900 --> 00:06:20.533
+Premier cas, déjà calculé à l'épisode précédent : z égale 2, 1, 0. Les probabilités sont 0,665 ; 0,245 ; 0,090.
+
+41
+00:06:21.333 --> 00:06:29.933
+Deuxième cas : ajoutons 1 à chaque composante. z devient 3, 2, 1. Que deviennent les probabilités ?
+
+42
+00:06:30.733 --> 00:06:42.267
+Ajouter une constante c revient à multiplier chaque exponentielle par e puissance c. Ce facteur se simplifie entre le haut et le bas.
+
+43
+00:06:43.067 --> 00:06:52.100
+Les probabilités ne changent donc pas. Seuls comptent les écarts entre les composantes, pas leur niveau.
+
+44
+00:06:52.900 --> 00:07:03.567
+Troisième cas : doublons les écarts. z égale 4, 2, 0. Les exponentielles valent 54,598 ; 7,389 ; et 1. Leur somme : 62,987.
+
+45
+00:07:04.367 --> 00:07:12.000
+On divise : 0,867 ; 0,117 ; 0,016. La première classe écrase maintenant les deux autres.
+
+46
+00:07:12.800 --> 00:07:18.313
+Plus les écarts sont grands, plus la distribution est tranchée.
+
+47
+00:07:18.313 --> 00:07:25.400
+Softmax s'emploie à la couche de sortie d'une classification à plusieurs classes.
+
+48
+00:07:27.200 --> 00:07:33.200
+Comparons. Traçons les quatre fonctions scalaires sur le même repère.
+
+49
+00:07:34.000 --> 00:07:37.000
+La sigmoïde : bornée entre 0 et 1.
+
+50
+00:07:37.800 --> 00:07:41.433
+Tanh : bornée entre moins 1 et 1, centrée.
+
+51
+00:07:42.233 --> 00:07:45.967
+ReLU : nulle à gauche, sans borne à droite.
+
+52
+00:07:46.767 --> 00:07:51.633
+Leaky ReLU : comme ReLU, avec une légère pente à gauche.
+
+53
+00:07:53.433 --> 00:08:03.933
+Rassemblons leurs propriétés dans un tableau : l'ensemble image, la plus grande valeur de la dérivée, et l'usage courant.
+
+54
+00:08:05.733 --> 00:08:09.147
+Pourquoi regarder la dérivée maximale ?
+
+55
+00:08:09.147 --> 00:08:18.600
+Parce que la rétropropagation, nous le verrons, multiplie les dérivées des activations, couche après couche.
+
+56
+00:08:19.400 --> 00:08:26.821
+Avec la sigmoïde, chaque couche multiplie au mieux par un quart. Sur quatre couches :
+
+57
+00:08:26.821 --> 00:08:34.067
+0,0039. Le signal de correction s'évanouit avant d'atteindre les premières couches.
+
+58
+00:08:34.867 --> 00:08:42.373
+Avec ReLU, sur les neurones actifs, chaque facteur vaut 1 : le signal traverse intact.
+
+59
+00:08:42.373 --> 00:08:49.967
+C'est la raison principale de son succès dans les couches cachées des réseaux profonds.
+
+60
+00:08:50.767 --> 00:08:56.442
+Un repère, donc, et non une loi : ReLU pour les couches cachées ;
+
+61
+00:08:56.442 --> 00:09:06.133
+pour la sortie, l'activation que dicte le problème. Aucune fonction n'est la meilleure en toutes circonstances.
+
+62
+00:09:07.933 --> 00:09:13.267
+Résumons les cinq fonctions, avec leur dérivée.
+
+63
+00:09:14.067 --> 00:09:18.300
+La sigmoïde, de dérivée sigma fois 1 moins sigma.
+
+64
+00:09:19.100 --> 00:09:22.467
+Tanh, de dérivée 1 moins tanh au carré.
+
+65
+00:09:23.267 --> 00:09:26.233
+ReLU, de dérivée 0 ou 1.
+
+66
+00:09:27.033 --> 00:09:30.000
+Leaky ReLU, de dérivée alpha ou 1.
+
+67
+00:09:30.800 --> 00:09:38.433
+Et softmax, dont nous calculerons la dérivée avec la fonction de perte qui l'accompagne.
+
+68
+00:09:40.033 --> 00:09:50.967
+Nous connaissons maintenant toutes les pièces d'un réseau. Avant de le faire calculer, comptons précisément ce qu'il contient.

@@ -1,0 +1,285 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:20.767
+Rappelez-vous l'épisode 2 : un neurone seul coupe le plan par une droite. D'un côté il est actif, de l'autre il est éteint.
+
+2
+00:00:21.567 --> 00:00:32.067
+Une seule droite, c'est peu. Pour découper le plan plus finement, il faut plusieurs neurones qui travaillent côte à côte.
+
+3
+00:00:32.867 --> 00:00:41.967
+Plusieurs neurones, alimentés par les mêmes entrées : c'est ce qu'on appelle une couche. Construisons-la.
+
+4
+00:00:44.467 --> 00:00:52.467
+Premier objectif : assembler la couche, pièce par pièce, et écrire une équation par neurone.
+
+5
+00:00:53.267 --> 00:00:58.633
+Deuxième objectif : calculer sa sortie pour une entrée donnée.
+
+6
+00:00:59.433 --> 00:01:06.533
+Troisième objectif : comprendre, sur un dessin, ce que la couche fait aux données.
+
+7
+00:01:08.333 --> 00:01:11.300
+Ouvrons nos quatre espaces.
+
+8
+00:01:12.100 --> 00:01:20.237
+Définition : une couche dense réunit plusieurs neurones qui reçoivent tous les mêmes entrées.
+
+9
+00:01:20.237 --> 00:01:24.700
+Chacun garde ses propres poids et son propre biais.
+
+10
+00:01:25.500 --> 00:01:28.467
+Deux entrées, x1 et x2.
+
+11
+00:01:29.267 --> 00:01:38.133
+Premier neurone. Deux connexions, une par entrée, avec leurs poids : w 1 1 et w 1 2. Et son biais, b1.
+
+12
+00:01:38.933 --> 00:01:47.167
+Son équation : z1 égale w 1 1 x1, plus w 1 2 x2, plus b1. Puis l'activation : a1 égale f de z1.
+
+13
+00:01:48.567 --> 00:01:58.367
+Deuxième neurone. Il reçoit les mêmes entrées, mais par ses propres connexions : w 2 1 et w 2 2. Et son biais b2.
+
+14
+00:01:59.167 --> 00:02:04.767
+Même forme d'équation, avec ses paramètres à lui.
+
+15
+00:02:06.167 --> 00:02:10.600
+Troisième neurone : poids w 3 1 et w 3 2, biais b3.
+
+16
+00:02:11.400 --> 00:02:16.333
+Et une troisième équation.
+
+17
+00:02:17.733 --> 00:02:26.600
+Trois équations de même forme. On les résume en une seule, avec un indice j qui numérote les neurones.
+
+18
+00:02:27.400 --> 00:02:36.067
+Convention : dans w j i, le premier indice est le neurone d'arrivée ; le second, l'entrée de départ.
+
+19
+00:02:37.867 --> 00:02:46.733
+Comptons les paramètres. Chaque neurone en a trois : deux poids et un biais. La couche en a donc neuf.
+
+20
+00:02:47.533 --> 00:02:53.433
+En général : m neurones, n entrées, donc m fois n plus 1 paramètres.
+
+21
+00:02:55.233 --> 00:03:04.167
+Passons aux nombres. L'activation sera ReLU. Et voici les paramètres de la couche, neurone par neurone.
+
+22
+00:03:04.967 --> 00:03:08.167
+Les entrées valent 1 et 2.
+
+23
+00:03:08.967 --> 00:03:12.933
+Premier neurone : poids 1 et 1, biais moins 2.
+
+24
+00:03:13.733 --> 00:03:25.500
+1 fois 1, plus 1 fois 2, moins 2 : z1 vaut 1.
+
+25
+00:03:26.300 --> 00:03:32.533
+z1 est positif : ReLU le laisse passer. a1 vaut 1. Le neurone est actif.
+
+26
+00:03:34.033 --> 00:03:38.267
+Deuxième neurone : poids 1 et moins 1, biais 0,5.
+
+27
+00:03:39.067 --> 00:03:49.767
+1 moins 2 plus 0,5 : z2 vaut moins 0,5.
+
+28
+00:03:50.567 --> 00:03:57.067
+z2 est négatif : ReLU le remplace par zéro. Le deuxième neurone est éteint.
+
+29
+00:03:58.567 --> 00:04:03.067
+Troisième neurone : poids moins 1 et 0,5, biais 1,5.
+
+30
+00:04:03.867 --> 00:04:14.200
+Moins 1, plus 1, plus 1,5 : z3 vaut 1,5.
+
+31
+00:04:15.000 --> 00:04:20.300
+z3 est positif : a3 vaut 1,5. Le troisième neurone est actif.
+
+32
+00:04:21.800 --> 00:04:32.167
+Rassemblons les trois résultats dans un tableau.
+
+33
+00:04:32.967 --> 00:04:43.633
+Même entrée, trois réponses différentes : chaque neurone regarde les données à sa manière. Deux sont actifs, un est éteint.
+
+34
+00:04:45.433 --> 00:04:53.867
+Que fait la couche, vue d'en haut ? Traçons le plan des entrées : x1 en abscisse, x2 en ordonnée.
+
+35
+00:04:54.667 --> 00:05:01.600
+Premier neurone. Sa frontière : z1 égale zéro, c'est-à-dire x2 égale 2 moins x1.
+
+36
+00:05:02.400 --> 00:05:08.200
+Au-dessus de cette droite, z1 est positif : le neurone 1 est actif.
+
+37
+00:05:09.800 --> 00:05:14.000
+Deuxième neurone : x2 égale x1 plus 0,5.
+
+38
+00:05:14.800 --> 00:05:18.000
+Il est actif en dessous de sa droite.
+
+39
+00:05:19.600 --> 00:05:23.800
+Troisième neurone : x2 égale 2 x1 moins 3.
+
+40
+00:05:24.600 --> 00:05:27.633
+Il est actif à gauche de sa droite.
+
+41
+00:05:29.233 --> 00:05:35.833
+Trois neurones, trois droites. Ensemble, elles découpent le plan en régions.
+
+42
+00:05:36.633 --> 00:05:41.351
+Plaçons notre entrée : le point de coordonnées 1 et 2.
+
+43
+00:05:41.351 --> 00:05:49.300
+Il est au-dessus de la première droite, au-dessus de la deuxième, à gauche de la troisième.
+
+44
+00:05:50.100 --> 00:06:00.867
+C'est ce que disait le calcul : neurones 1 et 3 actifs, neurone 2 éteint. Tous les points de cette région ont le même motif.
+
+45
+00:06:01.667 --> 00:06:09.467
+Changeons de région : le point de coordonnées 3 et 1. Calculons ses trois pré-activations.
+
+46
+00:06:10.267 --> 00:06:20.267
+2, puis 2,5, puis moins 1. Cette fois, ce sont les neurones 1 et 2 qui sont actifs, et le troisième qui est éteint.
+
+47
+00:06:21.067 --> 00:06:30.161
+Autre région, autre motif. À l'intérieur d'une région, la couche se comporte comme une fonction affine ;
+
+48
+00:06:30.161 --> 00:06:33.833
+d'une région à l'autre, la formule change.
+
+49
+00:06:34.633 --> 00:06:42.633
+C'est ainsi que des morceaux droits, assemblés, finissent par dessiner des formes complexes.
+
+50
+00:06:44.433 --> 00:06:52.433
+Combien de régions une couche peut-elle créer ? Comptons, en ajoutant les droites une à une.
+
+51
+00:06:53.233 --> 00:06:56.733
+Une droite : deux régions.
+
+52
+00:06:57.833 --> 00:07:03.033
+Une deuxième droite coupe chacune des deux : quatre régions.
+
+53
+00:07:04.133 --> 00:07:11.667
+La troisième droite traverse trois régions et les coupe chacune en deux : sept régions.
+
+54
+00:07:12.767 --> 00:07:24.833
+La règle générale : chaque nouvelle droite ajoute autant de régions qu'elle en traverse. On obtient 1, plus m, plus m fois m moins 1 sur 2.
+
+55
+00:07:25.633 --> 00:07:31.367
+Vérifions pour trois droites : 1 plus 3 plus 3. Nous retrouvons 7.
+
+56
+00:07:32.167 --> 00:07:41.367
+Et pour dix neurones : 1 plus 10 plus 45. Jusqu'à 56 régions, avec seulement dix neurones et deux entrées.
+
+57
+00:07:42.167 --> 00:07:53.633
+Attention : c'est un maximum, pas une garantie. Il suppose des droites en position générale ; un réseau mal réglé peut en gaspiller.
+
+58
+00:07:55.433 --> 00:08:02.967
+Revenons à la couche, avec ses valeurs calculées. Que produit-elle, au bout du compte ?
+
+59
+00:08:03.767 --> 00:08:11.500
+Trois nombres. Rangeons-les dans un vecteur colonne : le vecteur des activations, noté A.
+
+60
+00:08:12.300 --> 00:08:19.641
+En entrée, un vecteur à deux composantes. En sortie, un vecteur à trois composantes.
+
+61
+00:08:19.641 --> 00:08:25.233
+La couche a fabriqué trois nouvelles variables à partir de deux.
+
+62
+00:08:26.033 --> 00:08:36.633
+L'économètre y verra trois indices synthétiques, construits à partir des mêmes données, avec des pondérations différentes.
+
+63
+00:08:38.433 --> 00:08:48.167
+Et ensuite ? Ce vecteur A devient l'entrée de la couche suivante, exactement comme X était l'entrée de celle-ci.
+
+64
+00:08:48.967 --> 00:08:56.700
+Empiler des couches, c'est enchaîner ces transformations. Nous y viendrons à l'épisode 8.
+
+65
+00:08:58.500 --> 00:09:02.033
+Résumons ce que nous savons d'une couche.
+
+66
+00:09:02.833 --> 00:09:08.833
+Une couche réunit plusieurs neurones qui reçoivent les mêmes entrées.
+
+67
+00:09:09.633 --> 00:09:15.867
+Chaque neurone a son équation : une somme pondérée, puis une activation.
+
+68
+00:09:16.667 --> 00:09:20.467
+La couche compte m fois n plus 1 paramètres.
+
+69
+00:09:21.267 --> 00:09:29.500
+Géométriquement, chaque neurone trace une frontière, et l'ensemble découpe l'espace en régions.
+
+70
+00:09:30.300 --> 00:09:36.100
+Enfin, la sortie est un vecteur, qui alimentera la couche suivante.
+
+71
+00:09:37.700 --> 00:09:49.433
+Trois équations pour trois neurones, c'est encore lisible. Mais pour cent neurones ? Il nous faut une écriture compacte : les matrices.

@@ -1,0 +1,277 @@
+WEBVTT
+
+1
+00:00:06.000 --> 00:00:12.333
+Voici deux cents points. Ils dessinent une vague, brouillée par du bruit.
+
+2
+00:00:13.133 --> 00:00:25.200
+Et voici une machine. Elle ne connaît ni la formule de cette vague, ni même sa forme. Au départ, sa réponse ignore complètement les points.
+
+3
+00:00:26.000 --> 00:00:36.333
+On lui montre les points. Une fois, cinq fois, vingt fois, cent fois. À chaque passage, elle corrige un peu sa réponse.
+
+4
+00:00:37.133 --> 00:00:43.595
+Personne ne lui a dit quoi dessiner. Elle l'a appris, à partir d'exemples.
+
+5
+00:00:43.595 --> 00:00:51.367
+Cette machine est un perceptron multicouche : en anglais, Multi-Layer Perceptron, ou MLP.
+
+6
+00:00:52.167 --> 00:01:00.642
+Celle-ci n'a que 49 nombres réglables, et elle a fait mille corrections. Les points sont simulés.
+
+7
+00:01:00.642 --> 00:01:09.467
+Mais le principe est celui des plus grands réseaux. Comment fait-elle ? C'est l'objet de cette série.
+
+8
+00:01:11.267 --> 00:01:23.433
+Dans toute la série, l'écran sera divisé en quatre espaces, qui se répondent. Découvrons-les avec la brique de base : le neurone artificiel.
+
+9
+00:01:24.233 --> 00:01:34.900
+En haut à gauche, la théorie : l'idée, en une phrase. Un neurone fait la somme pondérée de ses entrées, puis la transforme.
+
+10
+00:01:35.700 --> 00:01:46.524
+En bas à gauche, le graphique : ce que l'on peut voir. Deux entrées ; deux poids, qui disent l'importance de chaque entrée ;
+
+11
+00:01:46.524 --> 00:01:53.333
+un biais ; la somme, notée z ; puis une fonction d'activation, et la sortie a.
+
+12
+00:01:54.133 --> 00:02:04.367
+En haut à droite, les mathématiques : la même chose, écrite. z égale w 1 x 1, plus w 2 x 2, plus b. Et a égale f de z.
+
+13
+00:02:05.167 --> 00:02:15.556
+En bas à droite, le numérique : des nombres, que vous pouvez refaire à la main. 0,2 fois 1, plus 0,4 fois 2, plus 0,1 :
+
+14
+00:02:15.556 --> 00:02:23.500
+cela fait 1,1. Avec l'activation ReLU, qui garde les valeurs positives, la sortie vaut 1,1.
+
+15
+00:02:24.300 --> 00:02:28.868
+Remarquez les couleurs. Elles ne changeront jamais :
+
+16
+00:02:28.868 --> 00:02:39.497
+les entrées en bleu, les poids en orange, le biais en rose, la somme en violet, l'activation en vert, la sortie en jaune.
+
+17
+00:02:39.497 --> 00:02:44.300
+Un même objet garde sa couleur dans les quatre espaces.
+
+18
+00:02:46.100 --> 00:02:57.400
+Un neurone seul ne va pas loin. Mais on peut en placer plusieurs côte à côte, qui lisent tous les mêmes entrées. C'est une couche.
+
+19
+00:02:58.200 --> 00:03:08.867
+Puis une seconde couche, qui lit les sorties de la première. Et enfin un neurone de sortie, qui donne la réponse du réseau.
+
+20
+00:03:09.667 --> 00:03:19.713
+Voilà un perceptron multicouche. Les entrées ; des couches dites cachées, parce qu'on n'observe pas leurs valeurs ;
+
+21
+00:03:19.713 --> 00:03:24.867
+et la sortie. L'information le traverse de gauche à droite.
+
+22
+00:03:25.667 --> 00:03:34.576
+Pour le mathématicien, ce n'est qu'une fonction : à des entrées x, elle associe une réponse y chapeau.
+
+23
+00:03:34.576 --> 00:03:42.000
+Mais une fonction à réglages : tous ses poids et tous ses biais, que l'on note thêta.
+
+24
+00:03:42.800 --> 00:03:49.667
+Comptons-les, pour ce petit réseau : 9, plus 12, plus 4. Vingt-cinq paramètres.
+
+25
+00:03:50.467 --> 00:04:02.267
+Toute la question est là : quelles valeurs leur donner ? Apprendre, pour un réseau, c'est trouver de bonnes valeurs pour ses paramètres.
+
+26
+00:04:04.067 --> 00:04:12.202
+Comment trouver ces valeurs ? En répétant trois gestes : prévoir, mesurer l'erreur, corriger.
+
+27
+00:04:12.202 --> 00:04:17.800
+Voyons-le sur le modèle le plus simple qui soit : un seul poids.
+
+28
+00:04:18.600 --> 00:04:24.717
+Quatre observations fictives. Et un modèle : y chapeau égale w fois x.
+
+29
+00:04:24.717 --> 00:04:30.833
+Une droite qui passe par l'origine ; son seul réglage est sa pente, w.
+
+30
+00:04:31.633 --> 00:04:37.867
+Premier geste : prévoir. Partons de w égale 1. La droite passe trop bas.
+
+31
+00:04:38.667 --> 00:04:48.270
+Deuxième geste : mesurer l'erreur. Les traits rouges sont les écarts entre les prévisions et les observations.
+
+32
+00:04:48.270 --> 00:04:53.333
+On les résume par un seul nombre, la perte J : ici, 4,875.
+
+33
+00:04:54.133 --> 00:05:03.493
+Troisième geste : corriger. La dérivée de la perte indique dans quel sens tourner la droite, et de combien.
+
+34
+00:05:03.493 --> 00:05:08.567
+Un petit pas : w passe à 1,165, et la perte tombe à 3,616.
+
+35
+00:05:09.367 --> 00:05:13.656
+Et l'on recommence. Cinq pas, dix pas, vingt pas.
+
+36
+00:05:13.656 --> 00:05:22.233
+La droite se redresse, les traits rouges raccourcissent, la perte descend : 1,231 ; 0,513 ; 0,344.
+
+37
+00:05:23.033 --> 00:05:34.233
+Elle ne tombera pas à zéro : aucune droite ne passe par ces quatre points. La meilleure pente est 2,1 ; et nous y sommes presque.
+
+38
+00:05:35.033 --> 00:05:42.799
+Un réseau entier apprend exactement ainsi. Il a des milliers de poids au lieu d'un seul ;
+
+39
+00:05:42.799 --> 00:05:52.833
+mais la boucle est la même. Toute la difficulté, et toute la beauté, est de calculer la correction de chaque poids.
+
+40
+00:05:54.633 --> 00:05:59.233
+Cette idée a une histoire. En voici quelques repères.
+
+41
+00:06:00.033 --> 00:06:07.333
+1943 : McCulloch et Pitts décrivent un neurone formel, qui calcule par tout ou rien.
+
+42
+00:06:08.133 --> 00:06:14.633
+1958 : Rosenblatt propose le perceptron, une machine qui apprend ses poids.
+
+43
+00:06:15.433 --> 00:06:26.367
+1986 : Rumelhart, Hinton et Williams font connaître la rétropropagation, qui permet d'entraîner des réseaux à couches cachées.
+
+44
+00:06:27.167 --> 00:06:35.333
+1989 : le théorème d'approximation universelle établit ce que ces réseaux peuvent représenter.
+
+45
+00:06:36.133 --> 00:06:47.933
+Entre 2010 et 2015, de meilleures initialisations et de meilleurs optimiseurs rendent l'entraînement des réseaux profonds bien plus sûr.
+
+46
+00:06:48.733 --> 00:06:52.967
+Chacun de ces jalons a son épisode dans la série.
+
+47
+00:06:54.767 --> 00:07:01.100
+Pourquoi un économiste, un statisticien, s'intéresserait-il à cet outil ?
+
+48
+00:07:01.900 --> 00:07:13.100
+Parce que la régression linéaire impose la forme de la relation, alors que le perceptron multicouche la cherche dans les données.
+
+49
+00:07:13.900 --> 00:07:23.700
+À l'épisode 23, sur des données simulées où la relation est courbe, l'erreur de prévision passera de 5,47 à 4,17.
+
+50
+00:07:24.500 --> 00:07:36.278
+Mais nous verrons aussi qu'il ne remplace ni la théorie économique, ni l'inférence statistique. Et cette série s'arrête au perceptron :
+
+51
+00:07:36.278 --> 00:07:44.567
+les architectures plus récentes en reprennent les briques, mais elles ne sont pas traitées ici.
+
+52
+00:07:46.367 --> 00:07:51.467
+Voici le parcours : vingt-quatre épisodes, en cinq parties.
+
+53
+00:07:52.267 --> 00:07:57.856
+Partie A : le neurone, et les outils d'algèbre qui le décrivent.
+
+54
+00:07:57.856 --> 00:08:05.367
+Nous les reconstruirons ; aucun prérequis n'est supposé au-delà du calcul élémentaire.
+
+55
+00:08:06.167 --> 00:08:11.467
+Partie B : assembler les neurones en couches, puis en réseau.
+
+56
+00:08:12.267 --> 00:08:19.800
+Partie C, la plus longue : comment le réseau prévoit, mesure son erreur, et se corrige.
+
+57
+00:08:20.600 --> 00:08:27.800
+Partie D : bien entraîner, sans apprendre par cœur ; et ce que la théorie garantit.
+
+58
+00:08:28.600 --> 00:08:36.067
+Partie E : une application à l'économie, puis un programme complet, en Python et en R.
+
+59
+00:08:37.667 --> 00:08:41.400
+Et voici les règles que nous nous imposons.
+
+60
+00:08:42.200 --> 00:08:47.400
+Un : aucun résultat n'est affiché sans le calcul qui y mène.
+
+61
+00:08:48.200 --> 00:08:57.400
+Deux : rien n'apparaît tout fait. Équations, matrices, réseaux, figures : tout se construit sous vos yeux.
+
+62
+00:08:58.200 --> 00:09:07.300
+Trois : une simulation n'est pas une démonstration. Nous dirons toujours laquelle des deux vous regardez.
+
+63
+00:09:08.100 --> 00:09:13.833
+Quatre : les données fictives ou simulées sont toujours signalées.
+
+64
+00:09:14.633 --> 00:09:18.633
+Cinq : les références citées sont vérifiables.
+
+65
+00:09:20.433 --> 00:09:23.433
+Résumons.
+
+66
+00:09:24.233 --> 00:09:28.833
+Un neurone : une somme pondérée, puis une activation.
+
+67
+00:09:29.633 --> 00:09:36.933
+Un perceptron multicouche : des neurones rangés en couches. Une fonction à réglages.
+
+68
+00:09:37.733 --> 00:09:45.367
+Apprendre : régler ces paramètres, en répétant trois gestes. Prévoir, mesurer, corriger.
+
+69
+00:09:46.967 --> 00:09:56.067
+Commençons par le commencement. Que calcule exactement un neurone, et que change chacun de ses réglages ?
