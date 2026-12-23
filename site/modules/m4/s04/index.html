@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 4.4 — Les réseaux qui doutent · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 4 · Dire l&#x27;incertitude</a> › Séance 4.4</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 4 · Séance 4.4 sur 6 · 10 min 21 s</p>
+<h1>Les réseaux qui doutent</h1>
+<p class='avertissement' role='note'><strong>Données réelles (ONS, Banque d&#x27;Algérie), et un laboratoire simulé.</strong> Indice des prix à la consommation de la ville d&#x27;Alger, janvier 2002 à septembre 2026, d&#x27;après le classeur de la Banque d&#x27;Algérie. Le trou dans les données est simulé, et signalé comme tel. Les réglages des réseaux d&#x27;Alger ont été choisis parmi cinq essais sur 2018-2020. Les années 2021-2025 ont déjà servi au module 3 : elles illustrent, elles ne départagent pas. Les résultats n&#x27;engagent ni l&#x27;ONS ni la Banque d&#x27;Algérie.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m4-s04/affiche.jpg" data-hls="../../../media/m4-s04/index.m3u8" aria-label="Les réseaux qui doutent">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m4-s04/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M4_S04_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M4_S04_cours.pdf · 269 Ko</span></li>
+<li><a href='docs/DLVA_M4_S04_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M4_S04_exercices.pdf · 218 Ko</span></li>
+<li><a href='docs/DLVA_M4_S04_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M4_S04_tp.pdf · 404 Ko</span></li>
+<li><a href='docs/DLVA_M4_S04_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M4_S04_synthese.pdf · 177 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2026.csv' download>Données</a> <span>ipc_alger_2002_2026.csv · 4 Ko</span></li>
+<li><a href='docs/tp_m4s04.R' download>Programme R</a> <span>tp_m4s04.R · 12 Ko</span></li>
+<li><a href='docs/tp_m4s04.py' download>Programme Python</a> <span>tp_m4s04.py · 12 Ko</span></li>
+<li><a href='docs/DLVA_M4_S04_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M4_S04_documents.zip · 1,1 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Un réseau de neurones répond
+toujours. Même loin de ce qu’il a appris. Et toujours avec le même
+aplomb.</li>
+<li><strong>00:17</strong> Il y a deux raisons de se tromper. Le bruit,
+d’abord : même avec un modèle parfait, demain garde une part de
+hasard.</li>
+<li><strong>00:28</strong> Le doute, ensuite : je n’ai pas assez vu pour
+savoir. Plus de données réduisent le doute, pas le bruit.</li>
+<li><strong>00:38</strong> Peut-on apprendre à un réseau à dire : je ne
+sais pas ?</li>
+<li><strong>00:45</strong> À la fin, vous saurez : un, séparer le bruit
+et le doute.</li>
+<li><strong>00:51</strong> Deux : construire un ensemble de
+réseaux.</li>
+<li><strong>00:55</strong> Trois : utiliser le dropout, et voir son
+défaut.</li>
+<li><strong>01:00</strong> Quatre : dire ce que le doute ne voit
+pas.</li>
+<li><strong>01:06</strong> L’idée est simple. On entraîne cinq réseaux
+sur les mêmes données, avec des départs différents. Chacun donne une
+prévision, et une variance.</li>
+<li><strong>01:19</strong> La prévision commune est la moyenne : 4,2. Le
+bruit est la moyenne des variances :</li>
+<li><strong>01:26</strong> 0,36. Le doute est la variance des prévisions
+: leur désaccord. 0,08.</li>
+<li><strong>01:33</strong> Les variances s’ajoutent : 0,44. L’intervalle
+à 80 % va de 3,35 à 5,05. Sans le doute, il aurait été plus étroit.</li>
+<li><strong>01:44</strong> Un ensemble ne fait pas que douter. Il
+prévoit mieux. Supposons que l’observation soit 4,5.</li>
+<li><strong>01:53</strong> Les cinq erreurs au carré valent en moyenne
+0,17.</li>
+<li><strong>01:58</strong> Celle de leur moyenne : 0,09.</li>
+<li><strong>02:02</strong> La différence est 0,08. Exactement le doute
+!</li>
+<li><strong>02:07</strong> Ce n’est pas un hasard : c’est une égalité,
+toujours vraie. Des réseaux qui se trompent différemment se
+corrigent.</li>
+<li><strong>02:18</strong> Comment un réseau peut-il annoncer sa
+variance ? On lui donne deux sorties : la prévision mu, et le logarithme
+de la variance, s.</li>
+<li><strong>02:30</strong> La perte a deux morceaux. L’erreur, divisée
+par la variance annoncée. Et le logarithme de cette variance.</li>
+<li><strong>02:40</strong> Si la variance annoncée est trop petite, le
+premier terme explose.</li>
+<li><strong>02:47</strong> Si elle est trop grande, le logarithme coûte
+cher.</li>
+<li><strong>02:52</strong> Le minimum est à la vraie dispersion.</li>
+<li><strong>02:56</strong> Il reste à entraîner dix réseaux comme
+celui-ci, avec dix départs différents.</li>
+<li><strong>03:04</strong> Faisons l’expérience. Voici 120 points. Il
+n’y a rien au milieu. Et rien au-delà de 1.</li>
+<li><strong>03:13</strong> Un seul réseau, et son intervalle à 80 %.
+Regardez le trou : l’intervalle garde la même largeur. Ce réseau
+invente, et il ne le dit pas.</li>
+<li><strong>03:26</strong> Maintenant, dix réseaux. Là où il y a des
+points, ils sont d’accord.</li>
+<li><strong>03:32</strong> Dans le trou, ils commencent à diverger.
+Au-delà, chacun suit son chemin.</li>
+<li><strong>03:39</strong> Leur désaccord élargit l’intervalle,
+exactement là où l’on ne sait pas.</li>
+<li><strong>03:47</strong> Est-ce que cela aide ? Répétons l’expérience
+sur dix échantillons. On vise 20 % dehors.</li>
+<li><strong>03:55</strong> Dans les données, à gauche, les deux font
+bien : 22 %.</li>
+<li><strong>04:01</strong> Dans le trou, le réseau seul laisse 33 %
+dehors. L’ensemble, 23 %. Son doute a été multiplié par neuf.</li>
+<li><strong>04:10</strong> Au-delà de 1, l’ensemble doute encore plus.
+Mais pas assez : 36 % dehors. Son doute vaut 0,16, son erreur 0,29.</li>
+<li><strong>04:21</strong> Retenez la leçon. Le doute dit où l’on
+ignore. Il ne dit pas toujours de combien.</li>
+<li><strong>04:29</strong> Entraîner dix réseaux coûte dix fois plus
+cher. Peut-on tirer plusieurs avis d’un seul ?</li>
+<li><strong>04:37</strong> C’est l’idée du dropout : éteindre des
+neurones au hasard, même au moment de prévoir.</li>
+<li><strong>04:45</strong> Prenons deux neurones. Ils apportent 2 et 1,
+plus une constante de 1 : la sortie vaut 4.</li>
+<li><strong>04:53</strong> On garde chaque neurone une fois sur deux.
+Pour compenser, il compte alors double.</li>
+<li><strong>05:01</strong> Tout éteint : 1.</li>
+<li><strong>05:05</strong> Le premier seul : 1 plus 4, soit 5.</li>
+<li><strong>05:09</strong> Le second seul : 1 plus 2, soit 3.</li>
+<li><strong>05:12</strong> Les deux : 7.</li>
+<li><strong>05:16</strong> La moyenne redonne 4. La variance vaut 5. Un
+seul réseau vient de donner quatre avis. C’est la proposition de Gal et
+Ghahramani, en 2016.</li>
+<li><strong>05:30</strong> Reprenons le trou, avec un réseau à dropout.
+Voici douze passages.</li>
+<li><strong>05:36</strong> Les courbes se dispersent partout de la même
+façon.</li>
+<li><strong>05:41</strong> Autant dans les données que dans le trou. Et
+au-delà de 1, 87 % des observations sortent.</li>
+<li><strong>05:50</strong> Pourquoi ? Regardez la formule de la
+variance. Elle contient p, le taux que nous avons choisi.</li>
+<li><strong>05:58</strong> Elle ne contient pas n, le nombre
+d’observations.</li>
+<li><strong>06:03</strong> Avec quatre fois plus de données, ce doute ne
+bouge pas. Ce n’est pas vraiment un doute.</li>
+<li><strong>06:12</strong> Passons à l’inflation d’Alger, à un
+mois.</li>
+<li><strong>06:16</strong> Les réseaux reçoivent les mêmes variables que
+la référence du module 3. Le score le plus petit gagne.</li>
+<li><strong>06:25</strong> Un réseau seul : 45 % des mois sortent d’un
+intervalle à 80 %. Il est bien trop sûr de lui.</li>
+<li><strong>06:34</strong> Dix réseaux : 37 %. C’est mieux, pas
+suffisant.</li>
+<li><strong>06:39</strong> La référence, elle, sort 22 % du temps. Elle
+garde le meilleur score.</li>
+<li><strong>06:46</strong> La cause : chaque réseau a collé à son
+échantillon. Il annonce un bruit de 0,65, pour une erreur de 0,79.</li>
+<li><strong>06:56</strong> Le remède vient de la séance 4.3 : regarder
+ses erreurs passées. Sur 2018 à 2020, il fallait élargir de 1,24.</li>
+<li><strong>07:05</strong> Avec ce facteur, 20 % exactement sortent
+ensuite, et le score rejoint celui de la référence.</li>
+<li><strong>07:15</strong> Et à douze mois ? Voici les prévisions des
+dix réseaux, de 2021 à 2025.</li>
+<li><strong>07:22</strong> Ils sont presque confondus. Leur doute moyen
+: 0,14 point. Ils ont l’air très sûrs.</li>
+<li><strong>07:30</strong> Et voici l’inflation observée.</li>
+<li><strong>07:34</strong> Leur erreur est de 4,47 points : trente fois
+plus que leur doute. Ils sont d’accord, et ils ont tort ensemble.</li>
+<li><strong>07:45</strong> Pourquoi ne doutent-ils pas ? Regardons ce
+qu’ils voient : l’inflation des douze derniers mois.</li>
+<li><strong>07:54</strong> Pour les 49 départs, elle était dans la plage
+déjà vue. 49 fois sur 49. Rien, dans l’entrée, ne pouvait les
+alerter.</li>
+<li><strong>08:05</strong> Il faut distinguer deux cas. Si l’entrée est
+inconnue, comme dans le trou, l’ensemble doute.</li>
+<li><strong>08:14</strong> Mais si c’est le lien qui a changé, si la
+même entrée est suivie d’autre chose, l’ensemble ne voit rien. C’est ce
+qui est arrivé en 2021.</li>
+<li><strong>08:26</strong> L’accord des réseaux n’est pas une preuve.
+Ils ont tous appris les mêmes données.</li>
+<li><strong>08:35</strong> Que retenir ?</li>
+<li><strong>08:39</strong> Un : la variance totale, c’est le bruit plus
+le doute.</li>
+<li><strong>08:45</strong> Deux : dix réseaux valent mieux qu’un. Ils
+doutent, et ils se corrigent.</li>
+<li><strong>08:52</strong> Trois : le doute du dropout dépend surtout du
+taux que l’on a choisi.</li>
+<li><strong>08:58</strong> Quatre : on contrôle sur des données neuves,
+puis on corrige par les erreurs passées.</li>
+<li><strong>09:08</strong> Devant une situation inconnue, l’ensemble
+doute.</li>
+<li><strong>09:13</strong> Devant un lien qui change, il ne voit
+rien.</li>
+<li><strong>09:18</strong> Alors, il faut surveiller les erreurs
+elles-mêmes, mois après mois. C’est l’étude des ruptures, à la séance
+4.5.</li>
+<li><strong>09:30</strong> À vous. a : trois réseaux prévoient 3, 5 et
+7, avec une variance de 1 chacun. Quel est le bruit ? Quel est le doute
+? b :</li>
+<li><strong>09:40</strong> on observe 6. Quelle est l’erreur au carré de
+leur moyenne ? c : dix réseaux sont d’accord. Peut-on leur faire
+confiance ?</li>
+<li><strong>09:52</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>09:57</strong> a : le bruit vaut 1. Le doute : 4 plus 0 plus
+4, divisé par 3, soit 2,67. b : leur moyenne est 5 ;</li>
+<li><strong>10:05</strong> l’erreur au carré vaut 1. c : pas sans
+contrôle. Ils peuvent avoir tort ensemble.</li>
+<li><strong>10:13</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
