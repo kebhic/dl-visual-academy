@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 4.6 — L&#x27;année entière · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 4 · Dire l&#x27;incertitude</a> › Séance 4.6</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 4 · Séance 4.6 sur 6 · 11 min 14 s</p>
+<h1>L&#x27;année entière</h1>
+<p class='avertissement' role='note'><strong>Prévision figée le 23 décembre 2026 : un exercice de cours.</strong> Indice des prix à la consommation de la ville d&#x27;Alger, janvier 2002 à septembre 2026, d&#x27;après le classeur de la Banque d&#x27;Algérie ; octobre 2026 est calculé à partir des taux publiés. Les trajectoires sont simulées à partir de deux modèles. La prévision pour 2027 est jointe dans un fichier que l&#x27;on ne modifiera plus (previsions_figees_2027.csv, SHA-256 : ba6ef161899b4d0b0ca9badbdcb40b4fb3d14341fe78b9990220c71df9ceacee). Elle n&#x27;engage ni l&#x27;ONS ni la Banque d&#x27;Algérie.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m4-s06/affiche.jpg" data-hls="../../../media/m4-s06/index.m3u8" aria-label="L&#x27;année entière">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m4-s06/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M4_S06_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M4_S06_cours.pdf · 279 Ko</span></li>
+<li><a href='docs/DLVA_M4_S06_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M4_S06_exercices.pdf · 234 Ko</span></li>
+<li><a href='docs/DLVA_M4_S06_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M4_S06_tp.pdf · 389 Ko</span></li>
+<li><a href='docs/DLVA_M4_S06_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M4_S06_synthese.pdf · 179 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2026.csv' download>Données</a> <span>ipc_alger_2002_2026.csv · 4 Ko</span></li>
+<li><a href='docs/juger_2027.R' download>Programme R</a> <span>juger_2027.R · 2 Ko</span></li>
+<li><a href='docs/juger_2027.py' download>Programme Python</a> <span>juger_2027.py · 1 Ko</span></li>
+<li><a href='docs/previsions_figees_2027.csv' download>Données</a> <span>previsions_figees_2027.csv · 2 Ko</span></li>
+<li><a href='docs/tp_m4s06.R' download>Programme R</a> <span>tp_m4s06.R · 11 Ko</span></li>
+<li><a href='docs/tp_m4s06.py' download>Programme Python</a> <span>tp_m4s06.py · 11 Ko</span></li>
+<li><a href='docs/DLVA_M4_S06_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M4_S06_documents.zip · 1,1 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Dernière séance du module, et une
+vraie question. Combien vaudra l’inflation à Alger en 2027 ?</li>
+<li><strong>00:16</strong> Personne ne connaît la réponse. Nous allons
+écrire la nôtre, avec son incertitude.</li>
+<li><strong>00:24</strong> Il faut prévoir une année, pas un mois.</li>
+<li><strong>00:28</strong> Il faut choisir entre deux modèles qui ne
+sont pas d’accord.</li>
+<li><strong>00:34</strong> Et il faut figer la prévision, avec la règle
+qui la jugera.</li>
+<li><strong>00:42</strong> À la fin, vous saurez : un, distinguer
+moyenne annuelle, glissement et acquis.</li>
+<li><strong>00:49</strong> Deux : passer des mois à l’année, avec des
+trajectoires.</li>
+<li><strong>00:55</strong> Trois : mélanger deux modèles.</li>
+<li><strong>00:59</strong> Quatre : figer une prévision, et se laisser
+juger.</li>
+<li><strong>01:05</strong> L’inflation d’une année se mesure de deux
+façons. Prenons quatre trimestres, à la main.</li>
+<li><strong>01:13</strong> Première année : 100, 102, 104, 106. La
+moyenne est 103.</li>
+<li><strong>01:19</strong> Supposons que les prix s’arrêtent. Ils
+restent à 106 toute l’année suivante.</li>
+<li><strong>01:26</strong> Ou bien ils continuent : 107, 108, 109, 110.
+La moyenne est de 108,5.</li>
+<li><strong>01:33</strong> Même si les prix s’arrêtent, la moyenne monte
+de 103 à 106 : 2,91 %.</li>
+<li><strong>01:39</strong> C’est l’acquis. La hausse est déjà inscrite
+dans les prix d’aujourd’hui.</li>
+<li><strong>01:46</strong> S’ils continuent, la moyenne annuelle est de
+5,34 %. Le glissement, de fin d’année à fin d’année, de 3,77 %.</li>
+<li><strong>01:55</strong> Deux nombres, une seule histoire. Il faut
+toujours dire lequel on donne.</li>
+<li><strong>02:04</strong> Passons à Alger. Nous partons de la fin
+d’octobre 2026. L’indice vaut 310,60 ; cette dernière valeur est
+calculée à partir des taux publiés.</li>
+<li><strong>02:16</strong> Si les prix s’arrêtaient, la moyenne de 2027
+monterait déjà de 1,85 %.</li>
+<li><strong>02:23</strong> Tous les mois ne pèsent pas pareil. Voici
+l’effet, sur la moyenne de 2027, d’un point de hausse de plus dans un
+mois donné.</li>
+<li><strong>02:35</strong> Un point de plus en janvier compte pour un
+point entier.</li>
+<li><strong>02:40</strong> En décembre 2027, pour presque rien. La
+moyenne de 2027 se joue donc surtout cet hiver.</li>
+<li><strong>02:49</strong> Nous savons prévoir chaque mois, avec un
+intervalle.</li>
+<li><strong>02:54</strong> Peut-on ajouter ces intervalles pour obtenir
+l’année ? Non. Tout dépend du lien entre les erreurs.</li>
+<li><strong>03:03</strong> Prenons deux mois, chacun avec une erreur
+d’écart-type 1. La variance de la somme vaut 1 plus 1, plus deux fois la
+corrélation rho.</li>
+<li><strong>03:16</strong> Sans lien : racine de 2, soit 1,41. Les
+erreurs se compensent en partie.</li>
+<li><strong>03:23</strong> Avec une corrélation de 0,3 : 1,61.</li>
+<li><strong>03:27</strong> Avec une corrélation de 1 : 2. Elles
+s’ajoutent entièrement.</li>
+<li><strong>03:33</strong> Or le niveau de l’inflation est commun à tous
+les mois. Si l’on se trompe de niveau, on se trompe douze fois dans le
+même sens.</li>
+<li><strong>03:45</strong> La solution est simple. On ne tire pas des
+mois séparés, mais des histoires entières, de quatorze mois.</li>
+<li><strong>03:54</strong> Voici l’inflation sur douze mois à Alger,
+jusqu’en octobre 2026.</li>
+<li><strong>04:01</strong> Voici douze histoires tirées de la référence.
+Un choc s’y éteint vite : les erreurs se compensent.</li>
+<li><strong>04:10</strong> Et douze histoires du niveau mobile. Ici, le
+niveau peut dériver, et il emporte tous les mois avec lui.</li>
+<li><strong>04:19</strong> Les histoires s’écartent beaucoup plus.</li>
+<li><strong>04:23</strong> Nous tirons 4 000 histoires par modèle. Pour
+chacune, on calcule la moyenne annuelle. Il suffit ensuite de lire les
+quantiles.</li>
+<li><strong>04:36</strong> Mesurons ce lien, pour la somme des quatorze
+mois.</li>
+<li><strong>04:41</strong> Pour la référence, la corrélation est presque
+nulle. Pour le niveau mobile : 0,12. Cela paraît négligeable.</li>
+<li><strong>04:51</strong> Si les mois étaient indépendants, les deux
+modèles auraient presque la même incertitude : 2,8 et 3 points.</li>
+<li><strong>05:01</strong> En réalité, celle du niveau mobile est de
+4,69. Car quatorze mois forment 91 paires, et chaque paire ajoute un
+peu.</li>
+<li><strong>05:12</strong> Autre surprise. Une bande à 80 % contient
+chaque mois huit fois sur dix. Mais une histoire entière n’y reste que 5
+fois sur 100.</li>
+<li><strong>05:24</strong> Une bande n’est pas un couloir. Voir quelques
+mois dehors sera normal.</li>
+<li><strong>05:32</strong> Quel modèle choisir ? La séance précédente
+l’a montré : les données ne tranchent pas.</li>
+<li><strong>05:39</strong> Alors nous ne tranchons pas. Une histoire sur
+deux viendra de chaque modèle.</li>
+<li><strong>05:47</strong> Un exemple. Le modèle A annonce 5, avec un
+écart-type de 2. Le modèle B, 6, avec un écart-type de 3.</li>
+<li><strong>05:56</strong> La moyenne du mélange est 5,5.</li>
+<li><strong>06:00</strong> Pour la variance, deux morceaux. La moyenne
+des deux variances : 6,5. Et le désaccord entre les modèles : 0,25. En
+tout, 6,75.</li>
+<li><strong>06:12</strong> L’écart-type est de 2,60. Quand deux modèles
+ne sont pas d’accord, ce désaccord fait partie de notre
+incertitude.</li>
+<li><strong>06:23</strong> Les parts égales sont décidées. Rejouons
+maintenant le passé.</li>
+<li><strong>06:29</strong> Chaque fin d’octobre, de 2008 à 2024, on
+prévoit l’année suivante, avec les seules données connues.</li>
+<li><strong>06:38</strong> Les points montrent ce qui est arrivé. Trois
+années sur 17 sont dehors : 2012, 2013 et 2025. On en attend trois ou
+quatre.</li>
+<li><strong>06:49</strong> La référence seule en a 6, le niveau mobile
+2. Le mélange paraît raisonnable.</li>
+<li><strong>06:56</strong> Mais 17 années ne prouvent pas qu’il est le
+meilleur : il en faudrait plus de 700.</li>
+<li><strong>07:05</strong> Voici donc notre prévision : l’inflation sur
+douze mois, jusqu’en décembre 2027.</li>
+<li><strong>07:13</strong> L’inflation annuelle, aujourd’hui à 9,4 %,
+redescendrait vers 5 %. Mais l’éventail est très ouvert.</li>
+<li><strong>07:22</strong> La moyenne annuelle de 2027 : 5,2 %, avec
+huit chances sur dix d’être entre 2,3 et 8,4.</li>
+<li><strong>07:31</strong> Le glissement de décembre : 5 %, entre 0,7 et
+9,9. C’est un exercice de cours. Il n’engage ni l’ONS, ni la Banque
+d’Algérie.</li>
+<li><strong>07:43</strong> Une prévision que l’on peut retoucher ne
+prouve rien. Il faut la figer.</li>
+<li><strong>07:50</strong> On calcule une empreinte du fichier. Si un
+seul chiffre change, l’empreinte change. Et l’on publie le tout, avec la
+date.</li>
+<li><strong>08:01</strong> La règle du jeu s’écrit aussi d’avance. Quoi
+: l’indice de l’ONS, tel qu’il est publié la première fois.</li>
+<li><strong>08:11</strong> Qui : le mélange est notre prévision. Les
+deux autres modèles sont figés aussi, mais seulement pour comparer.</li>
+<li><strong>08:22</strong> Comment : le score d’intervalle à 80 %.</li>
+<li><strong>08:26</strong> Quand : une note à chaque publication, et le
+verdict sur l’année au début de 2028.</li>
+<li><strong>08:35</strong> Répétons avec une année connue : 2025, prévue
+à la fin d’octobre 2024.</li>
+<li><strong>08:41</strong> La référence annonçait 4,9. L’inflation
+moyenne a été de 1,4. Score : 16,36.</li>
+<li><strong>08:49</strong> Même le niveau mobile, pourtant plus large,
+l’a manquée. De peu.</li>
+<li><strong>08:55</strong> Le mélange : 12,98. Raté aussi.</li>
+<li><strong>08:59</strong> Et pourtant, mois par mois, 3 seulement sont
+dehors sur 12. C’est presque normal.</li>
+<li><strong>09:07</strong> Des mois presque justes peuvent faire une
+année fausse, si les erreurs vont dans le même sens.</li>
+<li><strong>09:15</strong> Notre prévision pour 2027 peut échouer ainsi.
+Mais cet échec, nous pourrons le constater.</li>
+<li><strong>09:25</strong> Que retenir ?</li>
+<li><strong>09:28</strong> Un : moyenne annuelle ou glissement, il faut
+toujours le dire.</li>
+<li><strong>09:35</strong> Deux : on tire des histoires entières ; on
+n’ajoute pas des intervalles.</li>
+<li><strong>09:42</strong> Trois : si les données ne tranchent pas, on
+mélange, et on le dit.</li>
+<li><strong>09:48</strong> Quatre : on fige la prévision, et la règle
+qui la jugera.</li>
+<li><strong>09:55</strong> Ce module se termine. Une loi, un quantile,
+une garantie, un doute, une alarme : ce sont des outils.</li>
+<li><strong>10:05</strong> À la fin, il reste un choix, que l’on annonce
+et que l’on date.</li>
+<li><strong>10:11</strong> Le module 5 ouvrira une autre porte : le
+texte, comme donnée économique.</li>
+<li><strong>10:20</strong> À vous. a : quatre trimestres, 100, 101, 103,
+108. Quel est l’acquis ? b :</li>
+<li><strong>10:26</strong> le modèle A annonce 5, le modèle B annonce 8,
+avec un écart-type de 2 chacun.</li>
+<li><strong>10:33</strong> Quel est l’écart-type du mélange ? c :
+l’intervalle du mélange va de 2,3 à 8,4. On observe 1,9. Quel est le
+score ?</li>
+<li><strong>10:44</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>10:49</strong> a : la moyenne est 103 ; 108 divisé par 103,
+cela fait 4,85 %. b : 4 plus 1,5 au carré, soit 6,25 ;</li>
+<li><strong>10:57</strong> l’écart-type est 2,5. c : la largeur est 6,1,
+et la pénalité dix fois 0,4 : 10,1.</li>
+<li><strong>11:05</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

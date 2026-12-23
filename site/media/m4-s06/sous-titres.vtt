@@ -1,0 +1,337 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:16.371
+Bienvenue. Dernière séance du module, et une vraie question. Combien vaudra l'inflation à Alger en 2027 ?
+
+2
+00:00:16.371 --> 00:00:23.533
+Personne ne connaît la réponse. Nous allons écrire la nôtre, avec son incertitude.
+
+3
+00:00:24.333 --> 00:00:27.700
+Il faut prévoir une année, pas un mois.
+
+4
+00:00:28.500 --> 00:00:33.700
+Il faut choisir entre deux modèles qui ne sont pas d'accord.
+
+5
+00:00:34.500 --> 00:00:39.600
+Et il faut figer la prévision, avec la règle qui la jugera.
+
+6
+00:00:42.100 --> 00:00:48.867
+À la fin, vous saurez : un, distinguer moyenne annuelle, glissement et acquis.
+
+7
+00:00:49.667 --> 00:00:54.533
+Deux : passer des mois à l'année, avec des trajectoires.
+
+8
+00:00:55.333 --> 00:00:58.333
+Trois : mélanger deux modèles.
+
+9
+00:00:59.133 --> 00:01:03.467
+Quatre : figer une prévision, et se laisser juger.
+
+10
+00:01:05.267 --> 00:01:12.800
+L'inflation d'une année se mesure de deux façons. Prenons quatre trimestres, à la main.
+
+11
+00:01:13.600 --> 00:01:18.467
+Première année : 100, 102, 104, 106. La moyenne est 103.
+
+12
+00:01:19.267 --> 00:01:25.867
+Supposons que les prix s'arrêtent. Ils restent à 106 toute l'année suivante.
+
+13
+00:01:26.667 --> 00:01:32.633
+Ou bien ils continuent : 107, 108, 109, 110. La moyenne est de 108,5.
+
+14
+00:01:33.433 --> 00:01:39.375
+Même si les prix s'arrêtent, la moyenne monte de 103 à 106 : 2,91 %.
+
+15
+00:01:39.375 --> 00:01:45.667
+C'est l'acquis. La hausse est déjà inscrite dans les prix d'aujourd'hui.
+
+16
+00:01:46.467 --> 00:01:55.907
+S'ils continuent, la moyenne annuelle est de 5,34 %. Le glissement, de fin d'année à fin d'année, de 3,77 %.
+
+17
+00:01:55.907 --> 00:02:02.200
+Deux nombres, une seule histoire. Il faut toujours dire lequel on donne.
+
+18
+00:02:04.000 --> 00:02:16.167
+Passons à Alger. Nous partons de la fin d'octobre 2026. L'indice vaut 310,60 ; cette dernière valeur est calculée à partir des taux publiés.
+
+19
+00:02:16.967 --> 00:02:23.033
+Si les prix s'arrêtaient, la moyenne de 2027 monterait déjà de 1,85 %.
+
+20
+00:02:23.833 --> 00:02:34.500
+Tous les mois ne pèsent pas pareil. Voici l'effet, sur la moyenne de 2027, d'un point de hausse de plus dans un mois donné.
+
+21
+00:02:35.300 --> 00:02:40.195
+Un point de plus en janvier compte pour un point entier.
+
+22
+00:02:40.195 --> 00:02:47.800
+En décembre 2027, pour presque rien. La moyenne de 2027 se joue donc surtout cet hiver.
+
+23
+00:02:49.600 --> 00:02:54.141
+Nous savons prévoir chaque mois, avec un intervalle.
+
+24
+00:02:54.141 --> 00:03:02.700
+Peut-on ajouter ces intervalles pour obtenir l'année ? Non. Tout dépend du lien entre les erreurs.
+
+25
+00:03:03.500 --> 00:03:14.867
+Prenons deux mois, chacun avec une erreur d'écart-type 1. La variance de la somme vaut 1 plus 1, plus deux fois la corrélation rho.
+
+26
+00:03:16.167 --> 00:03:22.400
+Sans lien : racine de 2, soit 1,41. Les erreurs se compensent en partie.
+
+27
+00:03:23.200 --> 00:03:26.233
+Avec une corrélation de 0,3 : 1,61.
+
+28
+00:03:27.033 --> 00:03:32.233
+Avec une corrélation de 1 : 2. Elles s'ajoutent entièrement.
+
+29
+00:03:33.033 --> 00:03:44.067
+Or le niveau de l'inflation est commun à tous les mois. Si l'on se trompe de niveau, on se trompe douze fois dans le même sens.
+
+30
+00:03:45.867 --> 00:03:54.871
+La solution est simple. On ne tire pas des mois séparés, mais des histoires entières, de quatorze mois.
+
+31
+00:03:54.871 --> 00:04:00.467
+Voici l'inflation sur douze mois à Alger, jusqu'en octobre 2026.
+
+32
+00:04:01.267 --> 00:04:09.767
+Voici douze histoires tirées de la référence. Un choc s'y éteint vite : les erreurs se compensent.
+
+33
+00:04:10.567 --> 00:04:19.585
+Et douze histoires du niveau mobile. Ici, le niveau peut dériver, et il emporte tous les mois avec lui.
+
+34
+00:04:19.585 --> 00:04:23.000
+Les histoires s'écartent beaucoup plus.
+
+35
+00:04:23.800 --> 00:04:34.733
+Nous tirons 4 000 histoires par modèle. Pour chacune, on calcule la moyenne annuelle. Il suffit ensuite de lire les quantiles.
+
+36
+00:04:36.533 --> 00:04:40.867
+Mesurons ce lien, pour la somme des quatorze mois.
+
+37
+00:04:41.667 --> 00:04:50.967
+Pour la référence, la corrélation est presque nulle. Pour le niveau mobile : 0,12. Cela paraît négligeable.
+
+38
+00:04:51.767 --> 00:05:00.967
+Si les mois étaient indépendants, les deux modèles auraient presque la même incertitude : 2,8 et 3 points.
+
+39
+00:05:01.767 --> 00:05:11.733
+En réalité, celle du niveau mobile est de 4,69. Car quatorze mois forment 91 paires, et chaque paire ajoute un peu.
+
+40
+00:05:12.533 --> 00:05:23.633
+Autre surprise. Une bande à 80 % contient chaque mois huit fois sur dix. Mais une histoire entière n'y reste que 5 fois sur 100.
+
+41
+00:05:24.433 --> 00:05:30.500
+Une bande n'est pas un couloir. Voir quelques mois dehors sera normal.
+
+42
+00:05:32.300 --> 00:05:39.727
+Quel modèle choisir ? La séance précédente l'a montré : les données ne tranchent pas.
+
+43
+00:05:39.727 --> 00:05:46.367
+Alors nous ne tranchons pas. Une histoire sur deux viendra de chaque modèle.
+
+44
+00:05:47.167 --> 00:05:55.833
+Un exemple. Le modèle A annonce 5, avec un écart-type de 2. Le modèle B, 6, avec un écart-type de 3.
+
+45
+00:05:56.633 --> 00:05:59.600
+La moyenne du mélange est 5,5.
+
+46
+00:06:00.400 --> 00:06:11.333
+Pour la variance, deux morceaux. La moyenne des deux variances : 6,5. Et le désaccord entre les modèles : 0,25. En tout, 6,75.
+
+47
+00:06:12.133 --> 00:06:21.933
+L'écart-type est de 2,60. Quand deux modèles ne sont pas d'accord, ce désaccord fait partie de notre incertitude.
+
+48
+00:06:23.733 --> 00:06:29.071
+Les parts égales sont décidées. Rejouons maintenant le passé.
+
+49
+00:06:29.071 --> 00:06:37.733
+Chaque fin d'octobre, de 2008 à 2024, on prévoit l'année suivante, avec les seules données connues.
+
+50
+00:06:38.533 --> 00:06:49.133
+Les points montrent ce qui est arrivé. Trois années sur 17 sont dehors : 2012, 2013 et 2025. On en attend trois ou quatre.
+
+51
+00:06:49.933 --> 00:06:56.665
+La référence seule en a 6, le niveau mobile 2. Le mélange paraît raisonnable.
+
+52
+00:06:56.665 --> 00:07:03.833
+Mais 17 années ne prouvent pas qu'il est le meilleur : il en faudrait plus de 700.
+
+53
+00:07:05.633 --> 00:07:12.567
+Voici donc notre prévision : l'inflation sur douze mois, jusqu'en décembre 2027.
+
+54
+00:07:13.367 --> 00:07:21.967
+L'inflation annuelle, aujourd'hui à 9,4 %, redescendrait vers 5 %. Mais l'éventail est très ouvert.
+
+55
+00:07:22.767 --> 00:07:30.300
+La moyenne annuelle de 2027 : 5,2 %, avec huit chances sur dix d'être entre 2,3 et 8,4.
+
+56
+00:07:31.100 --> 00:07:41.867
+Le glissement de décembre : 5 %, entre 0,7 et 9,9. C'est un exercice de cours. Il n'engage ni l'ONS, ni la Banque d'Algérie.
+
+57
+00:07:43.667 --> 00:07:49.833
+Une prévision que l'on peut retoucher ne prouve rien. Il faut la figer.
+
+58
+00:07:50.633 --> 00:08:01.133
+On calcule une empreinte du fichier. Si un seul chiffre change, l'empreinte change. Et l'on publie le tout, avec la date.
+
+59
+00:08:01.933 --> 00:08:10.967
+La règle du jeu s'écrit aussi d'avance. Quoi : l'indice de l'ONS, tel qu'il est publié la première fois.
+
+60
+00:08:11.767 --> 00:08:21.233
+Qui : le mélange est notre prévision. Les deux autres modèles sont figés aussi, mais seulement pour comparer.
+
+61
+00:08:22.033 --> 00:08:25.400
+Comment : le score d'intervalle à 80 %.
+
+62
+00:08:26.200 --> 00:08:33.300
+Quand : une note à chaque publication, et le verdict sur l'année au début de 2028.
+
+63
+00:08:35.100 --> 00:08:41.167
+Répétons avec une année connue : 2025, prévue à la fin d'octobre 2024.
+
+64
+00:08:41.967 --> 00:08:48.567
+La référence annonçait 4,9. L'inflation moyenne a été de 1,4. Score : 16,36.
+
+65
+00:08:49.367 --> 00:08:54.900
+Même le niveau mobile, pourtant plus large, l'a manquée. De peu.
+
+66
+00:08:55.700 --> 00:08:58.667
+Le mélange : 12,98. Raté aussi.
+
+67
+00:08:59.467 --> 00:09:06.500
+Et pourtant, mois par mois, 3 seulement sont dehors sur 12. C'est presque normal.
+
+68
+00:09:07.300 --> 00:09:15.519
+Des mois presque justes peuvent faire une année fausse, si les erreurs vont dans le même sens.
+
+69
+00:09:15.519 --> 00:09:23.300
+Notre prévision pour 2027 peut échouer ainsi. Mais cet échec, nous pourrons le constater.
+
+70
+00:09:25.100 --> 00:09:28.100
+Que retenir ?
+
+71
+00:09:28.900 --> 00:09:34.267
+Un : moyenne annuelle ou glissement, il faut toujours le dire.
+
+72
+00:09:35.067 --> 00:09:41.300
+Deux : on tire des histoires entières ; on n'ajoute pas des intervalles.
+
+73
+00:09:42.100 --> 00:09:47.833
+Trois : si les données ne tranchent pas, on mélange, et on le dit.
+
+74
+00:09:48.633 --> 00:09:53.567
+Quatre : on fige la prévision, et la règle qui la jugera.
+
+75
+00:09:55.867 --> 00:10:04.533
+Ce module se termine. Une loi, un quantile, une garantie, un doute, une alarme : ce sont des outils.
+
+76
+00:10:05.333 --> 00:10:10.800
+À la fin, il reste un choix, que l'on annonce et que l'on date.
+
+77
+00:10:11.600 --> 00:10:17.833
+Le module 5 ouvrira une autre porte : le texte, comme donnée économique.
+
+78
+00:10:20.433 --> 00:10:26.934
+À vous. a : quatre trimestres, 100, 101, 103, 108. Quel est l'acquis ? b :
+
+79
+00:10:26.934 --> 00:10:33.698
+le modèle A annonce 5, le modèle B annonce 8, avec un écart-type de 2 chacun.
+
+80
+00:10:33.698 --> 00:10:43.733
+Quel est l'écart-type du mélange ? c : l'intervalle du mélange va de 2,3 à 8,4. On observe 1,9. Quel est le score ?
+
+81
+00:10:44.533 --> 00:10:48.433
+Mettez la vidéo en pause. Voici les réponses.
+
+82
+00:10:49.233 --> 00:10:57.887
+a : la moyenne est 103 ; 108 divisé par 103, cela fait 4,85 %. b : 4 plus 1,5 au carré, soit 6,25 ;
+
+83
+00:10:57.887 --> 00:11:04.967
+l'écart-type est 2,5. c : la largeur est 6,1, et la pénalité dix fois 0,4 : 10,1.
+
+84
+00:11:05.767 --> 00:11:10.700
+Les références sont dans le chapitre de cours. À bientôt.

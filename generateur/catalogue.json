@@ -246,6 +246,10 @@
   "m4-s05": {
    "titre": "Données réelles (ONS, Banque d'Algérie), et deux simulations.",
    "texte": "Indice des prix à la consommation de la ville d'Alger, janvier 2002 à septembre 2026, d'après le classeur de la Banque d'Algérie. Le réglage de l'alarme et le seuil du test sont simulés, et signalés comme tels. Le réglage du niveau mobile (q = 0,01) a été retenu après avoir vu la suite : il montre ce que la prudence aurait apporté, il ne prouve pas qu'on l'aurait choisie. Les années 2021-2025 ont déjà servi au module 3. Les résultats n'engagent ni l'ONS ni la Banque d'Algérie."
+  },
+  "m4-s06": {
+   "titre": "Prévision figée le 23 décembre 2026 : un exercice de cours.",
+   "texte": "Indice des prix à la consommation de la ville d'Alger, janvier 2002 à septembre 2026, d'après le classeur de la Banque d'Algérie ; octobre 2026 est calculé à partir des taux publiés. Les trajectoires sont simulées à partir de deux modèles. La prévision pour 2027 est jointe dans un fichier que l'on ne modifiera plus (previsions_figees_2027.csv, SHA-256 : ba6ef161899b4d0b0ca9badbdcb40b4fb3d14341fe78b9990220c71df9ceacee). Elle n'engage ni l'ONS ni la Banque d'Algérie."
   }
  },
  "parties": [
