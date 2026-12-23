@@ -1,0 +1,321 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:11.393
+Bienvenue dans le module 4 : dire l'incertitude.
+
+2
+00:00:11.393 --> 00:00:19.867
+Au module 3, nos intervalles supposaient des erreurs normales. Et si cette hypothèse est fausse ?
+
+3
+00:00:20.667 --> 00:00:31.243
+Voici une idée très simple. Pour savoir de combien on peut se tromper demain, on regarde de combien on s'est trompé hier.
+
+4
+00:00:31.243 --> 00:00:36.400
+On trie les erreurs passées, et on lit un rang. C'est tout.
+
+5
+00:00:38.900 --> 00:00:45.133
+À la fin, vous saurez : un, construire un intervalle conforme à la main.
+
+6
+00:00:45.933 --> 00:00:51.733
+Deux : démontrer sa garantie, et dire exactement ce qu'elle promet.
+
+7
+00:00:52.533 --> 00:00:55.733
+Trois : reconnaître quand elle tombe.
+
+8
+00:00:56.533 --> 00:01:02.267
+Quatre : utiliser la version adaptative, et voir ce qu'elle coûte.
+
+9
+00:01:04.067 --> 00:01:15.867
+Commençons à la main. Un modèle a déjà fait neuf prévisions, sur des données neuves pour lui. Voici ses neuf erreurs, en valeur absolue.
+
+10
+00:01:16.667 --> 00:01:22.300
+Première étape : on les trie, de la plus petite à la plus grande.
+
+11
+00:01:23.100 --> 00:01:33.867
+Deuxième étape : on choisit un rang. Pour couvrir 80 %, c'est n plus un, fois 0,80, arrondi au-dessus. Dix fois 0,80 : huit.
+
+12
+00:01:34.667 --> 00:01:40.833
+On lit la huitième erreur : 1,4. C'est la demi-largeur de l'intervalle.
+
+13
+00:01:41.633 --> 00:01:46.133
+Si la prévision est 3, l'intervalle va de 1,6 à 4,4.
+
+14
+00:01:46.933 --> 00:01:54.447
+Et pour 95 % ? Dix fois 0,95, arrondi au-dessus : dix. Mais il n'y a que neuf erreurs.
+
+15
+00:01:54.447 --> 00:02:03.533
+L'intervalle est infini. Neuf erreurs ne permettent pas de promettre 95 %. Il en faut au moins dix-neuf.
+
+16
+00:02:05.333 --> 00:02:13.933
+Pourquoi cela marche-t-il ? Ajoutons l'erreur de demain aux neuf autres. Elles sont maintenant dix.
+
+17
+00:02:14.733 --> 00:02:17.620
+À quel rang va-t-elle se placer ?
+
+18
+00:02:17.620 --> 00:02:27.767
+Si l'on peut mélanger les dix erreurs sans rien changer à leur loi, tous les rangs ont la même chance : une sur dix.
+
+19
+00:02:28.567 --> 00:02:37.933
+Elle est dans l'intervalle quand son rang est au plus huit. Huit cas sur dix : 80 %. Voilà la démonstration.
+
+20
+00:02:38.733 --> 00:02:49.637
+Remarquez : nous n'avons supposé aucune loi. Le modèle peut même être mauvais : ses intervalles seront seulement plus larges.
+
+21
+00:02:49.637 --> 00:03:00.367
+Il y a une seule condition : pouvoir mélanger les erreurs sans rien changer. On dit qu'elles sont échangeables. Retenez-la.
+
+22
+00:03:02.165 --> 00:03:13.031
+Vérifions, là où l'on connaît la vérité. On simule des erreurs, et l'on compare l'intervalle normal et l'intervalle conforme.
+
+23
+00:03:13.831 --> 00:03:24.498
+Avec 99 erreurs passées, et une cible de 80 %. Le normal prend 1,28 écart-type. Le conforme lit la quatre-vingtième erreur.
+
+24
+00:03:26.298 --> 00:03:30.531
+Si les erreurs sont normales, les deux font 80 %.
+
+25
+00:03:31.331 --> 00:03:38.098
+Avec des erreurs à queues épaisses, le normal couvre 86 % : il est trop large.
+
+26
+00:03:38.898 --> 00:03:45.498
+Avec des erreurs asymétriques, 89 %. Le conforme, lui, reste à 80 % partout.
+
+27
+00:03:46.298 --> 00:03:52.898
+Sur le graphique, les points verts ne quittent pas la cible. Les rouges, si.
+
+28
+00:03:54.698 --> 00:03:58.022
+Attention à ce que la garantie promet.
+
+29
+00:03:58.022 --> 00:04:07.031
+80 %, c'est une moyenne sur toutes les listes d'erreurs passées possibles. Vous, vous n'en avez qu'une.
+
+30
+00:04:07.831 --> 00:04:14.865
+Avec 19 erreurs passées, la couverture réelle va de 64 à 92 %, neuf fois sur dix.
+
+31
+00:04:15.665 --> 00:04:18.631
+Avec 99 : de 73 à 86.
+
+32
+00:04:19.431 --> 00:04:22.398
+Avec 499 : de 77 à 83.
+
+33
+00:04:23.198 --> 00:04:30.731
+Plus on a d'erreurs passées, plus la promesse est solide. Avec peu d'erreurs, dites-le.
+
+34
+00:04:32.531 --> 00:04:41.952
+Revenons à la condition : pouvoir mélanger les erreurs. Si leur niveau change en cours de route, c'est faux.
+
+35
+00:04:41.952 --> 00:04:50.065
+Simulons 200 séries. À une date donnée, la moyenne des erreurs saute d'un écart-type et demi.
+
+36
+00:04:50.865 --> 00:05:02.665
+Le conforme fixe garde ses erreurs d'avant. Après la rupture, 58 % des observations sortent, au lieu de 20. Et cela ne s'arrange jamais.
+
+37
+00:05:03.465 --> 00:05:11.198
+Le croissant ajoute les nouvelles erreurs aux anciennes. Il apprend, mais très lentement.
+
+38
+00:05:11.998 --> 00:05:20.331
+Un troisième revient à 20 % en quelques dizaines de dates : l'adaptatif. Voyons comment il fait.
+
+39
+00:05:22.131 --> 00:05:27.992
+La méthode de Gibbs et Candès, publiée en 2021, tient en une ligne.
+
+40
+00:05:27.992 --> 00:05:35.165
+Alpha, la part que l'on accepte de laisser dehors, bouge après chaque observation.
+
+41
+00:05:35.965 --> 00:05:39.765
+Prenons une cible de 0,20 et un pas de 0,05.
+
+42
+00:05:40.565 --> 00:05:50.998
+Premier mois : l'observation sort. Alpha baisse de 0,05 fois 0,80, soit 0,04. Alpha baisse, donc l'intervalle s'élargit.
+
+43
+00:05:51.798 --> 00:05:59.265
+Deuxième mois : elle est dedans. Alpha monte de 0,01. L'intervalle se resserre un peu.
+
+44
+00:06:00.065 --> 00:06:03.265
+Troisième mois : dedans encore. 0,18.
+
+45
+00:06:04.065 --> 00:06:07.065
+Quatrième mois : dehors. 0,14.
+
+46
+00:06:07.865 --> 00:06:15.290
+Quatre entrées compensent une sortie. À l'équilibre, on sort donc une fois sur cinq :
+
+47
+00:06:15.290 --> 00:06:23.065
+c'est la cible. Mais attention : si alpha descend sous zéro, l'intervalle devient infini.
+
+48
+00:06:24.865 --> 00:06:30.201
+Passons à l'inflation d'Alger, avec la référence du module 3.
+
+49
+00:06:30.201 --> 00:06:38.598
+De 2008 à 2020, elle a fait 156 erreurs sur des mois qu'elle n'avait pas vus. Les voici, triées.
+
+50
+00:06:39.398 --> 00:06:48.498
+Pour 80 %, on lit le rang 126. L'erreur vaut 1,01 point. L'intervalle : la prévision, plus ou moins 1,01.
+
+51
+00:06:49.798 --> 00:06:55.265
+De 2021 à 2025, 21,7 % des mois sortent de l'intervalle normal.
+
+52
+00:06:56.065 --> 00:06:59.031
+18,3 % du conforme.
+
+53
+00:06:59.831 --> 00:07:03.898
+23,3 % de l'adaptatif. Tous sont proches de 20.
+
+54
+00:07:04.698 --> 00:07:15.620
+Onze mois dehors sur soixante, ou treize : la différence est du hasard. À un mois, les erreurs étaient déjà presque normales.
+
+55
+00:07:15.620 --> 00:07:22.698
+Le conforme n'apporte ici qu'une assurance : ne plus dépendre de cette hypothèse.
+
+56
+00:07:24.498 --> 00:07:34.665
+Prévoyons maintenant l'inflation des douze mois suivants. Voici les erreurs, selon le mois de départ de la prévision.
+
+57
+00:07:35.465 --> 00:07:41.465
+Et l'intervalle conforme à 80 % : plus ou moins trois points environ.
+
+58
+00:07:42.265 --> 00:07:47.198
+Jusqu'à fin 2020, presque toutes les erreurs sont dedans.
+
+59
+00:07:47.998 --> 00:07:56.065
+Puis l'inflation change de niveau. Les erreurs montent à plus 5, puis redescendent sous zéro.
+
+60
+00:07:56.865 --> 00:08:08.994
+De 2021 à 2025, 65 % des observations sortent, au lieu de 20. Exactement comme avec l'intervalle normal. Ce n'est pas une erreur de calcul.
+
+61
+00:08:08.994 --> 00:08:19.465
+Les erreurs passées ne ressemblaient pas à celles qui venaient. On ne pouvait pas les mélanger : la garantie est tombée.
+
+62
+00:08:21.265 --> 00:08:28.631
+L'adaptatif peut-il nous sauver ? Reprenons les mêmes erreurs. Voici ses intervalles.
+
+63
+00:08:29.431 --> 00:08:37.635
+Il lui faut un an pour réagir : une erreur à douze mois n'est connue que douze mois plus tard.
+
+64
+00:08:37.635 --> 00:08:45.665
+Puis alpha passe sous zéro, et l'intervalle devient infini. En orangé : il ne dit plus rien.
+
+65
+00:08:46.465 --> 00:08:56.753
+Bilan : 33 % dehors, au lieu de 65. Mais 65 % des intervalles sont infinis. Il se rapproche de la cible en se taisant.
+
+66
+00:08:56.753 --> 00:09:06.431
+Un intervalle infini couvre toujours : la couverture seule ne suffit pas. Il faut toujours regarder la largeur.
+
+67
+00:09:08.231 --> 00:09:11.231
+Que retenir ?
+
+68
+00:09:12.031 --> 00:09:16.531
+Un : on trie les erreurs passées, et on lit un rang.
+
+69
+00:09:17.331 --> 00:09:23.831
+Deux : on ne suppose aucune loi, mais il faut pouvoir mélanger les erreurs.
+
+70
+00:09:24.631 --> 00:09:28.698
+Trois : si le niveau change, la garantie tombe.
+
+71
+00:09:29.498 --> 00:09:34.265
+Quatre : on donne toujours la couverture et la largeur.
+
+72
+00:09:36.565 --> 00:09:41.765
+La méthode conforme règle la question de la loi des erreurs.
+
+73
+00:09:42.565 --> 00:09:45.565
+Elle ne règle pas celle du niveau.
+
+74
+00:09:46.365 --> 00:09:54.265
+Il faudra donc détecter les changements de niveau, ou les modéliser. Ce sera la séance 4.5.
+
+75
+00:09:56.865 --> 00:10:06.975
+À vous. a : quatre erreurs passées, 0,2 ; 0,5 ; 0,6 et 0,9. Quel intervalle à 80 % autour d'une prévision de 2 ? b :
+
+76
+00:10:06.975 --> 00:10:12.239
+combien d'erreurs passées faut-il, au moins, pour 90 % ? c :
+
+77
+00:10:12.239 --> 00:10:20.398
+alpha vaut 0,10, la cible 0,20, le pas 0,05, et l'observation est dedans. Que devient alpha ?
+
+78
+00:10:21.198 --> 00:10:25.098
+Mettez la vidéo en pause. Voici les réponses.
+
+79
+00:10:25.898 --> 00:10:36.931
+a : cinq fois 0,80, soit le rang quatre : 0,9. L'intervalle va de 1,1 à 2,9. b : neuf. c : 0,10 plus 0,05 fois 0,20, soit 0,11.
+
+80
+00:10:37.731 --> 00:10:42.665
+Les références sont dans le chapitre de cours. À bientôt.

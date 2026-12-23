@@ -2,7 +2,7 @@
  "titre_site": "Deep Learning Visual Academy",
  "accroche": "Le deep learning, construit sous vos yeux",
  "presentation": "Un parcours en modules, de l'économétrie aux réseaux profonds, pour la licence, le master et le doctorat. Rien n'apparaît tout fait : équations, matrices, réseaux et courbes se construisent devant vous, et chaque nombre affiché est recalculé par un programme indépendant. Premier module en ligne : le perceptron multicouche.",
- "parcours": "Quatre modules qui se suivent. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
+ "parcours": "Cinq modules qui se suivent. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
  "auteur": "Hicham Kebieche",
  "institution": "Université Abderrahmane Mira de Béjaïa — FSECSG",
  "youtube": "https://www.youtube.com/@hichamkebieche2062",
@@ -104,6 +104,33 @@
      "titre": "Qu'est-ce qui annonce un changement de niveau ?"
     }
    }
+  },
+  {
+   "id": "m4",
+   "numero": 4,
+   "titre": "Dire l'incertitude",
+   "resume": "Une prévision sans marge d'erreur ne suffit pas : juger un intervalle, le construire sans supposer de loi, faire douter un réseau, reconnaître une rupture, et annoncer une année entière.",
+   "nb_seances": 6,
+   "seances": {
+    "1": {
+     "titre": "Que vaut un intervalle ?"
+    },
+    "2": {
+     "titre": "La régression quantile"
+    },
+    "3": {
+     "titre": "Les intervalles conformes"
+    },
+    "4": {
+     "titre": "Les réseaux qui doutent"
+    },
+    "5": {
+     "titre": "Les ruptures de niveau"
+    },
+    "6": {
+     "titre": "L'année entière"
+    }
+   }
   }
  ],
  "_avertissements": "Encadré affiché sous le titre d'une page. Clés : e23 (épisode 23), s08 (séance 8 du module MLP), m0-s01 (séance 1 du module 0)...",
@@ -199,6 +226,10 @@
   "m3-s07": {
    "titre": "Données réelles (ONS, Banque d'Algérie), et deux simulations.",
    "texte": "Indice des prix d'Alger et ses huit groupes (janvier 2002 à septembre 2026), masse monétaire M2 (jusqu'à décembre 2024), dollar et euro en dinars, d'après les classeurs de la Banque d'Algérie. Les marches au hasard et les bornes du test sont simulées, et signalées comme telles. Le test 2021-2025 n'est pas entièrement neuf : deux petits essais ont précédé la séance, qui le dit. Les prix à l'importation et les prix agricoles n'ont pas été essayés. Les résultats n'engagent ni l'ONS ni la Banque d'Algérie."
+  },
+  "m4-s03": {
+   "titre": "Données réelles (ONS, Banque d'Algérie), et trois simulations.",
+   "texte": "Indice des prix à la consommation de la ville d'Alger, janvier 2002 à septembre 2026, d'après le classeur de la Banque d'Algérie. Les trois laboratoires (lois des erreurs, calibration, rupture) sont simulés, et signalés comme tels. Les années 2021-2025 ont déjà servi au module 3 : elles illustrent la méthode, elles ne départagent pas les variantes. Les résultats n'engagent ni l'ONS ni la Banque d'Algérie."
   }
  },
  "parties": [

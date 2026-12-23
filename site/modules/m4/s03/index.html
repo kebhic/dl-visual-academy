@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 4.3 — Les intervalles conformes · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 4 · Dire l&#x27;incertitude</a> › Séance 4.3</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 4 · Séance 4.3 sur 6 · 10 min 45 s</p>
+<h1>Les intervalles conformes</h1>
+<p class='avertissement' role='note'><strong>Données réelles (ONS, Banque d&#x27;Algérie), et trois simulations.</strong> Indice des prix à la consommation de la ville d&#x27;Alger, janvier 2002 à septembre 2026, d&#x27;après le classeur de la Banque d&#x27;Algérie. Les trois laboratoires (lois des erreurs, calibration, rupture) sont simulés, et signalés comme tels. Les années 2021-2025 ont déjà servi au module 3 : elles illustrent la méthode, elles ne départagent pas les variantes. Les résultats n&#x27;engagent ni l&#x27;ONS ni la Banque d&#x27;Algérie.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m4-s03/affiche.jpg" data-hls="../../../media/m4-s03/index.m3u8" aria-label="Les intervalles conformes">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m4-s03/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M4_S03_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M4_S03_cours.pdf · 256 Ko</span></li>
+<li><a href='docs/DLVA_M4_S03_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M4_S03_exercices.pdf · 218 Ko</span></li>
+<li><a href='docs/DLVA_M4_S03_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M4_S03_tp.pdf · 379 Ko</span></li>
+<li><a href='docs/DLVA_M4_S03_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M4_S03_synthese.pdf · 170 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2026.csv' download>Données</a> <span>ipc_alger_2002_2026.csv · 4 Ko</span></li>
+<li><a href='docs/tp_m4s03.R' download>Programme R</a> <span>tp_m4s03.R · 9 Ko</span></li>
+<li><a href='docs/tp_m4s03.py' download>Programme Python</a> <span>tp_m4s03.py · 9 Ko</span></li>
+<li><a href='docs/DLVA_M4_S03_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M4_S03_documents.zip · 1,0 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue dans le module 4 : dire
+l’incertitude.</li>
+<li><strong>00:11</strong> Au module 3, nos intervalles supposaient des
+erreurs normales. Et si cette hypothèse est fausse ?</li>
+<li><strong>00:20</strong> Voici une idée très simple. Pour savoir de
+combien on peut se tromper demain, on regarde de combien on s’est trompé
+hier.</li>
+<li><strong>00:31</strong> On trie les erreurs passées, et on lit un
+rang. C’est tout.</li>
+<li><strong>00:38</strong> À la fin, vous saurez : un, construire un
+intervalle conforme à la main.</li>
+<li><strong>00:45</strong> Deux : démontrer sa garantie, et dire
+exactement ce qu’elle promet.</li>
+<li><strong>00:52</strong> Trois : reconnaître quand elle tombe.</li>
+<li><strong>00:56</strong> Quatre : utiliser la version adaptative, et
+voir ce qu’elle coûte.</li>
+<li><strong>01:04</strong> Commençons à la main. Un modèle a déjà fait
+neuf prévisions, sur des données neuves pour lui. Voici ses neuf
+erreurs, en valeur absolue.</li>
+<li><strong>01:16</strong> Première étape : on les trie, de la plus
+petite à la plus grande.</li>
+<li><strong>01:23</strong> Deuxième étape : on choisit un rang. Pour
+couvrir 80 %, c’est n plus un, fois 0,80, arrondi au-dessus. Dix fois
+0,80 : huit.</li>
+<li><strong>01:34</strong> On lit la huitième erreur : 1,4. C’est la
+demi-largeur de l’intervalle.</li>
+<li><strong>01:41</strong> Si la prévision est 3, l’intervalle va de 1,6
+à 4,4.</li>
+<li><strong>01:46</strong> Et pour 95 % ? Dix fois 0,95, arrondi
+au-dessus : dix. Mais il n’y a que neuf erreurs.</li>
+<li><strong>01:54</strong> L’intervalle est infini. Neuf erreurs ne
+permettent pas de promettre 95 %. Il en faut au moins dix-neuf.</li>
+<li><strong>02:05</strong> Pourquoi cela marche-t-il ? Ajoutons l’erreur
+de demain aux neuf autres. Elles sont maintenant dix.</li>
+<li><strong>02:14</strong> À quel rang va-t-elle se placer ?</li>
+<li><strong>02:17</strong> Si l’on peut mélanger les dix erreurs sans
+rien changer à leur loi, tous les rangs ont la même chance : une sur
+dix.</li>
+<li><strong>02:28</strong> Elle est dans l’intervalle quand son rang est
+au plus huit. Huit cas sur dix : 80 %. Voilà la démonstration.</li>
+<li><strong>02:38</strong> Remarquez : nous n’avons supposé aucune loi.
+Le modèle peut même être mauvais : ses intervalles seront seulement plus
+larges.</li>
+<li><strong>02:49</strong> Il y a une seule condition : pouvoir mélanger
+les erreurs sans rien changer. On dit qu’elles sont échangeables.
+Retenez-la.</li>
+<li><strong>03:02</strong> Vérifions, là où l’on connaît la vérité. On
+simule des erreurs, et l’on compare l’intervalle normal et l’intervalle
+conforme.</li>
+<li><strong>03:13</strong> Avec 99 erreurs passées, et une cible de 80
+%. Le normal prend 1,28 écart-type. Le conforme lit la quatre-vingtième
+erreur.</li>
+<li><strong>03:26</strong> Si les erreurs sont normales, les deux font
+80 %.</li>
+<li><strong>03:31</strong> Avec des erreurs à queues épaisses, le normal
+couvre 86 % : il est trop large.</li>
+<li><strong>03:38</strong> Avec des erreurs asymétriques, 89 %. Le
+conforme, lui, reste à 80 % partout.</li>
+<li><strong>03:46</strong> Sur le graphique, les points verts ne
+quittent pas la cible. Les rouges, si.</li>
+<li><strong>03:54</strong> Attention à ce que la garantie promet.</li>
+<li><strong>03:58</strong> 80 %, c’est une moyenne sur toutes les listes
+d’erreurs passées possibles. Vous, vous n’en avez qu’une.</li>
+<li><strong>04:07</strong> Avec 19 erreurs passées, la couverture réelle
+va de 64 à 92 %, neuf fois sur dix.</li>
+<li><strong>04:15</strong> Avec 99 : de 73 à 86.</li>
+<li><strong>04:19</strong> Avec 499 : de 77 à 83.</li>
+<li><strong>04:23</strong> Plus on a d’erreurs passées, plus la promesse
+est solide. Avec peu d’erreurs, dites-le.</li>
+<li><strong>04:32</strong> Revenons à la condition : pouvoir mélanger
+les erreurs. Si leur niveau change en cours de route, c’est faux.</li>
+<li><strong>04:41</strong> Simulons 200 séries. À une date donnée, la
+moyenne des erreurs saute d’un écart-type et demi.</li>
+<li><strong>04:50</strong> Le conforme fixe garde ses erreurs d’avant.
+Après la rupture, 58 % des observations sortent, au lieu de 20. Et cela
+ne s’arrange jamais.</li>
+<li><strong>05:03</strong> Le croissant ajoute les nouvelles erreurs aux
+anciennes. Il apprend, mais très lentement.</li>
+<li><strong>05:11</strong> Un troisième revient à 20 % en quelques
+dizaines de dates : l’adaptatif. Voyons comment il fait.</li>
+<li><strong>05:22</strong> La méthode de Gibbs et Candès, publiée en
+2021, tient en une ligne.</li>
+<li><strong>05:27</strong> Alpha, la part que l’on accepte de laisser
+dehors, bouge après chaque observation.</li>
+<li><strong>05:35</strong> Prenons une cible de 0,20 et un pas de
+0,05.</li>
+<li><strong>05:40</strong> Premier mois : l’observation sort. Alpha
+baisse de 0,05 fois 0,80, soit 0,04. Alpha baisse, donc l’intervalle
+s’élargit.</li>
+<li><strong>05:51</strong> Deuxième mois : elle est dedans. Alpha monte
+de 0,01. L’intervalle se resserre un peu.</li>
+<li><strong>06:00</strong> Troisième mois : dedans encore. 0,18.</li>
+<li><strong>06:04</strong> Quatrième mois : dehors. 0,14.</li>
+<li><strong>06:07</strong> Quatre entrées compensent une sortie. À
+l’équilibre, on sort donc une fois sur cinq :</li>
+<li><strong>06:15</strong> c’est la cible. Mais attention : si alpha
+descend sous zéro, l’intervalle devient infini.</li>
+<li><strong>06:24</strong> Passons à l’inflation d’Alger, avec la
+référence du module 3.</li>
+<li><strong>06:30</strong> De 2008 à 2020, elle a fait 156 erreurs sur
+des mois qu’elle n’avait pas vus. Les voici, triées.</li>
+<li><strong>06:39</strong> Pour 80 %, on lit le rang 126. L’erreur vaut
+1,01 point. L’intervalle : la prévision, plus ou moins 1,01.</li>
+<li><strong>06:49</strong> De 2021 à 2025, 21,7 % des mois sortent de
+l’intervalle normal.</li>
+<li><strong>06:56</strong> 18,3 % du conforme.</li>
+<li><strong>06:59</strong> 23,3 % de l’adaptatif. Tous sont proches de
+20.</li>
+<li><strong>07:04</strong> Onze mois dehors sur soixante, ou treize : la
+différence est du hasard. À un mois, les erreurs étaient déjà presque
+normales.</li>
+<li><strong>07:15</strong> Le conforme n’apporte ici qu’une assurance :
+ne plus dépendre de cette hypothèse.</li>
+<li><strong>07:24</strong> Prévoyons maintenant l’inflation des douze
+mois suivants. Voici les erreurs, selon le mois de départ de la
+prévision.</li>
+<li><strong>07:35</strong> Et l’intervalle conforme à 80 % : plus ou
+moins trois points environ.</li>
+<li><strong>07:42</strong> Jusqu’à fin 2020, presque toutes les erreurs
+sont dedans.</li>
+<li><strong>07:47</strong> Puis l’inflation change de niveau. Les
+erreurs montent à plus 5, puis redescendent sous zéro.</li>
+<li><strong>07:56</strong> De 2021 à 2025, 65 % des observations
+sortent, au lieu de 20. Exactement comme avec l’intervalle normal. Ce
+n’est pas une erreur de calcul.</li>
+<li><strong>08:08</strong> Les erreurs passées ne ressemblaient pas à
+celles qui venaient. On ne pouvait pas les mélanger : la garantie est
+tombée.</li>
+<li><strong>08:21</strong> L’adaptatif peut-il nous sauver ? Reprenons
+les mêmes erreurs. Voici ses intervalles.</li>
+<li><strong>08:29</strong> Il lui faut un an pour réagir : une erreur à
+douze mois n’est connue que douze mois plus tard.</li>
+<li><strong>08:37</strong> Puis alpha passe sous zéro, et l’intervalle
+devient infini. En orangé : il ne dit plus rien.</li>
+<li><strong>08:46</strong> Bilan : 33 % dehors, au lieu de 65. Mais 65 %
+des intervalles sont infinis. Il se rapproche de la cible en se
+taisant.</li>
+<li><strong>08:56</strong> Un intervalle infini couvre toujours : la
+couverture seule ne suffit pas. Il faut toujours regarder la
+largeur.</li>
+<li><strong>09:08</strong> Que retenir ?</li>
+<li><strong>09:12</strong> Un : on trie les erreurs passées, et on lit
+un rang.</li>
+<li><strong>09:17</strong> Deux : on ne suppose aucune loi, mais il faut
+pouvoir mélanger les erreurs.</li>
+<li><strong>09:24</strong> Trois : si le niveau change, la garantie
+tombe.</li>
+<li><strong>09:29</strong> Quatre : on donne toujours la couverture et
+la largeur.</li>
+<li><strong>09:36</strong> La méthode conforme règle la question de la
+loi des erreurs.</li>
+<li><strong>09:42</strong> Elle ne règle pas celle du niveau.</li>
+<li><strong>09:46</strong> Il faudra donc détecter les changements de
+niveau, ou les modéliser. Ce sera la séance 4.5.</li>
+<li><strong>09:56</strong> À vous. a : quatre erreurs passées, 0,2 ; 0,5
+; 0,6 et 0,9. Quel intervalle à 80 % autour d’une prévision de 2 ? b
+:</li>
+<li><strong>10:06</strong> combien d’erreurs passées faut-il, au moins,
+pour 90 % ? c :</li>
+<li><strong>10:12</strong> alpha vaut 0,10, la cible 0,20, le pas 0,05,
+et l’observation est dedans. Que devient alpha ?</li>
+<li><strong>10:21</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>10:25</strong> a : cinq fois 0,80, soit le rang quatre :
+0,9. L’intervalle va de 1,1 à 2,9. b : neuf. c : 0,10 plus 0,05 fois
+0,20, soit 0,11.</li>
+<li><strong>10:37</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

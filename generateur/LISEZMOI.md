@@ -37,10 +37,10 @@ Si PowerShell refuse d'exécuter le script : `Set-ExecutionPolicy -Scope Current
 
 ## Le parcours en modules
 
-L'accueil présente quatre modules, déclarés dans `catalogue.json` (rubrique `modules`) :
+L'accueil présente cinq modules, déclarés dans `catalogue.json` (rubrique `modules`) :
 0 De l'économétrie au neurone, 1 Le perceptron multicouche, 2 Séquences et attention,
-3 Projet. Un module sans fichier publié apparaît « en préparation ». Titres et résumés se
-modifient dans le catalogue ; on peut aussi ajouter un module (identifiant `m4`, etc.).
+3 Projet, 4 Dire l'incertitude. Un module sans fichier publié apparaît « en préparation ». Titres et résumés se
+modifient dans le catalogue ; on peut aussi ajouter un module (identifiant `m5`, etc.).
 
 Les adresses du module 1 ne changent pas (`/seances/s04/`, `/episodes/e05/`) : les liens
 déjà partagés restent valables. Les autres modules ont leurs pages sous `/modules/m0/`,
