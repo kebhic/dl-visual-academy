@@ -1,0 +1,689 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:16.567
+Séance 3.1 du module 3. Ce module est un projet complet, de la question à la note de prévision. Six séances.
+
+2
+00:00:17.367 --> 00:00:20.900
+Aujourd'hui : la question et les données.
+
+3
+00:00:21.700 --> 00:00:26.300
+Puis une référence honnête : la saison et le Ramadan.
+
+4
+00:00:27.100 --> 00:00:31.700
+Puis les réseaux de neurones, face à cette référence.
+
+5
+00:00:32.500 --> 00:00:35.500
+Puis l'évaluation et les tests.
+
+6
+00:00:36.300 --> 00:00:39.300
+Puis l'analyse des erreurs.
+
+7
+00:00:40.100 --> 00:00:44.433
+Et enfin, la note de prévision et sa présentation.
+
+8
+00:00:46.033 --> 00:00:48.305
+Les données sont réelles :
+
+9
+00:00:48.305 --> 00:00:55.079
+l'indice des prix à la consommation de la ville d'Alger, calculé par l'Office
+
+10
+00:00:55.079 --> 00:01:01.500
+national des statistiques et publié en classeurs par la Banque d'Algérie.
+
+11
+00:01:02.300 --> 00:01:08.033
+Deux cent quatre-vingt-huit mois, de janvier 2002 à décembre 2025.
+
+12
+00:01:08.833 --> 00:01:19.600
+Et d'autres séries de la Banque d'Algérie : le dinar, les billets en circulation, la masse monétaire, le taux interbancaire.
+
+13
+00:01:20.400 --> 00:01:26.200
+Cette version du projet remplace une première, limitée à 2015-2024.
+
+14
+00:01:28.700 --> 00:01:36.233
+À la fin de cette séance, vous saurez : un, formuler une question de prévision précise.
+
+15
+00:01:37.033 --> 00:01:42.067
+Deux : contrôler une série, en croisant plusieurs sources.
+
+16
+00:01:42.867 --> 00:01:50.867
+Trois : passer de l'indice à l'inflation, et trouver quel groupe de produits la fait bouger.
+
+17
+00:01:51.667 --> 00:01:58.000
+Quatre : mesurer l'effet du Ramadan, qui se déplace de onze jours par an.
+
+18
+00:01:58.800 --> 00:02:03.133
+Cinq : chercher si d'autres données peuvent aider.
+
+19
+00:02:03.933 --> 00:02:08.100
+Six : découper la période, une fois pour toutes.
+
+20
+00:02:09.900 --> 00:02:12.437
+Voici la question du projet :
+
+21
+00:02:12.437 --> 00:02:24.248
+prévoir l'inflation mensuelle d'Alger, à un, trois et douze mois, et mesurer l'erreur sur une période que les modèles n'ont jamais vue.
+
+22
+00:02:27.448 --> 00:02:35.248
+Pourquoi pas l'indice lui-même ? Voici l'indice de 2002 à 2025. Il monte presque toujours.
+
+23
+00:02:36.048 --> 00:02:44.381
+Un modèle qui répète la dernière valeur paraîtrait excellent en niveau. Il n'aurait rien appris.
+
+24
+00:02:45.181 --> 00:02:54.525
+On prévoit donc la variation mensuelle, en pour cent : pi t égale cent fois I t sur I t moins un, moins un.
+
+25
+00:02:54.525 --> 00:03:00.114
+Elle retire la tendance et garde ce qui est difficile à prévoir.
+
+26
+00:03:00.914 --> 00:03:07.348
+L'erreur se mesure par la racine de l'erreur quadratique moyenne, la RMSE.
+
+27
+00:03:08.148 --> 00:03:18.914
+Premier exemple : de janvier à février 2002, l'indice passe de 101,74 à 102,16. L'inflation de février vaut 0,413 pour cent.
+
+28
+00:03:19.714 --> 00:03:30.361
+Trois horizons. À un mois, l'information récente compte. À douze mois, il ne reste presque que la saison et le calendrier.
+
+29
+00:03:30.361 --> 00:03:35.248
+Un modèle peut gagner à un horizon et perdre à un autre.
+
+30
+00:03:37.033 --> 00:03:45.856
+La source : le classeur Indice des prix à la consommation, base 2001, que publie la Banque d'Algérie.
+
+31
+00:03:45.856 --> 00:03:56.338
+Les données sont celles de l'Office national des statistiques. Il donne l'indice global et ses huit groupes de produits.
+
+32
+00:03:57.438 --> 00:04:02.804
+Les huit groupes, avec leur poids dans la dépense des ménages.
+
+33
+00:04:03.604 --> 00:04:10.300
+L'alimentation pèse 43,09 pour cent. Les transports et communications, 15,85.
+
+34
+00:04:11.100 --> 00:04:22.733
+Deux cent quatre-vingt-huit mois, aucune valeur manquante. L'indice va de 99,94 en juin 2002 à 292,16 en mars 2025. Il finit à 288,28.
+
+35
+00:04:25.933 --> 00:04:32.700
+Voici les vingt-quatre années. En vingt-quatre ans, l'indice a presque triplé.
+
+36
+00:04:33.500 --> 00:04:40.600
+Avant de calculer quoi que ce soit, une question : ces valeurs sont-elles justes ?
+
+37
+00:04:42.500 --> 00:04:51.967
+Premier contrôle, à la main. L'indice global doit être la moyenne des huit groupes, pondérée par leurs poids.
+
+38
+00:04:52.767 --> 00:05:02.133
+Prenons janvier 2002. Pour chaque groupe : le poids, l'indice, leur produit, et la somme au fur et à mesure.
+
+39
+00:05:02.933 --> 00:05:07.000
+Alimentation : 0,4309 fois 102,47 donne 44,154.
+
+40
+00:05:07.800 --> 00:05:13.700
+Habillement : 0,0745 fois 100,79 donne 7,509. Le cumul est de 51,66.
+
+41
+00:05:14.500 --> 00:05:18.700
+On continue ainsi pour les six autres groupes.
+
+42
+00:05:19.500 --> 00:05:23.567
+La somme vaut 101,74. L'indice publié : 101,74.
+
+43
+00:05:24.367 --> 00:05:34.700
+Refait pour les deux cent quatre-vingt-huit mois, l'écart maximal est de 0,005 : exactement l'arrondi à deux décimales.
+
+44
+00:05:36.500 --> 00:05:45.233
+Deux autres contrôles. L'inflation annuelle, que la Banque d'Algérie publie dans un second classeur.
+
+45
+00:05:45.233 --> 00:05:53.967
+Et une autre source : la note annuelle de l'ONS, recopiée à part pour la première version du projet.
+
+46
+00:05:55.067 --> 00:06:02.867
+L'inflation en moyenne annuelle compare les douze derniers mois aux douze mois précédents.
+
+47
+00:06:06.067 --> 00:06:13.967
+Voici le résultat de notre calcul, mois après mois. Deux poussées : 2012, puis 2021 à 2023.
+
+48
+00:06:14.767 --> 00:06:23.800
+En vert, les valeurs publiées pour chaque mois de décembre, de 2004 à 2025. Elles tombent sur la courbe.
+
+49
+00:06:24.600 --> 00:06:28.933
+Sur 264 mois, l'écart maximal est de 0,0065 point.
+
+50
+00:06:29.733 --> 00:06:34.189
+Avec la note de l'ONS, sur 120 mois : 0,05 au plus.
+
+51
+00:06:34.189 --> 00:06:43.100
+C'est l'arrondi, car l'ONS publiait une seule décimale. En 2024, avec deux décimales, l'écart est nul.
+
+52
+00:06:43.900 --> 00:06:48.400
+Trois contrôles indépendants. Le fichier est validé.
+
+53
+00:06:50.800 --> 00:06:58.675
+Un piège, maintenant. Pour l'inflation de janvier 2002, il faut l'indice de décembre 2001.
+
+54
+00:06:58.675 --> 00:07:03.400
+Il n'existe que dans l'ancienne base, 1989 égale cent.
+
+55
+00:07:04.200 --> 00:07:09.133
+Décembre 2001 y vaut 584,34 ; la moyenne de 2001, 557,59.
+
+56
+00:07:09.933 --> 00:07:14.700
+On raccorde : cent fois 584,34 sur 557,59, soit 104,80.
+
+57
+00:07:15.500 --> 00:07:24.967
+L'inflation de janvier 2002 serait de moins 2,92 pour cent. Ce serait la plus forte baisse de toute la série.
+
+58
+00:07:25.767 --> 00:07:36.867
+Mais personne n'a observé cette baisse. Le panier et les poids ont changé entre les deux bases. Un raccord n'est pas une mesure.
+
+59
+00:07:37.667 --> 00:07:44.967
+On commence donc en février 2002, avec deux cent quatre-vingt-sept mois d'inflation.
+
+60
+00:07:46.767 --> 00:07:51.486
+Il y a deux façons de mesurer l'inflation d'une année.
+
+61
+00:07:51.486 --> 00:08:00.400
+La moyenne annuelle compare les moyennes des douze indices. Le glissement compare décembre à décembre.
+
+62
+00:08:03.600 --> 00:08:08.967
+Prenons 2022 et 2023. Voici les vingt-quatre indices mensuels.
+
+63
+00:08:09.767 --> 00:08:15.300
+En jaune, les moyennes annuelles : 247,4 en 2022, 270,5 en 2023.
+
+64
+00:08:16.100 --> 00:08:20.767
+En orange, les deux mois de décembre : 255,2 et 275,2.
+
+65
+00:08:21.567 --> 00:08:27.733
+Moyenne annuelle de 2023 : 9,32 pour cent. Glissement : 7,84 pour cent.
+
+66
+00:08:28.533 --> 00:08:37.567
+Le glissement est aussi le produit des douze facteurs un plus pi sur cent : les variations se composent.
+
+67
+00:08:38.367 --> 00:08:45.733
+La somme des douze variations donne 7,63, pas 7,84 : elle n'est qu'une approximation.
+
+68
+00:08:46.533 --> 00:08:57.444
+Pourquoi la moyenne dépasse-t-elle le glissement ? En 2023, l'indice a beaucoup monté au premier semestre, puis presque plus.
+
+69
+00:08:57.444 --> 00:09:05.300
+La moyenne annuelle traîne derrière les retournements ; le glissement les montre plus tôt.
+
+70
+00:09:07.100 --> 00:09:16.033
+Passons à l'inflation mensuelle : deux cent quatre-vingt-sept valeurs, de février 2002 à décembre 2025.
+
+71
+00:09:19.233 --> 00:09:23.900
+Les voici. En bleu les hausses, en orange les baisses.
+
+72
+00:09:24.700 --> 00:09:28.433
+Deux mesures : la moyenne, et l'écart-type.
+
+73
+00:09:29.233 --> 00:09:40.100
+Moyenne : 0,367 pour cent par mois. Écart-type : 0,881. Le minimum, moins 2,86, en mai 2025 ; le maximum, 2,41, en août 2008.
+
+74
+00:09:40.900 --> 00:09:46.700
+Plus d'un mois sur trois a une inflation négative : 35,5 pour cent.
+
+75
+00:09:47.500 --> 00:09:59.667
+L'écart-type vaut plus du double de la moyenne. L'inflation mensuelle d'Alger est très bruitée : c'est ce qui rendra la prévision difficile.
+
+76
+00:10:01.467 --> 00:10:08.933
+Quel groupe de produits fait bouger l'inflation ? On la découpe en huit contributions.
+
+77
+00:10:10.033 --> 00:10:20.467
+La contribution d'un groupe : son poids, fois la variation de son indice, divisée par l'indice global du mois précédent.
+
+78
+00:10:21.267 --> 00:10:32.467
+L'indice global est une moyenne pondérée : les huit contributions s'additionnent donc et redonnent l'inflation, à l'arrondi près.
+
+79
+00:10:33.267 --> 00:10:43.267
+À la main, en mai 2025, le mois de la plus forte baisse. L'indice de l'alimentation perd 5,89 pour cent en un mois.
+
+80
+00:10:44.067 --> 00:10:54.733
+Sa contribution : cent, fois 0,4309, fois la variation de l'indice, divisée par l'indice global d'avril. Moins 2,77 points.
+
+81
+00:10:55.533 --> 00:11:01.700
+L'inflation du mois : moins 2,86. L'alimentation explique presque tout.
+
+82
+00:11:02.500 --> 00:11:10.833
+Et sur l'ensemble des mois ? On mesure la part de chaque groupe dans la variance de l'inflation.
+
+83
+00:11:14.033 --> 00:11:20.065
+En gris, le poids dans le panier. En couleur, la part de la variance.
+
+84
+00:11:20.065 --> 00:11:27.233
+L'alimentation pèse 43 pour cent du panier, mais fait 92 pour cent de la variance.
+
+85
+00:11:28.033 --> 00:11:37.233
+Les transports : 16 pour cent du panier, 4 pour cent de la variance. Les six autres groupes, presque rien.
+
+86
+00:11:38.033 --> 00:11:45.282
+Prévoir l'inflation mensuelle d'Alger, c'est presque prévoir les prix alimentaires.
+
+87
+00:11:45.282 --> 00:11:51.133
+C'est aussi une limite : aucun de nos modèles ne verra une récolte.
+
+88
+00:11:52.933 --> 00:12:04.467
+Décrivons la structure de la série. Deux questions : y a-t-il une saison ? Et le mois dernier dit-il quelque chose du mois prochain ?
+
+89
+00:12:07.667 --> 00:12:14.533
+Moyenne de l'inflation pour chaque mois du calendrier, sur vingt-quatre années.
+
+90
+00:12:15.333 --> 00:12:23.767
+Mars et août dépassent un pour cent. Mai, juillet, novembre et décembre sont légèrement négatifs.
+
+91
+00:12:24.567 --> 00:12:30.509
+Attention : de 2002 à 2025, le Ramadan est passé de novembre à mars.
+
+92
+00:12:30.509 --> 00:12:38.200
+Une partie de ces moyennes est l'effet du Ramadan, pas de la saison. Nous y reviendrons.
+
+93
+00:12:39.000 --> 00:12:49.827
+Deuxième question. L'autocorrélation au retard k est la corrélation entre l'inflation d'un mois et celle de k mois plus tôt.
+
+94
+00:12:49.827 --> 00:12:56.900
+Avec 287 mois, une valeur hors de la bande plus ou moins 0,118 est significative.
+
+95
+00:12:57.700 --> 00:13:00.900
+Les douze premières autocorrélations.
+
+96
+00:13:01.700 --> 00:13:12.367
+Au retard un : 0,03, rien. Au retard douze : 0,31, le plus fort. Les retards deux à sept sortent aussi de la bande, de peu.
+
+97
+00:13:13.167 --> 00:13:21.984
+Le mois dernier ne dit presque rien du mois prochain ; le même mois de l'an dernier en dit davantage.
+
+98
+00:13:21.984 --> 00:13:27.833
+Une saison suffit à créer des autocorrélations à plusieurs retards.
+
+99
+00:13:29.633 --> 00:13:37.064
+Le Ramadan pose un problème particulier. L'année hégirienne compte 354 ou 355 jours :
+
+100
+00:13:37.064 --> 00:13:44.233
+chaque année, le Ramadan recule d'environ onze jours dans le calendrier grégorien.
+
+101
+00:13:45.033 --> 00:13:54.734
+Des indicatrices de mois ne peuvent donc pas le capter. On le mesure par la part du mois qui tombe en Ramadan :
+
+102
+00:13:54.734 --> 00:14:01.900
+r t, le nombre de jours du mois en Ramadan, divisé par le nombre de jours du mois.
+
+103
+00:14:02.700 --> 00:14:12.830
+Les dates viennent du calendrier hégirien arithmétique : une formule donne le jour julien de chaque date hégirienne.
+
+104
+00:14:12.830 --> 00:14:19.467
+Le début réel, fixé par l'observation du croissant, peut différer d'un jour.
+
+105
+00:14:20.767 --> 00:14:30.233
+Voici la part du Ramadan, mois par mois, de 2002 à 2025. Plus la case est verte, plus le mois est en Ramadan.
+
+106
+00:14:31.033 --> 00:14:38.286
+En 2002, le Ramadan tombe en novembre. En 2025, il est presque entièrement en mars.
+
+107
+00:14:38.286 --> 00:14:46.500
+La diagonale recule de huit mois en vingt-quatre ans : elle balaie presque toutes les saisons.
+
+108
+00:14:47.300 --> 00:14:54.979
+Un exemple : en 2024, le calendrier arithmétique place le Ramadan du 11 mars au 9 avril.
+
+109
+00:14:54.979 --> 00:15:02.833
+Vingt et un jours de mars sur trente et un : 0,677. Neuf jours d'avril sur trente : 0,300.
+
+110
+00:15:03.633 --> 00:15:09.633
+En 2015 : 0,433 en juin et 0,548 en juillet. En 2025 : 0,968 en mars.
+
+111
+00:15:11.420 --> 00:15:19.053
+Les prix d'Alger montent-ils pendant le Ramadan ? Et que se passe-t-il le mois suivant ?
+
+112
+00:15:22.253 --> 00:15:31.720
+Trois groupes de mois. Les vingt-quatre mois à moitié au moins en Ramadan : inflation moyenne 1,09 pour cent.
+
+113
+00:15:32.520 --> 00:15:36.953
+Les vingt-quatre mois qui les suivent : moins 0,09.
+
+114
+00:15:37.753 --> 00:15:40.720
+Les 239 autres : 0,34.
+
+115
+00:15:41.520 --> 00:15:45.457
+Mais ces groupes mélangent Ramadan et saison.
+
+116
+00:15:45.457 --> 00:15:54.120
+Pour les séparer, on régresse l'inflation sur douze indicatrices de mois, plus r t et r t moins un.
+
+117
+00:15:54.920 --> 00:16:03.829
+Résultat, sur les 287 mois : bêta zéro vaut 1,09, avec un écart-type de 0,21. Bêta un vaut moins 0,80.
+
+118
+00:16:03.829 --> 00:16:13.786
+Un mois entier de Ramadan ajoute environ 1,1 point à l'inflation, à saison égale ; le mois suivant en reprend 0,8.
+
+119
+00:16:14.586 --> 00:16:22.220
+Le R deux passe de 0,22 à 0,31. Le test F de nullité jointe vaut 19,79. L'effet est net.
+
+120
+00:16:23.820 --> 00:16:32.853
+Mais cet effet est-il le même pendant vingt-quatre ans ? Refaisons la régression sur deux sous-périodes.
+
+121
+00:16:33.653 --> 00:16:36.653
+De 2002 à 2017 : 0,61 point.
+
+122
+00:16:37.453 --> 00:16:41.086
+Depuis 2018 : 1,86 point. Trois fois plus.
+
+123
+00:16:41.886 --> 00:16:49.953
+L'écart, divisé par son écart-type, donne z égale 2,50. Il est significatif à cinq pour cent.
+
+124
+00:16:50.753 --> 00:16:57.130
+Pourquoi ? Ces données ne le disent pas. Mais la conséquence est claire :
+
+125
+00:16:57.130 --> 00:17:05.953
+un modèle estimé avant 2018 sous-estimera les Ramadans récents. Nous le retrouverons à la séance 3.2.
+
+126
+00:17:07.753 --> 00:17:14.568
+D'autres données peuvent-elles aider ? La Banque d'Algérie en publie beaucoup.
+
+127
+00:17:14.568 --> 00:17:22.520
+Trois critères décident : être mensuelle, couvrir toute la période, et être connue à temps.
+
+128
+00:17:23.320 --> 00:17:30.853
+Le dinar face à l'euro et au dollar : des cotations quotidiennes, connues le jour même.
+
+129
+00:17:31.653 --> 00:17:36.753
+Le taux interbancaire : mensuel, avec dix mois sans valeur.
+
+130
+00:17:37.553 --> 00:17:44.920
+Les billets en circulation, dans le bilan de la Banque : mensuels, mais publiés tard.
+
+131
+00:17:45.720 --> 00:17:51.086
+La masse monétaire M2 : le classeur s'arrête à la fin de 2024.
+
+132
+00:17:51.886 --> 00:17:56.920
+Les crédits et les dépôts commencent en 2010 : trop court.
+
+133
+00:17:57.720 --> 00:18:09.086
+Le PIB, la balance des paiements, les réserves : trimestriels ou annuels. On ne les transforme pas en valeurs mensuelles inventées.
+
+134
+00:18:10.686 --> 00:18:13.832
+Pour chaque variable, une question :
+
+135
+00:18:13.832 --> 00:18:23.620
+ses trois derniers mois ajoutent-ils quelque chose à la saison, au Ramadan, et à l'inflation du mois précédent ?
+
+136
+00:18:24.720 --> 00:18:31.195
+On ajoute trois retards à la régression, et on teste s'ils sont tous nuls.
+
+137
+00:18:31.195 --> 00:18:37.320
+Le test F compare les sommes des carrés des résidus, sans et avec eux.
+
+138
+00:18:38.120 --> 00:18:43.486
+Et ce test n'utilise que la période d'estimation, 2002 à 2017.
+
+139
+00:18:46.686 --> 00:18:49.720
+Voici les cinq statistiques F.
+
+140
+00:18:50.520 --> 00:19:02.586
+Cinq tests : on corrige le seuil, un pour cent au lieu de cinq. C'est la ligne pointillée. Un seul la dépasse : les billets en circulation.
+
+141
+00:19:03.386 --> 00:19:14.753
+Le dinar, l'euro comme le dollar, n'apporte rien à un, deux ou trois mois. Il peut agir plus lentement : ce test ne le cherche pas.
+
+142
+00:19:15.553 --> 00:19:23.324
+Et les billets ? Le chiffre du mois dernier n'est pas encore publié au moment de prévoir.
+
+143
+00:19:23.324 --> 00:19:30.920
+Avec des retards de treize à quinze mois, connus à temps, le signal faiblit mais reste.
+
+144
+00:19:31.720 --> 00:19:36.320
+Mais sur 2018 à 2025, le même test ne voit plus rien.
+
+145
+00:19:37.120 --> 00:19:45.986
+Un signal trouvé sur l'estimation n'est donc qu'un candidat. La validation tranchera, à la séance 3.2.
+
+146
+00:19:47.786 --> 00:19:55.086
+Dernière étape : découper la période. Ce découpage sera le même pour tout le module.
+
+147
+00:19:55.886 --> 00:20:02.820
+Estimation : février 2002 à décembre 2017, 191 mois. On y estime les paramètres.
+
+148
+00:20:03.620 --> 00:20:10.720
+Validation : 2018 à 2020, trente-six mois. On y choisit entre modèles et réglages.
+
+149
+00:20:11.520 --> 00:20:18.020
+Test : 2021 à 2025, soixante mois. Il ne sera ouvert qu'une fois, à la fin.
+
+150
+00:20:18.820 --> 00:20:21.820
+Les trois segments, en chiffres.
+
+151
+00:20:22.620 --> 00:20:27.952
+Moyenne 0,35 en estimation, 0,24 en validation, 0,49 au test.
+
+152
+00:20:27.952 --> 00:20:36.520
+Trente et un mois touchés par le Ramadan en estimation, au lieu de douze dans la première version.
+
+153
+00:20:39.020 --> 00:20:43.657
+Trois remarques. Un : le découpage est chronologique.
+
+154
+00:20:43.657 --> 00:20:52.320
+Mélanger les mois laisserait le futur informer le passé, et l'erreur de test serait trop optimiste.
+
+155
+00:20:53.120 --> 00:20:58.279
+Deux, par honnêteté : le test n'est pas totalement inconnu.
+
+156
+00:20:58.279 --> 00:21:07.286
+Les années 2022 à 2025 ont déjà servi dans la première version du projet. Il faut le dire dans la note.
+
+157
+00:21:08.086 --> 00:21:15.386
+Trois : l'année 2026 est donc mise de côté. Elle ne sera ouverte qu'à la séance 3.6.
+
+158
+00:21:17.186 --> 00:21:20.186
+Faisons le bilan de la séance.
+
+159
+00:21:20.986 --> 00:21:29.920
+Un : la question est fixée. L'inflation mensuelle, à un, trois et douze mois ; la RMSE sur 2021 à 2025.
+
+160
+00:21:30.720 --> 00:21:41.486
+Deux : la série est réelle, et contrôlée trois fois. Un raccord n'est pas une mesure : l'inflation commence en février 2002.
+
+161
+00:21:42.286 --> 00:21:49.320
+Trois : l'alimentation fait 92 pour cent de la variance de l'inflation mensuelle.
+
+162
+00:21:50.120 --> 00:22:00.453
+Quatre : le Ramadan ajoute environ 1,1 point, puis en retire 0,8 le mois suivant ; mais cet effet a changé depuis 2018.
+
+163
+00:22:01.253 --> 00:22:08.020
+Cinq : parmi les autres données, un seul candidat, les billets en circulation.
+
+164
+00:22:10.420 --> 00:22:17.179
+À vous. a : l'indice passe de 250,0 à 252,5. Quelle est l'inflation du mois ?
+
+165
+00:22:17.179 --> 00:22:23.148
+b : deux mois de suite, plus deux pour cent puis moins un pour cent.
+
+166
+00:22:23.148 --> 00:22:35.353
+De combien l'indice a-t-il monté ? c : un Ramadan du premier au trente mars. Que vaut r de mars, et quel est l'effet sur mars et sur avril ?
+
+167
+00:22:36.153 --> 00:22:40.053
+Mettez la vidéo en pause. Voici les réponses.
+
+168
+00:22:40.853 --> 00:22:48.711
+a : un pour cent. b : 1,02 fois 0,99, moins un : 0,98 pour cent, et non deux moins un. c :
+
+169
+00:22:48.711 --> 00:22:56.220
+trente jours sur trente et un, 0,968 ; plus 1,050 point en mars, moins 0,776 en avril.
+
+170
+00:22:58.620 --> 00:23:08.853
+À la séance 3.2, nous construirons une référence honnête : la saison et le Ramadan, estimés sur 2002 à 2017 seulement.
+
+171
+00:23:09.653 --> 00:23:15.986
+Et nous mettrons les billets en circulation à l'épreuve de la validation.
+
+172
+00:23:16.786 --> 00:23:20.786
+Les références sont dans le chapitre de cours.

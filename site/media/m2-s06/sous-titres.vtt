@@ -1,0 +1,689 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:13.758
+Séance 2.6. À la séance 2.5, une seule requête regardait des dates passées.
+
+2
+00:00:13.758 --> 00:00:20.667
+Le réseau récurrent, lui, avance date après date, sans pouvoir aller plus vite.
+
+3
+00:00:21.467 --> 00:00:29.633
+Question : comment comparer chaque date à toutes les autres, en une seule fois, en parallèle ?
+
+4
+00:00:30.433 --> 00:00:35.847
+L'idée : chaque date devient à la fois requête, clé et valeur.
+
+5
+00:00:35.847 --> 00:00:43.967
+C'est l'auto-attention, le cœur du Transformer, proposé par Vaswani et ses coauteurs en 2017.
+
+6
+00:00:46.467 --> 00:00:53.400
+À la fin de cette séance, vous saurez : un, écrire l'auto-attention en matrices.
+
+7
+00:00:54.200 --> 00:00:58.200
+Deux : la calculer à la main, sur trois dates.
+
+8
+00:00:59.000 --> 00:01:08.800
+Trois : montrer qu'elle ne voit pas l'ordre des dates, et le corriger, avec un masque et un encodage de position.
+
+9
+00:01:09.600 --> 00:01:17.233
+Quatre : assembler un bloc Transformer, en reliant chaque pièce aux séances précédentes.
+
+10
+00:01:18.033 --> 00:01:27.067
+Cinq : l'entraîner sur une série mensuelle simulée, et le comparer honnêtement aux modèles plus simples.
+
+11
+00:01:29.567 --> 00:01:34.233
+D'abord l'auto-attention, en matrices, puis à la main.
+
+12
+00:01:35.033 --> 00:01:44.067
+Ensuite un défaut : elle ne voit pas l'ordre. Deux remèdes : le masque causal et l'encodage de position.
+
+13
+00:01:44.867 --> 00:01:53.300
+Puis deux pièces qui rendent le réseau entraînable : la connexion résiduelle et la normalisation.
+
+14
+00:01:54.100 --> 00:01:58.967
+Ensuite le bloc complet, entraîné sur une série simulée.
+
+15
+00:01:59.767 --> 00:02:05.300
+Enfin une comparaison honnête avec les modèles de la séance 2.5.
+
+16
+00:02:07.100 --> 00:02:12.599
+À la séance 2.5, une seule requête regardait les dates passées.
+
+17
+00:02:12.599 --> 00:02:22.200
+Dans l'auto-attention, chaque date pose sa propre question : chaque date est à la fois requête, clé et valeur.
+
+18
+00:02:23.000 --> 00:02:34.504
+En matrices. X a L lignes, une par date, et d colonnes. Trois matrices de poids donnent les requêtes Q, les clés K et les valeurs V.
+
+19
+00:02:34.504 --> 00:02:44.313
+La sortie Y est le softmax de Q K transposée sur racine de d, multiplié par V. Le softmax agit ligne par ligne :
+
+20
+00:02:44.313 --> 00:02:51.933
+la ligne i donne les poids de la date i sur toutes les dates. Y a la même taille que X.
+
+21
+00:02:53.533 --> 00:03:00.526
+En image : trois dates. Chaque date regarde les deux autres, et aussi elle-même.
+
+22
+00:03:00.526 --> 00:03:09.267
+Cela fait L au carré, ici neuf scores, tous calculés en même temps, par un seul produit de matrices.
+
+23
+00:03:10.067 --> 00:03:16.198
+Comparons au réseau récurrent. Lui fait L étapes, l'une après l'autre.
+
+24
+00:03:16.198 --> 00:03:26.622
+L'auto-attention, elle, n'a pas de boucle sur les dates : un produit de matrices suffit, et il se calcule en parallèle.
+
+25
+00:03:26.622 --> 00:03:33.815
+Le prix : L au carré scores, 576 pour vingt-quatre dates, 2304 pour quarante-huit.
+
+26
+00:03:33.815 --> 00:03:39.867
+Le gain : deux dates quelconques sont à un seul pas l'une de l'autre.
+
+27
+00:03:41.667 --> 00:03:46.823
+Calculons à la main. Trois dates, deux composantes chacune.
+
+28
+00:03:46.823 --> 00:03:56.000
+Pour simplifier, les trois matrices de poids sont l'identité : requêtes, clés et valeurs sont égales à X.
+
+29
+00:03:56.800 --> 00:04:00.838
+X a trois lignes : un zéro, zéro un, et un un.
+
+30
+00:04:00.838 --> 00:04:09.703
+Le score de la date i sur la date j est le produit scalaire de x i et x j, divisé par racine de deux.
+
+31
+00:04:09.703 --> 00:04:16.636
+Par exemple, s un trois vaut un fois un plus zéro fois un, sur racine de deux :
+
+32
+00:04:16.636 --> 00:04:22.867
+0,7071. La date trois avec elle-même : deux sur racine de deux, 1,4142.
+
+33
+00:04:24.567 --> 00:04:36.170
+Le softmax, ligne trois : exponentielle de 0,7071, 2,0281, deux fois, et exponentielle de 1,4142, 4,1133. Somme : 8,1695. Les poids :
+
+34
+00:04:36.170 --> 00:04:46.900
+0,2483, 0,2483 et 0,5035. La date trois se regarde surtout elle-même. Les deux autres lignes se calculent de la même façon.
+
+35
+00:04:47.700 --> 00:04:53.848
+La sortie de la date trois est la moyenne pondérée des trois valeurs :
+
+36
+00:04:53.848 --> 00:04:59.996
+0,2483 fois un zéro, plus 0,2483 fois zéro un, plus 0,5035 fois un un.
+
+37
+00:04:59.996 --> 00:05:07.233
+Résultat : 0,7517 et 0,7517. Les trois sorties, ensemble, forment Y égale A fois X.
+
+38
+00:05:09.033 --> 00:05:15.586
+Point de niveau master. Une propriété gênante pour des séries temporelles :
+
+39
+00:05:15.586 --> 00:05:22.400
+si l'on permute les dates, la sortie est simplement permutée de la même façon.
+
+40
+00:05:23.200 --> 00:05:29.775
+La démonstration tient en trois lignes. Soit P une matrice de permutation :
+
+41
+00:05:29.775 --> 00:05:38.804
+P transposée fois P égale l'identité. Les scores de P X sont P fois Q K transposée, fois P transposée :
+
+42
+00:05:38.804 --> 00:05:47.658
+lignes et colonnes sont permutées. Le softmax agit ligne par ligne, il suit donc la même permutation.
+
+43
+00:05:47.658 --> 00:05:54.233
+Et comme P transposée fois P vaut l'identité, Y de P X égale P fois Y de X.
+
+44
+00:05:55.733 --> 00:06:01.262
+Vérification sur l'exemple, en échangeant les dates un et deux.
+
+45
+00:06:01.262 --> 00:06:09.511
+Les deux premières lignes de la sortie sont échangées, et la troisième ne change pas du tout :
+
+46
+00:06:09.511 --> 00:06:15.267
+0,7517 et 0,7517. L'écart entre Y de P X et P fois Y de X est nul.
+
+47
+00:06:16.067 --> 00:06:22.394
+Conséquence : l'auto-attention voit un ensemble de dates, pas une suite.
+
+48
+00:06:22.394 --> 00:06:28.458
+La date trois ne sait pas si la date un est venue avant la date deux.
+
+49
+00:06:28.458 --> 00:06:39.367
+Or, pour une série temporelle, l'ordre est l'information. Il faut deux remèdes : le masque causal, et l'encodage de position.
+
+50
+00:06:41.167 --> 00:06:47.902
+Premier remède : le masque causal. La date i ne regarde que les dates un à i.
+
+51
+00:06:47.902 --> 00:06:54.200
+Jamais le futur : sinon, en prévision, le réseau regarderait la réponse.
+
+52
+00:06:55.000 --> 00:07:03.954
+La règle : avant le softmax, on remplace par moins l'infini tous les scores au-dessus de la diagonale.
+
+53
+00:07:03.954 --> 00:07:07.904
+L'exponentielle de moins l'infini vaut zéro :
+
+54
+00:07:07.904 --> 00:07:13.782
+ces dates reçoivent un poids nul. La ligne un ne voit qu'elle-même.
+
+55
+00:07:13.782 --> 00:07:21.767
+La ligne deux voit les dates un et deux, de scores zéro et 0,7071 : poids 0,3302 et 0,6698.
+
+56
+00:07:23.167 --> 00:07:30.161
+La matrice des poids devient triangulaire. Au-dessus de la diagonale, des zéros.
+
+57
+00:07:30.161 --> 00:07:37.767
+La troisième ligne ne change pas : la date trois, la dernière, voit déjà tout le passé.
+
+58
+00:07:38.567 --> 00:07:43.925
+Le masque suffit-il ? Échangeons encore les dates un et deux.
+
+59
+00:07:43.925 --> 00:07:50.865
+La date un ne voit qu'elle-même : sa sortie suit simplement la valeur échangée.
+
+60
+00:07:50.865 --> 00:07:55.341
+Mais la date trois donne toujours 0,7517 et 0,7517.
+
+61
+00:07:55.341 --> 00:08:04.733
+Elle voit ses dates passées, mais toujours comme un ensemble, sans leur ordre. Il faut ajouter la position.
+
+62
+00:08:06.533 --> 00:08:09.943
+Second remède : l'encodage de position.
+
+63
+00:08:09.943 --> 00:08:21.133
+On ajoute à chaque date un vecteur qui ne dépend que de son rang, zéro pour la première, un pour la deuxième, et ainsi de suite.
+
+64
+00:08:21.933 --> 00:08:31.700
+La formule de Vaswani et ses coauteurs : des sinus et des cosinus du rang, de fréquences de plus en plus lentes.
+
+65
+00:08:31.700 --> 00:08:37.054
+Avec deux composantes, c'est simplement sinus t et cosinus t.
+
+66
+00:08:37.054 --> 00:08:44.867
+Pour les rangs zéro, un et deux : zéro et un ; 0,8415 et 0,5403 ; 0,9093 et moins 0,4161.
+
+67
+00:08:46.467 --> 00:08:52.148
+En image : les trois positions sont trois points du cercle unité.
+
+68
+00:08:52.148 --> 00:09:02.200
+Chaque rang a sa signature propre, bornée entre moins un et un, qui ne dépend ni des données ni de l'apprentissage.
+
+69
+00:09:03.000 --> 00:09:14.774
+Vérification. On calcule l'auto-attention sur X plus PE, puis on échange les dates un et deux, mais la position reste attachée au rang.
+
+70
+00:09:14.774 --> 00:09:21.353
+La sortie de la première date passe de 1,2900 et 1,0317 à 0,3894 et 1,7017.
+
+71
+00:09:21.353 --> 00:09:29.600
+L'écart avec la simple permutation vaut maintenant 0,8070, et non plus zéro : l'ordre se voit.
+
+72
+00:09:31.400 --> 00:09:41.963
+Première pièce d'ingénierie : la connexion résiduelle. Au lieu de remplacer son entrée x par f de x, la couche l'ajoute :
+
+73
+00:09:41.963 --> 00:09:50.867
+h égale x plus f de x. Elle n'apprend qu'une correction. He et ses coauteurs l'ont introduite en 2016.
+
+74
+00:09:51.667 --> 00:10:03.444
+Pourquoi cela aide-t-il ? La dérivée de h par rapport à x vaut l'identité plus f prime. À travers K couches, on multiplie ces facteurs.
+
+75
+00:10:03.444 --> 00:10:09.152
+En développant le produit, on trouve un terme égal à l'identité :
+
+76
+00:10:09.152 --> 00:10:16.967
+un chemin direct, par lequel le gradient traverse toutes les couches sans être multiplié.
+
+77
+00:10:18.567 --> 00:10:25.760
+Une illustration avec des nombres inventés : dix couches, chaque dérivée vaut 0,5.
+
+78
+00:10:25.760 --> 00:10:32.779
+Sans résidu, le gradient est multiplié par 0,5 puissance dix, soit un millième :
+
+79
+00:10:32.779 --> 00:10:40.800
+il s'éteint. Avec résidu, le produit d'un plus 0,5, dix fois, contient toujours le terme un.
+
+80
+00:10:41.600 --> 00:10:50.579
+Nous connaissons déjà cette idée. À la séance 2.3, le gradient s'éteignait dans un produit de dérivées.
+
+81
+00:10:50.579 --> 00:11:00.489
+À la séance 2.4, la cellule du LSTM, avec une porte d'oubli proche de un, ouvrait un chemin direct dans le temps.
+
+82
+00:11:00.489 --> 00:11:05.400
+Le résidu applique la même idée, mais entre les couches.
+
+83
+00:11:07.200 --> 00:11:17.326
+Seconde pièce : la normalisation. Chaque date, qu'on appelle un jeton, est centrée et réduite sur ses d composantes.
+
+84
+00:11:17.326 --> 00:11:23.000
+C'est la normalisation de couche de Ba, Kiros et Hinton, en 2016.
+
+85
+00:11:23.800 --> 00:11:35.047
+La formule : on retire la moyenne mu des composantes, on divise par leur écart-type. Un petit epsilon évite la division par zéro.
+
+86
+00:11:35.047 --> 00:11:46.275
+Dans notre bloc, on normalise avant l'attention et avant le petit réseau, comme le recommandent Xiong et ses coauteurs en 2020 ;
+
+87
+00:11:46.275 --> 00:11:49.433
+l'article de 2017 normalisait après.
+
+88
+00:11:51.133 --> 00:12:00.219
+Un exemple : un, deux, trois, six. La moyenne vaut trois. Les écarts au carré : quatre, un, zéro, neuf ;
+
+89
+00:12:00.219 --> 00:12:09.567
+leur moyenne, 3,5 ; l'écart-type, 1,8708. Le jeton normalisé : moins 1,0690, moins 0,5345, zéro, et 1,6036.
+
+90
+00:12:10.367 --> 00:12:22.456
+Deux contrôles : deux, quatre, six, douze, qui est le double, et onze, douze, treize, seize, qui est décalé de dix, donnent le même jeton.
+
+91
+00:12:22.456 --> 00:12:26.573
+La normalisation ignore l'échelle et le niveau.
+
+92
+00:12:26.573 --> 00:12:34.624
+Attention à la différence avec l'économètre : lui centre une variable sur les observations ;
+
+93
+00:12:34.624 --> 00:12:46.700
+ici, on centre chaque jeton sur ses composantes, et à chaque couche. Cela garde les nombres dans une plage stable pendant l'apprentissage.
+
+94
+00:12:48.500 --> 00:12:51.600
+Assemblons le bloc, pièce par pièce.
+
+95
+00:12:52.400 --> 00:13:00.516
+En entrée, les vingt-quatre derniers mois. Chaque mois devient un jeton de huit composantes :
+
+96
+00:13:00.516 --> 00:13:07.933
+sa valeur, multipliée par un vecteur w e, plus un biais, plus l'encodage de position.
+
+97
+00:13:08.733 --> 00:13:20.700
+Puis la normalisation, l'auto-attention avec son masque causal, et la connexion résiduelle, qui rajoute les jetons d'entrée. On obtient h.
+
+98
+00:13:21.500 --> 00:13:22.991
+Deuxième moitié :
+
+99
+00:13:22.991 --> 00:13:29.698
+une normalisation, un petit perceptron à une couche cachée de seize neurones
+
+100
+00:13:29.698 --> 00:13:36.847
+ReLU, celui du module 1, appliqué à chaque jeton séparément, et un second résidu.
+
+101
+00:13:36.847 --> 00:13:46.700
+Enfin, la prévision se lit sur le dernier jeton, le seul qui a vu toute la fenêtre, par une combinaison linéaire.
+
+102
+00:13:47.500 --> 00:13:55.215
+Comptons les paramètres. Seize pour l'entrée. Deux cent cinquante-six pour l'attention :
+
+103
+00:13:55.215 --> 00:14:01.966
+quatre matrices de huit sur huit, W Q, W K, W V, et la matrice de sortie W O.
+
+104
+00:14:01.966 --> 00:14:10.552
+Deux cent quatre-vingts pour le perceptron. Neuf pour la sortie. Total : cinq cent soixante et un.
+
+105
+00:14:10.552 --> 00:14:18.000
+Aucun ne dépend de la longueur de la fenêtre : les mêmes poids servent à chaque date.
+
+106
+00:14:19.800 --> 00:14:27.831
+Passons à l'application. Les données sont simulées : la série saison douze de la séance 2.5.
+
+107
+00:14:27.831 --> 00:14:33.767
+Trois cents mois, une tendance, un profil mensuel fixe, et un bruit.
+
+108
+00:14:34.567 --> 00:14:46.559
+On centre et on réduit la série, avec la moyenne et l'écart-type des deux cents premiers mois seulement, pour ne rien emprunter au futur.
+
+109
+00:14:46.559 --> 00:14:54.612
+Chaque fenêtre de vingt-quatre mois est recentrée sur sa propre moyenne, et la cible aussi :
+
+110
+00:14:54.612 --> 00:14:58.474
+le réseau prévoit un écart au niveau récent.
+
+111
+00:14:58.474 --> 00:15:06.900
+Cela fait cent soixante-seize fenêtres d'estimation, cinquante de validation, cinquante de test.
+
+112
+00:15:08.000 --> 00:15:14.457
+L'optimiseur : Adam, de Kingma et Ba, avec un pas de 0,01, cinq cents pas.
+
+113
+00:15:14.457 --> 00:15:23.241
+Tous les vingt-cinq pas, on mesure l'erreur de validation, et l'on garde les poids du meilleur pas :
+
+114
+00:15:23.241 --> 00:15:27.633
+c'est l'arrêt précoce, déjà rencontré au module 1.
+
+115
+00:15:28.433 --> 00:15:36.710
+Avant d'entraîner, on contrôle. La perte au départ vaut 2,4829, avec des poids tirés au hasard.
+
+116
+00:15:36.710 --> 00:15:43.230
+Le gradient écrit à la main coïncide avec celui de PyTorch à dix puissance
+
+117
+00:15:43.230 --> 00:15:49.397
+moins quinze près, et avec des différences finies sur cinq paramètres.
+
+118
+00:15:49.397 --> 00:15:57.533
+Pourquoi tant de soin ? Parce qu'un gradient faux apprend quand même : mal, et sans prévenir.
+
+119
+00:15:59.333 --> 00:16:10.000
+Les courbes d'apprentissage, pour un premier départ, la graine 2601. Les erreurs sont ramenées dans les unités de la série.
+
+120
+00:16:10.800 --> 00:16:21.033
+En bleu, l'erreur d'estimation. Elle descend de 1,68 au pas vingt-cinq à 0,72 au pas cinq cents, sans jamais remonter.
+
+121
+00:16:21.833 --> 00:16:27.248
+En orange, la validation. Elle descend aussi, mais en zigzag :
+
+122
+00:16:27.248 --> 00:16:37.467
+0,82 au pas deux cents, 0,88 au pas deux cent vingt-cinq, puis de nouveau 0,82. Sur cinquante mois, elle est bruitée.
+
+123
+00:16:38.267 --> 00:16:47.733
+La meilleure validation est atteinte au pas quatre cent soixante-quinze : 0,763. C'est ce pas que l'on garde.
+
+124
+00:16:48.533 --> 00:17:00.700
+Et le test, en rouge, que l'on ne regarde qu'à la fin. Au pas retenu, 0,915. À partir du pas cinquante, il reste au-dessus de la validation.
+
+125
+00:17:01.500 --> 00:17:07.787
+Au pas retenu : 0,739 en estimation, 0,763 en validation, 0,915 au test.
+
+126
+00:17:07.787 --> 00:17:19.400
+L'écart entre l'estimation et le test n'est pas une surprise : cinq cent soixante et un paramètres pour cent soixante-seize fenêtres.
+
+127
+00:17:21.200 --> 00:17:32.667
+Où regarde le dernier jeton, celui qui fait la prévision ? Voici ses poids d'attention, moyennés sur les cinquante fenêtres de test.
+
+128
+00:17:33.467 --> 00:17:40.375
+Un pic domine : le retard vingt-quatre, 0,459. Le même mois, deux ans plus tôt.
+
+129
+00:17:40.375 --> 00:17:47.633
+Puis un groupe autour des retards dix-neuf à vingt et un, et le retard vingt-trois.
+
+130
+00:17:48.433 --> 00:17:56.066
+Comparons à la séance 2.5 : l'attention sur les retards trouvait douze et vingt-quatre.
+
+131
+00:17:56.066 --> 00:18:01.593
+Ici, le retard douze ne reçoit que 0,008. Prudence de lecture :
+
+132
+00:18:01.593 --> 00:18:13.325
+un poids dit où le dernier jeton regarde, pas ce que le bloc calcule ensuite, avec les résidus, le perceptron et la matrice de sortie.
+
+133
+00:18:13.325 --> 00:18:20.767
+Et c'est un seul départ, sur données simulées : une description, pas une explication.
+
+134
+00:18:22.567 --> 00:18:33.333
+Un seul départ ne suffit pas. Recommençons avec huit graines, de 2601 à 2608, tout le reste identique, et comparons au test.
+
+135
+00:18:34.133 --> 00:18:44.776
+Les huit erreurs de test du Transformer. Elles vont de 0,913 à 1,141, avec une médiane de 0,984. La graine 2602 a échoué :
+
+136
+00:18:44.776 --> 00:18:52.593
+son meilleur pas de validation est resté à 1,17, et elle regarde surtout le retard trois.
+
+137
+00:18:52.593 --> 00:18:57.600
+Les sept autres regardent d'abord le retard vingt-quatre.
+
+138
+00:18:58.400 --> 00:19:06.270
+Les repères de la séance 2.5 : le vrai modèle, 0,636 ; l'attention sur le contenu, 0,689 ;
+
+139
+00:19:06.270 --> 00:19:12.567
+l'attention sur vingt-quatre retards, 0,839 ; le naïf saisonnier, 0,950.
+
+140
+00:19:13.367 --> 00:19:21.499
+Le verdict est net. Aucun départ ne bat l'attention à vingt-cinq paramètres de la séance 2.5.
+
+141
+00:19:21.499 --> 00:19:31.441
+Si l'on choisit le départ par la validation, comme il se doit, on retient la graine 2605, et le test vaut 0,936 :
+
+142
+00:19:31.441 --> 00:19:35.664
+à peine mieux que le naïf saisonnier. La leçon :
+
+143
+00:19:35.664 --> 00:19:44.898
+sur une série courte, cent soixante-seize fenêtres, cinq cent soixante et un paramètres n'apportent rien.
+
+144
+00:19:44.898 --> 00:19:49.120
+Le Transformer sert quand les données abondent :
+
+145
+00:19:49.120 --> 00:19:57.561
+beaucoup de séries, ou de très longues séries. Ce ne sont toutefois que des ordres de grandeur ;
+
+146
+00:19:57.561 --> 00:20:03.100
+la séance 2.7 dira comment tester si un écart est significatif.
+
+147
+00:20:04.900 --> 00:20:14.592
+Le code. En Python, PyTorch calcule le gradient. En R, tout est écrit à la main, y compris la rétropropagation.
+
+148
+00:20:14.592 --> 00:20:24.633
+Les sorties sont les mêmes, à dix puissance moins quatre près, y compris pendant les cinq cents pas d'entraînement.
+
+149
+00:20:25.433 --> 00:20:35.924
+En Python : la normalisation, les scores, le masque, qui met moins l'infini sur le futur, puis l'attention et le résidu.
+
+150
+00:20:35.924 --> 00:20:40.033
+Le gradient s'obtient par perte point backward.
+
+151
+00:20:41.133 --> 00:20:48.734
+En R : les mêmes scores ; le masque, avec upper point tri ; le softmax ligne par ligne.
+
+152
+00:20:48.734 --> 00:20:57.033
+Et la rétropropagation du softmax, qui reprend la jacobienne de la séance 2.5, ligne par ligne.
+
+153
+00:20:57.833 --> 00:21:08.131
+Deux fuites à éviter. Oublier le masque : chaque jeton voit le futur de sa fenêtre. Standardiser avec toute la série :
+
+154
+00:21:08.131 --> 00:21:18.167
+la moyenne et l'écart-type contiennent déjà le test. Dans les deux cas, l'erreur mesurée est trop belle, et fausse.
+
+155
+00:21:19.967 --> 00:21:22.967
+Faisons le bilan.
+
+156
+00:21:23.767 --> 00:21:32.533
+Un : l'auto-attention compare toutes les dates entre elles, en parallèle, par un produit de matrices.
+
+157
+00:21:33.333 --> 00:21:39.500
+Deux : elle ne voit pas l'ordre ; permuter les dates permute la sortie.
+
+158
+00:21:40.300 --> 00:21:47.400
+Trois : le masque causal interdit le futur ; l'encodage de position donne l'ordre.
+
+159
+00:21:48.200 --> 00:21:55.233
+Quatre : la connexion résiduelle et la normalisation rendent le bloc entraînable.
+
+160
+00:21:56.033 --> 00:22:04.467
+Cinq : sur une série courte, cinq cent soixante et un paramètres ne battent pas un modèle simple.
+
+161
+00:22:06.967 --> 00:22:15.200
+Première erreur : oublier le masque. Le réseau voit la réponse, et l'erreur mesurée est fausse.
+
+162
+00:22:16.000 --> 00:22:23.467
+Deuxième erreur : oublier l'encodage de position. L'ordre des dates devient invisible.
+
+163
+00:22:24.267 --> 00:22:33.800
+Troisième erreur : juger un réseau sur un seul départ. Il faut refaire l'apprentissage avec plusieurs graines.
+
+164
+00:22:36.200 --> 00:22:46.840
+À vous. a : trois dates, un zéro, zéro un, et deux deux, avec des poids identité. Quels sont les poids de la ligne trois ?
+
+165
+00:22:46.840 --> 00:22:57.567
+b : normaliser le jeton deux, quatre, six, douze. c : combien de paramètres pour d égale seize et d f f égale trente-deux ?
+
+166
+00:22:58.367 --> 00:23:02.267
+Mettez la vidéo en pause. Voici les réponses.
+
+167
+00:23:03.067 --> 00:23:11.013
+a : 0,0140, 0,0140 et 0,9721 : la date trois, la plus grande, se regarde presque seule. b :
+
+168
+00:23:11.013 --> 00:23:21.667
+le même jeton que pour un, deux, trois, six : moins 1,0690, moins 0,5345, zéro, 1,6036. c : deux mille cent quarante-cinq.
+
+169
+00:23:24.067 --> 00:23:29.700
+La séance 2.7 portera sur l'évaluation : la validation glissante,
+
+170
+00:23:30.500 --> 00:23:36.400
+qui multiplie les origines de prévision au lieu d'un seul découpage,
+
+171
+00:23:37.200 --> 00:23:44.233
+et le test de Diebold-Mariano, pour savoir si un écart d'erreur est significatif.
+
+172
+00:23:45.033 --> 00:23:51.367
+Les références sont dans le chapitre de cours. Merci, et à la séance 2.7.

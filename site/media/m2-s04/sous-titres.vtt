@@ -1,0 +1,673 @@
+WEBVTT
+
+1
+00:00:06.000 --> 00:00:15.351
+Séance 2.4. À la séance précédente, le réseau récurrent simple oubliait un signal vieux de soixante dates :
+
+2
+00:00:15.351 --> 00:00:19.633
+le gradient s'évanouissait en remontant le temps.
+
+3
+00:00:20.433 --> 00:00:30.067
+Question : comment garder une information pendant soixante dates, sans que le gradient s'évanouisse en chemin ?
+
+4
+00:00:30.867 --> 00:00:42.067
+L'idée du LSTM : une mémoire mise à jour par addition, plutôt que réécrite à chaque date, et des portes qui décident quoi garder.
+
+5
+00:00:44.567 --> 00:00:54.300
+À la fin de cette séance, vous saurez : un, écrire les équations d'un LSTM, avec sa cellule et ses trois portes.
+
+6
+00:00:55.100 --> 00:01:01.867
+Deux : calculer à la main un pas de LSTM, porte par porte, puis un pas de GRU.
+
+7
+00:01:02.667 --> 00:01:12.133
+Trois : montrer pourquoi le gradient traverse la cellule sans s'évanouir, quand la porte d'oubli est ouverte.
+
+8
+00:01:12.933 --> 00:01:19.967
+Quatre : compter les paramètres, et comparer les réseaux sur la tâche de mémoire.
+
+9
+00:01:20.767 --> 00:01:29.867
+Cinq : utiliser pour la première fois une bibliothèque, PyTorch, et la contrôler par le calcul à la main.
+
+10
+00:01:32.367 --> 00:01:36.367
+D'abord l'idée : une cellule, et trois portes.
+
+11
+00:01:37.167 --> 00:01:40.467
+Puis un pas de LSTM calculé à la main.
+
+12
+00:01:41.267 --> 00:01:47.267
+Ensuite la démonstration : pourquoi le gradient passe par la cellule.
+
+13
+00:01:48.067 --> 00:01:54.567
+Puis le GRU, une version à deux portes, et le retour à la tâche de mémoire.
+
+14
+00:01:55.367 --> 00:02:00.300
+Enfin la bibliothèque PyTorch, contrôlée par nos calculs.
+
+15
+00:02:02.100 --> 00:02:07.954
+Le réseau récurrent simple réécrit toute sa mémoire à chaque date :
+
+16
+00:02:07.954 --> 00:02:18.700
+l'état passe par une tangente et une multiplication par W. Le LSTM ajoute une cellule, notée c t, mise à jour par addition.
+
+17
+00:02:19.500 --> 00:02:27.049
+Comparez. Le réseau simple : h t égale tangente de W h t moins un, plus U x t, plus b.
+
+18
+00:02:27.049 --> 00:02:32.931
+Le LSTM : c t égale f t fois c t moins un, plus i t fois c tilde t.
+
+19
+00:02:32.931 --> 00:02:42.056
+f t est la part de l'ancienne cellule que l'on garde. i t fois c tilde t, ce que l'on ajoute de nouveau.
+
+20
+00:02:42.056 --> 00:02:47.233
+Le petit rond désigne le produit composante par composante.
+
+21
+00:02:48.433 --> 00:02:53.929
+Image : la cellule est un tapis roulant qui traverse les dates.
+
+22
+00:02:53.929 --> 00:03:04.466
+À chaque date, on multiplie ce qui est sur le tapis par la porte d'oubli f, puis on y dépose du nouveau, i fois c tilde.
+
+23
+00:03:04.466 --> 00:03:07.100
+Rien n'oblige à tout réécrire.
+
+24
+00:03:07.900 --> 00:03:18.852
+Pour l'économiste, c'est l'équation du stock de capital : K t égale un moins delta, fois K t moins un, plus l'investissement.
+
+25
+00:03:18.852 --> 00:03:24.810
+La porte d'oubli joue le rôle de un moins delta, la part conservée ;
+
+26
+00:03:24.810 --> 00:03:29.548
+l'ajout joue le rôle de l'investissement. Différence :
+
+27
+00:03:29.548 --> 00:03:38.233
+ici, ces taux sont appris, et changent à chaque date. C'est une analogie, pas un modèle économique.
+
+28
+00:03:40.033 --> 00:03:45.630
+Une porte est une sigmoïde, la fonction logistique du module 0 :
+
+29
+00:03:45.630 --> 00:03:54.200
+elle donne un nombre entre zéro et un, qui dit quelle part laisser passer. Le LSTM a trois portes.
+
+30
+00:03:57.200 --> 00:04:04.111
+La sigmoïde. En a égal zéro, elle vaut un demi : la porte est à moitié ouverte.
+
+31
+00:04:04.111 --> 00:04:11.633
+En moins trois, 0,047 : presque fermée. En plus trois, 0,953 : presque grande ouverte.
+
+32
+00:04:12.433 --> 00:04:22.076
+Les six équations. Trois portes, toutes de la même forme : une sigmoïde de l'état de la veille et de l'entrée.
+
+33
+00:04:22.076 --> 00:04:27.510
+La porte d'oubli f, la porte d'entrée i, la porte de sortie o.
+
+34
+00:04:27.510 --> 00:04:35.137
+Un candidat c tilde, avec une tangente. Puis la cellule, gardée en partie et complétée.
+
+35
+00:04:35.137 --> 00:04:42.500
+Enfin l'état h, qui montre une partie de la cellule, filtrée par la porte de sortie.
+
+36
+00:04:43.300 --> 00:04:54.457
+Deux remarques. Il y a quatre combinaisons de même forme : un LSTM a donc environ quatre fois les paramètres d'un réseau simple.
+
+37
+00:04:54.457 --> 00:05:02.528
+Et deux états passent d'une date à l'autre : h, celui qu'on montre, et c, celui qu'on garde.
+
+38
+00:05:02.528 --> 00:05:07.967
+Le LSTM date de 1997 ; la porte d'oubli a été ajoutée en 2000.
+
+39
+00:05:09.767 --> 00:05:20.560
+Un pas de LSTM à la main. Un état scalaire, h zéro égale zéro, une cellule qui contient déjà 0,5, et une entrée égale à un.
+
+40
+00:05:20.560 --> 00:05:23.631
+Tous les poids d'entrée valent un ;
+
+41
+00:05:23.631 --> 00:05:31.705
+les biais : un pour la porte d'oubli, moins un pour la porte d'entrée, zéro pour les autres.
+
+42
+00:05:31.705 --> 00:05:37.233
+Comme h zéro est nul, les poids récurrents n'interviennent pas.
+
+43
+00:05:38.033 --> 00:05:45.719
+Les portes d'abord. f un : sigmoïde de un plus un, soit sigmoïde de deux, 0,8808. i un :
+
+44
+00:05:45.719 --> 00:05:53.667
+sigmoïde de zéro, 0,5. Le candidat : tangente de un, 0,7616. o un : sigmoïde de un, 0,7311.
+
+45
+00:05:54.767 --> 00:06:03.406
+Puis la cellule, en deux morceaux. Ce qu'on garde : f un fois c zéro, 0,8808 fois 0,5, soit 0,4404.
+
+46
+00:06:03.406 --> 00:06:13.267
+Ce qu'on ajoute : i un fois le candidat, 0,5 fois 0,7616, soit 0,3808. La nouvelle cellule est la somme : 0,8212.
+
+47
+00:06:14.067 --> 00:06:20.648
+Enfin l'état : o un fois tangente de c un, 0,7311 fois 0,6757, soit 0,4940.
+
+48
+00:06:20.648 --> 00:06:28.633
+La cellule a gardé 88 pour cent de son ancien contenu, et l'état n'en montre qu'une partie.
+
+49
+00:06:28.633 --> 00:06:37.967
+La cellule de PyTorch, réglée avec les mêmes poids, donne exactement ces nombres : c'est la partie 1 du TP.
+
+50
+00:06:39.767 --> 00:06:46.410
+Reprenons le même pas, en changeant seulement le biais de la porte d'oubli :
+
+51
+00:06:46.410 --> 00:06:52.267
+moins trois, porte presque fermée, puis cinq, porte grande ouverte.
+
+52
+00:06:53.067 --> 00:06:58.069
+Avec moins trois, f vaut sigmoïde de moins deux, 0,1192 :
+
+53
+00:06:58.069 --> 00:07:06.581
+on ne garde que 0,0596 de l'ancien 0,5, et la cellule vaut 0,4404, presque uniquement du nouveau.
+
+54
+00:07:06.581 --> 00:07:14.167
+Avec cinq, f vaut sigmoïde de six, 0,9975 : on garde 0,4988, et la cellule vaut 0,8796.
+
+55
+00:07:15.467 --> 00:07:25.967
+En image : la part ajoutée, en bleu, ne change pas. La part gardée, en orange, grandit avec le biais de la porte d'oubli.
+
+56
+00:07:26.767 --> 00:07:38.364
+Le cas limite : si la porte d'oubli vaut un et la porte d'entrée zéro, la cellule recopie son contenu à l'identique, date après date.
+
+57
+00:07:38.364 --> 00:07:45.911
+C'est une mémoire intacte, aussi longue qu'on veut. Le réseau simple n'a pas ce mode :
+
+58
+00:07:45.911 --> 00:07:51.967
+sa tangente et son poids récurrent transforment l'état à chaque date.
+
+59
+00:07:53.767 --> 00:08:03.500
+Démonstration, de niveau master. Le gradient qui remonte le long de la cellule est un produit de portes d'oubli.
+
+60
+00:08:04.300 --> 00:08:11.589
+Dérivons c t par rapport à c t moins un, en suivant le chemin direct de la cellule.
+
+61
+00:08:11.589 --> 00:08:20.371
+La seule dépendance est le produit par f t : la dérivée est la matrice diagonale des portes d'oubli.
+
+62
+00:08:20.371 --> 00:08:26.351
+En remontant de la date L à la date 1, ces dérivées se multiplient :
+
+63
+00:08:26.351 --> 00:08:32.948
+sur ce chemin, le gradient est multiplié par le produit des portes d'oubli.
+
+64
+00:08:32.948 --> 00:08:43.874
+Pas de tangente, pas de matrice W. Dans le réseau simple, chaque facteur contenait la dérivée de la tangente et la matrice W.
+
+65
+00:08:43.874 --> 00:08:55.500
+Les portes dépendent aussi de h, par d'autres chemins : la démonstration porte sur le chemin direct, celui qui transporte la mémoire.
+
+66
+00:08:56.900 --> 00:09:03.034
+Sur cinquante-neuf dates, celles qui séparent la date 1 de la date 60.
+
+67
+00:09:03.034 --> 00:09:12.147
+Si les portes d'oubli valent un demi, biais nul, le produit vaut 1,7 fois dix puissance moins dix-huit :
+
+68
+00:09:12.147 --> 00:09:19.509
+évanoui. Avec un biais de 1 : 0,73 par date, encore 9 fois dix puissance moins neuf.
+
+69
+00:09:19.509 --> 00:09:27.133
+Avec un biais de 3 : 0,9526 par date, et il reste 5,7 pour cent. Avec 5 : 67 pour cent.
+
+70
+00:09:27.933 --> 00:09:28.987
+Conclusion :
+
+71
+00:09:28.987 --> 00:09:40.313
+le LSTM peut transporter le gradient sur de longues distances, à condition que les portes d'oubli restent proches de un. Rappel :
+
+72
+00:09:40.313 --> 00:09:46.661
+le réseau simple de la séance 2.3 perdait en moyenne un facteur 0,43 par
+
+73
+00:09:46.661 --> 00:09:53.361
+date, soit 2,4 fois dix puissance moins vingt-deux sur cinquante-neuf dates.
+
+74
+00:09:53.361 --> 00:09:59.667
+Mais rien n'est automatique : tout dépend des portes, qui sont apprises.
+
+75
+00:10:01.467 --> 00:10:13.586
+Vérifions sur la tâche de mémoire de la séance 2.3, données simulées : un signal à la date un, du bruit ensuite, et la cible est le signal.
+
+76
+00:10:13.586 --> 00:10:23.700
+Au départ de l'entraînement, quelle part du gradient atteint la date un ? Pour le LSTM, on la mesure sur la cellule.
+
+77
+00:10:25.500 --> 00:10:35.300
+En rouge, le réseau simple, déjà vu : la part tombe à 3 fois dix puissance moins trente pour quatre-vingts dates.
+
+78
+00:10:36.100 --> 00:10:47.833
+En orange, un LSTM dont les portes d'oubli démarrent à un demi, biais nul : il fait à peine mieux, 4 fois dix puissance moins dix-huit.
+
+79
+00:10:48.633 --> 00:10:54.138
+En vert, le même LSTM, biais de la porte d'oubli égal à trois :
+
+80
+00:10:54.138 --> 00:11:03.400
+la part reste de l'ordre de un, quelle que soit la longueur. Le gradient traverse les quatre-vingts dates.
+
+81
+00:11:04.200 --> 00:11:14.578
+Les nombres : pour dix, quarante et quatre-vingts dates. Le réseau simple et le LSTM à biais nul s'effondrent ensemble.
+
+82
+00:11:14.578 --> 00:11:19.669
+Avec un biais de trois, le rapport reste entre 0,7 et 2,6.
+
+83
+00:11:19.669 --> 00:11:27.833
+Ces rapports décrivent le départ de l'entraînement, pas son issue : il faut encore entraîner.
+
+84
+00:11:29.633 --> 00:11:37.848
+Le GRU, proposé en 2014, simplifie le LSTM : pas de cellule séparée, et deux portes seulement.
+
+85
+00:11:37.848 --> 00:11:43.267
+Une porte de mise à jour, z, et une porte de remise à zéro, r.
+
+86
+00:11:44.067 --> 00:11:50.840
+Les équations, dans la convention de PyTorch. Les deux portes, des sigmoïdes.
+
+87
+00:11:50.840 --> 00:11:57.878
+Un candidat n, où la porte r décide quelle part de l'état de la veille utiliser.
+
+88
+00:11:57.878 --> 00:12:07.843
+Puis l'état : une moyenne pondérée du candidat et de l'ancien état. Quand z vaut un, l'état est recopié tel quel :
+
+89
+00:12:07.843 --> 00:12:13.791
+c'est le même mécanisme de mémoire que la porte d'oubli. Attention :
+
+90
+00:12:13.791 --> 00:12:22.506
+selon les textes, z et un moins z sont échangés, et la porte r n'est pas appliquée au même endroit.
+
+91
+00:12:22.506 --> 00:12:27.700
+Il faut toujours vérifier la convention de sa bibliothèque.
+
+92
+00:12:29.300 --> 00:12:40.287
+Un pas à la main. L'état de la veille vaut 0,5, l'entrée vaut un. r un : sigmoïde de un, 0,7311. z un : sigmoïde de zéro, 0,5.
+
+93
+00:12:40.287 --> 00:12:52.233
+Le candidat : tangente de un plus 0,7311 fois 0,5, soit tangente de 1,3655, 0,8777. L'état : moitié candidat, moitié ancien état, 0,6888.
+
+94
+00:12:53.033 --> 00:12:59.886
+Le rôle de la porte de mise à jour est le même que celui de la porte d'oubli :
+
+95
+00:12:59.886 --> 00:13:05.421
+proche de un, elle recopie l'état et laisse passer le gradient.
+
+96
+00:13:05.421 --> 00:13:16.500
+Et le GRU a trois combinaisons au lieu de quatre, donc moins de paramètres. La cellule de PyTorch donne la même valeur, 0,6888.
+
+97
+00:13:18.300 --> 00:13:24.800
+Comptons les paramètres. Un état de dimension H, une entrée de dimension d.
+
+98
+00:13:25.600 --> 00:13:33.300
+Une combinaison compte H au carré poids récurrents, H fois d poids d'entrée, et H biais.
+
+99
+00:13:33.300 --> 00:13:38.200
+Le réseau simple en a une, le GRU trois, le LSTM quatre.
+
+100
+00:13:39.000 --> 00:13:44.013
+Pour la tâche de mémoire, H égal quatre et deux entrées :
+
+101
+00:13:44.013 --> 00:13:54.392
+vingt-huit paramètres pour le réseau simple, quatre-vingt-quatre pour le GRU, cent douze pour le LSTM, plus la sortie.
+
+102
+00:13:54.392 --> 00:14:00.688
+PyTorch met deux vecteurs de biais par combinaison, qui s'additionnent :
+
+103
+00:14:00.688 --> 00:14:11.549
+trente-deux, quatre-vingt-seize et cent vingt-huit. Pour un état de dimension soixante-quatre et une seule série en entrée :
+
+104
+00:14:11.549 --> 00:14:16.367
+4 224, 12 672 et 16 896, avec un biais par combinaison.
+
+105
+00:14:17.167 --> 00:14:25.808
+Plus de paramètres demande plus de données. Sur une série économique courte, ce n'est pas gratuit :
+
+106
+00:14:25.808 --> 00:14:34.100
+souvenez-vous du réseau tanh de la séance 2.3, battu par le réseau linéaire à trois paramètres.
+
+107
+00:14:35.900 --> 00:14:42.130
+Entraînons maintenant, sur la tâche de mémoire, comme à la séance 2.3 :
+
+108
+00:14:42.130 --> 00:14:50.379
+deux mille pas de descente de gradient, pas de 0,1, écrêtage à un, et huit départs différents.
+
+109
+00:14:50.379 --> 00:14:57.967
+Une réussite, c'est au moins 95 pour cent de bonnes réponses sur les séquences de test.
+
+110
+00:14:58.767 --> 00:15:10.400
+Le réseau simple, relancé avec le même programme : six, deux et zéro réussites sur huit, pour trente, soixante et quatre-vingts dates.
+
+111
+00:15:11.200 --> 00:15:22.233
+Le LSTM dont les portes d'oubli démarrent à un demi : sept réussites à trente dates, mais aucune à soixante ni à quatre-vingts.
+
+112
+00:15:23.033 --> 00:15:30.811
+Le même LSTM, avec un biais de trois sur la porte d'oubli : huit, huit et sept réussites.
+
+113
+00:15:30.811 --> 00:15:35.967
+Il retrouve le signal ancien que le réseau simple oubliait.
+
+114
+00:15:36.767 --> 00:15:41.200
+Le GRU, biais nul : huit à trente dates, puis zéro.
+
+115
+00:15:42.000 --> 00:15:52.333
+Le GRU, avec un biais de trois sur la porte de mise à jour : cinq réussites à soixante dates, et trois à quatre-vingts.
+
+116
+00:15:53.133 --> 00:16:02.034
+Prudence habituelle : données simulées, huit départs, donc des tendances. Mais la tendance est nette :
+
+117
+00:16:02.034 --> 00:16:11.633
+ce n'est pas seulement l'architecture qui compte, c'est le réglage de départ de la porte qui garde la mémoire.
+
+118
+00:16:13.433 --> 00:16:25.600
+Regardons ce réglage de plus près. LSTM, soixante dates, et l'on fait varier le biais de départ de la porte d'oubli : zéro, un, deux, trois.
+
+119
+00:16:26.400 --> 00:16:34.431
+Zéro réussite pour un biais nul, porte à 0,5. Zéro encore pour un biais de un, porte à 0,73.
+
+120
+00:16:34.431 --> 00:16:42.200
+Six sur huit pour un biais de deux, porte à 0,88. Huit sur huit pour trois, porte à 0,95.
+
+121
+00:16:43.000 --> 00:16:53.346
+La leçon : démarrer avec la porte d'oubli ouverte permet au gradient d'atteindre la date un, et au réseau d'apprendre.
+
+122
+00:16:53.346 --> 00:16:58.344
+Dans la littérature, on conseille souvent un biais de un.
+
+123
+00:16:58.344 --> 00:17:07.467
+Sur cette tâche à soixante dates, cela ne suffit pas : la bonne valeur dépend de la distance à franchir.
+
+124
+00:17:07.467 --> 00:17:12.467
+C'est un réglage à tester, pas une constante universelle.
+
+125
+00:17:14.267 --> 00:17:24.738
+Pour la première fois du module, une bibliothèque : PyTorch. Elle calcule le passage avant et le gradient à notre place.
+
+126
+00:17:24.738 --> 00:17:30.933
+Avant de lui faire confiance, on la contrôle par nos calculs à la main.
+
+127
+00:17:31.733 --> 00:17:41.247
+En Python : on crée un LSTM, entrée de dimension deux, état de dimension quatre. On l'applique aux séquences.
+
+128
+00:17:41.247 --> 00:17:51.633
+On écrit la perte. Et une seule instruction, backward, calcule tout le gradient : c'est la différentiation automatique.
+
+129
+00:17:52.733 --> 00:18:03.805
+Il faut savoir où sont les poids. PyTorch empile les quatre combinaisons dans une seule matrice de seize lignes, dans l'ordre :
+
+130
+00:18:03.805 --> 00:18:08.803
+porte d'entrée, porte d'oubli, candidat, porte de sortie.
+
+131
+00:18:08.803 --> 00:18:18.800
+Les lignes cinq à huit sont donc celles de la porte d'oubli. Et il y a deux vecteurs de biais, qui s'additionnent.
+
+132
+00:18:19.600 --> 00:18:23.985
+En R, le paquet torch existe, avec le même moteur.
+
+133
+00:18:23.985 --> 00:18:33.633
+Dans ce TP, la partie R écrit le LSTM à la main, en R de base, avec la même disposition des poids que PyTorch.
+
+134
+00:18:33.633 --> 00:18:44.267
+Les deux programmes donnent les mêmes sorties, à dix puissance moins quatre près. C'est notre contrôle de la bibliothèque.
+
+135
+00:18:46.067 --> 00:18:57.967
+Contrôlons la bibliothèque. D'abord le gradient de PyTorch, contre notre rétropropagation écrite à la main. Puis un entraînement complet.
+
+136
+00:18:58.767 --> 00:19:09.848
+La rétropropagation à la main du LSTM tient en quelques lignes. La dérivée par rapport à la cellule reçoit deux contributions :
+
+137
+00:19:09.848 --> 00:19:17.048
+celle de la cellule suivante, multipliée par la porte d'oubli, et celle de l'état.
+
+138
+00:19:17.048 --> 00:19:23.633
+Puis chaque porte reçoit sa part. Les barres notent la dérivée de la perte.
+
+139
+00:19:24.733 --> 00:19:26.671
+Résultat du contrôle :
+
+140
+00:19:26.671 --> 00:19:33.235
+sur deux cents séquences de cinq dates, le gradient de PyTorch et le nôtre
+
+141
+00:19:33.235 --> 00:19:39.266
+coïncident, à dix puissance moins dix-sept près, l'erreur d'arrondi.
+
+142
+00:19:39.266 --> 00:19:44.082
+Puis un entraînement de deux cents pas, soixante dates.
+
+143
+00:19:44.082 --> 00:19:51.967
+Biais nul : la perte ne bouge pas, 0,99, et la précision reste au hasard. Biais de trois :
+
+144
+00:19:51.967 --> 00:20:00.467
+la perte tombe à 0,0004 et la précision à cent pour cent. R et PyTorch donnent les mêmes nombres.
+
+145
+00:20:01.267 --> 00:20:10.308
+Une nuance, honnêtement. Au pas cinquante, au milieu de la chute de la perte, R et PyTorch s'écartent :
+
+146
+00:20:10.308 --> 00:20:14.522
+0,8068 contre 0,7869. Ils se rejoignent ensuite.
+
+147
+00:20:14.522 --> 00:20:20.756
+Comme à la séance 2.3, un passage brutal amplifie les écarts d'arrondi.
+
+148
+00:20:20.756 --> 00:20:27.167
+La règle : une bibliothèque se contrôle, elle ne se croit pas sur parole.
+
+149
+00:20:28.967 --> 00:20:31.967
+Faisons le bilan.
+
+150
+00:20:32.767 --> 00:20:40.833
+Un : le LSTM met à jour une cellule par addition, sous le contrôle de trois portes sigmoïdes.
+
+151
+00:20:41.633 --> 00:20:50.933
+Deux : le long de la cellule, le gradient est multiplié par les portes d'oubli, sans tangente ni matrice W.
+
+152
+00:20:51.733 --> 00:20:59.367
+Trois : si ces portes restent proches de un, le gradient traverse des dizaines de dates.
+
+153
+00:21:00.167 --> 00:21:06.767
+Quatre : le GRU fait la même chose avec deux portes, et moins de paramètres.
+
+154
+00:21:07.567 --> 00:21:15.367
+Cinq : une bibliothèque se contrôle par le calcul à la main, avant de lui faire confiance.
+
+155
+00:21:17.867 --> 00:21:28.633
+Première erreur : croire que le LSTM suffit. Sur notre tâche, avec un biais de départ nul, il échoue comme le réseau simple.
+
+156
+00:21:29.433 --> 00:21:39.167
+Deuxième erreur : ignorer la convention de la bibliothèque, l'ordre des portes, ou le sens de la porte z du GRU.
+
+157
+00:21:39.967 --> 00:21:48.733
+Troisième erreur : oublier le coût. Quatre fois plus de paramètres, donc plus de données nécessaires.
+
+158
+00:21:51.133 --> 00:22:02.083
+À vous. a : si la porte d'oubli vaut 0,9 à chaque date, que reste-t-il du gradient après vingt dates, le long de la cellule ?
+
+159
+00:22:02.083 --> 00:22:07.426
+b : un LSTM avec un état de dimension huit et trois entrées :
+
+160
+00:22:07.426 --> 00:22:11.987
+combien de paramètres, avec un biais par porte ? c :
+
+161
+00:22:11.987 --> 00:22:20.233
+c zéro égale deux, f un égale 0,5, i un égale un, le candidat vaut moins 0,4 : que vaut c un ?
+
+162
+00:22:21.033 --> 00:22:24.933
+Mettez la vidéo en pause. Voici les réponses.
+
+163
+00:22:25.733 --> 00:22:34.918
+a : 0,9 puissance 20, soit 0,122. b : quatre fois, soixante-quatre plus vingt-quatre plus huit, soit 384.
+
+164
+00:22:34.918 --> 00:22:38.067
+c : 0,5 fois 2, moins 0,4, soit 0,6.
+
+165
+00:22:40.467 --> 00:22:47.133
+La séance 2.5 change de stratégie. Au lieu de tout résumer dans un seul état,
+
+166
+00:22:47.933 --> 00:22:55.033
+on garde tous les états, et l'on en fait une moyenne pondérée : c'est l'attention.
+
+167
+00:22:55.833 --> 00:23:02.267
+Le chemin vers une date ancienne n'a plus soixante étapes, mais une seule.
+
+168
+00:23:03.067 --> 00:23:09.400
+Les références sont dans le chapitre de cours. Merci, et à la séance 2.5.
