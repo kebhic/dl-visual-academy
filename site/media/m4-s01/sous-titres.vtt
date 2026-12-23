@@ -1,0 +1,325 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:17.967
+Bienvenue. À la fin du module 3, nous avons publié une prévision avec un intervalle autour. Mais cet intervalle est-il bon ?
+
+2
+00:00:18.767 --> 00:00:23.700
+Trop étroit, il trompe : la réalité tombe souvent dehors.
+
+3
+00:00:24.500 --> 00:00:34.133
+Trop large, il n'apprend rien. Demain, l'inflation sera entre moins cent et plus cent : c'est vrai, et inutile.
+
+4
+00:00:34.933 --> 00:00:39.267
+Il nous faut une note, qui tienne compte des deux.
+
+5
+00:00:41.767 --> 00:00:47.300
+À la fin, vous saurez : un, mesurer la couverture et la largeur.
+
+6
+00:00:48.100 --> 00:00:52.000
+Deux : calculer un score qui réunit les deux.
+
+7
+00:00:52.800 --> 00:00:58.167
+Trois : dire combien d'observations il faut avant de conclure.
+
+8
+00:00:58.967 --> 00:01:03.733
+Quatre : comparer des méthodes sur l'inflation d'Alger.
+
+9
+00:01:05.533 --> 00:01:13.867
+Deux prévisionnistes annoncent un intervalle à 80 %. A dit : entre 2 et 4. B dit : entre 1 et 6.
+
+10
+00:01:14.667 --> 00:01:19.000
+On observe cinq mois : 3,2 ; 5 ; 1,5 ; 4,1 et 2,6.
+
+11
+00:01:19.800 --> 00:01:27.800
+A est précis, mais il ne contient que deux observations sur cinq : 40 %. Il avait promis 80.
+
+12
+00:01:28.600 --> 00:01:34.400
+B contient tout : 100 %. Mais il est deux fois et demie plus large.
+
+13
+00:01:35.200 --> 00:01:44.133
+Qui a fait le meilleur travail ? La couverture préfère B. La largeur préfère A. Il faut une seule note.
+
+14
+00:01:45.933 --> 00:01:53.352
+Voici le score d'intervalle, proposé par Winkler en 1972. On paie d'abord la largeur.
+
+15
+00:01:53.352 --> 00:02:01.033
+Puis, si l'observation sort, on paie une amende : 2 sur alpha, par point de dépassement.
+
+16
+00:02:01.833 --> 00:02:10.267
+À 80 %, alpha vaut 0,20 : l'amende est de 10 par point. Comme au golf, le plus petit score gagne.
+
+17
+00:02:11.567 --> 00:02:16.933
+3,2 est dans l'intervalle de A : il ne paie que sa largeur, 2.
+
+18
+00:02:17.733 --> 00:02:21.533
+5 dépasse 4 d'un point : 2 plus 10, soit 12.
+
+19
+00:02:22.333 --> 00:02:26.767
+1,5 est sous 2, d'un demi-point : 2 plus 5, soit 7.
+
+20
+00:02:27.567 --> 00:02:34.867
+4,1 dépasse à peine : 2 plus 1, soit 3. L'amende est proportionnelle au dépassement.
+
+21
+00:02:35.667 --> 00:02:38.667
+2,6 est dedans : 2.
+
+22
+00:02:39.467 --> 00:02:43.967
+En moyenne, A obtient 5,2, et B, 5. B gagne, de peu.
+
+23
+00:02:45.767 --> 00:02:55.500
+Pourquoi cette amende, et pas une autre ? Prenons une loi quelconque, et déplaçons le bord haut de l'intervalle.
+
+24
+00:02:56.300 --> 00:03:08.467
+Élargir d'un petit delta coûte delta, à coup sûr. Mais cela économise 2 sur alpha fois delta, chaque fois que l'observation dépasse le bord.
+
+25
+00:03:09.267 --> 00:03:15.500
+Tant que la zone rouge est grande, élargir est rentable. Le bord avance.
+
+26
+00:03:16.300 --> 00:03:26.633
+L'équilibre arrive quand la zone rouge vaut exactement alpha sur 2. À 80 %, c'est 10 % en haut, et de même 10 % en bas.
+
+27
+00:03:27.433 --> 00:03:33.202
+Le meilleur score va donc à celui qui annonce les vrais quantiles.
+
+28
+00:03:33.202 --> 00:03:41.767
+Impossible de gagner en trichant : il faut dire ce que l'on croit. On dit que ce score est propre.
+
+29
+00:03:43.567 --> 00:03:53.467
+Vérifions sur une loi connue : la loi normale. On annonce l'intervalle de moins c à plus c, et l'on fait varier c.
+
+30
+00:03:54.267 --> 00:04:01.567
+Le score attendu se calcule : la largeur, 2 c, plus l'amende moyenne des deux côtés.
+
+31
+00:04:03.367 --> 00:04:09.967
+c égale 0,5 : l'intervalle est étroit, mais l'amende est lourde. Score 4,96.
+
+32
+00:04:10.767 --> 00:04:13.733
+c égale 1,28 : 3,51.
+
+33
+00:04:14.533 --> 00:04:22.267
+c égale 2 : presque plus d'amende, mais une grande largeur. 4,17. La simulation confirme.
+
+34
+00:04:23.067 --> 00:04:32.533
+Voici la courbe. Le minimum est en 1,28 : c'est exactement le quantile normal qui laisse 10 % de chaque côté.
+
+35
+00:04:34.333 --> 00:04:43.367
+Trois prévisionnistes, maintenant. Certains mois sont calmes, d'autres agités, et tout le monde le voit.
+
+36
+00:04:44.167 --> 00:04:50.833
+L'attentif adapte sa largeur : étroit les mois calmes, large les mois agités.
+
+37
+00:04:51.633 --> 00:04:55.533
+Le constant annonce toujours la même largeur.
+
+38
+00:04:56.333 --> 00:05:07.867
+Le tricheur tire au sort. Huit fois sur dix, il annonce plus ou moins 10, bien au-delà du dessin. Deux fois sur dix, un simple point.
+
+39
+00:05:09.167 --> 00:05:13.167
+L'attentif couvre 80 %, partout. Score : 3,52.
+
+40
+00:05:13.967 --> 00:05:25.767
+Le constant aussi couvre 80 %, en moyenne : 99 % les mois calmes, 60 % les mois agités. Il lâche quand on a besoin de lui. Score : 4,22.
+
+41
+00:05:26.567 --> 00:05:36.633
+Le tricheur couvre 80 %, lui aussi ! Mais son score est de 17,62. La couverture ne voit pas la triche. Le score, si.
+
+42
+00:05:38.433 --> 00:05:49.900
+Une question pratique. Un intervalle à 80 % est jugé sur 60 mois. On attend 12 sorties. Combien peut-on en voir, par simple hasard ?
+
+43
+00:05:50.700 --> 00:05:57.733
+Entre 6 et 18 sorties, soit de 10 à 30 %, on ne peut rien reprocher à la méthode.
+
+44
+00:05:58.533 --> 00:06:07.900
+Mais alors, une méthode qui sort vraiment 30 % du temps, au lieu de 20, n'est démasquée que 44 fois sur 100.
+
+45
+00:06:08.700 --> 00:06:19.300
+Pour avoir 80 chances sur 100 de la démasquer, il faut 155 mois : treize ans de données. Ne pas rejeter n'est pas prouver.
+
+46
+00:06:21.100 --> 00:06:32.400
+Passons à l'inflation d'Alger. Voici les 60 mois de 2021 à 2025, et l'intervalle annoncé chaque mois par la référence du module 3.
+
+47
+00:06:33.200 --> 00:06:38.667
+Et voici ce qui s'est passé. En vert, dedans. En rouge, dehors.
+
+48
+00:06:39.467 --> 00:06:47.589
+Treize sorties sur soixante : 21,7 %, entre 6 et 18. Autre bon signe : elles sont dispersées.
+
+49
+00:06:47.589 --> 00:06:56.933
+Après une sortie, le mois suivant ne sort pas plus souvent que d'habitude. C'est le test de Christoffersen.
+
+50
+00:06:58.733 --> 00:07:03.282
+Comparons trois méthodes. La référence. La moyenne :
+
+51
+00:07:03.282 --> 00:07:11.067
+le même mois, en moyenne sur les années passées. Et la naïve : le même mois, un an avant.
+
+52
+00:07:11.867 --> 00:07:17.867
+La référence : une largeur de 1,88, une amende de 0,80. Score : 2,68.
+
+53
+00:07:18.667 --> 00:07:21.633
+La moyenne : 3,03.
+
+54
+00:07:22.433 --> 00:07:29.367
+La naïve sort rarement, 11,7 % du temps. Mais elle est très large. Score : 3,30.
+
+55
+00:07:30.167 --> 00:07:37.511
+Les trois passent le test de couverture : avec lui seul, on ne pourrait pas choisir.
+
+56
+00:07:37.511 --> 00:07:46.167
+Le score, lui, choisit : la référence gagne, et l'écart dépasse deux erreurs-types, face à chacune.
+
+57
+00:07:47.967 --> 00:07:54.033
+Même exercice à douze mois : prévoir l'inflation de l'année qui vient.
+
+58
+00:07:54.833 --> 00:08:01.167
+La référence sort 65 % du temps. L'amende explose : 13,77. Score : 19,75.
+
+59
+00:08:01.967 --> 00:08:04.967
+La moyenne : 17,87.
+
+60
+00:08:05.767 --> 00:08:12.100
+Et la naïve, la plus simple et la plus large : 13,19. Le meilleur score !
+
+61
+00:08:12.900 --> 00:08:23.453
+Faut-il choisir la naïve ? Prudence. L'écart est énorme, mais t ne vaut que moins 1,12. Ces 49 prévisions se chevauchent.
+
+62
+00:08:23.453 --> 00:08:34.267
+Elles racontent un seul épisode : la montée, puis la baisse de l'inflation. Un épisode ne suffit pas pour élire une méthode.
+
+63
+00:08:36.067 --> 00:08:44.500
+La référence était trop étroite, à douze mois. Et si l'on multipliait sa largeur par un facteur ?
+
+64
+00:08:45.300 --> 00:08:50.833
+Avant 2021, le meilleur facteur est proche de 1. Rien à changer.
+
+65
+00:08:51.633 --> 00:08:56.400
+Après 2021, il aurait fallu presque doubler la largeur.
+
+66
+00:08:57.200 --> 00:09:06.901
+Mais en 2020, personne ne pouvait le savoir. On choisit un facteur avec le passé, et le passé ne le disait pas.
+
+67
+00:09:06.901 --> 00:09:11.533
+Corriger après coup est facile. Ce n'est pas prévoir.
+
+68
+00:09:13.333 --> 00:09:16.333
+Que retenir ?
+
+69
+00:09:17.133 --> 00:09:22.233
+Un : la couverture seule se triche. La largeur seule aussi.
+
+70
+00:09:23.033 --> 00:09:30.133
+Deux : le score réunit les deux. La largeur, plus 2 sur alpha fois le dépassement.
+
+71
+00:09:30.933 --> 00:09:37.000
+Trois : ne pas rejeter n'est pas prouver. Cinq ans de mois, c'est peu.
+
+72
+00:09:37.800 --> 00:09:43.100
+Quatre : des prévisions qui se chevauchent comptent pour peu.
+
+73
+00:09:45.400 --> 00:09:49.300
+À un mois, les intervalles d'Alger sont bons.
+
+74
+00:09:50.100 --> 00:09:53.100
+À douze mois, ils sont faux.
+
+75
+00:09:53.900 --> 00:10:01.238
+Nous avons maintenant une note pour juger. Reste à construire mieux. Première idée :
+
+76
+00:10:01.238 --> 00:10:09.100
+apprendre directement les bords de l'intervalle. C'est la régression quantile, séance 4.2.
+
+77
+00:10:11.700 --> 00:10:19.387
+À vous. a : l'intervalle va de 3 à 6, à 80 %, et l'on observe 7. Quel est le score ? b :
+
+78
+00:10:19.387 --> 00:10:29.433
+à 95 %, quelle est l'amende par point ? c : on compte 8 sorties sur 60 mois, pour une cible de 20 %. Que conclure ?
+
+79
+00:10:30.233 --> 00:10:34.133
+Mettez la vidéo en pause. Voici les réponses.
+
+80
+00:10:34.933 --> 00:10:46.900
+a : une largeur de 3, plus 10 fois 1 : 13. b : 2 divisé par 0,05, soit 40. c : 8 est entre 6 et 18. Rien à reprocher, mais rien de prouvé.
+
+81
+00:10:47.700 --> 00:10:52.633
+Les références sont dans le chapitre de cours. À bientôt.

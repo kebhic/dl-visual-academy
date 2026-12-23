@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 4.1 — Que vaut un intervalle ? · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 4 · Dire l&#x27;incertitude</a> › Séance 4.1</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 4 · Séance 4.1 sur 6 · 10 min 55 s</p>
+<h1>Que vaut un intervalle ?</h1>
+<p class='avertissement' role='note'><strong>Données réelles (ONS, Banque d&#x27;Algérie), et deux simulations.</strong> Indice des prix à la consommation de la ville d&#x27;Alger, janvier 2002 à septembre 2026, d&#x27;après le classeur de la Banque d&#x27;Algérie. La courbe du score et les trois prévisionnistes sont simulés, et signalés comme tels. Les années 2021-2025 ont déjà servi au module 3 : elles servent ici à apprendre à juger un intervalle, pas à élire une méthode. Les résultats n&#x27;engagent ni l&#x27;ONS ni la Banque d&#x27;Algérie.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m4-s01/affiche.jpg" data-hls="../../../media/m4-s01/index.m3u8" aria-label="Que vaut un intervalle ?">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m4-s01/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M4_S01_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M4_S01_cours.pdf · 273 Ko</span></li>
+<li><a href='docs/DLVA_M4_S01_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M4_S01_exercices.pdf · 230 Ko</span></li>
+<li><a href='docs/DLVA_M4_S01_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M4_S01_tp.pdf · 395 Ko</span></li>
+<li><a href='docs/DLVA_M4_S01_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M4_S01_synthese.pdf · 165 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2026.csv' download>Données</a> <span>ipc_alger_2002_2026.csv · 4 Ko</span></li>
+<li><a href='docs/tp_m4s01.R' download>Programme R</a> <span>tp_m4s01.R · 10 Ko</span></li>
+<li><a href='docs/tp_m4s01.py' download>Programme Python</a> <span>tp_m4s01.py · 10 Ko</span></li>
+<li><a href='docs/DLVA_M4_S01_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M4_S01_documents.zip · 1,1 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. À la fin du module 3, nous avons
+publié une prévision avec un intervalle autour. Mais cet intervalle
+est-il bon ?</li>
+<li><strong>00:18</strong> Trop étroit, il trompe : la réalité tombe
+souvent dehors.</li>
+<li><strong>00:24</strong> Trop large, il n’apprend rien. Demain,
+l’inflation sera entre moins cent et plus cent : c’est vrai, et
+inutile.</li>
+<li><strong>00:34</strong> Il nous faut une note, qui tienne compte des
+deux.</li>
+<li><strong>00:41</strong> À la fin, vous saurez : un, mesurer la
+couverture et la largeur.</li>
+<li><strong>00:48</strong> Deux : calculer un score qui réunit les
+deux.</li>
+<li><strong>00:52</strong> Trois : dire combien d’observations il faut
+avant de conclure.</li>
+<li><strong>00:58</strong> Quatre : comparer des méthodes sur
+l’inflation d’Alger.</li>
+<li><strong>01:05</strong> Deux prévisionnistes annoncent un intervalle
+à 80 %. A dit : entre 2 et 4. B dit : entre 1 et 6.</li>
+<li><strong>01:14</strong> On observe cinq mois : 3,2 ; 5 ; 1,5 ; 4,1 et
+2,6.</li>
+<li><strong>01:19</strong> A est précis, mais il ne contient que deux
+observations sur cinq : 40 %. Il avait promis 80.</li>
+<li><strong>01:28</strong> B contient tout : 100 %. Mais il est deux
+fois et demie plus large.</li>
+<li><strong>01:35</strong> Qui a fait le meilleur travail ? La
+couverture préfère B. La largeur préfère A. Il faut une seule note.</li>
+<li><strong>01:45</strong> Voici le score d’intervalle, proposé par
+Winkler en 1972. On paie d’abord la largeur.</li>
+<li><strong>01:53</strong> Puis, si l’observation sort, on paie une
+amende : 2 sur alpha, par point de dépassement.</li>
+<li><strong>02:01</strong> À 80 %, alpha vaut 0,20 : l’amende est de 10
+par point. Comme au golf, le plus petit score gagne.</li>
+<li><strong>02:11</strong> 3,2 est dans l’intervalle de A : il ne paie
+que sa largeur, 2.</li>
+<li><strong>02:17</strong> 5 dépasse 4 d’un point : 2 plus 10, soit
+12.</li>
+<li><strong>02:22</strong> 1,5 est sous 2, d’un demi-point : 2 plus 5,
+soit 7.</li>
+<li><strong>02:27</strong> 4,1 dépasse à peine : 2 plus 1, soit 3.
+L’amende est proportionnelle au dépassement.</li>
+<li><strong>02:35</strong> 2,6 est dedans : 2.</li>
+<li><strong>02:39</strong> En moyenne, A obtient 5,2, et B, 5. B gagne,
+de peu.</li>
+<li><strong>02:45</strong> Pourquoi cette amende, et pas une autre ?
+Prenons une loi quelconque, et déplaçons le bord haut de
+l’intervalle.</li>
+<li><strong>02:56</strong> Élargir d’un petit delta coûte delta, à coup
+sûr. Mais cela économise 2 sur alpha fois delta, chaque fois que
+l’observation dépasse le bord.</li>
+<li><strong>03:09</strong> Tant que la zone rouge est grande, élargir
+est rentable. Le bord avance.</li>
+<li><strong>03:16</strong> L’équilibre arrive quand la zone rouge vaut
+exactement alpha sur 2. À 80 %, c’est 10 % en haut, et de même 10 % en
+bas.</li>
+<li><strong>03:27</strong> Le meilleur score va donc à celui qui annonce
+les vrais quantiles.</li>
+<li><strong>03:33</strong> Impossible de gagner en trichant : il faut
+dire ce que l’on croit. On dit que ce score est propre.</li>
+<li><strong>03:43</strong> Vérifions sur une loi connue : la loi
+normale. On annonce l’intervalle de moins c à plus c, et l’on fait
+varier c.</li>
+<li><strong>03:54</strong> Le score attendu se calcule : la largeur, 2
+c, plus l’amende moyenne des deux côtés.</li>
+<li><strong>04:03</strong> c égale 0,5 : l’intervalle est étroit, mais
+l’amende est lourde. Score 4,96.</li>
+<li><strong>04:10</strong> c égale 1,28 : 3,51.</li>
+<li><strong>04:14</strong> c égale 2 : presque plus d’amende, mais une
+grande largeur. 4,17. La simulation confirme.</li>
+<li><strong>04:23</strong> Voici la courbe. Le minimum est en 1,28 :
+c’est exactement le quantile normal qui laisse 10 % de chaque côté.</li>
+<li><strong>04:34</strong> Trois prévisionnistes, maintenant. Certains
+mois sont calmes, d’autres agités, et tout le monde le voit.</li>
+<li><strong>04:44</strong> L’attentif adapte sa largeur : étroit les
+mois calmes, large les mois agités.</li>
+<li><strong>04:51</strong> Le constant annonce toujours la même
+largeur.</li>
+<li><strong>04:56</strong> Le tricheur tire au sort. Huit fois sur dix,
+il annonce plus ou moins 10, bien au-delà du dessin. Deux fois sur dix,
+un simple point.</li>
+<li><strong>05:09</strong> L’attentif couvre 80 %, partout. Score :
+3,52.</li>
+<li><strong>05:13</strong> Le constant aussi couvre 80 %, en moyenne :
+99 % les mois calmes, 60 % les mois agités. Il lâche quand on a besoin
+de lui. Score : 4,22.</li>
+<li><strong>05:26</strong> Le tricheur couvre 80 %, lui aussi ! Mais son
+score est de 17,62. La couverture ne voit pas la triche. Le score,
+si.</li>
+<li><strong>05:38</strong> Une question pratique. Un intervalle à 80 %
+est jugé sur 60 mois. On attend 12 sorties. Combien peut-on en voir, par
+simple hasard ?</li>
+<li><strong>05:50</strong> Entre 6 et 18 sorties, soit de 10 à 30 %, on
+ne peut rien reprocher à la méthode.</li>
+<li><strong>05:58</strong> Mais alors, une méthode qui sort vraiment 30
+% du temps, au lieu de 20, n’est démasquée que 44 fois sur 100.</li>
+<li><strong>06:08</strong> Pour avoir 80 chances sur 100 de la
+démasquer, il faut 155 mois : treize ans de données. Ne pas rejeter
+n’est pas prouver.</li>
+<li><strong>06:21</strong> Passons à l’inflation d’Alger. Voici les 60
+mois de 2021 à 2025, et l’intervalle annoncé chaque mois par la
+référence du module 3.</li>
+<li><strong>06:33</strong> Et voici ce qui s’est passé. En vert, dedans.
+En rouge, dehors.</li>
+<li><strong>06:39</strong> Treize sorties sur soixante : 21,7 %, entre 6
+et 18. Autre bon signe : elles sont dispersées.</li>
+<li><strong>06:47</strong> Après une sortie, le mois suivant ne sort pas
+plus souvent que d’habitude. C’est le test de Christoffersen.</li>
+<li><strong>06:58</strong> Comparons trois méthodes. La référence. La
+moyenne :</li>
+<li><strong>07:03</strong> le même mois, en moyenne sur les années
+passées. Et la naïve : le même mois, un an avant.</li>
+<li><strong>07:11</strong> La référence : une largeur de 1,88, une
+amende de 0,80. Score : 2,68.</li>
+<li><strong>07:18</strong> La moyenne : 3,03.</li>
+<li><strong>07:22</strong> La naïve sort rarement, 11,7 % du temps. Mais
+elle est très large. Score : 3,30.</li>
+<li><strong>07:30</strong> Les trois passent le test de couverture :
+avec lui seul, on ne pourrait pas choisir.</li>
+<li><strong>07:37</strong> Le score, lui, choisit : la référence gagne,
+et l’écart dépasse deux erreurs-types, face à chacune.</li>
+<li><strong>07:47</strong> Même exercice à douze mois : prévoir
+l’inflation de l’année qui vient.</li>
+<li><strong>07:54</strong> La référence sort 65 % du temps. L’amende
+explose : 13,77. Score : 19,75.</li>
+<li><strong>08:01</strong> La moyenne : 17,87.</li>
+<li><strong>08:05</strong> Et la naïve, la plus simple et la plus large
+: 13,19. Le meilleur score !</li>
+<li><strong>08:12</strong> Faut-il choisir la naïve ? Prudence. L’écart
+est énorme, mais t ne vaut que moins 1,12. Ces 49 prévisions se
+chevauchent.</li>
+<li><strong>08:23</strong> Elles racontent un seul épisode : la montée,
+puis la baisse de l’inflation. Un épisode ne suffit pas pour élire une
+méthode.</li>
+<li><strong>08:36</strong> La référence était trop étroite, à douze
+mois. Et si l’on multipliait sa largeur par un facteur ?</li>
+<li><strong>08:45</strong> Avant 2021, le meilleur facteur est proche de
+1. Rien à changer.</li>
+<li><strong>08:51</strong> Après 2021, il aurait fallu presque doubler
+la largeur.</li>
+<li><strong>08:57</strong> Mais en 2020, personne ne pouvait le savoir.
+On choisit un facteur avec le passé, et le passé ne le disait pas.</li>
+<li><strong>09:06</strong> Corriger après coup est facile. Ce n’est pas
+prévoir.</li>
+<li><strong>09:13</strong> Que retenir ?</li>
+<li><strong>09:17</strong> Un : la couverture seule se triche. La
+largeur seule aussi.</li>
+<li><strong>09:23</strong> Deux : le score réunit les deux. La largeur,
+plus 2 sur alpha fois le dépassement.</li>
+<li><strong>09:30</strong> Trois : ne pas rejeter n’est pas prouver.
+Cinq ans de mois, c’est peu.</li>
+<li><strong>09:37</strong> Quatre : des prévisions qui se chevauchent
+comptent pour peu.</li>
+<li><strong>09:45</strong> À un mois, les intervalles d’Alger sont
+bons.</li>
+<li><strong>09:50</strong> À douze mois, ils sont faux.</li>
+<li><strong>09:53</strong> Nous avons maintenant une note pour juger.
+Reste à construire mieux. Première idée :</li>
+<li><strong>10:01</strong> apprendre directement les bords de
+l’intervalle. C’est la régression quantile, séance 4.2.</li>
+<li><strong>10:11</strong> À vous. a : l’intervalle va de 3 à 6, à 80 %,
+et l’on observe 7. Quel est le score ? b :</li>
+<li><strong>10:19</strong> à 95 %, quelle est l’amende par point ? c :
+on compte 8 sorties sur 60 mois, pour une cible de 20 %. Que conclure
+?</li>
+<li><strong>10:30</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>10:34</strong> a : une largeur de 3, plus 10 fois 1 : 13. b
+: 2 divisé par 0,05, soit 40. c : 8 est entre 6 et 18. Rien à reprocher,
+mais rien de prouvé.</li>
+<li><strong>10:47</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

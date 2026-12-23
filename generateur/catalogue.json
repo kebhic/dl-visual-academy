@@ -230,6 +230,10 @@
   "m4-s03": {
    "titre": "Données réelles (ONS, Banque d'Algérie), et trois simulations.",
    "texte": "Indice des prix à la consommation de la ville d'Alger, janvier 2002 à septembre 2026, d'après le classeur de la Banque d'Algérie. Les trois laboratoires (lois des erreurs, calibration, rupture) sont simulés, et signalés comme tels. Les années 2021-2025 ont déjà servi au module 3 : elles illustrent la méthode, elles ne départagent pas les variantes. Les résultats n'engagent ni l'ONS ni la Banque d'Algérie."
+  },
+  "m4-s01": {
+   "titre": "Données réelles (ONS, Banque d'Algérie), et deux simulations.",
+   "texte": "Indice des prix à la consommation de la ville d'Alger, janvier 2002 à septembre 2026, d'après le classeur de la Banque d'Algérie. La courbe du score et les trois prévisionnistes sont simulés, et signalés comme tels. Les années 2021-2025 ont déjà servi au module 3 : elles servent ici à apprendre à juger un intervalle, pas à élire une méthode. Les résultats n'engagent ni l'ONS ni la Banque d'Algérie."
   }
  },
  "parties": [
