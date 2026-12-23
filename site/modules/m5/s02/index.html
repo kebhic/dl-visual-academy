@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 5.2 — Compter pour mesurer · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 5 · Le texte comme donnée économique</a> › Séance 5.2</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 5 · Séance 5.2 sur 6 · 10 min 09 s</p>
+<h1>Compter pour mesurer</h1>
+<p class='avertissement' role='note'><strong>Données réelles (Banque d&#x27;Algérie, ONS), et des séries simulées.</strong> Comptages de mots dans les 23 rapports annuels (2002 à 2024) et dans 32 notes de conjoncture de la Banque d&#x27;Algérie ; indice des prix à la consommation de la ville d&#x27;Alger. Seuls les comptages sont publiés ici, pas les textes. Les séries sans lien et les tirages de blocs sont simulés, et signalés comme tels. Les résultats n&#x27;engagent ni la Banque d&#x27;Algérie ni l&#x27;ONS.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m5-s02/affiche.jpg" data-hls="../../../media/m5-s02/index.m3u8" aria-label="Compter pour mesurer">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m5-s02/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M5_S02_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M5_S02_cours.pdf · 250 Ko</span></li>
+<li><a href='docs/DLVA_M5_S02_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M5_S02_exercices.pdf · 203 Ko</span></li>
+<li><a href='docs/DLVA_M5_S02_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M5_S02_tp.pdf · 366 Ko</span></li>
+<li><a href='docs/DLVA_M5_S02_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M5_S02_synthese.pdf · 171 Ko</span></li>
+<li><a href='docs/blocs_notes.csv' download>Données</a> <span>blocs_notes.csv · 6 Ko</span></li>
+<li><a href='docs/blocs_rapports.csv' download>Données</a> <span>blocs_rapports.csv · 33 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2026.csv' download>Données</a> <span>ipc_alger_2002_2026.csv · 4 Ko</span></li>
+<li><a href='docs/mots_rapports.csv' download>Données</a> <span>mots_rapports.csv · 737 Ko</span></li>
+<li><a href='docs/preparer_corpus.py' download>Programme Python</a> <span>preparer_corpus.py · 3 Ko</span></li>
+<li><a href='docs/tp_m5s02.R' download>Programme R</a> <span>tp_m5s02.R · 7 Ko</span></li>
+<li><a href='docs/tp_m5s02.py' download>Programme Python</a> <span>tp_m5s02.py · 7 Ko</span></li>
+<li><a href='docs/DLVA_M5_S02_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M5_S02_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue dans le module 5. Jusqu’ici, nos
+données étaient des nombres. Mais une banque centrale écrit aussi,
+beaucoup.</li>
+<li><strong>00:18</strong> Voici les 23 rapports annuels de la Banque
+d’Algérie, de 2002 à 2024.</li>
+<li><strong>00:25</strong> Près de 780 000 mots.</li>
+<li><strong>00:28</strong> Dont 2 587 fois le mot inflation, ou un mot
+de sa famille. Peut-on en faire une mesure ?</li>
+<li><strong>00:39</strong> À la fin, vous saurez : un, passer d’un
+comptage à un taux.</li>
+<li><strong>00:44</strong> Deux : dire l’incertitude d’un comptage.</li>
+<li><strong>00:49</strong> Trois : trouver les mots propres à une
+année.</li>
+<li><strong>00:53</strong> Quatre : comparer deux séries, sans se
+laisser tromper.</li>
+<li><strong>01:00</strong> Commençons à la main. Quel rapport parle le
+plus d’inflation : celui de 2012, ou celui de 2022 ?</li>
+<li><strong>01:09</strong> En 2012 : 199 fois. Mais le rapport compte 48
+367 mots. Pour 1 000 mots, cela fait 4,11.</li>
+<li><strong>01:18</strong> En 2022 : 112 fois seulement. Mais le rapport
+est presque deux fois plus court. Pour 1 000 mots : 4,25.</li>
+<li><strong>01:27</strong> C’est donc 2022, de peu. On compare des taux,
+jamais des comptages.</li>
+<li><strong>01:34</strong> Et l’on écrit ses règles. Ici :</li>
+<li><strong>01:37</strong> tout en minuscules, les mots coupés en fin de
+ligne recollés, et toute la famille du mot inflation. Compter, c’est
+déjà choisir.</li>
+<li><strong>01:50</strong> Faisons ce calcul pour chaque année. Nous
+obtenons un indice d’attention : le nombre de mentions pour 1 000
+mots.</li>
+<li><strong>02:00</strong> Au début des années 2000, le mot est rare :
+1,2 en 2003.</li>
+<li><strong>02:06</strong> Il dépasse 4 de 2011 à 2013, redescend à 2,7
+en 2020, puis remonte à 4,4 en 2023.</li>
+<li><strong>02:14</strong> Attention à ce qu’il mesure. Il compte aussi
+l’inflation des autres pays.</li>
+<li><strong>02:20</strong> Il ignore « hausse des prix ». Et il ne sait
+pas si l’inflation monte ou baisse.</li>
+<li><strong>02:29</strong> Ce comptage est-il précis ? Ouvrons le
+rapport de 2012, et coupons-le en 97 blocs de 500 mots.</li>
+<li><strong>02:38</strong> Voici le nombre de mentions dans chaque bloc.
+Les deux tiers des blocs n’en ont aucune. Un seul en a 23.</li>
+<li><strong>02:48</strong> Si les mots tombaient au hasard, un par un,
+le taux de 2012 serait connu entre 3,54 et 4,69, avec 95 chances sur
+100.</li>
+<li><strong>02:59</strong> Mais ils viennent en grappes. Tirons au sort
+des blocs entiers, avec remise, 2 000 fois.</li>
+<li><strong>03:06</strong> L’intervalle va de 2,61 à 5,73. Il est
+presque trois fois plus large. Voilà l’incertitude honnête.</li>
+<li><strong>03:17</strong> Quels sont les mots propres à une année ? Le
+plus fréquent de tout le corpus est « de ».</li>
+<li><strong>03:24</strong> Il n’apprend rien. Il faut des mots fréquents
+ici, et rares ailleurs.</li>
+<li><strong>03:31</strong> C’est le tf-idf. La part du mot dans le
+document, multipliée par un poids :</li>
+<li><strong>03:38</strong> le logarithme du nombre de documents, divisé
+par ceux qui contiennent le mot.</li>
+<li><strong>03:45</strong> Prenons trois petits textes, de quatre mots
+chacun.</li>
+<li><strong>03:51</strong> « Inflation » est dans deux textes sur trois.
+Dans le premier, deux mots sur quatre : 0,203.</li>
+<li><strong>04:00</strong> « Prix » est partout. Son poids est nul : il
+ne distingue aucun texte.</li>
+<li><strong>04:07</strong> « Pétrole » n’apparaît qu’une fois, mais il
+est propre au deuxième texte : 0,275.</li>
+<li><strong>04:15</strong> Appliquons-le aux 23 rapports. Voici des mots
+choisis parmi les sept premiers de chaque année.</li>
+<li><strong>04:24</strong> 2009 : la crise.</li>
+<li><strong>04:28</strong> 2014 : le choc externe, avec la chute du
+pétrole.</li>
+<li><strong>04:33</strong> 2017 : le financement non conventionnel, et
+les scénarios de stress.</li>
+<li><strong>04:40</strong> 2020 : la pandémie.</li>
+<li><strong>04:44</strong> 2024 : la finance islamique, et les cartes de
+paiement.</li>
+<li><strong>04:49</strong> L’histoire économique apparaît, sans que nous
+l’ayons cherchée. Mais regardez à droite : « page », « annexes », « déc
+».</li>
+<li><strong>05:00</strong> Le tf-idf trouve aussi la mise en page. Il
+sait ce qui est rare, pas ce qui est important. Il faut toujours lire la
+liste.</li>
+<li><strong>05:12</strong> Suivons maintenant quatre thèmes. Pour les
+comparer, donnons à chacun la valeur 1 en moyenne de 2002 à 2008.</li>
+<li><strong>05:22</strong> L’inflation : multipliée par 1,59, en
+moyenne, depuis 2018.</li>
+<li><strong>05:28</strong> Le change et le dinar : presque autant,
+1,56.</li>
+<li><strong>05:33</strong> Le crédit ne bouge pas.</li>
+<li><strong>05:37</strong> Les réserves reculent.</li>
+<li><strong>05:41</strong> Prudence. Les rapports sont aussi devenus
+plus courts après 2015. Un taux peut monter parce qu’un autre chapitre a
+disparu.</li>
+<li><strong>05:53</strong> Voici la question qui nous intéresse. Quand
+l’inflation monte à Alger, la Banque d’Algérie en parle-t-elle plus
+?</li>
+<li><strong>06:04</strong> Un point par année. À gauche, les rapports
+qui en parlent peu ; à droite, ceux qui en parlent beaucoup.</li>
+<li><strong>06:14</strong> La corrélation est de 0,52. Le seuil
+habituel, pour 23 points, est de 0,41.</li>
+<li><strong>06:21</strong> On conclurait : c’est significatif, la banque
+réagit à l’inflation.</li>
+<li><strong>06:27</strong> Arrêtons-nous. Et cherchons l’erreur.</li>
+<li><strong>06:32</strong> Simulons deux séries, sans aucun lien entre
+elles. Ce sont des marches au hasard : chaque valeur part de la
+précédente.</li>
+<li><strong>06:44</strong> Leur corrélation : 0,92. Pur hasard. J’ai
+choisi un cas frappant ; mais est-il rare ?</li>
+<li><strong>06:52</strong> Recommençons 4 000 fois. Voici toutes les
+corrélations obtenues, entre moins 1 et 1.</li>
+<li><strong>07:00</strong> 38 fois sur 100, la corrélation dépasse 0,52,
+sans aucun lien.</li>
+<li><strong>07:05</strong> C’est la corrélation fallacieuse, décrite par
+Granger et Newbold en 1974. Deux séries qui ont de la mémoire se
+ressemblent facilement.</li>
+<li><strong>07:19</strong> Nos séries ont moins de mémoire que des
+marches au hasard. Alors contrôlons.</li>
+<li><strong>07:26</strong> Un : retirons à chaque série sa droite de
+tendance. Il reste 0,31.</li>
+<li><strong>07:33</strong> D’une année à l’autre, les variations ne sont
+corrélées qu’à 0,14.</li>
+<li><strong>07:39</strong> Deux : le bon seuil. Avec la mémoire de nos
+séries, il monte de 0,41 à 0,51. Nous sommes juste au bord.</li>
+<li><strong>07:49</strong> Trois : un autre thème. Le change est corrélé
+à l’inflation à 0,55. Autant que notre indice. Il n’a donc rien de
+spécifique.</li>
+<li><strong>08:01</strong> Quatre : un autre corpus. Dans les notes de
+conjoncture, 0,16 seulement.</li>
+<li><strong>08:08</strong> Conclusion : le lien est possible. Il n’est
+pas établi. Et c’est un résultat honnête.</li>
+<li><strong>08:17</strong> Que retenir ?</li>
+<li><strong>08:21</strong> Un : on compare des taux, et l’on écrit ses
+règles de comptage.</li>
+<li><strong>08:27</strong> Deux : les mots viennent en grappes ; on tire
+des blocs entiers.</li>
+<li><strong>08:33</strong> Trois : le tf-idf propose des mots ; c’est à
+nous de les lire.</li>
+<li><strong>08:39</strong> Quatre : avant de croire une corrélation, on
+contrôle la tendance, le seuil, un autre thème, un autre corpus.</li>
+<li><strong>08:51</strong> La Banque d’Algérie parle plus d’inflation
+qu’il y a vingt ans. C’est une mesure.</li>
+<li><strong>08:59</strong> Est-ce parce que l’inflation monte ? Nos 23
+années ne le disent pas.</li>
+<li><strong>09:06</strong> Pour aller plus loin, il faudra lire le sens
+des phrases, et pas seulement compter les mots. Ce sera la suite du
+module.</li>
+<li><strong>09:19</strong> À vous. a : 30 mentions sur 12 000 mots, ou
+20 mentions sur 5 000 mots.</li>
+<li><strong>09:25</strong> Quel texte en parle le plus ? b : dix
+documents, et un mot présent dans les dix.</li>
+<li><strong>09:32</strong> Quel est son tf-idf ? c : deux séries montent
+pendant vingt ans, et leur corrélation est de 0,8. Que faire d’abord
+?</li>
+<li><strong>09:43</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>09:47</strong> a : 2,5 contre 4 pour 1 000 mots ; c’est le
+second. b : zéro, quelle que soit sa fréquence.</li>
+<li><strong>09:55</strong> c : retirer la tendance, puis comparer les
+variations.</li>
+<li><strong>10:01</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

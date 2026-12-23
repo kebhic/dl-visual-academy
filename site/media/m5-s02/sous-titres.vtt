@@ -1,0 +1,313 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:17.533
+Bienvenue dans le module 5. Jusqu'ici, nos données étaient des nombres. Mais une banque centrale écrit aussi, beaucoup.
+
+2
+00:00:18.333 --> 00:00:24.300
+Voici les 23 rapports annuels de la Banque d'Algérie, de 2002 à 2024.
+
+3
+00:00:25.100 --> 00:00:28.067
+Près de 780 000 mots.
+
+4
+00:00:28.867 --> 00:00:36.500
+Dont 2 587 fois le mot inflation, ou un mot de sa famille. Peut-on en faire une mesure ?
+
+5
+00:00:39.000 --> 00:00:44.100
+À la fin, vous saurez : un, passer d'un comptage à un taux.
+
+6
+00:00:44.900 --> 00:00:48.367
+Deux : dire l'incertitude d'un comptage.
+
+7
+00:00:49.167 --> 00:00:53.067
+Trois : trouver les mots propres à une année.
+
+8
+00:00:53.867 --> 00:00:58.633
+Quatre : comparer deux séries, sans se laisser tromper.
+
+9
+00:01:00.433 --> 00:01:08.767
+Commençons à la main. Quel rapport parle le plus d'inflation : celui de 2012, ou celui de 2022 ?
+
+10
+00:01:09.567 --> 00:01:17.200
+En 2012 : 199 fois. Mais le rapport compte 48 367 mots. Pour 1 000 mots, cela fait 4,11.
+
+11
+00:01:18.000 --> 00:01:26.933
+En 2022 : 112 fois seulement. Mais le rapport est presque deux fois plus court. Pour 1 000 mots : 4,25.
+
+12
+00:01:27.733 --> 00:01:33.533
+C'est donc 2022, de peu. On compare des taux, jamais des comptages.
+
+13
+00:01:34.333 --> 00:01:37.043
+Et l'on écrit ses règles. Ici :
+
+14
+00:01:37.043 --> 00:01:48.233
+tout en minuscules, les mots coupés en fin de ligne recollés, et toute la famille du mot inflation. Compter, c'est déjà choisir.
+
+15
+00:01:50.033 --> 00:01:59.833
+Faisons ce calcul pour chaque année. Nous obtenons un indice d'attention : le nombre de mentions pour 1 000 mots.
+
+16
+00:02:00.633 --> 00:02:05.500
+Au début des années 2000, le mot est rare : 1,2 en 2003.
+
+17
+00:02:06.300 --> 00:02:13.333
+Il dépasse 4 de 2011 à 2013, redescend à 2,7 en 2020, puis remonte à 4,4 en 2023.
+
+18
+00:02:14.133 --> 00:02:20.511
+Attention à ce qu'il mesure. Il compte aussi l'inflation des autres pays.
+
+19
+00:02:20.511 --> 00:02:27.500
+Il ignore « hausse des prix ». Et il ne sait pas si l'inflation monte ou baisse.
+
+20
+00:02:29.300 --> 00:02:37.467
+Ce comptage est-il précis ? Ouvrons le rapport de 2012, et coupons-le en 97 blocs de 500 mots.
+
+21
+00:02:38.267 --> 00:02:47.300
+Voici le nombre de mentions dans chaque bloc. Les deux tiers des blocs n'en ont aucune. Un seul en a 23.
+
+22
+00:02:48.100 --> 00:02:58.267
+Si les mots tombaient au hasard, un par un, le taux de 2012 serait connu entre 3,54 et 4,69, avec 95 chances sur 100.
+
+23
+00:02:59.067 --> 00:03:06.747
+Mais ils viennent en grappes. Tirons au sort des blocs entiers, avec remise, 2 000 fois.
+
+24
+00:03:06.747 --> 00:03:15.300
+L'intervalle va de 2,61 à 5,73. Il est presque trois fois plus large. Voilà l'incertitude honnête.
+
+25
+00:03:17.100 --> 00:03:24.798
+Quels sont les mots propres à une année ? Le plus fréquent de tout le corpus est « de ».
+
+26
+00:03:24.798 --> 00:03:30.833
+Il n'apprend rien. Il faut des mots fréquents ici, et rares ailleurs.
+
+27
+00:03:31.633 --> 00:03:38.196
+C'est le tf-idf. La part du mot dans le document, multipliée par un poids :
+
+28
+00:03:38.196 --> 00:03:44.933
+le logarithme du nombre de documents, divisé par ceux qui contiennent le mot.
+
+29
+00:03:45.733 --> 00:03:50.167
+Prenons trois petits textes, de quatre mots chacun.
+
+30
+00:03:51.467 --> 00:03:59.467
+« Inflation » est dans deux textes sur trois. Dans le premier, deux mots sur quatre : 0,203.
+
+31
+00:04:00.267 --> 00:04:06.333
+« Prix » est partout. Son poids est nul : il ne distingue aucun texte.
+
+32
+00:04:07.133 --> 00:04:14.167
+« Pétrole » n'apparaît qu'une fois, mais il est propre au deuxième texte : 0,275.
+
+33
+00:04:15.967 --> 00:04:24.133
+Appliquons-le aux 23 rapports. Voici des mots choisis parmi les sept premiers de chaque année.
+
+34
+00:04:24.933 --> 00:04:27.933
+2009 : la crise.
+
+35
+00:04:28.733 --> 00:04:32.967
+2014 : le choc externe, avec la chute du pétrole.
+
+36
+00:04:33.767 --> 00:04:39.667
+2017 : le financement non conventionnel, et les scénarios de stress.
+
+37
+00:04:40.467 --> 00:04:43.433
+2020 : la pandémie.
+
+38
+00:04:44.233 --> 00:04:49.000
+2024 : la finance islamique, et les cartes de paiement.
+
+39
+00:04:49.800 --> 00:05:00.263
+L'histoire économique apparaît, sans que nous l'ayons cherchée. Mais regardez à droite : « page », « annexes », « déc ».
+
+40
+00:05:00.263 --> 00:05:10.900
+Le tf-idf trouve aussi la mise en page. Il sait ce qui est rare, pas ce qui est important. Il faut toujours lire la liste.
+
+41
+00:05:12.700 --> 00:05:22.067
+Suivons maintenant quatre thèmes. Pour les comparer, donnons à chacun la valeur 1 en moyenne de 2002 à 2008.
+
+42
+00:05:22.867 --> 00:05:27.967
+L'inflation : multipliée par 1,59, en moyenne, depuis 2018.
+
+43
+00:05:28.767 --> 00:05:32.667
+Le change et le dinar : presque autant, 1,56.
+
+44
+00:05:33.467 --> 00:05:36.433
+Le crédit ne bouge pas.
+
+45
+00:05:37.233 --> 00:05:40.200
+Les réserves reculent.
+
+46
+00:05:41.000 --> 00:05:51.667
+Prudence. Les rapports sont aussi devenus plus courts après 2015. Un taux peut monter parce qu'un autre chapitre a disparu.
+
+47
+00:05:53.467 --> 00:06:03.267
+Voici la question qui nous intéresse. Quand l'inflation monte à Alger, la Banque d'Algérie en parle-t-elle plus ?
+
+48
+00:06:04.067 --> 00:06:13.000
+Un point par année. À gauche, les rapports qui en parlent peu ; à droite, ceux qui en parlent beaucoup.
+
+49
+00:06:14.700 --> 00:06:21.267
+La corrélation est de 0,52. Le seuil habituel, pour 23 points, est de 0,41.
+
+50
+00:06:21.267 --> 00:06:27.133
+On conclurait : c'est significatif, la banque réagit à l'inflation.
+
+51
+00:06:27.933 --> 00:06:31.133
+Arrêtons-nous. Et cherchons l'erreur.
+
+52
+00:06:32.933 --> 00:06:43.267
+Simulons deux séries, sans aucun lien entre elles. Ce sont des marches au hasard : chaque valeur part de la précédente.
+
+53
+00:06:44.067 --> 00:06:51.433
+Leur corrélation : 0,92. Pur hasard. J'ai choisi un cas frappant ; mais est-il rare ?
+
+54
+00:06:52.233 --> 00:06:59.533
+Recommençons 4 000 fois. Voici toutes les corrélations obtenues, entre moins 1 et 1.
+
+55
+00:07:00.333 --> 00:07:05.743
+38 fois sur 100, la corrélation dépasse 0,52, sans aucun lien.
+
+56
+00:07:05.743 --> 00:07:17.433
+C'est la corrélation fallacieuse, décrite par Granger et Newbold en 1974. Deux séries qui ont de la mémoire se ressemblent facilement.
+
+57
+00:07:19.233 --> 00:07:25.833
+Nos séries ont moins de mémoire que des marches au hasard. Alors contrôlons.
+
+58
+00:07:26.633 --> 00:07:32.367
+Un : retirons à chaque série sa droite de tendance. Il reste 0,31.
+
+59
+00:07:33.167 --> 00:07:38.900
+D'une année à l'autre, les variations ne sont corrélées qu'à 0,14.
+
+60
+00:07:39.700 --> 00:07:48.633
+Deux : le bon seuil. Avec la mémoire de nos séries, il monte de 0,41 à 0,51. Nous sommes juste au bord.
+
+61
+00:07:49.433 --> 00:08:00.200
+Trois : un autre thème. Le change est corrélé à l'inflation à 0,55. Autant que notre indice. Il n'a donc rien de spécifique.
+
+62
+00:08:01.000 --> 00:08:07.233
+Quatre : un autre corpus. Dans les notes de conjoncture, 0,16 seulement.
+
+63
+00:08:08.033 --> 00:08:15.400
+Conclusion : le lien est possible. Il n'est pas établi. Et c'est un résultat honnête.
+
+64
+00:08:17.200 --> 00:08:20.200
+Que retenir ?
+
+65
+00:08:21.000 --> 00:08:26.467
+Un : on compare des taux, et l'on écrit ses règles de comptage.
+
+66
+00:08:27.267 --> 00:08:32.800
+Deux : les mots viennent en grappes ; on tire des blocs entiers.
+
+67
+00:08:33.600 --> 00:08:38.967
+Trois : le tf-idf propose des mots ; c'est à nous de les lire.
+
+68
+00:08:39.767 --> 00:08:49.233
+Quatre : avant de croire une corrélation, on contrôle la tendance, le seuil, un autre thème, un autre corpus.
+
+69
+00:08:51.533 --> 00:08:58.567
+La Banque d'Algérie parle plus d'inflation qu'il y a vingt ans. C'est une mesure.
+
+70
+00:08:59.367 --> 00:09:05.267
+Est-ce parce que l'inflation monte ? Nos 23 années ne le disent pas.
+
+71
+00:09:06.067 --> 00:09:16.500
+Pour aller plus loin, il faudra lire le sens des phrases, et pas seulement compter les mots. Ce sera la suite du module.
+
+72
+00:09:19.100 --> 00:09:25.331
+À vous. a : 30 mentions sur 12 000 mots, ou 20 mentions sur 5 000 mots.
+
+73
+00:09:25.331 --> 00:09:32.353
+Quel texte en parle le plus ? b : dix documents, et un mot présent dans les dix.
+
+74
+00:09:32.353 --> 00:09:42.467
+Quel est son tf-idf ? c : deux séries montent pendant vingt ans, et leur corrélation est de 0,8. Que faire d'abord ?
+
+75
+00:09:43.267 --> 00:09:47.167
+Mettez la vidéo en pause. Voici les réponses.
+
+76
+00:09:47.967 --> 00:09:55.916
+a : 2,5 contre 4 pour 1 000 mots ; c'est le second. b : zéro, quelle que soit sa fréquence.
+
+77
+00:09:55.916 --> 00:10:00.633
+c : retirer la tendance, puis comparer les variations.
+
+78
+00:10:01.433 --> 00:10:06.367
+Les références sont dans le chapitre de cours. À bientôt.

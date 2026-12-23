@@ -2,7 +2,7 @@
  "titre_site": "Deep Learning Visual Academy",
  "accroche": "Le deep learning, construit sous vos yeux",
  "presentation": "Un parcours en modules, de l'économétrie aux réseaux profonds, pour la licence, le master et le doctorat. Rien n'apparaît tout fait : équations, matrices, réseaux et courbes se construisent devant vous, et chaque nombre affiché est recalculé par un programme indépendant. Premier module en ligne : le perceptron multicouche.",
- "parcours": "Cinq modules qui se suivent. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
+ "parcours": "Six modules qui se suivent. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
  "auteur": "Hicham Kebieche",
  "institution": "Université Abderrahmane Mira de Béjaïa — FSECSG",
  "youtube": "https://www.youtube.com/@hichamkebieche2062",
@@ -131,6 +131,33 @@
      "titre": "L'année entière"
     }
    }
+  },
+  {
+   "id": "m5",
+   "numero": 5,
+   "titre": "Le texte comme donnée économique",
+   "resume": "Une banque centrale publie des nombres, mais aussi des centaines de milliers de mots. Passer des rapports de la Banque d'Algérie à des tableaux, compter, mesurer le sens des mots, lire le ton des phrases, et voir si le texte apprend quelque chose.",
+   "nb_seances": 6,
+   "seances": {
+    "1": {
+     "titre": "Du rapport au tableau"
+    },
+    "2": {
+     "titre": "Compter pour mesurer"
+    },
+    "3": {
+     "titre": "Les mots et leurs voisins"
+    },
+    "4": {
+     "titre": "Lire le ton d'une phrase"
+    },
+    "5": {
+     "titre": "Un réseau qui lit"
+    },
+    "6": {
+     "titre": "Le texte apprend-il quelque chose ?"
+    }
+   }
   }
  ],
  "_avertissements": "Encadré affiché sous le titre d'une page. Clés : e23 (épisode 23), s08 (séance 8 du module MLP), m0-s01 (séance 1 du module 0)...",
@@ -250,6 +277,10 @@
   "m4-s06": {
    "titre": "Prévision figée le 23 décembre 2026 : un exercice de cours.",
    "texte": "Indice des prix à la consommation de la ville d'Alger, janvier 2002 à septembre 2026, d'après le classeur de la Banque d'Algérie ; octobre 2026 est calculé à partir des taux publiés. Les trajectoires sont simulées à partir de deux modèles. La prévision pour 2027 est jointe dans un fichier que l'on ne modifiera plus (previsions_figees_2027.csv, SHA-256 : ba6ef161899b4d0b0ca9badbdcb40b4fb3d14341fe78b9990220c71df9ceacee). Elle n'engage ni l'ONS ni la Banque d'Algérie."
+  },
+  "m5-s02": {
+   "titre": "Données réelles (Banque d'Algérie, ONS), et des séries simulées.",
+   "texte": "Comptages de mots dans les 23 rapports annuels (2002 à 2024) et dans 32 notes de conjoncture de la Banque d'Algérie ; indice des prix à la consommation de la ville d'Alger. Seuls les comptages sont publiés ici, pas les textes. Les séries sans lien et les tirages de blocs sont simulés, et signalés comme tels. Les résultats n'engagent ni la Banque d'Algérie ni l'ONS."
   }
  },
  "parties": [
