@@ -1,0 +1,285 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:15.867
+Jusqu'ici, nous avons jugé un réseau sur sa perte d'entraînement : plus elle est basse, mieux c'est.
+
+2
+00:00:16.667 --> 00:00:28.567
+Est-ce si sûr ? Un réseau n'est pas fait pour réciter les données qu'il a vues. Il est fait pour bien répondre sur des données nouvelles.
+
+3
+00:00:29.367 --> 00:00:36.400
+Apprendre n'est pas apprendre par cœur. Et un réseau trop libre apprend par cœur.
+
+4
+00:00:38.900 --> 00:00:43.333
+Premier objectif : reconnaître le surapprentissage.
+
+5
+00:00:44.133 --> 00:00:49.500
+Deuxième objectif : le détecter, grâce à un jeu de validation.
+
+6
+00:00:50.300 --> 00:00:59.667
+Troisième objectif : le combattre, avec trois remèdes. L'arrêt précoce, la régularisation L2, et le dropout.
+
+7
+00:01:01.467 --> 00:01:11.255
+Ouvrons nos quatre espaces. Voici vingt observations simulées : toujours un sinus, mais avec un bruit plus fort.
+
+8
+00:01:11.255 --> 00:01:18.333
+Et un réseau bien plus gros que nécessaire : deux couches cachées de 64 neurones.
+
+9
+00:01:19.133 --> 00:01:30.767
+Comptons, comme à l'épisode 10 : 4 353 paramètres, pour vingt observations. Entraînons-le longuement : trois mille époques, avec Adam.
+
+10
+00:01:31.567 --> 00:01:38.867
+Après 86 époques, la courbe du modèle est lisse. La perte d'entraînement vaut 0,106.
+
+11
+00:01:39.667 --> 00:01:49.733
+Continuons. Six cents époques : 0,052. Mille deux cents : 0,015. La courbe se tord pour s'approcher de chaque point.
+
+12
+00:01:50.533 --> 00:02:00.000
+Trois mille époques : elle passe par les vingt points. La perte d'entraînement est nulle. Un modèle parfait ?
+
+13
+00:02:00.800 --> 00:02:11.467
+Présentons-lui deux cents observations nouvelles, tirées de la même loi, qu'il n'a jamais vues. C'est un jeu de validation.
+
+14
+00:02:12.267 --> 00:02:20.559
+Sur elles, la perte vaut 0,41. Et en remontant le temps : 0,17 ; 0,11 ; et 0,073 à l'époque 86.
+
+15
+00:02:20.559 --> 00:02:28.067
+Pendant que la perte d'entraînement baissait, celle de validation n'a fait que monter.
+
+16
+00:02:28.867 --> 00:02:38.125
+C'est le surapprentissage. Le réseau a appris le bruit de ses vingt points, pas la loi qui les a produits.
+
+17
+00:02:38.125 --> 00:02:42.667
+Sa perte d'entraînement ne nous disait rien de cela.
+
+18
+00:02:44.467 --> 00:02:56.367
+Traçons les deux pertes au fil des époques. L'axe horizontal est logarithmique : chaque graduation multiplie le nombre d'époques par dix.
+
+19
+00:02:57.167 --> 00:03:03.500
+En bleu, la perte d'entraînement : elle descend sans cesse, jusqu'à zéro.
+
+20
+00:03:04.300 --> 00:03:12.335
+En jaune, la perte de validation : elle descend d'abord, passe par un minimum, puis remonte.
+
+21
+00:03:12.335 --> 00:03:17.400
+L'écart entre les deux courbes mesure le surapprentissage.
+
+22
+00:03:18.200 --> 00:03:28.867
+Le minimum est atteint à l'époque 86. Avant, le réseau apprenait la loi générale. Après, il s'est mis à apprendre le bruit.
+
+23
+00:03:29.667 --> 00:03:39.733
+D'où le premier remède, le plus simple : l'arrêt précoce. On s'arrête quand la perte de validation cesse de baisser.
+
+24
+00:03:40.533 --> 00:03:50.217
+En pratique, on ne sait pas d'avance où est le minimum. On mesure donc la perte de validation à chaque époque ;
+
+25
+00:03:50.217 --> 00:03:54.785
+on garde une copie des poids quand elle s'améliore ;
+
+26
+00:03:54.785 --> 00:04:02.867
+et, sans progrès pendant P époques, la patience, on arrête et on reprend la meilleure copie.
+
+27
+00:04:03.667 --> 00:04:11.606
+Avec une patience de cent époques : la meilleure valeur, 0,073, est atteinte à l'époque 86.
+
+28
+00:04:11.606 --> 00:04:20.767
+Cent époques plus tard, rien de mieux : on arrête à l'époque 186, et on revient aux poids de l'époque 86.
+
+29
+00:04:22.567 --> 00:04:31.121
+Deuxième remède. Pour se tordre comme elle l'a fait, la courbe du modèle a besoin de grands poids.
+
+30
+00:04:31.121 --> 00:04:36.533
+Dans notre simulation, la somme de leurs carrés a atteint 500.
+
+31
+00:04:37.333 --> 00:04:48.967
+L'idée de la régularisation L2 : ajouter à la perte une pénalité, proportionnelle à cette somme. Le coefficient lambda règle sa force.
+
+32
+00:04:49.767 --> 00:04:58.533
+Dérivons par rapport à un poids. La pénalité ajoute au gradient un terme très simple : lambda fois w.
+
+33
+00:04:59.333 --> 00:05:04.076
+Reportons dans la descente de gradient, et regroupons.
+
+34
+00:05:04.076 --> 00:05:12.948
+À chaque pas, le poids est d'abord multiplié par 1 moins êta lambda, un nombre un peu inférieur à 1 ;
+
+35
+00:05:12.948 --> 00:05:21.500
+puis corrigé comme d'habitude. D'où l'autre nom de la méthode : weight decay, le déclin des poids.
+
+36
+00:05:22.300 --> 00:05:30.506
+Un exemple. Un poids égal à 2 ; êta, 0,1 ; lambda, 0,5 ; gradient, 0,3. Le facteur vaut 0,95 :
+
+37
+00:05:30.506 --> 00:05:38.100
+le poids passe à 1,9. Puis on retire 0,03 : 1,87. Sans pénalité, on aurait obtenu 1,97.
+
+38
+00:05:38.900 --> 00:05:43.450
+Refaisons notre entraînement avec lambda égale 0,01.
+
+39
+00:05:43.450 --> 00:05:52.200
+La perte de validation descend, puis reste basse : 0,090 après trois mille époques, au lieu de 0,41.
+
+40
+00:05:53.000 --> 00:05:57.805
+Et la somme des carrés des poids n'est plus que de 7,8.
+
+41
+00:05:57.805 --> 00:06:06.367
+Le réseau a toujours ses 4 353 paramètres ; mais il n'a plus le droit de s'en servir sans retenue.
+
+42
+00:06:08.167 --> 00:06:12.282
+Troisième remède, plus surprenant : le dropout.
+
+43
+00:06:12.282 --> 00:06:20.600
+Pendant l'entraînement, à chaque itération, on éteint au hasard une partie des neurones cachés.
+
+44
+00:06:21.400 --> 00:06:32.000
+À l'itération suivante, on en tire d'autres. Puis d'autres encore. Le réseau qui apprend n'est jamais tout à fait le même.
+
+45
+00:06:32.800 --> 00:06:42.597
+Précisément : chaque activation est multipliée par un masque m, qui vaut zéro avec la probabilité p, et 1 sinon.
+
+46
+00:06:42.597 --> 00:06:45.133
+Et l'on divise par 1 moins p.
+
+47
+00:06:45.933 --> 00:06:55.354
+Pourquoi cette division ? Calculons l'espérance. Avec la probabilité 1 moins p, on obtient a sur 1 moins p ;
+
+48
+00:06:55.354 --> 00:07:03.467
+sinon, zéro. En moyenne : exactement a. Le signal garde la même taille, avec ou sans dropout.
+
+49
+00:07:04.267 --> 00:07:08.987
+Un exemple, avec p égale un demi. Quatre activations ;
+
+50
+00:07:08.987 --> 00:07:16.767
+le masque éteint la deuxième et la quatrième. Les deux autres sont doublées : 1,6 et 1,2.
+
+51
+00:07:17.567 --> 00:07:29.094
+Une fois l'entraînement terminé, on ne masque plus rien : tous les neurones travaillent. Aucun n'a pu compter sur un voisin précis ;
+
+52
+00:07:29.094 --> 00:07:36.867
+selon les auteurs de la méthode, c'est ce qui les empêche de s'ajuster ensemble au bruit.
+
+53
+00:07:37.667 --> 00:07:47.733
+Sur notre exemple, avec p égale 0,2 : après trois mille époques, la perte de validation vaut 0,086, au lieu de 0,41.
+
+54
+00:07:49.533 --> 00:08:02.433
+Rassemblons les quatre entraînements. Sur le graphique, les pertes de validation.
+
+55
+00:08:03.233 --> 00:08:08.100
+Sans remède : zéro à l'entraînement, 0,41 en validation.
+
+56
+00:08:08.900 --> 00:08:12.000
+Arrêt précoce : 0,073 en validation.
+
+57
+00:08:12.800 --> 00:08:15.767
+L2 : 0,090.
+
+58
+00:08:16.567 --> 00:08:19.533
+Dropout : 0,086.
+
+59
+00:08:20.333 --> 00:08:28.972
+Mais attention. Le jeu de validation nous a servi à décider : quand s'arrêter, quel lambda, quel p.
+
+60
+00:08:28.972 --> 00:08:39.967
+Il n'est donc plus tout à fait neutre. Pour le verdict final, il faut un troisième jeu, qui n'a servi à rien : le jeu de test.
+
+61
+00:08:40.767 --> 00:08:45.660
+Sur deux cents observations de test : 0,34 sans remède ;
+
+62
+00:08:45.660 --> 00:08:53.700
+et 0,089, 0,103, 0,100 avec chacun des trois. Les trois divisent l'erreur par plus de trois.
+
+63
+00:08:54.500 --> 00:09:05.867
+Gardons-nous de les classer : c'est un seul exemple, avec des réglages que nous avons choisis. En pratique, on les combine souvent.
+
+64
+00:09:07.667 --> 00:09:11.500
+Résumons.
+
+65
+00:09:12.300 --> 00:09:19.667
+Le surapprentissage : la perte d'entraînement baisse, la perte de validation remonte.
+
+66
+00:09:20.467 --> 00:09:25.667
+L'arrêt précoce : garder les poids du minimum de validation.
+
+67
+00:09:26.467 --> 00:09:33.500
+La régularisation L2 : pénaliser les grands poids, qui rétrécissent à chaque pas.
+
+68
+00:09:34.300 --> 00:09:41.933
+Le dropout : éteindre des neurones au hasard pendant l'entraînement, et aucun à l'usage.
+
+69
+00:09:42.733 --> 00:09:51.767
+Et trois jeux de données : l'entraînement pour apprendre, la validation pour régler, le test pour juger.
+
+70
+00:09:53.367 --> 00:09:59.831
+Un réseau peut donc épouser n'importe quel nuage de points, bruit compris.
+
+71
+00:09:59.831 --> 00:10:07.867
+Mais jusqu'où va ce pouvoir ? Existe-t-il des fonctions qu'un réseau ne peut pas approcher ?

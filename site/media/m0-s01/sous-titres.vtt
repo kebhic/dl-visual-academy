@@ -1,0 +1,649 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:13.846
+Bienvenue dans la première séance du module 0 : de l'économétrie au neurone.
+
+2
+00:00:13.846 --> 00:00:22.067
+Elle commence par les objets sur lesquels tout le reste repose : les vecteurs et les matrices.
+
+3
+00:00:22.867 --> 00:00:33.033
+La question tient en deux phrases. Comment écrire six cents ménages, décrits par quatre variables, en un seul objet ?
+
+4
+00:00:33.833 --> 00:00:42.500
+Et comment écrire un modèle économétrique en une seule ligne, quel que soit le nombre de variables ?
+
+5
+00:00:43.300 --> 00:00:53.176
+Pourquoi commencer par là ? Parce que les réseaux de neurones du module 1 s'écrivent entièrement avec ces objets.
+
+6
+00:00:53.176 --> 00:00:57.633
+Une couche de neurones, c'est un produit matriciel.
+
+7
+00:01:00.133 --> 00:01:12.300
+À la fin de cette séance, vous saurez : un, lire une observation comme un vecteur, et calculer avec : additionner, multiplier par un nombre.
+
+8
+00:01:13.100 --> 00:01:20.400
+Deux : calculer un produit scalaire. C'est une somme pondérée, la brique du neurone.
+
+9
+00:01:21.200 --> 00:01:26.567
+Trois : ranger des données dans une matrice, et la transposer.
+
+10
+00:01:27.367 --> 00:01:33.600
+Quatre : multiplier des matrices, en contrôlant toujours les dimensions.
+
+11
+00:01:34.400 --> 00:01:44.033
+Cinq : écrire le modèle linéaire en une ligne, y égale X bêta plus epsilon, puis le calculer en R et en Python.
+
+12
+00:01:46.533 --> 00:01:50.267
+D'abord le vecteur, et ses deux opérations.
+
+13
+00:01:51.067 --> 00:01:57.233
+Puis le produit scalaire, qui mesure une dépense ou une somme pondérée.
+
+14
+00:01:58.033 --> 00:02:03.933
+Ensuite la matrice, qui range une base de données, et sa transposée.
+
+15
+00:02:04.733 --> 00:02:09.400
+Puis le produit matriciel, et sa règle des dimensions.
+
+16
+00:02:10.200 --> 00:02:18.100
+Enfin le modèle linéaire en une ligne, sur six cents ménages, et le code en R et en Python.
+
+17
+00:02:19.900 --> 00:02:26.102
+Prenons un ménage. Pour l'économètre, il se résume à quelques nombres :
+
+18
+00:02:26.102 --> 00:02:32.567
+son revenu, sa taille, l'âge de la personne de référence, sa consommation.
+
+19
+00:02:33.367 --> 00:02:42.833
+Rangeons ces quatre nombres dans une colonne. Ce ménage devient un objet unique, un vecteur, que l'on note m.
+
+20
+00:02:43.633 --> 00:02:50.281
+Définition. Un vecteur est une liste ordonnée de n nombres, ses composantes.
+
+21
+00:02:50.281 --> 00:02:56.667
+L'ordre compte : la deuxième composante est toujours la taille du ménage.
+
+22
+00:02:57.467 --> 00:03:06.030
+Ce ménage a quatre composantes : il appartient à R quatre. Sa deuxième composante, m deux, vaut 5.
+
+23
+00:03:06.030 --> 00:03:12.933
+En général, un vecteur à n composantes s'écrit en colonne, et appartient à R n.
+
+24
+00:03:16.033 --> 00:03:23.025
+Avec deux composantes, un vecteur se dessine : une flèche qui part de l'origine.
+
+25
+00:03:23.025 --> 00:03:30.367
+Le vecteur a, de composantes 3 et 4, va de l'origine au point de coordonnées 3 et 4.
+
+26
+00:03:31.167 --> 00:03:40.633
+Sa longueur, la norme, se calcule par Pythagore : racine de 3 au carré plus 4 au carré, racine de 25, soit 5.
+
+27
+00:03:41.433 --> 00:03:46.240
+Au-delà de trois composantes, on ne peut plus dessiner.
+
+28
+00:03:46.240 --> 00:03:54.367
+Mais on calcule exactement de la même façon : c'est toute la force de l'écriture vectorielle.
+
+29
+00:03:56.167 --> 00:04:05.267
+Deux opérations suffisent pour calculer avec des vecteurs. Toutes deux se font composante par composante.
+
+30
+00:04:06.067 --> 00:04:17.367
+L'addition : on additionne les composantes de même rang. La multiplication par un nombre c : on multiplie chaque composante par c.
+
+31
+00:04:18.167 --> 00:04:25.967
+Avec a égale 3 et 4, et b égale 1 et 2 : a plus b vaut 4 et 6. Et deux fois a vaut 6 et 8.
+
+32
+00:04:29.067 --> 00:04:40.267
+Sur le dessin : a en bleu, b en orange. Pour additionner, on place b au bout de a. La somme va de l'origine au bout de ce chemin.
+
+33
+00:04:41.067 --> 00:04:51.133
+Multiplier par 2 garde la direction et double la longueur : la flèche verte, de composantes 6 et 8, est deux fois a.
+
+34
+00:04:51.933 --> 00:05:02.063
+En économie, un vecteur peut décrire un panier de biens. Le ménage 1 achète 2 unités du premier bien et 3 du second.
+
+35
+00:05:02.063 --> 00:05:12.367
+Le ménage 2, une de chaque. Ensemble, ils achètent 3 et 4. Un ménage qui double ses achats multiplie son panier par 2.
+
+36
+00:05:14.167 --> 00:05:18.795
+Une question d'économiste : combien coûte un panier ?
+
+37
+00:05:18.795 --> 00:05:29.100
+Il faut multiplier chaque quantité par son prix, puis additionner. Cette opération porte un nom : le produit scalaire.
+
+38
+00:05:29.900 --> 00:05:35.665
+Le produit scalaire de p et q se note p transposé q, ou p point q.
+
+39
+00:05:35.665 --> 00:05:44.400
+C'est la somme des produits des composantes de même rang. Le résultat est un nombre, pas un vecteur.
+
+40
+00:05:45.200 --> 00:05:51.967
+Prix : 5 pour le premier bien, 10 pour le second. Panier du ménage 1 : 2 et 3.
+
+41
+00:05:52.767 --> 00:06:00.667
+Cinq fois deux, dix. Dix fois trois, trente. La somme : 40. Le panier du ménage 1 coûte 40.
+
+42
+00:06:01.467 --> 00:06:08.904
+Le panier du ménage 2 coûte 15. Et le panier commun coûte 55 : exactement 40 plus 15.
+
+43
+00:06:08.904 --> 00:06:14.767
+Le produit scalaire respecte l'addition. On dit qu'il est linéaire.
+
+44
+00:06:15.567 --> 00:06:24.206
+Une autre lecture du même calcul : une somme pondérée. Des entrées x, des poids w, plus un terme b.
+
+45
+00:06:24.206 --> 00:06:35.900
+Avec x égale 1 et 2, w égale 0,5 et moins 1, et b égale 1, on obtient moins 0,5. C'est exactement le calcul d'un neurone, au module 1.
+
+46
+00:06:36.700 --> 00:06:43.873
+Enfin, le produit scalaire d'un vecteur avec lui-même donne le carré de sa norme :
+
+47
+00:06:43.873 --> 00:06:49.733
+pour a égale 3 et 4, 9 plus 16, soit 25. On retrouve la longueur 5.
+
+48
+00:06:51.533 --> 00:06:57.294
+Le produit scalaire donne aussi les statistiques les plus simples.
+
+49
+00:06:57.294 --> 00:07:07.767
+Prenons le vecteur 1, dont toutes les composantes valent 1. Son produit scalaire avec y additionne les composantes de y.
+
+50
+00:07:08.567 --> 00:07:15.167
+Divisé par n, c'est la moyenne : y barre égale un sur n, fois 1 transposé y.
+
+51
+00:07:15.967 --> 00:07:22.606
+En retranchant la moyenne à chaque composante, on obtient le vecteur centré.
+
+52
+00:07:22.606 --> 00:07:28.633
+Le carré de sa norme est la somme des carrés des écarts à la moyenne.
+
+53
+00:07:32.133 --> 00:07:37.433
+Avec y égale 2, 4, 5 et 7 : la somme vaut 18, la moyenne 4,5.
+
+54
+00:07:38.233 --> 00:07:49.167
+Le vecteur centré : moins 2,5 ; moins 0,5 ; 0,5 ; 2,5. Sa somme est nulle. Ses carrés : 6,25 ; 0,25 ; 0,25 ; 6,25. Total : 13.
+
+55
+00:07:49.967 --> 00:07:58.267
+Divisé par n, cela donne la variance : 13 sur 4, soit 3,25 ; et l'écart-type, sa racine, 1,803.
+
+56
+00:07:58.267 --> 00:08:04.733
+La séance 0.4 reviendra sur ces mesures ; la séance 0.5 réutilisera ce 13.
+
+57
+00:08:05.533 --> 00:08:13.475
+Sur nos ménages simulés : la somme des revenus des 360 ménages d'estimation vaut 26 375,6 ;
+
+58
+00:08:13.475 --> 00:08:21.767
+leur moyenne, 73,27. C'est la valeur qui servira à centrer le revenu à la séance 8 du module 1.
+
+59
+00:08:23.567 --> 00:08:33.800
+Passons de un ménage à plusieurs. Une base de données est un tableau : une ligne par ménage, une colonne par variable.
+
+60
+00:08:34.600 --> 00:08:42.208
+Voici trois ménages de nos données simulées, décrits par le revenu, la taille et l'âge.
+
+61
+00:08:42.208 --> 00:08:48.767
+Rangeons-les dans un tableau de nombres entre crochets : c'est une matrice.
+
+62
+00:08:49.567 --> 00:09:00.600
+Cette matrice a 3 lignes et 3 colonnes. Ses dimensions s'écrivent 3 fois 3 : toujours les lignes d'abord, les colonnes ensuite.
+
+63
+00:09:01.400 --> 00:09:11.633
+Une ligne décrit un ménage : c'est un vecteur. Le deuxième ménage a un revenu de 109,9, une seule personne, et 65 ans.
+
+64
+00:09:12.433 --> 00:09:22.767
+Une colonne décrit une variable pour tous les ménages : c'est aussi un vecteur. La troisième colonne contient les âges.
+
+65
+00:09:23.567 --> 00:09:34.767
+On repère chaque nombre par deux indices : x i j, à la ligne i et à la colonne j. Ainsi x deux trois, ligne 2 colonne 3, vaut 65.
+
+66
+00:09:35.567 --> 00:09:45.702
+Toutes nos données, six cents ménages et quatre variables, tiennent dans une seule matrice, de dimension 600 fois 4.
+
+67
+00:09:45.702 --> 00:09:50.333
+C'est la réponse à la première question de la séance.
+
+68
+00:09:52.133 --> 00:10:02.467
+Une opération revient sans cesse : la transposition. Transposer une matrice, c'est échanger ses lignes et ses colonnes.
+
+69
+00:10:03.267 --> 00:10:14.300
+Prenons la matrice Q des paniers de trois ménages : une ligne par ménage, une colonne par bien. Elle est de dimension 3 fois 2.
+
+70
+00:10:15.100 --> 00:10:25.600
+Sa transposée : la première ligne devient la première colonne, et ainsi de suite. Q transposée est de dimension 2 fois 3.
+
+71
+00:10:26.400 --> 00:10:36.633
+Trois propriétés. Transposer deux fois redonne la matrice de départ. Un vecteur colonne, transposé, devient une ligne.
+
+72
+00:10:37.433 --> 00:10:46.967
+Et c'est pourquoi le produit scalaire s'écrit u transposé v : une ligne fois une colonne donne un seul nombre.
+
+73
+00:10:47.767 --> 00:10:58.000
+Les dimensions le confirment : une matrice 1 fois 2, fois une matrice 2 fois 1, donne une matrice 1 fois 1. Un nombre.
+
+74
+00:10:59.800 --> 00:11:09.590
+Combinons les deux objets. Nous avons les paniers de trois ménages, dans la matrice Q, et le vecteur des prix p.
+
+75
+00:11:09.590 --> 00:11:12.300
+Combien dépense chaque ménage ?
+
+76
+00:11:13.100 --> 00:11:21.060
+Chaque ménage, c'est une ligne de Q. Sa dépense est le produit scalaire de sa ligne avec p.
+
+77
+00:11:21.060 --> 00:11:25.433
+Premier ménage : 2 fois 5 plus 3 fois 10, soit 40.
+
+78
+00:11:26.233 --> 00:11:30.667
+Deuxième ménage : 1 fois 5 plus 1 fois 10, soit 15.
+
+79
+00:11:31.467 --> 00:11:35.367
+Troisième : 4 fois 5 plus 0 fois 10, soit 20.
+
+80
+00:11:36.167 --> 00:11:45.420
+Les dimensions : 3 fois 2, fois 2 fois 1, donne 3 fois 1. Les deux nombres intérieurs doivent être égaux :
+
+81
+00:11:45.420 --> 00:11:53.800
+autant de colonnes dans Q que de composantes dans p. Ils disparaissent ; restent les extérieurs.
+
+82
+00:11:55.400 --> 00:12:03.777
+Même calcul pour une droite. Prenons y chapeau égale 1 plus 0,5 x, aux points x égale 2, 4 et 6.
+
+83
+00:12:03.777 --> 00:12:12.067
+Rangeons une colonne de 1, puis les x, dans une matrice X ; et les deux coefficients dans bêta.
+
+84
+00:12:12.867 --> 00:12:23.900
+La colonne de 1 multiplie la constante. Chaque ligne donne : 1 fois 1, plus 0,5 fois x. D'où 2, 3 et 4, en une seule opération.
+
+85
+00:12:27.000 --> 00:12:31.543
+Sur le graphique, ce sont trois points de la droite.
+
+86
+00:12:31.543 --> 00:12:39.667
+Avec six cents ménages, ce serait six cents valeurs prévues, toujours en une seule opération.
+
+87
+00:12:40.467 --> 00:12:52.467
+Attention : sans la colonne de 1, il n'y a plus de constante, et la droite est forcée de passer par l'origine. C'est une erreur fréquente.
+
+88
+00:12:54.267 --> 00:12:58.546
+Le produit de deux matrices généralise ce calcul.
+
+89
+00:12:58.546 --> 00:13:08.067
+La case ligne i, colonne j, du produit A B est le produit scalaire de la ligne i de A avec la colonne j de B.
+
+90
+00:13:08.867 --> 00:13:19.200
+En formule : la somme sur k des a i k fois b k j. Et la règle des dimensions : m fois n, fois n fois p, donne m fois p.
+
+91
+00:13:20.000 --> 00:13:28.033
+Un produit qui reviendra souvent : X transposée fois X, avec la matrice X de tout à l'heure.
+
+92
+00:13:28.033 --> 00:13:33.533
+Dimensions : 2 fois 3, fois 3 fois 2. Le résultat est 2 fois 2.
+
+93
+00:13:34.333 --> 00:13:45.100
+Case 1, 1 : la première ligne de X transposée, fois la première colonne de X. 1 plus 1 plus 1 : 3, le nombre d'observations.
+
+94
+00:13:45.900 --> 00:13:50.500
+Case 1, 2 : 2 plus 4 plus 6, soit 12, la somme des x.
+
+95
+00:13:51.300 --> 00:13:56.333
+Case 2, 1 : le même calcul, 12. La matrice est symétrique.
+
+96
+00:13:57.133 --> 00:14:02.667
+Case 2, 2 : 4 plus 16 plus 36, soit 56, la somme des x au carré.
+
+97
+00:14:03.467 --> 00:14:12.833
+Cette matrice X transposée X reviendra à la séance 0.5 : elle est au cœur de la formule des moindres carrés.
+
+98
+00:14:13.633 --> 00:14:20.896
+Une différence essentielle avec les nombres : en général, A B n'est pas égal à B A.
+
+99
+00:14:20.896 --> 00:14:27.633
+Ici, A B vaut 2, 1, 4, 3 ; et B A vaut 3, 4, 1, 2. L'ordre du produit compte.
+
+100
+00:14:29.433 --> 00:14:34.942
+Pour les nombres, diviser par a, c'est multiplier par un sur a.
+
+101
+00:14:34.942 --> 00:14:42.200
+Pour les matrices, il n'y a pas de division, mais il y a un équivalent : l'inverse.
+
+102
+00:14:43.000 --> 00:14:53.600
+D'abord la matrice identité, I : des 1 sur la diagonale, des 0 ailleurs. Elle joue le rôle du nombre 1 : I fois A égale A.
+
+103
+00:14:54.400 --> 00:15:01.737
+L'inverse de A, noté A moins un, est la matrice telle que A moins un fois A égale I.
+
+104
+00:15:01.737 --> 00:15:08.900
+Pour une matrice deux sur deux, on calcule d'abord le déterminant : a d moins b c.
+
+105
+00:15:09.700 --> 00:15:15.910
+Si le déterminant n'est pas nul, l'inverse s'obtient en échangeant a et
+
+106
+00:15:15.910 --> 00:15:22.033
+d, en changeant le signe de b et c, et en divisant par le déterminant.
+
+107
+00:15:22.833 --> 00:15:29.477
+Appliquons-le à la matrice X transposée X de tout à l'heure : 3, 12, 12, 56.
+
+108
+00:15:29.477 --> 00:15:36.033
+Son déterminant vaut 3 fois 56 moins 12 fois 12, soit 24. D'où son inverse.
+
+109
+00:15:36.833 --> 00:15:47.476
+Prenons les valeurs 2, 3 et 4 de la droite : X transposée y vaut 9 et 40. Multiplions par l'inverse : on obtient 1 et 0,5.
+
+110
+00:15:47.476 --> 00:15:56.200
+On retrouve la constante et la pente de la droite. C'est, en miniature, la méthode de la séance 0.5.
+
+111
+00:15:57.000 --> 00:16:08.950
+Attention : certaines matrices n'ont pas d'inverse. Ici le déterminant est nul, parce que la deuxième colonne vaut deux fois la première.
+
+112
+00:16:08.950 --> 00:16:20.900
+En économétrie, cela arrive quand deux variables disent la même chose, comme un revenu en dinars et le même revenu en milliers de dinars.
+
+113
+00:16:22.700 --> 00:16:31.339
+Une dernière lecture du produit, très utile. Le produit A x est une combinaison des colonnes de A :
+
+114
+00:16:31.339 --> 00:16:38.233
+x un fois la première colonne, plus x deux fois la deuxième, et ainsi de suite.
+
+115
+00:16:39.033 --> 00:16:43.752
+Exemple : la matrice 2, 1, 1, 3, fois le vecteur 1, 2.
+
+116
+00:16:43.752 --> 00:16:51.967
+C'est une fois la première colonne, 2 et 1, plus deux fois la seconde, 1 et 3. Total : 4 et 7.
+
+117
+00:16:55.067 --> 00:17:06.100
+Sur le dessin : la première colonne, en bleu ; puis deux fois la seconde, en orange, mise bout à bout. On arrive au point 4, 7.
+
+118
+00:17:06.900 --> 00:17:18.073
+En économétrie, X bêta est donc une combinaison des variables : bêta zéro fois la colonne de 1, plus bêta un fois la variable x.
+
+119
+00:17:18.073 --> 00:17:27.500
+Les moindres carrés de la séance 0.5 choisiront, parmi toutes ces combinaisons, la plus proche du vecteur y.
+
+120
+00:17:29.300 --> 00:17:37.633
+Revenons à la seconde question de la séance : écrire un modèle économétrique en une seule ligne.
+
+121
+00:17:38.433 --> 00:17:46.473
+Écrit ménage par ménage, le modèle de consommation est une équation répétée six cents fois :
+
+122
+00:17:46.473 --> 00:17:55.300
+la consommation égale une constante, plus un effet du revenu, de la taille et de l'âge, plus un aléa.
+
+123
+00:17:56.100 --> 00:18:03.441
+En matrices, ces six cents équations n'en font qu'une : C égale X bêta plus epsilon.
+
+124
+00:18:03.441 --> 00:18:12.267
+X a six cents lignes et quatre colonnes : la colonne de 1, puis R, T et A. Bêta a quatre composantes.
+
+125
+00:18:13.067 --> 00:18:19.567
+Rappel : ces ménages sont simulés. Ils ne décrivent aucune économie réelle.
+
+126
+00:18:21.167 --> 00:18:26.499
+Prenons les coefficients que nous estimerons à la séance 0.5.
+
+127
+00:18:26.499 --> 00:18:34.367
+Les prévisions de tous les ménages s'obtiennent par un seul produit : X fois bêta chapeau.
+
+128
+00:18:35.167 --> 00:18:43.200
+Voici les trois premières lignes de X : la colonne de 1, puis le revenu, la taille et l'âge.
+
+129
+00:18:43.200 --> 00:18:49.400
+Et le vecteur des coefficients : 44,66 ; 0,4847 ; 2,431 ; moins 0,0384.
+
+130
+00:18:52.900 --> 00:19:00.680
+Premier ménage : 44,66, plus 0,4847 fois 40,6, plus 2,431 fois 5, moins 0,0384 fois 65,9.
+
+131
+00:19:00.680 --> 00:19:05.400
+Soit 73,97. Il a consommé 74,21 : l'écart est de 0,24.
+
+132
+00:19:06.200 --> 00:19:10.200
+Deuxième ménage : prévu 97,86, observé 103,71.
+
+133
+00:19:11.000 --> 00:19:18.367
+Troisième : prévu 63,98, observé 58,66. Les écarts sont les résidus de la séance 0.5.
+
+134
+00:19:19.167 --> 00:19:26.867
+Retenez cette écriture. Au module 1, une couche de neurones s'écrit z égale W x plus b :
+
+135
+00:19:26.867 --> 00:19:31.767
+exactement le même produit d'une matrice par un vecteur.
+
+136
+00:19:33.567 --> 00:19:41.367
+Passons au code. Chaque objet de la séance s'écrit en quelques mots, en R comme en Python.
+
+137
+00:19:42.167 --> 00:19:49.154
+En R : c crée un vecteur ; matrix crée une matrice, remplie colonne par colonne.
+
+138
+00:19:49.154 --> 00:19:57.800
+Le produit matriciel s'écrit pour cent, étoile, pour cent. La transposée : t. Les dimensions : dim.
+
+139
+00:19:58.600 --> 00:20:07.162
+En Python, avec la bibliothèque NumPy : np point array crée vecteurs et matrices, ligne par ligne.
+
+140
+00:20:07.162 --> 00:20:15.200
+Le produit matriciel s'écrit arobase ; la transposée, point T ; les dimensions, point shape.
+
+141
+00:20:16.000 --> 00:20:27.599
+Un piège classique. Dans les deux langages, l'étoile seule multiplie terme à terme : 1 et 2, étoile 3 et 4, donne 3 et 8, un vecteur.
+
+142
+00:20:27.599 --> 00:20:38.500
+Le produit scalaire, lui, donne 11. Pour le produit matriciel, il faut pour cent étoile pour cent en R, et arobase en Python.
+
+143
+00:20:39.300 --> 00:20:42.181
+Le TP de la séance va plus loin :
+
+144
+00:20:42.181 --> 00:20:48.333
+lire le fichier des six cents ménages, construire la matrice X avec sa
+
+145
+00:20:48.333 --> 00:20:55.100
+colonne de 1, contrôler sa dimension, 600 fois 4, et calculer X transposée X.
+
+146
+00:20:56.900 --> 00:20:59.900
+Faisons le bilan.
+
+147
+00:21:00.700 --> 00:21:11.633
+Un : un vecteur est une liste ordonnée de nombres. On l'additionne et on le multiplie par un nombre composante par composante.
+
+148
+00:21:12.433 --> 00:21:19.200
+Deux : le produit scalaire est une somme pondérée. Son résultat est un nombre.
+
+149
+00:21:20.000 --> 00:21:27.900
+Trois : une matrice range les données, une ligne par observation, une colonne par variable.
+
+150
+00:21:28.700 --> 00:21:36.433
+Quatre : le produit matriciel exige des dimensions intérieures égales, et l'ordre compte.
+
+151
+00:21:37.233 --> 00:21:46.267
+Cinq : le modèle linéaire tient en une ligne, y égale X bêta plus epsilon, avec une colonne de 1 dans X.
+
+152
+00:21:48.767 --> 00:21:58.933
+Première erreur : multiplier dans le mauvais ordre. A B et B A diffèrent, et souvent l'un des deux n'existe même pas.
+
+153
+00:21:59.733 --> 00:22:06.500
+Deuxième erreur : oublier la colonne de 1 dans X. Le modèle perd sa constante.
+
+154
+00:22:07.300 --> 00:22:15.607
+Troisième erreur : confondre l'étoile, qui multiplie terme à terme, avec le produit matriciel :
+
+155
+00:22:15.607 --> 00:22:20.067
+pour cent étoile pour cent en R, arobase en Python.
+
+156
+00:22:22.467 --> 00:22:29.833
+À vous. A vaut 1, 0, 2, 1 ; B vaut 1, 1, 0, 1. Calculez A B, puis B A, case par case.
+
+157
+00:22:30.633 --> 00:22:34.367
+Mettez la vidéo en pause. Voici la réponse.
+
+158
+00:22:35.167 --> 00:22:42.700
+A B vaut 1, 1, 2, 3. B A vaut 3, 1, 2, 1. Les deux produits diffèrent : l'ordre compte.
+
+159
+00:22:45.100 --> 00:22:53.767
+À la séance 0.2 : l'exponentielle, le logarithme, la fonction logistique et les suites géométriques.
+
+160
+00:22:54.567 --> 00:23:03.667
+À la séance 0.5, nous estimerons le vecteur bêta par les moindres carrés, avec la matrice X transposée X.
+
+161
+00:23:04.467 --> 00:23:11.133
+Et au module 1, séance 2, une couche de neurones s'écrira z égale W x plus b.
+
+162
+00:23:11.933 --> 00:23:18.800
+Les références sont dans le chapitre de cours. Merci, et à la prochaine séance.

@@ -1,0 +1,313 @@
+WEBVTT
+
+1
+00:00:06.000 --> 00:00:11.593
+Vingt-trois épisodes ; et, au bout du chemin, un seul programme.
+
+2
+00:00:11.593 --> 00:00:19.633
+Quatre-vingt-six lignes de Python, commentaires compris, avec pour seule bibliothèque NumPy.
+
+3
+00:00:20.433 --> 00:00:31.467
+Aucune bibliothèque d'apprentissage profond : tout ce que fait ce programme, nous l'avons construit à la main, pièce par pièce.
+
+4
+00:00:33.967 --> 00:00:40.900
+Premier objectif : lire le programme, bloc par bloc. Chaque bloc est un épisode.
+
+5
+00:00:41.700 --> 00:00:48.200
+Deuxième objectif : l'exécuter, et retrouver les résultats de l'épisode 23.
+
+6
+00:00:49.000 --> 00:00:52.300
+Troisième objectif : le traduire en R.
+
+7
+00:00:54.100 --> 00:01:00.000
+Voici le plan. Sept blocs, dans l'ordre où l'ordinateur les exécute.
+
+8
+00:01:00.800 --> 00:01:03.800
+On lit les données.
+
+9
+00:01:04.600 --> 00:01:07.600
+On les centre et on les réduit.
+
+10
+00:01:08.400 --> 00:01:11.400
+On initialise les poids.
+
+11
+00:01:12.200 --> 00:01:15.833
+On écrit la propagation avant et la perte.
+
+12
+00:01:16.633 --> 00:01:20.967
+Puis la rétropropagation, qui donne les gradients.
+
+13
+00:01:21.767 --> 00:01:26.967
+La boucle d'entraînement répète avant, arrière, mise à jour.
+
+14
+00:01:27.767 --> 00:01:30.867
+Enfin, on évalue sur le jeu de test.
+
+15
+00:01:31.667 --> 00:01:38.767
+Les blocs 4 et 5 sont deux fonctions ; le bloc 6 les appelle des milliers de fois.
+
+16
+00:01:40.567 --> 00:01:45.470
+Bloc 1. On lit un fichier de six cents ménages fictifs :
+
+17
+00:01:45.470 --> 00:01:53.000
+revenu, taille, âge, consommation, et une colonne qui indique le jeu de chaque ménage.
+
+18
+00:01:53.800 --> 00:01:58.667
+Trois listes d'indices : entraînement, validation, test.
+
+19
+00:02:00.267 --> 00:02:08.052
+Bloc 2. Trois lignes. Moyennes et écarts-types, calculés sur le seul jeu d'entraînement ;
+
+20
+00:02:08.052 --> 00:02:12.600
+puis on centre et on réduit les entrées et la cible.
+
+21
+00:02:14.200 --> 00:02:20.918
+Bloc 3. L'architecture tient dans une liste : 3 entrées, 16, 16, et 1 sortie.
+
+22
+00:02:20.918 --> 00:02:31.300
+Pour chaque couche, une matrice de poids de p lignes et n colonnes, tirée selon la règle de Xavier ; et des biais nuls.
+
+23
+00:02:33.100 --> 00:02:40.710
+Bloc 4 : la propagation avant. La liste A garde les activations de toutes les couches :
+
+24
+00:02:40.710 --> 00:02:46.133
+c'est le cache de l'épisode 11. Elle commence par les entrées.
+
+25
+00:02:46.933 --> 00:02:57.762
+Puis, pour chaque couche : produit matriciel, biais, tangente hyperbolique. Sauf à la dernière, où la sortie reste linéaire.
+
+26
+00:02:57.762 --> 00:03:05.533
+Ici, chaque ligne de A est une observation : le produit s'écrit donc A fois W transposée.
+
+27
+00:03:06.333 --> 00:03:11.267
+La perte : la moitié de la moyenne des carrés des écarts.
+
+28
+00:03:12.867 --> 00:03:20.295
+Bloc 5 : la rétropropagation. Neuf lignes, pour ce qui nous a demandé trois épisodes.
+
+29
+00:03:20.295 --> 00:03:29.733
+D'abord le signal d'erreur de la sortie : la prévision moins la cible, divisée par le nombre d'observations.
+
+30
+00:03:30.533 --> 00:03:37.250
+Puis on remonte, de la dernière couche à la première. Le gradient des poids :
+
+31
+00:03:37.250 --> 00:03:48.067
+le signal d'erreur, fois les activations de la couche précédente, plus la pénalité L2. Celui des biais : la somme du signal.
+
+32
+00:03:48.867 --> 00:04:01.033
+Et le signal passe à la couche d'avant : on le multiplie par les poids, puis par la dérivée de la tangente hyperbolique, 1 moins A au carré.
+
+33
+00:04:02.833 --> 00:04:07.814
+Bloc 6 : la boucle d'entraînement. D'abord les réglages :
+
+34
+00:04:07.814 --> 00:04:17.600
+le taux d'apprentissage, la taille des lots, la pénalité, la patience. Et la mémoire d'Adam, initialisée à zéro.
+
+35
+00:04:18.400 --> 00:04:30.467
+À chaque époque : on mélange l'entraînement, puis on le parcourt par lots de 32. Pour chaque lot : avant, arrière. Deux appels de fonction.
+
+36
+00:04:31.267 --> 00:04:36.682
+Puis la mise à jour d'Adam, pour les poids et pour les biais :
+
+37
+00:04:36.682 --> 00:04:45.767
+la moyenne glissante des gradients, celle de leurs carrés, les deux corrections de démarrage, et le pas.
+
+38
+00:04:47.167 --> 00:04:55.993
+À la fin de chaque époque : la perte de validation. Si elle s'améliore, on garde une copie des poids.
+
+39
+00:04:55.993 --> 00:05:04.033
+Si rien ne s'améliore pendant quarante époques, on sort de la boucle. C'est l'arrêt précoce.
+
+40
+00:05:05.833 --> 00:05:14.267
+Ouvrons nos quatre espaces, et lançons le programme. Ce que vous allez voir est sa sortie réelle.
+
+41
+00:05:15.067 --> 00:05:22.167
+Tous les vingt pas, le programme affiche les deux pertes. Elles baissent ensemble.
+
+42
+00:05:22.967 --> 00:05:28.767
+Arrêt à l'époque 184 ; les poids retenus sont ceux de l'époque 144.
+
+43
+00:05:29.567 --> 00:05:40.933
+Et le verdict, sur le jeu de test : 5,47 pour la régression linéaire ; 4,17 pour le réseau. Exactement les nombres de l'épisode 23.
+
+44
+00:05:41.733 --> 00:05:50.736
+Ce n'est pas un hasard. Les mêmes données et les mêmes tirages aléatoires donnent les mêmes résultats :
+
+45
+00:05:50.736 --> 00:05:57.467
+le programme est reproductible. C'est une exigence scientifique, pas un luxe.
+
+46
+00:05:59.267 --> 00:06:10.033
+Et en R ? Le programme a la même structure, bloc pour bloc. Seule l'écriture change. Voici les correspondances essentielles.
+
+47
+00:06:10.833 --> 00:06:20.467
+Le produit matriciel s'écrit pourcent, étoile, pourcent ; et le biais s'ajoute colonne par colonne, avec sweep.
+
+48
+00:06:21.267 --> 00:06:24.233
+La transposée : la fonction t.
+
+49
+00:06:25.033 --> 00:06:28.000
+Le mélange : sample.
+
+50
+00:06:28.800 --> 00:06:39.733
+Attention à l'écart-type : la fonction sd de R divise par n moins 1, NumPy par n. Nous définissons donc notre propre fonction.
+
+51
+00:06:40.533 --> 00:06:45.633
+Et pour la régression linéaire, R a son outil naturel : lm.
+
+52
+00:06:46.433 --> 00:06:58.333
+Deux pièges classiques : en R, les indices commencent à 1 ; et il faut écrire drop égale FALSE pour qu'une seule ligne reste une matrice.
+
+53
+00:06:59.933 --> 00:07:03.833
+Exécutons-le, sur le même fichier de données.
+
+54
+00:07:04.633 --> 00:07:11.452
+La régression linéaire donne 5,47 : exactement comme en Python. C'est normal :
+
+55
+00:07:11.452 --> 00:07:17.133
+sur les mêmes données, les moindres carrés n'ont qu'une solution.
+
+56
+00:07:17.933 --> 00:07:26.831
+Le réseau, lui, donne 4,09 au lieu de 4,17, et s'arrête à une autre époque. Le programme est le même ;
+
+57
+00:07:26.831 --> 00:07:36.600
+mais le générateur aléatoire de R ne tire pas les mêmes poids initiaux ni les mêmes mélanges que celui de NumPy.
+
+58
+00:07:37.400 --> 00:07:46.267
+Vérification : avec les mêmes poids, les deux programmes donnent la même perte et les mêmes gradients.
+
+59
+00:07:48.067 --> 00:07:57.339
+Un programme que l'on comprend, on peut le modifier. Changeons une seule ligne à la fois, et relançons-le.
+
+60
+00:07:57.339 --> 00:08:02.500
+Tous les résultats qui suivent sont des exécutions réelles.
+
+61
+00:08:03.300 --> 00:08:06.267
+Le programme d'origine : 4,17.
+
+62
+00:08:07.067 --> 00:08:17.833
+Sans couche cachée, le réseau n'est plus qu'une régression linéaire : 5,46. Presque exactement les 5,47 des moindres carrés.
+
+63
+00:08:18.633 --> 00:08:27.833
+Une seule couche cachée de quatre neurones : 4,20. Vingt et un paramètres font presque aussi bien que 353.
+
+64
+00:08:28.633 --> 00:08:38.267
+Deux couches de 64 neurones : 4,15. Voir plus grand n'apporte presque rien : le bruit fixe le plancher, à 4,01.
+
+65
+00:08:39.067 --> 00:08:46.433
+Un taux d'apprentissage cent fois plus grand : 6,71. Pire que la régression linéaire.
+
+66
+00:08:47.233 --> 00:08:56.767
+Une pénalité L2 mille fois plus forte : 5,46. Les poids sont écrasés, et le réseau redevient presque linéaire.
+
+67
+00:08:58.567 --> 00:09:01.533
+Regardons le chemin parcouru.
+
+68
+00:09:02.333 --> 00:09:06.667
+Partie A : le neurone, et l'algèbre qui le décrit.
+
+69
+00:09:07.467 --> 00:09:12.133
+Partie B : la couche, l'architecture, les activations.
+
+70
+00:09:12.933 --> 00:09:16.233
+Partie C : le cœur de l'apprentissage.
+
+71
+00:09:17.033 --> 00:09:22.400
+Partie D : bien démarrer, bien entraîner, ne pas surapprendre.
+
+72
+00:09:23.200 --> 00:09:27.000
+Partie E : une application, et ce programme.
+
+73
+00:09:28.600 --> 00:09:35.632
+Les bibliothèques d'apprentissage profond font ces mêmes calculs à votre place :
+
+74
+00:09:35.632 --> 00:09:41.170
+elles dérivent automatiquement, et fournissent les optimiseurs.
+
+75
+00:09:41.170 --> 00:09:48.067
+Vous savez désormais ce qu'elles font. Vous pouvez les utiliser sans les subir.
+
+76
+00:09:48.867 --> 00:09:55.946
+Un dernier conseil : changez une ligne du programme, et regardez ce qui se passe.
+
+77
+00:09:55.946 --> 00:10:03.900
+Le nombre de neurones, le taux d'apprentissage, l'activation. C'est ainsi que l'on apprend.
+
+78
+00:10:05.500 --> 00:10:10.200
+Merci de nous avoir suivis jusqu'ici.
