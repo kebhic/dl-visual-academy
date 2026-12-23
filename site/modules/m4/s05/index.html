@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 4.5 — Les ruptures de niveau · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 4 · Dire l&#x27;incertitude</a> › Séance 4.5</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 4 · Séance 4.5 sur 6 · 10 min 42 s</p>
+<h1>Les ruptures de niveau</h1>
+<p class='avertissement' role='note'><strong>Données réelles (ONS, Banque d&#x27;Algérie), et deux simulations.</strong> Indice des prix à la consommation de la ville d&#x27;Alger, janvier 2002 à septembre 2026, d&#x27;après le classeur de la Banque d&#x27;Algérie. Le réglage de l&#x27;alarme et le seuil du test sont simulés, et signalés comme tels. Le réglage du niveau mobile (q = 0,01) a été retenu après avoir vu la suite : il montre ce que la prudence aurait apporté, il ne prouve pas qu&#x27;on l&#x27;aurait choisie. Les années 2021-2025 ont déjà servi au module 3. Les résultats n&#x27;engagent ni l&#x27;ONS ni la Banque d&#x27;Algérie.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m4-s05/affiche.jpg" data-hls="../../../media/m4-s05/index.m3u8" aria-label="Les ruptures de niveau">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m4-s05/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M4_S05_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M4_S05_cours.pdf · 283 Ko</span></li>
+<li><a href='docs/DLVA_M4_S05_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M4_S05_exercices.pdf · 221 Ko</span></li>
+<li><a href='docs/DLVA_M4_S05_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M4_S05_tp.pdf · 390 Ko</span></li>
+<li><a href='docs/DLVA_M4_S05_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M4_S05_synthese.pdf · 180 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2026.csv' download>Données</a> <span>ipc_alger_2002_2026.csv · 4 Ko</span></li>
+<li><a href='docs/tp_m4s05.R' download>Programme R</a> <span>tp_m4s05.R · 11 Ko</span></li>
+<li><a href='docs/tp_m4s05.py' download>Programme Python</a> <span>tp_m4s05.py · 11 Ko</span></li>
+<li><a href='docs/DLVA_M4_S05_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M4_S05_documents.zip · 1,1 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Depuis trois séances, nous butons
+sur le même obstacle.</li>
+<li><strong>00:12</strong> À douze mois, tous nos intervalles sont faux,
+parce que le niveau de l’inflation a changé.</li>
+<li><strong>00:21</strong> Trois idées pour y répondre. Surveiller : on
+compte les erreurs, mois après mois.</li>
+<li><strong>00:29</strong> Tester : y a-t-il eu une rupture, et à quelle
+date ?</li>
+<li><strong>00:34</strong> Suivre : on laisse le niveau bouger, avec le
+filtre de Kalman.</li>
+<li><strong>00:42</strong> À la fin, vous saurez : un, tenir un compteur
+et régler une alarme.</li>
+<li><strong>00:49</strong> Deux : tester une rupture avec le bon
+seuil.</li>
+<li><strong>00:53</strong> Trois : faire deux pas de Kalman à la
+main.</li>
+<li><strong>00:58</strong> Quatre : dire ce que coûte la prudence.</li>
+<li><strong>01:03</strong> Une erreur isolée ne prouve rien. Une suite
+de petites erreurs du même côté, si. C’est l’idée du compteur de Page,
+publié en 1954.</li>
+<li><strong>01:15</strong> Chaque mois, on ajoute l’erreur z, mesurée en
+écarts-types, moins une tolérance k.</li>
+<li><strong>01:22</strong> Le compteur ne descend jamais sous zéro. S’il
+dépasse h, l’alarme sonne.</li>
+<li><strong>01:30</strong> Premier mois : 0,8 moins 0,5, soit 0,3.</li>
+<li><strong>01:34</strong> Deuxième mois : 1,3.</li>
+<li><strong>01:38</strong> Une erreur négative : le compteur redescend à
+0,6.</li>
+<li><strong>01:43</strong> Puis 2.</li>
+<li><strong>01:47</strong> 2,7.</li>
+<li><strong>01:51</strong> Et 3,3. Avec un seuil de 3, l’alarme
+sonne.</li>
+<li><strong>01:55</strong> Aucune de ces erreurs n’est anormale à elle
+seule. C’est leur accumulation qui parle.</li>
+<li><strong>02:04</strong> Voyons-le travailler. Voici soixante mois
+d’erreurs simulées. À partir du vingt-cinquième, on ajoute un
+écart-type.</li>
+<li><strong>02:15</strong> À l’œil, la hausse est difficile à dater. Le
+compteur, lui, reste bas, puis se met à grimper.</li>
+<li><strong>02:24</strong> L’alarme sonne au mois 34, dix mois après le
+début de la hausse. C’est normal : il faut du temps pour accumuler des
+preuves.</li>
+<li><strong>02:37</strong> Comment choisir le seuil ? Simulons 2 000
+histoires de dix ans. Trop bas, l’alarme sonne pour rien. Trop haut,
+elle sonne trop tard.</li>
+<li><strong>02:49</strong> Avec un seuil de 4, une décennie calme sur
+deux connaît une fausse alarme.</li>
+<li><strong>02:56</strong> Avec un seuil de 5, une sur cinq. Regardez
+les délais.</li>
+<li><strong>03:01</strong> Une grande hausse, de 2 écarts-types, se voit
+en quatre mois. Une petite, d’un demi-écart-type, en 29 mois.</li>
+<li><strong>03:11</strong> Le calcul est simple. Après une hausse delta,
+le compteur gagne delta moins k chaque mois.</li>
+<li><strong>03:19</strong> Il lui faut donc h, divisé par delta moins k.
+Pour un écart-type : dix mois. La simulation dit neuf.</li>
+<li><strong>03:29</strong> Appliquons ce compteur aux erreurs de notre
+référence, à Alger, mois après mois, depuis 2008.</li>
+<li><strong>03:38</strong> Une première alarme en mars 2012 :
+l’inflation avait bondi cette année-là.</li>
+<li><strong>03:45</strong> Puis aucune alarme pendant onze ans : le
+compteur remue, sans atteindre le seuil.</li>
+<li><strong>03:52</strong> À partir de 2021, il grimpe. Et l’alarme
+sonne en avril 2023.</li>
+<li><strong>03:59</strong> Or la hausse a commencé fin 2020. L’alarme
+arrive plus de deux ans après.</li>
+<li><strong>04:07</strong> Pourquoi si tard ? Comparons la hausse et le
+bruit.</li>
+<li><strong>04:12</strong> Le bruit ordinaire d’un mois : 0,73
+point.</li>
+<li><strong>04:16</strong> La hausse de 2021 à 2023 : environ 0,37 point
+par mois. La moitié du bruit. On ne la voit pas.</li>
+<li><strong>04:25</strong> Mais répétée douze fois, elle fait environ
+4,5 points sur un an.</li>
+<li><strong>04:32</strong> Ce qui est énorme sur un an est presque
+invisible sur un mois. Voilà pourquoi le compteur sonne si tard.</li>
+<li><strong>04:43</strong> Deuxième idée : tester. À chaque date
+possible, on compare la régression avec et sans une marche.</li>
+<li><strong>04:51</strong> C’est le test de Chow. Et l’on garde la plus
+grande statistique : le sup-F.</li>
+<li><strong>04:58</strong> Le seuil habituel, à 5 %, vaut 3,87. En
+septembre 2020, la courbe monte à 4,34. Une rupture significative ?</li>
+<li><strong>05:08</strong> Non. Car nous avons essayé 206 dates. Même
+sans aucune rupture, on dépasse 3,87 dans 37 % des cas.</li>
+<li><strong>05:17</strong> Le bon seuil, calculé par simulation, est
+8,42.</li>
+<li><strong>05:22</strong> Le test ne conclut pas. Mais il est faible
+ici :</li>
+<li><strong>05:26</strong> une hausse de trois ans suivie d’un retour,
+il ne la voit que 29 fois sur 100. Ne pas rejeter n’est pas
+prouver.</li>
+<li><strong>05:38</strong> Troisième idée. Au lieu de chercher une date,
+laissons le niveau bouger un peu chaque mois.</li>
+<li><strong>05:46</strong> Et corrigeons-le à chaque observation. C’est
+le filtre de Kalman, publié en 1960.</li>
+<li><strong>05:54</strong> P mesure notre doute sur le niveau. R, le
+bruit de l’observation. Le gain K dit à qui faire confiance.</li>
+<li><strong>06:03</strong> On corrige le niveau d’une part K de la
+surprise. Puis on met à jour le doute, en ajoutant Q, car le niveau peut
+bouger.</li>
+<li><strong>06:15</strong> On observe 6. Le gain vaut un quart. La
+surprise est de 2 : le niveau monte de 0,5.</li>
+<li><strong>06:23</strong> On observe 5,5. La surprise est de 1 :
+4,75.</li>
+<li><strong>06:28</strong> On observe 3,75 : le niveau redescend à 4,5.
+Chaque fois, on corrige d’un quart.</li>
+<li><strong>06:37</strong> Tout dépend d’un seul bouton : q, le
+mouvement du niveau, rapporté au bruit.</li>
+<li><strong>06:43</strong> Voici le niveau estimé à Alger, en pour cent
+par an, avec le seul passé.</li>
+<li><strong>06:51</strong> Avec q égale 0, le niveau est fixe : la
+moyenne de tout le passé. Il ne bouge presque pas.</li>
+<li><strong>06:59</strong> Avec un millième, il bouge lentement : un
+mois perd la moitié de son poids en 22 mois.</li>
+<li><strong>07:07</strong> Avec un centième, en 7 mois. Le niveau monte
+à 7,7 % fin 2022, puis redescend à 3 % fin 2025.</li>
+<li><strong>07:17</strong> Prévoyons à douze mois. En bleu, l’intervalle
+de la référence, de 2021 à 2025.</li>
+<li><strong>07:25</strong> En vert, le niveau mobile. Il est plus large,
+et il suit la hausse. Pourquoi plus large ?</li>
+<li><strong>07:33</strong> Parce qu’un mouvement du niveau, ce mois-ci,
+touche les douze mois qui suivent.</li>
+<li><strong>07:40</strong> On passe de 65 à 27 % dehors. Le score, de
+19,75 à 14,08. Enfin un progrès !</li>
+<li><strong>07:49</strong> Mais regardons aussi la période calme, de
+2018 à 2020. Score à douze mois : le plus petit gagne.</li>
+<li><strong>07:58</strong> La référence : 6,36 dans le calme, 19,75 dans
+la rupture.</li>
+<li><strong>08:04</strong> Le niveau mobile : 11,18 dans le calme.
+Presque le double ! Et 14,08 dans la rupture. C’est une assurance : on
+la paie chaque année.</li>
+<li><strong>08:16</strong> Et si l’on demande aux données de choisir q ?
+Avant 2021, elles choisissent zéro, ou presque. Le résultat : 19,04.
+Aucune protection.</li>
+<li><strong>08:28</strong> Soyons honnêtes. Notre réglage, un centième,
+a été retenu après avoir vu la suite.</li>
+<li><strong>08:35</strong> Il montre ce que la prudence aurait apporté.
+Il ne prouve pas que nous aurions su être prudents.</li>
+<li><strong>08:45</strong> La prudence n’est pas un résultat. C’est un
+choix, qu’il faut annoncer, avec son coût.</li>
+<li><strong>08:54</strong> Que retenir ?</li>
+<li><strong>08:58</strong> Un : on surveille les erreurs. C’est leur
+accumulation qui parle.</li>
+<li><strong>09:04</strong> Deux : un petit changement par mois se voit
+tard.</li>
+<li><strong>09:09</strong> Trois : si l’on essaie beaucoup de dates, il
+faut un seuil plus haut.</li>
+<li><strong>09:16</strong> Quatre : laisser bouger le niveau protège, et
+se paie.</li>
+<li><strong>09:23</strong> Nous avons maintenant tous les outils pour
+dire l’incertitude.</li>
+<li><strong>09:29</strong> Aucun ne nous dispense de choisir.</li>
+<li><strong>09:33</strong> À la séance 4.6, la dernière du module, nous
+choisirons.</li>
+<li><strong>09:38</strong> Nous écrirons une prévision pour toute
+l’année 2027, et nous la figerons avant de connaître la réponse.</li>
+<li><strong>09:49</strong> À vous. a : le compteur vaut 1,5, l’erreur
+1,2, la tolérance 0,5.</li>
+<li><strong>09:55</strong> Que devient le compteur ? b : le niveau vaut
+3, le doute 2, le bruit 2, et l’on observe 5.</li>
+<li><strong>10:03</strong> Quel est le gain, et le nouveau niveau ? c :
+on essaie dix dates, à 5 % chacune. Quel est le danger ?</li>
+<li><strong>10:12</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>10:17</strong> a : 1,5 plus 1,2 moins 0,5, soit 2,2. b : le
+gain vaut un demi, et le niveau monte à 4. c :</li>
+<li><strong>10:25</strong> si les dix tests étaient indépendants, on
+trouverait une fausse rupture 40 fois sur 100.</li>
+<li><strong>10:34</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

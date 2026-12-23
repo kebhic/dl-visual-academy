@@ -242,6 +242,10 @@
   "m4-s04": {
    "titre": "Données réelles (ONS, Banque d'Algérie), et un laboratoire simulé.",
    "texte": "Indice des prix à la consommation de la ville d'Alger, janvier 2002 à septembre 2026, d'après le classeur de la Banque d'Algérie. Le trou dans les données est simulé, et signalé comme tel. Les réglages des réseaux d'Alger ont été choisis parmi cinq essais sur 2018-2020. Les années 2021-2025 ont déjà servi au module 3 : elles illustrent, elles ne départagent pas. Les résultats n'engagent ni l'ONS ni la Banque d'Algérie."
+  },
+  "m4-s05": {
+   "titre": "Données réelles (ONS, Banque d'Algérie), et deux simulations.",
+   "texte": "Indice des prix à la consommation de la ville d'Alger, janvier 2002 à septembre 2026, d'après le classeur de la Banque d'Algérie. Le réglage de l'alarme et le seuil du test sont simulés, et signalés comme tels. Le réglage du niveau mobile (q = 0,01) a été retenu après avoir vu la suite : il montre ce que la prudence aurait apporté, il ne prouve pas qu'on l'aurait choisie. Les années 2021-2025 ont déjà servi au module 3. Les résultats n'engagent ni l'ONS ni la Banque d'Algérie."
   }
  },
  "parties": [
