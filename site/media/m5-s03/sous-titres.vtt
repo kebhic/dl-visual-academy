@@ -1,0 +1,381 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:17.000
+Bienvenue. Une machine peut-elle savoir ce qu'est le dinar, sans dictionnaire, en lisant seulement des rapports ?
+
+2
+00:00:17.800 --> 00:00:26.728
+Dans notre tableau de la séance 5.1, « prix » et « inflation » sont deux colonnes, sans aucun rapport.
+
+3
+00:00:26.728 --> 00:00:30.667
+Un économiste sait bien qu'ils vont ensemble.
+
+4
+00:00:31.467 --> 00:00:38.333
+L'idée de cette séance tient en une phrase : un mot se reconnaît à ses voisins.
+
+5
+00:00:40.833 --> 00:00:45.767
+À la fin, vous saurez : un, compter les voisins d'un mot.
+
+6
+00:00:46.567 --> 00:00:51.667
+Deux : corriger par le hasard, avec l'information mutuelle.
+
+7
+00:00:52.467 --> 00:00:57.067
+Trois : apprendre des vecteurs courts, avec word2vec.
+
+8
+00:00:57.867 --> 00:01:02.367
+Quatre : tester ces vecteurs, et dire leurs limites.
+
+9
+00:01:04.167 --> 00:01:14.933
+Prenons une phrase inventée. On garde les mots de contenu ; les petits mots restent à leur place, mais on ne les compte pas.
+
+10
+00:01:15.733 --> 00:01:27.800
+Deux mots sont voisins s'ils sont proches. Ici, à deux positions ou moins. Autour de « hausse », la fenêtre contient « forte » et « prix ».
+
+11
+00:01:28.600 --> 00:01:38.500
+On déplace la fenêtre, et l'on continue : prix et freine, freine et demande. « Forte » et « prix » sont trop loin.
+
+12
+00:01:39.300 --> 00:01:50.600
+Sur les vrais rapports, la fenêtre est de cinq positions. Pour les 706 mots les plus utiles, on compte plus de 934 000 voisinages.
+
+13
+00:01:52.400 --> 00:01:57.933
+Quels sont les voisins les plus fréquents du mot « inflation » ?
+
+14
+00:01:58.733 --> 00:02:06.467
+Moyenne, prix, annuelle : c'est raisonnable. Mais « taux » et « produits » sont là aussi.
+
+15
+00:02:07.267 --> 00:02:18.133
+Pourquoi ? Parce que ces mots sont partout. Ils sont voisins de tout le monde. Il faut comparer à ce que donnerait le hasard.
+
+16
+00:02:19.933 --> 00:02:24.391
+Faisons-le à la main, sur un petit tableau inventé.
+
+17
+00:02:24.391 --> 00:02:32.433
+Combien de fois « hausse », « baisse » et « crédit » sont-ils proches de trois autres mots ?
+
+18
+00:02:33.233 --> 00:02:40.267
+« Hausse » : 4 fois avec « prix », 2 fois avec « forte », jamais avec « banque ».
+
+19
+00:02:41.067 --> 00:02:44.033
+« Baisse » : 3, 3 et 0.
+
+20
+00:02:44.833 --> 00:02:48.733
+« Crédit » : 1, 1, et 6 fois avec « banque ».
+
+21
+00:02:49.533 --> 00:02:52.500
+En tout, 20 voisinages.
+
+22
+00:02:53.300 --> 00:03:00.767
+Au hasard, « hausse » et « prix » seraient voisins 6 fois 8, divisé par 20 : 2,4 fois.
+
+23
+00:03:01.567 --> 00:03:04.567
+On en observe 4.
+
+24
+00:03:05.367 --> 00:03:13.267
+L'information mutuelle est le logarithme du rapport : 0,511. Positif : ces mots s'attirent.
+
+25
+00:03:14.067 --> 00:03:19.402
+Pour « crédit » et « prix » : on attendait 3,2, on observe 1.
+
+26
+00:03:19.402 --> 00:03:26.400
+Le résultat est négatif : ils s'évitent. En général, on remplace alors par zéro.
+
+27
+00:03:27.200 --> 00:03:34.885
+Comparons enfin les lignes, avec le cosinus de la séance 5.1. « Hausse » et « crédit » :
+
+28
+00:03:34.885 --> 00:03:40.300
+zéro. « Hausse » et « baisse » : 0,577. Tiens ! Retenons cela.
+
+29
+00:03:42.100 --> 00:03:53.133
+Passons aux 23 rapports. Chaque mot a maintenant une ligne de 706 nombres. Cherchons, pour chacun, les lignes les plus proches.
+
+30
+00:03:53.933 --> 00:04:02.967
+Le dinar : change, américain, dollar, appréciation. Personne n'a dit à la machine ce qu'est une monnaie.
+
+31
+00:04:03.767 --> 00:04:08.267
+Le pétrole : baril, prix, chute, matières premières.
+
+32
+00:04:09.067 --> 00:04:12.433
+Le chômage : population active, emploi.
+
+33
+00:04:13.233 --> 00:04:16.533
+L'inflation : moyenne, annuelle, prix.
+
+34
+00:04:17.333 --> 00:04:23.540
+Et regardez « etat », sans accent. Son plus proche voisin est « état ».
+
+35
+00:04:23.540 --> 00:04:29.833
+Le piège des capitales, vu à la séance 5.1, se répare presque tout seul.
+
+36
+00:04:31.633 --> 00:04:38.400
+706 nombres par mot, dont beaucoup de zéros : c'est long. Peut-on raccourcir ?
+
+37
+00:04:39.200 --> 00:04:44.887
+On écrit la grande matrice comme un produit de matrices étroites.
+
+38
+00:04:44.887 --> 00:04:53.200
+C'est la décomposition en valeurs singulières. On garde les 50 directions les plus importantes.
+
+39
+00:04:54.000 --> 00:05:00.600
+Chaque mot n'a plus que 50 nombres. On conserve 48 % de la somme des carrés.
+
+40
+00:05:01.400 --> 00:05:07.833
+Et le dinar garde les mêmes voisins : change, américain, effectif, dollar.
+
+41
+00:05:09.633 --> 00:05:17.845
+Une autre voie : apprendre ces vecteurs, avec un petit réseau. C'est word2vec, publié en 2013.
+
+42
+00:05:17.845 --> 00:05:25.533
+On lui montre un vrai voisin, et quelques faux, tirés au hasard. Il doit les distinguer.
+
+43
+00:05:26.333 --> 00:05:30.567
+Le mot a un vecteur u. Son voisin a un vecteur c.
+
+44
+00:05:31.367 --> 00:05:34.333
+Leur produit vaut 0,5.
+
+45
+00:05:35.133 --> 00:05:39.900
+La fonction sigma le transforme en probabilité : 0,622.
+
+46
+00:05:40.700 --> 00:05:45.800
+C'est un vrai voisin : on voulait 1. L'erreur est de 0,378.
+
+47
+00:05:46.600 --> 00:05:51.700
+On pousse donc u vers c, d'un pas proportionnel à l'erreur.
+
+48
+00:05:52.500 --> 00:06:04.400
+La probabilité monte à 0,726. Le mot s'est rapproché de son voisin. Pour un faux voisin, on pousse dans l'autre sens. Et l'on recommence.
+
+49
+00:06:06.200 --> 00:06:11.133
+Vers quoi ce réseau converge-t-il ? On peut le démontrer.
+
+50
+00:06:11.933 --> 00:06:16.800
+À l'optimum, sigma est égal à la part des vrais voisins.
+
+51
+00:06:17.600 --> 00:06:22.700
+a, c'est le nombre de vrais voisins ; b, le nombre de faux.
+
+52
+00:06:23.500 --> 00:06:26.867
+Donc l'exponentielle de x vaut a sur b.
+
+53
+00:06:27.667 --> 00:06:36.773
+Et a sur b, c'est justement l'information mutuelle, moins le logarithme de k, le nombre de faux voisins.
+
+54
+00:06:36.773 --> 00:06:40.100
+Levy et Goldberg l'ont montré en 2014.
+
+55
+00:06:40.900 --> 00:06:46.412
+Vérifions sur nos rapports. Chaque point est une paire de mots.
+
+56
+00:06:46.412 --> 00:06:54.900
+En abscisse, l'information mutuelle ; en ordonnée, ce que le réseau a appris, avec 50 dimensions.
+
+57
+00:06:55.700 --> 00:07:04.133
+La corrélation est de 0,974. Sans qu'on le lui dise, le réseau a retrouvé l'information mutuelle.
+
+58
+00:07:05.933 --> 00:07:12.867
+Dessinons quelques mots choisis sur un plan. Chacun est placé selon son vecteur.
+
+59
+00:07:13.667 --> 00:07:17.300
+Le change : dinar, dollar, euro, monnaies.
+
+60
+00:07:18.100 --> 00:07:21.833
+Les prix : inflation, indice, alimentaires.
+
+61
+00:07:22.633 --> 00:07:26.600
+Le pétrole, tout près des prix. C'est logique.
+
+62
+00:07:27.400 --> 00:07:30.767
+Les banques : crédits, dépôts, encours.
+
+63
+00:07:31.567 --> 00:07:36.500
+Et un groupe à part : hausse, baisse, progression, recul.
+
+64
+00:07:37.300 --> 00:07:47.200
+Les familles se séparent seules. Prudence, tout de même : deux dimensions ne montrent ici que 36 % de la variance.
+
+65
+00:07:49.000 --> 00:07:56.341
+De beaux exemples ne prouvent rien. Il faut un test, fixé d'avance. Voici le nôtre :
+
+66
+00:07:56.341 --> 00:08:03.333
+le pluriel d'un mot est-il parmi ses dix plus proches voisins ? Et inversement ?
+
+67
+00:08:04.133 --> 00:08:09.233
+Il y a 96 couples. Au hasard, on réussirait 1,4 % du temps.
+
+68
+00:08:10.033 --> 00:08:13.000
+Avec les comptages bruts : 31 %.
+
+69
+00:08:13.800 --> 00:08:18.467
+Avec l'information mutuelle : 49,5 %. Nettement mieux.
+
+70
+00:08:19.267 --> 00:08:22.567
+Avec 50 dimensions de la SVD : 36,5 %.
+
+71
+00:08:23.367 --> 00:08:26.367
+Avec word2vec : 38 %.
+
+72
+00:08:27.167 --> 00:08:32.495
+La méthode la plus simple gagne. Notre corpus est minuscule :
+
+73
+00:08:32.495 --> 00:08:40.967
+word2vec est fait pour des milliards de mots. On ne choisit pas un réseau par principe. On teste.
+
+74
+00:08:42.767 --> 00:08:48.733
+Une dernière question. Quel est le mot le plus proche de « hausse » ?
+
+75
+00:08:49.533 --> 00:08:53.167
+C'est « baisse ». Dans les trois méthodes.
+
+76
+00:08:53.967 --> 00:09:00.467
+C'est normal. Ces deux phrases ont les mêmes voisins, et le sens contraire.
+
+77
+00:09:01.267 --> 00:09:10.864
+Vérifions sur dix couples de contraires : importations et exportations, déficit et excédent, offre et demande.
+
+78
+00:09:10.864 --> 00:09:21.333
+Le contraire est parmi les dix plus proches 16 fois sur 20 avec l'information mutuelle, et 18 fois sur 20 avec word2vec.
+
+79
+00:09:22.133 --> 00:09:31.000
+Les voisins donnent le sujet. Pas le sens de variation. Pour un économiste, c'est toute la différence.
+
+80
+00:09:32.800 --> 00:09:35.800
+Que retenir ?
+
+81
+00:09:36.600 --> 00:09:39.967
+Un : un mot se reconnaît à ses voisins.
+
+82
+00:09:40.767 --> 00:09:45.800
+Deux : on compare au hasard. C'est l'information mutuelle.
+
+83
+00:09:46.600 --> 00:09:50.933
+Trois : word2vec apprend à peu près la même chose.
+
+84
+00:09:51.733 --> 00:09:55.700
+Quatre : proche ne veut pas dire de même sens.
+
+85
+00:09:57.900 --> 00:10:02.400
+La machine sait maintenant de quoi parle une phrase.
+
+86
+00:10:03.200 --> 00:10:07.967
+Elle ne sait pas encore si l'inflation monte ou baisse.
+
+87
+00:10:08.767 --> 00:10:16.300
+Pour cela, il lui faudra des exemples étiquetés par des humains. Ce sera la séance 5.4.
+
+88
+00:10:18.900 --> 00:10:28.204
+À vous. a : on observe 30 voisinages entre deux mots, dont les totaux sont 200 et 300, sur 10 000 en tout.
+
+89
+00:10:28.204 --> 00:10:31.540
+Quelle est leur information mutuelle ?
+
+90
+00:10:31.540 --> 00:10:38.123
+b : deux mots n'apparaissent qu'une fois, côte à côte. Pourquoi se méfier ?
+
+91
+00:10:38.123 --> 00:10:44.267
+c : « offre » et « demande » sont très proches. Ont-ils le même sens ?
+
+92
+00:10:45.067 --> 00:10:48.967
+Mettez la vidéo en pause. Voici les réponses.
+
+93
+00:10:49.767 --> 00:11:00.426
+a : au hasard, on attendait 6 ; le logarithme de 30 sur 6 vaut 1,609. b : elle est énorme, à cause d'une seule rencontre ;
+
+94
+00:11:00.426 --> 00:11:07.067
+on fixe donc un seuil. c : non. Ils ont les mêmes voisins, pas le même sens.
+
+95
+00:11:07.867 --> 00:11:12.800
+Les références sont dans le chapitre de cours. À bientôt.

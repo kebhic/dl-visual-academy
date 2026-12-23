@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 5.3 — Les mots et leurs voisins · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 5 · Le texte comme donnée économique</a> › Séance 5.3</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 5 · Séance 5.3 sur 6 · 11 min 16 s</p>
+<h1>Les mots et leurs voisins</h1>
+<p class='avertissement' role='note'><strong>Données réelles (Banque d&#x27;Algérie), et un petit tableau inventé.</strong> Voisinages de 706 mots dans les 23 rapports annuels de la Banque d&#x27;Algérie, 2002 à 2024. Seuls les comptages sont publiés ici, pas les textes. Le tableau des calculs à la main est inventé. Le corpus est petit : le classement des méthodes vaut pour lui, et pour le test des pluriels. Trois des dix couples de contraires avaient été remarqués en explorant les données.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m5-s03/affiche.jpg" data-hls="../../../media/m5-s03/index.m3u8" aria-label="Les mots et leurs voisins">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m5-s03/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M5_S03_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M5_S03_cours.pdf · 273 Ko</span></li>
+<li><a href='docs/DLVA_M5_S03_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M5_S03_exercices.pdf · 229 Ko</span></li>
+<li><a href='docs/DLVA_M5_S03_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M5_S03_tp.pdf · 374 Ko</span></li>
+<li><a href='docs/DLVA_M5_S03_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M5_S03_synthese.pdf · 177 Ko</span></li>
+<li><a href='docs/cooccurrences.csv' download>Données</a> <span>cooccurrences.csv · 1,4 Mo</span></li>
+<li><a href='docs/preparer_cooccurrences.py' download>Programme Python</a> <span>preparer_cooccurrences.py · 2 Ko</span></li>
+<li><a href='docs/tp_m5s03.R' download>Programme R</a> <span>tp_m5s03.R · 8 Ko</span></li>
+<li><a href='docs/tp_m5s03.py' download>Programme Python</a> <span>tp_m5s03.py · 7 Ko</span></li>
+<li><a href='docs/vocabulaire.csv' download>Données</a> <span>vocabulaire.csv · 9 Ko</span></li>
+<li><a href='docs/DLVA_M5_S03_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M5_S03_documents.zip · 1,3 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Une machine peut-elle savoir ce
+qu’est le dinar, sans dictionnaire, en lisant seulement des rapports
+?</li>
+<li><strong>00:17</strong> Dans notre tableau de la séance 5.1, « prix »
+et « inflation » sont deux colonnes, sans aucun rapport.</li>
+<li><strong>00:26</strong> Un économiste sait bien qu’ils vont
+ensemble.</li>
+<li><strong>00:31</strong> L’idée de cette séance tient en une phrase :
+un mot se reconnaît à ses voisins.</li>
+<li><strong>00:40</strong> À la fin, vous saurez : un, compter les
+voisins d’un mot.</li>
+<li><strong>00:46</strong> Deux : corriger par le hasard, avec
+l’information mutuelle.</li>
+<li><strong>00:52</strong> Trois : apprendre des vecteurs courts, avec
+word2vec.</li>
+<li><strong>00:57</strong> Quatre : tester ces vecteurs, et dire leurs
+limites.</li>
+<li><strong>01:04</strong> Prenons une phrase inventée. On garde les
+mots de contenu ; les petits mots restent à leur place, mais on ne les
+compte pas.</li>
+<li><strong>01:15</strong> Deux mots sont voisins s’ils sont proches.
+Ici, à deux positions ou moins. Autour de « hausse », la fenêtre
+contient « forte » et « prix ».</li>
+<li><strong>01:28</strong> On déplace la fenêtre, et l’on continue :
+prix et freine, freine et demande. « Forte » et « prix » sont trop
+loin.</li>
+<li><strong>01:39</strong> Sur les vrais rapports, la fenêtre est de
+cinq positions. Pour les 706 mots les plus utiles, on compte plus de 934
+000 voisinages.</li>
+<li><strong>01:52</strong> Quels sont les voisins les plus fréquents du
+mot « inflation » ?</li>
+<li><strong>01:58</strong> Moyenne, prix, annuelle : c’est raisonnable.
+Mais « taux » et « produits » sont là aussi.</li>
+<li><strong>02:07</strong> Pourquoi ? Parce que ces mots sont partout.
+Ils sont voisins de tout le monde. Il faut comparer à ce que donnerait
+le hasard.</li>
+<li><strong>02:19</strong> Faisons-le à la main, sur un petit tableau
+inventé.</li>
+<li><strong>02:24</strong> Combien de fois « hausse », « baisse » et «
+crédit » sont-ils proches de trois autres mots ?</li>
+<li><strong>02:33</strong> « Hausse » : 4 fois avec « prix », 2 fois
+avec « forte », jamais avec « banque ».</li>
+<li><strong>02:41</strong> « Baisse » : 3, 3 et 0.</li>
+<li><strong>02:44</strong> « Crédit » : 1, 1, et 6 fois avec « banque
+».</li>
+<li><strong>02:49</strong> En tout, 20 voisinages.</li>
+<li><strong>02:53</strong> Au hasard, « hausse » et « prix » seraient
+voisins 6 fois 8, divisé par 20 : 2,4 fois.</li>
+<li><strong>03:01</strong> On en observe 4.</li>
+<li><strong>03:05</strong> L’information mutuelle est le logarithme du
+rapport : 0,511. Positif : ces mots s’attirent.</li>
+<li><strong>03:14</strong> Pour « crédit » et « prix » : on attendait
+3,2, on observe 1.</li>
+<li><strong>03:19</strong> Le résultat est négatif : ils s’évitent. En
+général, on remplace alors par zéro.</li>
+<li><strong>03:27</strong> Comparons enfin les lignes, avec le cosinus
+de la séance 5.1. « Hausse » et « crédit » :</li>
+<li><strong>03:34</strong> zéro. « Hausse » et « baisse » : 0,577. Tiens
+! Retenons cela.</li>
+<li><strong>03:42</strong> Passons aux 23 rapports. Chaque mot a
+maintenant une ligne de 706 nombres. Cherchons, pour chacun, les lignes
+les plus proches.</li>
+<li><strong>03:53</strong> Le dinar : change, américain, dollar,
+appréciation. Personne n’a dit à la machine ce qu’est une monnaie.</li>
+<li><strong>04:03</strong> Le pétrole : baril, prix, chute, matières
+premières.</li>
+<li><strong>04:09</strong> Le chômage : population active, emploi.</li>
+<li><strong>04:13</strong> L’inflation : moyenne, annuelle, prix.</li>
+<li><strong>04:17</strong> Et regardez « etat », sans accent. Son plus
+proche voisin est « état ».</li>
+<li><strong>04:23</strong> Le piège des capitales, vu à la séance 5.1,
+se répare presque tout seul.</li>
+<li><strong>04:31</strong> 706 nombres par mot, dont beaucoup de zéros :
+c’est long. Peut-on raccourcir ?</li>
+<li><strong>04:39</strong> On écrit la grande matrice comme un produit
+de matrices étroites.</li>
+<li><strong>04:44</strong> C’est la décomposition en valeurs
+singulières. On garde les 50 directions les plus importantes.</li>
+<li><strong>04:54</strong> Chaque mot n’a plus que 50 nombres. On
+conserve 48 % de la somme des carrés.</li>
+<li><strong>05:01</strong> Et le dinar garde les mêmes voisins : change,
+américain, effectif, dollar.</li>
+<li><strong>05:09</strong> Une autre voie : apprendre ces vecteurs, avec
+un petit réseau. C’est word2vec, publié en 2013.</li>
+<li><strong>05:17</strong> On lui montre un vrai voisin, et quelques
+faux, tirés au hasard. Il doit les distinguer.</li>
+<li><strong>05:26</strong> Le mot a un vecteur u. Son voisin a un
+vecteur c.</li>
+<li><strong>05:31</strong> Leur produit vaut 0,5.</li>
+<li><strong>05:35</strong> La fonction sigma le transforme en
+probabilité : 0,622.</li>
+<li><strong>05:40</strong> C’est un vrai voisin : on voulait 1. L’erreur
+est de 0,378.</li>
+<li><strong>05:46</strong> On pousse donc u vers c, d’un pas
+proportionnel à l’erreur.</li>
+<li><strong>05:52</strong> La probabilité monte à 0,726. Le mot s’est
+rapproché de son voisin. Pour un faux voisin, on pousse dans l’autre
+sens. Et l’on recommence.</li>
+<li><strong>06:06</strong> Vers quoi ce réseau converge-t-il ? On peut
+le démontrer.</li>
+<li><strong>06:11</strong> À l’optimum, sigma est égal à la part des
+vrais voisins.</li>
+<li><strong>06:17</strong> a, c’est le nombre de vrais voisins ; b, le
+nombre de faux.</li>
+<li><strong>06:23</strong> Donc l’exponentielle de x vaut a sur b.</li>
+<li><strong>06:27</strong> Et a sur b, c’est justement l’information
+mutuelle, moins le logarithme de k, le nombre de faux voisins.</li>
+<li><strong>06:36</strong> Levy et Goldberg l’ont montré en 2014.</li>
+<li><strong>06:40</strong> Vérifions sur nos rapports. Chaque point est
+une paire de mots.</li>
+<li><strong>06:46</strong> En abscisse, l’information mutuelle ; en
+ordonnée, ce que le réseau a appris, avec 50 dimensions.</li>
+<li><strong>06:55</strong> La corrélation est de 0,974. Sans qu’on le
+lui dise, le réseau a retrouvé l’information mutuelle.</li>
+<li><strong>07:05</strong> Dessinons quelques mots choisis sur un plan.
+Chacun est placé selon son vecteur.</li>
+<li><strong>07:13</strong> Le change : dinar, dollar, euro,
+monnaies.</li>
+<li><strong>07:18</strong> Les prix : inflation, indice,
+alimentaires.</li>
+<li><strong>07:22</strong> Le pétrole, tout près des prix. C’est
+logique.</li>
+<li><strong>07:27</strong> Les banques : crédits, dépôts, encours.</li>
+<li><strong>07:31</strong> Et un groupe à part : hausse, baisse,
+progression, recul.</li>
+<li><strong>07:37</strong> Les familles se séparent seules. Prudence,
+tout de même : deux dimensions ne montrent ici que 36 % de la
+variance.</li>
+<li><strong>07:49</strong> De beaux exemples ne prouvent rien. Il faut
+un test, fixé d’avance. Voici le nôtre :</li>
+<li><strong>07:56</strong> le pluriel d’un mot est-il parmi ses dix plus
+proches voisins ? Et inversement ?</li>
+<li><strong>08:04</strong> Il y a 96 couples. Au hasard, on réussirait
+1,4 % du temps.</li>
+<li><strong>08:10</strong> Avec les comptages bruts : 31 %.</li>
+<li><strong>08:13</strong> Avec l’information mutuelle : 49,5 %.
+Nettement mieux.</li>
+<li><strong>08:19</strong> Avec 50 dimensions de la SVD : 36,5 %.</li>
+<li><strong>08:23</strong> Avec word2vec : 38 %.</li>
+<li><strong>08:27</strong> La méthode la plus simple gagne. Notre corpus
+est minuscule :</li>
+<li><strong>08:32</strong> word2vec est fait pour des milliards de mots.
+On ne choisit pas un réseau par principe. On teste.</li>
+<li><strong>08:42</strong> Une dernière question. Quel est le mot le
+plus proche de « hausse » ?</li>
+<li><strong>08:49</strong> C’est « baisse ». Dans les trois
+méthodes.</li>
+<li><strong>08:53</strong> C’est normal. Ces deux phrases ont les mêmes
+voisins, et le sens contraire.</li>
+<li><strong>09:01</strong> Vérifions sur dix couples de contraires :
+importations et exportations, déficit et excédent, offre et
+demande.</li>
+<li><strong>09:10</strong> Le contraire est parmi les dix plus proches
+16 fois sur 20 avec l’information mutuelle, et 18 fois sur 20 avec
+word2vec.</li>
+<li><strong>09:22</strong> Les voisins donnent le sujet. Pas le sens de
+variation. Pour un économiste, c’est toute la différence.</li>
+<li><strong>09:32</strong> Que retenir ?</li>
+<li><strong>09:36</strong> Un : un mot se reconnaît à ses voisins.</li>
+<li><strong>09:40</strong> Deux : on compare au hasard. C’est
+l’information mutuelle.</li>
+<li><strong>09:46</strong> Trois : word2vec apprend à peu près la même
+chose.</li>
+<li><strong>09:51</strong> Quatre : proche ne veut pas dire de même
+sens.</li>
+<li><strong>09:57</strong> La machine sait maintenant de quoi parle une
+phrase.</li>
+<li><strong>10:03</strong> Elle ne sait pas encore si l’inflation monte
+ou baisse.</li>
+<li><strong>10:08</strong> Pour cela, il lui faudra des exemples
+étiquetés par des humains. Ce sera la séance 5.4.</li>
+<li><strong>10:18</strong> À vous. a : on observe 30 voisinages entre
+deux mots, dont les totaux sont 200 et 300, sur 10 000 en tout.</li>
+<li><strong>10:28</strong> Quelle est leur information mutuelle ?</li>
+<li><strong>10:31</strong> b : deux mots n’apparaissent qu’une fois,
+côte à côte. Pourquoi se méfier ?</li>
+<li><strong>10:38</strong> c : « offre » et « demande » sont très
+proches. Ont-ils le même sens ?</li>
+<li><strong>10:45</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>10:49</strong> a : au hasard, on attendait 6 ; le logarithme
+de 30 sur 6 vaut 1,609. b : elle est énorme, à cause d’une seule
+rencontre ;</li>
+<li><strong>11:00</strong> on fixe donc un seuil. c : non. Ils ont les
+mêmes voisins, pas le même sens.</li>
+<li><strong>11:07</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

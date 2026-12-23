@@ -285,6 +285,10 @@
   "m5-s01": {
    "titre": "Données réelles (Banque d'Algérie), et un petit texte inventé.",
    "texte": "Comptages de tous les mots des 23 rapports annuels de la Banque d'Algérie, 2002 à 2024. Seuls les comptages sont publiés ici, pas les textes. La page à nettoyer (texte_brut.txt) et les textes des calculs à la main sont inventés. Les trois périodes de la carte ont été choisies en la regardant : elles la résument, elles ne prouvent pas une rupture."
+  },
+  "m5-s03": {
+   "titre": "Données réelles (Banque d'Algérie), et un petit tableau inventé.",
+   "texte": "Voisinages de 706 mots dans les 23 rapports annuels de la Banque d'Algérie, 2002 à 2024. Seuls les comptages sont publiés ici, pas les textes. Le tableau des calculs à la main est inventé. Le corpus est petit : le classement des méthodes vaut pour lui, et pour le test des pluriels. Trois des dix couples de contraires avaient été remarqués en explorant les données."
   }
  },
  "parties": [
