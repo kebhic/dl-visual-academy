@@ -289,6 +289,10 @@
   "m5-s03": {
    "titre": "Données réelles (Banque d'Algérie), et un petit tableau inventé.",
    "texte": "Voisinages de 706 mots dans les 23 rapports annuels de la Banque d'Algérie, 2002 à 2024. Seuls les comptages sont publiés ici, pas les textes. Le tableau des calculs à la main est inventé. Le corpus est petit : le classement des méthodes vaut pour lui, et pour le test des pluriels. Trois des dix couples de contraires avaient été remarqués en explorant les données."
+  },
+  "m5-s04": {
+   "titre": "Données réelles (Banque d'Algérie, ONS), étiquettes posées par une IA.",
+   "texte": "1 616 phrases sur l'inflation, tirées des 23 rapports annuels de la Banque d'Algérie ; indice des prix d'Alger. Les 300 étiquettes (hausse, baisse, autre) ont été posées par une intelligence artificielle, avec une règle écrite ; aucun humain ne les a contrôlées. « Bonne réponse » veut donc dire « même réponse que cette IA ». Les phrases entières ne sont pas publiées : seulement leurs mots, sans leur ordre. Les calculs à la main sont inventés."
   }
  },
  "parties": [

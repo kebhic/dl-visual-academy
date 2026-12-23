@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 5.4 — Lire le ton d&#x27;une phrase · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 5 · Le texte comme donnée économique</a> › Séance 5.4</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 5 · Séance 5.4 sur 6 · 12 min 48 s</p>
+<h1>Lire le ton d&#x27;une phrase</h1>
+<p class='avertissement' role='note'><strong>Données réelles (Banque d&#x27;Algérie, ONS), étiquettes posées par une IA.</strong> 1 616 phrases sur l&#x27;inflation, tirées des 23 rapports annuels de la Banque d&#x27;Algérie ; indice des prix d&#x27;Alger. Les 300 étiquettes (hausse, baisse, autre) ont été posées par une intelligence artificielle, avec une règle écrite ; aucun humain ne les a contrôlées. « Bonne réponse » veut donc dire « même réponse que cette IA ». Les phrases entières ne sont pas publiées : seulement leurs mots, sans leur ordre. Les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m5-s04/affiche.jpg" data-hls="../../../media/m5-s04/index.m3u8" aria-label="Lire le ton d&#x27;une phrase">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m5-s04/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M5_S04_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M5_S04_cours.pdf · 284 Ko</span></li>
+<li><a href='docs/DLVA_M5_S04_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M5_S04_exercices.pdf · 225 Ko</span></li>
+<li><a href='docs/DLVA_M5_S04_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M5_S04_tp.pdf · 396 Ko</span></li>
+<li><a href='docs/DLVA_M5_S04_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M5_S04_synthese.pdf · 177 Ko</span></li>
+<li><a href='docs/etiquettes_ia.csv' download>Données</a> <span>etiquettes_ia.csv · 2 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2026.csv' download>Données</a> <span>ipc_alger_2002_2026.csv · 4 Ko</span></li>
+<li><a href='docs/mots_phrases.csv' download>Données</a> <span>mots_phrases.csv · 436 Ko</span></li>
+<li><a href='docs/phrases.csv' download>Données</a> <span>phrases.csv · 24 Ko</span></li>
+<li><a href='docs/preparer_phrases.py' download>Programme Python</a> <span>preparer_phrases.py · 2 Ko</span></li>
+<li><a href='docs/preparer_traits.py' download>Programme Python</a> <span>preparer_traits.py · 2 Ko</span></li>
+<li><a href='docs/tp_m5s04.R' download>Programme R</a> <span>tp_m5s04.R · 10 Ko</span></li>
+<li><a href='docs/tp_m5s04.py' download>Programme Python</a> <span>tp_m5s04.py · 10 Ko</span></li>
+<li><a href='docs/DLVA_M5_S04_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M5_S04_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Une phrase parle de l’inflation.
+Dit-elle qu’elle monte, ou qu’elle baisse ?</li>
+<li><strong>00:15</strong> « L’inflation accélère. » « L’inflation
+ralentit.</li>
+<li><strong>00:19</strong> » À la séance 5.3, notre machine trouvait ces
+mots presque semblables : ils ont les mêmes voisins.</li>
+<li><strong>00:29</strong> Pour les séparer, il faut lui montrer des
+exemples, avec la réponse.</li>
+<li><strong>00:37</strong> À la fin, vous saurez : un, écrire une règle
+d’étiquetage.</li>
+<li><strong>00:43</strong> Deux : classer des phrases, avec un
+dictionnaire, puis avec un logit.</li>
+<li><strong>00:50</strong> Trois : juger le modèle sur un test mis de
+côté.</li>
+<li><strong>00:55</strong> Quatre : passer des phrases à un indice
+annuel.</li>
+<li><strong>01:01</strong> La question est simple : d’après cette phrase
+seule, l’inflation a-t-elle augmenté, diminué, ou la phrase ne le
+dit-elle pas ?</li>
+<li><strong>01:12</strong> Trois réponses : hausse, baisse, autre.</li>
+<li><strong>01:16</strong> 6 % contre 4 % un an plus tôt.</li>
+<li><strong>01:20</strong> Deux chiffres suffisent : c’est une
+hausse.</li>
+<li><strong>01:24</strong> Les prix montent encore, mais moins
+vite.</li>
+<li><strong>01:28</strong> L’inflation est la vitesse des prix. Elle
+diminue : baisse.</li>
+<li><strong>01:34</strong> L’inflation reste élevée.</li>
+<li><strong>01:38</strong> C’est un niveau, pas un mouvement :
+autre.</li>
+<li><strong>01:43</strong> La hausse des salaires pèse sur
+l’économie.</li>
+<li><strong>01:47</strong> Il y a le mot hausse, mais ce n’est pas
+l’inflation : autre.</li>
+<li><strong>01:53</strong> Les cas difficiles sont tranchés avant de
+commencer, et par écrit. Sinon, la règle change en chemin.</li>
+<li><strong>02:04</strong> Nos rapports contiennent 1 616 phrases sur
+l’inflation. On en a tiré 300 au hasard. Qui les a étiquetées ?</li>
+<li><strong>02:14</strong> Une intelligence artificielle, et elle seule,
+en suivant la règle écrite.</li>
+<li><strong>02:21</strong> Aucun humain ne les a contrôlées. La séance
+5.3 annonçait des étiquettes humaines : ce n’est pas le cas, et il faut
+le dire.</li>
+<li><strong>02:32</strong> Dans cette séance, « bonne réponse » veut
+donc dire : même réponse que cette IA.</li>
+<li><strong>02:41</strong> Comment contrôler ? Une deuxième personne
+étiquette les mêmes phrases, et l’on mesure l’accord. Voici un exemple
+inventé, sur 100 phrases.</li>
+<li><strong>02:53</strong> En ligne, le premier lecteur ; en colonne, le
+second. 20 fois, ils disent tous deux « hausse ».</li>
+<li><strong>03:02</strong> 22 fois « baisse ».</li>
+<li><strong>03:06</strong> 40 fois « autre ».</li>
+<li><strong>03:10</strong> Et voici les totaux.</li>
+<li><strong>03:14</strong> Ils sont d’accord 82 fois sur 100.</li>
+<li><strong>03:18</strong> Mais au hasard, avec les mêmes totaux, ils
+seraient déjà d’accord 36 fois. Par exemple, pour « hausse » : 0,25 fois
+0,25.</li>
+<li><strong>03:29</strong> Le kappa de Cohen mesure ce qui dépasse le
+hasard : 0,718. Un vaut accord parfait ; zéro, accord de hasard.</li>
+<li><strong>03:39</strong> Pour nos 300 phrases, ce nombre manque. La
+règle et les étiquettes sont dans le dossier : vous pouvez le
+calculer.</li>
+<li><strong>03:51</strong> Avant tout, on coupe les données. 200 phrases
+pour apprendre. 100 phrases pour le test : on n’y touche plus.</li>
+<li><strong>04:01</strong> On écrit deux listes de mots. S’il y a plus
+de mots de hausse, on répond « hausse ».</li>
+<li><strong>04:08</strong> Plus de mots de baisse, « baisse ». À
+égalité, « autre ».</li>
+<li><strong>04:14</strong> Sur les phrases d’apprentissage, répondre
+toujours « autre » réussit 47 fois sur 100.</li>
+<li><strong>04:22</strong> Le dictionnaire, 69,5.</li>
+<li><strong>04:26</strong> Son erreur favorite : 24 phrases « autre »
+sont prises pour des hausses.</li>
+<li><strong>04:32</strong> Le mot « hausse » est bien là, mais il parle
+parfois des salaires, ou du pétrole.</li>
+<li><strong>04:39</strong> Et tous les mots ont le même poids. Laissons
+les données choisir les poids.</li>
+<li><strong>04:48</strong> Voici un logit, avec des coefficients
+inventés. On calcule un score, puis une probabilité de « hausse ».</li>
+<li><strong>04:58</strong> Le score part de moins 1. Chaque mot de
+hausse ajoute 1,5. Chaque mot de baisse retire 1,2.</li>
+<li><strong>05:06</strong> Prenons une phrase avec deux mots de hausse
+et un mot de baisse.</li>
+<li><strong>05:13</strong> Moins 1, plus 3, moins 1,2 : le score vaut
+0,8.</li>
+<li><strong>05:17</strong> La fonction logistique transforme ce score en
+probabilité, entre 0 et 1.</li>
+<li><strong>05:24</strong> Pour 0,8, on obtient 0,69. La phrase annonce
+une hausse, avec une probabilité de 69 %.</li>
+<li><strong>05:33</strong> On fait la même chose pour « baisse », puis
+pour « autre ». Et l’on garde la réponse la plus probable.</li>
+<li><strong>05:43</strong> Que donner au logit ? Première idée : tous
+les mots. Il y a 329 mots assez fréquents. Mais seulement 200
+phrases.</li>
+<li><strong>05:54</strong> Avec autant de coefficients, on peut réciter
+les réponses par cœur, sans rien comprendre.</li>
+<li><strong>06:02</strong> On ajoute donc une pénalité : chaque
+coefficient coûte son carré.</li>
+<li><strong>06:08</strong> Un coefficient de 1,5 coûte 1,125. Deux
+coefficients de 0,75 coûtent deux fois moins.</li>
+<li><strong>06:16</strong> La pénalité partage le poids entre les mots,
+et calme les extrêmes.</li>
+<li><strong>06:22</strong> Deuxième idée : seulement six traits. Une
+constante ; le nombre de mots de hausse, de baisse, et de mots neutres,
+comme « objectif » ;</li>
+<li><strong>06:34</strong> et le sens des chiffres, quand la phrase en
+compare deux.</li>
+<li><strong>06:40</strong> Troisième idée : les deux ensemble.</li>
+<li><strong>06:45</strong> Quel modèle, et quelle pénalité ? On choisit
+avec les 200 phrases d’apprentissage, coupées en dix parts.</li>
+<li><strong>06:55</strong> On apprend sur neuf parts, on vérifie sur la
+dixième. Puis on change de part. C’est la validation croisée.</li>
+<li><strong>07:05</strong> Avec tous les mots, au mieux : 61 % de bonnes
+réponses.</li>
+<li><strong>07:10</strong> Avec les six traits : 78,5.</li>
+<li><strong>07:14</strong> Avec les deux ensemble : 79.</li>
+<li><strong>07:18</strong> L’ensemble gagne, de très peu. On le retient,
+et on l’écrit, avant d’ouvrir le test.</li>
+<li><strong>07:27</strong> Ouvrons le test : 100 phrases que les modèles
+n’ont jamais vues. Le trait blanc est l’intervalle à 95 %.</li>
+<li><strong>07:37</strong> Toujours « autre » : 49.</li>
+<li><strong>07:40</strong> Le dictionnaire : 59. Il perd dix
+points.</li>
+<li><strong>07:45</strong> Le logit sur tous les mots : 56.</li>
+<li><strong>07:48</strong> Le logit sur six traits : 72.</li>
+<li><strong>07:52</strong> Et le modèle choisi : 70, avec un intervalle
+de 60 à 78.</li>
+<li><strong>07:58</strong> Les six traits font 72, et notre choix 70.
+Faut-il changer ? Non : ce serait choisir avec le test. Et deux phrases
+d’écart ne prouvent rien.</li>
+<li><strong>08:11</strong> Remarquez aussi : la validation croisée
+annonçait 79. Un petit test varie, et le meilleur de plusieurs essais
+est toujours un peu flatté.</li>
+<li><strong>08:25</strong> 70 sur 100, mais quelles erreurs ? En ligne,
+l’étiquette ; en colonne, la réponse du modèle.</li>
+<li><strong>08:33</strong> Sur 25 hausses, il n’en retrouve que 9.</li>
+<li><strong>08:38</strong> Sur 26 baisses, 17.</li>
+<li><strong>08:41</strong> Sur 49 « autre », 44.</li>
+<li><strong>08:45</strong> Au total, il annonce 12 hausses. Il y en
+avait 25. Bien classer beaucoup de phrases ne garantit pas de bonnes
+proportions.</li>
+<li><strong>08:56</strong> Lisons trois phrases ratées.</li>
+<li><strong>09:00</strong> « A recommencé à croître » : aucun mot de nos
+listes.</li>
+<li><strong>09:06</strong> « Recule » : la liste contient « recul »,
+sans e.</li>
+<li><strong>09:11</strong> « Une hausse qui a succédé à la tendance
+baissière » : il compte un mot de chaque côté, sans savoir lequel vient
+en dernier.</li>
+<li><strong>09:22</strong> Ce modèle compte les mots. Il ne lit pas leur
+ordre.</li>
+<li><strong>09:29</strong> Combien d’exemples faut-il ? Refaisons
+l’apprentissage avec 50 phrases, puis 100, 150 et 200.</li>
+<li><strong>09:37</strong> Avec tous les mots : 52 bonnes réponses, puis
+56. C’est à peine mieux que « toujours autre ».</li>
+<li><strong>09:46</strong> Avec les six traits : 66 dès 50 phrases, puis
+72.</li>
+<li><strong>09:51</strong> Quand les étiquettes sont rares, quelques
+traits bien choisis remplacent beaucoup d’exemples. Une réserve :</li>
+<li><strong>10:01</strong> nos listes ont été écrites après avoir lu les
+300 phrases. Ces résultats sont donc un peu optimistes.</li>
+<li><strong>10:11</strong> Le modèle lit maintenant les 1 616 phrases.
+Le ton d’un rapport, c’est la part des hausses, moins la part des
+baisses.</li>
+<li><strong>10:22</strong> La ligne jaune est la variation de
+l’inflation à Alger, d’une année à l’autre.</li>
+<li><strong>10:30</strong> La corrélation est de 0,65. À la séance 5.2,
+compter le mot « inflation » donnait 0,14.</li>
+<li><strong>10:38</strong> Compter dit de quoi l’on parle. Étiqueter dit
+dans quel sens.</li>
+<li><strong>10:44</strong> Regardez 2021 et 2022 : des tons très
+hauts.</li>
+<li><strong>10:48</strong> Et 2023 : le ton s’effondre, alors qu’Alger
+ne bouge presque pas. Beaucoup de phrases parlent d’autres pays, où
+l’inflation baissait.</li>
+<li><strong>11:01</strong> Attention enfin : un rapport raconte l’année
+passée.</li>
+<li><strong>11:05</strong> Avec la variation de l’année suivante, la
+corrélation tombe à 0,23. Ce n’est pas une prévision.</li>
+<li><strong>11:15</strong> Que retenir ?</li>
+<li><strong>11:19</strong> Un : on écrit la règle, et l’on dit qui a
+posé les étiquettes.</li>
+<li><strong>11:25</strong> Deux : quand il y a peu de phrases et
+beaucoup de mots, on pénalise.</li>
+<li><strong>11:32</strong> Trois : le test s’ouvre une seule fois.</li>
+<li><strong>11:36</strong> Quatre : un modèle correct peut donner des
+proportions fausses.</li>
+<li><strong>11:44</strong> Notre modèle compte les mots, sans leur
+ordre.</li>
+<li><strong>11:49</strong> À la séance 5.5, nous construirons un petit
+réseau qui lit la phrase, avec l’attention.</li>
+<li><strong>11:59</strong> À vous. a : « Les prix continuent
+d’augmenter, mais moins vite.</li>
+<li><strong>12:04</strong> » Hausse, baisse ou autre ? b : deux lecteurs
+sont d’accord 80 fois sur 100 ;</li>
+<li><strong>12:11</strong> au hasard, ce serait 52. Quel est le kappa ?
+c : un autre modèle fait deux points de mieux au test. Le prend-on
+?</li>
+<li><strong>12:22</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>12:26</strong> a : baisse. L’inflation est la vitesse des
+prix, et elle diminue. b :</li>
+<li><strong>12:32</strong> 0,28 divisé par 0,48, soit 0,583. c : non. Le
+test juge ; il ne choisit pas.</li>
+<li><strong>12:40</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
