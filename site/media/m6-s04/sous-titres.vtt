@@ -1,0 +1,381 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:18.067
+Bienvenue. Le boosting de la séance 6.3 prévoit bien les salaires. Mais il est fait de cent arbres. Personne ne peut le lire.
+
+2
+00:00:18.867 --> 00:00:25.033
+On peut pourtant l'interroger. De quoi se sert-il ? C'est l'importance.
+
+3
+00:00:25.833 --> 00:00:29.733
+Comment s'en sert-il ? C'est l'effet partiel.
+
+4
+00:00:30.533 --> 00:00:37.300
+Et pourquoi cette prévision, pour cette personne ? C'est la valeur de Shapley.
+
+5
+00:00:39.800 --> 00:00:45.333
+À la fin, vous saurez : un, mesurer l'importance d'une variable.
+
+6
+00:00:46.133 --> 00:00:49.667
+Deux : tracer son effet, homme par homme.
+
+7
+00:00:50.467 --> 00:00:54.900
+Trois : partager une prévision entre les variables.
+
+8
+00:00:55.700 --> 00:00:59.867
+Quatre : dire ce que ces outils ne montrent pas.
+
+9
+00:01:01.667 --> 00:01:11.200
+Nos données restent les mêmes : des hommes salariés, aux États-Unis, en 1988. Nous interrogerons deux modèles.
+
+10
+00:01:12.000 --> 00:01:19.367
+Le boosting, avec ses cent petits arbres. Et la moyenne de trois réseaux de neurones.
+
+11
+00:01:20.167 --> 00:01:32.233
+Nous n'allons rien démonter. Nous leur poserons des questions, et nous noterons les réponses. Les mêmes outils marchent donc pour les deux.
+
+12
+00:01:34.033 --> 00:01:44.900
+Commençons par l'importance. Quatre personnes. Le modèle est simple : jusqu'à 12 ans d'études, il prévoit 3,5 ; au-delà, 8,5.
+
+13
+00:01:45.700 --> 00:01:50.733
+Il se trompe peu : l'erreur quadratique moyenne vaut 0,25.
+
+14
+00:01:51.533 --> 00:01:59.267
+Maintenant, mélangeons la colonne des études. On ne réapprend rien : on trompe le modèle.
+
+15
+00:02:00.067 --> 00:02:05.267
+Ses prévisions deviennent mauvaises. L'erreur monte à 15,25.
+
+16
+00:02:06.067 --> 00:02:16.567
+L'importance des études, c'est cette hausse : 15. Si l'erreur n'avait pas bougé, c'est que le modèle ne s'en servait pas.
+
+17
+00:02:18.367 --> 00:02:28.533
+Faisons la même chose avec le vrai boosting, sur 4 000 hommes nouveaux. On mélange une variable à la fois, cinq fois.
+
+18
+00:02:29.333 --> 00:02:32.333
+L'expérience d'abord : 140.
+
+19
+00:02:33.133 --> 00:02:36.133
+Puis le temps partiel.
+
+20
+00:02:36.933 --> 00:02:39.900
+Et les études, presque à égalité.
+
+21
+00:02:40.700 --> 00:02:43.667
+La ville : 10.
+
+22
+00:02:44.467 --> 00:02:47.433
+Être noir ou non : 8.
+
+23
+00:02:48.233 --> 00:02:51.200
+Et la région : 3.
+
+24
+00:02:52.000 --> 00:02:58.167
+Trois variables portent presque tout. Le réseau trouve les mêmes trois.
+
+25
+00:02:58.967 --> 00:03:05.200
+Mais attention : l'importance ne dit ni le sens de l'effet, ni sa forme.
+
+26
+00:03:07.000 --> 00:03:16.900
+Deuxième outil : l'effet partiel. On prend un homme, et l'on ne change qu'une variable. Avec des nombres inventés.
+
+27
+00:03:17.700 --> 00:03:21.333
+Faisons passer l'expérience de 0 à 10 ans.
+
+28
+00:03:22.133 --> 00:03:28.367
+Pour un homme qui a 8 ans d'études, le logarithme du salaire gagne 0,52.
+
+29
+00:03:29.167 --> 00:03:35.833
+Pour un homme qui en a 16, il gagne 0,44. Ce sont deux courbes individuelles.
+
+30
+00:03:36.633 --> 00:03:40.100
+L'effet partiel est leur moyenne : 0,48.
+
+31
+00:03:40.900 --> 00:03:46.367
+La moyenne résume. Mais elle peut aussi cacher des différences.
+
+32
+00:03:48.167 --> 00:03:57.700
+Avec le vrai boosting, maintenant. Voici 24 hommes. Pour chacun, on fait varier l'expérience, et rien d'autre.
+
+33
+00:03:58.500 --> 00:04:06.933
+La moyenne, sur 4 000 hommes, donne l'effet partiel. Le salaire monte vite, puis il se stabilise.
+
+34
+00:04:07.733 --> 00:04:12.600
+Le réseau dessine presque la même courbe, en plus lisse.
+
+35
+00:04:13.400 --> 00:04:22.914
+Et les études ? Une année de plus rapporte 9,1 % en moyenne. Mais pour un homme sur dix, c'est moins de 6,2 ;
+
+36
+00:04:22.914 --> 00:04:28.500
+et pour un autre sur dix, plus de 11,8. La moyenne cachait cela.
+
+37
+00:04:30.300 --> 00:04:42.033
+Troisième outil. Le modèle prévoit 700 pour un homme diplômé, en ville. Sans rien savoir de lui, il prévoit 500. Qui explique ces 200 ?
+
+38
+00:04:42.833 --> 00:04:50.033
+Si l'on apprend d'abord ses études, la prévision monte à 600 : elles apportent 100.
+
+39
+00:04:50.833 --> 00:04:53.800
+Puis la ville apporte 100 de plus.
+
+40
+00:04:54.600 --> 00:05:01.900
+Dans l'autre ordre, la ville apporte 40 ; puis les études, 160. L'ordre change tout.
+
+41
+00:05:02.700 --> 00:05:09.800
+L'idée de Shapley : faire la moyenne de tous les ordres. Les études reçoivent 130.
+
+42
+00:05:10.600 --> 00:05:13.600
+La ville reçoit 70.
+
+43
+00:05:14.400 --> 00:05:19.600
+Et la somme fait 200 : tout l'écart est partagé, sans reste.
+
+44
+00:05:20.400 --> 00:05:27.000
+Avec six variables, il y a 64 coalitions. Notre programme les essaie toutes.
+
+45
+00:05:28.800 --> 00:05:36.327
+Prenons un homme type : 18 ans d'études, 20 ans d'expérience, à temps plein, en ville.
+
+46
+00:05:36.327 --> 00:05:41.667
+Le boosting lui prévoit 1 076 dollars par semaine. Pourquoi ?
+
+47
+00:05:42.467 --> 00:05:47.833
+On part de la prévision moyenne, sur 500 hommes : 492 dollars.
+
+48
+00:05:48.633 --> 00:05:56.800
+Ses études ajoutent 42,8, en centièmes de logarithme. Elles multiplient la prévision par 1,53.
+
+49
+00:05:57.600 --> 00:06:00.567
+Son expérience : 16,3.
+
+50
+00:06:01.367 --> 00:06:04.367
+Il est à temps plein : 8,9.
+
+51
+00:06:05.167 --> 00:06:08.167
+Il vit en ville : 6.
+
+52
+00:06:08.967 --> 00:06:11.967
+Sa région : 2,6.
+
+53
+00:06:12.767 --> 00:06:19.633
+Et il n'est pas noir : 1,6. Cette ligne n'est pas nulle, et nous y reviendrons.
+
+54
+00:06:20.433 --> 00:06:25.367
+On arrive à 1 076 dollars. Tout est expliqué, sans reste.
+
+55
+00:06:26.567 --> 00:06:38.567
+Car le même homme, noir, recevrait 978 dollars. Le modèle a appris l'inégalité qui est dans les données de 1988. La séance 6.5 en parlera.
+
+56
+00:06:40.367 --> 00:06:49.567
+Second homme : un débutant. 12 ans d'études, un an d'expérience, à temps partiel. Prévision : 120 dollars.
+
+57
+00:06:50.367 --> 00:06:58.700
+Comparons-le à tous les hommes. Le temps partiel lui retire 71,6 ; le manque d'expérience, 61,3.
+
+58
+00:06:59.500 --> 00:07:11.400
+Comparons-le maintenant aux seuls hommes à temps partiel. Le temps partiel n'explique plus rien : zéro. Et l'expérience, deux fois moins.
+
+59
+00:07:12.200 --> 00:07:17.443
+La prévision est la même. Les deux explications sont justes.
+
+60
+00:07:17.443 --> 00:07:24.433
+Elles ne répondent pas à la même question. Dites donc toujours : comparé à qui ?
+
+61
+00:07:26.233 --> 00:07:31.867
+Premier piège. Ajoutons au boosting une variable de plus : l'âge.
+
+62
+00:07:32.667 --> 00:07:42.400
+Dans ces données, l'âge vaut exactement : études, plus expérience, plus 6. Il n'apporte donc aucune information.
+
+63
+00:07:43.200 --> 00:07:47.800
+Avant, les études valaient 107, et l'expérience, 140.
+
+64
+00:07:48.600 --> 00:07:54.333
+Après, regardez : l'expérience tombe à 2,3. L'âge a pris sa place.
+
+65
+00:07:55.133 --> 00:08:03.300
+Pourtant, le modèle prévoit aussi bien. L'expérience compte toujours. Mais elle a une jumelle.
+
+66
+00:08:04.100 --> 00:08:12.100
+Le remède : grouper les variables liées, et les mélanger ensemble. À deux, elles valent 146.
+
+67
+00:08:13.900 --> 00:08:21.800
+Second piège, le plus grave. Construisons un monde simulé, dont nous connaissons la vérité.
+
+68
+00:08:22.600 --> 00:08:28.400
+La famille aide à étudier longtemps. Elle aide aussi à gagner plus.
+
+69
+00:08:29.200 --> 00:08:34.733
+Mais les études, elles, n'ont aucun effet sur le salaire. Aucun.
+
+70
+00:08:36.033 --> 00:08:47.767
+On apprend un boosting, sans lui donner la famille. Nos outils répondent : les études sont très importantes, et une année rapporte 9 %.
+
+71
+00:08:48.567 --> 00:08:51.567
+Avec la famille, tout disparaît.
+
+72
+00:08:52.367 --> 00:09:00.762
+La première réponse était vraie sur le modèle : il s'en servait. Elle était fausse sur le monde.
+
+73
+00:09:00.762 --> 00:09:07.233
+En 1988, la famille n'est pas observée. Nous ne pouvons donc pas conclure.
+
+74
+00:09:09.033 --> 00:09:12.033
+Que dire, alors, dans un rapport ?
+
+75
+00:09:12.833 --> 00:09:20.567
+Nommez la question : de quoi le modèle se sert, comment, ou pourquoi pour cette personne.
+
+76
+00:09:21.367 --> 00:09:24.567
+Donnez la référence : comparé à qui ?
+
+77
+00:09:25.367 --> 00:09:29.267
+Signalez les variables liées, et groupez-les.
+
+78
+00:09:30.067 --> 00:09:37.000
+Et choisissez vos mots. Écrivez : le modèle associe. Jamais : la variable cause.
+
+79
+00:09:37.800 --> 00:09:47.048
+Cynthia Rudin va plus loin. Pour une décision grave, dit-elle, mieux vaut un modèle lisible dès le départ.
+
+80
+00:09:47.048 --> 00:09:53.767
+Sur nos salaires, c'est possible : la régression enrichie prévoit aussi bien.
+
+81
+00:09:55.567 --> 00:09:58.567
+Que retenir ?
+
+82
+00:09:59.367 --> 00:10:05.267
+Un : pour l'importance, on mélange, et l'on regarde l'erreur monter.
+
+83
+00:10:06.067 --> 00:10:11.167
+Deux : pour l'effet partiel, on regarde aussi chaque homme.
+
+84
+00:10:11.967 --> 00:10:16.833
+Trois : Shapley partage tout, mais face à une référence.
+
+85
+00:10:17.633 --> 00:10:21.533
+Quatre : on explique le modèle, pas le monde.
+
+86
+00:10:23.733 --> 00:10:28.400
+Parfois, un modèle ne fait pas que prévoir. Il décide.
+
+87
+00:10:29.200 --> 00:10:36.733
+La séance 6.5 parlera de crédit : à qui l'accorder, à qui le refuser, et est-ce juste ?
+
+88
+00:10:39.333 --> 00:10:47.840
+À vous. a : un modèle prévoit 300 sans rien savoir, 420 avec A, 360 avec B, et 540 avec les deux.
+
+89
+00:10:47.840 --> 00:10:54.067
+Quelles sont les valeurs de Shapley ? b : quatre salaires, 2, 4, 7, 9 ;
+
+90
+00:10:54.067 --> 00:11:01.700
+des prévisions, 3, 3, 8, 8 ; et après un mélange, 8, 3, 3, 8. Quelle est l'importance ?
+
+91
+00:11:01.700 --> 00:11:07.667
+c : l'importance d'une variable est nulle. Peut-on la dire inutile ?
+
+92
+00:11:08.467 --> 00:11:12.367
+Mettez la vidéo en pause. Voici les réponses.
+
+93
+00:11:13.167 --> 00:11:20.852
+a : 150 pour A, 90 pour B, et leur somme fait bien 240. b : l'erreur passe de 1 à 13,5 ;
+
+94
+00:11:20.852 --> 00:11:26.267
+l'importance vaut 12,5. c : non, elle a peut-être une jumelle.
+
+95
+00:11:27.067 --> 00:11:32.000
+Les références sont dans le chapitre de cours. À bientôt.

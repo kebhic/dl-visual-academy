@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 6.4 — Ouvrir la boîte · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 6 · Les données en coupe</a> › Séance 6.4</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 6 · Séance 6.4 sur 6 · 11 min 35 s</p>
+<h1>Ouvrir la boîte</h1>
+<p class='avertissement' role='note'><strong>Données réelles, américaines et anciennes (CPS, mars 1988), et une simulation.</strong> Les hommes salariés des séances 6.2 et 6.3 : Current Population Survey, jeu CPS1988 du paquet R « AER », d&#x27;après Bierens et Ginther (2001). Ni les femmes, ni les indépendants n&#x27;y figurent ; les nombres ne valent pas pour l&#x27;Algérie. Les outils expliquent le modèle, et non les causes des salaires. Le piège de « la famille » est simulé ; les trois hommes types et les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m6-s04/affiche.jpg" data-hls="../../../media/m6-s04/index.m3u8" aria-label="Ouvrir la boîte">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m6-s04/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M6_S04_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M6_S04_cours.pdf · 263 Ko</span></li>
+<li><a href='docs/DLVA_M6_S04_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M6_S04_exercices.pdf · 230 Ko</span></li>
+<li><a href='docs/DLVA_M6_S04_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M6_S04_tp.pdf · 403 Ko</span></li>
+<li><a href='docs/DLVA_M6_S04_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M6_S04_synthese.pdf · 180 Ko</span></li>
+<li><a href='docs/cps1988.csv' download>Données</a> <span>cps1988.csv · 869 Ko</span></li>
+<li><a href='docs/tp_m6s04.R' download>Programme R</a> <span>tp_m6s04.R · 11 Ko</span></li>
+<li><a href='docs/tp_m6s04.py' download>Programme Python</a> <span>tp_m6s04.py · 11 Ko</span></li>
+<li><a href='docs/DLVA_M6_S04_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M6_S04_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Le boosting de la séance 6.3
+prévoit bien les salaires. Mais il est fait de cent arbres. Personne ne
+peut le lire.</li>
+<li><strong>00:18</strong> On peut pourtant l’interroger. De quoi se
+sert-il ? C’est l’importance.</li>
+<li><strong>00:25</strong> Comment s’en sert-il ? C’est l’effet
+partiel.</li>
+<li><strong>00:30</strong> Et pourquoi cette prévision, pour cette
+personne ? C’est la valeur de Shapley.</li>
+<li><strong>00:39</strong> À la fin, vous saurez : un, mesurer
+l’importance d’une variable.</li>
+<li><strong>00:46</strong> Deux : tracer son effet, homme par
+homme.</li>
+<li><strong>00:50</strong> Trois : partager une prévision entre les
+variables.</li>
+<li><strong>00:55</strong> Quatre : dire ce que ces outils ne montrent
+pas.</li>
+<li><strong>01:01</strong> Nos données restent les mêmes : des hommes
+salariés, aux États-Unis, en 1988. Nous interrogerons deux modèles.</li>
+<li><strong>01:12</strong> Le boosting, avec ses cent petits arbres. Et
+la moyenne de trois réseaux de neurones.</li>
+<li><strong>01:20</strong> Nous n’allons rien démonter. Nous leur
+poserons des questions, et nous noterons les réponses. Les mêmes outils
+marchent donc pour les deux.</li>
+<li><strong>01:34</strong> Commençons par l’importance. Quatre
+personnes. Le modèle est simple : jusqu’à 12 ans d’études, il prévoit
+3,5 ; au-delà, 8,5.</li>
+<li><strong>01:45</strong> Il se trompe peu : l’erreur quadratique
+moyenne vaut 0,25.</li>
+<li><strong>01:51</strong> Maintenant, mélangeons la colonne des études.
+On ne réapprend rien : on trompe le modèle.</li>
+<li><strong>02:00</strong> Ses prévisions deviennent mauvaises. L’erreur
+monte à 15,25.</li>
+<li><strong>02:06</strong> L’importance des études, c’est cette hausse :
+15. Si l’erreur n’avait pas bougé, c’est que le modèle ne s’en servait
+pas.</li>
+<li><strong>02:18</strong> Faisons la même chose avec le vrai boosting,
+sur 4 000 hommes nouveaux. On mélange une variable à la fois, cinq
+fois.</li>
+<li><strong>02:29</strong> L’expérience d’abord : 140.</li>
+<li><strong>02:33</strong> Puis le temps partiel.</li>
+<li><strong>02:36</strong> Et les études, presque à égalité.</li>
+<li><strong>02:40</strong> La ville : 10.</li>
+<li><strong>02:44</strong> Être noir ou non : 8.</li>
+<li><strong>02:48</strong> Et la région : 3.</li>
+<li><strong>02:52</strong> Trois variables portent presque tout. Le
+réseau trouve les mêmes trois.</li>
+<li><strong>02:58</strong> Mais attention : l’importance ne dit ni le
+sens de l’effet, ni sa forme.</li>
+<li><strong>03:07</strong> Deuxième outil : l’effet partiel. On prend un
+homme, et l’on ne change qu’une variable. Avec des nombres
+inventés.</li>
+<li><strong>03:17</strong> Faisons passer l’expérience de 0 à 10
+ans.</li>
+<li><strong>03:22</strong> Pour un homme qui a 8 ans d’études, le
+logarithme du salaire gagne 0,52.</li>
+<li><strong>03:29</strong> Pour un homme qui en a 16, il gagne 0,44. Ce
+sont deux courbes individuelles.</li>
+<li><strong>03:36</strong> L’effet partiel est leur moyenne : 0,48.</li>
+<li><strong>03:40</strong> La moyenne résume. Mais elle peut aussi
+cacher des différences.</li>
+<li><strong>03:48</strong> Avec le vrai boosting, maintenant. Voici 24
+hommes. Pour chacun, on fait varier l’expérience, et rien d’autre.</li>
+<li><strong>03:58</strong> La moyenne, sur 4 000 hommes, donne l’effet
+partiel. Le salaire monte vite, puis il se stabilise.</li>
+<li><strong>04:07</strong> Le réseau dessine presque la même courbe, en
+plus lisse.</li>
+<li><strong>04:13</strong> Et les études ? Une année de plus rapporte
+9,1 % en moyenne. Mais pour un homme sur dix, c’est moins de 6,2 ;</li>
+<li><strong>04:22</strong> et pour un autre sur dix, plus de 11,8. La
+moyenne cachait cela.</li>
+<li><strong>04:30</strong> Troisième outil. Le modèle prévoit 700 pour
+un homme diplômé, en ville. Sans rien savoir de lui, il prévoit 500. Qui
+explique ces 200 ?</li>
+<li><strong>04:42</strong> Si l’on apprend d’abord ses études, la
+prévision monte à 600 : elles apportent 100.</li>
+<li><strong>04:50</strong> Puis la ville apporte 100 de plus.</li>
+<li><strong>04:54</strong> Dans l’autre ordre, la ville apporte 40 ;
+puis les études, 160. L’ordre change tout.</li>
+<li><strong>05:02</strong> L’idée de Shapley : faire la moyenne de tous
+les ordres. Les études reçoivent 130.</li>
+<li><strong>05:10</strong> La ville reçoit 70.</li>
+<li><strong>05:14</strong> Et la somme fait 200 : tout l’écart est
+partagé, sans reste.</li>
+<li><strong>05:20</strong> Avec six variables, il y a 64 coalitions.
+Notre programme les essaie toutes.</li>
+<li><strong>05:28</strong> Prenons un homme type : 18 ans d’études, 20
+ans d’expérience, à temps plein, en ville.</li>
+<li><strong>05:36</strong> Le boosting lui prévoit 1 076 dollars par
+semaine. Pourquoi ?</li>
+<li><strong>05:42</strong> On part de la prévision moyenne, sur 500
+hommes : 492 dollars.</li>
+<li><strong>05:48</strong> Ses études ajoutent 42,8, en centièmes de
+logarithme. Elles multiplient la prévision par 1,53.</li>
+<li><strong>05:57</strong> Son expérience : 16,3.</li>
+<li><strong>06:01</strong> Il est à temps plein : 8,9.</li>
+<li><strong>06:05</strong> Il vit en ville : 6.</li>
+<li><strong>06:08</strong> Sa région : 2,6.</li>
+<li><strong>06:12</strong> Et il n’est pas noir : 1,6. Cette ligne n’est
+pas nulle, et nous y reviendrons.</li>
+<li><strong>06:20</strong> On arrive à 1 076 dollars. Tout est expliqué,
+sans reste.</li>
+<li><strong>06:26</strong> Car le même homme, noir, recevrait 978
+dollars. Le modèle a appris l’inégalité qui est dans les données de
+1988. La séance 6.5 en parlera.</li>
+<li><strong>06:40</strong> Second homme : un débutant. 12 ans d’études,
+un an d’expérience, à temps partiel. Prévision : 120 dollars.</li>
+<li><strong>06:50</strong> Comparons-le à tous les hommes. Le temps
+partiel lui retire 71,6 ; le manque d’expérience, 61,3.</li>
+<li><strong>06:59</strong> Comparons-le maintenant aux seuls hommes à
+temps partiel. Le temps partiel n’explique plus rien : zéro. Et
+l’expérience, deux fois moins.</li>
+<li><strong>07:12</strong> La prévision est la même. Les deux
+explications sont justes.</li>
+<li><strong>07:17</strong> Elles ne répondent pas à la même question.
+Dites donc toujours : comparé à qui ?</li>
+<li><strong>07:26</strong> Premier piège. Ajoutons au boosting une
+variable de plus : l’âge.</li>
+<li><strong>07:32</strong> Dans ces données, l’âge vaut exactement :
+études, plus expérience, plus 6. Il n’apporte donc aucune
+information.</li>
+<li><strong>07:43</strong> Avant, les études valaient 107, et
+l’expérience, 140.</li>
+<li><strong>07:48</strong> Après, regardez : l’expérience tombe à 2,3.
+L’âge a pris sa place.</li>
+<li><strong>07:55</strong> Pourtant, le modèle prévoit aussi bien.
+L’expérience compte toujours. Mais elle a une jumelle.</li>
+<li><strong>08:04</strong> Le remède : grouper les variables liées, et
+les mélanger ensemble. À deux, elles valent 146.</li>
+<li><strong>08:13</strong> Second piège, le plus grave. Construisons un
+monde simulé, dont nous connaissons la vérité.</li>
+<li><strong>08:22</strong> La famille aide à étudier longtemps. Elle
+aide aussi à gagner plus.</li>
+<li><strong>08:29</strong> Mais les études, elles, n’ont aucun effet sur
+le salaire. Aucun.</li>
+<li><strong>08:36</strong> On apprend un boosting, sans lui donner la
+famille. Nos outils répondent : les études sont très importantes, et une
+année rapporte 9 %.</li>
+<li><strong>08:48</strong> Avec la famille, tout disparaît.</li>
+<li><strong>08:52</strong> La première réponse était vraie sur le modèle
+: il s’en servait. Elle était fausse sur le monde.</li>
+<li><strong>09:00</strong> En 1988, la famille n’est pas observée. Nous
+ne pouvons donc pas conclure.</li>
+<li><strong>09:09</strong> Que dire, alors, dans un rapport ?</li>
+<li><strong>09:12</strong> Nommez la question : de quoi le modèle se
+sert, comment, ou pourquoi pour cette personne.</li>
+<li><strong>09:21</strong> Donnez la référence : comparé à qui ?</li>
+<li><strong>09:25</strong> Signalez les variables liées, et
+groupez-les.</li>
+<li><strong>09:30</strong> Et choisissez vos mots. Écrivez : le modèle
+associe. Jamais : la variable cause.</li>
+<li><strong>09:37</strong> Cynthia Rudin va plus loin. Pour une décision
+grave, dit-elle, mieux vaut un modèle lisible dès le départ.</li>
+<li><strong>09:47</strong> Sur nos salaires, c’est possible : la
+régression enrichie prévoit aussi bien.</li>
+<li><strong>09:55</strong> Que retenir ?</li>
+<li><strong>09:59</strong> Un : pour l’importance, on mélange, et l’on
+regarde l’erreur monter.</li>
+<li><strong>10:06</strong> Deux : pour l’effet partiel, on regarde aussi
+chaque homme.</li>
+<li><strong>10:11</strong> Trois : Shapley partage tout, mais face à une
+référence.</li>
+<li><strong>10:17</strong> Quatre : on explique le modèle, pas le
+monde.</li>
+<li><strong>10:23</strong> Parfois, un modèle ne fait pas que prévoir.
+Il décide.</li>
+<li><strong>10:29</strong> La séance 6.5 parlera de crédit : à qui
+l’accorder, à qui le refuser, et est-ce juste ?</li>
+<li><strong>10:39</strong> À vous. a : un modèle prévoit 300 sans rien
+savoir, 420 avec A, 360 avec B, et 540 avec les deux.</li>
+<li><strong>10:47</strong> Quelles sont les valeurs de Shapley ? b :
+quatre salaires, 2, 4, 7, 9 ;</li>
+<li><strong>10:54</strong> des prévisions, 3, 3, 8, 8 ; et après un
+mélange, 8, 3, 3, 8. Quelle est l’importance ?</li>
+<li><strong>11:01</strong> c : l’importance d’une variable est nulle.
+Peut-on la dire inutile ?</li>
+<li><strong>11:08</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>11:13</strong> a : 150 pour A, 90 pour B, et leur somme fait
+bien 240. b : l’erreur passe de 1 à 13,5 ;</li>
+<li><strong>11:20</strong> l’importance vaut 12,5. c : non, elle a
+peut-être une jumelle.</li>
+<li><strong>11:27</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
