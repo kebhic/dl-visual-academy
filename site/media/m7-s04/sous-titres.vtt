@@ -1,0 +1,325 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:12.233
+Bienvenue. Aujourd'hui, les images sont faciles à obtenir.
+
+2
+00:00:13.033 --> 00:00:23.533
+Mais il faut quelqu'un pour dire ce qu'elles montrent : ceci est un champ, ceci est une usine. C'est long, et c'est cher.
+
+3
+00:00:24.333 --> 00:00:31.700
+Alors, bien souvent, l'économiste n'a que dix ou vingt images étiquetées. Que faire ?
+
+4
+00:00:34.200 --> 00:00:40.633
+À la fin, vous saurez : un, réutiliser un réseau entraîné sur autre chose.
+
+5
+00:00:41.433 --> 00:00:45.500
+Deux : réestimer la dernière couche, à la main.
+
+6
+00:00:46.300 --> 00:00:51.067
+Trois : dire quand cela aide, et quand cela n'aide pas.
+
+7
+00:00:51.867 --> 00:00:56.800
+Quatre : reconnaître une source qui a déjà vu la réponse.
+
+8
+00:00:58.600 --> 00:01:07.700
+L'idée est simple. Un réseau a deux parties. Des étages qui regardent. Et une dernière couche qui décide.
+
+9
+00:01:08.500 --> 00:01:16.500
+On prend un réseau entraîné sur beaucoup d'images, pour une autre question. C'est la source.
+
+10
+00:01:17.300 --> 00:01:27.633
+On garde ses étages, sans y toucher. On jette sa dernière couche, et l'on en met une nouvelle, pour nos quatre classes.
+
+11
+00:01:28.433 --> 00:01:39.367
+Les étages transforment une image en 64 nombres, que l'on appelle des traits. Il ne reste à estimer que 4 fois 65 poids : 260.
+
+12
+00:01:41.167 --> 00:01:51.500
+La dernière couche, à la main. Quatre images étiquetées, et un seul trait, z. La réponse y vaut 1 pour un sac, 0 sinon.
+
+13
+00:01:52.300 --> 00:01:58.900
+C'est une régression, tout simplement. La pente : 3 divisé par 10, soit 0,3.
+
+14
+00:01:59.700 --> 00:02:04.733
+La constante : 0,5, moins 0,3 fois 3. Cela fait moins 0,4.
+
+15
+00:02:05.533 --> 00:02:15.167
+Une nouvelle image arrive, avec un trait de 3,5. On prévoit 0,65. C'est plus que 0,5 : on dit que c'est un sac.
+
+16
+00:02:17.467 --> 00:02:26.386
+Mais avec 64 traits et vingt images, une régression ordinaire peut tout expliquer, et ne rien prévoir.
+
+17
+00:02:26.386 --> 00:02:30.233
+Il faut une pénalité, comme à la séance 7.2.
+
+18
+00:02:31.033 --> 00:02:38.567
+Avec une pénalité de 5, la pente devient 3 divisé par 15 : 0,2. Elle est plus prudente.
+
+19
+00:02:39.367 --> 00:02:50.667
+Comment la choisir ? Nous n'avons pas d'images à gaspiller pour le réglage. On laisse alors une image de côté, chacune à son tour.
+
+20
+00:02:51.467 --> 00:02:56.629
+Bonne nouvelle : en régression, inutile de tout recalculer.
+
+21
+00:02:56.629 --> 00:03:05.467
+Il suffit de diviser l'erreur par 1 moins h, où h mesure le poids de l'image sur sa propre prévision.
+
+22
+00:03:06.267 --> 00:03:13.356
+Pour l'image 1, sans pénalité : l'erreur ordinaire est de 0,10. Mais h vaut 0,65.
+
+23
+00:03:13.356 --> 00:03:19.133
+Sans elle, l'erreur aurait été de 0,286 : presque trois fois plus.
+
+24
+00:03:19.933 --> 00:03:25.733
+On garde la pénalité qui donne les plus petites erreurs de ce type.
+
+25
+00:03:27.533 --> 00:03:38.567
+Notre expérience. Le réseau source a vu 36 000 images de six articles : pantalons, pulls, robes, manteaux, chemises et baskets.
+
+26
+00:03:39.367 --> 00:03:48.733
+La cible : quatre articles que ce réseau n'a jamais vus. Des t-shirts, des sandales, des sacs, des bottines.
+
+27
+00:03:49.533 --> 00:03:59.600
+On donne de 5 à 100 images étiquetées par classe. Avec si peu d'images, la chance compte : on recommence vingt fois.
+
+28
+00:04:00.400 --> 00:04:07.433
+Et il faut un témoin : le même réseau, avec des poids au hasard, jamais entraîné.
+
+29
+00:04:09.233 --> 00:04:13.400
+Premier résultat, avec 20 étiquettes par classe.
+
+30
+00:04:14.200 --> 00:04:18.967
+Un modèle linéaire, posé sur les points bruts : 90,9 %.
+
+31
+00:04:19.767 --> 00:04:22.767
+Le réseau jamais entraîné : 92,5.
+
+32
+00:04:23.567 --> 00:04:27.900
+Le réseau appris : 92,3. Pas mieux que le hasard !
+
+33
+00:04:28.700 --> 00:04:34.767
+Il faut le dire clairement : ici, réutiliser un réseau ne sert à rien.
+
+34
+00:04:35.567 --> 00:04:47.533
+Pourquoi ? Les articles sont bien centrés, bien éclairés, sur un fond noir. La tâche est trop facile. Le réseau n'a rien à nous apprendre.
+
+35
+00:04:49.333 --> 00:04:58.867
+Mais le monde n'est pas si bien rangé. Dans une image satellite, un champ ou une usine peut être n'importe où.
+
+36
+00:04:59.667 --> 00:05:10.333
+Imitons cela. On pousse chaque image au hasard, jusqu'à cinq points, dans les deux sens. Et l'on refait toute l'expérience.
+
+37
+00:05:12.133 --> 00:05:17.867
+Second résultat. En bas, le nombre d'images étiquetées par classe.
+
+38
+00:05:18.667 --> 00:05:24.900
+Les points bruts s'effondrent : 64 % avec cinq étiquettes, 78 avec cent.
+
+39
+00:05:25.700 --> 00:05:30.633
+Le réseau jamais entraîné fait un peu mieux : de 66 à 84.
+
+40
+00:05:31.433 --> 00:05:37.933
+Et le réseau appris : 81 % avec cinq étiquettes seulement, et 90 avec cent.
+
+41
+00:05:38.733 --> 00:05:46.200
+Avec cinq étiquettes par classe, on gagne 16 points. Et cela, vingt tirages sur vingt.
+
+42
+00:05:48.000 --> 00:05:54.433
+Qu'est-ce que la source a transmis ? Pas les sacs : elle n'en a jamais vu.
+
+43
+00:05:55.233 --> 00:06:05.028
+Elle a appris autre chose. En voyant 36 000 images poussées au hasard, elle a appris que la place ne compte pas.
+
+44
+00:06:05.028 --> 00:06:09.400
+Vingt images ne suffisent pas pour apprendre cela.
+
+45
+00:06:10.700 --> 00:06:18.000
+Regardez ce que cela vaut. Le réseau appris, avec 10 étiquettes par classe : 84,1 %.
+
+46
+00:06:18.800 --> 00:06:22.700
+Les points bruts, avec 100 étiquettes : 77,6.
+
+47
+00:06:23.500 --> 00:06:30.867
+Et avec 400 : 80,0. Quarante fois plus de travail d'étiquetage, et toujours derrière.
+
+48
+00:06:31.667 --> 00:06:42.533
+Retenez cette règle. Le transfert aide quand la source enseigne quelque chose que nos quelques images ne peuvent pas montrer.
+
+49
+00:06:44.333 --> 00:06:53.000
+Il existe une autre astuce, gratuite. Si la place ne compte pas, on peut le dire soi-même au modèle.
+
+50
+00:06:53.800 --> 00:07:05.600
+On prend une image étiquetée, et l'on en fait quatre copies, poussées au hasard. Un sac poussé reste un sac : l'étiquette ne change pas.
+
+51
+00:07:06.400 --> 00:07:09.700
+Le réseau appris passe de 86,9 à 88,4.
+
+52
+00:07:10.500 --> 00:07:20.033
+Attention : la transformation doit garder le sens. Un chat retourné reste un chat. Un 6 retourné devient un 9.
+
+53
+00:07:21.833 --> 00:07:30.767
+Comparons maintenant tous les rivaux, sur les images poussées, selon le nombre d'étiquettes par classe.
+
+54
+00:07:31.567 --> 00:07:34.567
+Les points bruts, en dernier.
+
+55
+00:07:35.367 --> 00:07:40.833
+Un petit réseau appris de zéro, avec nos seules images : mieux.
+
+56
+00:07:41.633 --> 00:07:51.267
+Le même, en repoussant les images à chaque passage : beaucoup mieux. C'est un rival sérieux, et il est gratuit.
+
+57
+00:07:52.067 --> 00:07:59.867
+La source, dont on réestime la dernière couche : devant, tant que l'on a peu d'étiquettes.
+
+58
+00:08:00.667 --> 00:08:11.000
+Et si l'on réajuste tous les poids de la source, à petits pas, avec des images repoussées ? C'est le meilleur, partout.
+
+59
+00:08:11.800 --> 00:08:23.700
+Notez aussi qu'avec 50 étiquettes, le petit réseau rattrape la dernière couche seule. Plus on a d'images, moins on a besoin de la source.
+
+60
+00:08:25.500 --> 00:08:28.500
+Deux pièges, pour finir.
+
+61
+00:08:29.300 --> 00:08:38.125
+Premier piège. Prenons une autre source, entraînée, elle, sur des t-shirts, des sandales et des sacs.
+
+62
+00:08:38.125 --> 00:08:41.533
+On passe de 86,9 à 94,8 %. Magnifique ?
+
+63
+00:08:42.333 --> 00:08:54.500
+Non. Elle avait déjà vu nos articles. Ce n'est plus du transfert, c'est de la mémoire. Demandez toujours sur quoi la source a été entraînée.
+
+64
+00:08:55.300 --> 00:09:05.533
+Second piège : oublier la pénalité. Avec dix étiquettes et 64 traits, on tombe de 84,1 à 64,6. Tout le gain est perdu.
+
+65
+00:09:07.333 --> 00:09:17.400
+Cette idée a rendu possible une étude célèbre : celle de Jean et de ses collègues, en 2016, sur cinq pays d'Afrique.
+
+66
+00:09:18.200 --> 00:09:24.200
+Un : ils partent d'un réseau déjà entraîné sur des photos ordinaires.
+
+67
+00:09:25.000 --> 00:09:37.067
+Deux : ils l'entraînent à deviner, à partir de l'image de jour, les lumières de la nuit. Ces lumières existent partout, et ne coûtent rien.
+
+68
+00:09:37.867 --> 00:09:44.900
+Trois : ils réestiment la fin sur les enquêtes de niveau de vie, rares et chères.
+
+69
+00:09:45.700 --> 00:09:53.700
+Une étiquette abondante prépare le terrain pour une étiquette rare. C'est l'idée à emporter.
+
+70
+00:09:54.500 --> 00:10:00.878
+Avec une réserve. Une source entraînée ailleurs peut mal voir l'Algérie :
+
+71
+00:10:00.878 --> 00:10:07.867
+d'autres toits, d'autres champs, un désert. Il faut toujours vérifier sur place.
+
+72
+00:10:10.367 --> 00:10:15.733
+Retenons. On garde les étages, on réestime la dernière couche.
+
+73
+00:10:16.533 --> 00:10:22.433
+C'est utile si la source enseigne ce que nos images ne montrent pas.
+
+74
+00:10:23.233 --> 00:10:26.867
+C'est inutile si la tâche est déjà facile.
+
+75
+00:10:27.667 --> 00:10:35.200
+Et il faut toujours un témoin, plusieurs tirages, et une question : qu'a vu la source ?
+
+76
+00:10:37.800 --> 00:10:48.695
+À vous. a : quatre images ont pour traits 0, 2, 4 et 6, et pour réponses 0, 0, 1 et 1. Calculez la pente et la constante. b :
+
+77
+00:10:48.695 --> 00:10:53.961
+64 traits, trois classes. Combien de poids à réestimer ? c :
+
+78
+00:10:53.961 --> 00:11:01.333
+l'erreur ordinaire est de 0,2, et h vaut 0,5. Quelle est l'erreur sans cette image ?
+
+79
+00:11:02.133 --> 00:11:06.033
+Mettez la vidéo en pause. Voici les réponses.
+
+80
+00:11:06.833 --> 00:11:15.500
+a : la pente vaut 4 sur 20, soit 0,2, et la constante, moins 0,1. b : 3 fois 65, 195 poids. c : 0,4.
+
+81
+00:11:16.300 --> 00:11:21.233
+Les références sont dans le chapitre de cours. À bientôt.

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 7.4 — Apprendre avec peu d&#x27;images · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 7 · Les images comme donnée économique</a> › Séance 7.4</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 7 · Séance 7.4 sur 6 · 11 min 24 s</p>
+<h1>Apprendre avec peu d&#x27;images</h1>
+<p class='avertissement' role='note'><strong>Images réelles, déplacement simulé.</strong> Photos d&#x27;articles de mode (Fashion-MNIST, Zalando, 2017, licence MIT). Elles servent à apprendre la méthode ; elles ne disent rien de l&#x27;économie algérienne. Le déplacement des objets dans l&#x27;image est simulé. Sur des images bien centrées, réutiliser un réseau n&#x27;aide pas ; le cours le montre. Les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m7-s04/affiche.jpg" data-hls="../../../media/m7-s04/index.m3u8" aria-label="Apprendre avec peu d&#x27;images">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m7-s04/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M7_S04_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M7_S04_cours.pdf · 328 Ko</span></li>
+<li><a href='docs/DLVA_M7_S04_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M7_S04_exercices.pdf · 251 Ko</span></li>
+<li><a href='docs/DLVA_M7_S04_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M7_S04_tp.pdf · 385 Ko</span></li>
+<li><a href='docs/DLVA_M7_S04_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M7_S04_synthese.pdf · 151 Ko</span></li>
+<li><a href='docs/articles.gz' download>Données (compressées)</a> <span>articles.gz · 5,0 Mo</span></li>
+<li><a href='docs/sources.csv' download>Données</a> <span>sources.csv · 799 Ko</span></li>
+<li><a href='docs/tp_m7s04.R' download>Programme R</a> <span>tp_m7s04.R · 9 Ko</span></li>
+<li><a href='docs/tp_m7s04.py' download>Programme Python</a> <span>tp_m7s04.py · 9 Ko</span></li>
+<li><a href='docs/DLVA_M7_S04_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M7_S04_documents.zip · 6,4 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Aujourd’hui, les images sont
+faciles à obtenir.</li>
+<li><strong>00:13</strong> Mais il faut quelqu’un pour dire ce qu’elles
+montrent : ceci est un champ, ceci est une usine. C’est long, et c’est
+cher.</li>
+<li><strong>00:24</strong> Alors, bien souvent, l’économiste n’a que dix
+ou vingt images étiquetées. Que faire ?</li>
+<li><strong>00:34</strong> À la fin, vous saurez : un, réutiliser un
+réseau entraîné sur autre chose.</li>
+<li><strong>00:41</strong> Deux : réestimer la dernière couche, à la
+main.</li>
+<li><strong>00:46</strong> Trois : dire quand cela aide, et quand cela
+n’aide pas.</li>
+<li><strong>00:51</strong> Quatre : reconnaître une source qui a déjà vu
+la réponse.</li>
+<li><strong>00:58</strong> L’idée est simple. Un réseau a deux parties.
+Des étages qui regardent. Et une dernière couche qui décide.</li>
+<li><strong>01:08</strong> On prend un réseau entraîné sur beaucoup
+d’images, pour une autre question. C’est la source.</li>
+<li><strong>01:17</strong> On garde ses étages, sans y toucher. On jette
+sa dernière couche, et l’on en met une nouvelle, pour nos quatre
+classes.</li>
+<li><strong>01:28</strong> Les étages transforment une image en 64
+nombres, que l’on appelle des traits. Il ne reste à estimer que 4 fois
+65 poids : 260.</li>
+<li><strong>01:41</strong> La dernière couche, à la main. Quatre images
+étiquetées, et un seul trait, z. La réponse y vaut 1 pour un sac, 0
+sinon.</li>
+<li><strong>01:52</strong> C’est une régression, tout simplement. La
+pente : 3 divisé par 10, soit 0,3.</li>
+<li><strong>01:59</strong> La constante : 0,5, moins 0,3 fois 3. Cela
+fait moins 0,4.</li>
+<li><strong>02:05</strong> Une nouvelle image arrive, avec un trait de
+3,5. On prévoit 0,65. C’est plus que 0,5 : on dit que c’est un sac.</li>
+<li><strong>02:17</strong> Mais avec 64 traits et vingt images, une
+régression ordinaire peut tout expliquer, et ne rien prévoir.</li>
+<li><strong>02:26</strong> Il faut une pénalité, comme à la séance
+7.2.</li>
+<li><strong>02:31</strong> Avec une pénalité de 5, la pente devient 3
+divisé par 15 : 0,2. Elle est plus prudente.</li>
+<li><strong>02:39</strong> Comment la choisir ? Nous n’avons pas
+d’images à gaspiller pour le réglage. On laisse alors une image de côté,
+chacune à son tour.</li>
+<li><strong>02:51</strong> Bonne nouvelle : en régression, inutile de
+tout recalculer.</li>
+<li><strong>02:56</strong> Il suffit de diviser l’erreur par 1 moins h,
+où h mesure le poids de l’image sur sa propre prévision.</li>
+<li><strong>03:06</strong> Pour l’image 1, sans pénalité : l’erreur
+ordinaire est de 0,10. Mais h vaut 0,65.</li>
+<li><strong>03:13</strong> Sans elle, l’erreur aurait été de 0,286 :
+presque trois fois plus.</li>
+<li><strong>03:19</strong> On garde la pénalité qui donne les plus
+petites erreurs de ce type.</li>
+<li><strong>03:27</strong> Notre expérience. Le réseau source a vu 36
+000 images de six articles : pantalons, pulls, robes, manteaux, chemises
+et baskets.</li>
+<li><strong>03:39</strong> La cible : quatre articles que ce réseau n’a
+jamais vus. Des t-shirts, des sandales, des sacs, des bottines.</li>
+<li><strong>03:49</strong> On donne de 5 à 100 images étiquetées par
+classe. Avec si peu d’images, la chance compte : on recommence vingt
+fois.</li>
+<li><strong>04:00</strong> Et il faut un témoin : le même réseau, avec
+des poids au hasard, jamais entraîné.</li>
+<li><strong>04:09</strong> Premier résultat, avec 20 étiquettes par
+classe.</li>
+<li><strong>04:14</strong> Un modèle linéaire, posé sur les points bruts
+: 90,9 %.</li>
+<li><strong>04:19</strong> Le réseau jamais entraîné : 92,5.</li>
+<li><strong>04:23</strong> Le réseau appris : 92,3. Pas mieux que le
+hasard !</li>
+<li><strong>04:28</strong> Il faut le dire clairement : ici, réutiliser
+un réseau ne sert à rien.</li>
+<li><strong>04:35</strong> Pourquoi ? Les articles sont bien centrés,
+bien éclairés, sur un fond noir. La tâche est trop facile. Le réseau n’a
+rien à nous apprendre.</li>
+<li><strong>04:49</strong> Mais le monde n’est pas si bien rangé. Dans
+une image satellite, un champ ou une usine peut être n’importe où.</li>
+<li><strong>04:59</strong> Imitons cela. On pousse chaque image au
+hasard, jusqu’à cinq points, dans les deux sens. Et l’on refait toute
+l’expérience.</li>
+<li><strong>05:12</strong> Second résultat. En bas, le nombre d’images
+étiquetées par classe.</li>
+<li><strong>05:18</strong> Les points bruts s’effondrent : 64 % avec
+cinq étiquettes, 78 avec cent.</li>
+<li><strong>05:25</strong> Le réseau jamais entraîné fait un peu mieux :
+de 66 à 84.</li>
+<li><strong>05:31</strong> Et le réseau appris : 81 % avec cinq
+étiquettes seulement, et 90 avec cent.</li>
+<li><strong>05:38</strong> Avec cinq étiquettes par classe, on gagne 16
+points. Et cela, vingt tirages sur vingt.</li>
+<li><strong>05:48</strong> Qu’est-ce que la source a transmis ? Pas les
+sacs : elle n’en a jamais vu.</li>
+<li><strong>05:55</strong> Elle a appris autre chose. En voyant 36 000
+images poussées au hasard, elle a appris que la place ne compte
+pas.</li>
+<li><strong>06:05</strong> Vingt images ne suffisent pas pour apprendre
+cela.</li>
+<li><strong>06:10</strong> Regardez ce que cela vaut. Le réseau appris,
+avec 10 étiquettes par classe : 84,1 %.</li>
+<li><strong>06:18</strong> Les points bruts, avec 100 étiquettes :
+77,6.</li>
+<li><strong>06:23</strong> Et avec 400 : 80,0. Quarante fois plus de
+travail d’étiquetage, et toujours derrière.</li>
+<li><strong>06:31</strong> Retenez cette règle. Le transfert aide quand
+la source enseigne quelque chose que nos quelques images ne peuvent pas
+montrer.</li>
+<li><strong>06:44</strong> Il existe une autre astuce, gratuite. Si la
+place ne compte pas, on peut le dire soi-même au modèle.</li>
+<li><strong>06:53</strong> On prend une image étiquetée, et l’on en fait
+quatre copies, poussées au hasard. Un sac poussé reste un sac :
+l’étiquette ne change pas.</li>
+<li><strong>07:06</strong> Le réseau appris passe de 86,9 à 88,4.</li>
+<li><strong>07:10</strong> Attention : la transformation doit garder le
+sens. Un chat retourné reste un chat. Un 6 retourné devient un 9.</li>
+<li><strong>07:21</strong> Comparons maintenant tous les rivaux, sur les
+images poussées, selon le nombre d’étiquettes par classe.</li>
+<li><strong>07:31</strong> Les points bruts, en dernier.</li>
+<li><strong>07:35</strong> Un petit réseau appris de zéro, avec nos
+seules images : mieux.</li>
+<li><strong>07:41</strong> Le même, en repoussant les images à chaque
+passage : beaucoup mieux. C’est un rival sérieux, et il est
+gratuit.</li>
+<li><strong>07:52</strong> La source, dont on réestime la dernière
+couche : devant, tant que l’on a peu d’étiquettes.</li>
+<li><strong>08:00</strong> Et si l’on réajuste tous les poids de la
+source, à petits pas, avec des images repoussées ? C’est le meilleur,
+partout.</li>
+<li><strong>08:11</strong> Notez aussi qu’avec 50 étiquettes, le petit
+réseau rattrape la dernière couche seule. Plus on a d’images, moins on a
+besoin de la source.</li>
+<li><strong>08:25</strong> Deux pièges, pour finir.</li>
+<li><strong>08:29</strong> Premier piège. Prenons une autre source,
+entraînée, elle, sur des t-shirts, des sandales et des sacs.</li>
+<li><strong>08:38</strong> On passe de 86,9 à 94,8 %. Magnifique ?</li>
+<li><strong>08:42</strong> Non. Elle avait déjà vu nos articles. Ce
+n’est plus du transfert, c’est de la mémoire. Demandez toujours sur quoi
+la source a été entraînée.</li>
+<li><strong>08:55</strong> Second piège : oublier la pénalité. Avec dix
+étiquettes et 64 traits, on tombe de 84,1 à 64,6. Tout le gain est
+perdu.</li>
+<li><strong>09:07</strong> Cette idée a rendu possible une étude célèbre
+: celle de Jean et de ses collègues, en 2016, sur cinq pays
+d’Afrique.</li>
+<li><strong>09:18</strong> Un : ils partent d’un réseau déjà entraîné
+sur des photos ordinaires.</li>
+<li><strong>09:25</strong> Deux : ils l’entraînent à deviner, à partir
+de l’image de jour, les lumières de la nuit. Ces lumières existent
+partout, et ne coûtent rien.</li>
+<li><strong>09:37</strong> Trois : ils réestiment la fin sur les
+enquêtes de niveau de vie, rares et chères.</li>
+<li><strong>09:45</strong> Une étiquette abondante prépare le terrain
+pour une étiquette rare. C’est l’idée à emporter.</li>
+<li><strong>09:54</strong> Avec une réserve. Une source entraînée
+ailleurs peut mal voir l’Algérie :</li>
+<li><strong>10:00</strong> d’autres toits, d’autres champs, un désert.
+Il faut toujours vérifier sur place.</li>
+<li><strong>10:10</strong> Retenons. On garde les étages, on réestime la
+dernière couche.</li>
+<li><strong>10:16</strong> C’est utile si la source enseigne ce que nos
+images ne montrent pas.</li>
+<li><strong>10:23</strong> C’est inutile si la tâche est déjà
+facile.</li>
+<li><strong>10:27</strong> Et il faut toujours un témoin, plusieurs
+tirages, et une question : qu’a vu la source ?</li>
+<li><strong>10:37</strong> À vous. a : quatre images ont pour traits 0,
+2, 4 et 6, et pour réponses 0, 0, 1 et 1. Calculez la pente et la
+constante. b :</li>
+<li><strong>10:48</strong> 64 traits, trois classes. Combien de poids à
+réestimer ? c :</li>
+<li><strong>10:53</strong> l’erreur ordinaire est de 0,2, et h vaut 0,5.
+Quelle est l’erreur sans cette image ?</li>
+<li><strong>11:02</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>11:06</strong> a : la pente vaut 4 sur 20, soit 0,2, et la
+constante, moins 0,1. b : 3 fois 65, 195 poids. c : 0,4.</li>
+<li><strong>11:16</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

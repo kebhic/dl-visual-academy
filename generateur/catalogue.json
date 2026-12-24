@@ -387,6 +387,10 @@
   "m7-s03": {
    "titre": "Images réelles, pour apprendre la méthode.",
    "texte": "12 000 photos d'articles de mode (Fashion-MNIST, Zalando, 2017, licence MIT) ; une section utilise les 60 000 images d'apprentissage du fichier complet. Elles servent à apprendre la méthode ; elles ne disent rien de l'économie algérienne. Avec 6 000 images, le réseau à convolutions fait jeu égal avec des modèles plus simples. Les calculs à la main sont inventés."
+  },
+  "m7-s04": {
+   "titre": "Images réelles, déplacement simulé.",
+   "texte": "Photos d'articles de mode (Fashion-MNIST, Zalando, 2017, licence MIT). Elles servent à apprendre la méthode ; elles ne disent rien de l'économie algérienne. Le déplacement des objets dans l'image est simulé. Sur des images bien centrées, réutiliser un réseau n'aide pas ; le cours le montre. Les calculs à la main sont inventés."
   }
  },
  "parties": [
