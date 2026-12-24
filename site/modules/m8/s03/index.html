@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 8.3 — Apprendre des autres · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 8 · Plusieurs pays à la fois</a> › Séance 8.3</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 8 · Séance 8.3 sur 6 · 11 min 20 s</p>
+<h1>Apprendre des autres</h1>
+<p class='avertissement' role='note'><strong>Données réelles.</strong> Inflation annuelle de 89 pays, dont l&#x27;Algérie, 1990 à 2025 (Banque mondiale, d&#x27;après le FMI, licence CC BY 4.0). Ces pays n&#x27;ont jamais dépassé 40 % : on ne le sait qu&#x27;après coup, et avec les pays de crise le modèle commun échoue ; le cours le montre. Pour l&#x27;Algérie seule, vingt années ne suffisent pas pour affirmer un gain. Les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m8-s03/affiche.jpg" data-hls="../../../media/m8-s03/index.m3u8" aria-label="Apprendre des autres">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m8-s03/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M8_S03_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M8_S03_cours.pdf · 495 Ko</span></li>
+<li><a href='docs/DLVA_M8_S03_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M8_S03_exercices.pdf · 250 Ko</span></li>
+<li><a href='docs/DLVA_M8_S03_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M8_S03_tp.pdf · 374 Ko</span></li>
+<li><a href='docs/DLVA_M8_S03_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M8_S03_synthese.pdf · 146 Ko</span></li>
+<li><a href='docs/inflation_pays.csv' download>Données</a> <span>inflation_pays.csv · 30 Ko</span></li>
+<li><a href='docs/tp_m8s03.R' download>Programme R</a> <span>tp_m8s03.R · 7 Ko</span></li>
+<li><a href='docs/tp_m8s03.py' download>Programme Python</a> <span>tp_m8s03.py · 7 Ko</span></li>
+<li><a href='docs/DLVA_M8_S03_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M8_S03_documents.zip · 1,6 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue dans le module 8. Un pays n’a
+qu’une histoire. Trente-six années d’inflation, c’est peu pour
+apprendre.</li>
+<li><strong>00:17</strong> Mais les autres pays ont aussi une
+histoire.</li>
+<li><strong>00:22</strong> Peut-on apprendre des autres, pour mieux
+prévoir l’Algérie ?</li>
+<li><strong>00:30</strong> À la fin, vous saurez : un, choisir entre un
+modèle par pays, un modèle pour tous, et un mélange.</li>
+<li><strong>00:39</strong> Deux : calculer ce mélange à la main.</li>
+<li><strong>00:43</strong> Trois : le tester honnêtement, sans regarder
+l’avenir.</li>
+<li><strong>00:48</strong> Quatre : dire quand les autres pays aident,
+et quand ils nuisent.</li>
+<li><strong>00:56</strong> Il y a trois façons d’apprendre.</li>
+<li><strong>01:00</strong> La première : un modèle par pays. Chacun
+apprend de sa seule histoire.</li>
+<li><strong>01:06</strong> On respecte les différences. Mais, avec peu
+d’années, on prend le hasard pour une règle.</li>
+<li><strong>01:14</strong> La deuxième : un seul modèle pour tous. On a
+beaucoup d’observations. Mais on traite la Suisse et l’Algérie de la
+même façon.</li>
+<li><strong>01:26</strong> La troisième : le mélange. Chaque pays garde
+son modèle, mais on le rapproche du modèle commun. Où placer le milieu ?
+C’est tout le sujet.</li>
+<li><strong>01:40</strong> Commençons par une moyenne, à la main. Un
+pays a quatre années d’histoire : 9, 7, 10 et 6 % d’inflation.</li>
+<li><strong>01:49</strong> Sa moyenne est 8. Celle des autres pays est
+4. Ajoutons à ce pays quatre années fictives, toutes égales à 4.</li>
+<li><strong>02:00</strong> Le mélange : 4 fois 8, plus 4 fois 4, le tout
+divisé par 8. Cela fait 6. À mi-chemin.</li>
+<li><strong>02:08</strong> Sans année fictive, on reste à 8. Avec douze,
+on descend à 5. Tout dépend donc de ce nombre d’années fictives.
+Appelons-le k.</li>
+<li><strong>02:20</strong> Combien d’années fictives faut-il ? Deux
+choses comptent.</li>
+<li><strong>02:26</strong> Le hasard, d’une année à l’autre. Et la vraie
+différence entre les pays.</li>
+<li><strong>02:33</strong> Le bon k est le rapport des deux variances.
+Par exemple 16 divisé par 4 : quatre années fictives.</li>
+<li><strong>02:42</strong> Si les années sont très agitées, on écoute
+davantage les autres.</li>
+<li><strong>02:49</strong> Si les pays sont très différents, on écoute
+davantage le pays.</li>
+<li><strong>02:55</strong> Et plus un pays a d’histoire, plus il garde
+sa voix. Avec 36 années, il pèse 90 %.</li>
+<li><strong>03:04</strong> Pour prévoir, on relie chaque année à la
+suivante, par une droite. Voici trois couples pour un pays : 2 puis 4, 4
+puis 4, 6 puis 7.</li>
+<li><strong>03:16</strong> La pente : 6 divisé par 8, soit 0,75.</li>
+<li><strong>03:20</strong> La constante : 5, moins 0,75 fois 4. Cela
+fait 2.</li>
+<li><strong>03:25</strong> Après une année à 6 %, ce pays prévoit donc
+6,5 %.</li>
+<li><strong>03:30</strong> Mais la droite de tous les pays, ici 2 plus
+la moitié, prévoit 5 %.</li>
+<li><strong>03:37</strong> Pour mélanger deux droites, l’idée ne change
+pas.</li>
+<li><strong>03:41</strong> On ajoute au pays k couples fictifs, placés
+sur la droite commune, et l’on refait la droite.</li>
+<li><strong>03:51</strong> Les données sont réelles. L’inflation
+annuelle de 89 pays, de 1990 à 2025, publiée par la Banque
+mondiale.</li>
+<li><strong>04:01</strong> Voici dix de ces pays, en gris. En bleu, le
+pays médian : la moitié des pays sont au-dessus, la moitié en
+dessous.</li>
+<li><strong>04:12</strong> Et l’Algérie. Presque 32 % en 1992. Puis une
+longue baisse. Et 1,4 % en 2025.</li>
+<li><strong>04:19</strong> Une limite, dite tout de suite. Nous gardons
+les pays qui n’ont jamais dépassé 40 %.</li>
+<li><strong>04:26</strong> Or cela, on ne le sait qu’après coup. Nous y
+reviendrons.</li>
+<li><strong>04:33</strong> Comment tester ? Sans jamais regarder
+l’avenir.</li>
+<li><strong>04:38</strong> Pour prévoir 2006, on n’utilise que les
+années jusqu’à 2005.</li>
+<li><strong>04:44</strong> Puis on avance d’un an, et l’on
+recommence.</li>
+<li><strong>04:49</strong> Et ainsi de suite, jusqu’à 2025. Cela fait
+vingt années, pour 89 pays.</li>
+<li><strong>04:55</strong> Le nombre k se choisit de la même façon : on
+prend celui qui a le mieux marché jusque-là.</li>
+<li><strong>05:04</strong> Il faut un témoin, très simple : l’an
+prochain sera comme cette année.</li>
+<li><strong>05:11</strong> Et l’on mesure l’erreur : l’écart moyen, en
+points d’inflation.</li>
+<li><strong>05:18</strong> Un exemple complet. En 2024, l’inflation
+était de 4,05 % en Algérie. Que prévoir pour 2025 ?</li>
+<li><strong>05:27</strong> L’Algérie seule, avec toute son histoire :
+0,99, plus 0,842 fois 4,05. Cela donne 4,40.</li>
+<li><strong>05:35</strong> Avec cinq couples seulement, la droite est
+peu crédible : elle prévoit 5,76.</li>
+<li><strong>05:43</strong> Ajoutons dix couples fictifs : on revient à
+4,41.</li>
+<li><strong>05:48</strong> Et le modèle commun dit 4,01.</li>
+<li><strong>05:51</strong> La vraie valeur ? 1,42 %. Tous se sont
+trompés, et de beaucoup.</li>
+<li><strong>05:57</strong> Une seule année ne juge pas un modèle. Il
+faut les vingt années, et les 89 pays.</li>
+<li><strong>06:06</strong> Premier résultat. Chaque pays utilise toute
+son histoire.</li>
+<li><strong>06:11</strong> Dire « comme l’an dernier » : 2,09 points
+d’erreur.</li>
+<li><strong>06:17</strong> Un modèle par pays : 2,03.</li>
+<li><strong>06:21</strong> Un modèle pour tous : 1,98.</li>
+<li><strong>06:24</strong> Et le mélange : 1,94. C’est le meilleur.</li>
+<li><strong>06:29</strong> Mais soyons honnêtes : le gain est petit.
+Moins d’un dixième de point sur le modèle par pays.</li>
+<li><strong>06:37</strong> Et il ne profite qu’à 53 pays sur 89. Quand
+un pays a déjà une longue histoire, les autres lui apprennent peu.</li>
+<li><strong>06:49</strong> Second résultat. Imaginons que chaque pays
+n’ait que ses cinq, huit ou douze dernières années pour apprendre.</li>
+<li><strong>06:59</strong> Le témoin ne change pas : 2,09.</li>
+<li><strong>07:03</strong> Le modèle par pays s’effondre. Avec cinq
+années : 2,71. C’est pire que le témoin !</li>
+<li><strong>07:11</strong> Le mélange, lui, ne bouge presque pas : 1,96
+avec cinq années seulement.</li>
+<li><strong>07:18</strong> C’est 27 % d’erreur en moins que le modèle
+par pays. Le mélange gagne dans 82 pays sur 89.</li>
+<li><strong>07:26</strong> Voilà quand les autres sont utiles : quand
+notre propre histoire est courte.</li>
+<li><strong>07:34</strong> Combien d’autres pays faut-il ? On les tire
+au hasard, sans jamais y mettre le pays à prévoir.</li>
+<li><strong>07:43</strong> Un seul autre pays est un mauvais professeur
+: 2,43.</li>
+<li><strong>07:48</strong> Cinq : 2,08.</li>
+<li><strong>07:52</strong> Dix : 2,03.</li>
+<li><strong>07:56</strong> Trente : 1,99.</li>
+<li><strong>08:00</strong> Et les 88 autres : 1,99 aussi. Trente
+suffisent.</li>
+<li><strong>08:05</strong> Pourquoi ? Parce que les chocs sont communs.
+En 2022, l’inflation a monté presque partout.</li>
+<li><strong>08:12</strong> Un pays de plus, qui a vécu les mêmes années,
+n’apporte pas une histoire vraiment nouvelle.</li>
+<li><strong>08:22</strong> Et pour l’Algérie ?</li>
+<li><strong>08:26</strong> Comme l’an dernier : 2,02.</li>
+<li><strong>08:30</strong> Le modèle de l’Algérie seule : 1,89.</li>
+<li><strong>08:34</strong> Le mélange : 1,87.</li>
+<li><strong>08:38</strong> Et le modèle commun : 1,77. Le meilleur.</li>
+<li><strong>08:42</strong> Faut-il s’en réjouir ? Prudence. Sur
+l’Algérie seule, le gain est de 0,12 point, avec une erreur type de
+0,16. On ne peut rien affirmer.</li>
+<li><strong>08:54</strong> Vingt années, c’est vingt expériences
+seulement. Et ajouter des pays n’y change rien : ils vivent les mêmes
+chocs, les mêmes années.</li>
+<li><strong>09:08</strong> Revenons à notre limite. Que se passe-t-il si
+l’on remet les 25 pays qui ont dépassé 40 % ?</li>
+<li><strong>09:16</strong> Certains ont connu des milliers de pour cent
+en une seule année.</li>
+<li><strong>09:22</strong> Le témoin résiste : 2,43.</li>
+<li><strong>09:26</strong> Le modèle par pays : 4,66.</li>
+<li><strong>09:30</strong> Le modèle pour tous : 6,03. C’est un
+désastre.</li>
+<li><strong>09:34</strong> Et le mélange n’y échappe pas : 5,43.</li>
+<li><strong>09:38</strong> Pourquoi ? Les moindres carrés mettent les
+écarts au carré. Quelques années extrêmes décident alors de la droite de
+tout le monde.</li>
+<li><strong>09:50</strong> On n’apprend des autres que s’ils vivent dans
+un monde comparable. Avant de réunir des pays, regardez toujours les
+valeurs extrêmes.</li>
+<li><strong>10:04</strong> Retenons. Le mélange, c’est k années
+fictives, empruntées aux autres pays.</li>
+<li><strong>10:12</strong> Il est très utile quand l’histoire est
+courte. Il l’est peu quand elle est longue.</li>
+<li><strong>10:20</strong> Pour juger un gain, on compte les années, et
+non les pays.</li>
+<li><strong>10:25</strong> Et l’on regarde les valeurs extrêmes avant de
+réunir.</li>
+<li><strong>10:33</strong> À vous. a : un pays a trois années
+d’histoire, de moyenne 10. Les autres sont à 4, et k vaut 6. Calculez le
+mélange. b :</li>
+<li><strong>10:43</strong> la variance est de 30 dans un pays, et de 5
+entre les pays. Que vaut k ? c :</li>
+<li><strong>10:50</strong> la droite commune est 1 plus 0,6 fois x. Que
+prévoit-elle après une année à 4 % ?</li>
+<li><strong>10:58</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>11:02</strong> a : 30 plus 24, divisé par 9, soit 6. b : 30
+sur 5, soit 6 années fictives. c : 1 plus 2,4, soit 3,4 %.</li>
+<li><strong>11:12</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

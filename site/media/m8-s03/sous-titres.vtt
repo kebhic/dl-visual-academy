@@ -1,0 +1,377 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:17.000
+Bienvenue dans le module 8. Un pays n'a qu'une histoire. Trente-six années d'inflation, c'est peu pour apprendre.
+
+2
+00:00:17.800 --> 00:00:21.600
+Mais les autres pays ont aussi une histoire.
+
+3
+00:00:22.400 --> 00:00:27.600
+Peut-on apprendre des autres, pour mieux prévoir l'Algérie ?
+
+4
+00:00:30.100 --> 00:00:38.533
+À la fin, vous saurez : un, choisir entre un modèle par pays, un modèle pour tous, et un mélange.
+
+5
+00:00:39.333 --> 00:00:42.533
+Deux : calculer ce mélange à la main.
+
+6
+00:00:43.333 --> 00:00:48.000
+Trois : le tester honnêtement, sans regarder l'avenir.
+
+7
+00:00:48.800 --> 00:00:54.433
+Quatre : dire quand les autres pays aident, et quand ils nuisent.
+
+8
+00:00:56.233 --> 00:00:59.233
+Il y a trois façons d'apprendre.
+
+9
+00:01:00.033 --> 00:01:06.147
+La première : un modèle par pays. Chacun apprend de sa seule histoire.
+
+10
+00:01:06.147 --> 00:01:13.833
+On respecte les différences. Mais, avec peu d'années, on prend le hasard pour une règle.
+
+11
+00:01:14.633 --> 00:01:25.500
+La deuxième : un seul modèle pour tous. On a beaucoup d'observations. Mais on traite la Suisse et l'Algérie de la même façon.
+
+12
+00:01:26.300 --> 00:01:38.267
+La troisième : le mélange. Chaque pays garde son modèle, mais on le rapproche du modèle commun. Où placer le milieu ? C'est tout le sujet.
+
+13
+00:01:40.067 --> 00:01:49.100
+Commençons par une moyenne, à la main. Un pays a quatre années d'histoire : 9, 7, 10 et 6 % d'inflation.
+
+14
+00:01:49.900 --> 00:01:59.267
+Sa moyenne est 8. Celle des autres pays est 4. Ajoutons à ce pays quatre années fictives, toutes égales à 4.
+
+15
+00:02:00.067 --> 00:02:07.433
+Le mélange : 4 fois 8, plus 4 fois 4, le tout divisé par 8. Cela fait 6. À mi-chemin.
+
+16
+00:02:08.233 --> 00:02:19.100
+Sans année fictive, on reste à 8. Avec douze, on descend à 5. Tout dépend donc de ce nombre d'années fictives. Appelons-le k.
+
+17
+00:02:20.900 --> 00:02:25.833
+Combien d'années fictives faut-il ? Deux choses comptent.
+
+18
+00:02:26.633 --> 00:02:32.867
+Le hasard, d'une année à l'autre. Et la vraie différence entre les pays.
+
+19
+00:02:33.667 --> 00:02:42.100
+Le bon k est le rapport des deux variances. Par exemple 16 divisé par 4 : quatre années fictives.
+
+20
+00:02:42.900 --> 00:02:48.433
+Si les années sont très agitées, on écoute davantage les autres.
+
+21
+00:02:49.233 --> 00:02:54.600
+Si les pays sont très différents, on écoute davantage le pays.
+
+22
+00:02:55.400 --> 00:03:02.500
+Et plus un pays a d'histoire, plus il garde sa voix. Avec 36 années, il pèse 90 %.
+
+23
+00:03:04.300 --> 00:03:15.667
+Pour prévoir, on relie chaque année à la suivante, par une droite. Voici trois couples pour un pays : 2 puis 4, 4 puis 4, 6 puis 7.
+
+24
+00:03:16.467 --> 00:03:19.667
+La pente : 6 divisé par 8, soit 0,75.
+
+25
+00:03:20.467 --> 00:03:24.700
+La constante : 5, moins 0,75 fois 4. Cela fait 2.
+
+26
+00:03:25.500 --> 00:03:29.833
+Après une année à 6 %, ce pays prévoit donc 6,5 %.
+
+27
+00:03:30.633 --> 00:03:36.433
+Mais la droite de tous les pays, ici 2 plus la moitié, prévoit 5 %.
+
+28
+00:03:37.233 --> 00:03:41.519
+Pour mélanger deux droites, l'idée ne change pas.
+
+29
+00:03:41.519 --> 00:03:49.567
+On ajoute au pays k couples fictifs, placés sur la droite commune, et l'on refait la droite.
+
+30
+00:03:51.367 --> 00:04:00.567
+Les données sont réelles. L'inflation annuelle de 89 pays, de 1990 à 2025, publiée par la Banque mondiale.
+
+31
+00:04:01.367 --> 00:04:11.267
+Voici dix de ces pays, en gris. En bleu, le pays médian : la moitié des pays sont au-dessus, la moitié en dessous.
+
+32
+00:04:12.067 --> 00:04:18.733
+Et l'Algérie. Presque 32 % en 1992. Puis une longue baisse. Et 1,4 % en 2025.
+
+33
+00:04:19.533 --> 00:04:26.881
+Une limite, dite tout de suite. Nous gardons les pays qui n'ont jamais dépassé 40 %.
+
+34
+00:04:26.881 --> 00:04:31.867
+Or cela, on ne le sait qu'après coup. Nous y reviendrons.
+
+35
+00:04:33.667 --> 00:04:37.733
+Comment tester ? Sans jamais regarder l'avenir.
+
+36
+00:04:38.533 --> 00:04:43.733
+Pour prévoir 2006, on n'utilise que les années jusqu'à 2005.
+
+37
+00:04:44.533 --> 00:04:48.267
+Puis on avance d'un an, et l'on recommence.
+
+38
+00:04:49.067 --> 00:04:55.133
+Et ainsi de suite, jusqu'à 2025. Cela fait vingt années, pour 89 pays.
+
+39
+00:04:55.933 --> 00:05:03.667
+Le nombre k se choisit de la même façon : on prend celui qui a le mieux marché jusque-là.
+
+40
+00:05:04.467 --> 00:05:10.533
+Il faut un témoin, très simple : l'an prochain sera comme cette année.
+
+41
+00:05:11.333 --> 00:05:16.800
+Et l'on mesure l'erreur : l'écart moyen, en points d'inflation.
+
+42
+00:05:18.600 --> 00:05:26.600
+Un exemple complet. En 2024, l'inflation était de 4,05 % en Algérie. Que prévoir pour 2025 ?
+
+43
+00:05:27.400 --> 00:05:34.933
+L'Algérie seule, avec toute son histoire : 0,99, plus 0,842 fois 4,05. Cela donne 4,40.
+
+44
+00:05:35.733 --> 00:05:42.333
+Avec cinq couples seulement, la droite est peu crédible : elle prévoit 5,76.
+
+45
+00:05:43.133 --> 00:05:47.367
+Ajoutons dix couples fictifs : on revient à 4,41.
+
+46
+00:05:48.167 --> 00:05:51.133
+Et le modèle commun dit 4,01.
+
+47
+00:05:51.933 --> 00:05:57.440
+La vraie valeur ? 1,42 %. Tous se sont trompés, et de beaucoup.
+
+48
+00:05:57.440 --> 00:06:04.433
+Une seule année ne juge pas un modèle. Il faut les vingt années, et les 89 pays.
+
+49
+00:06:06.233 --> 00:06:11.167
+Premier résultat. Chaque pays utilise toute son histoire.
+
+50
+00:06:11.967 --> 00:06:16.400
+Dire « comme l'an dernier » : 2,09 points d'erreur.
+
+51
+00:06:17.200 --> 00:06:20.200
+Un modèle par pays : 2,03.
+
+52
+00:06:21.000 --> 00:06:24.000
+Un modèle pour tous : 1,98.
+
+53
+00:06:24.800 --> 00:06:28.267
+Et le mélange : 1,94. C'est le meilleur.
+
+54
+00:06:29.067 --> 00:06:37.133
+Mais soyons honnêtes : le gain est petit. Moins d'un dixième de point sur le modèle par pays.
+
+55
+00:06:37.933 --> 00:06:47.467
+Et il ne profite qu'à 53 pays sur 89. Quand un pays a déjà une longue histoire, les autres lui apprennent peu.
+
+56
+00:06:49.267 --> 00:06:58.733
+Second résultat. Imaginons que chaque pays n'ait que ses cinq, huit ou douze dernières années pour apprendre.
+
+57
+00:06:59.533 --> 00:07:02.533
+Le témoin ne change pas : 2,09.
+
+58
+00:07:03.333 --> 00:07:10.433
+Le modèle par pays s'effondre. Avec cinq années : 2,71. C'est pire que le témoin !
+
+59
+00:07:11.233 --> 00:07:17.467
+Le mélange, lui, ne bouge presque pas : 1,96 avec cinq années seulement.
+
+60
+00:07:18.267 --> 00:07:26.128
+C'est 27 % d'erreur en moins que le modèle par pays. Le mélange gagne dans 82 pays sur 89.
+
+61
+00:07:26.128 --> 00:07:32.767
+Voilà quand les autres sont utiles : quand notre propre histoire est courte.
+
+62
+00:07:34.567 --> 00:07:42.733
+Combien d'autres pays faut-il ? On les tire au hasard, sans jamais y mettre le pays à prévoir.
+
+63
+00:07:43.533 --> 00:07:48.033
+Un seul autre pays est un mauvais professeur : 2,43.
+
+64
+00:07:48.833 --> 00:07:51.833
+Cinq : 2,08.
+
+65
+00:07:52.633 --> 00:07:55.600
+Dix : 2,03.
+
+66
+00:07:56.400 --> 00:07:59.367
+Trente : 1,99.
+
+67
+00:08:00.167 --> 00:08:04.333
+Et les 88 autres : 1,99 aussi. Trente suffisent.
+
+68
+00:08:05.133 --> 00:08:12.990
+Pourquoi ? Parce que les chocs sont communs. En 2022, l'inflation a monté presque partout.
+
+69
+00:08:12.990 --> 00:08:20.933
+Un pays de plus, qui a vécu les mêmes années, n'apporte pas une histoire vraiment nouvelle.
+
+70
+00:08:22.733 --> 00:08:25.733
+Et pour l'Algérie ?
+
+71
+00:08:26.533 --> 00:08:29.533
+Comme l'an dernier : 2,02.
+
+72
+00:08:30.333 --> 00:08:33.433
+Le modèle de l'Algérie seule : 1,89.
+
+73
+00:08:34.233 --> 00:08:37.233
+Le mélange : 1,87.
+
+74
+00:08:38.033 --> 00:08:41.500
+Et le modèle commun : 1,77. Le meilleur.
+
+75
+00:08:42.300 --> 00:08:54.100
+Faut-il s'en réjouir ? Prudence. Sur l'Algérie seule, le gain est de 0,12 point, avec une erreur type de 0,16. On ne peut rien affirmer.
+
+76
+00:08:54.900 --> 00:09:06.367
+Vingt années, c'est vingt expériences seulement. Et ajouter des pays n'y change rien : ils vivent les mêmes chocs, les mêmes années.
+
+77
+00:09:08.167 --> 00:09:16.112
+Revenons à notre limite. Que se passe-t-il si l'on remet les 25 pays qui ont dépassé 40 % ?
+
+78
+00:09:16.112 --> 00:09:21.700
+Certains ont connu des milliers de pour cent en une seule année.
+
+79
+00:09:22.500 --> 00:09:25.500
+Le témoin résiste : 2,43.
+
+80
+00:09:26.300 --> 00:09:29.267
+Le modèle par pays : 4,66.
+
+81
+00:09:30.067 --> 00:09:34.033
+Le modèle pour tous : 6,03. C'est un désastre.
+
+82
+00:09:34.833 --> 00:09:38.033
+Et le mélange n'y échappe pas : 5,43.
+
+83
+00:09:38.833 --> 00:09:50.133
+Pourquoi ? Les moindres carrés mettent les écarts au carré. Quelques années extrêmes décident alors de la droite de tout le monde.
+
+84
+00:09:50.933 --> 00:10:02.400
+On n'apprend des autres que s'ils vivent dans un monde comparable. Avant de réunir des pays, regardez toujours les valeurs extrêmes.
+
+85
+00:10:04.900 --> 00:10:11.333
+Retenons. Le mélange, c'est k années fictives, empruntées aux autres pays.
+
+86
+00:10:12.133 --> 00:10:19.233
+Il est très utile quand l'histoire est courte. Il l'est peu quand elle est longue.
+
+87
+00:10:20.033 --> 00:10:25.067
+Pour juger un gain, on compte les années, et non les pays.
+
+88
+00:10:25.867 --> 00:10:30.467
+Et l'on regarde les valeurs extrêmes avant de réunir.
+
+89
+00:10:33.067 --> 00:10:43.527
+À vous. a : un pays a trois années d'histoire, de moyenne 10. Les autres sont à 4, et k vaut 6. Calculez le mélange. b :
+
+90
+00:10:43.527 --> 00:10:50.194
+la variance est de 30 dans un pays, et de 5 entre les pays. Que vaut k ? c :
+
+91
+00:10:50.194 --> 00:10:57.300
+la droite commune est 1 plus 0,6 fois x. Que prévoit-elle après une année à 4 % ?
+
+92
+00:10:58.100 --> 00:11:02.000
+Mettez la vidéo en pause. Voici les réponses.
+
+93
+00:11:02.800 --> 00:11:11.733
+a : 30 plus 24, divisé par 9, soit 6. b : 30 sur 5, soit 6 années fictives. c : 1 plus 2,4, soit 3,4 %.
+
+94
+00:11:12.533 --> 00:11:17.467
+Les références sont dans le chapitre de cours. À bientôt.
