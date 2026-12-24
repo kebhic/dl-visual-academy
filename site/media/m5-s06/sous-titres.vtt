@@ -1,0 +1,329 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:11.267
+Bienvenue dans la dernière séance de ce module.
+
+2
+00:00:12.067 --> 00:00:23.533
+À la séance 5.4, le ton des rapports de la Banque d'Algérie suivait la variation de l'inflation. Corrélation : 0,65. C'est beaucoup.
+
+3
+00:00:24.333 --> 00:00:30.833
+Peut-on s'en servir pour prévoir ? C'est la vraie question de l'économiste.
+
+4
+00:00:33.333 --> 00:00:37.933
+À la fin, vous saurez : un, dater chaque information.
+
+5
+00:00:38.733 --> 00:00:42.467
+Deux : comparer à une référence sans texte.
+
+6
+00:00:43.267 --> 00:00:48.033
+Trois : reconnaître une corrélation trouvée par hasard.
+
+7
+00:00:48.833 --> 00:00:51.833
+Quatre : lire un résultat nul.
+
+8
+00:00:53.633 --> 00:00:59.100
+Prenons le rapport sur l'année 2023. Quand pouvait-on le lire ?
+
+9
+00:00:59.900 --> 00:01:02.900
+Il raconte l'année 2023.
+
+10
+00:01:03.700 --> 00:01:06.900
+Sa couverture est datée de juin 2024.
+
+11
+00:01:07.700 --> 00:01:10.700
+Son fichier est créé en août.
+
+12
+00:01:11.500 --> 00:01:16.867
+Nous comptons trois mois après la couverture : septembre 2024.
+
+13
+00:01:17.667 --> 00:01:25.833
+Et nous voulons prévoir l'inflation d'août 2025, un an plus loin que le dernier chiffre connu.
+
+14
+00:01:26.633 --> 00:01:34.057
+Pour les 23 rapports, la couverture est datée de 4 à 12 mois après la fin de l'année.
+
+15
+00:01:34.057 --> 00:01:40.433
+Quand le texte arrive, les chiffres de l'année racontée sont déjà connus.
+
+16
+00:01:42.233 --> 00:01:54.400
+Imaginons un étudiant qui oublie la date. Il « prévoit » l'inflation de 2023 avec le rapport sur 2023. Et ainsi de suite, année après année.
+
+17
+00:01:55.200 --> 00:01:59.633
+Sans le ton, son erreur moyenne est de 2,91 points.
+
+18
+00:02:00.433 --> 00:02:05.533
+Avec le ton : 2,61. Dix pour cent de moins. Il est content.
+
+19
+00:02:06.333 --> 00:02:15.000
+Mais ce rapport est paru après l'année qu'il « prévoit ». C'est une machine à voyager dans le temps.
+
+20
+00:02:15.800 --> 00:02:18.800
+Il ne prévoit pas. Il raconte.
+
+21
+00:02:20.600 --> 00:02:29.598
+Faisons-le bien. À la date où le rapport est disponible, on connaît déjà l'inflation du mois précédent.
+
+22
+00:02:29.598 --> 00:02:35.800
+Appelons-la x. On veut prévoir y : de combien elle va changer en un an.
+
+23
+00:02:36.600 --> 00:02:40.400
+Voici les 23 rapports. Un point par rapport.
+
+24
+00:02:41.200 --> 00:02:52.933
+Quand l'inflation est haute, elle redescend. Quand elle est basse, elle remonte. Une droite suffit : c'est notre référence, sans texte.
+
+25
+00:02:53.733 --> 00:03:01.071
+Sur les 23 rapports, y vaut 4,60 moins x. L'inflation prévue est donc toujours 4,60.
+
+26
+00:03:01.071 --> 00:03:08.233
+À un an, l'inflation d'aujourd'hui n'apprend presque rien : on prévoit la moyenne.
+
+27
+00:03:09.033 --> 00:03:15.900
+La question devient précise : le ton ajoute-t-il quelque chose à cette droite ?
+
+28
+00:03:17.700 --> 00:03:24.200
+Comment comparer deux modèles ? Un exemple inventé, avec quatre prévisions.
+
+29
+00:03:25.000 --> 00:03:30.467
+Les erreurs du modèle A. L'erreur moyenne, la RMSE, vaut 1,323.
+
+30
+00:03:31.267 --> 00:03:34.267
+Celles du modèle B : 2,291.
+
+31
+00:03:35.067 --> 00:03:42.167
+La différence des carrés : 3, 3, 5, 3. Somme : 14. A gagne quatre fois sur quatre.
+
+32
+00:03:42.967 --> 00:03:53.300
+Est-ce une preuve ? Si les deux modèles se valaient, chaque différence aurait pu avoir l'autre signe. Cela fait 16 cas.
+
+33
+00:03:54.100 --> 00:04:01.964
+La somme n'atteint 14, en valeur absolue, que dans 2 cas : tout en plus, ou tout en moins.
+
+34
+00:04:01.964 --> 00:04:09.567
+La probabilité vaut 2 sur 16, soit 0,125. Quatre victoires sur quatre ne suffisent pas.
+
+35
+00:04:11.367 --> 00:04:21.600
+Le plan était écrit avant de calculer. On avance pas à pas : à chaque date, seulement ce qui est connu. 15 prévisions.
+
+36
+00:04:22.400 --> 00:04:27.433
+Si l'on prévoit que rien ne change : 4,26 points d'erreur.
+
+37
+00:04:28.233 --> 00:04:31.200
+Avec la droite, sans texte : 3,16.
+
+38
+00:04:32.000 --> 00:04:36.867
+Avec la droite et le ton : 3,32. L'erreur ne baisse pas.
+
+39
+00:04:37.667 --> 00:04:43.467
+Avec le nombre de fois où l'on parle d'inflation : 3,49. Pas mieux.
+
+40
+00:04:44.267 --> 00:04:56.067
+Le ton n'améliore pas la prévision. Il fait mieux 5 fois sur 15 seulement. Avec un délai de zéro ou de six mois, la réponse est la même.
+
+41
+00:04:56.867 --> 00:04:59.401
+Rappelons d'où vient ce ton :
+
+42
+00:04:59.401 --> 00:05:09.100
+d'un modèle appris sur des étiquettes posées par une intelligence artificielle, qu'aucun humain n'a contrôlées.
+
+43
+00:05:10.900 --> 00:05:20.100
+Et si nous avions mal choisi ? Essayons tout : 770 mots. Lequel annonce le mieux la suite de l'inflation ?
+
+44
+00:05:20.900 --> 00:05:29.233
+Le gagnant est le mot « entre », avec 0,58. Un étudiant pressé chercherait déjà une explication.
+
+45
+00:05:30.033 --> 00:05:36.592
+Refaisons la même chasse sur une cible mélangée au hasard, deux mille fois.
+
+46
+00:05:36.592 --> 00:05:44.200
+Le meilleur mot atteint 0,61, en médiane. Notre gagnant fait moins bien que le hasard !
+
+47
+00:05:45.000 --> 00:05:53.649
+Autre épreuve : on choisit les mots sur les 12 premiers rapports, et l'on vérifie sur les suivants.
+
+48
+00:05:53.649 --> 00:05:58.367
+« Dollars » avait moins 0,84. Il lui reste moins 0,01.
+
+49
+00:05:59.167 --> 00:06:03.067
+Qui cherche assez finit toujours par trouver.
+
+50
+00:06:04.867 --> 00:06:10.723
+Notre résultat est nul. Prouve-t-il que le texte est inutile ? Non.
+
+51
+00:06:10.723 --> 00:06:17.367
+Simulons un monde où le texte aide vraiment. Combien de fois le verrait-on ?
+
+52
+00:06:18.167 --> 00:06:24.600
+Un petit effet, 0,2 : avec 23 rapports, on ne le voit que 16 fois sur 100.
+
+53
+00:06:25.400 --> 00:06:28.867
+Un effet moyen, 0,4 : une fois sur deux.
+
+54
+00:06:29.667 --> 00:06:32.867
+Un effet fort, 0,6 : 89 fois sur 100.
+
+55
+00:06:33.667 --> 00:06:43.451
+Notre conclusion est donc précise. Le ton des rapports annuels n'a pas d'effet fort sur la suite de l'inflation.
+
+56
+00:06:43.451 --> 00:06:47.033
+Un effet moyen, ou petit, reste possible.
+
+57
+00:06:49.233 --> 00:06:57.033
+Ailleurs, le texte aide parfois. Au Royaume-Uni, trois journaux améliorent des prévisions.
+
+58
+00:06:57.833 --> 00:07:07.900
+Aux États-Unis, des chercheurs ont lu 22 millions et demi d'articles : ils aident surtout à prévoir la consommation.
+
+59
+00:07:08.700 --> 00:07:18.167
+La différence est claire : des textes quotidiens, publiés avant les chiffres. Un rapport annuel arrive après.
+
+60
+00:07:19.967 --> 00:07:23.767
+Regardons le chemin parcouru dans ce module.
+
+61
+00:07:24.567 --> 00:07:29.767
+Un rapport peut devenir un tableau, avec des règles écrites.
+
+62
+00:07:30.567 --> 00:07:34.033
+Compter les mots dit de quoi l'on parle.
+
+63
+00:07:34.833 --> 00:07:40.467
+Les voisins d'un mot donnent son sujet, pas le sens de variation.
+
+64
+00:07:41.267 --> 00:07:47.867
+Des phrases étiquetées donnent le ton : il suit la variation de l'inflation.
+
+65
+00:07:48.667 --> 00:07:54.400
+Un réseau peut lire l'ordre des mots ; sur nos phrases, il compte.
+
+66
+00:07:55.200 --> 00:07:58.400
+Et pour prévoir : aucun gain visible.
+
+67
+00:07:59.200 --> 00:08:10.233
+Le texte décrit bien. Il mesure ce qu'aucune série ne contient. Mais quand il paraît après les chiffres, il ne les devance pas.
+
+68
+00:08:12.033 --> 00:08:15.833
+Que retenir ? Trois questions, et une règle.
+
+69
+00:08:16.633 --> 00:08:20.167
+Un : quand le texte était-il disponible ?
+
+70
+00:08:20.967 --> 00:08:24.167
+Deux : que savait-on déjà, sans lui ?
+
+71
+00:08:24.967 --> 00:08:28.767
+Trois : combien de mesures a-t-on essayées ?
+
+72
+00:08:29.567 --> 00:08:34.600
+Et la règle : un résultat nul, bien fait, est un résultat.
+
+73
+00:08:36.800 --> 00:08:45.033
+Trois pistes, qui peuvent devenir des sujets de mémoire. Des étiquettes posées par des humains.
+
+74
+00:08:45.833 --> 00:08:52.600
+Des textes plus fréquents : notes, communiqués, presse, avec leur date exacte.
+
+75
+00:08:53.400 --> 00:08:56.600
+Et un modèle de langue déjà entraîné.
+
+76
+00:08:59.200 --> 00:09:10.007
+À vous. a : une couverture est datée de juillet 2010 ; on compte trois mois. Quel est le dernier indice des prix connu ? b :
+
+77
+00:09:10.007 --> 00:09:17.370
+un modèle gagne cinq fois sur cinq, avec le même écart. Quelle est la valeur p ? c :
+
+78
+00:09:17.370 --> 00:09:25.433
+770 mots n'ont aucun lien avec la cible. Au seuil de 5 %, combien paraîtront significatifs ?
+
+79
+00:09:26.233 --> 00:09:30.133
+Mettez la vidéo en pause. Voici les réponses.
+
+80
+00:09:30.933 --> 00:09:38.625
+a : septembre 2010, car le rapport est disponible en octobre. b : 2 sur 32, soit 0,0625.
+
+81
+00:09:38.625 --> 00:09:45.967
+Même cinq victoires sur cinq ne suffisent pas. c : 38 ou 39, en moyenne. Par hasard.
+
+82
+00:09:46.767 --> 00:09:54.667
+Les références sont dans le chapitre de cours. Merci d'avoir suivi ce module, et à bientôt.

@@ -297,6 +297,10 @@
   "m5-s05": {
    "titre": "Données réelles codées (Banque d'Algérie), étiquettes posées par une IA, et une petite langue simulée.",
    "texte": "1 616 phrases sur l'inflation, tirées des 23 rapports annuels de la Banque d'Algérie. Elles ne sont pas publiées telles quelles : un mot sur quatre est masqué, les nombres sont remplacés. Les 300 étiquettes ont été posées par une intelligence artificielle, avec une règle écrite ; aucun humain ne les a contrôlées. La petite langue où l'ordre des mots décide est simulée. Les calculs à la main sont inventés."
+  },
+  "m5-s06": {
+   "titre": "Données réelles (Banque d'Algérie, ONS) ; ton appris sur des étiquettes posées par une IA.",
+   "texte": "Dates de couverture, ton et fréquences de mots des 23 rapports annuels de la Banque d'Algérie ; indice des prix d'Alger. Le ton vient d'un modèle appris sur 300 phrases étiquetées par une intelligence artificielle ; aucun humain ne les a contrôlées. La date exacte de mise en ligne est inconnue pour la plupart des rapports : on suppose trois mois après la date de couverture. Avec 23 rapports, seuls les effets forts se voient. L'étude de puissance est simulée ; les calculs à la main sont inventés. Ce cours n'est pas une prévision officielle de l'inflation."
   }
  },
  "parties": [

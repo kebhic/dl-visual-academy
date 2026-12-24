@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 5.6 — Le texte apprend-il quelque chose ? · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 5 · Le texte comme donnée économique</a> › Séance 5.6</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 5 · Séance 5.6 sur 6 · 9 min 57 s</p>
+<h1>Le texte apprend-il quelque chose ?</h1>
+<p class='avertissement' role='note'><strong>Données réelles (Banque d&#x27;Algérie, ONS) ; ton appris sur des étiquettes posées par une IA.</strong> Dates de couverture, ton et fréquences de mots des 23 rapports annuels de la Banque d&#x27;Algérie ; indice des prix d&#x27;Alger. Le ton vient d&#x27;un modèle appris sur 300 phrases étiquetées par une intelligence artificielle ; aucun humain ne les a contrôlées. La date exacte de mise en ligne est inconnue pour la plupart des rapports : on suppose trois mois après la date de couverture. Avec 23 rapports, seuls les effets forts se voient. L&#x27;étude de puissance est simulée ; les calculs à la main sont inventés. Ce cours n&#x27;est pas une prévision officielle de l&#x27;inflation.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m5-s06/affiche.jpg" data-hls="../../../media/m5-s06/index.m3u8" aria-label="Le texte apprend-il quelque chose ?">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m5-s06/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M5_S06_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M5_S06_cours.pdf · 238 Ko</span></li>
+<li><a href='docs/DLVA_M5_S06_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M5_S06_exercices.pdf · 224 Ko</span></li>
+<li><a href='docs/DLVA_M5_S06_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M5_S06_tp.pdf · 368 Ko</span></li>
+<li><a href='docs/DLVA_M5_S06_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M5_S06_synthese.pdf · 147 Ko</span></li>
+<li><a href='docs/frequences.csv' download>Données</a> <span>frequences.csv · 130 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2026.csv' download>Données</a> <span>ipc_alger_2002_2026.csv · 4 Ko</span></li>
+<li><a href='docs/mesures.csv' download>Données</a> <span>mesures.csv · 1 Ko</span></li>
+<li><a href='docs/preparer_mesures.py' download>Programme Python</a> <span>preparer_mesures.py · 2 Ko</span></li>
+<li><a href='docs/tp_m5s06.R' download>Programme R</a> <span>tp_m5s06.R · 9 Ko</span></li>
+<li><a href='docs/tp_m5s06.py' download>Programme Python</a> <span>tp_m5s06.py · 9 Ko</span></li>
+<li><a href='docs/DLVA_M5_S06_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M5_S06_documents.zip · 1,0 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue dans la dernière séance de ce
+module.</li>
+<li><strong>00:12</strong> À la séance 5.4, le ton des rapports de la
+Banque d’Algérie suivait la variation de l’inflation. Corrélation :
+0,65. C’est beaucoup.</li>
+<li><strong>00:24</strong> Peut-on s’en servir pour prévoir ? C’est la
+vraie question de l’économiste.</li>
+<li><strong>00:33</strong> À la fin, vous saurez : un, dater chaque
+information.</li>
+<li><strong>00:38</strong> Deux : comparer à une référence sans
+texte.</li>
+<li><strong>00:43</strong> Trois : reconnaître une corrélation trouvée
+par hasard.</li>
+<li><strong>00:48</strong> Quatre : lire un résultat nul.</li>
+<li><strong>00:53</strong> Prenons le rapport sur l’année 2023. Quand
+pouvait-on le lire ?</li>
+<li><strong>00:59</strong> Il raconte l’année 2023.</li>
+<li><strong>01:03</strong> Sa couverture est datée de juin 2024.</li>
+<li><strong>01:07</strong> Son fichier est créé en août.</li>
+<li><strong>01:11</strong> Nous comptons trois mois après la couverture
+: septembre 2024.</li>
+<li><strong>01:17</strong> Et nous voulons prévoir l’inflation d’août
+2025, un an plus loin que le dernier chiffre connu.</li>
+<li><strong>01:26</strong> Pour les 23 rapports, la couverture est datée
+de 4 à 12 mois après la fin de l’année.</li>
+<li><strong>01:34</strong> Quand le texte arrive, les chiffres de
+l’année racontée sont déjà connus.</li>
+<li><strong>01:42</strong> Imaginons un étudiant qui oublie la date. Il
+« prévoit » l’inflation de 2023 avec le rapport sur 2023. Et ainsi de
+suite, année après année.</li>
+<li><strong>01:55</strong> Sans le ton, son erreur moyenne est de 2,91
+points.</li>
+<li><strong>02:00</strong> Avec le ton : 2,61. Dix pour cent de moins.
+Il est content.</li>
+<li><strong>02:06</strong> Mais ce rapport est paru après l’année qu’il
+« prévoit ». C’est une machine à voyager dans le temps.</li>
+<li><strong>02:15</strong> Il ne prévoit pas. Il raconte.</li>
+<li><strong>02:20</strong> Faisons-le bien. À la date où le rapport est
+disponible, on connaît déjà l’inflation du mois précédent.</li>
+<li><strong>02:29</strong> Appelons-la x. On veut prévoir y : de combien
+elle va changer en un an.</li>
+<li><strong>02:36</strong> Voici les 23 rapports. Un point par
+rapport.</li>
+<li><strong>02:41</strong> Quand l’inflation est haute, elle redescend.
+Quand elle est basse, elle remonte. Une droite suffit : c’est notre
+référence, sans texte.</li>
+<li><strong>02:53</strong> Sur les 23 rapports, y vaut 4,60 moins x.
+L’inflation prévue est donc toujours 4,60.</li>
+<li><strong>03:01</strong> À un an, l’inflation d’aujourd’hui n’apprend
+presque rien : on prévoit la moyenne.</li>
+<li><strong>03:09</strong> La question devient précise : le ton
+ajoute-t-il quelque chose à cette droite ?</li>
+<li><strong>03:17</strong> Comment comparer deux modèles ? Un exemple
+inventé, avec quatre prévisions.</li>
+<li><strong>03:25</strong> Les erreurs du modèle A. L’erreur moyenne, la
+RMSE, vaut 1,323.</li>
+<li><strong>03:31</strong> Celles du modèle B : 2,291.</li>
+<li><strong>03:35</strong> La différence des carrés : 3, 3, 5, 3. Somme
+: 14. A gagne quatre fois sur quatre.</li>
+<li><strong>03:42</strong> Est-ce une preuve ? Si les deux modèles se
+valaient, chaque différence aurait pu avoir l’autre signe. Cela fait 16
+cas.</li>
+<li><strong>03:54</strong> La somme n’atteint 14, en valeur absolue, que
+dans 2 cas : tout en plus, ou tout en moins.</li>
+<li><strong>04:01</strong> La probabilité vaut 2 sur 16, soit 0,125.
+Quatre victoires sur quatre ne suffisent pas.</li>
+<li><strong>04:11</strong> Le plan était écrit avant de calculer. On
+avance pas à pas : à chaque date, seulement ce qui est connu. 15
+prévisions.</li>
+<li><strong>04:22</strong> Si l’on prévoit que rien ne change : 4,26
+points d’erreur.</li>
+<li><strong>04:28</strong> Avec la droite, sans texte : 3,16.</li>
+<li><strong>04:32</strong> Avec la droite et le ton : 3,32. L’erreur ne
+baisse pas.</li>
+<li><strong>04:37</strong> Avec le nombre de fois où l’on parle
+d’inflation : 3,49. Pas mieux.</li>
+<li><strong>04:44</strong> Le ton n’améliore pas la prévision. Il fait
+mieux 5 fois sur 15 seulement. Avec un délai de zéro ou de six mois, la
+réponse est la même.</li>
+<li><strong>04:56</strong> Rappelons d’où vient ce ton :</li>
+<li><strong>04:59</strong> d’un modèle appris sur des étiquettes posées
+par une intelligence artificielle, qu’aucun humain n’a contrôlées.</li>
+<li><strong>05:10</strong> Et si nous avions mal choisi ? Essayons tout
+: 770 mots. Lequel annonce le mieux la suite de l’inflation ?</li>
+<li><strong>05:20</strong> Le gagnant est le mot « entre », avec 0,58.
+Un étudiant pressé chercherait déjà une explication.</li>
+<li><strong>05:30</strong> Refaisons la même chasse sur une cible
+mélangée au hasard, deux mille fois.</li>
+<li><strong>05:36</strong> Le meilleur mot atteint 0,61, en médiane.
+Notre gagnant fait moins bien que le hasard !</li>
+<li><strong>05:45</strong> Autre épreuve : on choisit les mots sur les
+12 premiers rapports, et l’on vérifie sur les suivants.</li>
+<li><strong>05:53</strong> « Dollars » avait moins 0,84. Il lui reste
+moins 0,01.</li>
+<li><strong>05:59</strong> Qui cherche assez finit toujours par
+trouver.</li>
+<li><strong>06:04</strong> Notre résultat est nul. Prouve-t-il que le
+texte est inutile ? Non.</li>
+<li><strong>06:10</strong> Simulons un monde où le texte aide vraiment.
+Combien de fois le verrait-on ?</li>
+<li><strong>06:18</strong> Un petit effet, 0,2 : avec 23 rapports, on ne
+le voit que 16 fois sur 100.</li>
+<li><strong>06:25</strong> Un effet moyen, 0,4 : une fois sur deux.</li>
+<li><strong>06:29</strong> Un effet fort, 0,6 : 89 fois sur 100.</li>
+<li><strong>06:33</strong> Notre conclusion est donc précise. Le ton des
+rapports annuels n’a pas d’effet fort sur la suite de l’inflation.</li>
+<li><strong>06:43</strong> Un effet moyen, ou petit, reste
+possible.</li>
+<li><strong>06:49</strong> Ailleurs, le texte aide parfois. Au
+Royaume-Uni, trois journaux améliorent des prévisions.</li>
+<li><strong>06:57</strong> Aux États-Unis, des chercheurs ont lu 22
+millions et demi d’articles : ils aident surtout à prévoir la
+consommation.</li>
+<li><strong>07:08</strong> La différence est claire : des textes
+quotidiens, publiés avant les chiffres. Un rapport annuel arrive
+après.</li>
+<li><strong>07:19</strong> Regardons le chemin parcouru dans ce
+module.</li>
+<li><strong>07:24</strong> Un rapport peut devenir un tableau, avec des
+règles écrites.</li>
+<li><strong>07:30</strong> Compter les mots dit de quoi l’on parle.</li>
+<li><strong>07:34</strong> Les voisins d’un mot donnent son sujet, pas
+le sens de variation.</li>
+<li><strong>07:41</strong> Des phrases étiquetées donnent le ton : il
+suit la variation de l’inflation.</li>
+<li><strong>07:48</strong> Un réseau peut lire l’ordre des mots ; sur
+nos phrases, il compte.</li>
+<li><strong>07:55</strong> Et pour prévoir : aucun gain visible.</li>
+<li><strong>07:59</strong> Le texte décrit bien. Il mesure ce qu’aucune
+série ne contient. Mais quand il paraît après les chiffres, il ne les
+devance pas.</li>
+<li><strong>08:12</strong> Que retenir ? Trois questions, et une
+règle.</li>
+<li><strong>08:16</strong> Un : quand le texte était-il disponible
+?</li>
+<li><strong>08:20</strong> Deux : que savait-on déjà, sans lui ?</li>
+<li><strong>08:24</strong> Trois : combien de mesures a-t-on essayées
+?</li>
+<li><strong>08:29</strong> Et la règle : un résultat nul, bien fait, est
+un résultat.</li>
+<li><strong>08:36</strong> Trois pistes, qui peuvent devenir des sujets
+de mémoire. Des étiquettes posées par des humains.</li>
+<li><strong>08:45</strong> Des textes plus fréquents : notes,
+communiqués, presse, avec leur date exacte.</li>
+<li><strong>08:53</strong> Et un modèle de langue déjà entraîné.</li>
+<li><strong>08:59</strong> À vous. a : une couverture est datée de
+juillet 2010 ; on compte trois mois. Quel est le dernier indice des prix
+connu ? b :</li>
+<li><strong>09:10</strong> un modèle gagne cinq fois sur cinq, avec le
+même écart. Quelle est la valeur p ? c :</li>
+<li><strong>09:17</strong> 770 mots n’ont aucun lien avec la cible. Au
+seuil de 5 %, combien paraîtront significatifs ?</li>
+<li><strong>09:26</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>09:30</strong> a : septembre 2010, car le rapport est
+disponible en octobre. b : 2 sur 32, soit 0,0625.</li>
+<li><strong>09:38</strong> Même cinq victoires sur cinq ne suffisent
+pas. c : 38 ou 39, en moyenne. Par hasard.</li>
+<li><strong>09:46</strong> Les références sont dans le chapitre de
+cours. Merci d’avoir suivi ce module, et à bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
