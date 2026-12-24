@@ -1,0 +1,349 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:15.867
+Bienvenue. La dernière fois, nous avons dessiné quatre filtres à la main. Ils cherchaient des bords.
+
+2
+00:00:16.667 --> 00:00:25.767
+Aujourd'hui, nous ne choisissons plus rien. Le réseau part de filtres tirés au hasard, et il les apprend.
+
+3
+00:00:26.567 --> 00:00:33.433
+Fera-t-il mieux que nous ? La réponse est moins simple qu'on ne le dit souvent.
+
+4
+00:00:35.933 --> 00:00:42.700
+À la fin, vous saurez : un, décrire un réseau à convolutions, étage par étage.
+
+5
+00:00:43.500 --> 00:00:47.667
+Deux : calculer un aller et un retour à la main.
+
+6
+00:00:48.467 --> 00:00:51.933
+Trois : lire une courbe d'apprentissage.
+
+7
+00:00:52.733 --> 00:00:57.767
+Quatre : comparer honnêtement, avec un logit et une forêt.
+
+8
+00:00:59.567 --> 00:01:03.033
+Voici le réseau. L'image entre à gauche.
+
+9
+00:01:03.833 --> 00:01:13.300
+Un premier étage de huit filtres. Il donne huit réponses, donc huit tableaux. On garde les parties positives.
+
+10
+00:01:14.100 --> 00:01:20.333
+On résume : dans chaque carré de 2 sur 2, on garde le plus grand nombre.
+
+11
+00:01:21.133 --> 00:01:27.800
+Puis un second étage : seize filtres, qui lisent les huit tableaux à la fois.
+
+12
+00:01:28.600 --> 00:01:34.133
+On résume encore. Il reste 16 petits tableaux, soit 400 nombres.
+
+13
+00:01:34.933 --> 00:01:42.233
+Enfin, un simple logit à dix classes. Vous le connaissez : c'est la dernière couche.
+
+14
+00:01:43.033 --> 00:01:54.067
+L'idée : le premier étage voit des bords. Le second assemble ces bords en morceaux plus grands : un coin, une anse, une manche.
+
+15
+00:01:55.867 --> 00:02:00.367
+Le maximum, à la main. Voici une réponse de 4 sur 4.
+
+16
+00:02:01.167 --> 00:02:05.500
+Premier carré : 1, 0, 4 et 2. Le plus grand est 4.
+
+17
+00:02:06.300 --> 00:02:09.300
+Deuxième carré : 3.
+
+18
+00:02:10.100 --> 00:02:13.100
+Troisième : 1.
+
+19
+00:02:13.900 --> 00:02:16.867
+Quatrième : 5.
+
+20
+00:02:17.667 --> 00:02:28.167
+Le maximum répond à une question simple : ce motif est-il présent, quelque part par ici ? Sa place exacte ne compte plus.
+
+21
+00:02:29.967 --> 00:02:34.567
+Suivons un sac du test, dans le réseau déjà entraîné.
+
+22
+00:02:35.367 --> 00:02:43.433
+Après le premier étage : huit petites images. Chacune montre où un filtre a trouvé son motif.
+
+23
+00:02:44.233 --> 00:02:53.767
+Après le second : seize tableaux de 5 sur 5. On ne reconnaît plus rien. C'est un résumé, fait pour la machine.
+
+24
+00:02:54.567 --> 00:03:00.733
+Enfin, les dix probabilités. Le réseau dit : c'est un sac. Il a raison.
+
+25
+00:03:03.033 --> 00:03:06.133
+Combien de poids faut-il apprendre ?
+
+26
+00:03:06.933 --> 00:03:13.367
+Première convolution : huit filtres de neuf poids, plus une constante. 80.
+
+27
+00:03:14.167 --> 00:03:21.267
+Deuxième : chaque filtre lit les huit tableaux. 9 fois 8, plus 1. Au total, 1 168.
+
+28
+00:03:22.067 --> 00:03:28.233
+Le logit final : 400 nombres et une constante, pour dix classes. 4 010.
+
+29
+00:03:29.033 --> 00:03:39.700
+En tout, 5 258 poids. C'est moins qu'un logit posé sur les points. Et quinze fois moins qu'un réseau dense de 100 neurones.
+
+30
+00:03:41.500 --> 00:03:50.600
+Comment apprendre un filtre ? Prenons le plus petit réseau possible. Une image de trois points : 0, 2, 1.
+
+31
+00:03:51.400 --> 00:03:58.333
+Un filtre de deux poids : 1 et 0,5. Un dernier poids, 2. Et la bonne réponse, 4.
+
+32
+00:03:59.133 --> 00:04:04.600
+Le filtre glisse. Première réponse : 1. Deuxième réponse : 2,5.
+
+33
+00:04:05.400 --> 00:04:10.267
+On garde le maximum : 2,5. Notez sa place : la deuxième.
+
+34
+00:04:11.067 --> 00:04:16.867
+La sortie vaut 2 fois 2,5, soit 5. Il fallait 4. L'erreur est de 1.
+
+35
+00:04:17.667 --> 00:04:22.100
+La perte, la moitié du carré de l'erreur, vaut 0,5.
+
+36
+00:04:24.300 --> 00:04:33.600
+Maintenant, le retour. C'est la rétropropagation de la séance 1.4. On part de l'erreur, 1, et l'on remonte.
+
+37
+00:04:34.400 --> 00:04:38.900
+Dernier poids : l'erreur, fois ce qu'il a reçu. 2,5.
+
+38
+00:04:39.700 --> 00:04:47.600
+On passe le maximum. Seule la place gagnante reçoit un message : 2. L'autre ne reçoit rien.
+
+39
+00:04:48.400 --> 00:04:55.767
+Le filtre : 2, fois les points qu'il lisait à cette place, 2 et 1. Cela donne 4 et 2.
+
+40
+00:04:56.967 --> 00:05:03.567
+On fait un petit pas dans le sens contraire : un centième de chaque dérivée.
+
+41
+00:05:04.367 --> 00:05:14.433
+On recommence l'aller. La sortie passe de 5 à 4,74. La perte passe de 0,5 à 0,274. Le filtre a appris quelque chose.
+
+42
+00:05:16.633 --> 00:05:26.267
+Avec dix classes, la perte est celle du logit : moins le logarithme de la probabilité donnée à la bonne classe.
+
+43
+00:05:27.067 --> 00:05:34.433
+Si le réseau hésite entre les dix classes, elle vaut 2,30. S'il est sûr à 80 %, 0,22.
+
+44
+00:05:35.233 --> 00:05:42.867
+Un passage, c'est avoir vu les 6 000 images une fois. La perte descend : de 0,90 à 0,21.
+
+45
+00:05:43.667 --> 00:05:50.767
+Sur les images de réglage, jamais utilisées pour apprendre, on monte de 79 à 86 %.
+
+46
+00:05:51.567 --> 00:05:57.467
+Au bout de douze passages, le gain devient très faible. On s'arrête.
+
+47
+00:05:59.267 --> 00:06:07.067
+Regardons les huit premiers filtres. En orange, les poids positifs. En bleu, les négatifs.
+
+48
+00:06:07.867 --> 00:06:11.767
+Voici les filtres de départ, tirés au hasard.
+
+49
+00:06:12.567 --> 00:06:20.300
+Et les mêmes, après l'apprentissage. Ils ont changé, et leurs contrastes sont plus forts.
+
+50
+00:06:21.100 --> 00:06:30.467
+Peut-on les nommer ? Bord vertical, bord horizontal ? Soyons francs : la plupart ressemblent à des mélanges.
+
+51
+00:06:31.267 --> 00:06:42.467
+On peut au moins mesurer leur utilité. Si l'on éteint le filtre 8, le réseau perd 6,7 points. Si l'on éteint le premier, un seul.
+
+52
+00:06:44.267 --> 00:06:51.033
+Alors, fait-il mieux ? Tous les modèles apprennent sur les mêmes 6 000 images.
+
+53
+00:06:51.833 --> 00:06:54.833
+Le logit : 83,6 %.
+
+54
+00:06:55.633 --> 00:06:58.633
+Une forêt de 300 arbres : 84,2.
+
+55
+00:06:59.433 --> 00:07:03.333
+Nos quatre filtres dessinés à la main : 84,3.
+
+56
+00:07:04.133 --> 00:07:07.100
+Le réseau dense : 85,2.
+
+57
+00:07:07.900 --> 00:07:10.933
+Et le réseau à convolutions : 85,0.
+
+58
+00:07:11.733 --> 00:07:22.333
+Et si l'on change le hasard de départ ? On va de 84,1 à 85,9. Il faut donc le dire : avec 6 000 images, c'est une égalité.
+
+59
+00:07:23.133 --> 00:07:29.200
+Une égalité, mais avec quinze fois moins de poids que le réseau dense.
+
+60
+00:07:31.000 --> 00:07:41.933
+Et si l'on avait plus d'images ? Le fichier complet en contient 60 000. Refaisons tout, avec trois départs pour chaque modèle.
+
+61
+00:07:42.733 --> 00:07:50.033
+Le logit monte un peu : 84,5. Il est trop simple pour profiter de toutes ces images.
+
+62
+00:07:50.833 --> 00:07:53.800
+La forêt : 87,6.
+
+63
+00:07:54.600 --> 00:07:57.567
+Le réseau dense : 87,9.
+
+64
+00:07:58.367 --> 00:08:02.600
+Le réseau à convolutions : 88,9. Il passe devant.
+
+65
+00:08:03.400 --> 00:08:06.933
+Et avec deux fois plus de filtres : 89,5.
+
+66
+00:08:07.733 --> 00:08:19.533
+Avec beaucoup d'images, il passe donc devant. L'avance est courte. Sur des photos plus grandes et plus variées, elle devient très large.
+
+67
+00:08:21.333 --> 00:08:29.333
+Le taux de réussite ne dit pas tout. Voici deux épreuves, avec 6 000 images d'apprentissage.
+
+68
+00:08:30.133 --> 00:08:33.133
+Au départ, ils sont à égalité.
+
+69
+00:08:33.933 --> 00:08:39.703
+On pousse les images de deux colonnes. Le réseau dense tombe à 58.
+
+70
+00:08:39.703 --> 00:08:47.133
+Le réseau à convolutions garde 69,2. Il ne résiste pas à tout, mais il résiste mieux.
+
+71
+00:08:47.933 --> 00:08:54.917
+On mélange les points, et l'on réapprend tout. Le réseau dense ne remarque rien.
+
+72
+00:08:54.917 --> 00:09:01.900
+Le réseau à convolutions perd presque quatre points : on lui a pris ses voisins.
+
+73
+00:09:02.700 --> 00:09:12.600
+Voilà la preuve qu'il se sert du voisinage. C'est sa force. Et c'est son hypothèse : sans voisinage, elle le gêne.
+
+74
+00:09:14.400 --> 00:09:17.400
+Que retenir ?
+
+75
+00:09:18.200 --> 00:09:22.967
+Convolution, partie positive, maximum : voilà un étage.
+
+76
+00:09:23.767 --> 00:09:29.667
+Les filtres s'apprennent par rétropropagation, comme tous les poids.
+
+77
+00:09:30.467 --> 00:09:36.200
+Avec peu d'images, on est à égalité avec des modèles plus simples.
+
+78
+00:09:37.000 --> 00:09:43.600
+Ses atouts : peu de poids, et une meilleure résistance aux petits décalages.
+
+79
+00:09:44.400 --> 00:09:49.267
+Et toujours comparer à un logit, avec plusieurs départs.
+
+80
+00:09:50.867 --> 00:09:57.300
+En économie, les images déjà étiquetées sont rares, et elles coûtent cher.
+
+81
+00:09:58.100 --> 00:10:06.433
+Comment faire ? Réutiliser un réseau déjà entraîné sur autre chose. Ce sera la prochaine séance.
+
+82
+00:10:09.033 --> 00:10:17.500
+À vous. a : un carré contient 7, 2, 0 et 5. Que garde le maximum ? Que donnerait la moyenne ? b :
+
+83
+00:10:17.500 --> 00:10:25.318
+seize filtres 3 sur 3 lisent huit tableaux, avec une constante chacun. Combien de poids ?
+
+84
+00:10:25.318 --> 00:10:31.467
+c : la bonne classe reçoit une probabilité de 0,5. Que vaut la perte ?
+
+85
+00:10:32.267 --> 00:10:36.167
+Mettez la vidéo en pause. Voici les réponses.
+
+86
+00:10:36.967 --> 00:10:42.000
+a : 7, et 3,5. b : 16 fois 73, soit 1 168 poids. c : 0,69.
+
+87
+00:10:42.800 --> 00:10:47.733
+Les références sont dans le chapitre de cours. À bientôt.
