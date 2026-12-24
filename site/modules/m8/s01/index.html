@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 8.1 — Un tableau à deux entrées · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 8 · Plusieurs pays à la fois</a> › Séance 8.1</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 8 · Séance 8.1 sur 6 · 11 min 12 s</p>
+<h1>Un tableau à deux entrées</h1>
+<p class='avertissement' role='note'><strong>Données réelles.</strong> PIB et émissions de CO2 par habitant de 162 pays, dont l&#x27;Algérie, 1990 à 2022 (Our World in Data, licence CC BY, d&#x27;après le Maddison Project 2023 et le Global Carbon Budget). Le PIB est une estimation ; les forêts et les sols ne sont pas comptés dans le CO2. Aucune des pentes calculées n&#x27;est une cause. Pour l&#x27;Algérie, la méthode la meilleure en moyenne se trompe davantage ; le cours le montre. Les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m8-s01/affiche.jpg" data-hls="../../../media/m8-s01/index.m3u8" aria-label="Un tableau à deux entrées">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m8-s01/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M8_S01_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M8_S01_cours.pdf · 416 Ko</span></li>
+<li><a href='docs/DLVA_M8_S01_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M8_S01_exercices.pdf · 259 Ko</span></li>
+<li><a href='docs/DLVA_M8_S01_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M8_S01_tp.pdf · 379 Ko</span></li>
+<li><a href='docs/DLVA_M8_S01_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M8_S01_synthese.pdf · 166 Ko</span></li>
+<li><a href='docs/panel_pays.csv' download>Données</a> <span>panel_pays.csv · 165 Ko</span></li>
+<li><a href='docs/tp_m8s01.R' download>Programme R</a> <span>tp_m8s01.R · 6 Ko</span></li>
+<li><a href='docs/tp_m8s01.py' download>Programme Python</a> <span>tp_m8s01.py · 6 Ko</span></li>
+<li><a href='docs/DLVA_M8_S01_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M8_S01_documents.zip · 1,4 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Une question simple, pour
+commencer : quand un pays s’enrichit, émet-il plus de CO2 ?</li>
+<li><strong>00:16</strong> On peut comparer des pays. Les pays riches
+émettent-ils plus que les pays pauvres ?</li>
+<li><strong>00:24</strong> On peut aussi comparer des années. Le même
+pays, avant, et après.</li>
+<li><strong>00:30</strong> On croit souvent que c’est la même question.
+Vous allez voir que non.</li>
+<li><strong>00:39</strong> À la fin, vous saurez : un, lire un tableau à
+deux entrées, des pays et des années.</li>
+<li><strong>00:47</strong> Deux : partager la variation, à la main.</li>
+<li><strong>00:51</strong> Trois : calculer deux pentes. Entre les pays,
+et dans les pays.</li>
+<li><strong>00:57</strong> Quatre : choisir celle qui répond à votre
+question.</li>
+<li><strong>01:04</strong> Voici un petit tableau. Chaque ligne est un
+pays. Chaque colonne est une année.</li>
+<li><strong>01:11</strong> Une ligne, c’est un seul pays, et toutes ses
+années. C’est une série temporelle.</li>
+<li><strong>01:19</strong> Une colonne, c’est une seule année, et tous
+les pays. C’est une coupe.</li>
+<li><strong>01:26</strong> Le tableau entier contient les deux. On
+l’appelle un panel.</li>
+<li><strong>01:33</strong> Partageons chaque case, à la main. D’abord
+les moyennes.</li>
+<li><strong>01:38</strong> Les pays ont pour moyennes 2, 6 et 10.</li>
+<li><strong>01:42</strong> Les années ont pour moyennes 4, 6 et 8.</li>
+<li><strong>01:47</strong> Et la moyenne générale est 6.</li>
+<li><strong>01:50</strong> Le pays A est 4 en dessous de la moyenne, le
+pays C, 4 au-dessus.</li>
+<li><strong>01:57</strong> La première année est 2 en dessous, la
+dernière, 2 au-dessus.</li>
+<li><strong>02:03</strong> Prenons la première case : 1. On part de 6.
+On retire 4 pour le pays, et 2 pour l’année. Il manque 1 : c’est le
+reste.</li>
+<li><strong>02:14</strong> On fait de même pour les neuf cases. Les
+restes sont petits : le pays et l’année expliquent presque tout.</li>
+<li><strong>02:25</strong> Combien pèse chaque morceau ? On met les
+écarts au carré, et l’on compte toutes les cases.</li>
+<li><strong>02:33</strong> Entre pays : 16, 0 et 16. Chaque écart sert
+trois années : 3 fois 32, soit 96.</li>
+<li><strong>02:41</strong> Entre années : 4, 0 et 4. Chaque écart sert
+trois pays : 3 fois 8, soit 24.</li>
+<li><strong>02:48</strong> Et le reste : six fois 1, soit 6.</li>
+<li><strong>02:52</strong> Le total : 126. C’est exactement la variation
+du tableau, calculée case par case. Rien ne se perd.</li>
+<li><strong>03:01</strong> Donc 76 % de la variation est entre les pays,
+19 % entre les années, et 5 % ailleurs.</li>
+<li><strong>03:11</strong> Maintenant, deux variables, x et y. Deux
+pays, trois années chacun.</li>
+<li><strong>03:17</strong> Suivons chaque pays. Quand x augmente de 1, y
+augmente de 0,5. C’est la pente dans les pays.</li>
+<li><strong>03:26</strong> Comparons maintenant les moyennes des deux
+pays. y passe de 2 à 10 quand x passe de 2 à 6. La pente entre pays vaut
+2 : quatre fois plus.</li>
+<li><strong>03:39</strong> Et si l’on mélange tout ? La pente est une
+moyenne des deux. Le poids de la première est la part de x qui varie
+entre pays : 0,857.</li>
+<li><strong>03:51</strong> On trouve 1,786. C’est presque la pente entre
+pays, sans que personne ne vous le dise.</li>
+<li><strong>03:59</strong> La pente « tout mélangé » ne répond donc à
+aucune question précise.</li>
+<li><strong>04:07</strong> Passons aux données réelles. 162 pays, de
+1990 à 2022. Pour chacun, le PIB et le CO2, par habitant.</li>
+<li><strong>04:16</strong> L’Algérie : son PIB par habitant a presque
+triplé, et son CO2 est passé de 3 à 4,2 tonnes.</li>
+<li><strong>04:25</strong> La France s’est enrichie, elle aussi. Mais
+son CO2 a baissé.</li>
+<li><strong>04:31</strong> En Chine, les deux ont beaucoup
+augmenté.</li>
+<li><strong>04:35</strong> Et voici le pays médian.</li>
+<li><strong>04:39</strong> Attention : le PIB est une estimation, et le
+CO2 ne compte ni les forêts ni les sols.</li>
+<li><strong>04:47</strong> Nous utiliserons des logarithmes. Ainsi, on
+compare des pourcentages.</li>
+<li><strong>04:55</strong> Premier résultat. On partage la variation,
+comme à la main.</li>
+<li><strong>05:01</strong> Pour le PIB par habitant, 92 % de la
+variation est entre les pays.</li>
+<li><strong>05:07</strong> Pour le CO2, c’est 96 %. Les années ne pèsent
+presque rien.</li>
+<li><strong>05:13</strong> En trente-trois ans, le monde a beaucoup
+changé. Mais les pays sont différents entre eux, et ils le restent.</li>
+<li><strong>05:23</strong> Si l’on met tout dans un même sac, on compare
+donc surtout des pays.</li>
+<li><strong>05:30</strong> Second résultat. D’abord, entre pays. Chaque
+point est un pays : sa moyenne sur trente-trois années.</li>
+<li><strong>05:40</strong> Voici l’Algérie, un peu au-dessus de la
+droite.</li>
+<li><strong>05:45</strong> La pente est de 1,30. Un pays 10 % plus riche
+qu’un autre émet en moyenne 13 % de plus.</li>
+<li><strong>05:54</strong> Maintenant, suivons chaque pays, année après
+année. Chaque pays devient un chemin.</li>
+<li><strong>06:02</strong> La Chine monte vite : plus riche, et plus de
+CO2.</li>
+<li><strong>06:07</strong> L’Algérie s’enrichit, et ses émissions
+montent peu.</li>
+<li><strong>06:12</strong> Le Maroc monte aussi.</li>
+<li><strong>06:16</strong> La France, elle, descend : plus riche, mais
+moins de CO2.</li>
+<li><strong>06:22</strong> Le Royaume-Uni descend encore plus.</li>
+<li><strong>06:25</strong> En moyenne, la pente dans les pays est de
+0,44. Un pays qui devient 10 % plus riche émet 4 % de plus. C’est trois
+fois moins.</li>
+<li><strong>06:38</strong> Pourquoi deux réponses si différentes ?</li>
+<li><strong>06:42</strong> Parce que les pays ne diffèrent pas seulement
+par leur richesse. Certains ont du gaz ou du charbon.</li>
+<li><strong>06:52</strong> Le climat n’est pas le même.</li>
+<li><strong>06:55</strong> L’histoire industrielle non plus.</li>
+<li><strong>06:59</strong> Tout cela se mêle à la pente entre pays. Mais
+quand on suit un même pays, ces traits ne changent presque pas. Ils
+sortent de la comparaison.</li>
+<li><strong>07:12</strong> Attention, pourtant : ce n’est pas une
+cause.</li>
+<li><strong>07:16</strong> Les prix, les techniques et les lois changent
+aussi, en même temps que le PIB. On élimine ce qui est fixe, et rien de
+plus.</li>
+<li><strong>07:29</strong> Une pente doit servir. On estime nos pentes
+sur 1990 à 2006. Puis on prévoit, pour chaque pays, le changement du CO2
+de 2006 à 2022.</li>
+<li><strong>07:41</strong> Dire que rien ne change : une erreur de
+0,40.</li>
+<li><strong>07:46</strong> La pente entre pays : 0,475. C’est pire que
+ne rien dire !</li>
+<li><strong>07:51</strong> La pente dans les pays : 0,354. C’est
+mieux.</li>
+<li><strong>07:56</strong> Pour prévoir un changement, il faut une pente
+tirée de changements.</li>
+<li><strong>08:03</strong> Restons modestes : elle ne l’emporte que dans
+88 pays sur 162.</li>
+<li><strong>08:10</strong> Et l’Algérie ? De 2006 à 2022, son PIB par
+habitant a augmenté de 27 %.</li>
+<li><strong>08:17</strong> La pente dans les pays prévoit 13 % de CO2 en
+plus.</li>
+<li><strong>08:22</strong> La pente entre pays prévoit 39 %.</li>
+<li><strong>08:26</strong> Et la vérité ? 37 %.</li>
+<li><strong>08:30</strong> Pour l’Algérie, c’est donc la « mauvaise »
+pente qui tombe le plus près. Il faut le dire.</li>
+<li><strong>08:38</strong> Un seul pays ne juge pas une méthode. Et une
+bonne méthode, en moyenne, peut se tromper sur le pays qui nous
+intéresse.</li>
+<li><strong>08:49</strong> D’ailleurs, chaque pays a sa propre pente.
+Dans 51 pays sur 162, elle est même négative.</li>
+<li><strong>08:59</strong> Dernier point : la précision. Nous avons 5
+346 cases. Mais seulement 162 pays.</li>
+<li><strong>09:06</strong> On tire au hasard des pays entiers, mille
+fois. La pente entre pays : de 1,22 à 1,38.</li>
+<li><strong>09:14</strong> La pente dans les pays : de 0,32 à 0,58. Les
+deux intervalles sont très loin l’un de l’autre.</li>
+<li><strong>09:23</strong> Et si l’on tirait des cases, au lieu de pays
+? L’intervalle serait presque trois fois plus étroit. C’est une fausse
+précision.</li>
+<li><strong>09:35</strong> L’Algérie de 2010 et celle de 2011 se
+ressemblent beaucoup. Ce ne sont pas deux preuves séparées.</li>
+<li><strong>09:46</strong> Retenons. Chaque case se partage : la
+moyenne, le pays, l’année, et le reste.</li>
+<li><strong>09:53</strong> Entre pays et dans les pays, ce sont deux
+questions, et deux pentes.</li>
+<li><strong>10:00</strong> Si l’on mélange tout, on compare surtout des
+pays, sans le savoir.</li>
+<li><strong>10:07</strong> Et l’on compte les pays, pas les cases.</li>
+<li><strong>10:13</strong> À vous. a : le pays A vaut 2 puis 4, le pays
+B, 6 puis 12.</li>
+<li><strong>10:18</strong> Quel est l’écart de chaque pays à la moyenne
+générale ? b : pour A, x passe de 2 à 4, et y de 5 à 4.</li>
+<li><strong>10:26</strong> Pour B, x passe de 8 à 10, et y de 11 à 10.
+Calculez les deux pentes. c :</li>
+<li><strong>10:33</strong> si le PIB algérien augmente, que fera le CO2
+? Est-ce une question entre pays, ou dans un pays ?</li>
+<li><strong>10:42</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>10:47</strong> a : la moyenne générale est 6. Les écarts
+sont moins 3 et plus 3. b : entre pays, la pente vaut 1.</li>
+<li><strong>10:55</strong> Dans chaque pays, elle vaut moins un demi :
+les signes sont contraires ! c : dans un pays.</li>
+<li><strong>11:04</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

@@ -422,6 +422,10 @@
   "m8-s03": {
    "titre": "Données réelles.",
    "texte": "Inflation annuelle de 89 pays, dont l'Algérie, 1990 à 2025 (Banque mondiale, d'après le FMI, licence CC BY 4.0). Ces pays n'ont jamais dépassé 40 % : on ne le sait qu'après coup, et avec les pays de crise le modèle commun échoue ; le cours le montre. Pour l'Algérie seule, vingt années ne suffisent pas pour affirmer un gain. Les calculs à la main sont inventés."
+  },
+  "m8-s01": {
+   "titre": "Données réelles.",
+   "texte": "PIB et émissions de CO2 par habitant de 162 pays, dont l'Algérie, 1990 à 2022 (Our World in Data, licence CC BY, d'après le Maddison Project 2023 et le Global Carbon Budget). Le PIB est une estimation ; les forêts et les sols ne sont pas comptés dans le CO2. Aucune des pentes calculées n'est une cause. Pour l'Algérie, la méthode la meilleure en moyenne se trompe davantage ; le cours le montre. Les calculs à la main sont inventés."
   }
  },
  "parties": [
