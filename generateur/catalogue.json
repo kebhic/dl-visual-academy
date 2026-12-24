@@ -379,6 +379,10 @@
   "m7-s02": {
    "titre": "Images réelles, pour apprendre la méthode.",
    "texte": "12 000 photos d'articles de mode (Fashion-MNIST, Zalando, 2017, licence MIT). Elles servent à apprendre la méthode ; elles ne disent rien de l'économie algérienne. Le bruit de la section « Apprendre un filtre » est simulé ; les calculs à la main sont inventés."
+  },
+  "m7-s01": {
+   "titre": "Images réelles, pour apprendre la méthode.",
+   "texte": "12 000 photos d'articles de mode (Fashion-MNIST, Zalando, 2017, licence MIT). Elles servent à apprendre la méthode ; elles ne disent rien de l'économie algérienne. Les changements d'éclairage sont simulés ; les calculs à la main sont inventés."
   }
  },
  "parties": [

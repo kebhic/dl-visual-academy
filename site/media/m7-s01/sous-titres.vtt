@@ -1,0 +1,313 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:16.733
+Bienvenue dans le module 7. Après les séries, les textes et les enquêtes, voici une nouvelle donnée : l'image.
+
+2
+00:00:17.533 --> 00:00:23.067
+Vous voyez une robe, un sac, une basket. Que voit l'ordinateur ?
+
+3
+00:00:24.667 --> 00:00:35.333
+Des satellites photographient la Terre chaque jour. Pour s'en servir un jour, il faut d'abord savoir lire une petite image.
+
+4
+00:00:36.133 --> 00:00:42.300
+À la fin, vous saurez : un, lire une image comme un tableau de nombres.
+
+5
+00:00:43.100 --> 00:00:46.900
+Deux : calculer sa moyenne et son contraste.
+
+6
+00:00:47.700 --> 00:00:51.700
+Trois : comparer deux images par une distance.
+
+7
+00:00:52.500 --> 00:00:55.967
+Quatre : dire ce que l'on perd en route.
+
+8
+00:00:57.767 --> 00:01:08.533
+Voici un sac. Pour l'ordinateur, c'est un tableau : 28 lignes et 28 colonnes de nombres. Zéro, c'est noir. 255, c'est blanc.
+
+9
+00:01:09.333 --> 00:01:12.333
+Agrandissons ce petit carré.
+
+10
+00:01:13.133 --> 00:01:20.167
+On met les 28 lignes bout à bout. L'image devient une seule ligne de 784 nombres.
+
+11
+00:01:20.967 --> 00:01:28.600
+Autrement dit, une observation avec 784 variables. Un économètre connaît cela très bien.
+
+12
+00:01:29.400 --> 00:01:36.767
+Nos 12 000 images forment donc un tableau ordinaire : 12 000 lignes, et 784 colonnes.
+
+13
+00:01:38.567 --> 00:01:47.167
+Résumons une image par deux nombres. Prenons une image de 4 sur 4 : des 2 à gauche, des 6 à droite.
+
+14
+00:01:47.967 --> 00:01:56.567
+La moyenne : huit fois 2, plus huit fois 6, divisé par 16. Cela fait 4. C'est la clarté de l'image.
+
+15
+00:01:57.367 --> 00:02:06.233
+Le contraste, c'est l'écart type des points. Chaque point est à 2 de la moyenne : le contraste vaut 2.
+
+16
+00:02:07.033 --> 00:02:14.833
+La moyenne dit si l'image est claire ou sombre. Le contraste dit si elle est vive ou fade.
+
+17
+00:02:16.633 --> 00:02:22.167
+Baissons la lumière de moitié. Chaque point est divisé par deux.
+
+18
+00:02:22.967 --> 00:02:30.767
+Le dessin est le même, mais tous les nombres ont changé. La moyenne et le contraste aussi.
+
+19
+00:02:31.567 --> 00:02:40.067
+Faisons ce que l'on fait à toute variable : on retire la moyenne, et l'on divise par l'écart type.
+
+20
+00:02:40.867 --> 00:02:49.633
+Les deux images donnent alors exactement le même tableau. L'éclairage a disparu. Le dessin est resté.
+
+21
+00:02:51.833 --> 00:03:00.000
+Et la couleur ? Une photo en couleurs, ce sont trois tableaux : le rouge, le vert, et le bleu.
+
+22
+00:03:00.800 --> 00:03:10.533
+Pour passer au gris, on fait une moyenne pondérée. Le vert compte le plus, car notre œil y est le plus sensible.
+
+23
+00:03:11.333 --> 00:03:18.867
+Un jaune vif, avec 255 de rouge, 255 de vert et 0 de bleu, devient 226 : presque blanc.
+
+24
+00:03:20.667 --> 00:03:29.100
+Combien de nombres y a-t-il dans une image ? On multiplie : lignes, fois colonnes, fois couleurs.
+
+25
+00:03:29.900 --> 00:03:32.900
+Notre petit article : 784 nombres.
+
+26
+00:03:33.700 --> 00:03:36.733
+Une vignette en couleurs : 150 528.
+
+27
+00:03:37.533 --> 00:03:46.467
+Une photo de téléphone, de 12 millions de points : 36 millions de nombres. Pour une seule observation !
+
+28
+00:03:47.267 --> 00:03:57.600
+On a vite beaucoup plus de variables que d'observations. L'économètre sait que c'est dangereux. Il faudra donc résumer.
+
+29
+00:03:59.400 --> 00:04:06.267
+Commençons par le résumé le plus simple : la moyenne. Un seul nombre par image.
+
+30
+00:04:07.067 --> 00:04:11.500
+Les manteaux couvrent presque toute l'image : 0,39.
+
+31
+00:04:12.300 --> 00:04:15.300
+Les chemises : 0,34.
+
+32
+00:04:16.100 --> 00:04:19.133
+Les pantalons, plus étroits : 0,22.
+
+33
+00:04:19.933 --> 00:04:23.667
+Et les sandales, faites de lanières : 0,13.
+
+34
+00:04:24.467 --> 00:04:34.633
+Avec ce seul nombre, on reconnaît 21 % des articles. C'est deux fois mieux que le hasard. Mais c'est encore très peu.
+
+35
+00:04:36.433 --> 00:04:47.900
+Pour comparer deux images, on compare leurs points, un par un. On élève les écarts au carré, on additionne, et l'on prend la racine.
+
+36
+00:04:48.700 --> 00:04:54.867
+De A à B : huit écarts de 1, huit écarts de 3. La distance est de 8,94.
+
+37
+00:04:55.667 --> 00:05:02.100
+De A à C, une image toute grise : seize écarts de 2. La distance est de 8.
+
+38
+00:05:02.900 --> 00:05:11.767
+Surprise ! Pour la distance, A est plus proche d'une image vide que de son propre dessin, mal éclairé.
+
+39
+00:05:13.567 --> 00:05:22.767
+Utilisons quand même cette distance. D'abord, calculons l'image moyenne de chaque classe, point par point.
+
+40
+00:05:23.567 --> 00:05:32.333
+Voici le t-shirt moyen, le pantalon moyen, la bottine moyenne. Ils sont flous, mais on les reconnaît.
+
+41
+00:05:33.133 --> 00:05:43.033
+Une nouvelle image arrive ? On lui donne la classe de l'article moyen le plus proche. On a raison 66 fois sur 100.
+
+42
+00:05:44.828 --> 00:05:53.261
+Autre idée : chercher, parmi les 6 000 images connues, les cinq plus proches. Et les faire voter.
+
+43
+00:05:54.061 --> 00:05:57.961
+Voici une robe du test, et ses cinq voisines.
+
+44
+00:05:58.761 --> 00:06:02.395
+Quatre robes sur cinq : le vote est juste.
+
+45
+00:06:03.195 --> 00:06:06.161
+Voici maintenant une chemise.
+
+46
+00:06:06.961 --> 00:06:12.061
+Trois de ses voisins sont des manteaux : le vote se trompe.
+
+47
+00:06:12.861 --> 00:06:23.795
+Sur les 4 000 images de test, les cinq voisins ont raison 79,8 fois sur 100. Et l'on n'a rien estimé : on a seulement comparé.
+
+48
+00:06:25.588 --> 00:06:34.088
+Rappelez-vous la surprise de tout à l'heure. Baissons la lumière des images de test, et regardons.
+
+49
+00:06:35.288 --> 00:06:40.155
+Avec les points bruts, on tombe de 80 % à 61, puis à 29.
+
+50
+00:06:41.355 --> 00:06:47.155
+Avec les images centrées et réduites, rien ne bouge : 81 % partout.
+
+51
+00:06:47.955 --> 00:06:53.855
+Un geste simple, que vous connaissez déjà, a réglé un vrai problème.
+
+52
+00:06:55.655 --> 00:07:04.088
+Faut-il vraiment 784 points ? Réduisons l'image, en remplaçant chaque petit carré par sa moyenne.
+
+53
+00:07:04.888 --> 00:07:07.888
+28 sur 28 : 79,8 %.
+
+54
+00:07:08.688 --> 00:07:13.022
+14 sur 14, donc 196 nombres : 80,9. Un peu mieux !
+
+55
+00:07:13.822 --> 00:07:18.755
+7 sur 7, 49 nombres seulement : 79,7. Autant qu'au début.
+
+56
+00:07:19.555 --> 00:07:23.355
+4 sur 4 : 73,3. Cette fois, on a trop perdu.
+
+57
+00:07:24.155 --> 00:07:36.122
+Avec 49 nombres, on fait aussi bien qu'avec 784. Pourquoi ? Parce que des points voisins se ressemblent. Ils répètent la même information.
+
+58
+00:07:37.922 --> 00:07:46.155
+Des variables qui se répètent ? L'économètre a un outil : l'analyse en composantes principales.
+
+59
+00:07:46.955 --> 00:07:49.955
+Reprenons notre sac.
+
+60
+00:07:50.755 --> 00:07:57.855
+Avec deux composantes, on ne voit qu'une tache. Elles portent 47 % de la variance.
+
+61
+00:07:58.655 --> 00:08:01.622
+Avec dix, une forme apparaît.
+
+62
+00:08:02.422 --> 00:08:06.855
+Avec vingt, on devine le sac : 79 % de la variance.
+
+63
+00:08:07.655 --> 00:08:10.622
+Avec cent, on voit même les anses.
+
+64
+00:08:11.422 --> 00:08:19.488
+Et pour classer ? Vingt nombres par image suffisent : 80,1 %. Autant qu'avec tous les points.
+
+65
+00:08:21.288 --> 00:08:30.155
+Une dernière expérience. Mélangeons les 784 points, toujours de la même façon, dans toutes les images.
+
+66
+00:08:30.955 --> 00:08:36.255
+Reconnaissez-vous le sac ? La robe ? Le pantalon ? Vous, non.
+
+67
+00:08:37.055 --> 00:08:44.422
+Mais nos cinq voisins ont toujours raison 79,8 fois sur 100. Exactement comme avant !
+
+68
+00:08:45.222 --> 00:08:52.645
+Voilà ce que l'on a perdu en route. Pour cette méthode, une image n'est qu'une liste.
+
+69
+00:08:52.645 --> 00:09:00.855
+Elle ignore que deux points se touchent. La prochaine séance, sur la convolution, répare cela.
+
+70
+00:09:03.355 --> 00:09:11.522
+Retenons. Une image est un tableau. Aplatie, c'est une observation avec beaucoup de variables.
+
+71
+00:09:12.322 --> 00:09:15.622
+Centrer et réduire efface l'éclairage.
+
+72
+00:09:16.422 --> 00:09:20.655
+Les points voisins se répètent : on peut résumer.
+
+73
+00:09:21.455 --> 00:09:26.055
+Et une distance point à point ne voit pas les formes.
+
+74
+00:09:28.655 --> 00:09:39.125
+À vous. a : quatre points valent 0, 0, 10 et 10. Quels sont la moyenne et le contraste ? b : on ajoute 5 à chaque point.
+
+75
+00:09:39.125 --> 00:09:47.588
+Que deviennent-ils ? c : une photo en couleurs a 100 lignes et 200 colonnes. Combien de nombres ?
+
+76
+00:09:48.388 --> 00:09:52.288
+Mettez la vidéo en pause. Voici les réponses.
+
+77
+00:09:53.088 --> 00:10:02.888
+a : 5, et 5. b : la moyenne passe à 10, le contraste ne change pas. c : 100 fois 200 fois 3, soit 60 000 nombres.
+
+78
+00:10:03.688 --> 00:10:08.622
+Les références sont dans le chapitre de cours. À bientôt.

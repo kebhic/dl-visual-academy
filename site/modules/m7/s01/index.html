@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 7.1 — Une image est un tableau · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 7 · Les images comme donnée économique</a> › Séance 7.1</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 7 · Séance 7.1 sur 6 · 10 min 11 s</p>
+<h1>Une image est un tableau</h1>
+<p class='avertissement' role='note'><strong>Images réelles, pour apprendre la méthode.</strong> 12 000 photos d&#x27;articles de mode (Fashion-MNIST, Zalando, 2017, licence MIT). Elles servent à apprendre la méthode ; elles ne disent rien de l&#x27;économie algérienne. Les changements d&#x27;éclairage sont simulés ; les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m7-s01/affiche.jpg" data-hls="../../../media/m7-s01/index.m3u8" aria-label="Une image est un tableau">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m7-s01/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M7_S01_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M7_S01_cours.pdf · 342 Ko</span></li>
+<li><a href='docs/DLVA_M7_S01_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M7_S01_exercices.pdf · 235 Ko</span></li>
+<li><a href='docs/DLVA_M7_S01_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M7_S01_tp.pdf · 377 Ko</span></li>
+<li><a href='docs/DLVA_M7_S01_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M7_S01_synthese.pdf · 172 Ko</span></li>
+<li><a href='docs/articles.gz' download>Données (compressées)</a> <span>articles.gz · 5,0 Mo</span></li>
+<li><a href='docs/tp_m7s01.R' download>Programme R</a> <span>tp_m7s01.R · 6 Ko</span></li>
+<li><a href='docs/tp_m7s01.py' download>Programme Python</a> <span>tp_m7s01.py · 6 Ko</span></li>
+<li><a href='docs/DLVA_M7_S01_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M7_S01_documents.zip · 6,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue dans le module 7. Après les séries,
+les textes et les enquêtes, voici une nouvelle donnée : l’image.</li>
+<li><strong>00:17</strong> Vous voyez une robe, un sac, une basket. Que
+voit l’ordinateur ?</li>
+<li><strong>00:24</strong> Des satellites photographient la Terre chaque
+jour. Pour s’en servir un jour, il faut d’abord savoir lire une petite
+image.</li>
+<li><strong>00:36</strong> À la fin, vous saurez : un, lire une image
+comme un tableau de nombres.</li>
+<li><strong>00:43</strong> Deux : calculer sa moyenne et son
+contraste.</li>
+<li><strong>00:47</strong> Trois : comparer deux images par une
+distance.</li>
+<li><strong>00:52</strong> Quatre : dire ce que l’on perd en route.</li>
+<li><strong>00:57</strong> Voici un sac. Pour l’ordinateur, c’est un
+tableau : 28 lignes et 28 colonnes de nombres. Zéro, c’est noir. 255,
+c’est blanc.</li>
+<li><strong>01:09</strong> Agrandissons ce petit carré.</li>
+<li><strong>01:13</strong> On met les 28 lignes bout à bout. L’image
+devient une seule ligne de 784 nombres.</li>
+<li><strong>01:20</strong> Autrement dit, une observation avec 784
+variables. Un économètre connaît cela très bien.</li>
+<li><strong>01:29</strong> Nos 12 000 images forment donc un tableau
+ordinaire : 12 000 lignes, et 784 colonnes.</li>
+<li><strong>01:38</strong> Résumons une image par deux nombres. Prenons
+une image de 4 sur 4 : des 2 à gauche, des 6 à droite.</li>
+<li><strong>01:47</strong> La moyenne : huit fois 2, plus huit fois 6,
+divisé par 16. Cela fait 4. C’est la clarté de l’image.</li>
+<li><strong>01:57</strong> Le contraste, c’est l’écart type des points.
+Chaque point est à 2 de la moyenne : le contraste vaut 2.</li>
+<li><strong>02:07</strong> La moyenne dit si l’image est claire ou
+sombre. Le contraste dit si elle est vive ou fade.</li>
+<li><strong>02:16</strong> Baissons la lumière de moitié. Chaque point
+est divisé par deux.</li>
+<li><strong>02:22</strong> Le dessin est le même, mais tous les nombres
+ont changé. La moyenne et le contraste aussi.</li>
+<li><strong>02:31</strong> Faisons ce que l’on fait à toute variable :
+on retire la moyenne, et l’on divise par l’écart type.</li>
+<li><strong>02:40</strong> Les deux images donnent alors exactement le
+même tableau. L’éclairage a disparu. Le dessin est resté.</li>
+<li><strong>02:51</strong> Et la couleur ? Une photo en couleurs, ce
+sont trois tableaux : le rouge, le vert, et le bleu.</li>
+<li><strong>03:00</strong> Pour passer au gris, on fait une moyenne
+pondérée. Le vert compte le plus, car notre œil y est le plus
+sensible.</li>
+<li><strong>03:11</strong> Un jaune vif, avec 255 de rouge, 255 de vert
+et 0 de bleu, devient 226 : presque blanc.</li>
+<li><strong>03:20</strong> Combien de nombres y a-t-il dans une image ?
+On multiplie : lignes, fois colonnes, fois couleurs.</li>
+<li><strong>03:29</strong> Notre petit article : 784 nombres.</li>
+<li><strong>03:33</strong> Une vignette en couleurs : 150 528.</li>
+<li><strong>03:37</strong> Une photo de téléphone, de 12 millions de
+points : 36 millions de nombres. Pour une seule observation !</li>
+<li><strong>03:47</strong> On a vite beaucoup plus de variables que
+d’observations. L’économètre sait que c’est dangereux. Il faudra donc
+résumer.</li>
+<li><strong>03:59</strong> Commençons par le résumé le plus simple : la
+moyenne. Un seul nombre par image.</li>
+<li><strong>04:07</strong> Les manteaux couvrent presque toute l’image :
+0,39.</li>
+<li><strong>04:12</strong> Les chemises : 0,34.</li>
+<li><strong>04:16</strong> Les pantalons, plus étroits : 0,22.</li>
+<li><strong>04:19</strong> Et les sandales, faites de lanières :
+0,13.</li>
+<li><strong>04:24</strong> Avec ce seul nombre, on reconnaît 21 % des
+articles. C’est deux fois mieux que le hasard. Mais c’est encore très
+peu.</li>
+<li><strong>04:36</strong> Pour comparer deux images, on compare leurs
+points, un par un. On élève les écarts au carré, on additionne, et l’on
+prend la racine.</li>
+<li><strong>04:48</strong> De A à B : huit écarts de 1, huit écarts de
+3. La distance est de 8,94.</li>
+<li><strong>04:55</strong> De A à C, une image toute grise : seize
+écarts de 2. La distance est de 8.</li>
+<li><strong>05:02</strong> Surprise ! Pour la distance, A est plus
+proche d’une image vide que de son propre dessin, mal éclairé.</li>
+<li><strong>05:13</strong> Utilisons quand même cette distance. D’abord,
+calculons l’image moyenne de chaque classe, point par point.</li>
+<li><strong>05:23</strong> Voici le t-shirt moyen, le pantalon moyen, la
+bottine moyenne. Ils sont flous, mais on les reconnaît.</li>
+<li><strong>05:33</strong> Une nouvelle image arrive ? On lui donne la
+classe de l’article moyen le plus proche. On a raison 66 fois sur
+100.</li>
+<li><strong>05:44</strong> Autre idée : chercher, parmi les 6 000 images
+connues, les cinq plus proches. Et les faire voter.</li>
+<li><strong>05:54</strong> Voici une robe du test, et ses cinq
+voisines.</li>
+<li><strong>05:58</strong> Quatre robes sur cinq : le vote est
+juste.</li>
+<li><strong>06:03</strong> Voici maintenant une chemise.</li>
+<li><strong>06:06</strong> Trois de ses voisins sont des manteaux : le
+vote se trompe.</li>
+<li><strong>06:12</strong> Sur les 4 000 images de test, les cinq
+voisins ont raison 79,8 fois sur 100. Et l’on n’a rien estimé : on a
+seulement comparé.</li>
+<li><strong>06:25</strong> Rappelez-vous la surprise de tout à l’heure.
+Baissons la lumière des images de test, et regardons.</li>
+<li><strong>06:35</strong> Avec les points bruts, on tombe de 80 % à 61,
+puis à 29.</li>
+<li><strong>06:41</strong> Avec les images centrées et réduites, rien ne
+bouge : 81 % partout.</li>
+<li><strong>06:47</strong> Un geste simple, que vous connaissez déjà, a
+réglé un vrai problème.</li>
+<li><strong>06:55</strong> Faut-il vraiment 784 points ? Réduisons
+l’image, en remplaçant chaque petit carré par sa moyenne.</li>
+<li><strong>07:04</strong> 28 sur 28 : 79,8 %.</li>
+<li><strong>07:08</strong> 14 sur 14, donc 196 nombres : 80,9. Un peu
+mieux !</li>
+<li><strong>07:13</strong> 7 sur 7, 49 nombres seulement : 79,7. Autant
+qu’au début.</li>
+<li><strong>07:19</strong> 4 sur 4 : 73,3. Cette fois, on a trop
+perdu.</li>
+<li><strong>07:24</strong> Avec 49 nombres, on fait aussi bien qu’avec
+784. Pourquoi ? Parce que des points voisins se ressemblent. Ils
+répètent la même information.</li>
+<li><strong>07:37</strong> Des variables qui se répètent ? L’économètre
+a un outil : l’analyse en composantes principales.</li>
+<li><strong>07:46</strong> Reprenons notre sac.</li>
+<li><strong>07:50</strong> Avec deux composantes, on ne voit qu’une
+tache. Elles portent 47 % de la variance.</li>
+<li><strong>07:58</strong> Avec dix, une forme apparaît.</li>
+<li><strong>08:02</strong> Avec vingt, on devine le sac : 79 % de la
+variance.</li>
+<li><strong>08:07</strong> Avec cent, on voit même les anses.</li>
+<li><strong>08:11</strong> Et pour classer ? Vingt nombres par image
+suffisent : 80,1 %. Autant qu’avec tous les points.</li>
+<li><strong>08:21</strong> Une dernière expérience. Mélangeons les 784
+points, toujours de la même façon, dans toutes les images.</li>
+<li><strong>08:30</strong> Reconnaissez-vous le sac ? La robe ? Le
+pantalon ? Vous, non.</li>
+<li><strong>08:37</strong> Mais nos cinq voisins ont toujours raison
+79,8 fois sur 100. Exactement comme avant !</li>
+<li><strong>08:45</strong> Voilà ce que l’on a perdu en route. Pour
+cette méthode, une image n’est qu’une liste.</li>
+<li><strong>08:52</strong> Elle ignore que deux points se touchent. La
+prochaine séance, sur la convolution, répare cela.</li>
+<li><strong>09:03</strong> Retenons. Une image est un tableau. Aplatie,
+c’est une observation avec beaucoup de variables.</li>
+<li><strong>09:12</strong> Centrer et réduire efface l’éclairage.</li>
+<li><strong>09:16</strong> Les points voisins se répètent : on peut
+résumer.</li>
+<li><strong>09:21</strong> Et une distance point à point ne voit pas les
+formes.</li>
+<li><strong>09:28</strong> À vous. a : quatre points valent 0, 0, 10 et
+10. Quels sont la moyenne et le contraste ? b : on ajoute 5 à chaque
+point.</li>
+<li><strong>09:39</strong> Que deviennent-ils ? c : une photo en
+couleurs a 100 lignes et 200 colonnes. Combien de nombres ?</li>
+<li><strong>09:48</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>09:53</strong> a : 5, et 5. b : la moyenne passe à 10, le
+contraste ne change pas. c : 100 fois 200 fois 3, soit 60 000
+nombres.</li>
+<li><strong>10:03</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
