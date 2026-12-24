@@ -332,6 +332,10 @@
   "m6-s02": {
    "titre": "Données réelles, américaines et anciennes (CPS, mars 1988).",
    "texte": "28 155 hommes salariés des États-Unis : Current Population Survey, jeu CPS1988 du paquet R « AER », d'après Bierens et Ginther (2001). Ni les femmes, ni les indépendants n'y figurent. Les nombres ne valent pas pour l'Algérie ; la méthode, elle, se transporte. Les écarts mesurés entre groupes ne sont pas des causes. Les calculs à la main sont inventés."
+  },
+  "m6-s03": {
+   "titre": "Données réelles, américaines et anciennes (CPS, mars 1988), et une simulation.",
+   "texte": "Les 28 155 hommes salariés de la séance 6.2 : Current Population Survey, jeu CPS1988 du paquet R « AER », d'après Bierens et Ginther (2001). Ni les femmes, ni les indépendants n'y figurent ; les nombres ne valent pas pour l'Algérie. Le test avait déjà servi à la séance 6.2. Les « deux mondes » sont simulés ; les calculs à la main sont inventés."
   }
  },
  "parties": [

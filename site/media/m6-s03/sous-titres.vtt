@@ -1,0 +1,385 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:19.000
+Bienvenue. Sur les images et les textes, les réseaux de neurones dominent. Mais sur un simple tableau, avec des lignes et des colonnes ?
+
+2
+00:00:19.800 --> 00:00:29.749
+Là, d'autres modèles lui résistent. L'arbre, qui pose des questions. La forêt, qui fait la moyenne de cent arbres.
+
+3
+00:00:29.749 --> 00:00:36.033
+Le boosting, qui corrige peu à peu. Nous les comparerons à notre réseau.
+
+4
+00:00:38.533 --> 00:00:43.567
+À la fin, vous saurez : un, construire un arbre à la main.
+
+5
+00:00:44.367 --> 00:00:47.900
+Deux : expliquer la forêt et le boosting.
+
+6
+00:00:48.700 --> 00:00:54.333
+Trois : les comparer honnêtement à une régression et à un réseau.
+
+7
+00:00:55.133 --> 00:00:58.500
+Quatre : dire lequel choisir, et quand.
+
+8
+00:01:00.300 --> 00:01:09.333
+Commençons à la main, avec six personnes inventées. En bas, les années d'études. En hauteur, le salaire.
+
+9
+00:01:10.133 --> 00:01:18.200
+Sans aucune question, on prévoit la moyenne : 5,5. La somme des carrés des erreurs vaut 29,5.
+
+10
+00:01:19.000 --> 00:01:27.767
+Posons une question : 8 ans d'études, ou moins ? On prévoit la moyenne de chaque groupe. Il reste 22.
+
+11
+00:01:28.567 --> 00:01:31.533
+10 ans, ou moins ? Il reste 17,5.
+
+12
+00:01:32.333 --> 00:01:41.867
+12 ans, ou moins ? Les moyennes sont 4 et 8,5. Il ne reste que 2,5. C'est la meilleure question : on la garde.
+
+13
+00:01:42.667 --> 00:01:50.733
+Puis on recommence dans chaque groupe. Un arbre, c'est cela : des questions, et des moyennes.
+
+14
+00:01:52.533 --> 00:02:00.492
+Passons aux vraies données : les hommes salariés de la séance 6.2, aux États-Unis, en 1988.
+
+15
+00:02:00.492 --> 00:02:07.664
+L'arbre apprend sur 16 000 hommes. Personne ne lui dit quelles variables comptent.
+
+16
+00:02:08.464 --> 00:02:13.064
+Sa première question : travaille-t-il à temps plein ?
+
+17
+00:02:13.864 --> 00:02:18.630
+Si oui, il demande : a-t-il 15 ans d'études, ou moins ?
+
+18
+00:02:19.430 --> 00:02:22.964
+Oui : 473 dollars par semaine. Non : 750.
+
+19
+00:02:23.764 --> 00:02:32.633
+À temps partiel, il regarde plutôt l'expérience : 129 dollars pour les débutants, 211 pour les autres.
+
+20
+00:02:33.433 --> 00:02:38.967
+Un arbre se lit comme un questionnaire. C'est sa grande qualité.
+
+21
+00:02:40.733 --> 00:02:49.767
+Ajoutons des questions : l'arbre devient plus profond. Ici, cinq hommes suffisent pour former un groupe.
+
+22
+00:02:50.567 --> 00:02:55.433
+Sur les hommes qu'il a appris, l'erreur baisse toujours.
+
+23
+00:02:56.233 --> 00:03:03.167
+Sur des hommes nouveaux, elle baisse jusqu'à la profondeur 8, puis elle remonte.
+
+24
+00:03:03.967 --> 00:03:15.267
+Il apprend des hasards. Et il est instable : avec d'autres hommes, il poserait d'autres questions. Deux idées corrigent ce défaut.
+
+25
+00:03:17.067 --> 00:03:28.110
+Première idée : faire pousser beaucoup d'arbres, et prendre la moyenne de leurs réponses. C'est la forêt aléatoire, de Breiman.
+
+26
+00:03:28.910 --> 00:03:37.464
+Calculons. Chaque arbre a une variance, sigma au carré. Deux arbres se ressemblent plus ou moins :
+
+27
+00:03:37.464 --> 00:03:44.010
+rho mesure cette ressemblance. Voici la variance de la moyenne de B arbres.
+
+28
+00:03:44.810 --> 00:03:48.443
+Prenons cent arbres, chacun de variance 4.
+
+29
+00:03:49.243 --> 00:03:54.877
+S'ils se ressemblent beaucoup, avec un rho de 0,6, il reste 2,42.
+
+30
+00:03:55.677 --> 00:04:00.610
+S'ils se ressemblent peu, avec 0,2, il ne reste que 0,83.
+
+31
+00:04:01.410 --> 00:04:10.576
+Il ne suffit donc pas d'avoir beaucoup d'arbres. Il faut des arbres différents. On utilise deux hasards :
+
+32
+00:04:10.576 --> 00:04:22.710
+chaque arbre apprend sur des hommes tirés au sort ; et à chaque question, il ne choisit que parmi quelques variables, tirées au sort aussi.
+
+33
+00:04:24.500 --> 00:04:33.022
+Sur les salaires, voici l'erreur de la forêt, sur 4 000 hommes nouveaux, selon le nombre d'arbres.
+
+34
+00:04:33.822 --> 00:04:37.988
+Un seul arbre, au hasard : 0,575. C'est mauvais.
+
+35
+00:04:38.788 --> 00:04:42.955
+Dix arbres : 0,534. Presque tout le gain est là.
+
+36
+00:04:43.755 --> 00:04:46.755
+Trente : 0,532.
+
+37
+00:04:47.555 --> 00:04:53.888
+Cent : 0,532 encore. La forêt se stabilise ; elle n'apprend pas par cœur.
+
+38
+00:04:54.688 --> 00:05:00.896
+Et le tirage des variables ? Avec 16 000 hommes, il n'apporte rien ici.
+
+39
+00:05:00.896 --> 00:05:09.988
+Avec 2 000 hommes, il est utile : la ressemblance entre arbres passe de 0,23 à 0,12, et l'erreur baisse.
+
+40
+00:05:11.767 --> 00:05:21.933
+Seconde idée : au lieu de faire une moyenne, on corrige. C'est le boosting, de Friedman. Reprenons nos six personnes.
+
+41
+00:05:22.733 --> 00:05:25.733
+On part de la moyenne, 5,5.
+
+42
+00:05:26.533 --> 00:05:33.467
+Un petit arbre regarde ce qui manque. Au groupe de 16 ans d'études, il manque 3.
+
+43
+00:05:34.267 --> 00:05:44.333
+On n'ajoute qu'une partie de ce manque, ici la moitié. La prévision passe de 5,5 à 7. L'autre groupe descend un peu.
+
+44
+00:05:45.133 --> 00:05:48.667
+La somme des carrés tombe de 29,5 à 9,25.
+
+45
+00:05:49.467 --> 00:05:55.967
+Et l'arbre suivant apprend ce qui manque encore. Petits arbres, petits pas.
+
+46
+00:05:57.767 --> 00:06:06.967
+Regardons-le travailler. Voici, en gris, les salaires moyens observés pour 12 ans d'études, à temps plein.
+
+47
+00:06:07.767 --> 00:06:15.667
+Avec un arbre, la courbe est presque plate. On n'ajoute qu'un dixième de chaque correction.
+
+48
+00:06:16.467 --> 00:06:19.433
+Cinq arbres : elle bouge à peine.
+
+49
+00:06:20.233 --> 00:06:24.200
+Vingt-cinq : la montée des débutants apparaît.
+
+50
+00:06:25.000 --> 00:06:33.233
+Cent arbres : la courbe suit les salaires. Elle vaut pour un homme type, dans une ville du Sud.
+
+51
+00:06:34.033 --> 00:06:42.367
+Sur les hommes de validation, il rejoint la régression enrichie et les réseaux de la séance 6.2.
+
+52
+00:06:43.167 --> 00:06:54.100
+Et il a trouvé seul la même chose : une année d'études rapporte 12,6 % pour les débutants, et 9,7 % après 40 ans d'expérience.
+
+53
+00:06:55.900 --> 00:07:05.204
+Le test, maintenant. Ces hommes ont déjà servi une fois, à la séance 6.2. Nos réglages étaient fixés avant.
+
+54
+00:07:06.004 --> 00:07:08.971
+Un arbre : 0,525.
+
+55
+00:07:09.771 --> 00:07:12.738
+La forêt : 0,523.
+
+56
+00:07:13.538 --> 00:07:16.538
+La régression enrichie : 0,519.
+
+57
+00:07:17.338 --> 00:07:20.338
+Le réseau : 0,518.
+
+58
+00:07:21.138 --> 00:07:24.138
+Le boosting : 0,518 aussi.
+
+59
+00:07:24.938 --> 00:07:34.838
+Trois modèles à égalité. Leurs erreurs sont presque les mêmes : ils butent sur ce que nos variables ne disent pas.
+
+60
+00:07:35.638 --> 00:07:46.738
+La différence est ailleurs. La régression a eu besoin d'un économiste, et d'un réseau comme témoin. Le boosting est arrivé seul.
+
+61
+00:07:47.538 --> 00:07:51.504
+En échange, il n'a pas de coefficients à lire.
+
+62
+00:07:53.300 --> 00:08:01.822
+Est-ce toujours l'égalité ? Pour le savoir, simulons deux mondes, dont nous connaissons la vérité.
+
+63
+00:08:02.622 --> 00:08:10.955
+L'un est lisse : tout y change doucement. L'autre est fait de paliers : tout y change d'un coup.
+
+64
+00:08:12.255 --> 00:08:19.122
+Dans le monde lisse, le réseau gagne : 0,10. Ses courbes sont faites pour cela.
+
+65
+00:08:19.922 --> 00:08:27.122
+Ajoutons vingt variables inutiles. Le réseau en souffre ; le boosting passe devant.
+
+66
+00:08:27.922 --> 00:08:34.355
+Dans le monde à paliers, les arbres gagnent. Un seuil, c'est leur langage.
+
+67
+00:08:35.155 --> 00:08:38.888
+Et les variables inutiles les gênent moins.
+
+68
+00:08:39.688 --> 00:08:47.209
+Grinsztajn et ses coauteurs donnent la même explication, sur 45 jeux de données réels.
+
+69
+00:08:47.209 --> 00:08:54.555
+D'autres études nuancent : souvent, l'écart est négligeable. Comme sur nos salaires.
+
+70
+00:08:56.333 --> 00:09:06.067
+Dernière épreuve. On n'apprend que sur les hommes qui ont 30 ans d'expérience, au plus. Et l'on prévoit au-delà.
+
+71
+00:09:06.867 --> 00:09:14.667
+Le boosting devient plat. Après 30 ans, ses questions donnent toujours les mêmes réponses.
+
+72
+00:09:15.467 --> 00:09:20.233
+Le réseau continue sur sa lancée, et prévoit trop haut.
+
+73
+00:09:21.033 --> 00:09:30.767
+La régression enrichie plonge. Son polynôme explose : à 50 ans d'expérience, elle prévoit 2 dollars par semaine.
+
+74
+00:09:31.567 --> 00:09:36.811
+Le vrai profil est presque plat : la chance aide les arbres.
+
+75
+00:09:36.811 --> 00:09:46.600
+Mais sur un prix ou un PIB qui monte, un arbre plat serait mauvais. Aucun modèle ne sait ce qui se passe là-bas.
+
+76
+00:09:48.400 --> 00:09:52.835
+Alors, lequel choisir ? Cela dépend de la question.
+
+77
+00:09:53.635 --> 00:09:58.301
+Peu de données, et un effet à mesurer : la régression.
+
+78
+00:09:59.101 --> 00:10:03.701
+Un grand tableau, et l'on veut prévoir : le boosting.
+
+79
+00:10:04.501 --> 00:10:07.601
+Peu de temps pour régler : la forêt.
+
+80
+00:10:08.401 --> 00:10:13.435
+Des images, des textes, ou une fonction lisse : le réseau.
+
+81
+00:10:14.235 --> 00:10:18.668
+Une règle à expliquer à quelqu'un : un petit arbre.
+
+82
+00:10:19.468 --> 00:10:28.568
+Et toujours, comparez à une bonne régression. Si l'écart est petit, gardez le modèle que vous savez lire.
+
+83
+00:10:30.367 --> 00:10:33.367
+Que retenir ?
+
+84
+00:10:34.167 --> 00:10:37.900
+Un : un arbre se lit, mais il est instable.
+
+85
+00:10:38.700 --> 00:10:43.367
+Deux : la forêt fait la moyenne ; le boosting corrige.
+
+86
+00:10:44.167 --> 00:10:49.900
+Trois : sur nos salaires, le boosting et le réseau sont à égalité.
+
+87
+00:10:50.700 --> 00:10:54.233
+Quatre : hors des données, aucun ne sait.
+
+88
+00:10:56.433 --> 00:11:01.800
+Un boosting prévoit bien, mais il ne s'explique pas tout seul.
+
+89
+00:11:02.600 --> 00:11:06.667
+La séance 6.4 montrera comment ouvrir la boîte.
+
+90
+00:11:09.267 --> 00:11:20.173
+À vous. a : cinq personnes ont 9, 12, 12, 16 et 18 ans d'études, et gagnent 2, 3, 4, 7 et 9. Quel est le meilleur seuil ? b :
+
+91
+00:11:20.173 --> 00:11:27.987
+cinquante arbres, de variance 4, avec un rho de 0,3. Quelle est la variance de la forêt ?
+
+92
+00:11:27.987 --> 00:11:34.133
+c : un arbre peut-il prévoir un PIB plus haut que tous ceux du passé ?
+
+93
+00:11:34.933 --> 00:11:38.846
+Mettez la vidéo en pause. Voici les réponses.
+
+94
+00:11:39.646 --> 00:11:46.644
+a : 12, car la somme des carrés tombe de 34 à 4. b : 1,2 plus 0,056, soit 1,256.
+
+95
+00:11:46.644 --> 00:11:51.980
+c : non. Un arbre prévoit des moyennes de ce qu'il a déjà vu.
+
+96
+00:11:52.780 --> 00:11:57.713
+Les références sont dans le chapitre de cours. À bientôt.
