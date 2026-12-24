@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 6.6 — Prévoir n&#x27;est pas expliquer · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 6 · Les données en coupe</a> › Séance 6.6</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 6 · Séance 6.6 sur 6 · 11 min 05 s</p>
+<h1>Prévoir n&#x27;est pas expliquer</h1>
+<p class='avertissement' role='note'><strong>Données réelles, américaines et anciennes, et une simulation.</strong> (1) Une expérience : 445 hommes tirés au sort dans le programme National Supported Work, années 1970 (LaLonde, 1986 ; Dehejia et Wahba, 1999). (2) 15 992 hommes d&#x27;une enquête ordinaire de la même époque. (3) Les salaires de 1988 de la séance 6.2. Gains en dollars de 1982. Les nombres ne valent pas pour l&#x27;Algérie. Sans tirage au sort, les effets mesurés supposent que tout ce qui compte est observé : cette hypothèse ne se vérifie pas. La section « Apprendre deux fois » contient une simulation ; les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m6-s06/affiche.jpg" data-hls="../../../media/m6-s06/index.m3u8" aria-label="Prévoir n&#x27;est pas expliquer">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m6-s06/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M6_S06_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M6_S06_cours.pdf · 284 Ko</span></li>
+<li><a href='docs/DLVA_M6_S06_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M6_S06_exercices.pdf · 226 Ko</span></li>
+<li><a href='docs/DLVA_M6_S06_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M6_S06_tp.pdf · 422 Ko</span></li>
+<li><a href='docs/DLVA_M6_S06_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M6_S06_synthese.pdf · 166 Ko</span></li>
+<li><a href='docs/cps1988.csv' download>Données</a> <span>cps1988.csv · 869 Ko</span></li>
+<li><a href='docs/enquete.csv' download>Données</a> <span>enquete.csv · 612 Ko</span></li>
+<li><a href='docs/experience.csv' download>Données</a> <span>experience.csv · 12 Ko</span></li>
+<li><a href='docs/tp_m6s06.R' download>Programme R</a> <span>tp_m6s06.R · 12 Ko</span></li>
+<li><a href='docs/tp_m6s06.py' download>Programme Python</a> <span>tp_m6s06.py · 12 Ko</span></li>
+<li><a href='docs/DLVA_M6_S06_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M6_S06_documents.zip · 1,4 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Depuis le début, nos modèles
+répondent à une question : que va-t-il arriver ?</li>
+<li><strong>00:15</strong> Mais un ministre, un directeur, un médecin,
+demande autre chose. Qu’est-ce qui changera, si j’agis ? Ce n’est pas la
+même question.</li>
+<li><strong>00:29</strong> À la fin, vous saurez : un, distinguer
+prévoir et mesurer un effet.</li>
+<li><strong>00:36</strong> Deux : dire pourquoi le tirage au sort
+répond.</li>
+<li><strong>00:40</strong> Trois : apprendre deux fois, pour bien
+comparer.</li>
+<li><strong>00:45</strong> Quatre : nommer ce qu’aucun algorithme ne
+vérifie.</li>
+<li><strong>00:52</strong> Une personne suit une formation. Ensuite,
+elle gagne 7. Quel est l’effet de la formation ?</li>
+<li><strong>01:00</strong> Il faudrait savoir ce que la même personne
+aurait gagné, sans la formation. Et cela, personne ne le verra
+jamais.</li>
+<li><strong>01:11</strong> Chaque personne a donc deux gains possibles :
+avec, et sans. L’effet est leur différence. On n’en observe qu’un
+seul.</li>
+<li><strong>01:22</strong> Il faut alors comparer avec quelqu’un
+d’autre. Toute la question est là : avec qui ?</li>
+<li><strong>01:31</strong> Un exemple, avec des nombres inventés. La
+formation va surtout aux personnes en difficulté : 80 sur 100. Chez les
+autres, 20.</li>
+<li><strong>01:42</strong> En difficulté : 6 avec la formation, 5 sans.
+Elle fait gagner 1.</li>
+<li><strong>01:49</strong> Sans difficulté : 11 contre 10. Elle fait
+encore gagner 1.</li>
+<li><strong>01:55</strong> Et si l’on mélange tout le monde ? Les formés
+gagnent 7 ; les autres, 9. La formation semble faire perdre 2 !</li>
+<li><strong>02:06</strong> La formation n’a rien détruit. Elle est allée
+vers ceux qui gagnaient déjà moins. L’écart brut mélange l’effet, et le
+biais de sélection.</li>
+<li><strong>02:19</strong> La meilleure solution est connue.</li>
+<li><strong>02:22</strong> Aux États-Unis, dans les années 1970, un
+programme a offert à des hommes en grande difficulté un emploi garanti,
+avec une formation.</li>
+<li><strong>02:35</strong> Les places ont été tirées au sort.</li>
+<li><strong>02:38</strong> En 1978, les 185 hommes formés gagnent 6 349
+dollars. Les 260 témoins, 4 555.</li>
+<li><strong>02:46</strong> L’effet est donc de 1 794 dollars.
+L’intervalle est large, de 479 à 3 109 : 445 hommes, c’est peu.</li>
+<li><strong>02:55</strong> Pourquoi peut-on y croire ? Parce que le sort
+ne regarde ni le passé, ni le courage.</li>
+<li><strong>03:02</strong> Les deux groupes se ressemblent, même pour ce
+que l’on ne mesure pas.</li>
+<li><strong>03:10</strong> En 1986, Robert LaLonde a une idée brillante.
+Gardons les formés.</li>
+<li><strong>03:16</strong> Mais oublions les témoins, et comparons avec
+des hommes d’une enquête ordinaire, comme on le fait souvent.</li>
+<li><strong>03:26</strong> Regardons qui ils sont. Les hommes de
+l’enquête ont huit ans de plus.</li>
+<li><strong>03:33</strong> Ils sont bien plus souvent mariés.</li>
+<li><strong>03:37</strong> Ils ont plus souvent un diplôme.</li>
+<li><strong>03:41</strong> Et avant la formation, ils gagnaient près de
+sept fois plus.</li>
+<li><strong>03:47</strong> Neuf fois plus en 1975. Les témoins du sort,
+eux, ressemblent aux formés.</li>
+<li><strong>03:54</strong> L’intérêt de cette idée ? Nous connaissons
+déjà la bonne réponse. Peut-on la retrouver sans l’expérience ?</li>
+<li><strong>04:05</strong> Essayons. La ligne verte est la bonne
+réponse.</li>
+<li><strong>04:10</strong> L’expérience : plus 1 794.</li>
+<li><strong>04:13</strong> L’écart brut avec l’enquête : moins 8 498 !
+La formation détruirait des revenus.</li>
+<li><strong>04:21</strong> Une régression, avec l’âge, les études, le
+mariage : moins 3 437. Toujours faux. Et voyez comme l’intervalle est
+étroit.</li>
+<li><strong>04:32</strong> Avec les gains de 1974 et 1975, le signe se
+redresse : plus 1 137.</li>
+<li><strong>04:39</strong> Retenez ceci. Un petit intervalle mesure le
+hasard. Il ne protège pas d’une mauvaise comparaison.</li>
+<li><strong>04:49</strong> Comment l’apprentissage automatique peut-il
+aider ? Par une idée simple : apprendre deux fois.</li>
+<li><strong>04:58</strong> Un : on prévoit le résultat y avec x, et l’on
+garde ce qui reste.</li>
+<li><strong>05:05</strong> Deux : on prévoit l’action d avec x, et l’on
+garde ce qui reste.</li>
+<li><strong>05:11</strong> Trois : on compare les deux restes.
+L’influence de x a disparu des deux côtés.</li>
+<li><strong>05:18</strong> Voici quatre personnes, et leurs restes.</li>
+<li><strong>05:23</strong> La somme des produits vaut 8. La somme des
+carrés, 4. L’effet est donc 2.</li>
+<li><strong>05:31</strong> Voyons-le sur un monde simulé. L’effet vrai
+est de 0,5. Mais une troisième variable, x, agit sur d et sur y.</li>
+<li><strong>05:41</strong> À gauche, les données brutes. La pente est de
+1,33 : presque trois fois trop.</li>
+<li><strong>05:49</strong> À droite, les restes, après deux boostings.
+La pente tombe à 0,47, tout près de la vérité.</li>
+<li><strong>05:58</strong> Un échantillon ne suffit pas. Recommençons
+trente fois, avec quatre méthodes.</li>
+<li><strong>06:06</strong> L’écart brut : 1,32.</li>
+<li><strong>06:09</strong> La régression : 0,98. Elle ne voit pas les
+courbes.</li>
+<li><strong>06:15</strong> Un boosting seul, dont on lit l’effet partiel
+: 0,61. Mieux, mais encore faux. Sa mission est de prévoir, pas de
+partager.</li>
+<li><strong>06:26</strong> Et l’apprentissage double : 0,52.</li>
+<li><strong>06:30</strong> On l’appelle le double machine learning. Il
+date de 2018.</li>
+<li><strong>06:36</strong> Une précaution : chaque personne est prévue
+par un modèle qui ne l’a jamais vue.</li>
+<li><strong>06:44</strong> Revenons à la formation, et à l’enquête.
+D’abord, une question : qui, dans l’enquête, ressemble aux formés ?</li>
+<li><strong>06:54</strong> Presque personne. 92 % de ces hommes ont
+moins d’une chance sur cent d’être dans le programme. On les
+écarte.</li>
+<li><strong>07:05</strong> La cible, toujours : 1 794.</li>
+<li><strong>07:09</strong> L’apprentissage double, avec des modèles
+linéaires : 1 637.</li>
+<li><strong>07:15</strong> Avec des boostings : 1 985. Nous y sommes
+presque !</li>
+<li><strong>07:20</strong> Est-ce la victoire de l’algorithme ?
+Attendez.</li>
+<li><strong>07:26</strong> Refaisons exactement le même calcul. Mais
+supposons que l’enquête n’ait pas demandé les gains passés.</li>
+<li><strong>07:36</strong> La vérité n’a pas bougé.</li>
+<li><strong>07:39</strong> Avec toutes les variables : 1 985.</li>
+<li><strong>07:43</strong> Sans les gains passés, le même algorithme
+répond : moins 3 793. Et son intervalle est tout aussi étroit.</li>
+<li><strong>07:53</strong> Il ne vous prévient pas. L’algorithme ne sait
+pas qu’il manque une variable.</li>
+<li><strong>08:00</strong> Toutes ces méthodes supposent que tout ce qui
+compte est observé. Aucun calcul ne peut vérifier cette hypothèse.</li>
+<li><strong>08:12</strong> On peut tout de même se méfier avec méthode.
+Les gains de 1975 précèdent la formation. Elle ne peut pas les avoir
+changés.</li>
+<li><strong>08:23</strong> Mesurons donc cet effet impossible. On doit
+trouver zéro.</li>
+<li><strong>08:29</strong> Avec l’expérience : 222, avec une erreur type
+de 215. C’est compatible avec zéro.</li>
+<li><strong>08:37</strong> Avec l’enquête : moins 1 250. Le test échoue.
+Même à gains de 1974 égaux, les formés sortaient d’une mauvaise
+année.</li>
+<li><strong>08:48</strong> C’est humain : on entre dans un tel programme
+après une mauvaise année. Voilà pourquoi les gains de 1975 étaient
+indispensables.</li>
+<li><strong>08:59</strong> Manque-t-il encore autre chose ? Sans
+l’expérience, nous ne le saurions pas.</li>
+<li><strong>09:07</strong> Revenons à la première question du module.
+Une année d’études de plus, combien ?</li>
+<li><strong>09:15</strong> Sur les salaires de 1988, la régression dit
+8,34 %.</li>
+<li><strong>09:20</strong> L’apprentissage double, 8,56. Ils sont
+d’accord.</li>
+<li><strong>09:25</strong> Est-ce une cause ? Nous ne le savons pas. La
+famille et les aptitudes ne sont pas dans le fichier.</li>
+<li><strong>09:34</strong> Une meilleure méthode ne remplace pas une
+variable absente.</li>
+<li><strong>09:41</strong> Que retenir de ce module ?</li>
+<li><strong>09:44</strong> Le réseau montre ce qui manque à
+l’équation.</li>
+<li><strong>09:49</strong> Sur un tableau de données, les arbres valent
+les réseaux.</li>
+<li><strong>09:55</strong> On explique le modèle, pas le monde.</li>
+<li><strong>09:59</strong> Le seuil vient des coûts. Et le juste se
+choisit.</li>
+<li><strong>10:04</strong> Et aucun algorithme ne crée la variable
+absente.</li>
+<li><strong>10:10</strong> À vous. a : les restes de d sont moins 2, 0,
+0, et 2 ; ceux de y, moins 3, 1, moins 1, et 3.</li>
+<li><strong>10:19</strong> Quel est l’effet ? b : l’écart brut est de
+moins 8 498, et l’effet vrai de 1 794.</li>
+<li><strong>10:26</strong> Que vaut le biais de sélection ? c : vous
+mesurez l’effet d’un manuel sur la note de juin. Quel effet impossible
+testez-vous ?</li>
+<li><strong>10:37</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>10:42</strong> a : 12 divisé par 8, soit 1,5. b : moins 10
+292. Les formés seraient partis de bien plus bas.</li>
+<li><strong>10:50</strong> c : l’effet sur la note d’avant le manuel. On
+doit trouver zéro.</li>
+<li><strong>10:57</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

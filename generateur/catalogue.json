@@ -344,6 +344,10 @@
   "m6-s05": {
    "titre": "Deux jeux de données réelles, et une simulation.",
    "texte": "(1) 4 454 crédits, remboursés ou non : jeu credit_data, d'après G. Sanchez et le cours de L. Belanche ; le pays et la date ne sont pas documentés. (2) 2 380 demandes de prêt immobilier à Boston, 1990 (HMDA ; Munnell et al., 1996 ; Stock et Watson) : on y observe la décision de la banque, pas le remboursement. Aucun des deux ne décrit l'Algérie. Un écart à dossier égal n'est pas, à lui seul, la preuve d'une cause. La « banque injuste » est simulée ; les calculs à la main et le rapport de coûts 5 contre 1 sont inventés."
+  },
+  "m6-s06": {
+   "titre": "Données réelles, américaines et anciennes, et une simulation.",
+   "texte": "(1) Une expérience : 445 hommes tirés au sort dans le programme National Supported Work, années 1970 (LaLonde, 1986 ; Dehejia et Wahba, 1999). (2) 15 992 hommes d'une enquête ordinaire de la même époque. (3) Les salaires de 1988 de la séance 6.2. Gains en dollars de 1982. Les nombres ne valent pas pour l'Algérie. Sans tirage au sort, les effets mesurés supposent que tout ce qui compte est observé : cette hypothèse ne se vérifie pas. La section « Apprendre deux fois » contient une simulation ; les calculs à la main sont inventés."
   }
  },
  "parties": [

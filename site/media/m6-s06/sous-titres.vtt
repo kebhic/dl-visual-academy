@@ -1,0 +1,353 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:14.833
+Bienvenue. Depuis le début, nos modèles répondent à une question : que va-t-il arriver ?
+
+2
+00:00:15.633 --> 00:00:27.000
+Mais un ministre, un directeur, un médecin, demande autre chose. Qu'est-ce qui changera, si j'agis ? Ce n'est pas la même question.
+
+3
+00:00:29.500 --> 00:00:35.300
+À la fin, vous saurez : un, distinguer prévoir et mesurer un effet.
+
+4
+00:00:36.100 --> 00:00:40.100
+Deux : dire pourquoi le tirage au sort répond.
+
+5
+00:00:40.900 --> 00:00:45.067
+Trois : apprendre deux fois, pour bien comparer.
+
+6
+00:00:45.867 --> 00:00:50.200
+Quatre : nommer ce qu'aucun algorithme ne vérifie.
+
+7
+00:00:52.000 --> 00:00:59.800
+Une personne suit une formation. Ensuite, elle gagne 7. Quel est l'effet de la formation ?
+
+8
+00:01:00.600 --> 00:01:10.400
+Il faudrait savoir ce que la même personne aurait gagné, sans la formation. Et cela, personne ne le verra jamais.
+
+9
+00:01:11.200 --> 00:01:21.367
+Chaque personne a donc deux gains possibles : avec, et sans. L'effet est leur différence. On n'en observe qu'un seul.
+
+10
+00:01:22.167 --> 00:01:29.467
+Il faut alors comparer avec quelqu'un d'autre. Toute la question est là : avec qui ?
+
+11
+00:01:31.267 --> 00:01:42.133
+Un exemple, avec des nombres inventés. La formation va surtout aux personnes en difficulté : 80 sur 100. Chez les autres, 20.
+
+12
+00:01:42.933 --> 00:01:48.467
+En difficulté : 6 avec la formation, 5 sans. Elle fait gagner 1.
+
+13
+00:01:49.267 --> 00:01:54.300
+Sans difficulté : 11 contre 10. Elle fait encore gagner 1.
+
+14
+00:01:55.100 --> 00:02:04.567
+Et si l'on mélange tout le monde ? Les formés gagnent 7 ; les autres, 9. La formation semble faire perdre 2 !
+
+15
+00:02:06.067 --> 00:02:17.967
+La formation n'a rien détruit. Elle est allée vers ceux qui gagnaient déjà moins. L'écart brut mélange l'effet, et le biais de sélection.
+
+16
+00:02:19.767 --> 00:02:22.653
+La meilleure solution est connue.
+
+17
+00:02:22.653 --> 00:02:34.200
+Aux États-Unis, dans les années 1970, un programme a offert à des hommes en grande difficulté un emploi garanti, avec une formation.
+
+18
+00:02:35.000 --> 00:02:37.967
+Les places ont été tirées au sort.
+
+19
+00:02:38.767 --> 00:02:45.433
+En 1978, les 185 hommes formés gagnent 6 349 dollars. Les 260 témoins, 4 555.
+
+20
+00:02:46.233 --> 00:02:54.733
+L'effet est donc de 1 794 dollars. L'intervalle est large, de 479 à 3 109 : 445 hommes, c'est peu.
+
+21
+00:02:55.533 --> 00:03:02.872
+Pourquoi peut-on y croire ? Parce que le sort ne regarde ni le passé, ni le courage.
+
+22
+00:03:02.872 --> 00:03:08.900
+Les deux groupes se ressemblent, même pour ce que l'on ne mesure pas.
+
+23
+00:03:10.700 --> 00:03:16.376
+En 1986, Robert LaLonde a une idée brillante. Gardons les formés.
+
+24
+00:03:16.376 --> 00:03:25.633
+Mais oublions les témoins, et comparons avec des hommes d'une enquête ordinaire, comme on le fait souvent.
+
+25
+00:03:26.933 --> 00:03:32.900
+Regardons qui ils sont. Les hommes de l'enquête ont huit ans de plus.
+
+26
+00:03:33.700 --> 00:03:36.667
+Ils sont bien plus souvent mariés.
+
+27
+00:03:37.467 --> 00:03:40.433
+Ils ont plus souvent un diplôme.
+
+28
+00:03:41.233 --> 00:03:46.433
+Et avant la formation, ils gagnaient près de sept fois plus.
+
+29
+00:03:47.233 --> 00:03:53.567
+Neuf fois plus en 1975. Les témoins du sort, eux, ressemblent aux formés.
+
+30
+00:03:54.367 --> 00:04:03.567
+L'intérêt de cette idée ? Nous connaissons déjà la bonne réponse. Peut-on la retrouver sans l'expérience ?
+
+31
+00:04:05.367 --> 00:04:09.333
+Essayons. La ligne verte est la bonne réponse.
+
+32
+00:04:10.133 --> 00:04:13.133
+L'expérience : plus 1 794.
+
+33
+00:04:13.933 --> 00:04:20.867
+L'écart brut avec l'enquête : moins 8 498 ! La formation détruirait des revenus.
+
+34
+00:04:21.667 --> 00:04:32.100
+Une régression, avec l'âge, les études, le mariage : moins 3 437. Toujours faux. Et voyez comme l'intervalle est étroit.
+
+35
+00:04:32.900 --> 00:04:38.633
+Avec les gains de 1974 et 1975, le signe se redresse : plus 1 137.
+
+36
+00:04:39.433 --> 00:04:47.867
+Retenez ceci. Un petit intervalle mesure le hasard. Il ne protège pas d'une mauvaise comparaison.
+
+37
+00:04:49.667 --> 00:04:57.833
+Comment l'apprentissage automatique peut-il aider ? Par une idée simple : apprendre deux fois.
+
+38
+00:04:58.633 --> 00:05:04.267
+Un : on prévoit le résultat y avec x, et l'on garde ce qui reste.
+
+39
+00:05:05.067 --> 00:05:10.600
+Deux : on prévoit l'action d avec x, et l'on garde ce qui reste.
+
+40
+00:05:11.400 --> 00:05:18.167
+Trois : on compare les deux restes. L'influence de x a disparu des deux côtés.
+
+41
+00:05:18.967 --> 00:05:22.433
+Voici quatre personnes, et leurs restes.
+
+42
+00:05:23.233 --> 00:05:29.567
+La somme des produits vaut 8. La somme des carrés, 4. L'effet est donc 2.
+
+43
+00:05:31.367 --> 00:05:40.733
+Voyons-le sur un monde simulé. L'effet vrai est de 0,5. Mais une troisième variable, x, agit sur d et sur y.
+
+44
+00:05:41.533 --> 00:05:48.200
+À gauche, les données brutes. La pente est de 1,33 : presque trois fois trop.
+
+45
+00:05:49.000 --> 00:05:56.800
+À droite, les restes, après deux boostings. La pente tombe à 0,47, tout près de la vérité.
+
+46
+00:05:58.600 --> 00:06:05.267
+Un échantillon ne suffit pas. Recommençons trente fois, avec quatre méthodes.
+
+47
+00:06:06.067 --> 00:06:09.067
+L'écart brut : 1,32.
+
+48
+00:06:09.867 --> 00:06:14.300
+La régression : 0,98. Elle ne voit pas les courbes.
+
+49
+00:06:15.100 --> 00:06:25.700
+Un boosting seul, dont on lit l'effet partiel : 0,61. Mieux, mais encore faux. Sa mission est de prévoir, pas de partager.
+
+50
+00:06:26.500 --> 00:06:29.467
+Et l'apprentissage double : 0,52.
+
+51
+00:06:30.267 --> 00:06:35.200
+On l'appelle le double machine learning. Il date de 2018.
+
+52
+00:06:36.000 --> 00:06:42.933
+Une précaution : chaque personne est prévue par un modèle qui ne l'a jamais vue.
+
+53
+00:06:44.733 --> 00:06:54.100
+Revenons à la formation, et à l'enquête. D'abord, une question : qui, dans l'enquête, ressemble aux formés ?
+
+54
+00:06:54.900 --> 00:07:04.367
+Presque personne. 92 % de ces hommes ont moins d'une chance sur cent d'être dans le programme. On les écarte.
+
+55
+00:07:05.767 --> 00:07:08.733
+La cible, toujours : 1 794.
+
+56
+00:07:09.533 --> 00:07:14.633
+L'apprentissage double, avec des modèles linéaires : 1 637.
+
+57
+00:07:15.433 --> 00:07:19.867
+Avec des boostings : 1 985. Nous y sommes presque !
+
+58
+00:07:20.667 --> 00:07:24.667
+Est-ce la victoire de l'algorithme ? Attendez.
+
+59
+00:07:26.467 --> 00:07:35.233
+Refaisons exactement le même calcul. Mais supposons que l'enquête n'ait pas demandé les gains passés.
+
+60
+00:07:36.033 --> 00:07:39.033
+La vérité n'a pas bougé.
+
+61
+00:07:39.833 --> 00:07:42.833
+Avec toutes les variables : 1 985.
+
+62
+00:07:43.633 --> 00:07:52.667
+Sans les gains passés, le même algorithme répond : moins 3 793. Et son intervalle est tout aussi étroit.
+
+63
+00:07:53.467 --> 00:08:00.067
+Il ne vous prévient pas. L'algorithme ne sait pas qu'il manque une variable.
+
+64
+00:08:00.867 --> 00:08:10.600
+Toutes ces méthodes supposent que tout ce qui compte est observé. Aucun calcul ne peut vérifier cette hypothèse.
+
+65
+00:08:12.400 --> 00:08:23.000
+On peut tout de même se méfier avec méthode. Les gains de 1975 précèdent la formation. Elle ne peut pas les avoir changés.
+
+66
+00:08:23.800 --> 00:08:28.733
+Mesurons donc cet effet impossible. On doit trouver zéro.
+
+67
+00:08:29.533 --> 00:08:36.567
+Avec l'expérience : 222, avec une erreur type de 215. C'est compatible avec zéro.
+
+68
+00:08:37.367 --> 00:08:47.433
+Avec l'enquête : moins 1 250. Le test échoue. Même à gains de 1974 égaux, les formés sortaient d'une mauvaise année.
+
+69
+00:08:48.233 --> 00:08:59.402
+C'est humain : on entre dans un tel programme après une mauvaise année. Voilà pourquoi les gains de 1975 étaient indispensables.
+
+70
+00:08:59.402 --> 00:09:06.033
+Manque-t-il encore autre chose ? Sans l'expérience, nous ne le saurions pas.
+
+71
+00:09:07.833 --> 00:09:14.767
+Revenons à la première question du module. Une année d'études de plus, combien ?
+
+72
+00:09:15.567 --> 00:09:20.000
+Sur les salaires de 1988, la régression dit 8,34 %.
+
+73
+00:09:20.800 --> 00:09:24.967
+L'apprentissage double, 8,56. Ils sont d'accord.
+
+74
+00:09:25.767 --> 00:09:34.339
+Est-ce une cause ? Nous ne le savons pas. La famille et les aptitudes ne sont pas dans le fichier.
+
+75
+00:09:34.339 --> 00:09:39.500
+Une meilleure méthode ne remplace pas une variable absente.
+
+76
+00:09:41.100 --> 00:09:44.100
+Que retenir de ce module ?
+
+77
+00:09:44.900 --> 00:09:48.700
+Le réseau montre ce qui manque à l'équation.
+
+78
+00:09:49.500 --> 00:09:54.433
+Sur un tableau de données, les arbres valent les réseaux.
+
+79
+00:09:55.233 --> 00:09:58.333
+On explique le modèle, pas le monde.
+
+80
+00:09:59.133 --> 00:10:03.367
+Le seuil vient des coûts. Et le juste se choisit.
+
+81
+00:10:04.167 --> 00:10:08.333
+Et aucun algorithme ne crée la variable absente.
+
+82
+00:10:10.933 --> 00:10:19.004
+À vous. a : les restes de d sont moins 2, 0, 0, et 2 ; ceux de y, moins 3, 1, moins 1, et 3.
+
+83
+00:10:19.004 --> 00:10:26.110
+Quel est l'effet ? b : l'écart brut est de moins 8 498, et l'effet vrai de 1 794.
+
+84
+00:10:26.110 --> 00:10:37.100
+Que vaut le biais de sélection ? c : vous mesurez l'effet d'un manuel sur la note de juin. Quel effet impossible testez-vous ?
+
+85
+00:10:37.900 --> 00:10:41.800
+Mettez la vidéo en pause. Voici les réponses.
+
+86
+00:10:42.600 --> 00:10:50.735
+a : 12 divisé par 8, soit 1,5. b : moins 10 292. Les formés seraient partis de bien plus bas.
+
+87
+00:10:50.735 --> 00:10:56.333
+c : l'effet sur la note d'avant le manuel. On doit trouver zéro.
+
+88
+00:10:57.133 --> 00:11:02.067
+Les références sont dans le chapitre de cours. À bientôt.
