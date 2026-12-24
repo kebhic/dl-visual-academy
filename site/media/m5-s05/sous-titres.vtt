@@ -1,0 +1,321 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:10.200
+Bienvenue. Voici deux phrases.
+
+2
+00:00:11.000 --> 00:00:21.767
+« Une hausse après une baisse. » « Une baisse après une hausse. » Les mêmes mots. Deux sens contraires. Seul l'ordre change.
+
+3
+00:00:22.567 --> 00:00:33.933
+Le logit de la séance 5.4 compte les mots : il ne voit aucune différence. Un réseau peut-il lire l'ordre ? Et le fait-il vraiment ?
+
+4
+00:00:36.433 --> 00:00:41.733
+À la fin, vous saurez : un, calculer une attention à la main.
+
+5
+00:00:42.533 --> 00:00:46.000
+Deux : comprendre le rôle des positions.
+
+6
+00:00:46.800 --> 00:00:50.267
+Trois : construire un petit Transformer.
+
+7
+00:00:51.067 --> 00:00:54.867
+Quatre : vérifier s'il lit vraiment l'ordre.
+
+8
+00:00:56.667 --> 00:01:07.333
+Inventons une petite langue. Chaque phrase a deux mouvements contraires, et un lien. Quel est le mouvement le plus récent ?
+
+9
+00:01:08.133 --> 00:01:13.767
+Une hausse, puis une baisse : le dernier mouvement est la baisse.
+
+10
+00:01:14.567 --> 00:01:18.033
+Une baisse, puis une hausse : la hausse.
+
+11
+00:01:18.833 --> 00:01:22.367
+Une hausse, après une baisse : la hausse.
+
+12
+00:01:23.167 --> 00:01:26.700
+Une baisse, après une hausse : la baisse.
+
+13
+00:01:27.500 --> 00:01:33.607
+Regardez les deux premières : les mêmes mots, des réponses contraires.
+
+14
+00:01:33.607 --> 00:01:43.467
+Un modèle qui compte leur donne la même réponse. Il a donc raison une fois sur deux, exactement. C'est le hasard.
+
+15
+00:01:45.267 --> 00:01:57.333
+L'outil s'appelle l'attention. Chaque mot regarde tous les autres, et refait son vecteur. Prenons trois mots, avec trois vecteurs inventés.
+
+16
+00:01:58.133 --> 00:02:08.467
+C'est « hausse » qui regarde. Première étape : les scores. Un produit scalaire avec chaque mot, divisé par racine de 2.
+
+17
+00:02:09.267 --> 00:02:13.700
+Avec lui-même : 2 fois 2, soit 4. On obtient 2,828.
+
+18
+00:02:14.500 --> 00:02:17.467
+Avec « après » : 1,414.
+
+19
+00:02:18.267 --> 00:02:21.267
+Avec « baisse » : zéro.
+
+20
+00:02:22.067 --> 00:02:34.233
+Deuxième étape : les poids. On prend l'exponentielle de chaque score, et l'on divise par la somme. 0,768 ; 0,187 ; 0,045. Leur somme vaut 1.
+
+21
+00:02:35.033 --> 00:02:40.622
+Troisième étape : la moyenne des trois vecteurs, avec ces poids.
+
+22
+00:02:40.622 --> 00:02:49.267
+Le nouveau vecteur de « hausse » vaut 1,723 et 0,277. Il contient maintenant un peu de ses voisins.
+
+23
+00:02:51.067 --> 00:03:02.867
+Changeons l'ordre : « baisse après hausse ». Que devient le calcul ? Rien ne change. Les mêmes mots se regardent, avec les mêmes scores.
+
+24
+00:03:03.667 --> 00:03:13.133
+La moyenne de la phrase vaut 1 et 1, dans les deux cas. L'attention, toute seule, compte les mots elle aussi.
+
+25
+00:03:13.933 --> 00:03:21.567
+Le remède est simple. On ajoute à chaque mot un vecteur qui dit sa place dans la phrase.
+
+26
+00:03:22.367 --> 00:03:33.667
+On refait tout le calcul. Première phrase : 0,619 et 2,762. Deuxième phrase : 1,386 et 2. Les deux phrases sont enfin différentes.
+
+27
+00:03:35.467 --> 00:03:40.233
+Assemblons. Voici un petit Transformer, en cinq étapes.
+
+28
+00:03:41.033 --> 00:03:45.100
+L'entrée : le vecteur du mot, plus sa position.
+
+29
+00:03:45.900 --> 00:03:49.700
+L'attention : chaque mot regarde les autres.
+
+30
+00:03:50.500 --> 00:03:56.133
+Une petite couche, avec la fonction ReLU, appliquée à chaque mot.
+
+31
+00:03:56.933 --> 00:03:59.900
+Une moyenne sur toute la phrase.
+
+32
+00:04:00.700 --> 00:04:04.667
+Et trois probabilités : hausse, baisse, autre.
+
+33
+00:04:05.467 --> 00:04:15.504
+Les vecteurs, les positions, les matrices : tout est appris. Pour nos phrases réelles, cela fait 14 851 paramètres.
+
+34
+00:04:15.504 --> 00:04:23.533
+Dans le TP, tout est écrit à la main, en R de base et en NumPy, et le gradient est contrôlé.
+
+35
+00:04:25.333 --> 00:04:31.367
+Essayons d'abord dans la petite langue, où nous connaissons la règle.
+
+36
+00:04:31.367 --> 00:04:39.500
+On simule des phrases, et on le teste sur 500 autres. Trois réseaux, trois départs au hasard.
+
+37
+00:04:41.100 --> 00:04:51.700
+Avec 100 phrases : 52, 55 et 58 %. À peine mieux que le hasard. Pourtant, à l'apprentissage, il avait 100 % : il récitait.
+
+38
+00:04:52.500 --> 00:04:57.367
+Avec 200 phrases : 60, 89, et 54. Tout dépend du départ.
+
+39
+00:04:58.167 --> 00:05:03.367
+Avec 800 phrases : 99 %, les trois fois. Il a appris à lire.
+
+40
+00:05:04.167 --> 00:05:13.800
+Vérifions. Mélangeons les mots des phrases de test. La réussite retombe à 48 %. Il utilisait donc bien l'ordre.
+
+41
+00:05:15.600 --> 00:05:27.333
+Ouvrons un de ces réseaux. En ligne, le mot qui regarde ; en colonne, le mot regardé. Plus la case est claire, plus le poids est grand.
+
+42
+00:05:28.133 --> 00:05:35.433
+« Une hausse après une baisse ». Le mot « après » met tout son poids sur « hausse ».
+
+43
+00:05:36.233 --> 00:05:42.467
+« Une hausse puis une baisse ». Le mot « puis » regarde de l'autre côté.
+
+44
+00:05:43.267 --> 00:05:53.867
+C'est joli. Mais prudence : un autre réseau, aussi bon, regarde peut-être ailleurs. L'attention n'est pas une explication.
+
+45
+00:05:54.667 --> 00:06:02.610
+Et a-t-il compris la règle ? Donnons-lui la phrase la plus courte : « hausse puis baisse ».
+
+46
+00:06:02.610 --> 00:06:11.600
+Il répond « hausse », et il en est sûr. C'est faux. Il n'avait vu que 5 phrases de trois mots, sur 800.
+
+47
+00:06:13.400 --> 00:06:25.133
+Revenons aux rapports de la Banque d'Algérie. Les mêmes phrases qu'à la séance 5.4, avec l'ordre des mots. Les mots rares sont masqués.
+
+48
+00:06:25.933 --> 00:06:34.600
+Rappel : les étiquettes viennent d'une intelligence artificielle ; aucun humain ne les a contrôlées.
+
+49
+00:06:35.400 --> 00:06:41.091
+200 étiquettes pour 14 851 paramètres, c'est très peu. Une idée :
+
+50
+00:06:41.091 --> 00:06:47.833
+prendre un maître. Notre dictionnaire répond, imparfaitement, sans étiquette.
+
+51
+00:06:48.633 --> 00:06:55.067
+Il étiquette les 1 316 phrases restantes, et le réseau apprend à l'imiter.
+
+52
+00:06:55.867 --> 00:07:00.533
+Puis le réseau s'affine sur les 200 vraies étiquettes.
+
+53
+00:07:01.333 --> 00:07:13.067
+Les grands modèles, comme BERT, suivent une idée voisine : apprendre d'abord sur beaucoup de textes, puis s'affiner sur peu d'exemples.
+
+54
+00:07:14.867 --> 00:07:23.800
+Résultats en validation croisée, sur les phrases d'apprentissage. On prend la moyenne de trois réseaux.
+
+55
+00:07:24.600 --> 00:07:28.333
+Avec les 200 étiquettes seulement : 62,5 %.
+
+56
+00:07:29.133 --> 00:07:34.233
+Avec le maître, puis les étiquettes : 73,5. Le maître aide.
+
+57
+00:07:35.033 --> 00:07:41.800
+Et maintenant, mélangeons les mots de chaque phrase. 73,5. Exactement pareil !
+
+58
+00:07:42.600 --> 00:07:50.767
+Sur nos phrases, ce réseau n'utilise pas l'ordre. Il pourrait lire. Il se contente de compter.
+
+59
+00:07:51.567 --> 00:08:00.000
+Pourquoi ? D'abord, le maître lui-même compte les mots. Il ne peut pas enseigner ce qu'il ignore.
+
+60
+00:08:00.800 --> 00:08:12.933
+Ensuite, l'ordre décide rarement. Sur 200 phrases, 10 seulement contiennent à la fois un mot courant de hausse et un mot courant de baisse.
+
+61
+00:08:12.933 --> 00:08:17.733
+Le réseau n'a presque aucune raison d'apprendre à lire.
+
+62
+00:08:19.533 --> 00:08:22.533
+Passons aux 100 phrases de test.
+
+63
+00:08:23.333 --> 00:08:26.333
+Le maître : 65 bonnes réponses.
+
+64
+00:08:27.133 --> 00:08:32.600
+Le réseau choisi : 65 aussi. L'élève n'a pas dépassé le maître.
+
+65
+00:08:33.400 --> 00:08:36.400
+Et le logit de la séance 5.4 : 70.
+
+66
+00:08:37.200 --> 00:08:49.000
+Le réseau a raison seul 8 fois, le logit seul 13 fois. L'écart peut venir du hasard. Disons-le simplement : le réseau ne fait pas mieux.
+
+67
+00:08:49.800 --> 00:08:57.655
+Presque 15 000 paramètres ne battent pas un simple logit. Avec 200 exemples, c'est normal.
+
+68
+00:08:57.655 --> 00:09:04.900
+Une réserve : ce test a déjà servi à la séance 5.4, il n'est plus tout à fait neuf.
+
+69
+00:09:06.700 --> 00:09:09.700
+Que retenir ?
+
+70
+00:09:10.500 --> 00:09:15.100
+Un : avec l'attention, chaque mot regarde les autres.
+
+71
+00:09:15.900 --> 00:09:19.800
+Deux : sans positions, l'ordre est invisible.
+
+72
+00:09:20.600 --> 00:09:27.100
+Trois : un réseau n'apprend que ce que ses exemples l'obligent à apprendre.
+
+73
+00:09:27.900 --> 00:09:32.567
+Quatre : pour vérifier qu'il lit, on mélange les mots.
+
+74
+00:09:34.767 --> 00:09:40.067
+Nous savons compter les mots, mesurer le ton, et lire un peu.
+
+75
+00:09:40.867 --> 00:09:52.867
+Il reste la vraie question, pour la séance 5.6 : le texte apprend-il quelque chose à l'économiste, que les chiffres ne disaient pas déjà ?
+
+76
+00:09:55.467 --> 00:10:06.550
+À vous. a : un mot a deux scores, 2 et 0. Quels sont ses deux poids d'attention ? b : on retire les positions d'un Transformer.
+
+77
+00:10:06.550 --> 00:10:14.667
+Que lui reste-t-il ? c : on mélange les mots, et les réponses ne changent pas. Que conclure ?
+
+78
+00:10:15.467 --> 00:10:19.367
+Mettez la vidéo en pause. Voici les réponses.
+
+79
+00:10:20.167 --> 00:10:30.400
+a : 0,881 et 0,119. b : un sac de mots ; il compte, sans lire. c : il n'utilise pas l'ordre, même s'il en est capable.
+
+80
+00:10:31.200 --> 00:10:36.133
+Les références sont dans le chapitre de cours. À bientôt.

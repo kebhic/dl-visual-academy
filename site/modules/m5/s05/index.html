@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 5.5 — Un réseau qui lit · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 5 · Le texte comme donnée économique</a> › Séance 5.5</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 5 · Séance 5.5 sur 6 · 10 min 39 s</p>
+<h1>Un réseau qui lit</h1>
+<p class='avertissement' role='note'><strong>Données réelles codées (Banque d&#x27;Algérie), étiquettes posées par une IA, et une petite langue simulée.</strong> 1 616 phrases sur l&#x27;inflation, tirées des 23 rapports annuels de la Banque d&#x27;Algérie. Elles ne sont pas publiées telles quelles : un mot sur quatre est masqué, les nombres sont remplacés. Les 300 étiquettes ont été posées par une intelligence artificielle, avec une règle écrite ; aucun humain ne les a contrôlées. La petite langue où l&#x27;ordre des mots décide est simulée. Les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m5-s05/affiche.jpg" data-hls="../../../media/m5-s05/index.m3u8" aria-label="Un réseau qui lit">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m5-s05/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M5_S05_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M5_S05_cours.pdf · 266 Ko</span></li>
+<li><a href='docs/DLVA_M5_S05_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M5_S05_exercices.pdf · 246 Ko</span></li>
+<li><a href='docs/DLVA_M5_S05_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M5_S05_tp.pdf · 372 Ko</span></li>
+<li><a href='docs/DLVA_M5_S05_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M5_S05_synthese.pdf · 150 Ko</span></li>
+<li><a href='docs/phrases_codees.csv' download>Données</a> <span>phrases_codees.csv · 249 Ko</span></li>
+<li><a href='docs/predictions_5_4.csv' download>Données</a> <span>predictions_5_4.csv · 1 Ko</span></li>
+<li><a href='docs/predire_5_4.py' download>Programme Python</a> <span>predire_5_4.py · 1 Ko</span></li>
+<li><a href='docs/preparer_sequences.py' download>Programme Python</a> <span>preparer_sequences.py · 2 Ko</span></li>
+<li><a href='docs/tp_m5s05.R' download>Programme R</a> <span>tp_m5s05.R · 13 Ko</span></li>
+<li><a href='docs/tp_m5s05.py' download>Programme Python</a> <span>tp_m5s05.py · 13 Ko</span></li>
+<li><a href='docs/DLVA_M5_S05_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M5_S05_documents.zip · 1,1 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Voici deux phrases.</li>
+<li><strong>00:11</strong> « Une hausse après une baisse. » « Une baisse
+après une hausse. » Les mêmes mots. Deux sens contraires. Seul l’ordre
+change.</li>
+<li><strong>00:22</strong> Le logit de la séance 5.4 compte les mots :
+il ne voit aucune différence. Un réseau peut-il lire l’ordre ? Et le
+fait-il vraiment ?</li>
+<li><strong>00:36</strong> À la fin, vous saurez : un, calculer une
+attention à la main.</li>
+<li><strong>00:42</strong> Deux : comprendre le rôle des positions.</li>
+<li><strong>00:46</strong> Trois : construire un petit Transformer.</li>
+<li><strong>00:51</strong> Quatre : vérifier s’il lit vraiment
+l’ordre.</li>
+<li><strong>00:56</strong> Inventons une petite langue. Chaque phrase a
+deux mouvements contraires, et un lien. Quel est le mouvement le plus
+récent ?</li>
+<li><strong>01:08</strong> Une hausse, puis une baisse : le dernier
+mouvement est la baisse.</li>
+<li><strong>01:14</strong> Une baisse, puis une hausse : la hausse.</li>
+<li><strong>01:18</strong> Une hausse, après une baisse : la
+hausse.</li>
+<li><strong>01:23</strong> Une baisse, après une hausse : la
+baisse.</li>
+<li><strong>01:27</strong> Regardez les deux premières : les mêmes mots,
+des réponses contraires.</li>
+<li><strong>01:33</strong> Un modèle qui compte leur donne la même
+réponse. Il a donc raison une fois sur deux, exactement. C’est le
+hasard.</li>
+<li><strong>01:45</strong> L’outil s’appelle l’attention. Chaque mot
+regarde tous les autres, et refait son vecteur. Prenons trois mots, avec
+trois vecteurs inventés.</li>
+<li><strong>01:58</strong> C’est « hausse » qui regarde. Première étape
+: les scores. Un produit scalaire avec chaque mot, divisé par racine de
+2.</li>
+<li><strong>02:09</strong> Avec lui-même : 2 fois 2, soit 4. On obtient
+2,828.</li>
+<li><strong>02:14</strong> Avec « après » : 1,414.</li>
+<li><strong>02:18</strong> Avec « baisse » : zéro.</li>
+<li><strong>02:22</strong> Deuxième étape : les poids. On prend
+l’exponentielle de chaque score, et l’on divise par la somme. 0,768 ;
+0,187 ; 0,045. Leur somme vaut 1.</li>
+<li><strong>02:35</strong> Troisième étape : la moyenne des trois
+vecteurs, avec ces poids.</li>
+<li><strong>02:40</strong> Le nouveau vecteur de « hausse » vaut 1,723
+et 0,277. Il contient maintenant un peu de ses voisins.</li>
+<li><strong>02:51</strong> Changeons l’ordre : « baisse après hausse ».
+Que devient le calcul ? Rien ne change. Les mêmes mots se regardent,
+avec les mêmes scores.</li>
+<li><strong>03:03</strong> La moyenne de la phrase vaut 1 et 1, dans les
+deux cas. L’attention, toute seule, compte les mots elle aussi.</li>
+<li><strong>03:13</strong> Le remède est simple. On ajoute à chaque mot
+un vecteur qui dit sa place dans la phrase.</li>
+<li><strong>03:22</strong> On refait tout le calcul. Première phrase :
+0,619 et 2,762. Deuxième phrase : 1,386 et 2. Les deux phrases sont
+enfin différentes.</li>
+<li><strong>03:35</strong> Assemblons. Voici un petit Transformer, en
+cinq étapes.</li>
+<li><strong>03:41</strong> L’entrée : le vecteur du mot, plus sa
+position.</li>
+<li><strong>03:45</strong> L’attention : chaque mot regarde les
+autres.</li>
+<li><strong>03:50</strong> Une petite couche, avec la fonction ReLU,
+appliquée à chaque mot.</li>
+<li><strong>03:56</strong> Une moyenne sur toute la phrase.</li>
+<li><strong>04:00</strong> Et trois probabilités : hausse, baisse,
+autre.</li>
+<li><strong>04:05</strong> Les vecteurs, les positions, les matrices :
+tout est appris. Pour nos phrases réelles, cela fait 14 851
+paramètres.</li>
+<li><strong>04:15</strong> Dans le TP, tout est écrit à la main, en R de
+base et en NumPy, et le gradient est contrôlé.</li>
+<li><strong>04:25</strong> Essayons d’abord dans la petite langue, où
+nous connaissons la règle.</li>
+<li><strong>04:31</strong> On simule des phrases, et on le teste sur 500
+autres. Trois réseaux, trois départs au hasard.</li>
+<li><strong>04:41</strong> Avec 100 phrases : 52, 55 et 58 %. À peine
+mieux que le hasard. Pourtant, à l’apprentissage, il avait 100 % : il
+récitait.</li>
+<li><strong>04:52</strong> Avec 200 phrases : 60, 89, et 54. Tout dépend
+du départ.</li>
+<li><strong>04:58</strong> Avec 800 phrases : 99 %, les trois fois. Il a
+appris à lire.</li>
+<li><strong>05:04</strong> Vérifions. Mélangeons les mots des phrases de
+test. La réussite retombe à 48 %. Il utilisait donc bien l’ordre.</li>
+<li><strong>05:15</strong> Ouvrons un de ces réseaux. En ligne, le mot
+qui regarde ; en colonne, le mot regardé. Plus la case est claire, plus
+le poids est grand.</li>
+<li><strong>05:28</strong> « Une hausse après une baisse ». Le mot «
+après » met tout son poids sur « hausse ».</li>
+<li><strong>05:36</strong> « Une hausse puis une baisse ». Le mot « puis
+» regarde de l’autre côté.</li>
+<li><strong>05:43</strong> C’est joli. Mais prudence : un autre réseau,
+aussi bon, regarde peut-être ailleurs. L’attention n’est pas une
+explication.</li>
+<li><strong>05:54</strong> Et a-t-il compris la règle ? Donnons-lui la
+phrase la plus courte : « hausse puis baisse ».</li>
+<li><strong>06:02</strong> Il répond « hausse », et il en est sûr. C’est
+faux. Il n’avait vu que 5 phrases de trois mots, sur 800.</li>
+<li><strong>06:13</strong> Revenons aux rapports de la Banque d’Algérie.
+Les mêmes phrases qu’à la séance 5.4, avec l’ordre des mots. Les mots
+rares sont masqués.</li>
+<li><strong>06:25</strong> Rappel : les étiquettes viennent d’une
+intelligence artificielle ; aucun humain ne les a contrôlées.</li>
+<li><strong>06:35</strong> 200 étiquettes pour 14 851 paramètres, c’est
+très peu. Une idée :</li>
+<li><strong>06:41</strong> prendre un maître. Notre dictionnaire répond,
+imparfaitement, sans étiquette.</li>
+<li><strong>06:48</strong> Il étiquette les 1 316 phrases restantes, et
+le réseau apprend à l’imiter.</li>
+<li><strong>06:55</strong> Puis le réseau s’affine sur les 200 vraies
+étiquettes.</li>
+<li><strong>07:01</strong> Les grands modèles, comme BERT, suivent une
+idée voisine : apprendre d’abord sur beaucoup de textes, puis s’affiner
+sur peu d’exemples.</li>
+<li><strong>07:14</strong> Résultats en validation croisée, sur les
+phrases d’apprentissage. On prend la moyenne de trois réseaux.</li>
+<li><strong>07:24</strong> Avec les 200 étiquettes seulement : 62,5
+%.</li>
+<li><strong>07:29</strong> Avec le maître, puis les étiquettes : 73,5.
+Le maître aide.</li>
+<li><strong>07:35</strong> Et maintenant, mélangeons les mots de chaque
+phrase. 73,5. Exactement pareil !</li>
+<li><strong>07:42</strong> Sur nos phrases, ce réseau n’utilise pas
+l’ordre. Il pourrait lire. Il se contente de compter.</li>
+<li><strong>07:51</strong> Pourquoi ? D’abord, le maître lui-même compte
+les mots. Il ne peut pas enseigner ce qu’il ignore.</li>
+<li><strong>08:00</strong> Ensuite, l’ordre décide rarement. Sur 200
+phrases, 10 seulement contiennent à la fois un mot courant de hausse et
+un mot courant de baisse.</li>
+<li><strong>08:12</strong> Le réseau n’a presque aucune raison
+d’apprendre à lire.</li>
+<li><strong>08:19</strong> Passons aux 100 phrases de test.</li>
+<li><strong>08:23</strong> Le maître : 65 bonnes réponses.</li>
+<li><strong>08:27</strong> Le réseau choisi : 65 aussi. L’élève n’a pas
+dépassé le maître.</li>
+<li><strong>08:33</strong> Et le logit de la séance 5.4 : 70.</li>
+<li><strong>08:37</strong> Le réseau a raison seul 8 fois, le logit seul
+13 fois. L’écart peut venir du hasard. Disons-le simplement : le réseau
+ne fait pas mieux.</li>
+<li><strong>08:49</strong> Presque 15 000 paramètres ne battent pas un
+simple logit. Avec 200 exemples, c’est normal.</li>
+<li><strong>08:57</strong> Une réserve : ce test a déjà servi à la
+séance 5.4, il n’est plus tout à fait neuf.</li>
+<li><strong>09:06</strong> Que retenir ?</li>
+<li><strong>09:10</strong> Un : avec l’attention, chaque mot regarde les
+autres.</li>
+<li><strong>09:15</strong> Deux : sans positions, l’ordre est
+invisible.</li>
+<li><strong>09:20</strong> Trois : un réseau n’apprend que ce que ses
+exemples l’obligent à apprendre.</li>
+<li><strong>09:27</strong> Quatre : pour vérifier qu’il lit, on mélange
+les mots.</li>
+<li><strong>09:34</strong> Nous savons compter les mots, mesurer le ton,
+et lire un peu.</li>
+<li><strong>09:40</strong> Il reste la vraie question, pour la séance
+5.6 : le texte apprend-il quelque chose à l’économiste, que les chiffres
+ne disaient pas déjà ?</li>
+<li><strong>09:55</strong> À vous. a : un mot a deux scores, 2 et 0.
+Quels sont ses deux poids d’attention ? b : on retire les positions d’un
+Transformer.</li>
+<li><strong>10:06</strong> Que lui reste-t-il ? c : on mélange les mots,
+et les réponses ne changent pas. Que conclure ?</li>
+<li><strong>10:15</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>10:20</strong> a : 0,881 et 0,119. b : un sac de mots ; il
+compte, sans lire. c : il n’utilise pas l’ordre, même s’il en est
+capable.</li>
+<li><strong>10:31</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

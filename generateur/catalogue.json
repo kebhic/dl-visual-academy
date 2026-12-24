@@ -293,6 +293,10 @@
   "m5-s04": {
    "titre": "Données réelles (Banque d'Algérie, ONS), étiquettes posées par une IA.",
    "texte": "1 616 phrases sur l'inflation, tirées des 23 rapports annuels de la Banque d'Algérie ; indice des prix d'Alger. Les 300 étiquettes (hausse, baisse, autre) ont été posées par une intelligence artificielle, avec une règle écrite ; aucun humain ne les a contrôlées. « Bonne réponse » veut donc dire « même réponse que cette IA ». Les phrases entières ne sont pas publiées : seulement leurs mots, sans leur ordre. Les calculs à la main sont inventés."
+  },
+  "m5-s05": {
+   "titre": "Données réelles codées (Banque d'Algérie), étiquettes posées par une IA, et une petite langue simulée.",
+   "texte": "1 616 phrases sur l'inflation, tirées des 23 rapports annuels de la Banque d'Algérie. Elles ne sont pas publiées telles quelles : un mot sur quatre est masqué, les nombres sont remplacés. Les 300 étiquettes ont été posées par une intelligence artificielle, avec une règle écrite ; aucun humain ne les a contrôlées. La petite langue où l'ordre des mots décide est simulée. Les calculs à la main sont inventés."
   }
  },
  "parties": [
