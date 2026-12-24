@@ -2,7 +2,7 @@
  "titre_site": "Deep Learning Visual Academy",
  "accroche": "Le deep learning, construit sous vos yeux",
  "presentation": "Un parcours en modules, de l'économétrie aux réseaux profonds, pour la licence, le master et le doctorat. Rien n'apparaît tout fait : équations, matrices, réseaux et courbes se construisent devant vous, et chaque nombre affiché est recalculé par un programme indépendant. Premier module en ligne : le perceptron multicouche.",
- "parcours": "Sept modules qui se suivent. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
+ "parcours": "Huit modules qui se suivent. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
  "auteur": "Hicham Kebieche",
  "institution": "Université Abderrahmane Mira de Béjaïa — FSECSG",
  "youtube": "https://www.youtube.com/@hichamkebieche2062",
@@ -185,6 +185,33 @@
      "titre": "Prévoir n'est pas expliquer"
     }
    }
+  },
+  {
+   "id": "m7",
+   "numero": 7,
+   "titre": "Les images comme donnée économique",
+   "resume": "Une image est un tableau de nombres. Apprendre à une machine à y voir des bords, puis des objets ; réutiliser un réseau déjà entraîné ; et lire l'activité économique dans les lumières de la nuit, en Algérie.",
+   "nb_seances": 6,
+   "seances": {
+    "1": {
+     "titre": "Une image est un tableau"
+    },
+    "2": {
+     "titre": "La convolution"
+    },
+    "3": {
+     "titre": "Un réseau qui voit"
+    },
+    "4": {
+     "titre": "Apprendre avec peu d'images"
+    },
+    "5": {
+     "titre": "L'Algérie la nuit"
+    },
+    "6": {
+     "titre": "La lumière mesure-t-elle l'activité ?"
+    }
+   }
   }
  ],
  "_avertissements": "Encadré affiché sous le titre d'une page. Clés : e23 (épisode 23), s08 (séance 8 du module MLP), m0-s01 (séance 1 du module 0)...",
@@ -348,6 +375,10 @@
   "m6-s06": {
    "titre": "Données réelles, américaines et anciennes, et une simulation.",
    "texte": "(1) Une expérience : 445 hommes tirés au sort dans le programme National Supported Work, années 1970 (LaLonde, 1986 ; Dehejia et Wahba, 1999). (2) 15 992 hommes d'une enquête ordinaire de la même époque. (3) Les salaires de 1988 de la séance 6.2. Gains en dollars de 1982. Les nombres ne valent pas pour l'Algérie. Sans tirage au sort, les effets mesurés supposent que tout ce qui compte est observé : cette hypothèse ne se vérifie pas. La section « Apprendre deux fois » contient une simulation ; les calculs à la main sont inventés."
+  },
+  "m7-s02": {
+   "titre": "Images réelles, pour apprendre la méthode.",
+   "texte": "12 000 photos d'articles de mode (Fashion-MNIST, Zalando, 2017, licence MIT). Elles servent à apprendre la méthode ; elles ne disent rien de l'économie algérienne. Le bruit de la section « Apprendre un filtre » est simulé ; les calculs à la main sont inventés."
   }
  },
  "parties": [

@@ -1,0 +1,369 @@
+WEBVTT
+
+1
+00:00:06.000 --> 00:00:15.800
+Bienvenue. Voici cinq photos d'articles de mode. Vous reconnaissez tout de suite un pantalon, une basket, un sac.
+
+2
+00:00:16.600 --> 00:00:25.100
+Pourtant, vous n'avez pas lu les 784 points de chaque image. Vous avez vu des bords, des contours.
+
+3
+00:00:25.900 --> 00:00:33.267
+Comment donner cette idée à une machine ? Avec un tout petit calcul : la convolution.
+
+4
+00:00:35.767 --> 00:00:41.233
+À la fin, vous saurez : un, calculer une convolution à la main.
+
+5
+00:00:42.033 --> 00:00:47.233
+Deux : compter les poids, et dire pourquoi il y en a si peu.
+
+6
+00:00:48.033 --> 00:00:53.567
+Trois : voir qu'apprendre un filtre, c'est faire une régression.
+
+7
+00:00:54.367 --> 00:01:00.967
+Quatre : mesurer ce que les filtres apportent, et ce qu'ils n'apportent pas.
+
+8
+00:01:02.767 --> 00:01:09.267
+D'abord, un rappel. Pour l'ordinateur, une image est un tableau de nombres.
+
+9
+00:01:10.067 --> 00:01:16.933
+Ici, 28 lignes et 28 colonnes : 784 points. Zéro, c'est noir. 255, c'est blanc.
+
+10
+00:01:17.733 --> 00:01:21.967
+Prenons ce petit carré, et lisons ses 36 nombres.
+
+11
+00:01:22.767 --> 00:01:30.718
+Un modèle ordinaire lit ces points un par un, comme des variables sans rapport entre elles.
+
+12
+00:01:30.718 --> 00:01:35.000
+Il ne sait même pas que deux points sont voisins.
+
+13
+00:01:36.800 --> 00:01:44.533
+La convolution, à la main. Voici une image de 5 sur 5 : sombre à gauche, claire à droite.
+
+14
+00:01:45.333 --> 00:01:52.267
+Et voici un filtre : neuf poids. Moins 1 à gauche, 0 au milieu, plus 1 à droite.
+
+15
+00:01:53.667 --> 00:02:05.733
+On pose le filtre sur le premier carré. On multiplie case par case, et on additionne : moins trois fois 0, plus trois fois 1. Résultat : 3.
+
+16
+00:02:06.533 --> 00:02:12.967
+On glisse d'une colonne. À gauche, du noir ; à droite, du blanc. Encore 3.
+
+17
+00:02:13.767 --> 00:02:20.433
+On glisse encore. Cette fois, tout est blanc : moins 3, plus 3. Résultat : 0.
+
+18
+00:02:21.233 --> 00:02:26.867
+Et l'on recommence, ligne après ligne, avec les mêmes neuf poids.
+
+19
+00:02:29.064 --> 00:02:38.531
+Que dit cette réponse ? Elle vaut 3 là où l'image passe du sombre au clair. Elle vaut 0 là où rien ne change.
+
+20
+00:02:39.331 --> 00:02:42.431
+C'est un détecteur de bord vertical.
+
+21
+00:02:43.231 --> 00:02:49.731
+Si l'image passe du clair au sombre, la réponse devient négative : moins 3.
+
+22
+00:02:50.531 --> 00:03:00.964
+Tournons le filtre. Il cherche maintenant les bords horizontaux. Sur cette image, il n'y en a pas : il répond 0 partout.
+
+23
+00:03:02.564 --> 00:03:13.597
+Voici la formule. On additionne les poids fois les points du carré. Et surtout : ce sont les mêmes poids, partout dans l'image.
+
+24
+00:03:15.397 --> 00:03:23.131
+Essayons sur de vraies images. En orange, les réponses positives. En bleu, les négatives.
+
+25
+00:03:23.931 --> 00:03:28.364
+Un pantalon. Le filtre vertical dessine ses jambes.
+
+26
+00:03:29.164 --> 00:03:32.964
+Le filtre horizontal ne trouve presque rien.
+
+27
+00:03:33.764 --> 00:03:38.097
+Une basket. Le filtre vertical voit peu de choses.
+
+28
+00:03:38.897 --> 00:03:42.797
+Le filtre horizontal, lui, trouve la semelle.
+
+29
+00:03:45.197 --> 00:03:54.564
+Résumons chaque image par un seul nombre : dans la force des bords, quelle est la part des bords verticaux ?
+
+30
+00:03:55.364 --> 00:03:58.364
+Pour les pantalons : 95 %.
+
+31
+00:03:59.164 --> 00:04:02.164
+Les robes : 83 %.
+
+32
+00:04:02.964 --> 00:04:06.597
+Les sacs : 47 %. À peu près moitié-moitié.
+
+33
+00:04:07.397 --> 00:04:10.364
+Les bottines : 38 %.
+
+34
+00:04:11.164 --> 00:04:14.131
+Et les baskets : 20 % seulement.
+
+35
+00:04:14.931 --> 00:04:25.364
+Un seul petit filtre, et sa version tournée, séparent déjà un pantalon d'une basket. Et nous n'avons encore rien appris.
+
+36
+00:04:27.164 --> 00:04:35.931
+Une remarque pratique. La réponse est plus petite que l'image : le filtre ne peut pas sortir du bord.
+
+37
+00:04:36.731 --> 00:04:42.631
+La taille se calcule. n est la taille de l'image, k celle du filtre.
+
+38
+00:04:43.431 --> 00:04:52.031
+p est la marge : des zéros ajoutés autour de l'image. s est le pas : de combien de cases on avance.
+
+39
+00:04:53.331 --> 00:04:56.297
+Sans marge, 28 devient 26.
+
+40
+00:04:57.097 --> 00:05:00.064
+Avec une marge de 1, on garde 28.
+
+41
+00:05:00.864 --> 00:05:05.731
+Et avec un pas de 2, l'image est réduite de moitié : 14.
+
+42
+00:05:07.531 --> 00:05:15.331
+Combien de poids faut-il pour passer d'une image de 28 sur 28 à une réponse de 26 sur 26 ?
+
+43
+00:05:16.131 --> 00:05:26.464
+Une couche dense relie chaque point à chaque sortie. Cela fait 784 fois 676 liens, plus les constantes : 530 660 poids.
+
+44
+00:05:27.264 --> 00:05:34.510
+Un filtre 3 sur 3 ne regarde que des voisins, et réutilise partout les mêmes poids.
+
+45
+00:05:34.510 --> 00:05:41.931
+Ici, une même couleur est un même poids. Au total : neuf poids et une constante. Dix.
+
+46
+00:05:42.731 --> 00:05:53.597
+Deux idées, donc : des liens locaux, et des poids partagés. Pour un économètre, ce sont des contraintes sur les coefficients.
+
+47
+00:05:55.397 --> 00:06:02.485
+Pourquoi partager les poids ? Parce qu'un sac reste un sac, à gauche ou à droite.
+
+48
+00:06:02.485 --> 00:06:07.997
+Prenons une seule ligne de l'image, et le filtre moins 1, 0, 1.
+
+49
+00:06:08.797 --> 00:06:12.431
+La réponse : 0, 1, 1, moins 1, moins 1, 0.
+
+50
+00:06:13.231 --> 00:06:21.731
+Poussons l'objet d'une case vers la droite. La réponse est la même, poussée d'une case elle aussi.
+
+51
+00:06:22.531 --> 00:06:26.264
+On dit que la convolution est équivariante.
+
+52
+00:06:27.064 --> 00:06:38.264
+Et si l'on résume la réponse, par son maximum ou par la somme de ses positifs, le résumé ne change pas du tout. Il est invariant.
+
+53
+00:06:40.064 --> 00:06:50.064
+Jusqu'ici, nous avons choisi le filtre. Peut-on l'apprendre ? Oui, et vous connaissez déjà l'outil : la régression.
+
+54
+00:06:50.864 --> 00:07:00.664
+Chaque petit carré est une observation. Ses neuf points sont les variables. Les neuf poids sont les coefficients.
+
+55
+00:07:01.464 --> 00:07:10.064
+Cachons un filtre. On donne au modèle des images réelles, et les réponses, brouillées par un bruit.
+
+56
+00:07:10.864 --> 00:07:18.164
+Avec une seule image, donc 676 carrés, les moindres carrés retrouvent déjà la forme.
+
+57
+00:07:18.964 --> 00:07:23.031
+Avec vingt images, le filtre est presque exact.
+
+58
+00:07:23.831 --> 00:07:33.631
+Voilà la force du partage. Une seule image fournit des centaines d'observations pour les mêmes neuf coefficients.
+
+59
+00:07:35.431 --> 00:07:41.164
+Passons au classement. Le but : reconnaître dix sortes d'articles.
+
+60
+00:07:41.964 --> 00:07:48.131
+On passe quatre filtres : vertical, horizontal, et les deux diagonales.
+
+61
+00:07:48.931 --> 00:07:52.931
+On sépare les réponses positives et négatives.
+
+62
+00:07:53.731 --> 00:07:57.964
+On résume chaque carré de 4 sur 4 par sa moyenne.
+
+63
+00:07:58.764 --> 00:08:02.564
+Enfin, un modèle linéaire choisit la classe.
+
+64
+00:08:03.364 --> 00:08:12.031
+Au lieu de 784 points, l'image est décrite par 288 variables : où sont les bords, et dans quel sens.
+
+65
+00:08:12.831 --> 00:08:20.731
+On apprend sur 6 000 images, on règle sur 2 000, et l'on juge sur 4 000 images jamais vues.
+
+66
+00:08:22.531 --> 00:08:30.864
+Les filtres aident-ils ? Le modèle linéaire est toujours le même. Seules les variables changent.
+
+67
+00:08:31.664 --> 00:08:35.997
+Avec les points bruts : 80,2 % de bonnes réponses.
+
+68
+00:08:36.797 --> 00:08:43.131
+Avec les moyennes seules, sans filtre : 73,8. Résumer, seul, fait perdre.
+
+69
+00:08:43.931 --> 00:08:48.264
+Avec les quatre filtres, puis les moyennes : 84,3.
+
+70
+00:08:49.064 --> 00:08:55.010
+Les sandales, faites de lanières, y gagnent beaucoup : de 84 à 95 %.
+
+71
+00:08:55.010 --> 00:09:02.531
+Les chemises restent difficiles : 54 %. On les confond avec les pulls et les t-shirts.
+
+72
+00:09:03.331 --> 00:09:10.864
+Soyons honnêtes. Avec un meilleur modèle, un logit, l'écart se réduit : 83,2 contre 85.
+
+73
+00:09:12.664 --> 00:09:24.464
+Voici une épreuve plus sévère. On pousse les images de test vers la droite, de une à quatre colonnes. Les modèles, eux, ne changent pas.
+
+74
+00:09:25.264 --> 00:09:31.431
+Avec les points bruts, deux colonnes suffisent : on tombe de 80 à 48 %.
+
+75
+00:09:32.231 --> 00:09:35.197
+Avec les filtres, on garde 71,5.
+
+76
+00:09:35.997 --> 00:09:47.364
+Et si l'on résume sur de grands carrés, 13 sur 13 ? On part de plus bas, 71 %, mais on résiste mieux : encore 53 à quatre colonnes.
+
+77
+00:09:48.164 --> 00:09:56.664
+Il y a donc un choix. Savoir où est le bord aide à classer. L'oublier aide à résister au décalage.
+
+78
+00:09:58.464 --> 00:10:02.097
+Que retenir ? Et que faut-il ne pas dire ?
+
+79
+00:10:02.897 --> 00:10:07.831
+Un filtre, ce sont les mêmes poids, partout dans l'image.
+
+80
+00:10:08.631 --> 00:10:14.431
+Il y a très peu de poids, donc beaucoup d'observations pour chacun.
+
+81
+00:10:15.231 --> 00:10:19.464
+Si l'image se décale, la réponse se décale aussi.
+
+82
+00:10:20.264 --> 00:10:29.364
+Mais nos filtres ne sont pas magiques. Avec quatre filtres tirés au hasard, on obtient déjà de 82 à 84 %.
+
+83
+00:10:30.164 --> 00:10:38.331
+Et ces photos de vêtements servent à apprendre la méthode. Elles ne disent rien de l'économie.
+
+84
+00:10:39.931 --> 00:10:48.572
+Alors, pourquoi l'économiste s'y intéresse-t-il ? En 2016, une équipe a étudié cinq pays d'Afrique.
+
+85
+00:10:48.572 --> 00:10:59.831
+Avec des images satellites et un réseau à convolutions, elle a expliqué jusqu'à 75 % des écarts de niveau de vie entre localités.
+
+86
+00:11:00.631 --> 00:11:09.297
+Prochaine étape : laisser le réseau apprendre lui-même ses filtres, et en empiler plusieurs couches.
+
+87
+00:11:11.897 --> 00:11:17.863
+À vous. a : la ligne 2, 2, 5, 5, 5, 1, avec le filtre moins 1, 0, 1.
+
+88
+00:11:17.863 --> 00:11:25.670
+Quelle est la réponse ? b : une image de 32, un filtre de 5, une marge de 2, un pas de 1.
+
+89
+00:11:25.670 --> 00:11:34.997
+Quelle est la taille de la sortie ? c : huit filtres 3 sur 3, avec une constante chacun. Combien de poids ?
+
+90
+00:11:35.797 --> 00:11:39.697
+Mettez la vidéo en pause. Voici les réponses.
+
+91
+00:11:40.497 --> 00:11:47.431
+a : 3, 3, 0, moins 4. b : 32, la taille est gardée. c : huit fois dix, 80 poids.
+
+92
+00:11:48.231 --> 00:11:53.164
+Les références sont dans le chapitre de cours. À bientôt.

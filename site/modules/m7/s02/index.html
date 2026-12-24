@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 7.2 — La convolution · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 7 · Les images comme donnée économique</a> › Séance 7.2</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 7 · Séance 7.2 sur 6 · 11 min 56 s</p>
+<h1>La convolution</h1>
+<p class='avertissement' role='note'><strong>Images réelles, pour apprendre la méthode.</strong> 12 000 photos d&#x27;articles de mode (Fashion-MNIST, Zalando, 2017, licence MIT). Elles servent à apprendre la méthode ; elles ne disent rien de l&#x27;économie algérienne. Le bruit de la section « Apprendre un filtre » est simulé ; les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m7-s02/affiche.jpg" data-hls="../../../media/m7-s02/index.m3u8" aria-label="La convolution">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m7-s02/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M7_S02_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M7_S02_cours.pdf · 304 Ko</span></li>
+<li><a href='docs/DLVA_M7_S02_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M7_S02_exercices.pdf · 236 Ko</span></li>
+<li><a href='docs/DLVA_M7_S02_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M7_S02_tp.pdf · 373 Ko</span></li>
+<li><a href='docs/DLVA_M7_S02_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M7_S02_synthese.pdf · 173 Ko</span></li>
+<li><a href='docs/articles.gz' download>Données (compressées)</a> <span>articles.gz · 5,0 Mo</span></li>
+<li><a href='docs/tp_m7s02.R' download>Programme R</a> <span>tp_m7s02.R · 8 Ko</span></li>
+<li><a href='docs/tp_m7s02.py' download>Programme Python</a> <span>tp_m7s02.py · 7 Ko</span></li>
+<li><a href='docs/DLVA_M7_S02_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M7_S02_documents.zip · 6,1 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:06</strong> Bienvenue. Voici cinq photos d’articles de
+mode. Vous reconnaissez tout de suite un pantalon, une basket, un
+sac.</li>
+<li><strong>00:16</strong> Pourtant, vous n’avez pas lu les 784 points
+de chaque image. Vous avez vu des bords, des contours.</li>
+<li><strong>00:25</strong> Comment donner cette idée à une machine ?
+Avec un tout petit calcul : la convolution.</li>
+<li><strong>00:35</strong> À la fin, vous saurez : un, calculer une
+convolution à la main.</li>
+<li><strong>00:42</strong> Deux : compter les poids, et dire pourquoi il
+y en a si peu.</li>
+<li><strong>00:48</strong> Trois : voir qu’apprendre un filtre, c’est
+faire une régression.</li>
+<li><strong>00:54</strong> Quatre : mesurer ce que les filtres
+apportent, et ce qu’ils n’apportent pas.</li>
+<li><strong>01:02</strong> D’abord, un rappel. Pour l’ordinateur, une
+image est un tableau de nombres.</li>
+<li><strong>01:10</strong> Ici, 28 lignes et 28 colonnes : 784 points.
+Zéro, c’est noir. 255, c’est blanc.</li>
+<li><strong>01:17</strong> Prenons ce petit carré, et lisons ses 36
+nombres.</li>
+<li><strong>01:22</strong> Un modèle ordinaire lit ces points un par un,
+comme des variables sans rapport entre elles.</li>
+<li><strong>01:30</strong> Il ne sait même pas que deux points sont
+voisins.</li>
+<li><strong>01:36</strong> La convolution, à la main. Voici une image de
+5 sur 5 : sombre à gauche, claire à droite.</li>
+<li><strong>01:45</strong> Et voici un filtre : neuf poids. Moins 1 à
+gauche, 0 au milieu, plus 1 à droite.</li>
+<li><strong>01:53</strong> On pose le filtre sur le premier carré. On
+multiplie case par case, et on additionne : moins trois fois 0, plus
+trois fois 1. Résultat : 3.</li>
+<li><strong>02:06</strong> On glisse d’une colonne. À gauche, du noir ;
+à droite, du blanc. Encore 3.</li>
+<li><strong>02:13</strong> On glisse encore. Cette fois, tout est blanc
+: moins 3, plus 3. Résultat : 0.</li>
+<li><strong>02:21</strong> Et l’on recommence, ligne après ligne, avec
+les mêmes neuf poids.</li>
+<li><strong>02:29</strong> Que dit cette réponse ? Elle vaut 3 là où
+l’image passe du sombre au clair. Elle vaut 0 là où rien ne change.</li>
+<li><strong>02:39</strong> C’est un détecteur de bord vertical.</li>
+<li><strong>02:43</strong> Si l’image passe du clair au sombre, la
+réponse devient négative : moins 3.</li>
+<li><strong>02:50</strong> Tournons le filtre. Il cherche maintenant les
+bords horizontaux. Sur cette image, il n’y en a pas : il répond 0
+partout.</li>
+<li><strong>03:02</strong> Voici la formule. On additionne les poids
+fois les points du carré. Et surtout : ce sont les mêmes poids, partout
+dans l’image.</li>
+<li><strong>03:15</strong> Essayons sur de vraies images. En orange, les
+réponses positives. En bleu, les négatives.</li>
+<li><strong>03:23</strong> Un pantalon. Le filtre vertical dessine ses
+jambes.</li>
+<li><strong>03:29</strong> Le filtre horizontal ne trouve presque
+rien.</li>
+<li><strong>03:33</strong> Une basket. Le filtre vertical voit peu de
+choses.</li>
+<li><strong>03:38</strong> Le filtre horizontal, lui, trouve la
+semelle.</li>
+<li><strong>03:45</strong> Résumons chaque image par un seul nombre :
+dans la force des bords, quelle est la part des bords verticaux ?</li>
+<li><strong>03:55</strong> Pour les pantalons : 95 %.</li>
+<li><strong>03:59</strong> Les robes : 83 %.</li>
+<li><strong>04:02</strong> Les sacs : 47 %. À peu près
+moitié-moitié.</li>
+<li><strong>04:07</strong> Les bottines : 38 %.</li>
+<li><strong>04:11</strong> Et les baskets : 20 % seulement.</li>
+<li><strong>04:14</strong> Un seul petit filtre, et sa version tournée,
+séparent déjà un pantalon d’une basket. Et nous n’avons encore rien
+appris.</li>
+<li><strong>04:27</strong> Une remarque pratique. La réponse est plus
+petite que l’image : le filtre ne peut pas sortir du bord.</li>
+<li><strong>04:36</strong> La taille se calcule. n est la taille de
+l’image, k celle du filtre.</li>
+<li><strong>04:43</strong> p est la marge : des zéros ajoutés autour de
+l’image. s est le pas : de combien de cases on avance.</li>
+<li><strong>04:53</strong> Sans marge, 28 devient 26.</li>
+<li><strong>04:57</strong> Avec une marge de 1, on garde 28.</li>
+<li><strong>05:00</strong> Et avec un pas de 2, l’image est réduite de
+moitié : 14.</li>
+<li><strong>05:07</strong> Combien de poids faut-il pour passer d’une
+image de 28 sur 28 à une réponse de 26 sur 26 ?</li>
+<li><strong>05:16</strong> Une couche dense relie chaque point à chaque
+sortie. Cela fait 784 fois 676 liens, plus les constantes : 530 660
+poids.</li>
+<li><strong>05:27</strong> Un filtre 3 sur 3 ne regarde que des voisins,
+et réutilise partout les mêmes poids.</li>
+<li><strong>05:34</strong> Ici, une même couleur est un même poids. Au
+total : neuf poids et une constante. Dix.</li>
+<li><strong>05:42</strong> Deux idées, donc : des liens locaux, et des
+poids partagés. Pour un économètre, ce sont des contraintes sur les
+coefficients.</li>
+<li><strong>05:55</strong> Pourquoi partager les poids ? Parce qu’un sac
+reste un sac, à gauche ou à droite.</li>
+<li><strong>06:02</strong> Prenons une seule ligne de l’image, et le
+filtre moins 1, 0, 1.</li>
+<li><strong>06:08</strong> La réponse : 0, 1, 1, moins 1, moins 1,
+0.</li>
+<li><strong>06:13</strong> Poussons l’objet d’une case vers la droite.
+La réponse est la même, poussée d’une case elle aussi.</li>
+<li><strong>06:22</strong> On dit que la convolution est
+équivariante.</li>
+<li><strong>06:27</strong> Et si l’on résume la réponse, par son maximum
+ou par la somme de ses positifs, le résumé ne change pas du tout. Il est
+invariant.</li>
+<li><strong>06:40</strong> Jusqu’ici, nous avons choisi le filtre.
+Peut-on l’apprendre ? Oui, et vous connaissez déjà l’outil : la
+régression.</li>
+<li><strong>06:50</strong> Chaque petit carré est une observation. Ses
+neuf points sont les variables. Les neuf poids sont les
+coefficients.</li>
+<li><strong>07:01</strong> Cachons un filtre. On donne au modèle des
+images réelles, et les réponses, brouillées par un bruit.</li>
+<li><strong>07:10</strong> Avec une seule image, donc 676 carrés, les
+moindres carrés retrouvent déjà la forme.</li>
+<li><strong>07:18</strong> Avec vingt images, le filtre est presque
+exact.</li>
+<li><strong>07:23</strong> Voilà la force du partage. Une seule image
+fournit des centaines d’observations pour les mêmes neuf
+coefficients.</li>
+<li><strong>07:35</strong> Passons au classement. Le but : reconnaître
+dix sortes d’articles.</li>
+<li><strong>07:41</strong> On passe quatre filtres : vertical,
+horizontal, et les deux diagonales.</li>
+<li><strong>07:48</strong> On sépare les réponses positives et
+négatives.</li>
+<li><strong>07:53</strong> On résume chaque carré de 4 sur 4 par sa
+moyenne.</li>
+<li><strong>07:58</strong> Enfin, un modèle linéaire choisit la
+classe.</li>
+<li><strong>08:03</strong> Au lieu de 784 points, l’image est décrite
+par 288 variables : où sont les bords, et dans quel sens.</li>
+<li><strong>08:12</strong> On apprend sur 6 000 images, on règle sur 2
+000, et l’on juge sur 4 000 images jamais vues.</li>
+<li><strong>08:22</strong> Les filtres aident-ils ? Le modèle linéaire
+est toujours le même. Seules les variables changent.</li>
+<li><strong>08:31</strong> Avec les points bruts : 80,2 % de bonnes
+réponses.</li>
+<li><strong>08:36</strong> Avec les moyennes seules, sans filtre : 73,8.
+Résumer, seul, fait perdre.</li>
+<li><strong>08:43</strong> Avec les quatre filtres, puis les moyennes :
+84,3.</li>
+<li><strong>08:49</strong> Les sandales, faites de lanières, y gagnent
+beaucoup : de 84 à 95 %.</li>
+<li><strong>08:55</strong> Les chemises restent difficiles : 54 %. On
+les confond avec les pulls et les t-shirts.</li>
+<li><strong>09:03</strong> Soyons honnêtes. Avec un meilleur modèle, un
+logit, l’écart se réduit : 83,2 contre 85.</li>
+<li><strong>09:12</strong> Voici une épreuve plus sévère. On pousse les
+images de test vers la droite, de une à quatre colonnes. Les modèles,
+eux, ne changent pas.</li>
+<li><strong>09:25</strong> Avec les points bruts, deux colonnes
+suffisent : on tombe de 80 à 48 %.</li>
+<li><strong>09:32</strong> Avec les filtres, on garde 71,5.</li>
+<li><strong>09:35</strong> Et si l’on résume sur de grands carrés, 13
+sur 13 ? On part de plus bas, 71 %, mais on résiste mieux : encore 53 à
+quatre colonnes.</li>
+<li><strong>09:48</strong> Il y a donc un choix. Savoir où est le bord
+aide à classer. L’oublier aide à résister au décalage.</li>
+<li><strong>09:58</strong> Que retenir ? Et que faut-il ne pas dire
+?</li>
+<li><strong>10:02</strong> Un filtre, ce sont les mêmes poids, partout
+dans l’image.</li>
+<li><strong>10:08</strong> Il y a très peu de poids, donc beaucoup
+d’observations pour chacun.</li>
+<li><strong>10:15</strong> Si l’image se décale, la réponse se décale
+aussi.</li>
+<li><strong>10:20</strong> Mais nos filtres ne sont pas magiques. Avec
+quatre filtres tirés au hasard, on obtient déjà de 82 à 84 %.</li>
+<li><strong>10:30</strong> Et ces photos de vêtements servent à
+apprendre la méthode. Elles ne disent rien de l’économie.</li>
+<li><strong>10:39</strong> Alors, pourquoi l’économiste s’y
+intéresse-t-il ? En 2016, une équipe a étudié cinq pays d’Afrique.</li>
+<li><strong>10:48</strong> Avec des images satellites et un réseau à
+convolutions, elle a expliqué jusqu’à 75 % des écarts de niveau de vie
+entre localités.</li>
+<li><strong>11:00</strong> Prochaine étape : laisser le réseau apprendre
+lui-même ses filtres, et en empiler plusieurs couches.</li>
+<li><strong>11:11</strong> À vous. a : la ligne 2, 2, 5, 5, 5, 1, avec
+le filtre moins 1, 0, 1.</li>
+<li><strong>11:17</strong> Quelle est la réponse ? b : une image de 32,
+un filtre de 5, une marge de 2, un pas de 1.</li>
+<li><strong>11:25</strong> Quelle est la taille de la sortie ? c : huit
+filtres 3 sur 3, avec une constante chacun. Combien de poids ?</li>
+<li><strong>11:35</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>11:40</strong> a : 3, 3, 0, moins 4. b : 32, la taille est
+gardée. c : huit fois dix, 80 poids.</li>
+<li><strong>11:48</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

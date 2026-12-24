@@ -187,7 +187,7 @@ def inventaire(sources):
                 elif bas.endswith(".mp4"):
                     (d["propres"] if bas.endswith("_sans_sous_titres.mp4") else d["films"]).append(f)
                 continue
-            if f.suffix.lower() in (".r", ".py", ".csv", ".txt") and (m := RE_MOD_DOSSIER.match(f.parent.name)):
+            if f.suffix.lower() in (".r", ".py", ".csv", ".txt", ".gz") and (m := RE_MOD_DOSSIER.match(f.parent.name)):
                 s(m[2], m[1].lower())["progs"].setdefault(n, []).append(f)
                 continue
             if m := RE_EP.match(n):
@@ -208,7 +208,7 @@ def inventaire(sources):
                 s(m[1])["docs"].setdefault(m[2].lower(), []).append(f)
             elif m := RE_SE_ZIP.match(n):
                 s(m[1])["zip"].append(f)
-            elif f.suffix.lower() in (".r", ".py", ".csv", ".txt") and (m := RE_SE_DOSSIER.match(f.parent.name)):
+            elif f.suffix.lower() in (".r", ".py", ".csv", ".txt", ".gz") and (m := RE_SE_DOSSIER.match(f.parent.name)):
                 s(m[1])["progs"].setdefault(n, []).append(f)
     return ep, se
 
@@ -495,7 +495,7 @@ def construire(args):
         progs = [plus_recent(v) for k, v in sorted(d["progs"].items())]
         arch = plus_recent(d["zip"])
         liens = []
-        sorte = {".r": "Programme R", ".py": "Programme Python", ".csv": "Données", ".txt": "Texte"}
+        sorte = {".r": "Programme R", ".py": "Programme Python", ".csv": "Données", ".gz": "Données (compressées)", ".txt": "Texte"}
         progs_l = [(sorte.get(f.suffix.lower(), f.name), f) for f in progs]
         for libelle, f in docs + progs_l + ([("Archive des sources (zip)", arch)] if arch else []):
             if f.stat().st_size > LIMITE_FICHIER:
