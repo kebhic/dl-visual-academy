@@ -1,0 +1,361 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:16.133
+Bienvenue. Jusqu'ici, nos modèles prévoyaient un nombre. Aujourd'hui, il faut décider : prêter, ou non.
+
+2
+00:00:16.933 --> 00:00:20.133
+À partir de quel risque refuse-t-on ?
+
+3
+00:00:20.933 --> 00:00:24.467
+Que coûte chaque erreur, et qui la paie ?
+
+4
+00:00:25.267 --> 00:00:28.800
+Et surtout : la décision est-elle juste ?
+
+5
+00:00:31.300 --> 00:00:36.933
+À la fin, vous saurez : un, vérifier qu'une probabilité dit vrai.
+
+6
+00:00:37.733 --> 00:00:41.200
+Deux : choisir un seuil selon les coûts.
+
+7
+00:00:42.000 --> 00:00:45.733
+Trois : dire ce que le mot juste veut dire.
+
+8
+00:00:46.533 --> 00:00:51.567
+Quatre : reconnaître un modèle qui a appris une injustice.
+
+9
+00:00:53.367 --> 00:01:05.267
+Nos premières données sont réelles : 4 454 crédits, remboursés ou non. Le pays et la date ne sont pas documentés. Ce n'est pas l'Algérie.
+
+10
+00:01:06.067 --> 00:01:17.000
+28 % n'ont pas été remboursés. C'est beaucoup : ce fichier contient sans doute plus de mauvais payeurs que la vraie clientèle.
+
+11
+00:01:18.300 --> 00:01:24.533
+Avec un impayé déjà connu, plus d'un sur deux. Sans impayé, un sur cinq.
+
+12
+00:01:25.333 --> 00:01:28.633
+Avec un emploi fixe : 21 %. Sans : 41.
+
+13
+00:01:29.433 --> 00:01:33.067
+Et moins de deux ans dans l'emploi : 49 %.
+
+14
+00:01:33.867 --> 00:01:43.148
+Avec quinze variables, trois modèles annoncent, pour chaque client, une probabilité de ne pas rembourser :
+
+15
+00:01:43.148 --> 00:01:46.300
+un logit, un boosting, et un réseau.
+
+16
+00:01:48.100 --> 00:01:57.900
+Commençons à la main. Supposons qu'un mauvais payeur accepté coûte 5 ; et qu'un bon payeur refusé fasse perdre 1.
+
+17
+00:01:58.700 --> 00:02:06.333
+Si p est le risque annoncé, accepter coûte en moyenne 5 fois p. Refuser coûte 1 moins p.
+
+18
+00:02:07.133 --> 00:02:12.867
+On refuse donc quand p dépasse un sixième : 0,167. Et non pas 0,5.
+
+19
+00:02:13.667 --> 00:02:20.100
+Voici six clients. En vert, ceux qui ont remboursé ; en rouge, les autres.
+
+20
+00:02:20.900 --> 00:02:29.233
+Au seuil 0,5, on accepte le mauvais payeur à 0,40, et l'on refuse le bon à 0,60. Coût total : 6.
+
+21
+00:02:30.033 --> 00:02:38.367
+Au seuil d'un sixième, on refuse deux bons payeurs. Mais aucun mauvais ne passe. Coût total : 2.
+
+22
+00:02:40.167 --> 00:02:51.033
+Ce calcul suppose que la probabilité dit vrai. Si le modèle annonce 30 %, il faut que 30 clients sur cent ne remboursent pas.
+
+23
+00:02:51.833 --> 00:03:00.767
+Vérifions sur 1 254 crédits que le logit n'a jamais vus. On groupe les clients selon le risque annoncé.
+
+24
+00:03:01.567 --> 00:03:04.533
+Il annonce 29 % ? On observe 29.
+
+25
+00:03:05.333 --> 00:03:08.300
+Il annonce 69 % ? On observe 69.
+
+26
+00:03:09.100 --> 00:03:14.833
+Les points suivent la diagonale. On dit que le modèle est calibré.
+
+27
+00:03:16.633 --> 00:03:24.421
+Essayons maintenant tous les seuils, sur 800 vrais crédits, avec nos coûts de 5 contre 1.
+
+28
+00:03:24.421 --> 00:03:29.933
+C'est une hypothèse : une banque mettrait ses propres chiffres.
+
+29
+00:03:30.733 --> 00:03:34.100
+Au seuil 0,5, chaque client coûte 0,79.
+
+30
+00:03:34.900 --> 00:03:43.500
+Le meilleur seuil est 0,15. Il coûte 0,40 : presque deux fois moins. Et la théorie annonçait 0,167.
+
+31
+00:03:45.300 --> 00:03:50.400
+Le test, sur 1 254 crédits. Voici le coût moyen par client.
+
+32
+00:03:51.200 --> 00:03:54.200
+Refuser tout le monde coûte 0,73.
+
+33
+00:03:55.000 --> 00:04:00.300
+Le logit au seuil 0,5 ? Exactement autant. Il ne sert à rien.
+
+34
+00:04:01.100 --> 00:04:04.133
+Le même logit, au bon seuil : 0,44.
+
+35
+00:04:04.933 --> 00:04:07.900
+Le réseau : 0,44 aussi.
+
+36
+00:04:08.700 --> 00:04:11.667
+Et le boosting : 0,43.
+
+37
+00:04:12.467 --> 00:04:21.667
+Changer de seuil fait baisser le coût de 39 %. Changer de modèle, de 4 %, et cet écart n'est même pas sûr.
+
+38
+00:04:22.467 --> 00:04:31.233
+Mais regardez le prix. Pour arrêter 90 % des mauvais payeurs, on refuse 42 % des bons. Qui sont-ils ?
+
+39
+00:04:33.033 --> 00:04:40.383
+Prenons deux groupes inventés, de cent personnes. Un score juste annonce 0,2 ou 0,6.
+
+40
+00:04:40.383 --> 00:04:47.033
+Et 0,6 veut dire la même chose pour tous : six sur dix ne rembourseront pas.
+
+41
+00:04:47.833 --> 00:04:53.900
+Dans le groupe A, 20 personnes ont le score 0,6. Dans le groupe B, 60.
+
+42
+00:04:54.700 --> 00:05:05.300
+On refuse tous ceux qui ont 0,6. Regardez les points jaunes : de bons payeurs, refusés. Dans le groupe A, 8 sur 72 : 11 %.
+
+43
+00:05:06.100 --> 00:05:10.700
+Dans le groupe B, 24 sur 56 : 43 %. Quatre fois plus.
+
+44
+00:05:11.500 --> 00:05:15.083
+Le score est juste. Le seuil est le même.
+
+45
+00:05:15.083 --> 00:05:24.433
+Et pourtant, un bon payeur du groupe B est refusé bien plus souvent. Il paie pour ceux qui lui ressemblent.
+
+46
+00:05:26.233 --> 00:05:35.433
+Cela arrive-t-il en vrai ? Comparons les moins de 30 ans aux autres, avec le logit, au seuil d'un sixième.
+
+47
+00:05:36.233 --> 00:05:42.567
+Les jeunes remboursent un peu moins souvent : 29 % de défauts, contre 26.
+
+48
+00:05:43.367 --> 00:05:50.900
+Mais un bon payeur de moins de 30 ans est refusé 57 fois sur cent. Chez les autres, 36.
+
+49
+00:05:51.700 --> 00:05:58.133
+Peut-on corriger ? Oui. Il suffit de relever le seuil des jeunes, à 0,249.
+
+50
+00:05:58.933 --> 00:06:06.833
+Les bons payeurs sont alors refusés autant dans les deux groupes. Et le coût monte à peine.
+
+51
+00:06:07.633 --> 00:06:16.733
+Mais alors, deux personnes de même risque sont traitées différemment, selon leur âge. Est-ce plus juste ?
+
+52
+00:06:18.533 --> 00:06:25.133
+Tout dépend de ce que l'on appelle juste. Il y a au moins trois définitions.
+
+53
+00:06:25.933 --> 00:06:31.233
+Le même sens : un score de 30 % vaut 30 % dans chaque groupe.
+
+54
+00:06:32.033 --> 00:06:38.467
+Les mêmes erreurs : un bon payeur a la même chance d'être refusé, partout.
+
+55
+00:06:39.267 --> 00:06:44.567
+La même part : on accepte autant de monde dans chaque groupe.
+
+56
+00:06:45.367 --> 00:06:48.687
+En 2017, deux équipes l'ont démontré :
+
+57
+00:06:48.687 --> 00:06:59.433
+si les groupes n'ont pas le même risque, un score imparfait ne peut pas donner à la fois le même sens et les mêmes erreurs.
+
+58
+00:07:00.233 --> 00:07:08.133
+Il faut choisir. Et ce choix n'est pas statistique. Il est politique, et souvent juridique.
+
+59
+00:07:09.933 --> 00:07:18.167
+Changeons de données. À Boston, en 1990 : 2 380 demandes de prêt immobilier, dont 285 refusées.
+
+60
+00:07:18.967 --> 00:07:26.767
+Attention : ici, on connaît la décision de la banque. On ne sait pas qui aurait remboursé.
+
+61
+00:07:27.567 --> 00:07:35.367
+La banque refuse 28 % des demandeurs noirs, et 9 % des demandeurs blancs. Trois fois plus.
+
+62
+00:07:36.167 --> 00:07:48.067
+Mais les dossiers diffèrent. Un logit compare donc à dossier égal, avec treize variables : mensualités, part empruntée, incidents passés.
+
+63
+00:07:48.867 --> 00:07:55.073
+L'écart se réduit, mais il ne disparaît pas. Il reste presque 6 points.
+
+64
+00:07:55.073 --> 00:08:02.067
+L'étude d'origine, de Munnell et ses coauteurs, trouvait un écart du même ordre.
+
+65
+00:08:03.867 --> 00:08:14.033
+Et si un modèle décidait à la place de la banque ? Il apprend ses décisions, puis il refuse, lui aussi, 285 dossiers.
+
+66
+00:08:14.833 --> 00:08:18.733
+La banque refusait 28 % des demandeurs noirs.
+
+67
+00:08:19.533 --> 00:08:28.133
+Le modèle : 41 %. Il aggrave l'écart ! La banque hésitait ; lui tranche toujours dans le même sens.
+
+68
+00:08:28.933 --> 00:08:36.233
+Retirons la variable. L'écart reste plus grand que celui de la banque : 32 contre 9.
+
+69
+00:08:37.033 --> 00:08:45.100
+Retirer la variable ne suffit donc pas. Le reste du dossier permet, en partie, de la deviner.
+
+70
+00:08:45.900 --> 00:08:55.433
+Et ne vous laissez pas impressionner par ses 89 % de bonnes réponses. Accepter tout le monde en donne déjà 88.
+
+71
+00:08:57.233 --> 00:09:06.600
+À Boston, nous ne connaissons pas la vérité. Alors, simulons-la. Deux groupes ont exactement le même risque.
+
+72
+00:09:07.400 --> 00:09:17.133
+Mais la banque a refusé le groupe B deux fois plus. Et le quartier permet presque toujours de deviner le groupe.
+
+73
+00:09:18.433 --> 00:09:23.900
+Un modèle apprend les décisions passées. Il répète l'injustice.
+
+74
+00:09:24.700 --> 00:09:31.033
+On lui cache le groupe. Il la répète encore : le quartier la lui souffle.
+
+75
+00:09:31.833 --> 00:09:38.700
+On lui apprend les remboursements, avec les mêmes variables. L'écart disparaît.
+
+76
+00:09:39.500 --> 00:09:50.267
+La faute n'était pas à l'algorithme. Elle était dans ce qu'on lui demandait de prévoir. Un risque, ou une vieille habitude ?
+
+77
+00:09:52.067 --> 00:09:55.067
+Que retenir ?
+
+78
+00:09:55.867 --> 00:10:00.100
+Un : le seuil vient des coûts, pas de l'habitude.
+
+79
+00:10:00.900 --> 00:10:04.967
+Deux : ici, le seuil compte plus que le modèle.
+
+80
+00:10:05.767 --> 00:10:10.800
+Trois : le mot juste a plusieurs sens, et il faut choisir.
+
+81
+00:10:11.600 --> 00:10:16.800
+Quatre : apprendre des décisions passées, c'est les répéter.
+
+82
+00:10:19.000 --> 00:10:24.900
+Un écart à dossier égal est-il une cause ? Nous n'avons pas répondu.
+
+83
+00:10:25.700 --> 00:10:31.500
+Ce sera la question de la séance 6.6 : prévoir n'est pas expliquer.
+
+84
+00:10:34.100 --> 00:10:40.331
+À vous. a : un mauvais payeur accepté coûte 3, un bon payeur refusé, 1.
+
+85
+00:10:40.331 --> 00:10:46.474
+Quel est le seuil ? b : sur cent clients, 20 sont de mauvais payeurs ;
+
+86
+00:10:46.474 --> 00:10:54.798
+le modèle en arrête 18, et refuse aussi 16 bons payeurs. Quel est le coût moyen, à 5 contre 1 ?
+
+87
+00:10:54.798 --> 00:11:02.333
+c : 5 % des clients ne remboursent pas. Un modèle juste à 95 % est-il impressionnant ?
+
+88
+00:11:03.133 --> 00:11:07.033
+Mettez la vidéo en pause. Voici les réponses.
+
+89
+00:11:07.833 --> 00:11:18.067
+a : 0,25. b : deux mauvais payeurs acceptés, 16 bons refusés : 0,26. c : non. Accepter tout le monde donne aussi 95 %.
+
+90
+00:11:18.867 --> 00:11:23.800
+Les références sont dans le chapitre de cours. À bientôt.

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 6.5 — Accorder ou refuser un crédit · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 6 · Les données en coupe</a> › Séance 6.5</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 6 · Séance 6.5 sur 6 · 11 min 27 s</p>
+<h1>Accorder ou refuser un crédit</h1>
+<p class='avertissement' role='note'><strong>Deux jeux de données réelles, et une simulation.</strong> (1) 4 454 crédits, remboursés ou non : jeu credit_data, d&#x27;après G. Sanchez et le cours de L. Belanche ; le pays et la date ne sont pas documentés. (2) 2 380 demandes de prêt immobilier à Boston, 1990 (HMDA ; Munnell et al., 1996 ; Stock et Watson) : on y observe la décision de la banque, pas le remboursement. Aucun des deux ne décrit l&#x27;Algérie. Un écart à dossier égal n&#x27;est pas, à lui seul, la preuve d&#x27;une cause. La « banque injuste » est simulée ; les calculs à la main et le rapport de coûts 5 contre 1 sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m6-s05/affiche.jpg" data-hls="../../../media/m6-s05/index.m3u8" aria-label="Accorder ou refuser un crédit">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m6-s05/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M6_S05_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M6_S05_cours.pdf · 259 Ko</span></li>
+<li><a href='docs/DLVA_M6_S05_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M6_S05_exercices.pdf · 237 Ko</span></li>
+<li><a href='docs/DLVA_M6_S05_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M6_S05_tp.pdf · 390 Ko</span></li>
+<li><a href='docs/DLVA_M6_S05_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M6_S05_synthese.pdf · 180 Ko</span></li>
+<li><a href='docs/boston.csv' download>Données</a> <span>boston.csv · 123 Ko</span></li>
+<li><a href='docs/credit.csv' download>Données</a> <span>credit.csv · 260 Ko</span></li>
+<li><a href='docs/tp_m6s05.R' download>Programme R</a> <span>tp_m6s05.R · 13 Ko</span></li>
+<li><a href='docs/tp_m6s05.py' download>Programme Python</a> <span>tp_m6s05.py · 13 Ko</span></li>
+<li><a href='docs/DLVA_M6_S05_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M6_S05_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Jusqu’ici, nos modèles prévoyaient
+un nombre. Aujourd’hui, il faut décider : prêter, ou non.</li>
+<li><strong>00:16</strong> À partir de quel risque refuse-t-on ?</li>
+<li><strong>00:20</strong> Que coûte chaque erreur, et qui la paie
+?</li>
+<li><strong>00:25</strong> Et surtout : la décision est-elle juste
+?</li>
+<li><strong>00:31</strong> À la fin, vous saurez : un, vérifier qu’une
+probabilité dit vrai.</li>
+<li><strong>00:37</strong> Deux : choisir un seuil selon les coûts.</li>
+<li><strong>00:42</strong> Trois : dire ce que le mot juste veut
+dire.</li>
+<li><strong>00:46</strong> Quatre : reconnaître un modèle qui a appris
+une injustice.</li>
+<li><strong>00:53</strong> Nos premières données sont réelles : 4 454
+crédits, remboursés ou non. Le pays et la date ne sont pas documentés.
+Ce n’est pas l’Algérie.</li>
+<li><strong>01:06</strong> 28 % n’ont pas été remboursés. C’est beaucoup
+: ce fichier contient sans doute plus de mauvais payeurs que la vraie
+clientèle.</li>
+<li><strong>01:18</strong> Avec un impayé déjà connu, plus d’un sur
+deux. Sans impayé, un sur cinq.</li>
+<li><strong>01:25</strong> Avec un emploi fixe : 21 %. Sans : 41.</li>
+<li><strong>01:29</strong> Et moins de deux ans dans l’emploi : 49
+%.</li>
+<li><strong>01:33</strong> Avec quinze variables, trois modèles
+annoncent, pour chaque client, une probabilité de ne pas rembourser
+:</li>
+<li><strong>01:43</strong> un logit, un boosting, et un réseau.</li>
+<li><strong>01:48</strong> Commençons à la main. Supposons qu’un mauvais
+payeur accepté coûte 5 ; et qu’un bon payeur refusé fasse perdre 1.</li>
+<li><strong>01:58</strong> Si p est le risque annoncé, accepter coûte en
+moyenne 5 fois p. Refuser coûte 1 moins p.</li>
+<li><strong>02:07</strong> On refuse donc quand p dépasse un sixième :
+0,167. Et non pas 0,5.</li>
+<li><strong>02:13</strong> Voici six clients. En vert, ceux qui ont
+remboursé ; en rouge, les autres.</li>
+<li><strong>02:20</strong> Au seuil 0,5, on accepte le mauvais payeur à
+0,40, et l’on refuse le bon à 0,60. Coût total : 6.</li>
+<li><strong>02:30</strong> Au seuil d’un sixième, on refuse deux bons
+payeurs. Mais aucun mauvais ne passe. Coût total : 2.</li>
+<li><strong>02:40</strong> Ce calcul suppose que la probabilité dit
+vrai. Si le modèle annonce 30 %, il faut que 30 clients sur cent ne
+remboursent pas.</li>
+<li><strong>02:51</strong> Vérifions sur 1 254 crédits que le logit n’a
+jamais vus. On groupe les clients selon le risque annoncé.</li>
+<li><strong>03:01</strong> Il annonce 29 % ? On observe 29.</li>
+<li><strong>03:05</strong> Il annonce 69 % ? On observe 69.</li>
+<li><strong>03:09</strong> Les points suivent la diagonale. On dit que
+le modèle est calibré.</li>
+<li><strong>03:16</strong> Essayons maintenant tous les seuils, sur 800
+vrais crédits, avec nos coûts de 5 contre 1.</li>
+<li><strong>03:24</strong> C’est une hypothèse : une banque mettrait ses
+propres chiffres.</li>
+<li><strong>03:30</strong> Au seuil 0,5, chaque client coûte 0,79.</li>
+<li><strong>03:34</strong> Le meilleur seuil est 0,15. Il coûte 0,40 :
+presque deux fois moins. Et la théorie annonçait 0,167.</li>
+<li><strong>03:45</strong> Le test, sur 1 254 crédits. Voici le coût
+moyen par client.</li>
+<li><strong>03:51</strong> Refuser tout le monde coûte 0,73.</li>
+<li><strong>03:55</strong> Le logit au seuil 0,5 ? Exactement autant. Il
+ne sert à rien.</li>
+<li><strong>04:01</strong> Le même logit, au bon seuil : 0,44.</li>
+<li><strong>04:04</strong> Le réseau : 0,44 aussi.</li>
+<li><strong>04:08</strong> Et le boosting : 0,43.</li>
+<li><strong>04:12</strong> Changer de seuil fait baisser le coût de 39
+%. Changer de modèle, de 4 %, et cet écart n’est même pas sûr.</li>
+<li><strong>04:22</strong> Mais regardez le prix. Pour arrêter 90 % des
+mauvais payeurs, on refuse 42 % des bons. Qui sont-ils ?</li>
+<li><strong>04:33</strong> Prenons deux groupes inventés, de cent
+personnes. Un score juste annonce 0,2 ou 0,6.</li>
+<li><strong>04:40</strong> Et 0,6 veut dire la même chose pour tous :
+six sur dix ne rembourseront pas.</li>
+<li><strong>04:47</strong> Dans le groupe A, 20 personnes ont le score
+0,6. Dans le groupe B, 60.</li>
+<li><strong>04:54</strong> On refuse tous ceux qui ont 0,6. Regardez les
+points jaunes : de bons payeurs, refusés. Dans le groupe A, 8 sur 72 :
+11 %.</li>
+<li><strong>05:06</strong> Dans le groupe B, 24 sur 56 : 43 %. Quatre
+fois plus.</li>
+<li><strong>05:11</strong> Le score est juste. Le seuil est le
+même.</li>
+<li><strong>05:15</strong> Et pourtant, un bon payeur du groupe B est
+refusé bien plus souvent. Il paie pour ceux qui lui ressemblent.</li>
+<li><strong>05:26</strong> Cela arrive-t-il en vrai ? Comparons les
+moins de 30 ans aux autres, avec le logit, au seuil d’un sixième.</li>
+<li><strong>05:36</strong> Les jeunes remboursent un peu moins souvent :
+29 % de défauts, contre 26.</li>
+<li><strong>05:43</strong> Mais un bon payeur de moins de 30 ans est
+refusé 57 fois sur cent. Chez les autres, 36.</li>
+<li><strong>05:51</strong> Peut-on corriger ? Oui. Il suffit de relever
+le seuil des jeunes, à 0,249.</li>
+<li><strong>05:58</strong> Les bons payeurs sont alors refusés autant
+dans les deux groupes. Et le coût monte à peine.</li>
+<li><strong>06:07</strong> Mais alors, deux personnes de même risque
+sont traitées différemment, selon leur âge. Est-ce plus juste ?</li>
+<li><strong>06:18</strong> Tout dépend de ce que l’on appelle juste. Il
+y a au moins trois définitions.</li>
+<li><strong>06:25</strong> Le même sens : un score de 30 % vaut 30 %
+dans chaque groupe.</li>
+<li><strong>06:32</strong> Les mêmes erreurs : un bon payeur a la même
+chance d’être refusé, partout.</li>
+<li><strong>06:39</strong> La même part : on accepte autant de monde
+dans chaque groupe.</li>
+<li><strong>06:45</strong> En 2017, deux équipes l’ont démontré :</li>
+<li><strong>06:48</strong> si les groupes n’ont pas le même risque, un
+score imparfait ne peut pas donner à la fois le même sens et les mêmes
+erreurs.</li>
+<li><strong>07:00</strong> Il faut choisir. Et ce choix n’est pas
+statistique. Il est politique, et souvent juridique.</li>
+<li><strong>07:09</strong> Changeons de données. À Boston, en 1990 : 2
+380 demandes de prêt immobilier, dont 285 refusées.</li>
+<li><strong>07:18</strong> Attention : ici, on connaît la décision de la
+banque. On ne sait pas qui aurait remboursé.</li>
+<li><strong>07:27</strong> La banque refuse 28 % des demandeurs noirs,
+et 9 % des demandeurs blancs. Trois fois plus.</li>
+<li><strong>07:36</strong> Mais les dossiers diffèrent. Un logit compare
+donc à dossier égal, avec treize variables : mensualités, part
+empruntée, incidents passés.</li>
+<li><strong>07:48</strong> L’écart se réduit, mais il ne disparaît pas.
+Il reste presque 6 points.</li>
+<li><strong>07:55</strong> L’étude d’origine, de Munnell et ses
+coauteurs, trouvait un écart du même ordre.</li>
+<li><strong>08:03</strong> Et si un modèle décidait à la place de la
+banque ? Il apprend ses décisions, puis il refuse, lui aussi, 285
+dossiers.</li>
+<li><strong>08:14</strong> La banque refusait 28 % des demandeurs
+noirs.</li>
+<li><strong>08:19</strong> Le modèle : 41 %. Il aggrave l’écart ! La
+banque hésitait ; lui tranche toujours dans le même sens.</li>
+<li><strong>08:28</strong> Retirons la variable. L’écart reste plus
+grand que celui de la banque : 32 contre 9.</li>
+<li><strong>08:37</strong> Retirer la variable ne suffit donc pas. Le
+reste du dossier permet, en partie, de la deviner.</li>
+<li><strong>08:45</strong> Et ne vous laissez pas impressionner par ses
+89 % de bonnes réponses. Accepter tout le monde en donne déjà 88.</li>
+<li><strong>08:57</strong> À Boston, nous ne connaissons pas la vérité.
+Alors, simulons-la. Deux groupes ont exactement le même risque.</li>
+<li><strong>09:07</strong> Mais la banque a refusé le groupe B deux fois
+plus. Et le quartier permet presque toujours de deviner le groupe.</li>
+<li><strong>09:18</strong> Un modèle apprend les décisions passées. Il
+répète l’injustice.</li>
+<li><strong>09:24</strong> On lui cache le groupe. Il la répète encore :
+le quartier la lui souffle.</li>
+<li><strong>09:31</strong> On lui apprend les remboursements, avec les
+mêmes variables. L’écart disparaît.</li>
+<li><strong>09:39</strong> La faute n’était pas à l’algorithme. Elle
+était dans ce qu’on lui demandait de prévoir. Un risque, ou une vieille
+habitude ?</li>
+<li><strong>09:52</strong> Que retenir ?</li>
+<li><strong>09:55</strong> Un : le seuil vient des coûts, pas de
+l’habitude.</li>
+<li><strong>10:00</strong> Deux : ici, le seuil compte plus que le
+modèle.</li>
+<li><strong>10:05</strong> Trois : le mot juste a plusieurs sens, et il
+faut choisir.</li>
+<li><strong>10:11</strong> Quatre : apprendre des décisions passées,
+c’est les répéter.</li>
+<li><strong>10:19</strong> Un écart à dossier égal est-il une cause ?
+Nous n’avons pas répondu.</li>
+<li><strong>10:25</strong> Ce sera la question de la séance 6.6 :
+prévoir n’est pas expliquer.</li>
+<li><strong>10:34</strong> À vous. a : un mauvais payeur accepté coûte
+3, un bon payeur refusé, 1.</li>
+<li><strong>10:40</strong> Quel est le seuil ? b : sur cent clients, 20
+sont de mauvais payeurs ;</li>
+<li><strong>10:46</strong> le modèle en arrête 18, et refuse aussi 16
+bons payeurs. Quel est le coût moyen, à 5 contre 1 ?</li>
+<li><strong>10:54</strong> c : 5 % des clients ne remboursent pas. Un
+modèle juste à 95 % est-il impressionnant ?</li>
+<li><strong>11:03</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>11:07</strong> a : 0,25. b : deux mauvais payeurs acceptés,
+16 bons refusés : 0,26. c : non. Accepter tout le monde donne aussi 95
+%.</li>
+<li><strong>11:18</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

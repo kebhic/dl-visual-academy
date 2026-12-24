@@ -340,6 +340,10 @@
   "m6-s04": {
    "titre": "Données réelles, américaines et anciennes (CPS, mars 1988), et une simulation.",
    "texte": "Les hommes salariés des séances 6.2 et 6.3 : Current Population Survey, jeu CPS1988 du paquet R « AER », d'après Bierens et Ginther (2001). Ni les femmes, ni les indépendants n'y figurent ; les nombres ne valent pas pour l'Algérie. Les outils expliquent le modèle, et non les causes des salaires. Le piège de « la famille » est simulé ; les trois hommes types et les calculs à la main sont inventés."
+  },
+  "m6-s05": {
+   "titre": "Deux jeux de données réelles, et une simulation.",
+   "texte": "(1) 4 454 crédits, remboursés ou non : jeu credit_data, d'après G. Sanchez et le cours de L. Belanche ; le pays et la date ne sont pas documentés. (2) 2 380 demandes de prêt immobilier à Boston, 1990 (HMDA ; Munnell et al., 1996 ; Stock et Watson) : on y observe la décision de la banque, pas le remboursement. Aucun des deux ne décrit l'Algérie. Un écart à dossier égal n'est pas, à lui seul, la preuve d'une cause. La « banque injuste » est simulée ; les calculs à la main et le rapport de coûts 5 contre 1 sont inventés."
   }
  },
  "parties": [
