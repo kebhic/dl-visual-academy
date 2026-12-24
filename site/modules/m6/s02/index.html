@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 6.2 — Le salaire et l&#x27;école · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 6 · Les données en coupe</a> › Séance 6.2</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 6 · Séance 6.2 sur 6 · 10 min 41 s</p>
+<h1>Le salaire et l&#x27;école</h1>
+<p class='avertissement' role='note'><strong>Données réelles, américaines et anciennes (CPS, mars 1988).</strong> 28 155 hommes salariés des États-Unis : Current Population Survey, jeu CPS1988 du paquet R « AER », d&#x27;après Bierens et Ginther (2001). Ni les femmes, ni les indépendants n&#x27;y figurent. Les nombres ne valent pas pour l&#x27;Algérie ; la méthode, elle, se transporte. Les écarts mesurés entre groupes ne sont pas des causes. Les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m6-s02/affiche.jpg" data-hls="../../../media/m6-s02/index.m3u8" aria-label="Le salaire et l&#x27;école">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m6-s02/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M6_S02_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M6_S02_cours.pdf · 274 Ko</span></li>
+<li><a href='docs/DLVA_M6_S02_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M6_S02_exercices.pdf · 226 Ko</span></li>
+<li><a href='docs/DLVA_M6_S02_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M6_S02_tp.pdf · 387 Ko</span></li>
+<li><a href='docs/DLVA_M6_S02_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M6_S02_synthese.pdf · 184 Ko</span></li>
+<li><a href='docs/cps1988.csv' download>Données</a> <span>cps1988.csv · 869 Ko</span></li>
+<li><a href='docs/tp_m6s02.R' download>Programme R</a> <span>tp_m6s02.R · 9 Ko</span></li>
+<li><a href='docs/tp_m6s02.py' download>Programme Python</a> <span>tp_m6s02.py · 9 Ko</span></li>
+<li><a href='docs/DLVA_M6_S02_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M6_S02_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Une année d’études de plus,
+combien cela change-t-il le salaire ?</li>
+<li><strong>00:14</strong> Depuis 1974, les économistes répondent avec
+l’équation de Mincer : quatre coefficients. Un réseau de neurones
+ferait-il mieux ?</li>
+<li><strong>00:26</strong> Et surtout : que verrait-il, que nous n’avons
+pas écrit dans l’équation ?</li>
+<li><strong>00:35</strong> À la fin, vous saurez : un, lire une équation
+de Mincer.</li>
+<li><strong>00:40</strong> Deux : la comparer honnêtement à un
+réseau.</li>
+<li><strong>00:45</strong> Trois : regarder ce que le réseau a vu.</li>
+<li><strong>00:49</strong> Quatre : l’écrire dans l’équation.</li>
+<li><strong>00:54</strong> Jusqu’ici, nous suivions une série dans le
+temps. Maintenant, chaque ligne est une personne, observée une seule
+fois. C’est une coupe.</li>
+<li><strong>01:06</strong> Nos données sont réelles, mais américaines et
+anciennes : 28 155 hommes salariés, en mars 1988.</li>
+<li><strong>01:15</strong> Ni les femmes, ni l’Algérie. L’outil se
+transporte ; les nombres, non.</li>
+<li><strong>01:22</strong> Moins de 12 ans d’études : 361 dollars par
+semaine.</li>
+<li><strong>01:27</strong> 12 ans : 475.</li>
+<li><strong>01:31</strong> 13 à 15 ans : 522.</li>
+<li><strong>01:35</strong> 16 ans : 691.</li>
+<li><strong>01:39</strong> Et 17 ou 18 ans : 831. Plus on a étudié, plus
+on gagne. Mais de combien, à expérience égale ?</li>
+<li><strong>01:48</strong> Avec une coupe, l’ordre des lignes ne compte
+pas. On tire au hasard 20 000 hommes pour apprendre, et l’on garde 8 155
+hommes pour le test.</li>
+<li><strong>02:01</strong> Voici l’équation de Mincer, avec des
+coefficients inventés. s, ce sont les années d’études ; x,
+l’expérience.</li>
+<li><strong>02:12</strong> Prenons un homme qui a 12 ans d’études, et 10
+ans d’expérience.</li>
+<li><strong>02:18</strong> 4, plus 1,2, plus 0,8, moins 0,2 : 5,8.
+L’exponentielle donne un salaire de 330.</li>
+<li><strong>02:26</strong> Donnons-lui une année d’études de plus.</li>
+<li><strong>02:30</strong> 5,9, donc 365. Le salaire est multiplié par
+1,105 : une hausse de 10,5 %, quel que soit le salaire de départ.</li>
+<li><strong>02:40</strong> L’expérience, elle, rapporte de moins en
+moins. Sa pente s’annule à 20 ans : c’est le sommet.</li>
+<li><strong>02:50</strong> Passons aux vraies données. Voici 400 hommes,
+tirés au hasard.</li>
+<li><strong>02:56</strong> Et l’équation de Mincer, estimée sur 20 000
+hommes, pour 12 ans d’études.</li>
+<li><strong>03:03</strong> Une année d’études de plus va avec un salaire
+plus élevé de 8,8 %, à expérience, région et durée de travail
+égales.</li>
+<li><strong>03:14</strong> Attention au logarithme. Le coefficient du
+temps partiel est de moins 0,867. Cela veut dire moins 58 %, et non
+moins 87.</li>
+<li><strong>03:26</strong> Que change un réseau ? Il remplace les
+droites par des courbes en S.</li>
+<li><strong>03:32</strong> Un neurone mélange les études et l’expérience
+en un nombre z, puis applique la tangente hyperbolique.</li>
+<li><strong>03:42</strong> Prenons z égal à 0,5. La tangente
+hyperbolique vaut 0,462.</li>
+<li><strong>03:48</strong> Le logarithme du salaire vaut 5,5, plus 1,2
+fois 0,462 : 6,055.</li>
+<li><strong>03:54</strong> Et la pente vaut 0,944. Mais elle change avec
+z. Donc l’effet des études dépend de l’expérience, sans qu’on l’ait
+demandé.</li>
+<li><strong>04:05</strong> Notre réseau reste petit : huit variables,
+huit neurones, 81 paramètres.</li>
+<li><strong>04:12</strong> On garde la moyenne de trois réseaux, partis
+de trois hasards différents.</li>
+<li><strong>04:20</strong> Comparons sur 4 000 hommes mis de côté pour
+choisir. Le test reste fermé.</li>
+<li><strong>04:27</strong> Mincer seul : 0,596.</li>
+<li><strong>04:31</strong> Avec les contrôles : 0,537.</li>
+<li><strong>04:35</strong> Avec une courbe d’expérience plus souple :
+0,534.</li>
+<li><strong>04:40</strong> Et les trois réseaux : 0,529. Le
+meilleur.</li>
+<li><strong>04:44</strong> C’est une information. Le réseau a les mêmes
+variables que nous.</li>
+<li><strong>04:50</strong> S’il fait mieux, c’est qu’il manque quelque
+chose à notre équation. Mais quoi ?</li>
+<li><strong>04:58</strong> Interrogeons le réseau. On prend un homme
+type, et l’on ne change qu’une chose : son expérience.</li>
+<li><strong>05:07</strong> Trois niveaux d’études : 8, 12 et 16 ans.
+Chez Mincer, les trois courbes sont parallèles. C’est l’équation qui
+l’impose.</li>
+<li><strong>05:19</strong> Le réseau, lui, dessine autre chose. Les
+salaires montent plus vite au début, puis restent plats.</li>
+<li><strong>05:27</strong> Et surtout, les courbes se rapprochent avec
+l’expérience.</li>
+<li><strong>05:34</strong> Mesurons-le. Que rapporte une année d’études
+de plus, entre 12 et 16 ans, selon l’expérience ?</li>
+<li><strong>05:43</strong> Mincer répond : la même chose pour tous,
+environ 8,5.</li>
+<li><strong>05:48</strong> Le réseau répond : presque 13 pour les
+débutants, et 8,4 après 40 ans d’expérience.</li>
+<li><strong>05:56</strong> Ce n’est pas nouveau pour les spécialistes.
+Mais nous ne l’avions pas dit au réseau. Il l’a trouvé seul.</li>
+<li><strong>06:07</strong> Revenons à l’économétrie. Écrivons ce que le
+réseau a vu.</li>
+<li><strong>06:13</strong> On ajoute les études au carré, le produit des
+études par l’expérience, et trois termes pour le temps partiel. 17
+coefficients en tout.</li>
+<li><strong>06:25</strong> Résultat sur les 4 000 hommes de validation :
+0,5287 pour la régression, 0,5286 pour les réseaux. L’écart a
+disparu.</li>
+<li><strong>06:36</strong> Voilà une bonne façon d’utiliser un réseau.
+Comme un témoin.</li>
+<li><strong>06:41</strong> S’il fait mieux, on cherche ce qui manque.
+S’il fait pareil, l’équation suffit, et elle se lit mieux.</li>
+<li><strong>06:52</strong> Ouvrons le test, une seule fois.</li>
+<li><strong>06:56</strong> Mincer : 0,590.</li>
+<li><strong>07:00</strong> Avec les contrôles : 0,528.</li>
+<li><strong>07:03</strong> La régression enrichie : 0,519.</li>
+<li><strong>07:07</strong> Le réseau : 0,518.</li>
+<li><strong>07:11</strong> Le réseau bat l’équation de départ, de 1,78
+%.</li>
+<li><strong>07:15</strong> C’est petit, mais avec 8 000 hommes, on le
+voit très bien. Significatif ne veut pas dire important.</li>
+<li><strong>07:25</strong> Contre la régression enrichie, il n’y a plus
+de différence.</li>
+<li><strong>07:30</strong> Et tous se trompent beaucoup. Si l’on prévoit
+500 dollars, le vrai salaire est souvent entre 300 et 840.</li>
+<li><strong>07:41</strong> Et si nous avions moins de données ?
+Refaisons tout avec 100, 300, 1 000, 3 000 et 10 000 hommes.</li>
+<li><strong>07:50</strong> La régression part de bien plus bas : elle
+connaît d’avance la forme de la courbe.</li>
+<li><strong>07:58</strong> Le réseau commence mal, puis la rattrape.
+Entre 1 000 et 3 000 hommes, il passe devant.</li>
+<li><strong>08:07</strong> Avec peu de données, l’équation gagne. Avec
+beaucoup, le réseau peut aider. Ce seuil vaut pour ces données ; il
+n’est pas universel.</li>
+<li><strong>08:20</strong> Trois prudences, maintenant.</li>
+<li><strong>08:24</strong> Un : ce n’est pas une cause. Ceux qui
+étudient plus longtemps diffèrent peut-être des autres, par la famille
+ou les aptitudes.</li>
+<li><strong>08:35</strong> Nous y reviendrons à la séance 6.6.</li>
+<li><strong>08:39</strong> Deux : ce n’est pas une vie. Un homme de 60
+ans, en 1988, est né en 1928.</li>
+<li><strong>08:45</strong> Son école n’était pas celle des jeunes. Une
+seule date ne sépare pas l’âge et la génération.</li>
+<li><strong>08:54</strong> Trois : on ne sort pas des données. Prenons
+18 ans d’études, et 60 ans d’expérience.</li>
+<li><strong>09:02</strong> Le réseau prévoit 851 dollars ; la
+régression, 384.</li>
+<li><strong>09:06</strong> Et combien d’hommes leur ressemblent dans nos
+données ? Aucun. Les deux nombres sont des inventions.</li>
+<li><strong>09:17</strong> Que retenir ?</li>
+<li><strong>09:21</strong> Un : on part de l’équation connue.</li>
+<li><strong>09:25</strong> Deux : le réseau montre ce qui lui
+manque.</li>
+<li><strong>09:29</strong> Trois : on l’écrit, et la régression fait
+aussi bien.</li>
+<li><strong>09:34</strong> Quatre : prévoir n’est pas expliquer.</li>
+<li><strong>09:40</strong> D’autres modèles aiment beaucoup les tableaux
+de données.</li>
+<li><strong>09:46</strong> La séance 6.3 les comparera : arbres, forêts,
+ou réseaux ?</li>
+<li><strong>09:53</strong> À vous. a : avec l’équation de la scène 3,
+quel est le salaire d’un homme qui a 16 ans d’études, et 5 ans
+d’expérience ? b :</li>
+<li><strong>10:04</strong> un coefficient vaut moins 0,232. Quel est
+l’écart en pourcentage ? c : un réseau bat votre régression. Que
+faites-vous ?</li>
+<li><strong>10:15</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>10:20</strong> a : le logarithme vaut 5,95, donc le salaire
+vaut 384. b : moins 20,7 %. c : on cherche ce qu’il a vu, et on l’écrit
+dans l’équation.</li>
+<li><strong>10:32</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

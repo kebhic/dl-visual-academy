@@ -2,7 +2,7 @@
  "titre_site": "Deep Learning Visual Academy",
  "accroche": "Le deep learning, construit sous vos yeux",
  "presentation": "Un parcours en modules, de l'économétrie aux réseaux profonds, pour la licence, le master et le doctorat. Rien n'apparaît tout fait : équations, matrices, réseaux et courbes se construisent devant vous, et chaque nombre affiché est recalculé par un programme indépendant. Premier module en ligne : le perceptron multicouche.",
- "parcours": "Six modules qui se suivent. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
+ "parcours": "Sept modules qui se suivent. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
  "auteur": "Hicham Kebieche",
  "institution": "Université Abderrahmane Mira de Béjaïa — FSECSG",
  "youtube": "https://www.youtube.com/@hichamkebieche2062",
@@ -158,6 +158,33 @@
      "titre": "Le texte apprend-il quelque chose ?"
     }
    }
+  },
+  {
+   "id": "m6",
+   "numero": 6,
+   "titre": "Les données en coupe",
+   "resume": "Des milliers de personnes observées une seule fois, au lieu d'une série dans le temps. Comparer une équation de Mincer, des arbres et des réseaux, ouvrir la boîte noire, décider d'un crédit, et ne pas confondre prévoir et expliquer.",
+   "nb_seances": 6,
+   "seances": {
+    "1": {
+     "titre": "Qui a un compte en banque ?"
+    },
+    "2": {
+     "titre": "Le salaire et l'école"
+    },
+    "3": {
+     "titre": "Arbres, forêts ou réseaux ?"
+    },
+    "4": {
+     "titre": "Ouvrir la boîte"
+    },
+    "5": {
+     "titre": "Accorder ou refuser un crédit"
+    },
+    "6": {
+     "titre": "Prévoir n'est pas expliquer"
+    }
+   }
   }
  ],
  "_avertissements": "Encadré affiché sous le titre d'une page. Clés : e23 (épisode 23), s08 (séance 8 du module MLP), m0-s01 (séance 1 du module 0)...",
@@ -301,6 +328,10 @@
   "m5-s06": {
    "titre": "Données réelles (Banque d'Algérie, ONS) ; ton appris sur des étiquettes posées par une IA.",
    "texte": "Dates de couverture, ton et fréquences de mots des 23 rapports annuels de la Banque d'Algérie ; indice des prix d'Alger. Le ton vient d'un modèle appris sur 300 phrases étiquetées par une intelligence artificielle ; aucun humain ne les a contrôlées. La date exacte de mise en ligne est inconnue pour la plupart des rapports : on suppose trois mois après la date de couverture. Avec 23 rapports, seuls les effets forts se voient. L'étude de puissance est simulée ; les calculs à la main sont inventés. Ce cours n'est pas une prévision officielle de l'inflation."
+  },
+  "m6-s02": {
+   "titre": "Données réelles, américaines et anciennes (CPS, mars 1988).",
+   "texte": "28 155 hommes salariés des États-Unis : Current Population Survey, jeu CPS1988 du paquet R « AER », d'après Bierens et Ginther (2001). Ni les femmes, ni les indépendants n'y figurent. Les nombres ne valent pas pour l'Algérie ; la méthode, elle, se transporte. Les écarts mesurés entre groupes ne sont pas des causes. Les calculs à la main sont inventés."
   }
  },
  "parties": [

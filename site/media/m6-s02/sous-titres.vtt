@@ -1,0 +1,345 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:13.800
+Bienvenue. Une année d'études de plus, combien cela change-t-il le salaire ?
+
+2
+00:00:14.600 --> 00:00:25.633
+Depuis 1974, les économistes répondent avec l'équation de Mincer : quatre coefficients. Un réseau de neurones ferait-il mieux ?
+
+3
+00:00:26.433 --> 00:00:32.767
+Et surtout : que verrait-il, que nous n'avons pas écrit dans l'équation ?
+
+4
+00:00:35.267 --> 00:00:40.133
+À la fin, vous saurez : un, lire une équation de Mincer.
+
+5
+00:00:40.933 --> 00:00:44.667
+Deux : la comparer honnêtement à un réseau.
+
+6
+00:00:45.467 --> 00:00:48.833
+Trois : regarder ce que le réseau a vu.
+
+7
+00:00:49.633 --> 00:00:52.633
+Quatre : l'écrire dans l'équation.
+
+8
+00:00:54.433 --> 00:01:06.067
+Jusqu'ici, nous suivions une série dans le temps. Maintenant, chaque ligne est une personne, observée une seule fois. C'est une coupe.
+
+9
+00:01:06.867 --> 00:01:15.177
+Nos données sont réelles, mais américaines et anciennes : 28 155 hommes salariés, en mars 1988.
+
+10
+00:01:15.177 --> 00:01:21.300
+Ni les femmes, ni l'Algérie. L'outil se transporte ; les nombres, non.
+
+11
+00:01:22.600 --> 00:01:27.033
+Moins de 12 ans d'études : 361 dollars par semaine.
+
+12
+00:01:27.833 --> 00:01:30.833
+12 ans : 475.
+
+13
+00:01:31.633 --> 00:01:34.633
+13 à 15 ans : 522.
+
+14
+00:01:35.433 --> 00:01:38.433
+16 ans : 691.
+
+15
+00:01:39.233 --> 00:01:47.300
+Et 17 ou 18 ans : 831. Plus on a étudié, plus on gagne. Mais de combien, à expérience égale ?
+
+16
+00:01:48.100 --> 00:02:00.100
+Avec une coupe, l'ordre des lignes ne compte pas. On tire au hasard 20 000 hommes pour apprendre, et l'on garde 8 155 hommes pour le test.
+
+17
+00:02:01.900 --> 00:02:11.367
+Voici l'équation de Mincer, avec des coefficients inventés. s, ce sont les années d'études ; x, l'expérience.
+
+18
+00:02:12.167 --> 00:02:17.633
+Prenons un homme qui a 12 ans d'études, et 10 ans d'expérience.
+
+19
+00:02:18.433 --> 00:02:25.367
+4, plus 1,2, plus 0,8, moins 0,2 : 5,8. L'exponentielle donne un salaire de 330.
+
+20
+00:02:26.167 --> 00:02:29.533
+Donnons-lui une année d'études de plus.
+
+21
+00:02:30.333 --> 00:02:39.800
+5,9, donc 365. Le salaire est multiplié par 1,105 : une hausse de 10,5 %, quel que soit le salaire de départ.
+
+22
+00:02:40.600 --> 00:02:48.667
+L'expérience, elle, rapporte de moins en moins. Sa pente s'annule à 20 ans : c'est le sommet.
+
+23
+00:02:50.467 --> 00:02:55.833
+Passons aux vraies données. Voici 400 hommes, tirés au hasard.
+
+24
+00:02:56.633 --> 00:03:02.967
+Et l'équation de Mincer, estimée sur 20 000 hommes, pour 12 ans d'études.
+
+25
+00:03:03.767 --> 00:03:13.767
+Une année d'études de plus va avec un salaire plus élevé de 8,8 %, à expérience, région et durée de travail égales.
+
+26
+00:03:14.567 --> 00:03:25.000
+Attention au logarithme. Le coefficient du temps partiel est de moins 0,867. Cela veut dire moins 58 %, et non moins 87.
+
+27
+00:03:26.800 --> 00:03:32.742
+Que change un réseau ? Il remplace les droites par des courbes en S.
+
+28
+00:03:32.742 --> 00:03:41.567
+Un neurone mélange les études et l'expérience en un nombre z, puis applique la tangente hyperbolique.
+
+29
+00:03:42.367 --> 00:03:47.400
+Prenons z égal à 0,5. La tangente hyperbolique vaut 0,462.
+
+30
+00:03:48.200 --> 00:03:53.667
+Le logarithme du salaire vaut 5,5, plus 1,2 fois 0,462 : 6,055.
+
+31
+00:03:54.467 --> 00:04:05.067
+Et la pente vaut 0,944. Mais elle change avec z. Donc l'effet des études dépend de l'expérience, sans qu'on l'ait demandé.
+
+32
+00:04:05.867 --> 00:04:12.156
+Notre réseau reste petit : huit variables, huit neurones, 81 paramètres.
+
+33
+00:04:12.156 --> 00:04:18.533
+On garde la moyenne de trois réseaux, partis de trois hasards différents.
+
+34
+00:04:20.333 --> 00:04:26.667
+Comparons sur 4 000 hommes mis de côté pour choisir. Le test reste fermé.
+
+35
+00:04:27.467 --> 00:04:30.467
+Mincer seul : 0,596.
+
+36
+00:04:31.267 --> 00:04:34.267
+Avec les contrôles : 0,537.
+
+37
+00:04:35.067 --> 00:04:39.300
+Avec une courbe d'expérience plus souple : 0,534.
+
+38
+00:04:40.100 --> 00:04:43.733
+Et les trois réseaux : 0,529. Le meilleur.
+
+39
+00:04:44.533 --> 00:04:50.128
+C'est une information. Le réseau a les mêmes variables que nous.
+
+40
+00:04:50.128 --> 00:04:57.033
+S'il fait mieux, c'est qu'il manque quelque chose à notre équation. Mais quoi ?
+
+41
+00:04:58.833 --> 00:05:07.167
+Interrogeons le réseau. On prend un homme type, et l'on ne change qu'une chose : son expérience.
+
+42
+00:05:07.967 --> 00:05:18.400
+Trois niveaux d'études : 8, 12 et 16 ans. Chez Mincer, les trois courbes sont parallèles. C'est l'équation qui l'impose.
+
+43
+00:05:19.200 --> 00:05:27.682
+Le réseau, lui, dessine autre chose. Les salaires montent plus vite au début, puis restent plats.
+
+44
+00:05:27.682 --> 00:05:32.667
+Et surtout, les courbes se rapprochent avec l'expérience.
+
+45
+00:05:34.467 --> 00:05:42.633
+Mesurons-le. Que rapporte une année d'études de plus, entre 12 et 16 ans, selon l'expérience ?
+
+46
+00:05:43.433 --> 00:05:48.033
+Mincer répond : la même chose pour tous, environ 8,5.
+
+47
+00:05:48.833 --> 00:05:56.033
+Le réseau répond : presque 13 pour les débutants, et 8,4 après 40 ans d'expérience.
+
+48
+00:05:56.833 --> 00:06:05.867
+Ce n'est pas nouveau pour les spécialistes. Mais nous ne l'avions pas dit au réseau. Il l'a trouvé seul.
+
+49
+00:06:07.667 --> 00:06:12.600
+Revenons à l'économétrie. Écrivons ce que le réseau a vu.
+
+50
+00:06:13.400 --> 00:06:25.033
+On ajoute les études au carré, le produit des études par l'expérience, et trois termes pour le temps partiel. 17 coefficients en tout.
+
+51
+00:06:25.833 --> 00:06:35.900
+Résultat sur les 4 000 hommes de validation : 0,5287 pour la régression, 0,5286 pour les réseaux. L'écart a disparu.
+
+52
+00:06:36.700 --> 00:06:41.942
+Voilà une bonne façon d'utiliser un réseau. Comme un témoin.
+
+53
+00:06:41.942 --> 00:06:50.767
+S'il fait mieux, on cherche ce qui manque. S'il fait pareil, l'équation suffit, et elle se lit mieux.
+
+54
+00:06:52.567 --> 00:06:55.567
+Ouvrons le test, une seule fois.
+
+55
+00:06:56.367 --> 00:06:59.367
+Mincer : 0,590.
+
+56
+00:07:00.167 --> 00:07:03.167
+Avec les contrôles : 0,528.
+
+57
+00:07:03.967 --> 00:07:06.967
+La régression enrichie : 0,519.
+
+58
+00:07:07.767 --> 00:07:10.733
+Le réseau : 0,518.
+
+59
+00:07:11.533 --> 00:07:15.552
+Le réseau bat l'équation de départ, de 1,78 %.
+
+60
+00:07:15.552 --> 00:07:24.200
+C'est petit, mais avec 8 000 hommes, on le voit très bien. Significatif ne veut pas dire important.
+
+61
+00:07:25.000 --> 00:07:30.100
+Contre la régression enrichie, il n'y a plus de différence.
+
+62
+00:07:30.900 --> 00:07:39.933
+Et tous se trompent beaucoup. Si l'on prévoit 500 dollars, le vrai salaire est souvent entre 300 et 840.
+
+63
+00:07:41.733 --> 00:07:50.167
+Et si nous avions moins de données ? Refaisons tout avec 100, 300, 1 000, 3 000 et 10 000 hommes.
+
+64
+00:07:50.967 --> 00:07:58.067
+La régression part de bien plus bas : elle connaît d'avance la forme de la courbe.
+
+65
+00:07:58.867 --> 00:08:06.400
+Le réseau commence mal, puis la rattrape. Entre 1 000 et 3 000 hommes, il passe devant.
+
+66
+00:08:07.200 --> 00:08:18.667
+Avec peu de données, l'équation gagne. Avec beaucoup, le réseau peut aider. Ce seuil vaut pour ces données ; il n'est pas universel.
+
+67
+00:08:20.467 --> 00:08:23.467
+Trois prudences, maintenant.
+
+68
+00:08:24.267 --> 00:08:35.275
+Un : ce n'est pas une cause. Ceux qui étudient plus longtemps diffèrent peut-être des autres, par la famille ou les aptitudes.
+
+69
+00:08:35.275 --> 00:08:38.333
+Nous y reviendrons à la séance 6.6.
+
+70
+00:08:39.133 --> 00:08:45.519
+Deux : ce n'est pas une vie. Un homme de 60 ans, en 1988, est né en 1928.
+
+71
+00:08:45.519 --> 00:08:53.567
+Son école n'était pas celle des jeunes. Une seule date ne sépare pas l'âge et la génération.
+
+72
+00:08:54.367 --> 00:09:01.667
+Trois : on ne sort pas des données. Prenons 18 ans d'études, et 60 ans d'expérience.
+
+73
+00:09:02.467 --> 00:09:06.925
+Le réseau prévoit 851 dollars ; la régression, 384.
+
+74
+00:09:06.925 --> 00:09:15.667
+Et combien d'hommes leur ressemblent dans nos données ? Aucun. Les deux nombres sont des inventions.
+
+75
+00:09:17.467 --> 00:09:20.467
+Que retenir ?
+
+76
+00:09:21.267 --> 00:09:24.267
+Un : on part de l'équation connue.
+
+77
+00:09:25.067 --> 00:09:28.700
+Deux : le réseau montre ce qui lui manque.
+
+78
+00:09:29.500 --> 00:09:34.100
+Trois : on l'écrit, et la régression fait aussi bien.
+
+79
+00:09:34.900 --> 00:09:38.100
+Quatre : prévoir n'est pas expliquer.
+
+80
+00:09:40.300 --> 00:09:45.233
+D'autres modèles aiment beaucoup les tableaux de données.
+
+81
+00:09:46.033 --> 00:09:51.067
+La séance 6.3 les comparera : arbres, forêts, ou réseaux ?
+
+82
+00:09:53.667 --> 00:10:04.491
+À vous. a : avec l'équation de la scène 3, quel est le salaire d'un homme qui a 16 ans d'études, et 5 ans d'expérience ? b :
+
+83
+00:10:04.491 --> 00:10:14.967
+un coefficient vaut moins 0,232. Quel est l'écart en pourcentage ? c : un réseau bat votre régression. Que faites-vous ?
+
+84
+00:10:15.767 --> 00:10:19.667
+Mettez la vidéo en pause. Voici les réponses.
+
+85
+00:10:20.467 --> 00:10:32.000
+a : le logarithme vaut 5,95, donc le salaire vaut 384. b : moins 20,7 %. c : on cherche ce qu'il a vu, et on l'écrit dans l'équation.
+
+86
+00:10:32.800 --> 00:10:37.733
+Les références sont dans le chapitre de cours. À bientôt.
