@@ -1,0 +1,281 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:16.833
+Bienvenue. Une administration possède un fichier de salaires. Il est secret : ce sont des données personnelles.
+
+2
+00:00:17.633 --> 00:00:25.000
+On propose une solution : publier des salariés inventés, avec les mêmes statistiques.
+
+3
+00:00:25.800 --> 00:00:29.867
+Personne n'y figure. Alors, plus aucun danger ?
+
+4
+00:00:32.367 --> 00:00:39.400
+À la fin, vous saurez : un, montrer comment des moyennes trahissent une personne.
+
+5
+00:00:40.200 --> 00:00:45.133
+Deux : mesurer la fidélité et la protection d'un fichier.
+
+6
+00:00:45.933 --> 00:00:49.033
+Trois : dire qui est le plus exposé.
+
+7
+00:00:49.833 --> 00:00:54.600
+Quatre : expliquer une promesse chiffrée de protection.
+
+8
+00:00:56.400 --> 00:01:02.900
+Une entreprise publie seulement des moyennes. C'est prudent, n'est-ce pas ?
+
+9
+00:01:03.700 --> 00:01:07.433
+Dix employés : le salaire moyen est de 500.
+
+10
+00:01:08.233 --> 00:01:12.833
+Karim arrive. Onze employés : la moyenne passe à 520.
+
+11
+00:01:13.633 --> 00:01:20.233
+Faisons la différence des deux totaux : 5 720, moins 5 000. Karim gagne 720.
+
+12
+00:01:21.033 --> 00:01:28.133
+Personne n'a publié son salaire. Et pourtant, deux chiffres innocents l'ont trahi.
+
+13
+00:01:29.933 --> 00:01:37.233
+Retirons les noms. Combien de personnes sont seules de leur espèce dans le fichier ?
+
+14
+00:01:38.033 --> 00:01:47.567
+On connaît les études et l'expérience. Dans un fichier de 500 personnes, 29 % sont déjà seules de leur espèce.
+
+15
+00:01:48.367 --> 00:01:51.333
+Ajoutons la région : 64 %.
+
+16
+00:01:52.133 --> 00:01:58.633
+Ajoutons la ville, et le temps partiel : 75 %. Trois personnes sur quatre !
+
+17
+00:01:59.433 --> 00:02:09.067
+Celui qui connaît ces cinq choses trouve la ligne, et lit le salaire. Dans un grand fichier, on se cache mieux.
+
+18
+00:02:10.867 --> 00:02:20.233
+Voici notre juge : un enquêteur. Il connaît une personne. Il cherche la ligne publiée la plus proche d'elle.
+
+19
+00:02:21.033 --> 00:02:27.800
+Si elle est très proche, il pense : cette personne était dans le vrai fichier.
+
+20
+00:02:28.600 --> 00:02:34.667
+Essayons. Deux personnes du fichier : leurs distances sont 0,1 et 0,4.
+
+21
+00:02:35.467 --> 00:02:39.800
+Et deux témoins, qui n'y étaient pas : 0,3 et 0,9.
+
+22
+00:02:40.600 --> 00:02:46.067
+Comparons les quatre paires. Il a raison trois fois sur quatre.
+
+23
+00:02:46.867 --> 00:02:53.633
+0,5 : il devine au hasard, les gens sont protégés. 1 : il ne se trompe jamais.
+
+24
+00:02:55.433 --> 00:03:02.533
+Prenons un fichier de 500 vrais salariés. Essayons plusieurs façons de le publier.
+
+25
+00:03:03.333 --> 00:03:08.200
+Sans les noms : l'enquêteur ne se trompe presque jamais.
+
+26
+00:03:09.000 --> 00:03:17.067
+Bougeons un peu chaque ligne. Les résultats restent bons. Mais l'enquêteur voit encore clair.
+
+27
+00:03:17.867 --> 00:03:26.900
+Bougeons davantage : il ne voit plus rien. Mais l'effet de l'expérience tombe à 0,049. Le vrai est 0,08.
+
+28
+00:03:27.700 --> 00:03:33.167
+La loi normale protège, mais elle perd l'effet de l'expérience.
+
+29
+00:03:33.967 --> 00:03:40.400
+Et la diffusion de la séance 9.4 : 0,074, et l'enquêteur devine au hasard.
+
+30
+00:03:41.200 --> 00:03:47.800
+Est-elle parfaite ? Non. Elle paie trop les études : 0,105 au lieu de 0,086.
+
+31
+00:03:49.600 --> 00:03:53.833
+Un réseau recopie quand il a trop peu d'exemples.
+
+32
+00:03:54.633 --> 00:03:59.733
+Avec 20 000 personnes, l'enquêteur devine au hasard : 0,51.
+
+33
+00:04:00.533 --> 00:04:03.533
+Avec 500 : 0,52.
+
+34
+00:04:04.333 --> 00:04:08.233
+Avec 100 : 0,59. Le réseau commence à trahir.
+
+35
+00:04:09.033 --> 00:04:13.367
+Et s'il apprend quatre fois plus longtemps : 0,65.
+
+36
+00:04:14.167 --> 00:04:17.666
+Les grands modèles ne sont pas à l'abri.
+
+37
+00:04:17.666 --> 00:04:27.900
+En 2023, Carlini et ses collègues ont retrouvé de vraies photos d'apprentissage dans des images créées par diffusion.
+
+38
+00:04:29.700 --> 00:04:34.900
+Voici 500 vrais salariés : leur expérience, et leur salaire.
+
+39
+00:04:35.700 --> 00:04:43.167
+En rouge, les 50 personnes les plus isolées : très haut salaire, très longue carrière.
+
+40
+00:04:43.967 --> 00:04:53.700
+Bougeons tout le monde un peu. Au milieu de la foule, on se perd. Mais une personne isolée reste reconnaissable.
+
+41
+00:04:54.500 --> 00:05:02.467
+Pour la foule, l'enquêteur devine presque au hasard : 0,56. Pour les personnes rares : 0,86.
+
+42
+00:05:03.267 --> 00:05:07.067
+Protégé en moyenne ne veut pas dire protégé.
+
+43
+00:05:08.867 --> 00:05:18.767
+Notre enquêteur est simple. Un autre sera plus malin. Peut-on promettre quelque chose contre tous les enquêteurs ?
+
+44
+00:05:19.567 --> 00:05:27.633
+Oui. On publie un résultat bruité, tel que changer une seule personne ne change presque rien.
+
+45
+00:05:28.433 --> 00:05:38.500
+Pour une moyenne, la taille du bruit est le plafond des salaires, divisé par le nombre de personnes, et par epsilon.
+
+46
+00:05:39.300 --> 00:05:48.667
+Plafond de 2 000, epsilon égal à 1. Pour 20 personnes, le bruit est de 100 : la moyenne ne sert plus à rien.
+
+47
+00:05:49.467 --> 00:05:54.067
+Pour 500 personnes, il est de 4 : elle reste précise.
+
+48
+00:05:54.867 --> 00:06:04.314
+Avec epsilon égal à 0,1, aucun enquêteur, parti d'une chance sur deux, n'a raison plus de 52,5 fois sur 100.
+
+49
+00:06:04.314 --> 00:06:08.600
+Avec 1 : 73. Avec 3, la promesse est faible : 95.
+
+50
+00:06:10.400 --> 00:06:14.833
+On peut fabriquer un fichier entier de cette façon.
+
+51
+00:06:15.633 --> 00:06:23.167
+On choisit des cases à l'avance : salaire, études, expérience. On compte les personnes.
+
+52
+00:06:23.967 --> 00:06:26.967
+On bruite chaque compte.
+
+53
+00:06:27.767 --> 00:06:32.100
+Puis on tire des salariés inventés dans les cases.
+
+54
+00:06:33.400 --> 00:06:43.467
+Avec 20 000 personnes, et epsilon égal à 1 : 0,089. La vraie valeur est 0,086. Le fichier est fidèle, et protecteur.
+
+55
+00:06:44.267 --> 00:06:48.867
+Avec 500 personnes : 0,027. Il ne reste presque rien.
+
+56
+00:06:49.667 --> 00:07:00.167
+Le bruit est le même. Mais les cases d'un petit fichier sont presque vides. La protection coûte cher aux petits fichiers.
+
+57
+00:07:01.967 --> 00:07:09.167
+Dernier piège. On publie plusieurs versions du même fichier, chacune bougée de 0,4.
+
+58
+00:07:09.967 --> 00:07:14.633
+Avec une version, l'enquêteur devine au hasard : 0,51.
+
+59
+00:07:15.433 --> 00:07:19.433
+Avec cinq versions, il fait la moyenne : 0,65.
+
+60
+00:07:20.233 --> 00:07:26.467
+Avec vingt : 0,84. Le bruit s'en va, et les vraies personnes reviennent.
+
+61
+00:07:27.267 --> 00:07:34.033
+Chaque réponse dépense un peu de la promesse. Il faut un budget, et s'y tenir.
+
+62
+00:07:36.733 --> 00:07:40.267
+Retenons. Effacer les noms ne suffit pas.
+
+63
+00:07:41.067 --> 00:07:45.400
+La fidélité et la protection se mesurent ensemble.
+
+64
+00:07:46.200 --> 00:07:49.933
+Les personnes rares sont les plus exposées.
+
+65
+00:07:50.733 --> 00:07:59.833
+Une promesse chiffrée existe. Elle est presque gratuite pour un grand fichier, et ruineuse pour un petit.
+
+66
+00:08:02.433 --> 00:08:11.247
+À vous. a : 20 employés gagnent 400 en moyenne. L'un d'eux part. La moyenne des 19 autres est de 390.
+
+67
+00:08:11.247 --> 00:08:20.933
+Combien gagnait-il ? b : 50 personnes, un plafond de 1 000, epsilon égal à 0,5. Quelle est la taille du bruit ?
+
+68
+00:08:21.733 --> 00:08:25.633
+Mettez la vidéo en pause. Voici les réponses.
+
+69
+00:08:26.433 --> 00:08:32.167
+a : 8 000 moins 7 410, soit 590. b : 1 000 divisé par 25, soit 40.
+
+70
+00:08:32.967 --> 00:08:37.900
+Les références sont dans le chapitre de cours. À bientôt.

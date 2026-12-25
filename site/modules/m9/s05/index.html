@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 9.5 — Des salariés qui n&#x27;existent pas · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 9 · Résumer et créer des données</a> › Séance 9.5</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 9 · Séance 9.5 sur 6 · 8 min 41 s</p>
+<h1>Des salariés qui n&#x27;existent pas</h1>
+<p class='avertissement' role='note'><strong>Salariés réels, sans noms ; fichiers fabriqués par bruit ou par modèle.</strong> 28 155 hommes salariés, États-Unis, mars 1988 (Current Population Survey, jeu CPS1988 du paquet R « AER ») : un fichier public, déjà sans noms, qui ne décrit pas l&#x27;Algérie ; personne n&#x27;y est identifié. Les salariés bougés par un bruit, ou créés par un modèle, sont fabriqués. Les calculs à la main sont inventés. L&#x27;enquêteur de la séance est simple : son échec ne prouve pas qu&#x27;un fichier est protégé. Ce cours n&#x27;est pas un avis juridique.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m9-s05/affiche.jpg" data-hls="../../../media/m9-s05/index.m3u8" aria-label="Des salariés qui n&#x27;existent pas">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m9-s05/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M9_S05_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M9_S05_cours.pdf · 367 Ko</span></li>
+<li><a href='docs/DLVA_M9_S05_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M9_S05_exercices.pdf · 257 Ko</span></li>
+<li><a href='docs/DLVA_M9_S05_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M9_S05_tp.pdf · 403 Ko</span></li>
+<li><a href='docs/DLVA_M9_S05_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M9_S05_synthese.pdf · 180 Ko</span></li>
+<li><a href='docs/cps1988.csv' download>Données</a> <span>cps1988.csv · 869 Ko</span></li>
+<li><a href='docs/tp_m9s05.R' download>Programme R</a> <span>tp_m9s05.R · 11 Ko</span></li>
+<li><a href='docs/tp_m9s05.py' download>Programme Python</a> <span>tp_m9s05.py · 11 Ko</span></li>
+<li><a href='docs/DLVA_M9_S05_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M9_S05_documents.zip · 1,5 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Une administration possède un
+fichier de salaires. Il est secret : ce sont des données
+personnelles.</li>
+<li><strong>00:17</strong> On propose une solution : publier des
+salariés inventés, avec les mêmes statistiques.</li>
+<li><strong>00:25</strong> Personne n’y figure. Alors, plus aucun danger
+?</li>
+<li><strong>00:32</strong> À la fin, vous saurez : un, montrer comment
+des moyennes trahissent une personne.</li>
+<li><strong>00:40</strong> Deux : mesurer la fidélité et la protection
+d’un fichier.</li>
+<li><strong>00:45</strong> Trois : dire qui est le plus exposé.</li>
+<li><strong>00:49</strong> Quatre : expliquer une promesse chiffrée de
+protection.</li>
+<li><strong>00:56</strong> Une entreprise publie seulement des moyennes.
+C’est prudent, n’est-ce pas ?</li>
+<li><strong>01:03</strong> Dix employés : le salaire moyen est de
+500.</li>
+<li><strong>01:08</strong> Karim arrive. Onze employés : la moyenne
+passe à 520.</li>
+<li><strong>01:13</strong> Faisons la différence des deux totaux : 5
+720, moins 5 000. Karim gagne 720.</li>
+<li><strong>01:21</strong> Personne n’a publié son salaire. Et pourtant,
+deux chiffres innocents l’ont trahi.</li>
+<li><strong>01:29</strong> Retirons les noms. Combien de personnes sont
+seules de leur espèce dans le fichier ?</li>
+<li><strong>01:38</strong> On connaît les études et l’expérience. Dans
+un fichier de 500 personnes, 29 % sont déjà seules de leur espèce.</li>
+<li><strong>01:48</strong> Ajoutons la région : 64 %.</li>
+<li><strong>01:52</strong> Ajoutons la ville, et le temps partiel : 75
+%. Trois personnes sur quatre !</li>
+<li><strong>01:59</strong> Celui qui connaît ces cinq choses trouve la
+ligne, et lit le salaire. Dans un grand fichier, on se cache mieux.</li>
+<li><strong>02:10</strong> Voici notre juge : un enquêteur. Il connaît
+une personne. Il cherche la ligne publiée la plus proche d’elle.</li>
+<li><strong>02:21</strong> Si elle est très proche, il pense : cette
+personne était dans le vrai fichier.</li>
+<li><strong>02:28</strong> Essayons. Deux personnes du fichier : leurs
+distances sont 0,1 et 0,4.</li>
+<li><strong>02:35</strong> Et deux témoins, qui n’y étaient pas : 0,3 et
+0,9.</li>
+<li><strong>02:40</strong> Comparons les quatre paires. Il a raison
+trois fois sur quatre.</li>
+<li><strong>02:46</strong> 0,5 : il devine au hasard, les gens sont
+protégés. 1 : il ne se trompe jamais.</li>
+<li><strong>02:55</strong> Prenons un fichier de 500 vrais salariés.
+Essayons plusieurs façons de le publier.</li>
+<li><strong>03:03</strong> Sans les noms : l’enquêteur ne se trompe
+presque jamais.</li>
+<li><strong>03:09</strong> Bougeons un peu chaque ligne. Les résultats
+restent bons. Mais l’enquêteur voit encore clair.</li>
+<li><strong>03:17</strong> Bougeons davantage : il ne voit plus rien.
+Mais l’effet de l’expérience tombe à 0,049. Le vrai est 0,08.</li>
+<li><strong>03:27</strong> La loi normale protège, mais elle perd
+l’effet de l’expérience.</li>
+<li><strong>03:33</strong> Et la diffusion de la séance 9.4 : 0,074, et
+l’enquêteur devine au hasard.</li>
+<li><strong>03:41</strong> Est-elle parfaite ? Non. Elle paie trop les
+études : 0,105 au lieu de 0,086.</li>
+<li><strong>03:49</strong> Un réseau recopie quand il a trop peu
+d’exemples.</li>
+<li><strong>03:54</strong> Avec 20 000 personnes, l’enquêteur devine au
+hasard : 0,51.</li>
+<li><strong>04:00</strong> Avec 500 : 0,52.</li>
+<li><strong>04:04</strong> Avec 100 : 0,59. Le réseau commence à
+trahir.</li>
+<li><strong>04:09</strong> Et s’il apprend quatre fois plus longtemps :
+0,65.</li>
+<li><strong>04:14</strong> Les grands modèles ne sont pas à l’abri.</li>
+<li><strong>04:17</strong> En 2023, Carlini et ses collègues ont
+retrouvé de vraies photos d’apprentissage dans des images créées par
+diffusion.</li>
+<li><strong>04:29</strong> Voici 500 vrais salariés : leur expérience,
+et leur salaire.</li>
+<li><strong>04:35</strong> En rouge, les 50 personnes les plus isolées :
+très haut salaire, très longue carrière.</li>
+<li><strong>04:43</strong> Bougeons tout le monde un peu. Au milieu de
+la foule, on se perd. Mais une personne isolée reste
+reconnaissable.</li>
+<li><strong>04:54</strong> Pour la foule, l’enquêteur devine presque au
+hasard : 0,56. Pour les personnes rares : 0,86.</li>
+<li><strong>05:03</strong> Protégé en moyenne ne veut pas dire
+protégé.</li>
+<li><strong>05:08</strong> Notre enquêteur est simple. Un autre sera
+plus malin. Peut-on promettre quelque chose contre tous les enquêteurs
+?</li>
+<li><strong>05:19</strong> Oui. On publie un résultat bruité, tel que
+changer une seule personne ne change presque rien.</li>
+<li><strong>05:28</strong> Pour une moyenne, la taille du bruit est le
+plafond des salaires, divisé par le nombre de personnes, et par
+epsilon.</li>
+<li><strong>05:39</strong> Plafond de 2 000, epsilon égal à 1. Pour 20
+personnes, le bruit est de 100 : la moyenne ne sert plus à rien.</li>
+<li><strong>05:49</strong> Pour 500 personnes, il est de 4 : elle reste
+précise.</li>
+<li><strong>05:54</strong> Avec epsilon égal à 0,1, aucun enquêteur,
+parti d’une chance sur deux, n’a raison plus de 52,5 fois sur 100.</li>
+<li><strong>06:04</strong> Avec 1 : 73. Avec 3, la promesse est faible :
+95.</li>
+<li><strong>06:10</strong> On peut fabriquer un fichier entier de cette
+façon.</li>
+<li><strong>06:15</strong> On choisit des cases à l’avance : salaire,
+études, expérience. On compte les personnes.</li>
+<li><strong>06:23</strong> On bruite chaque compte.</li>
+<li><strong>06:27</strong> Puis on tire des salariés inventés dans les
+cases.</li>
+<li><strong>06:33</strong> Avec 20 000 personnes, et epsilon égal à 1 :
+0,089. La vraie valeur est 0,086. Le fichier est fidèle, et
+protecteur.</li>
+<li><strong>06:44</strong> Avec 500 personnes : 0,027. Il ne reste
+presque rien.</li>
+<li><strong>06:49</strong> Le bruit est le même. Mais les cases d’un
+petit fichier sont presque vides. La protection coûte cher aux petits
+fichiers.</li>
+<li><strong>07:01</strong> Dernier piège. On publie plusieurs versions
+du même fichier, chacune bougée de 0,4.</li>
+<li><strong>07:09</strong> Avec une version, l’enquêteur devine au
+hasard : 0,51.</li>
+<li><strong>07:15</strong> Avec cinq versions, il fait la moyenne :
+0,65.</li>
+<li><strong>07:20</strong> Avec vingt : 0,84. Le bruit s’en va, et les
+vraies personnes reviennent.</li>
+<li><strong>07:27</strong> Chaque réponse dépense un peu de la promesse.
+Il faut un budget, et s’y tenir.</li>
+<li><strong>07:36</strong> Retenons. Effacer les noms ne suffit
+pas.</li>
+<li><strong>07:41</strong> La fidélité et la protection se mesurent
+ensemble.</li>
+<li><strong>07:46</strong> Les personnes rares sont les plus
+exposées.</li>
+<li><strong>07:50</strong> Une promesse chiffrée existe. Elle est
+presque gratuite pour un grand fichier, et ruineuse pour un petit.</li>
+<li><strong>08:02</strong> À vous. a : 20 employés gagnent 400 en
+moyenne. L’un d’eux part. La moyenne des 19 autres est de 390.</li>
+<li><strong>08:11</strong> Combien gagnait-il ? b : 50 personnes, un
+plafond de 1 000, epsilon égal à 0,5. Quelle est la taille du bruit
+?</li>
+<li><strong>08:21</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>08:26</strong> a : 8 000 moins 7 410, soit 590. b : 1 000
+divisé par 25, soit 40.</li>
+<li><strong>08:32</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

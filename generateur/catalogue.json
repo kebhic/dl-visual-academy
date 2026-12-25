@@ -485,6 +485,10 @@
   "m9-s03": {
    "titre": "Photos et salariés réels ; inventions fabriquées par les modèles.",
    "texte": "12 000 photos de Fashion-MNIST (Xiao, Rasul et Vollgraf, 2017 ; licence MIT) ; 28 155 hommes salariés, États-Unis, mars 1988 (Current Population Survey, jeu CPS1988 du paquet R « AER »), qui ne décrivent pas l'Algérie. Les images et les salariés tirés au sort sont fabriqués par les modèles : aucun n'existe. Les calculs à la main sont inventés. L'autoencodeur variationnel n'est pas la meilleure méthode ici : un autoencodeur simple bien utilisé, et même des composantes principales, font mieux sur l'un des deux juges ; aucune image inventée ne trompe l'autre juge."
+  },
+  "m9-s05": {
+   "titre": "Salariés réels, sans noms ; fichiers fabriqués par bruit ou par modèle.",
+   "texte": "28 155 hommes salariés, États-Unis, mars 1988 (Current Population Survey, jeu CPS1988 du paquet R « AER ») : un fichier public, déjà sans noms, qui ne décrit pas l'Algérie ; personne n'y est identifié. Les salariés bougés par un bruit, ou créés par un modèle, sont fabriqués. Les calculs à la main sont inventés. L'enquêteur de la séance est simple : son échec ne prouve pas qu'un fichier est protégé. Ce cours n'est pas un avis juridique."
   }
  },
  "parties": [
