@@ -1,0 +1,281 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:14.622
+Bienvenue dans le module 10. Quand peut-on faire confiance à un modèle pour décider ?
+
+2
+00:00:14.622 --> 00:00:20.733
+Un étudiant annonce 88 % de bonnes réponses. Le jury est impressionné.
+
+3
+00:00:21.533 --> 00:00:28.033
+Le modèle est mis au travail. Il ne vaut pas mieux qu'une pièce de monnaie.
+
+4
+00:00:28.833 --> 00:00:37.700
+Personne n'a menti. Une information de l'examen s'était glissée dans l'apprentissage. C'est une fuite.
+
+5
+00:00:40.200 --> 00:00:45.133
+À la fin, vous saurez : un, mesurer une fuite, à la main.
+
+6
+00:00:45.933 --> 00:00:50.800
+Deux : reconnaître les quatre fuites les plus courantes.
+
+7
+00:00:51.600 --> 00:00:56.367
+Trois : séparer une fuite grave d'une fuite sans effet.
+
+8
+00:00:57.167 --> 00:01:00.167
+Quatre : utiliser un détecteur.
+
+9
+00:01:01.967 --> 00:01:05.767
+Un étudiant passe un examen de 10 questions.
+
+10
+00:01:06.567 --> 00:01:11.500
+Il avait déjà vu quatre d'entre elles, avec les réponses.
+
+11
+00:01:12.300 --> 00:01:17.233
+Il réussit ces quatre questions, et trois des six autres.
+
+12
+00:01:18.033 --> 00:01:21.000
+Score annoncé : 70 %.
+
+13
+00:01:21.800 --> 00:01:25.433
+Vrai niveau : trois sur six. Pile ou face.
+
+14
+00:01:26.233 --> 00:01:36.667
+Si l'on connaît le score annoncé, a, et la part déjà vue, d, on retrouve le vrai niveau : 0,7 moins 0,4, divisé par 0,6.
+
+15
+00:01:38.467 --> 00:01:43.974
+Première fuite. Tirons au sort 50 personnes et 1 000 variables.
+
+16
+00:01:43.974 --> 00:01:50.967
+Les réponses n'ont aucun lien avec elles. Personne ne peut faire mieux que 50 %.
+
+17
+00:01:51.767 --> 00:01:57.400
+On garde les 10 variables qui séparent le mieux les deux groupes.
+
+18
+00:01:58.200 --> 00:02:04.433
+Mais quand les choisit-on ? Avant de mettre l'examen de côté, ou après ?
+
+19
+00:02:05.233 --> 00:02:09.733
+Avant : 88 % de bonnes réponses. Avec du bruit pur !
+
+20
+00:02:10.533 --> 00:02:14.167
+Après : 46 %. Le hasard, comme il se doit.
+
+21
+00:02:15.467 --> 00:02:24.634
+Parmi 1 000 variables, dix ressemblent aux réponses par chance, y compris chez les personnes de l'examen.
+
+22
+00:02:24.634 --> 00:02:29.000
+L'examen a servi à choisir. Il ne peut plus juger.
+
+23
+00:02:30.800 --> 00:02:39.900
+Deuxième fuite. Une banque a trop peu de mauvais payeurs. On en recopie 1 370, puis on partage au hasard.
+
+24
+00:02:40.700 --> 00:02:47.367
+41 % des dossiers de l'examen ont alors un jumeau exact dans l'apprentissage.
+
+25
+00:02:48.667 --> 00:02:58.400
+Le modèle à un voisin annonce 0,844. En vrai : 0,663. Il reconnaît les jumeaux. Il n'a rien compris aux crédits.
+
+26
+00:02:59.200 --> 00:03:03.000
+Avec cinq voisins, la fuite est plus petite.
+
+27
+00:03:03.800 --> 00:03:11.167
+Le logit ne bouge presque pas. Il est trop simple pour retenir des dossiers par cœur.
+
+28
+00:03:11.967 --> 00:03:16.567
+Plus un modèle a de mémoire, plus la fuite le flatte.
+
+29
+00:03:18.367 --> 00:03:25.008
+Troisième fuite : le futur. Prévoyons l'inflation d'Alger, un an à l'avance.
+
+30
+00:03:25.008 --> 00:03:30.600
+Le modèle cherche dans le passé le moment qui ressemble le plus.
+
+31
+00:03:31.400 --> 00:03:40.867
+En blanc, l'inflation réelle. En orange, la prévision. Quelle précision ! L'erreur moyenne est de 1,30 point.
+
+32
+00:03:43.367 --> 00:03:50.874
+Mais ce modèle a triché. En janvier, il connaît déjà l'inflation de décembre prochain.
+
+33
+00:03:50.874 --> 00:03:57.333
+Corrigeons : il n'apprend que des années terminées. L'erreur monte à 4,28.
+
+34
+00:03:58.133 --> 00:04:05.600
+Et la simple moyenne du passé, sans aucun modèle ? 2,52. Le champion était le dernier.
+
+35
+00:04:07.400 --> 00:04:15.467
+Quatrième fuite : lisser. Voici cinq mois. Le choc de 6 est une surprise : rien ne l'annonce.
+
+36
+00:04:16.267 --> 00:04:22.067
+Remplaçons chaque mois par la moyenne de trois mois. 0, 0 et 6 : 2.
+
+37
+00:04:22.867 --> 00:04:25.833
+0, 6 et 0 : 2.
+
+38
+00:04:26.633 --> 00:04:29.600
+6, 0 et 0 : encore 2.
+
+39
+00:04:30.400 --> 00:04:38.900
+2, 2, 2. La série semble parfaitement régulière. Mais nous avons mis le même choc dans trois mois.
+
+40
+00:04:40.700 --> 00:04:44.767
+Prévoyons une série lissée, un mois à l'avance.
+
+41
+00:04:45.567 --> 00:04:52.167
+Sans lisser, on explique 3 % de l'inflation mensuelle d'Alger. Presque rien.
+
+42
+00:04:52.967 --> 00:04:57.633
+Avec trois mois : 44 %. Mais sur du hasard pur : 49 %.
+
+43
+00:04:58.433 --> 00:05:03.100
+Avec treize mois : 80 % ! Et sur du hasard pur : 85 %.
+
+44
+00:05:03.900 --> 00:05:09.633
+Pourquoi ? Deux moyennes voisines partagent douze mois sur treize.
+
+45
+00:05:10.433 --> 00:05:18.767
+12 sur 13, au carré : 85 %. Le lissage fabrique, à lui seul, tout ce que l'on croyait expliquer.
+
+46
+00:05:20.567 --> 00:05:27.569
+Il ne faut pas voir des drames partout. Avant un logit, on réduit les variables.
+
+47
+00:05:27.569 --> 00:05:33.433
+On devrait calculer les moyennes sans l'examen. Et si on l'oublie ?
+
+48
+00:05:34.233 --> 00:05:37.867
+Avec 60 dossiers : 0,758 au lieu de 0,756.
+
+49
+00:05:38.667 --> 00:05:41.633
+Avec 3 200 : aucune différence.
+
+50
+00:05:42.433 --> 00:05:46.233
+Cette opération ne regarde pas les réponses.
+
+51
+00:05:47.033 --> 00:05:55.800
+On la fait proprement. Mais si un score est trop beau, ce n'est pas elle qu'il faut chercher d'abord.
+
+52
+00:05:57.600 --> 00:06:08.100
+Voici un test très simple. On mélange les réponses : chacun reçoit la réponse d'un autre. Il n'y a plus rien à apprendre.
+
+53
+00:06:08.900 --> 00:06:18.367
+Puis on refait toute la chaîne : choisir, copier, partager, apprendre, noter. Le score doit tomber au hasard.
+
+54
+00:06:19.167 --> 00:06:26.967
+Variables choisies avant le partage : 88 %, avec des réponses mélangées. Il y a une fuite.
+
+55
+00:06:27.767 --> 00:06:30.967
+Choisies après : 51 %. C'est correct.
+
+56
+00:06:31.767 --> 00:06:35.933
+Les crédits, avec des jumeaux : 0,78. Une fuite.
+
+57
+00:06:36.733 --> 00:06:39.733
+Sans jumeaux : 0,50. Correct.
+
+58
+00:06:40.533 --> 00:06:45.514
+Ce détecteur ne voit pas une variable qui vient du futur.
+
+59
+00:06:45.514 --> 00:06:52.767
+Pour elle, posez une question : aurais-je connu ce nombre, le jour de la décision ?
+
+60
+00:06:55.467 --> 00:07:00.400
+Retenons. Un très beau score demande d'abord une enquête.
+
+61
+00:07:01.200 --> 00:07:06.233
+Tout ce qui regarde les réponses se fait après le partage.
+
+62
+00:07:07.033 --> 00:07:11.467
+Une prévision n'apprend que des périodes terminées.
+
+63
+00:07:12.267 --> 00:07:17.800
+Et si l'on mélange les réponses, le score doit tomber au hasard.
+
+64
+00:07:20.400 --> 00:07:30.960
+À vous. a : un examen de 25 cas, dont 10 déjà vus et réussis. Le score annoncé est de 76 %. Quel est le vrai niveau ? b :
+
+65
+00:07:30.960 --> 00:07:38.427
+le jour de la demande, on veut prévoir si un crédit sera remboursé. Trois variables :
+
+66
+00:07:38.427 --> 00:07:44.400
+l'âge, le nombre de lettres de relance, le revenu. Où est la fuite ?
+
+67
+00:07:45.200 --> 00:07:49.100
+Mettez la vidéo en pause. Voici les réponses.
+
+68
+00:07:49.900 --> 00:07:56.023
+a : 0,76 moins 0,4, divisé par 0,6 : 60 %. b : les lettres de relance.
+
+69
+00:07:56.023 --> 00:08:03.633
+On les envoie quand le client ne paie plus. Elles n'existent pas le jour de la demande.
+
+70
+00:08:04.433 --> 00:08:09.367
+Les références sont dans le chapitre de cours. À bientôt.

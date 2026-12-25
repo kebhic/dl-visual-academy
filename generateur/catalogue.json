@@ -2,7 +2,7 @@
  "titre_site": "Deep Learning Visual Academy",
  "accroche": "Le deep learning, construit sous vos yeux",
  "presentation": "Un parcours en modules, de l'économétrie aux réseaux profonds, pour la licence, le master et le doctorat. Rien n'apparaît tout fait : équations, matrices, réseaux et courbes se construisent devant vous, et chaque nombre affiché est recalculé par un programme indépendant. Premier module en ligne : le perceptron multicouche.",
- "parcours": "Dix modules qui se suivent. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
+ "parcours": "Onze modules qui se suivent. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
  "auteur": "Hicham Kebieche",
  "institution": "Université Abderrahmane Mira de Béjaïa — FSECSG",
  "youtube": "https://www.youtube.com/@hichamkebieche2062",
@@ -266,6 +266,33 @@
      "titre": "Les données inventées aident-elles ?"
     }
    }
+  },
+  {
+   "id": "m10",
+   "numero": 10,
+   "titre": "Du modèle à la décision",
+   "resume": "Quand peut-on faire confiance à un modèle pour décider ? On traque les scores trop beaux, on compte les essais, on cherche pour qui le modèle se trompe, combien coûte une erreur et quand il vieillit. Le module finit par un mémoire que l'on peut refaire.",
+   "nb_seances": 6,
+   "seances": {
+    "1": {
+     "titre": "Trop beau pour être vrai"
+    },
+    "2": {
+     "titre": "Combien d'essais avant celui-ci ?"
+    },
+    "3": {
+     "titre": "Pour qui se trompe-t-il ?"
+    },
+    "4": {
+     "titre": "Combien coûte une erreur ?"
+    },
+    "5": {
+     "titre": "Le modèle vieillit"
+    },
+    "6": {
+     "titre": "Un mémoire que l'on peut refaire"
+    }
+   }
   }
  ],
  "_avertissements": "Encadré affiché sous le titre d'une page. Clés : e23 (épisode 23), s08 (séance 8 du module MLP), m0-s01 (séance 1 du module 0)...",
@@ -493,6 +520,10 @@
   "m9-s06": {
    "titre": "Données réelles ; toutes les lignes et photos ajoutées sont fabriquées.",
    "texte": "28 155 hommes salariés, États-Unis, mars 1988 (Current Population Survey, jeu CPS1988 du paquet R « AER ») ; 4 454 crédits, dont le pays, la date et la banque ne sont pas documentés ; 12 000 photos de Fashion-MNIST (Xiao, Rasul et Vollgraf, 2017 ; licence MIT). Rien de cela ne décrit l'Algérie. Tous les salariés, dossiers et photos ajoutés sont fabriqués ; les examens se font toujours sur de vraies données jamais vues, parfois déplacées d'un point. Les calculs à la main sont inventés."
+  },
+  "m10-s01": {
+   "titre": "Prix d'Alger et crédits réels ; tirages au hasard pour connaître la vérité.",
+   "texte": "Indice mensuel des prix d'Alger, janvier 2002 à octobre 2026 (ONS, classeur de la Banque d'Algérie ; octobre 2026 est calculé à partir des taux publiés). 4 454 crédits, dont le pays, la date et la banque ne sont pas documentés, et qui ne décrivent pas l'Algérie ; les copies de dossiers sont fabriquées. Certaines variables et certaines séries sont tirées au hasard : c'est voulu, car on sait alors qu'il n'y a rien à apprendre. Les calculs à la main sont inventés."
   }
  },
  "parties": [

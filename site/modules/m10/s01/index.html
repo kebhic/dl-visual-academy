@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 10.1 — Trop beau pour être vrai · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 10 · Du modèle à la décision</a> › Séance 10.1</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 10 · Séance 10.1 sur 6 · 8 min 12 s</p>
+<h1>Trop beau pour être vrai</h1>
+<p class='avertissement' role='note'><strong>Prix d&#x27;Alger et crédits réels ; tirages au hasard pour connaître la vérité.</strong> Indice mensuel des prix d&#x27;Alger, janvier 2002 à octobre 2026 (ONS, classeur de la Banque d&#x27;Algérie ; octobre 2026 est calculé à partir des taux publiés). 4 454 crédits, dont le pays, la date et la banque ne sont pas documentés, et qui ne décrivent pas l&#x27;Algérie ; les copies de dossiers sont fabriquées. Certaines variables et certaines séries sont tirées au hasard : c&#x27;est voulu, car on sait alors qu&#x27;il n&#x27;y a rien à apprendre. Les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m10-s01/affiche.jpg" data-hls="../../../media/m10-s01/index.m3u8" aria-label="Trop beau pour être vrai">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m10-s01/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M10_S01_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M10_S01_cours.pdf · 398 Ko</span></li>
+<li><a href='docs/DLVA_M10_S01_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M10_S01_exercices.pdf · 262 Ko</span></li>
+<li><a href='docs/DLVA_M10_S01_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M10_S01_tp.pdf · 388 Ko</span></li>
+<li><a href='docs/DLVA_M10_S01_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M10_S01_synthese.pdf · 169 Ko</span></li>
+<li><a href='docs/credit.csv' download>Données</a> <span>credit.csv · 260 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2026.csv' download>Données</a> <span>ipc_alger_2002_2026.csv · 4 Ko</span></li>
+<li><a href='docs/tp_m10s01.R' download>Programme R</a> <span>tp_m10s01.R · 11 Ko</span></li>
+<li><a href='docs/tp_m10s01.py' download>Programme Python</a> <span>tp_m10s01.py · 11 Ko</span></li>
+<li><a href='docs/DLVA_M10_S01_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M10_S01_documents.zip · 1,4 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue dans le module 10. Quand peut-on
+faire confiance à un modèle pour décider ?</li>
+<li><strong>00:14</strong> Un étudiant annonce 88 % de bonnes réponses.
+Le jury est impressionné.</li>
+<li><strong>00:21</strong> Le modèle est mis au travail. Il ne vaut pas
+mieux qu’une pièce de monnaie.</li>
+<li><strong>00:28</strong> Personne n’a menti. Une information de
+l’examen s’était glissée dans l’apprentissage. C’est une fuite.</li>
+<li><strong>00:40</strong> À la fin, vous saurez : un, mesurer une
+fuite, à la main.</li>
+<li><strong>00:45</strong> Deux : reconnaître les quatre fuites les plus
+courantes.</li>
+<li><strong>00:51</strong> Trois : séparer une fuite grave d’une fuite
+sans effet.</li>
+<li><strong>00:57</strong> Quatre : utiliser un détecteur.</li>
+<li><strong>01:01</strong> Un étudiant passe un examen de 10
+questions.</li>
+<li><strong>01:06</strong> Il avait déjà vu quatre d’entre elles, avec
+les réponses.</li>
+<li><strong>01:12</strong> Il réussit ces quatre questions, et trois des
+six autres.</li>
+<li><strong>01:18</strong> Score annoncé : 70 %.</li>
+<li><strong>01:21</strong> Vrai niveau : trois sur six. Pile ou
+face.</li>
+<li><strong>01:26</strong> Si l’on connaît le score annoncé, a, et la
+part déjà vue, d, on retrouve le vrai niveau : 0,7 moins 0,4, divisé par
+0,6.</li>
+<li><strong>01:38</strong> Première fuite. Tirons au sort 50 personnes
+et 1 000 variables.</li>
+<li><strong>01:43</strong> Les réponses n’ont aucun lien avec elles.
+Personne ne peut faire mieux que 50 %.</li>
+<li><strong>01:51</strong> On garde les 10 variables qui séparent le
+mieux les deux groupes.</li>
+<li><strong>01:58</strong> Mais quand les choisit-on ? Avant de mettre
+l’examen de côté, ou après ?</li>
+<li><strong>02:05</strong> Avant : 88 % de bonnes réponses. Avec du
+bruit pur !</li>
+<li><strong>02:10</strong> Après : 46 %. Le hasard, comme il se
+doit.</li>
+<li><strong>02:15</strong> Parmi 1 000 variables, dix ressemblent aux
+réponses par chance, y compris chez les personnes de l’examen.</li>
+<li><strong>02:24</strong> L’examen a servi à choisir. Il ne peut plus
+juger.</li>
+<li><strong>02:30</strong> Deuxième fuite. Une banque a trop peu de
+mauvais payeurs. On en recopie 1 370, puis on partage au hasard.</li>
+<li><strong>02:40</strong> 41 % des dossiers de l’examen ont alors un
+jumeau exact dans l’apprentissage.</li>
+<li><strong>02:48</strong> Le modèle à un voisin annonce 0,844. En vrai
+: 0,663. Il reconnaît les jumeaux. Il n’a rien compris aux crédits.</li>
+<li><strong>02:59</strong> Avec cinq voisins, la fuite est plus
+petite.</li>
+<li><strong>03:03</strong> Le logit ne bouge presque pas. Il est trop
+simple pour retenir des dossiers par cœur.</li>
+<li><strong>03:11</strong> Plus un modèle a de mémoire, plus la fuite le
+flatte.</li>
+<li><strong>03:18</strong> Troisième fuite : le futur. Prévoyons
+l’inflation d’Alger, un an à l’avance.</li>
+<li><strong>03:25</strong> Le modèle cherche dans le passé le moment qui
+ressemble le plus.</li>
+<li><strong>03:31</strong> En blanc, l’inflation réelle. En orange, la
+prévision. Quelle précision ! L’erreur moyenne est de 1,30 point.</li>
+<li><strong>03:43</strong> Mais ce modèle a triché. En janvier, il
+connaît déjà l’inflation de décembre prochain.</li>
+<li><strong>03:50</strong> Corrigeons : il n’apprend que des années
+terminées. L’erreur monte à 4,28.</li>
+<li><strong>03:58</strong> Et la simple moyenne du passé, sans aucun
+modèle ? 2,52. Le champion était le dernier.</li>
+<li><strong>04:07</strong> Quatrième fuite : lisser. Voici cinq mois. Le
+choc de 6 est une surprise : rien ne l’annonce.</li>
+<li><strong>04:16</strong> Remplaçons chaque mois par la moyenne de
+trois mois. 0, 0 et 6 : 2.</li>
+<li><strong>04:22</strong> 0, 6 et 0 : 2.</li>
+<li><strong>04:26</strong> 6, 0 et 0 : encore 2.</li>
+<li><strong>04:30</strong> 2, 2, 2. La série semble parfaitement
+régulière. Mais nous avons mis le même choc dans trois mois.</li>
+<li><strong>04:40</strong> Prévoyons une série lissée, un mois à
+l’avance.</li>
+<li><strong>04:45</strong> Sans lisser, on explique 3 % de l’inflation
+mensuelle d’Alger. Presque rien.</li>
+<li><strong>04:52</strong> Avec trois mois : 44 %. Mais sur du hasard
+pur : 49 %.</li>
+<li><strong>04:58</strong> Avec treize mois : 80 % ! Et sur du hasard
+pur : 85 %.</li>
+<li><strong>05:03</strong> Pourquoi ? Deux moyennes voisines partagent
+douze mois sur treize.</li>
+<li><strong>05:10</strong> 12 sur 13, au carré : 85 %. Le lissage
+fabrique, à lui seul, tout ce que l’on croyait expliquer.</li>
+<li><strong>05:20</strong> Il ne faut pas voir des drames partout. Avant
+un logit, on réduit les variables.</li>
+<li><strong>05:27</strong> On devrait calculer les moyennes sans
+l’examen. Et si on l’oublie ?</li>
+<li><strong>05:34</strong> Avec 60 dossiers : 0,758 au lieu de
+0,756.</li>
+<li><strong>05:38</strong> Avec 3 200 : aucune différence.</li>
+<li><strong>05:42</strong> Cette opération ne regarde pas les
+réponses.</li>
+<li><strong>05:47</strong> On la fait proprement. Mais si un score est
+trop beau, ce n’est pas elle qu’il faut chercher d’abord.</li>
+<li><strong>05:57</strong> Voici un test très simple. On mélange les
+réponses : chacun reçoit la réponse d’un autre. Il n’y a plus rien à
+apprendre.</li>
+<li><strong>06:08</strong> Puis on refait toute la chaîne : choisir,
+copier, partager, apprendre, noter. Le score doit tomber au hasard.</li>
+<li><strong>06:19</strong> Variables choisies avant le partage : 88 %,
+avec des réponses mélangées. Il y a une fuite.</li>
+<li><strong>06:27</strong> Choisies après : 51 %. C’est correct.</li>
+<li><strong>06:31</strong> Les crédits, avec des jumeaux : 0,78. Une
+fuite.</li>
+<li><strong>06:36</strong> Sans jumeaux : 0,50. Correct.</li>
+<li><strong>06:40</strong> Ce détecteur ne voit pas une variable qui
+vient du futur.</li>
+<li><strong>06:45</strong> Pour elle, posez une question : aurais-je
+connu ce nombre, le jour de la décision ?</li>
+<li><strong>06:55</strong> Retenons. Un très beau score demande d’abord
+une enquête.</li>
+<li><strong>07:01</strong> Tout ce qui regarde les réponses se fait
+après le partage.</li>
+<li><strong>07:07</strong> Une prévision n’apprend que des périodes
+terminées.</li>
+<li><strong>07:12</strong> Et si l’on mélange les réponses, le score
+doit tomber au hasard.</li>
+<li><strong>07:20</strong> À vous. a : un examen de 25 cas, dont 10 déjà
+vus et réussis. Le score annoncé est de 76 %. Quel est le vrai niveau ?
+b :</li>
+<li><strong>07:30</strong> le jour de la demande, on veut prévoir si un
+crédit sera remboursé. Trois variables :</li>
+<li><strong>07:38</strong> l’âge, le nombre de lettres de relance, le
+revenu. Où est la fuite ?</li>
+<li><strong>07:45</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>07:49</strong> a : 0,76 moins 0,4, divisé par 0,6 : 60 %. b
+: les lettres de relance.</li>
+<li><strong>07:56</strong> On les envoie quand le client ne paie plus.
+Elles n’existent pas le jour de la demande.</li>
+<li><strong>08:04</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
