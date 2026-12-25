@@ -1,0 +1,313 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:16.667
+Bienvenue. Un réseau de neurones a besoin de beaucoup d'observations. Un pays, avec 33 années, en a trop peu.
+
+2
+00:00:17.467 --> 00:00:22.233
+Réunissons 162 pays : nous en avons plus de cinq mille.
+
+3
+00:00:23.033 --> 00:00:28.067
+Mais alors, comment dire au réseau de quel pays on parle ?
+
+4
+00:00:30.567 --> 00:00:37.767
+À la fin, vous saurez : un, résumer un pays par deux nombres, appris par le réseau.
+
+5
+00:00:38.567 --> 00:00:44.633
+Deux : calculer la sortie, et la correction de ces nombres, à la main.
+
+6
+00:00:45.433 --> 00:00:50.300
+Trois : le comparer, honnêtement, à des modèles simples.
+
+7
+00:00:51.100 --> 00:00:55.433
+Quatre : dire quand le nom du pays ne sert à rien.
+
+8
+00:00:57.233 --> 00:01:08.000
+Prenons un tout petit réseau : un seul neurone. Il reçoit x, le PIB, et deux nombres, e1 et e2, qui disent quel est le pays.
+
+9
+00:01:09.300 --> 00:01:16.387
+Le pays A : ses nombres sont 1 et moins 1. Ils apportent 0,6 moins 0,2, soit 0,4.
+
+10
+00:01:16.387 --> 00:01:21.900
+Dans le neurone : 0,5 plus 0,4, soit 0,9. La sortie vaut 1,458.
+
+11
+00:01:22.700 --> 00:01:32.000
+Le pays B a le même PIB. Mais ses nombres sont moins 1 et 1. Ils apportent moins 0,4. La sortie vaut 1,150.
+
+12
+00:01:32.800 --> 00:01:40.533
+Le même réseau, le même PIB, et deux réponses. Ces deux nombres disent de qui l'on parle.
+
+13
+00:01:42.333 --> 00:01:50.767
+D'où viennent ces deux nombres ? Personne ne les choisit. Le réseau les apprend, comme ses poids.
+
+14
+00:01:51.567 --> 00:01:59.367
+Supposons que la vraie valeur du pays A soit 1. Le réseau dit 1,458. L'écart est de 0,458.
+
+15
+00:02:00.167 --> 00:02:09.200
+On remonte l'erreur, comme pour un poids : l'écart, fois 0,5, fois la pente du neurone, fois 0,6 et 0,2.
+
+16
+00:02:10.000 --> 00:02:15.967
+On corrige dans l'autre sens. Les nombres du pays A ont un peu bougé.
+
+17
+00:02:16.767 --> 00:02:22.500
+Les nombres du pays B, eux, ne changent pas : ils n'ont pas servi.
+
+18
+00:02:23.300 --> 00:02:27.733
+Mais les poids communs apprennent de tous les pays.
+
+19
+00:02:28.533 --> 00:02:38.767
+On appelle cela une représentation apprise. En anglais : embedding. C'est la même idée que pour les mots, au module 2.
+
+20
+00:02:40.567 --> 00:02:48.900
+Passons aux données réelles : le PIB et le CO2 par habitant de 162 pays. Le réseau a 8 neurones.
+
+21
+00:02:49.700 --> 00:02:53.067
+Il a 42 poids, communs à tous les pays.
+
+22
+00:02:53.867 --> 00:02:56.867
+Plus deux nombres par pays : 324.
+
+23
+00:02:57.667 --> 00:03:04.100
+Avec un réseau pour chaque pays, il en faudrait 4 212, sans rien partager.
+
+24
+00:03:04.900 --> 00:03:14.000
+Et si l'on retire les neurones, avec un seul nombre par pays ? On retrouve l'effet fixe de la séance 8.2.
+
+25
+00:03:15.800 --> 00:03:27.800
+Combien de nombres faut-il par pays ? On apprend jusqu'à 2007, et l'on règle sur les années 2008 à 2012. On ne regarde pas encore le test.
+
+26
+00:03:28.600 --> 00:03:33.267
+Aucun nombre, le réseau ne sait pas qui parle : 0,531.
+
+27
+00:03:34.067 --> 00:03:39.533
+Un seul nombre : 0,217. L'erreur est divisée par plus de deux !
+
+28
+00:03:40.333 --> 00:03:43.300
+Deux nombres : 0,181.
+
+29
+00:03:44.100 --> 00:03:47.200
+Quatre : 0,161. Un peu mieux encore.
+
+30
+00:03:48.000 --> 00:03:58.233
+Nous en gardons deux. Ainsi, nous pourrons dessiner une carte. Sur le test, la différence avec quatre est très petite.
+
+31
+00:04:00.033 --> 00:04:08.100
+Voici ce que le réseau a appris. Un seul réseau, mais une courbe différente pour chaque pays.
+
+32
+00:04:08.900 --> 00:04:11.900
+Le Qatar, tout en haut.
+
+33
+00:04:12.700 --> 00:04:15.700
+La Chine.
+
+34
+00:04:16.500 --> 00:04:19.533
+L'Algérie, presque plate au milieu.
+
+35
+00:04:20.333 --> 00:04:23.300
+Le Maroc.
+
+36
+00:04:24.100 --> 00:04:28.600
+Et la République démocratique du Congo, tout en bas.
+
+37
+00:04:29.400 --> 00:04:33.772
+Changer les deux nombres, c'est changer de courbe.
+
+38
+00:04:33.772 --> 00:04:42.867
+Pour l'année 2022, avec ses nombres, l'Algérie a 3,3 tonnes. Avec ceux de la France, elle en aurait 5,1.
+
+39
+00:04:44.667 --> 00:04:52.833
+Passons au test. On apprend jusqu'à 2012. On juge sur 2013 à 2022, le PIB étant supposé connu.
+
+40
+00:04:53.633 --> 00:04:56.633
+Le réseau, sans le pays : 0,536.
+
+41
+00:04:57.433 --> 00:05:01.600
+Avec deux nombres par pays : 0,235. Bien mieux !
+
+42
+00:05:02.400 --> 00:05:09.700
+Mais voici le témoin. Dire que le CO2 reste à son niveau de 2012 : 0,186. Il gagne !
+
+43
+00:05:10.500 --> 00:05:20.933
+Il faut le dire : aucun de nos modèles ne bat ce témoin tout simple. Le dernier niveau connu contient déjà presque tout.
+
+44
+00:05:22.733 --> 00:05:31.767
+Alors, utilisons ce dernier niveau. On ne demande plus au réseau où l'on en est, mais comment ça change.
+
+45
+00:05:32.567 --> 00:05:39.767
+La prévision, c'est le vrai niveau de 2012, plus la variation donnée par le réseau.
+
+46
+00:05:40.567 --> 00:05:43.533
+Le témoin : 0,186.
+
+47
+00:05:44.333 --> 00:05:48.233
+L'effet fixe de la séance 8.2, ancré : 0,171.
+
+48
+00:05:49.033 --> 00:05:54.233
+Et le réseau, ancré : 0,164. Cette fois, il est le meilleur.
+
+49
+00:05:55.033 --> 00:06:04.567
+Le gain sur le témoin est net : 0,021, avec une erreur type de 0,006. Mais il ne profite qu'à 89 pays sur 162.
+
+50
+00:06:06.367 --> 00:06:12.800
+Regardons maintenant la carte. Chaque pays est placé par ses deux nombres.
+
+51
+00:06:13.600 --> 00:06:24.200
+En rouge, les pays qui émettent beaucoup, à PIB égal. En bleu, ceux qui émettent peu. C'est l'effet fixe de la séance 8.2.
+
+52
+00:06:26.600 --> 00:06:36.767
+Personne ne lui a parlé d'effet fixe. Pourtant, ses deux nombres le retrouvent presque : le R deux va de 0,88 à 0,92.
+
+53
+00:06:37.567 --> 00:06:47.339
+Attention, pourtant. On a appris trois réseaux, avec trois départs. À chaque fois, l'Algérie a d'autres voisins.
+
+54
+00:06:47.339 --> 00:06:55.367
+Aucun pays n'est dans les trois listes. Ne donnez pas de sens à un voisin vu une seule fois.
+
+55
+00:06:57.167 --> 00:07:04.900
+À quoi sert ce partage ? Tirons 50 pays au hasard, et ne leur laissons que quatre années.
+
+56
+00:07:05.700 --> 00:07:11.600
+Une droite pour chaque pays : 0,250. Quatre points ne suffisent pas.
+
+57
+00:07:12.400 --> 00:07:20.033
+Le réseau commun : 0,176. Il n'a que deux nombres à trouver ; le reste vient des autres.
+
+58
+00:07:20.833 --> 00:07:24.733
+Le témoin, lui, est à 0,179 : presque pareil.
+
+59
+00:07:25.533 --> 00:07:33.392
+Et pour un pays jamais vu ? On gèle le réseau, et l'on cherche seulement ses deux nombres.
+
+60
+00:07:33.392 --> 00:07:45.267
+Avec quatre années de l'Algérie, l'erreur est de 0,112. C'est l'idée de la séance 7.4 : réutiliser, et n'ajuster que très peu de choses.
+
+61
+00:07:47.067 --> 00:07:54.700
+Essayons maintenant sur l'inflation des 89 pays de la séance 8.3. Prévoir l'an prochain.
+
+62
+00:07:55.500 --> 00:07:59.400
+Une simple droite, la même pour tous : 1,985.
+
+63
+00:08:00.200 --> 00:08:03.667
+Le réseau : 1,987. Il ne fait pas mieux.
+
+64
+00:08:04.467 --> 00:08:09.833
+Et avec le nom du pays : 2,029. C'est même un peu moins bien !
+
+65
+00:08:10.633 --> 00:08:17.833
+Pourquoi ? Parce que l'inflation de l'an dernier dit déjà presque tout sur le pays.
+
+66
+00:08:18.633 --> 00:08:23.500
+Alors, les nombres de plus apprennent surtout du hasard.
+
+67
+00:08:24.300 --> 00:08:32.100
+Un modèle plus riche n'est pas toujours meilleur. Cela dépend de ce qu'il y a à apprendre.
+
+68
+00:08:34.800 --> 00:08:42.600
+Retenons. Un réseau commun à tous, et deux nombres appris pour dire de quel pays on parle.
+
+69
+00:08:43.400 --> 00:08:49.733
+On garde toujours un témoin, et l'on s'ancre sur le dernier niveau connu.
+
+70
+00:08:50.533 --> 00:08:54.333
+On ne donne pas de nom aux axes de la carte.
+
+71
+00:08:55.133 --> 00:09:02.000
+C'est utile si l'entrée ne dit pas qui est le pays. Sinon, cela ne sert à rien.
+
+72
+00:09:04.600 --> 00:09:11.355
+À vous. a : reprenez le petit réseau, avec x égal à 2, et les nombres 1 et 0.
+
+73
+00:09:11.355 --> 00:09:17.496
+La tangente hyperbolique de 1,6 vaut 0,922. Quelle est la sortie ? b :
+
+74
+00:09:17.496 --> 00:09:23.892
+avec trois nombres par pays et 162 pays, combien de nombres de pays ? c :
+
+75
+00:09:23.892 --> 00:09:33.267
+le modèle dit 2,0 en 2012, et 2,3 en 2015. Le vrai niveau de 2012 est 1,5. Quelle est la prévision ancrée ?
+
+76
+00:09:34.067 --> 00:09:37.967
+Mettez la vidéo en pause. Voici les réponses.
+
+77
+00:09:38.767 --> 00:09:47.267
+a : 0,3 plus 1,6 plus 0,461, soit 2,361. b : trois fois 162, soit 486. c : 1,5 plus 0,3, soit 1,8.
+
+78
+00:09:48.067 --> 00:09:53.000
+Les références sont dans le chapitre de cours. À bientôt.

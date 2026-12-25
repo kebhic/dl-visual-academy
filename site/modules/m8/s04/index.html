@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 8.4 — Un seul réseau pour tous · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 8 · Plusieurs pays à la fois</a> › Séance 8.4</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 8 · Séance 8.4 sur 6 · 9 min 56 s</p>
+<h1>Un seul réseau pour tous</h1>
+<p class='avertissement' role='note'><strong>Données réelles.</strong> PIB et émissions de CO2 par habitant de 162 pays, dont l&#x27;Algérie, 1990 à 2022 (Our World in Data, licence CC BY, d&#x27;après le Maddison Project 2023 et le Global Carbon Budget) ; inflation annuelle de 89 pays, 1990 à 2025 (Banque mondiale, licence CC BY 4.0). Le PIB des années de test est supposé connu. Le réseau ne bat le témoin « rester à 2012 » que s&#x27;il part du dernier niveau connu, et dans 89 pays sur 162 ; pour l&#x27;inflation, connaître le pays n&#x27;aide pas. Les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m8-s04/affiche.jpg" data-hls="../../../media/m8-s04/index.m3u8" aria-label="Un seul réseau pour tous">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m8-s04/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M8_S04_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M8_S04_cours.pdf · 365 Ko</span></li>
+<li><a href='docs/DLVA_M8_S04_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M8_S04_exercices.pdf · 228 Ko</span></li>
+<li><a href='docs/DLVA_M8_S04_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M8_S04_tp.pdf · 387 Ko</span></li>
+<li><a href='docs/DLVA_M8_S04_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M8_S04_synthese.pdf · 179 Ko</span></li>
+<li><a href='docs/inflation_pays.csv' download>Données</a> <span>inflation_pays.csv · 30 Ko</span></li>
+<li><a href='docs/panel_pays.csv' download>Données</a> <span>panel_pays.csv · 165 Ko</span></li>
+<li><a href='docs/tp_m8s04.R' download>Programme R</a> <span>tp_m8s04.R · 9 Ko</span></li>
+<li><a href='docs/tp_m8s04.py' download>Programme Python</a> <span>tp_m8s04.py · 9 Ko</span></li>
+<li><a href='docs/DLVA_M8_S04_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M8_S04_documents.zip · 1,3 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Un réseau de neurones a besoin de
+beaucoup d’observations. Un pays, avec 33 années, en a trop peu.</li>
+<li><strong>00:17</strong> Réunissons 162 pays : nous en avons plus de
+cinq mille.</li>
+<li><strong>00:23</strong> Mais alors, comment dire au réseau de quel
+pays on parle ?</li>
+<li><strong>00:30</strong> À la fin, vous saurez : un, résumer un pays
+par deux nombres, appris par le réseau.</li>
+<li><strong>00:38</strong> Deux : calculer la sortie, et la correction
+de ces nombres, à la main.</li>
+<li><strong>00:45</strong> Trois : le comparer, honnêtement, à des
+modèles simples.</li>
+<li><strong>00:51</strong> Quatre : dire quand le nom du pays ne sert à
+rien.</li>
+<li><strong>00:57</strong> Prenons un tout petit réseau : un seul
+neurone. Il reçoit x, le PIB, et deux nombres, e1 et e2, qui disent quel
+est le pays.</li>
+<li><strong>01:09</strong> Le pays A : ses nombres sont 1 et moins 1.
+Ils apportent 0,6 moins 0,2, soit 0,4.</li>
+<li><strong>01:16</strong> Dans le neurone : 0,5 plus 0,4, soit 0,9. La
+sortie vaut 1,458.</li>
+<li><strong>01:22</strong> Le pays B a le même PIB. Mais ses nombres
+sont moins 1 et 1. Ils apportent moins 0,4. La sortie vaut 1,150.</li>
+<li><strong>01:32</strong> Le même réseau, le même PIB, et deux
+réponses. Ces deux nombres disent de qui l’on parle.</li>
+<li><strong>01:42</strong> D’où viennent ces deux nombres ? Personne ne
+les choisit. Le réseau les apprend, comme ses poids.</li>
+<li><strong>01:51</strong> Supposons que la vraie valeur du pays A soit
+1. Le réseau dit 1,458. L’écart est de 0,458.</li>
+<li><strong>02:00</strong> On remonte l’erreur, comme pour un poids :
+l’écart, fois 0,5, fois la pente du neurone, fois 0,6 et 0,2.</li>
+<li><strong>02:10</strong> On corrige dans l’autre sens. Les nombres du
+pays A ont un peu bougé.</li>
+<li><strong>02:16</strong> Les nombres du pays B, eux, ne changent pas :
+ils n’ont pas servi.</li>
+<li><strong>02:23</strong> Mais les poids communs apprennent de tous les
+pays.</li>
+<li><strong>02:28</strong> On appelle cela une représentation apprise.
+En anglais : embedding. C’est la même idée que pour les mots, au module
+2.</li>
+<li><strong>02:40</strong> Passons aux données réelles : le PIB et le
+CO2 par habitant de 162 pays. Le réseau a 8 neurones.</li>
+<li><strong>02:49</strong> Il a 42 poids, communs à tous les pays.</li>
+<li><strong>02:53</strong> Plus deux nombres par pays : 324.</li>
+<li><strong>02:57</strong> Avec un réseau pour chaque pays, il en
+faudrait 4 212, sans rien partager.</li>
+<li><strong>03:04</strong> Et si l’on retire les neurones, avec un seul
+nombre par pays ? On retrouve l’effet fixe de la séance 8.2.</li>
+<li><strong>03:15</strong> Combien de nombres faut-il par pays ? On
+apprend jusqu’à 2007, et l’on règle sur les années 2008 à 2012. On ne
+regarde pas encore le test.</li>
+<li><strong>03:28</strong> Aucun nombre, le réseau ne sait pas qui parle
+: 0,531.</li>
+<li><strong>03:34</strong> Un seul nombre : 0,217. L’erreur est divisée
+par plus de deux !</li>
+<li><strong>03:40</strong> Deux nombres : 0,181.</li>
+<li><strong>03:44</strong> Quatre : 0,161. Un peu mieux encore.</li>
+<li><strong>03:48</strong> Nous en gardons deux. Ainsi, nous pourrons
+dessiner une carte. Sur le test, la différence avec quatre est très
+petite.</li>
+<li><strong>04:00</strong> Voici ce que le réseau a appris. Un seul
+réseau, mais une courbe différente pour chaque pays.</li>
+<li><strong>04:08</strong> Le Qatar, tout en haut.</li>
+<li><strong>04:12</strong> La Chine.</li>
+<li><strong>04:16</strong> L’Algérie, presque plate au milieu.</li>
+<li><strong>04:20</strong> Le Maroc.</li>
+<li><strong>04:24</strong> Et la République démocratique du Congo, tout
+en bas.</li>
+<li><strong>04:29</strong> Changer les deux nombres, c’est changer de
+courbe.</li>
+<li><strong>04:33</strong> Pour l’année 2022, avec ses nombres,
+l’Algérie a 3,3 tonnes. Avec ceux de la France, elle en aurait 5,1.</li>
+<li><strong>04:44</strong> Passons au test. On apprend jusqu’à 2012. On
+juge sur 2013 à 2022, le PIB étant supposé connu.</li>
+<li><strong>04:53</strong> Le réseau, sans le pays : 0,536.</li>
+<li><strong>04:57</strong> Avec deux nombres par pays : 0,235. Bien
+mieux !</li>
+<li><strong>05:02</strong> Mais voici le témoin. Dire que le CO2 reste à
+son niveau de 2012 : 0,186. Il gagne !</li>
+<li><strong>05:10</strong> Il faut le dire : aucun de nos modèles ne bat
+ce témoin tout simple. Le dernier niveau connu contient déjà presque
+tout.</li>
+<li><strong>05:22</strong> Alors, utilisons ce dernier niveau. On ne
+demande plus au réseau où l’on en est, mais comment ça change.</li>
+<li><strong>05:32</strong> La prévision, c’est le vrai niveau de 2012,
+plus la variation donnée par le réseau.</li>
+<li><strong>05:40</strong> Le témoin : 0,186.</li>
+<li><strong>05:44</strong> L’effet fixe de la séance 8.2, ancré :
+0,171.</li>
+<li><strong>05:49</strong> Et le réseau, ancré : 0,164. Cette fois, il
+est le meilleur.</li>
+<li><strong>05:55</strong> Le gain sur le témoin est net : 0,021, avec
+une erreur type de 0,006. Mais il ne profite qu’à 89 pays sur 162.</li>
+<li><strong>06:06</strong> Regardons maintenant la carte. Chaque pays
+est placé par ses deux nombres.</li>
+<li><strong>06:13</strong> En rouge, les pays qui émettent beaucoup, à
+PIB égal. En bleu, ceux qui émettent peu. C’est l’effet fixe de la
+séance 8.2.</li>
+<li><strong>06:26</strong> Personne ne lui a parlé d’effet fixe.
+Pourtant, ses deux nombres le retrouvent presque : le R deux va de 0,88
+à 0,92.</li>
+<li><strong>06:37</strong> Attention, pourtant. On a appris trois
+réseaux, avec trois départs. À chaque fois, l’Algérie a d’autres
+voisins.</li>
+<li><strong>06:47</strong> Aucun pays n’est dans les trois listes. Ne
+donnez pas de sens à un voisin vu une seule fois.</li>
+<li><strong>06:57</strong> À quoi sert ce partage ? Tirons 50 pays au
+hasard, et ne leur laissons que quatre années.</li>
+<li><strong>07:05</strong> Une droite pour chaque pays : 0,250. Quatre
+points ne suffisent pas.</li>
+<li><strong>07:12</strong> Le réseau commun : 0,176. Il n’a que deux
+nombres à trouver ; le reste vient des autres.</li>
+<li><strong>07:20</strong> Le témoin, lui, est à 0,179 : presque
+pareil.</li>
+<li><strong>07:25</strong> Et pour un pays jamais vu ? On gèle le
+réseau, et l’on cherche seulement ses deux nombres.</li>
+<li><strong>07:33</strong> Avec quatre années de l’Algérie, l’erreur est
+de 0,112. C’est l’idée de la séance 7.4 : réutiliser, et n’ajuster que
+très peu de choses.</li>
+<li><strong>07:47</strong> Essayons maintenant sur l’inflation des 89
+pays de la séance 8.3. Prévoir l’an prochain.</li>
+<li><strong>07:55</strong> Une simple droite, la même pour tous :
+1,985.</li>
+<li><strong>08:00</strong> Le réseau : 1,987. Il ne fait pas mieux.</li>
+<li><strong>08:04</strong> Et avec le nom du pays : 2,029. C’est même un
+peu moins bien !</li>
+<li><strong>08:10</strong> Pourquoi ? Parce que l’inflation de l’an
+dernier dit déjà presque tout sur le pays.</li>
+<li><strong>08:18</strong> Alors, les nombres de plus apprennent surtout
+du hasard.</li>
+<li><strong>08:24</strong> Un modèle plus riche n’est pas toujours
+meilleur. Cela dépend de ce qu’il y a à apprendre.</li>
+<li><strong>08:34</strong> Retenons. Un réseau commun à tous, et deux
+nombres appris pour dire de quel pays on parle.</li>
+<li><strong>08:43</strong> On garde toujours un témoin, et l’on s’ancre
+sur le dernier niveau connu.</li>
+<li><strong>08:50</strong> On ne donne pas de nom aux axes de la
+carte.</li>
+<li><strong>08:55</strong> C’est utile si l’entrée ne dit pas qui est le
+pays. Sinon, cela ne sert à rien.</li>
+<li><strong>09:04</strong> À vous. a : reprenez le petit réseau, avec x
+égal à 2, et les nombres 1 et 0.</li>
+<li><strong>09:11</strong> La tangente hyperbolique de 1,6 vaut 0,922.
+Quelle est la sortie ? b :</li>
+<li><strong>09:17</strong> avec trois nombres par pays et 162 pays,
+combien de nombres de pays ? c :</li>
+<li><strong>09:23</strong> le modèle dit 2,0 en 2012, et 2,3 en 2015. Le
+vrai niveau de 2012 est 1,5. Quelle est la prévision ancrée ?</li>
+<li><strong>09:34</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>09:38</strong> a : 0,3 plus 1,6 plus 0,461, soit 2,361. b :
+trois fois 162, soit 486. c : 1,5 plus 0,3, soit 1,8.</li>
+<li><strong>09:48</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
