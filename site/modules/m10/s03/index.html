@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 10.3 — Pour qui se trompe-t-il ? · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 10 · Du modèle à la décision</a> › Séance 10.3</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 10 · Séance 10.3 sur 6 · 7 min 59 s</p>
+<h1>Pour qui se trompe-t-il ?</h1>
+<p class='avertissement' role='note'><strong>Crédits réels, mais d&#x27;origine non documentée</strong> Les 4 454 crédits sont réels, mais leur pays, leur date et leur banque ne sont pas documentés. Ils ne décrivent pas l&#x27;Algérie, et ne disent rien des célibataires ou des jeunes en général. Les coûts (3 et 7) et les calculs à la main sont inventés ; les réponses de la section « Un passé injuste » sont faussées par nous. Le calcul montre les écarts et leur prix ; il ne dit pas quelle égalité est la bonne.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m10-s03/affiche.jpg" data-hls="../../../media/m10-s03/index.m3u8" aria-label="Pour qui se trompe-t-il ?">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m10-s03/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M10_S03_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M10_S03_cours.pdf · 275 Ko</span></li>
+<li><a href='docs/DLVA_M10_S03_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M10_S03_exercices.pdf · 244 Ko</span></li>
+<li><a href='docs/DLVA_M10_S03_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M10_S03_tp.pdf · 400 Ko</span></li>
+<li><a href='docs/DLVA_M10_S03_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M10_S03_synthese.pdf · 174 Ko</span></li>
+<li><a href='docs/credit.csv' download>Données</a> <span>credit.csv · 260 Ko</span></li>
+<li><a href='docs/tp_m10s03.R' download>Programme R</a> <span>tp_m10s03.R · 9 Ko</span></li>
+<li><a href='docs/tp_m10s03.py' download>Programme Python</a> <span>tp_m10s03.py · 9 Ko</span></li>
+<li><a href='docs/DLVA_M10_S03_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M10_S03_documents.zip · 1,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Une banque a un bon score de
+crédit. Il n’y a aucune fuite. Le choix du modèle est honnête.</li>
+<li><strong>00:16</strong> Un client se présente. Il est célibataire, et
+il a toujours payé.</li>
+<li><strong>00:23</strong> Il demande : pourquoi suis-je refusé deux
+fois plus souvent qu’un client marié qui paie aussi bien que moi ?
+A-t-il raison ?</li>
+<li><strong>00:36</strong> À la fin, vous saurez : un, mesurer les
+erreurs, groupe par groupe.</li>
+<li><strong>00:43</strong> Deux : dire si un écart est réel, ou dû au
+hasard.</li>
+<li><strong>00:48</strong> Trois : montrer que trois égalités se
+contredisent.</li>
+<li><strong>00:53</strong> Quatre : dire ce que le calcul ne peut pas
+trancher.</li>
+<li><strong>00:59</strong> Un test repère 75 % des mauvais payeurs. Et
+quand il refuse, il a raison 60 fois sur 100. Il fonctionne pareil dans
+les deux groupes.</li>
+<li><strong>01:12</strong> Dans le groupe A, il y a 20 mauvais payeurs
+sur 100. Dans le groupe B, 40.</li>
+<li><strong>01:19</strong> Le test en repère 75 % : 15, et 30.</li>
+<li><strong>01:23</strong> Ses refus sont justifiés à 60 % : il refuse
+donc 25 personnes, et 50.</li>
+<li><strong>01:30</strong> Parmi elles, des bons payeurs : 10, et
+20.</li>
+<li><strong>01:34</strong> 10 sur 80 : 12,5 %. 20 sur 60 : 33,3 %.
+Presque trois fois plus !</li>
+<li><strong>01:40</strong> Personne n’a triché. La différence vient
+seulement de la part des mauvais payeurs dans chaque groupe.</li>
+<li><strong>01:51</strong> Voici de vrais crédits. Tout le monde a le
+même score, et le même seuil : on refuse au-dessus de 30 %.</li>
+<li><strong>02:01</strong> Parmi les bons payeurs, 35,8 % des
+célibataires sont refusés.</li>
+<li><strong>02:07</strong> Et 18,9 % des mariés.</li>
+<li><strong>02:10</strong> Les séparés, veufs et divorcés : 25,6 %.</li>
+<li><strong>02:15</strong> Est-ce le hasard ? L’écart est de 17 points,
+avec une erreur type de 3,8. Plus de quatre fois. L’écart est réel, dans
+ces données.</li>
+<li><strong>02:27</strong> Pour les autres, 6,8 points, mais une erreur
+type de 7,1. Il n’y a que 39 bons payeurs. Nous ne savons pas.</li>
+<li><strong>02:38</strong> D’où vient l’écart ? De deux causes
+différentes.</li>
+<li><strong>02:43</strong> Changeons le seuil, et suivons les deux
+groupes. En bleu, les mariés. En rouge, les célibataires.</li>
+<li><strong>02:53</strong> Première cause : il y a plus de mauvais
+payeurs parmi les célibataires. 32,7 % contre 24,8 %. C’est le calcul à
+la main.</li>
+<li><strong>03:04</strong> Seconde cause : la courbe rouge est plus
+basse. Le score classe moins bien les célibataires.</li>
+<li><strong>03:13</strong> La seconde cause se soigne, avec de
+meilleures données. La première demande un choix.</li>
+<li><strong>03:22</strong> C’est la première idée de tout le monde :
+retirer l’âge et la situation familiale du modèle.</li>
+<li><strong>03:31</strong> Le score reste presque aussi bon.</li>
+<li><strong>03:34</strong> Les célibataires sont un peu moins
+refusés.</li>
+<li><strong>03:39</strong> Les mariés, un peu plus.</li>
+<li><strong>03:43</strong> Mais l’écart reste de 11 points. Il ne
+disparaît pas.</li>
+<li><strong>03:48</strong> Pourquoi ? Les autres variables parlent. Les
+dépenses, l’ancienneté, le logement :</li>
+<li><strong>03:55</strong> avec elles, on devine presque toujours qui
+est célibataire.</li>
+<li><strong>04:01</strong> Cacher une variable au modèle ne la lui fait
+pas oublier.</li>
+<li><strong>04:08</strong> Qu’est-ce qu’un score juste ? Il y a au moins
+trois réponses.</li>
+<li><strong>04:14</strong> Première idée : refuser autant de dossiers
+dans chaque groupe.</li>
+<li><strong>04:20</strong> Deuxième idée : donner les mêmes chances à
+ceux qui paient bien.</li>
+<li><strong>04:26</strong> Troisième idée : un risque de 30 % doit
+vouloir dire 30 %, pour tout le monde. Notre score respecte à peu près
+celle-ci.</li>
+<li><strong>04:38</strong> Les trois semblent justes. Mais si les
+groupes n’ont pas la même part de mauvais payeurs, on ne peut pas les
+avoir toutes.</li>
+<li><strong>04:48</strong> C’est un théorème, démontré dans les
+exercices.</li>
+<li><strong>04:54</strong> Gardons le score. Choisissons un autre seuil
+pour les célibataires : 45 % au lieu de 30.</li>
+<li><strong>05:03</strong> Les bons payeurs célibataires ne sont plus
+refusés que 16 fois sur 100.</li>
+<li><strong>05:10</strong> Les mariés ne changent pas. L’écart a presque
+disparu.</li>
+<li><strong>05:15</strong> Et le coût monte à peine : de 97,5 à 98,7.
+L’égalité est ici presque gratuite.</li>
+<li><strong>05:23</strong> Mais regardez. Avec 40 % de risque, un
+célibataire est accepté. Un marié, avec le même risque, est refusé.</li>
+<li><strong>05:33</strong> À son tour, il peut demander : pourquoi
+?</li>
+<li><strong>05:38</strong> Et si les réponses du passé étaient injustes
+? Faussons nous-mêmes les données.</li>
+<li><strong>05:45</strong> Nous notons mauvais payeurs 20 % des bons
+payeurs célibataires.</li>
+<li><strong>05:51</strong> Le modèle apprend, puis il est examiné avec
+ces notes. Tout concorde.</li>
+<li><strong>05:58</strong> L’aire est de 0,836. L’examen est
+réussi.</li>
+<li><strong>06:02</strong> Et pourtant, 64 % des vrais bons payeurs
+célibataires sont maintenant refusés, au lieu de 36 %.</li>
+<li><strong>06:11</strong> Le contrôle n’a rien vu, car il utilise les
+mêmes notes.</li>
+<li><strong>06:16</strong> Le modèle n’a pas inventé l’injustice. Il l’a
+apprise, et il lui a donné l’air d’un calcul.</li>
+<li><strong>06:26</strong> Le calcul montre les écarts, leur taille, et
+leur prix.</li>
+<li><strong>06:32</strong> Il ne dit pas quelle égalité est la bonne. Ce
+choix revient à la loi, à la banque, aux clients.</li>
+<li><strong>06:41</strong> Le rôle de l’économètre est de rendre ce
+choix visible.</li>
+<li><strong>06:48</strong> Retenons. Un bon score en moyenne peut mal
+servir un groupe.</li>
+<li><strong>06:54</strong> Cacher une variable ne suffit pas.</li>
+<li><strong>06:58</strong> Les égalités se contredisent. Il faut
+choisir, et le dire.</li>
+<li><strong>07:04</strong> Et des réponses injustes trompent aussi le
+contrôle.</li>
+<li><strong>07:11</strong> À vous. a : le même test, qui repère 75 % des
+mauvais, avec 60 % de refus justifiés.</li>
+<li><strong>07:18</strong> Le groupe C compte 200 personnes, dont 20
+mauvais payeurs.</li>
+<li><strong>07:23</strong> Quelle part des bons payeurs est refusée ? b
+:</li>
+<li><strong>07:27</strong> un bon client perdu coûte 2, un crédit impayé
+coûte 8. À partir de quel risque faut-il refuser ?</li>
+<li><strong>07:37</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>07:41</strong> a : 15 repérés, 25 refusés, donc 10 bons
+payeurs refusés sur 180 : 5,6 %. b : 2 divisé par 10 : 20 %.</li>
+<li><strong>07:51</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

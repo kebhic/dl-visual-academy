@@ -1,0 +1,265 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:16.067
+Bienvenue. Une banque a un bon score de crédit. Il n'y a aucune fuite. Le choix du modèle est honnête.
+
+2
+00:00:16.867 --> 00:00:22.500
+Un client se présente. Il est célibataire, et il a toujours payé.
+
+3
+00:00:23.300 --> 00:00:34.067
+Il demande : pourquoi suis-je refusé deux fois plus souvent qu'un client marié qui paie aussi bien que moi ? A-t-il raison ?
+
+4
+00:00:36.567 --> 00:00:42.367
+À la fin, vous saurez : un, mesurer les erreurs, groupe par groupe.
+
+5
+00:00:43.167 --> 00:00:47.500
+Deux : dire si un écart est réel, ou dû au hasard.
+
+6
+00:00:48.300 --> 00:00:52.733
+Trois : montrer que trois égalités se contredisent.
+
+7
+00:00:53.533 --> 00:00:58.033
+Quatre : dire ce que le calcul ne peut pas trancher.
+
+8
+00:00:59.833 --> 00:01:11.367
+Un test repère 75 % des mauvais payeurs. Et quand il refuse, il a raison 60 fois sur 100. Il fonctionne pareil dans les deux groupes.
+
+9
+00:01:12.167 --> 00:01:18.600
+Dans le groupe A, il y a 20 mauvais payeurs sur 100. Dans le groupe B, 40.
+
+10
+00:01:19.400 --> 00:01:22.433
+Le test en repère 75 % : 15, et 30.
+
+11
+00:01:23.233 --> 00:01:29.200
+Ses refus sont justifiés à 60 % : il refuse donc 25 personnes, et 50.
+
+12
+00:01:30.000 --> 00:01:33.633
+Parmi elles, des bons payeurs : 10, et 20.
+
+13
+00:01:34.433 --> 00:01:40.067
+10 sur 80 : 12,5 %. 20 sur 60 : 33,3 %. Presque trois fois plus !
+
+14
+00:01:40.867 --> 00:01:49.633
+Personne n'a triché. La différence vient seulement de la part des mauvais payeurs dans chaque groupe.
+
+15
+00:01:51.433 --> 00:02:00.300
+Voici de vrais crédits. Tout le monde a le même score, et le même seuil : on refuse au-dessus de 30 %.
+
+16
+00:02:01.100 --> 00:02:06.400
+Parmi les bons payeurs, 35,8 % des célibataires sont refusés.
+
+17
+00:02:07.200 --> 00:02:10.167
+Et 18,9 % des mariés.
+
+18
+00:02:10.967 --> 00:02:14.433
+Les séparés, veufs et divorcés : 25,6 %.
+
+19
+00:02:15.633 --> 00:02:26.933
+Est-ce le hasard ? L'écart est de 17 points, avec une erreur type de 3,8. Plus de quatre fois. L'écart est réel, dans ces données.
+
+20
+00:02:27.733 --> 00:02:37.033
+Pour les autres, 6,8 points, mais une erreur type de 7,1. Il n'y a que 39 bons payeurs. Nous ne savons pas.
+
+21
+00:02:38.833 --> 00:02:43.000
+D'où vient l'écart ? De deux causes différentes.
+
+22
+00:02:43.800 --> 00:02:52.233
+Changeons le seuil, et suivons les deux groupes. En bleu, les mariés. En rouge, les célibataires.
+
+23
+00:02:53.033 --> 00:03:03.467
+Première cause : il y a plus de mauvais payeurs parmi les célibataires. 32,7 % contre 24,8 %. C'est le calcul à la main.
+
+24
+00:03:04.267 --> 00:03:12.233
+Seconde cause : la courbe rouge est plus basse. Le score classe moins bien les célibataires.
+
+25
+00:03:13.033 --> 00:03:20.400
+La seconde cause se soigne, avec de meilleures données. La première demande un choix.
+
+26
+00:03:22.200 --> 00:03:30.200
+C'est la première idée de tout le monde : retirer l'âge et la situation familiale du modèle.
+
+27
+00:03:31.000 --> 00:03:34.000
+Le score reste presque aussi bon.
+
+28
+00:03:34.800 --> 00:03:38.533
+Les célibataires sont un peu moins refusés.
+
+29
+00:03:39.333 --> 00:03:42.300
+Les mariés, un peu plus.
+
+30
+00:03:43.100 --> 00:03:47.700
+Mais l'écart reste de 11 points. Il ne disparaît pas.
+
+31
+00:03:48.500 --> 00:03:55.673
+Pourquoi ? Les autres variables parlent. Les dépenses, l'ancienneté, le logement :
+
+32
+00:03:55.673 --> 00:04:00.833
+avec elles, on devine presque toujours qui est célibataire.
+
+33
+00:04:01.633 --> 00:04:06.567
+Cacher une variable au modèle ne la lui fait pas oublier.
+
+34
+00:04:08.367 --> 00:04:13.667
+Qu'est-ce qu'un score juste ? Il y a au moins trois réponses.
+
+35
+00:04:14.467 --> 00:04:19.833
+Première idée : refuser autant de dossiers dans chaque groupe.
+
+36
+00:04:20.633 --> 00:04:26.167
+Deuxième idée : donner les mêmes chances à ceux qui paient bien.
+
+37
+00:04:26.967 --> 00:04:37.400
+Troisième idée : un risque de 30 % doit vouloir dire 30 %, pour tout le monde. Notre score respecte à peu près celle-ci.
+
+38
+00:04:38.200 --> 00:04:48.860
+Les trois semblent justes. Mais si les groupes n'ont pas la même part de mauvais payeurs, on ne peut pas les avoir toutes.
+
+39
+00:04:48.860 --> 00:04:52.967
+C'est un théorème, démontré dans les exercices.
+
+40
+00:04:54.767 --> 00:05:02.400
+Gardons le score. Choisissons un autre seuil pour les célibataires : 45 % au lieu de 30.
+
+41
+00:05:03.200 --> 00:05:09.367
+Les bons payeurs célibataires ne sont plus refusés que 16 fois sur 100.
+
+42
+00:05:10.167 --> 00:05:14.833
+Les mariés ne changent pas. L'écart a presque disparu.
+
+43
+00:05:15.633 --> 00:05:22.400
+Et le coût monte à peine : de 97,5 à 98,7. L'égalité est ici presque gratuite.
+
+44
+00:05:23.200 --> 00:05:32.400
+Mais regardez. Avec 40 % de risque, un célibataire est accepté. Un marié, avec le même risque, est refusé.
+
+45
+00:05:33.200 --> 00:05:36.733
+À son tour, il peut demander : pourquoi ?
+
+46
+00:05:38.533 --> 00:05:45.450
+Et si les réponses du passé étaient injustes ? Faussons nous-mêmes les données.
+
+47
+00:05:45.450 --> 00:05:50.967
+Nous notons mauvais payeurs 20 % des bons payeurs célibataires.
+
+48
+00:05:51.767 --> 00:05:57.767
+Le modèle apprend, puis il est examiné avec ces notes. Tout concorde.
+
+49
+00:05:58.567 --> 00:06:02.100
+L'aire est de 0,836. L'examen est réussi.
+
+50
+00:06:02.900 --> 00:06:11.133
+Et pourtant, 64 % des vrais bons payeurs célibataires sont maintenant refusés, au lieu de 36 %.
+
+51
+00:06:11.933 --> 00:06:16.835
+Le contrôle n'a rien vu, car il utilise les mêmes notes.
+
+52
+00:06:16.835 --> 00:06:24.800
+Le modèle n'a pas inventé l'injustice. Il l'a apprise, et il lui a donné l'air d'un calcul.
+
+53
+00:06:26.600 --> 00:06:31.367
+Le calcul montre les écarts, leur taille, et leur prix.
+
+54
+00:06:32.167 --> 00:06:40.400
+Il ne dit pas quelle égalité est la bonne. Ce choix revient à la loi, à la banque, aux clients.
+
+55
+00:06:41.200 --> 00:06:45.967
+Le rôle de l'économètre est de rendre ce choix visible.
+
+56
+00:06:48.667 --> 00:06:53.867
+Retenons. Un bon score en moyenne peut mal servir un groupe.
+
+57
+00:06:54.667 --> 00:06:57.667
+Cacher une variable ne suffit pas.
+
+58
+00:06:58.467 --> 00:07:03.500
+Les égalités se contredisent. Il faut choisir, et le dire.
+
+59
+00:07:04.300 --> 00:07:08.800
+Et des réponses injustes trompent aussi le contrôle.
+
+60
+00:07:11.400 --> 00:07:18.775
+À vous. a : le même test, qui repère 75 % des mauvais, avec 60 % de refus justifiés.
+
+61
+00:07:18.775 --> 00:07:23.867
+Le groupe C compte 200 personnes, dont 20 mauvais payeurs.
+
+62
+00:07:23.867 --> 00:07:27.905
+Quelle part des bons payeurs est refusée ? b :
+
+63
+00:07:27.905 --> 00:07:36.333
+un bon client perdu coûte 2, un crédit impayé coûte 8. À partir de quel risque faut-il refuser ?
+
+64
+00:07:37.133 --> 00:07:41.033
+Mettez la vidéo en pause. Voici les réponses.
+
+65
+00:07:41.833 --> 00:07:50.600
+a : 15 repérés, 25 refusés, donc 10 bons payeurs refusés sur 180 : 5,6 %. b : 2 divisé par 10 : 20 %.
+
+66
+00:07:51.400 --> 00:07:56.333
+Les références sont dans le chapitre de cours. À bientôt.

@@ -528,6 +528,10 @@
   "m10-s02": {
    "titre": "Prix d'Alger, dollar, euro et monnaie réels ; devins et indicateurs tirés au hasard.",
    "texte": "Indice mensuel des prix d'Alger, janvier 2002 à octobre 2026 (ONS, classeur de la Banque d'Algérie ; octobre 2026 est calculé à partir des taux publiés). Dollar et euro en dinars, janvier 2001 à septembre 2026 ; M2, janvier 2001 à décembre 2024 (Banque d'Algérie ; la définition de M2 change en janvier 2007). Les devins et certains indicateurs sont tirés au hasard : c'est voulu, car on sait alors qu'il n'y a rien à trouver. Ne pas trouver d'effet ne prouve pas qu'il n'existe pas. Les calculs à la main sont inventés."
+  },
+  "m10-s03": {
+   "titre": "Crédits réels, mais d'origine non documentée",
+   "texte": "Les 4 454 crédits sont réels, mais leur pays, leur date et leur banque ne sont pas documentés. Ils ne décrivent pas l'Algérie, et ne disent rien des célibataires ou des jeunes en général. Les coûts (3 et 7) et les calculs à la main sont inventés ; les réponses de la section « Un passé injuste » sont faussées par nous. Le calcul montre les écarts et leur prix ; il ne dit pas quelle égalité est la bonne."
   }
  },
  "parties": [
