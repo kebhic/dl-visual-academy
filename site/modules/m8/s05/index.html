@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 8.5 — Le monde ou l&#x27;Algérie ? · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 8 · Plusieurs pays à la fois</a> › Séance 8.5</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 8 · Séance 8.5 sur 6 · 9 min 02 s</p>
+<h1>Le monde ou l&#x27;Algérie ?</h1>
+<p class='avertissement' role='note'><strong>Données réelles.</strong> Inflation annuelle de 89 pays, dont l&#x27;Algérie, 1990 à 2025 (Banque mondiale, licence CC BY 4.0) ; prix moyen annuel du Brent, 1989 à 2025 (U.S. Energy Information Administration, domaine public). Une partie du TP est une simulation (89 pays sans aucun lien) ; les calculs à la main sont inventés. Le facteur commun résume, il ne prouve pas de cause : l&#x27;inflation algérienne le suit à 44 % en niveau, mais à 3 % seulement d&#x27;une année à la suivante.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m8-s05/affiche.jpg" data-hls="../../../media/m8-s05/index.m3u8" aria-label="Le monde ou l&#x27;Algérie ?">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m8-s05/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M8_S05_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M8_S05_cours.pdf · 478 Ko</span></li>
+<li><a href='docs/DLVA_M8_S05_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M8_S05_exercices.pdf · 246 Ko</span></li>
+<li><a href='docs/DLVA_M8_S05_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M8_S05_tp.pdf · 366 Ko</span></li>
+<li><a href='docs/DLVA_M8_S05_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M8_S05_synthese.pdf · 167 Ko</span></li>
+<li><a href='docs/brent.csv' download>Données</a> <span>brent.csv · 1 Ko</span></li>
+<li><a href='docs/inflation_pays.csv' download>Données</a> <span>inflation_pays.csv · 30 Ko</span></li>
+<li><a href='docs/tp_m8s05.R' download>Programme R</a> <span>tp_m8s05.R · 6 Ko</span></li>
+<li><a href='docs/tp_m8s05.py' download>Programme Python</a> <span>tp_m8s05.py · 7 Ko</span></li>
+<li><a href='docs/DLVA_M8_S05_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M8_S05_documents.zip · 1,5 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. En 2022, les prix ont monté
+presque partout.</li>
+<li><strong>00:12</strong> En Algérie aussi : 9,27 %.</li>
+<li><strong>00:16</strong> Est-ce le monde ? Est-ce l’Algérie ? Et le
+pétrole, dans tout cela ?</li>
+<li><strong>00:24</strong> À la fin, vous saurez : un, construire un
+facteur commun à plusieurs pays, à la main.</li>
+<li><strong>00:33</strong> Deux : partager une année en trois. La
+moyenne, le monde, le pays.</li>
+<li><strong>00:39</strong> Trois : contrôler ce résultat, contre le
+hasard, et contre les tendances.</li>
+<li><strong>00:46</strong> Quatre : dire, prudemment, ce qui vient du
+monde.</li>
+<li><strong>00:52</strong> Trois pays, quatre années. Chaque série a
+déjà une moyenne de 0, et un écart type de 1. On dit qu’elle est
+réduite.</li>
+<li><strong>01:03</strong> Le pays A monte, descend, monte,
+descend.</li>
+<li><strong>01:07</strong> Le pays B fait la même chose.</li>
+<li><strong>01:11</strong> Le pays C suit son propre chemin.</li>
+<li><strong>01:15</strong> Une première idée : faire la moyenne. Son
+lien au carré est de 0,8 avec A et B, et de 0,2 avec C.</li>
+<li><strong>01:24</strong> Cette moyenne est un premier facteur commun.
+Peut-on faire mieux ?</li>
+<li><strong>01:32</strong> L’idée : écouter davantage les pays qui
+ressemblent aux autres. Le lien entre A et B vaut 1. Le pays C n’est lié
+à personne.</li>
+<li><strong>01:43</strong> Au départ, chacun compte pour 1.</li>
+<li><strong>01:47</strong> Au premier tour, A reçoit son poids, plus
+celui de B : 2. C ne reçoit que le sien : 1.</li>
+<li><strong>01:55</strong> Au deuxième tour, A et B passent à 4. C reste
+à 1.</li>
+<li><strong>02:01</strong> Puis 8, et ainsi de suite. Le poids de C
+devient négligeable.</li>
+<li><strong>02:07</strong> Le facteur est donc la série commune à A et
+B. Il les explique en entier, et C pas du tout.</li>
+<li><strong>02:15</strong> Sa part, c’est la moyenne : 2 divisé par 3,
+soit 66,7 %.</li>
+<li><strong>02:22</strong> Passons aux données réelles : l’inflation de
+89 pays, de 1990 à 2025. Chaque série est réduite.</li>
+<li><strong>02:31</strong> En bleu, le facteur commun. Il est fort en
+1990, en 2008, et en 2022.</li>
+<li><strong>02:38</strong> En jaune, l’Algérie : la grande hausse des
+années 1990, puis la baisse.</li>
+<li><strong>02:45</strong> Ce facteur accompagne 38,4 % des mouvements,
+en moyenne. Est-ce beaucoup ?</li>
+<li><strong>02:53</strong> Attention : un facteur trouve toujours
+quelque chose, même entre des séries sans aucun lien.</li>
+<li><strong>03:02</strong> Alors, décalons chaque pays d’un nombre
+d’années au hasard.</li>
+<li><strong>03:07</strong> Son histoire reste la même. Mais ses années
+ne correspondent plus à celles des autres.</li>
+<li><strong>03:16</strong> En niveau : le vrai facteur, 38,4 %. Le
+hasard, 13,6 %.</li>
+<li><strong>03:21</strong> D’une année à la suivante : 33,1 % contre 8,5
+%. Le vrai facteur est bien au-dessus.</li>
+<li><strong>03:29</strong> Sommes-nous rassurés ? Pas encore.</li>
+<li><strong>03:34</strong> Fabriquons 89 pays sans aucun lien. Chacun a
+sa propre baisse lente de l’inflation, et son propre hasard.</li>
+<li><strong>03:44</strong> Cherchons leur facteur commun. En niveau, il
+pèse 33,8 %. Presque autant que dans les vraies données ! Pourtant, ces
+pays ne se parlent pas.</li>
+<li><strong>03:57</strong> Mais d’une année à la suivante, il tombe à
+9,2 % : le niveau du hasard.</li>
+<li><strong>04:04</strong> Deux séries qui baissent ont un lien fort,
+même si rien ne les relie. Le remède est simple : regarder les
+variations.</li>
+<li><strong>04:15</strong> Or, en variation, les vrais pays restent à
+33,1 %. Le facteur mondial existe donc bien.</li>
+<li><strong>04:24</strong> Qui suit le monde ? Pour chaque pays, on
+calcule le facteur sans lui. Sinon, il serait comparé à lui-même.</li>
+<li><strong>04:34</strong> L’Italie suit le monde de très près.</li>
+<li><strong>04:38</strong> La France aussi.</li>
+<li><strong>04:42</strong> Le Maroc, un peu moins.</li>
+<li><strong>04:46</strong> Et l’Algérie : 44 % en niveau depuis 1990. 18
+% depuis 2000. Et 3 %, d’une année à la suivante.</li>
+<li><strong>04:55</strong> On pourrait écrire : le monde explique 44 %
+de l’inflation algérienne. Ce serait trompeur.</li>
+<li><strong>05:04</strong> Dans les années 1990, l’inflation a baissé en
+Algérie, et aussi ailleurs. Deux baisses en même temps ne prouvent
+rien.</li>
+<li><strong>05:15</strong> En variation, l’Algérie est 83e sur 89. C’est
+l’un des pays qui suivent le moins le facteur mondial.</li>
+<li><strong>05:25</strong> On peut maintenant partager une année en
+trois. Pour l’Algérie, depuis 2000.</li>
+<li><strong>05:32</strong> En 2012 : 8,89 %. La moyenne fait 4,32. Le
+monde, presque rien. Le pays, 4,56 points. C’est une hausse propre à
+l’Algérie.</li>
+<li><strong>05:44</strong> En 2022 : 9,27 %. Le monde apporte 3,08
+points. Le pays, 1,86.</li>
+<li><strong>05:50</strong> En 2025 : 1,42 %. Le monde retire 0,40. Le
+pays, lui, retire 2,50 points.</li>
+<li><strong>05:57</strong> Prudence : c’est une comptabilité, pas une
+preuve de cause. Et le lien est fragile : 0,42, avec un intervalle de
+0,04 à 0,70.</li>
+<li><strong>06:10</strong> Et le pétrole ? Chaque point est une année.
+En bas, la variation du prix du Brent. À gauche, celle de
+l’inflation.</li>
+<li><strong>06:20</strong> En France, le lien est net : 0,60. Quand le
+Brent monte, l’inflation monte.</li>
+<li><strong>06:28</strong> En Algérie, on ne voit aucun lien : moins
+0,05.</li>
+<li><strong>06:33</strong> En France, un Brent plus cher de 10 % va avec
+un quart de point d’inflation en plus.</li>
+<li><strong>06:42</strong> Pourquoi ne voit-on rien en Algérie ? Nos
+données ne le disent pas. Voici des pistes, à vérifier.</li>
+<li><strong>06:51</strong> Première piste : en Algérie, les prix de
+l’énergie sont fixés par l’État. Le consommateur ne voit pas le prix
+mondial.</li>
+<li><strong>07:02</strong> Seconde piste : l’Algérie vend du pétrole. Un
+Brent cher apporte des recettes.</li>
+<li><strong>07:10</strong> Elles peuvent agir sur le dinar, sur les
+importations, sur la dépense publique. Par d’autres chemins, avec
+d’autres délais.</li>
+<li><strong>07:21</strong> Et attention. Ne rien voir n’est pas prouver
+qu’il n’y a rien.</li>
+<li><strong>07:26</strong> Avec 35 années, l’intervalle va de moins 0,38
+à 0,28. Un effet modéré peut rester caché.</li>
+<li><strong>07:37</strong> Retenons. Un facteur commun, c’est une seule
+série, qui résume tous les pays.</li>
+<li><strong>07:44</strong> On le compare au hasard. Puis on refait le
+calcul en variation, pour écarter les tendances.</li>
+<li><strong>07:53</strong> D’une année à l’autre, l’Algérie suit très
+peu le monde.</li>
+<li><strong>07:59</strong> Et un facteur résume. Il ne dit pas la
+cause.</li>
+<li><strong>08:05</strong> À vous. a : réduisez la série 3, 5, 3, 5. b :
+quatre pays ont pour R deux 0,9, 0,6, 0,3 et 0,2. Quelle est la part du
+facteur ? c :</li>
+<li><strong>08:17</strong> un pays a une moyenne de 4 %. Le facteur vaut
+2,5, et chaque unité ajoute 0,8 point.</li>
+<li><strong>08:24</strong> L’inflation est de 5 %. Quel est le morceau
+propre au pays ?</li>
+<li><strong>08:30</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>08:35</strong> a : la moyenne est 4, l’écart type 1. On
+trouve moins 1, 1, moins 1, 1. b : la moyenne des quatre, soit 50
+%.</li>
+<li><strong>08:44</strong> c : 5 moins 4, moins 2, soit moins 1. Le pays
+a fait mieux que ce que le monde laissait attendre.</li>
+<li><strong>08:54</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

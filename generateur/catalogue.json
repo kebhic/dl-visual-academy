@@ -434,6 +434,10 @@
   "m8-s04": {
    "titre": "Données réelles.",
    "texte": "PIB et émissions de CO2 par habitant de 162 pays, dont l'Algérie, 1990 à 2022 (Our World in Data, licence CC BY, d'après le Maddison Project 2023 et le Global Carbon Budget) ; inflation annuelle de 89 pays, 1990 à 2025 (Banque mondiale, licence CC BY 4.0). Le PIB des années de test est supposé connu. Le réseau ne bat le témoin « rester à 2012 » que s'il part du dernier niveau connu, et dans 89 pays sur 162 ; pour l'inflation, connaître le pays n'aide pas. Les calculs à la main sont inventés."
+  },
+  "m8-s05": {
+   "titre": "Données réelles.",
+   "texte": "Inflation annuelle de 89 pays, dont l'Algérie, 1990 à 2025 (Banque mondiale, licence CC BY 4.0) ; prix moyen annuel du Brent, 1989 à 2025 (U.S. Energy Information Administration, domaine public). Une partie du TP est une simulation (89 pays sans aucun lien) ; les calculs à la main sont inventés. Le facteur commun résume, il ne prouve pas de cause : l'inflation algérienne le suit à 44 % en niveau, mais à 3 % seulement d'une année à la suivante."
   }
  },
  "parties": [

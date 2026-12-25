@@ -1,0 +1,277 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:11.967
+Bienvenue. En 2022, les prix ont monté presque partout.
+
+2
+00:00:12.767 --> 00:00:15.767
+En Algérie aussi : 9,27 %.
+
+3
+00:00:16.567 --> 00:00:22.467
+Est-ce le monde ? Est-ce l'Algérie ? Et le pétrole, dans tout cela ?
+
+4
+00:00:24.967 --> 00:00:32.333
+À la fin, vous saurez : un, construire un facteur commun à plusieurs pays, à la main.
+
+5
+00:00:33.133 --> 00:00:38.867
+Deux : partager une année en trois. La moyenne, le monde, le pays.
+
+6
+00:00:39.667 --> 00:00:46.000
+Trois : contrôler ce résultat, contre le hasard, et contre les tendances.
+
+7
+00:00:46.800 --> 00:00:51.033
+Quatre : dire, prudemment, ce qui vient du monde.
+
+8
+00:00:52.833 --> 00:01:02.833
+Trois pays, quatre années. Chaque série a déjà une moyenne de 0, et un écart type de 1. On dit qu'elle est réduite.
+
+9
+00:01:03.633 --> 00:01:07.167
+Le pays A monte, descend, monte, descend.
+
+10
+00:01:07.967 --> 00:01:10.967
+Le pays B fait la même chose.
+
+11
+00:01:11.767 --> 00:01:14.733
+Le pays C suit son propre chemin.
+
+12
+00:01:15.533 --> 00:01:23.967
+Une première idée : faire la moyenne. Son lien au carré est de 0,8 avec A et B, et de 0,2 avec C.
+
+13
+00:01:24.767 --> 00:01:30.500
+Cette moyenne est un premier facteur commun. Peut-on faire mieux ?
+
+14
+00:01:32.300 --> 00:01:43.067
+L'idée : écouter davantage les pays qui ressemblent aux autres. Le lien entre A et B vaut 1. Le pays C n'est lié à personne.
+
+15
+00:01:43.867 --> 00:01:46.867
+Au départ, chacun compte pour 1.
+
+16
+00:01:47.667 --> 00:01:55.133
+Au premier tour, A reçoit son poids, plus celui de B : 2. C ne reçoit que le sien : 1.
+
+17
+00:01:55.933 --> 00:02:00.267
+Au deuxième tour, A et B passent à 4. C reste à 1.
+
+18
+00:02:01.067 --> 00:02:06.367
+Puis 8, et ainsi de suite. Le poids de C devient négligeable.
+
+19
+00:02:07.167 --> 00:02:15.067
+Le facteur est donc la série commune à A et B. Il les explique en entier, et C pas du tout.
+
+20
+00:02:15.867 --> 00:02:20.733
+Sa part, c'est la moyenne : 2 divisé par 3, soit 66,7 %.
+
+21
+00:02:22.533 --> 00:02:30.767
+Passons aux données réelles : l'inflation de 89 pays, de 1990 à 2025. Chaque série est réduite.
+
+22
+00:02:31.567 --> 00:02:37.567
+En bleu, le facteur commun. Il est fort en 1990, en 2008, et en 2022.
+
+23
+00:02:38.367 --> 00:02:44.533
+En jaune, l'Algérie : la grande hausse des années 1990, puis la baisse.
+
+24
+00:02:45.333 --> 00:02:51.767
+Ce facteur accompagne 38,4 % des mouvements, en moyenne. Est-ce beaucoup ?
+
+25
+00:02:53.567 --> 00:03:01.533
+Attention : un facteur trouve toujours quelque chose, même entre des séries sans aucun lien.
+
+26
+00:03:02.333 --> 00:03:07.487
+Alors, décalons chaque pays d'un nombre d'années au hasard.
+
+27
+00:03:07.487 --> 00:03:15.000
+Son histoire reste la même. Mais ses années ne correspondent plus à celles des autres.
+
+28
+00:03:16.300 --> 00:03:21.067
+En niveau : le vrai facteur, 38,4 %. Le hasard, 13,6 %.
+
+29
+00:03:21.867 --> 00:03:29.167
+D'une année à la suivante : 33,1 % contre 8,5 %. Le vrai facteur est bien au-dessus.
+
+30
+00:03:29.967 --> 00:03:32.967
+Sommes-nous rassurés ? Pas encore.
+
+31
+00:03:34.767 --> 00:03:43.867
+Fabriquons 89 pays sans aucun lien. Chacun a sa propre baisse lente de l'inflation, et son propre hasard.
+
+32
+00:03:44.667 --> 00:03:56.833
+Cherchons leur facteur commun. En niveau, il pèse 33,8 %. Presque autant que dans les vraies données ! Pourtant, ces pays ne se parlent pas.
+
+33
+00:03:57.633 --> 00:04:03.800
+Mais d'une année à la suivante, il tombe à 9,2 % : le niveau du hasard.
+
+34
+00:04:04.600 --> 00:04:14.767
+Deux séries qui baissent ont un lien fort, même si rien ne les relie. Le remède est simple : regarder les variations.
+
+35
+00:04:15.567 --> 00:04:23.100
+Or, en variation, les vrais pays restent à 33,1 %. Le facteur mondial existe donc bien.
+
+36
+00:04:24.900 --> 00:04:34.100
+Qui suit le monde ? Pour chaque pays, on calcule le facteur sans lui. Sinon, il serait comparé à lui-même.
+
+37
+00:04:34.900 --> 00:04:38.000
+L'Italie suit le monde de très près.
+
+38
+00:04:38.800 --> 00:04:41.800
+La France aussi.
+
+39
+00:04:42.600 --> 00:04:45.567
+Le Maroc, un peu moins.
+
+40
+00:04:46.367 --> 00:04:54.600
+Et l'Algérie : 44 % en niveau depuis 1990. 18 % depuis 2000. Et 3 %, d'une année à la suivante.
+
+41
+00:04:55.400 --> 00:05:03.200
+On pourrait écrire : le monde explique 44 % de l'inflation algérienne. Ce serait trompeur.
+
+42
+00:05:04.000 --> 00:05:14.233
+Dans les années 1990, l'inflation a baissé en Algérie, et aussi ailleurs. Deux baisses en même temps ne prouvent rien.
+
+43
+00:05:15.033 --> 00:05:23.700
+En variation, l'Algérie est 83e sur 89. C'est l'un des pays qui suivent le moins le facteur mondial.
+
+44
+00:05:25.500 --> 00:05:32.100
+On peut maintenant partager une année en trois. Pour l'Algérie, depuis 2000.
+
+45
+00:05:32.900 --> 00:05:43.500
+En 2012 : 8,89 %. La moyenne fait 4,32. Le monde, presque rien. Le pays, 4,56 points. C'est une hausse propre à l'Algérie.
+
+46
+00:05:44.300 --> 00:05:49.667
+En 2022 : 9,27 %. Le monde apporte 3,08 points. Le pays, 1,86.
+
+47
+00:05:50.467 --> 00:05:56.800
+En 2025 : 1,42 %. Le monde retire 0,40. Le pays, lui, retire 2,50 points.
+
+48
+00:05:57.600 --> 00:06:08.467
+Prudence : c'est une comptabilité, pas une preuve de cause. Et le lien est fragile : 0,42, avec un intervalle de 0,04 à 0,70.
+
+49
+00:06:10.267 --> 00:06:20.167
+Et le pétrole ? Chaque point est une année. En bas, la variation du prix du Brent. À gauche, celle de l'inflation.
+
+50
+00:06:20.967 --> 00:06:27.467
+En France, le lien est net : 0,60. Quand le Brent monte, l'inflation monte.
+
+51
+00:06:28.267 --> 00:06:32.333
+En Algérie, on ne voit aucun lien : moins 0,05.
+
+52
+00:06:33.133 --> 00:06:40.433
+En France, un Brent plus cher de 10 % va avec un quart de point d'inflation en plus.
+
+53
+00:06:42.233 --> 00:06:50.667
+Pourquoi ne voit-on rien en Algérie ? Nos données ne le disent pas. Voici des pistes, à vérifier.
+
+54
+00:06:51.467 --> 00:07:01.700
+Première piste : en Algérie, les prix de l'énergie sont fixés par l'État. Le consommateur ne voit pas le prix mondial.
+
+55
+00:07:02.500 --> 00:07:09.267
+Seconde piste : l'Algérie vend du pétrole. Un Brent cher apporte des recettes.
+
+56
+00:07:10.067 --> 00:07:20.733
+Elles peuvent agir sur le dinar, sur les importations, sur la dépense publique. Par d'autres chemins, avec d'autres délais.
+
+57
+00:07:21.533 --> 00:07:26.948
+Et attention. Ne rien voir n'est pas prouver qu'il n'y a rien.
+
+58
+00:07:26.948 --> 00:07:34.633
+Avec 35 années, l'intervalle va de moins 0,38 à 0,28. Un effet modéré peut rester caché.
+
+59
+00:07:37.333 --> 00:07:44.000
+Retenons. Un facteur commun, c'est une seule série, qui résume tous les pays.
+
+60
+00:07:44.800 --> 00:07:52.700
+On le compare au hasard. Puis on refait le calcul en variation, pour écarter les tendances.
+
+61
+00:07:53.500 --> 00:07:58.367
+D'une année à l'autre, l'Algérie suit très peu le monde.
+
+62
+00:07:59.167 --> 00:08:03.067
+Et un facteur résume. Il ne dit pas la cause.
+
+63
+00:08:05.667 --> 00:08:17.090
+À vous. a : réduisez la série 3, 5, 3, 5. b : quatre pays ont pour R deux 0,9, 0,6, 0,3 et 0,2. Quelle est la part du facteur ? c :
+
+64
+00:08:17.090 --> 00:08:24.465
+un pays a une moyenne de 4 %. Le facteur vaut 2,5, et chaque unité ajoute 0,8 point.
+
+65
+00:08:24.465 --> 00:08:29.733
+L'inflation est de 5 %. Quel est le morceau propre au pays ?
+
+66
+00:08:30.533 --> 00:08:34.433
+Mettez la vidéo en pause. Voici les réponses.
+
+67
+00:08:35.233 --> 00:08:44.740
+a : la moyenne est 4, l'écart type 1. On trouve moins 1, 1, moins 1, 1. b : la moyenne des quatre, soit 50 %.
+
+68
+00:08:44.740 --> 00:08:53.200
+c : 5 moins 4, moins 2, soit moins 1. Le pays a fait mieux que ce que le monde laissait attendre.
+
+69
+00:08:54.000 --> 00:08:58.933
+Les références sont dans le chapitre de cours. À bientôt.
