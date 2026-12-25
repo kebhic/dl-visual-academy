@@ -1,0 +1,289 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:12.733
+Bienvenue. Un étudiant n'a que 100 réponses à son questionnaire.
+
+2
+00:00:13.533 --> 00:00:17.267
+Un outil lui propose d'en fabriquer 10 000.
+
+3
+00:00:18.067 --> 00:00:25.800
+Son tableau devient magnifique. Tout est très significatif. A-t-il appris quelque chose ?
+
+4
+00:00:28.300 --> 00:00:33.833
+À la fin, vous saurez : un, montrer qu'une copie n'apprend rien.
+
+5
+00:00:34.633 --> 00:00:38.100
+Deux : reconnaître une fausse précision.
+
+6
+00:00:38.900 --> 00:00:42.967
+Trois : dire quand une invention aide vraiment.
+
+7
+00:00:43.767 --> 00:00:46.867
+Quatre : faire le bilan du module 9.
+
+8
+00:00:48.667 --> 00:00:55.267
+Commençons à la main. Quatre vrais nombres : 1, 3, 5 et 7. La moyenne est 4.
+
+9
+00:00:56.067 --> 00:01:01.800
+L'écart type est de 2,58. L'erreur type de la moyenne est de 1,29.
+
+10
+00:01:02.600 --> 00:01:07.533
+Recopions chaque nombre cent fois. Nous avons 400 lignes.
+
+11
+00:01:08.333 --> 00:01:16.400
+La moyenne est toujours 4. Mais l'erreur type annoncée tombe à 0,112. Douze fois plus petite.
+
+12
+00:01:17.200 --> 00:01:23.967
+La réponse n'a pas changé. Seule notre confiance a changé, et elle est fausse.
+
+13
+00:01:25.767 --> 00:01:35.567
+De vrais salariés, maintenant. Trente chercheurs ont chacun 100 personnes. Chacun estime le rendement des études.
+
+14
+00:01:36.367 --> 00:01:46.867
+Chaque trait est un intervalle à 95 %. La ligne verte est la vérité : 0,086. Presque tous les intervalles la contiennent.
+
+15
+00:01:48.367 --> 00:01:54.313
+Chacun ajoute 1 000 salariés inventés à partir de ses 100 personnes.
+
+16
+00:01:54.313 --> 00:02:01.133
+Les intervalles deviennent très courts. En rouge, ceux qui manquent la vérité.
+
+17
+00:02:01.933 --> 00:02:10.167
+Sur 200 essais, l'intervalle contient la vérité 94 fois sur 100. Avec les inventions : 36 fois.
+
+18
+00:02:11.967 --> 00:02:16.133
+Comparons l'erreur réelle, et l'erreur annoncée.
+
+19
+00:02:16.933 --> 00:02:24.400
+Avec 100 vrais salariés : l'erreur réelle est de 0,018. L'erreur annoncée est honnête.
+
+20
+00:02:25.200 --> 00:02:28.200
+Ajoutons 100 inventés.
+
+21
+00:02:29.000 --> 00:02:31.967
+1 000 inventés.
+
+22
+00:02:32.767 --> 00:02:41.433
+10 000 inventés : l'erreur réelle est toujours de 0,018. L'erreur annoncée est dix fois trop petite.
+
+23
+00:02:42.233 --> 00:02:49.767
+Les inventions sortent des 100 personnes. Elles répètent leurs erreurs, avec assurance.
+
+24
+00:02:50.567 --> 00:02:55.600
+Pour réparer, il faut compter seulement les vraies lignes.
+
+25
+00:02:57.400 --> 00:03:04.267
+Une invention peut-elle valoir mieux que des vraies données ? Oui, dans un cas.
+
+26
+00:03:05.067 --> 00:03:10.700
+Avec 100 vrais salariés, l'erreur est de 0,013, sur vingt essais.
+
+27
+00:03:11.500 --> 00:03:16.967
+Avec 8 000 inventés à partir de ces 100 : 0,014. Rien de mieux.
+
+28
+00:03:17.767 --> 00:03:25.733
+Avec un fichier inventé à partir de 20 000 autres personnes, celui de la séance 9.5 : 0,005.
+
+29
+00:03:26.533 --> 00:03:34.700
+Mais ce n'est pas l'invention qui aide. Ce sont les 20 000 vraies personnes, cachées derrière.
+
+30
+00:03:35.500 --> 00:03:41.233
+Une donnée inventée ne contient que ce que son modèle savait déjà.
+
+31
+00:03:43.033 --> 00:03:54.500
+Une petite banque a peu de dossiers. Elle veut reconnaître les mauvais payeurs. Un score de 1 est parfait ; 0,5, c'est pile ou face.
+
+32
+00:03:55.300 --> 00:04:03.159
+60 dossiers : 0,719. On ajoute 2 000 dossiers bougés au hasard : 0,769. L'invention aide !
+
+33
+00:04:03.159 --> 00:04:11.367
+Mais regardez la dernière colonne. Une simple pénalité, sans rien inventer, donne aussi 0,769.
+
+34
+00:04:12.167 --> 00:04:16.233
+200 dossiers : l'invention n'apporte plus rien.
+
+35
+00:04:17.033 --> 00:04:20.567
+1 000 dossiers : elle fait perdre un peu.
+
+36
+00:04:21.367 --> 00:04:33.267
+Ajouter des copies bougées revient à punir les grands coefficients. L'invention n'apporte pas d'information. Elle apporte de la prudence.
+
+37
+00:04:35.067 --> 00:04:45.067
+Les mauvais payeurs sont rares : 29 %. On conseille souvent d'en inventer, pour équilibrer. C'est la méthode SMOTE.
+
+38
+00:04:45.867 --> 00:04:51.500
+Avec les vrais dossiers, on repère la moitié des mauvais payeurs.
+
+39
+00:04:52.300 --> 00:05:02.800
+Avec les inventés : 75 %. Formidable ? Le modèle annonce maintenant 40,9 % de mauvais payeurs. Il y en a 27 % à l'examen.
+
+40
+00:05:03.600 --> 00:05:12.367
+Et voici la surprise. Sans rien inventer, baissons simplement le seuil : 76 %, et des chances justes.
+
+41
+00:05:13.167 --> 00:05:17.933
+Baisser le seuil suffit. Et les chances restent justes.
+
+42
+00:05:19.733 --> 00:05:28.933
+Voici enfin un cas où l'invention aide vraiment. Un réseau apprend sur 1 000 photos, toutes bien centrées.
+
+43
+00:05:29.733 --> 00:05:37.733
+Mais à l'examen, les photos sont déplacées d'un point. Fabriquons donc des copies déplacées.
+
+44
+00:05:38.533 --> 00:05:41.900
+Sans elles : 49,8 % de bonnes réponses.
+
+45
+00:05:42.700 --> 00:05:45.667
+Avec elles : 76,5 %.
+
+46
+00:05:46.467 --> 00:05:56.900
+Pourquoi ? Parce que nous savions une chose que les photos ne disaient pas : une chaussure déplacée reste une chaussure.
+
+47
+00:05:57.700 --> 00:06:06.033
+Et si l'examen porte sur des photos centrées, ces copies n'aident pas : 78,2, au lieu de 79,4 %.
+
+48
+00:06:07.833 --> 00:06:18.433
+Un réseau apprend sur 1 000 vrais salariés, et en invente 1 000. Le suivant apprend sur ces inventions. Et ainsi de suite.
+
+49
+00:06:19.233 --> 00:06:24.433
+Voici les vrais salariés : leur expérience, et leur salaire.
+
+50
+00:06:25.233 --> 00:06:28.433
+Première génération : presque pareil.
+
+51
+00:06:29.233 --> 00:06:33.033
+Troisième génération : le nuage se resserre.
+
+52
+00:06:33.833 --> 00:06:38.433
+Sixième génération : les personnes rares ont disparu.
+
+53
+00:06:39.233 --> 00:06:43.467
+L'écart type du salaire est tombé de 1,02 à 0,65.
+
+54
+00:06:44.267 --> 00:06:54.267
+Si l'on garde les vraies données à chaque fois, la chute est bien plus petite : 0,86. Les vraies données protègent.
+
+55
+00:06:56.067 --> 00:06:59.067
+Faisons le bilan du module.
+
+56
+00:06:59.867 --> 00:07:05.500
+Résumer : la courbe bat la droite, si les exemples sont nombreux.
+
+57
+00:07:06.300 --> 00:07:11.167
+Repérer l'étrange : oui. Mais étrange n'est pas mauvais.
+
+58
+00:07:11.967 --> 00:07:16.900
+Tirer une invention au sort : oui, si l'on sait où tirer.
+
+59
+00:07:17.700 --> 00:07:22.133
+Créer à partir du bruit : oui, avec un petit biais.
+
+60
+00:07:22.933 --> 00:07:28.400
+Protéger : pas les personnes rares, sans une promesse chiffrée.
+
+61
+00:07:29.200 --> 00:07:35.000
+Aider à apprendre : seulement si une connaissance vient d'ailleurs.
+
+62
+00:07:35.800 --> 00:07:40.233
+Une donnée inventée ne remplace jamais une enquête.
+
+63
+00:07:42.933 --> 00:07:52.133
+Avant d'utiliser des données inventées, posez quatre questions. De quelles vraies données viennent-elles ?
+
+64
+00:07:52.933 --> 00:07:58.233
+Quelle connaissance ajoutent-elles, que mon fichier n'a pas ?
+
+65
+00:07:59.033 --> 00:08:04.233
+Une méthode simple, sans invention, ferait-elle aussi bien ?
+
+66
+00:08:05.033 --> 00:08:10.233
+Et l'examen est-il fait sur de vraies données, jamais vues ?
+
+67
+00:08:12.833 --> 00:08:23.210
+À vous. a : un tableau a 1 000 lignes, dont 900 inventées à partir des 100 autres. L'erreur type annoncée est de 0,005.
+
+68
+00:08:23.210 --> 00:08:32.367
+Quelle est la vraie ? b : 1 000 dossiers, dont 270 mauvais. Combien faut-il en inventer pour équilibrer ?
+
+69
+00:08:33.167 --> 00:08:37.067
+Mettez la vidéo en pause. Voici les réponses.
+
+70
+00:08:37.867 --> 00:08:44.342
+a : on multiplie par la racine de 10 : environ 0,016. Trois fois plus. b :
+
+71
+00:08:44.342 --> 00:08:50.467
+730 moins 270, soit 460. Mais souvenez-vous : baisser le seuil suffit.
+
+72
+00:08:51.267 --> 00:08:58.367
+Les références sont dans le chapitre de cours. Le module 9 est terminé. À bientôt.

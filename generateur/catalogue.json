@@ -489,6 +489,10 @@
   "m9-s05": {
    "titre": "Salariés réels, sans noms ; fichiers fabriqués par bruit ou par modèle.",
    "texte": "28 155 hommes salariés, États-Unis, mars 1988 (Current Population Survey, jeu CPS1988 du paquet R « AER ») : un fichier public, déjà sans noms, qui ne décrit pas l'Algérie ; personne n'y est identifié. Les salariés bougés par un bruit, ou créés par un modèle, sont fabriqués. Les calculs à la main sont inventés. L'enquêteur de la séance est simple : son échec ne prouve pas qu'un fichier est protégé. Ce cours n'est pas un avis juridique."
+  },
+  "m9-s06": {
+   "titre": "Données réelles ; toutes les lignes et photos ajoutées sont fabriquées.",
+   "texte": "28 155 hommes salariés, États-Unis, mars 1988 (Current Population Survey, jeu CPS1988 du paquet R « AER ») ; 4 454 crédits, dont le pays, la date et la banque ne sont pas documentés ; 12 000 photos de Fashion-MNIST (Xiao, Rasul et Vollgraf, 2017 ; licence MIT). Rien de cela ne décrit l'Algérie. Tous les salariés, dossiers et photos ajoutés sont fabriqués ; les examens se font toujours sur de vraies données jamais vues, parfois déplacées d'un point. Les calculs à la main sont inventés."
   }
  },
  "parties": [

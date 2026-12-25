@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 9.6 — Les données inventées aident-elles ? · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 9 · Résumer et créer des données</a> › Séance 9.6</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 9 · Séance 9.6 sur 6 · 9 min 01 s</p>
+<h1>Les données inventées aident-elles ?</h1>
+<p class='avertissement' role='note'><strong>Données réelles ; toutes les lignes et photos ajoutées sont fabriquées.</strong> 28 155 hommes salariés, États-Unis, mars 1988 (Current Population Survey, jeu CPS1988 du paquet R « AER ») ; 4 454 crédits, dont le pays, la date et la banque ne sont pas documentés ; 12 000 photos de Fashion-MNIST (Xiao, Rasul et Vollgraf, 2017 ; licence MIT). Rien de cela ne décrit l&#x27;Algérie. Tous les salariés, dossiers et photos ajoutés sont fabriqués ; les examens se font toujours sur de vraies données jamais vues, parfois déplacées d&#x27;un point. Les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m9-s06/affiche.jpg" data-hls="../../../media/m9-s06/index.m3u8" aria-label="Les données inventées aident-elles ?">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m9-s06/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M9_S06_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M9_S06_cours.pdf · 315 Ko</span></li>
+<li><a href='docs/DLVA_M9_S06_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M9_S06_exercices.pdf · 228 Ko</span></li>
+<li><a href='docs/DLVA_M9_S06_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M9_S06_tp.pdf · 431 Ko</span></li>
+<li><a href='docs/DLVA_M9_S06_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M9_S06_synthese.pdf · 168 Ko</span></li>
+<li><a href='docs/articles.gz' download>Données (compressées)</a> <span>articles.gz · 5,0 Mo</span></li>
+<li><a href='docs/cps1988.csv' download>Données</a> <span>cps1988.csv · 869 Ko</span></li>
+<li><a href='docs/credit.csv' download>Données</a> <span>credit.csv · 260 Ko</span></li>
+<li><a href='docs/tp_m9s06.R' download>Programme R</a> <span>tp_m9s06.R · 17 Ko</span></li>
+<li><a href='docs/tp_m9s06.py' download>Programme Python</a> <span>tp_m9s06.py · 17 Ko</span></li>
+<li><a href='docs/DLVA_M9_S06_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M9_S06_documents.zip · 6,5 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Un étudiant n’a que 100 réponses à
+son questionnaire.</li>
+<li><strong>00:13</strong> Un outil lui propose d’en fabriquer 10
+000.</li>
+<li><strong>00:18</strong> Son tableau devient magnifique. Tout est très
+significatif. A-t-il appris quelque chose ?</li>
+<li><strong>00:28</strong> À la fin, vous saurez : un, montrer qu’une
+copie n’apprend rien.</li>
+<li><strong>00:34</strong> Deux : reconnaître une fausse précision.</li>
+<li><strong>00:38</strong> Trois : dire quand une invention aide
+vraiment.</li>
+<li><strong>00:43</strong> Quatre : faire le bilan du module 9.</li>
+<li><strong>00:48</strong> Commençons à la main. Quatre vrais nombres :
+1, 3, 5 et 7. La moyenne est 4.</li>
+<li><strong>00:56</strong> L’écart type est de 2,58. L’erreur type de la
+moyenne est de 1,29.</li>
+<li><strong>01:02</strong> Recopions chaque nombre cent fois. Nous avons
+400 lignes.</li>
+<li><strong>01:08</strong> La moyenne est toujours 4. Mais l’erreur type
+annoncée tombe à 0,112. Douze fois plus petite.</li>
+<li><strong>01:17</strong> La réponse n’a pas changé. Seule notre
+confiance a changé, et elle est fausse.</li>
+<li><strong>01:25</strong> De vrais salariés, maintenant. Trente
+chercheurs ont chacun 100 personnes. Chacun estime le rendement des
+études.</li>
+<li><strong>01:36</strong> Chaque trait est un intervalle à 95 %. La
+ligne verte est la vérité : 0,086. Presque tous les intervalles la
+contiennent.</li>
+<li><strong>01:48</strong> Chacun ajoute 1 000 salariés inventés à
+partir de ses 100 personnes.</li>
+<li><strong>01:54</strong> Les intervalles deviennent très courts. En
+rouge, ceux qui manquent la vérité.</li>
+<li><strong>02:01</strong> Sur 200 essais, l’intervalle contient la
+vérité 94 fois sur 100. Avec les inventions : 36 fois.</li>
+<li><strong>02:11</strong> Comparons l’erreur réelle, et l’erreur
+annoncée.</li>
+<li><strong>02:16</strong> Avec 100 vrais salariés : l’erreur réelle est
+de 0,018. L’erreur annoncée est honnête.</li>
+<li><strong>02:25</strong> Ajoutons 100 inventés.</li>
+<li><strong>02:29</strong> 1 000 inventés.</li>
+<li><strong>02:32</strong> 10 000 inventés : l’erreur réelle est
+toujours de 0,018. L’erreur annoncée est dix fois trop petite.</li>
+<li><strong>02:42</strong> Les inventions sortent des 100 personnes.
+Elles répètent leurs erreurs, avec assurance.</li>
+<li><strong>02:50</strong> Pour réparer, il faut compter seulement les
+vraies lignes.</li>
+<li><strong>02:57</strong> Une invention peut-elle valoir mieux que des
+vraies données ? Oui, dans un cas.</li>
+<li><strong>03:05</strong> Avec 100 vrais salariés, l’erreur est de
+0,013, sur vingt essais.</li>
+<li><strong>03:11</strong> Avec 8 000 inventés à partir de ces 100 :
+0,014. Rien de mieux.</li>
+<li><strong>03:17</strong> Avec un fichier inventé à partir de 20 000
+autres personnes, celui de la séance 9.5 : 0,005.</li>
+<li><strong>03:26</strong> Mais ce n’est pas l’invention qui aide. Ce
+sont les 20 000 vraies personnes, cachées derrière.</li>
+<li><strong>03:35</strong> Une donnée inventée ne contient que ce que
+son modèle savait déjà.</li>
+<li><strong>03:43</strong> Une petite banque a peu de dossiers. Elle
+veut reconnaître les mauvais payeurs. Un score de 1 est parfait ; 0,5,
+c’est pile ou face.</li>
+<li><strong>03:55</strong> 60 dossiers : 0,719. On ajoute 2 000 dossiers
+bougés au hasard : 0,769. L’invention aide !</li>
+<li><strong>04:03</strong> Mais regardez la dernière colonne. Une simple
+pénalité, sans rien inventer, donne aussi 0,769.</li>
+<li><strong>04:12</strong> 200 dossiers : l’invention n’apporte plus
+rien.</li>
+<li><strong>04:17</strong> 1 000 dossiers : elle fait perdre un
+peu.</li>
+<li><strong>04:21</strong> Ajouter des copies bougées revient à punir
+les grands coefficients. L’invention n’apporte pas d’information. Elle
+apporte de la prudence.</li>
+<li><strong>04:35</strong> Les mauvais payeurs sont rares : 29 %. On
+conseille souvent d’en inventer, pour équilibrer. C’est la méthode
+SMOTE.</li>
+<li><strong>04:45</strong> Avec les vrais dossiers, on repère la moitié
+des mauvais payeurs.</li>
+<li><strong>04:52</strong> Avec les inventés : 75 %. Formidable ? Le
+modèle annonce maintenant 40,9 % de mauvais payeurs. Il y en a 27 % à
+l’examen.</li>
+<li><strong>05:03</strong> Et voici la surprise. Sans rien inventer,
+baissons simplement le seuil : 76 %, et des chances justes.</li>
+<li><strong>05:13</strong> Baisser le seuil suffit. Et les chances
+restent justes.</li>
+<li><strong>05:19</strong> Voici enfin un cas où l’invention aide
+vraiment. Un réseau apprend sur 1 000 photos, toutes bien centrées.</li>
+<li><strong>05:29</strong> Mais à l’examen, les photos sont déplacées
+d’un point. Fabriquons donc des copies déplacées.</li>
+<li><strong>05:38</strong> Sans elles : 49,8 % de bonnes réponses.</li>
+<li><strong>05:42</strong> Avec elles : 76,5 %.</li>
+<li><strong>05:46</strong> Pourquoi ? Parce que nous savions une chose
+que les photos ne disaient pas : une chaussure déplacée reste une
+chaussure.</li>
+<li><strong>05:57</strong> Et si l’examen porte sur des photos centrées,
+ces copies n’aident pas : 78,2, au lieu de 79,4 %.</li>
+<li><strong>06:07</strong> Un réseau apprend sur 1 000 vrais salariés,
+et en invente 1 000. Le suivant apprend sur ces inventions. Et ainsi de
+suite.</li>
+<li><strong>06:19</strong> Voici les vrais salariés : leur expérience,
+et leur salaire.</li>
+<li><strong>06:25</strong> Première génération : presque pareil.</li>
+<li><strong>06:29</strong> Troisième génération : le nuage se
+resserre.</li>
+<li><strong>06:33</strong> Sixième génération : les personnes rares ont
+disparu.</li>
+<li><strong>06:39</strong> L’écart type du salaire est tombé de 1,02 à
+0,65.</li>
+<li><strong>06:44</strong> Si l’on garde les vraies données à chaque
+fois, la chute est bien plus petite : 0,86. Les vraies données
+protègent.</li>
+<li><strong>06:56</strong> Faisons le bilan du module.</li>
+<li><strong>06:59</strong> Résumer : la courbe bat la droite, si les
+exemples sont nombreux.</li>
+<li><strong>07:06</strong> Repérer l’étrange : oui. Mais étrange n’est
+pas mauvais.</li>
+<li><strong>07:11</strong> Tirer une invention au sort : oui, si l’on
+sait où tirer.</li>
+<li><strong>07:17</strong> Créer à partir du bruit : oui, avec un petit
+biais.</li>
+<li><strong>07:22</strong> Protéger : pas les personnes rares, sans une
+promesse chiffrée.</li>
+<li><strong>07:29</strong> Aider à apprendre : seulement si une
+connaissance vient d’ailleurs.</li>
+<li><strong>07:35</strong> Une donnée inventée ne remplace jamais une
+enquête.</li>
+<li><strong>07:42</strong> Avant d’utiliser des données inventées, posez
+quatre questions. De quelles vraies données viennent-elles ?</li>
+<li><strong>07:52</strong> Quelle connaissance ajoutent-elles, que mon
+fichier n’a pas ?</li>
+<li><strong>07:59</strong> Une méthode simple, sans invention,
+ferait-elle aussi bien ?</li>
+<li><strong>08:05</strong> Et l’examen est-il fait sur de vraies
+données, jamais vues ?</li>
+<li><strong>08:12</strong> À vous. a : un tableau a 1 000 lignes, dont
+900 inventées à partir des 100 autres. L’erreur type annoncée est de
+0,005.</li>
+<li><strong>08:23</strong> Quelle est la vraie ? b : 1 000 dossiers,
+dont 270 mauvais. Combien faut-il en inventer pour équilibrer ?</li>
+<li><strong>08:33</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>08:37</strong> a : on multiplie par la racine de 10 :
+environ 0,016. Trois fois plus. b :</li>
+<li><strong>08:44</strong> 730 moins 270, soit 460. Mais souvenez-vous :
+baisser le seuil suffit.</li>
+<li><strong>08:51</strong> Les références sont dans le chapitre de
+cours. Le module 9 est terminé. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
