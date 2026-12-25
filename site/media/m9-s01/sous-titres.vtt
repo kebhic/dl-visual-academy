@@ -1,0 +1,233 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:14.067
+Bienvenue. Voici une petite photo : un pantalon. Elle est faite de 196 nombres.
+
+2
+00:00:14.867 --> 00:00:18.867
+Peut-on garder l'essentiel avec deux nombres ?
+
+3
+00:00:19.667 --> 00:00:23.033
+Et comment savoir ce que l'on a perdu ?
+
+4
+00:00:25.533 --> 00:00:31.167
+À la fin, vous saurez : un, coder et décoder un point, à la main.
+
+5
+00:00:31.967 --> 00:00:35.700
+Deux : expliquer ce qu'est un autoencodeur.
+
+6
+00:00:36.500 --> 00:00:41.367
+Trois : dire quand la courbe aide, et quand elle trompe.
+
+7
+00:00:42.167 --> 00:00:47.367
+Quatre : comparer deux résumés, sur des données jamais vues.
+
+8
+00:00:49.167 --> 00:00:55.133
+Un point a deux coordonnées : 2 et 1. Résumons-le par un seul nombre.
+
+9
+00:00:55.933 --> 00:00:59.233
+On choisit une direction : 0,8 et 0,6.
+
+10
+00:01:00.033 --> 00:01:05.933
+Coder : 0,8 fois 2, plus 0,6 fois 1. On trouve 2,2. C'est le résumé.
+
+11
+00:01:06.733 --> 00:01:12.967
+Décoder : 2,2 fois la direction. On trouve 1,76 et 1,32. C'est la copie.
+
+12
+00:01:13.767 --> 00:01:19.933
+L'erreur est le carré de la distance entre le point et sa copie : 0,16.
+
+13
+00:01:20.733 --> 00:01:30.267
+La direction qui donne la plus petite erreur pour tous les points s'appelle la première composante principale.
+
+14
+00:01:32.067 --> 00:01:38.300
+Voici trois points, sur une courbe. La meilleure droite est horizontale.
+
+15
+00:01:39.100 --> 00:01:45.433
+Elle garde 75 % de la dispersion. Elle ne voit pas la seconde coordonnée.
+
+16
+00:01:46.233 --> 00:01:56.733
+Pourtant, un seul nombre suffit. Le code, c'est la première coordonnée. Le décodeur calcule la seconde : c'est son carré.
+
+17
+00:01:57.533 --> 00:02:02.400
+On retrouve exactement les trois points. On garde 100 %.
+
+18
+00:02:03.200 --> 00:02:08.733
+Un décodeur courbe peut donc faire beaucoup mieux qu'une droite.
+
+19
+00:02:10.533 --> 00:02:15.467
+Prenons un réseau. On lui demande de recopier son entrée.
+
+20
+00:02:16.267 --> 00:02:21.300
+À l'entrée, les 196 nombres de la photo. Puis 64 neurones.
+
+21
+00:02:22.100 --> 00:02:29.633
+Et au milieu, un obstacle : deux neurones seulement. Toute la photo doit passer par là.
+
+22
+00:02:30.433 --> 00:02:34.067
+Ensuite, le réseau refait les 196 nombres.
+
+23
+00:02:34.867 --> 00:02:43.533
+C'est un autoencodeur. Personne ne lui donne de réponse. La bonne réponse, c'est l'entrée elle-même.
+
+24
+00:02:44.333 --> 00:02:54.067
+Et si l'on enlève les couches courbes, il retrouve exactement les composantes principales. Nous l'avons vérifié.
+
+25
+00:02:55.867 --> 00:03:00.033
+Voici cinq photos que le réseau n'a jamais vues.
+
+26
+00:03:00.833 --> 00:03:07.000
+Leurs copies, avec deux composantes principales. C'est un mélange flou.
+
+27
+00:03:07.800 --> 00:03:16.567
+Et leurs copies par l'autoencodeur. Deux nombres aussi. On reconnaît déjà le pantalon, et la bottine.
+
+28
+00:03:17.367 --> 00:03:24.733
+Sur 4 000 photos jamais vues, les composantes gardent 54,6 %. L'autoencodeur, 70,3 %.
+
+29
+00:03:26.533 --> 00:03:32.767
+Comparons, selon la taille du code. Toujours sur des photos jamais vues.
+
+30
+00:03:33.567 --> 00:03:36.867
+Avec un nombre : 34,6 % contre 54,8 %.
+
+31
+00:03:37.667 --> 00:03:40.667
+Avec deux : 54,6 contre 70,3.
+
+32
+00:03:41.467 --> 00:03:44.467
+Avec quatre : 66,7 contre 80,5.
+
+33
+00:03:45.267 --> 00:03:49.433
+Avec huit, l'écart se réduit : 78,8 contre 84,8.
+
+34
+00:03:50.233 --> 00:03:56.033
+Deux nombres de l'autoencodeur valent cinq composantes principales.
+
+35
+00:03:57.833 --> 00:04:07.733
+Avec deux nombres, on peut placer chaque photo sur une carte. Nous n'avons jamais dit au réseau ce qu'elle montre.
+
+36
+00:04:08.533 --> 00:04:14.167
+À gauche, les composantes principales. Les articles se mélangent.
+
+37
+00:04:14.967 --> 00:04:22.700
+À droite, l'autoencodeur. Les pantalons, les bottines et les sacs se séparent tout seuls.
+
+38
+00:04:24.000 --> 00:04:32.433
+Avec ces deux nombres, on devine l'article 51 fois sur 100 à gauche, et 64 fois sur 100 à droite.
+
+39
+00:04:34.233 --> 00:04:45.700
+Et en économie ? Un pays, c'est 36 années d'inflation. Résumons-le par quatre nombres. On apprend avec 69 pays, et l'on en cache 20.
+
+40
+00:04:46.500 --> 00:04:53.267
+Sur les pays appris, l'autoencodeur semble bien meilleur : 83,1 % contre 68,6.
+
+41
+00:04:54.067 --> 00:04:59.800
+Mais sur les pays jamais vus, tout s'inverse : 50,4 % contre 64,7.
+
+42
+00:05:00.600 --> 00:05:10.500
+Le réseau a plus de mille poids, et seulement 69 pays. Il les a retenus, au lieu de comprendre une forme générale.
+
+43
+00:05:11.300 --> 00:05:20.767
+Et ce n'est pas un hasard : c'est arrivé dix fois sur dix. Avec un seul nombre, en revanche, il reste devant.
+
+44
+00:05:22.567 --> 00:05:29.000
+Vérifions avec les photos. Donnons au réseau de moins en moins d'exemples.
+
+45
+00:05:29.800 --> 00:05:36.567
+En bleu, les composantes principales. Cinquante photos leur suffisent presque.
+
+46
+00:05:37.367 --> 00:05:45.800
+En orange, l'autoencodeur, sur les photos apprises. Avec 50 photos, il garde 92,7 %. Magnifique ?
+
+47
+00:05:46.600 --> 00:05:52.767
+En vert, sur des photos jamais vues : 11,3 %. Il avait appris par cœur.
+
+48
+00:05:53.567 --> 00:06:05.300
+Vers 200 photos, les deux se valent. Ensuite, la courbe l'emporte. La droite se contente de peu. La courbe demande beaucoup d'exemples.
+
+49
+00:06:08.000 --> 00:06:12.667
+Retenons. Coder, décoder, puis mesurer la part gardée.
+
+50
+00:06:13.467 --> 00:06:20.333
+Un autoencodeur, ce sont des composantes principales, avec des courbes en plus.
+
+51
+00:06:21.133 --> 00:06:26.333
+Beaucoup d'exemples : la courbe. Peu d'exemples : la droite.
+
+52
+00:06:27.133 --> 00:06:31.467
+Et l'on juge toujours sur des données jamais vues.
+
+53
+00:06:34.067 --> 00:06:41.178
+À vous. a : la direction est 0,6 et 0,8. Le point est 3 et 1. Quel est son code ?
+
+54
+00:06:41.178 --> 00:06:46.972
+Quelle est sa copie ? b : quelle est l'erreur, et la part gardée ?
+
+55
+00:06:46.972 --> 00:06:57.000
+c : un autoencodeur a des couches de 196, 64, 2, 64 et 196 neurones. Combien a-t-il de poids, avec les constantes ?
+
+56
+00:06:57.800 --> 00:07:01.700
+Mettez la vidéo en pause. Voici les réponses.
+
+57
+00:07:02.500 --> 00:07:13.367
+a : le code est 2,6. La copie est 1,56 et 2,08. b : l'erreur est 3,24. Sur 10, on garde donc 67,6 %. c : il y a 25 670 poids.
+
+58
+00:07:14.167 --> 00:07:19.100
+Les références sont dans le chapitre de cours. À bientôt.

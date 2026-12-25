@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 9.1 — Résumer sans perdre · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 9 · Résumer et créer des données</a> › Séance 9.1</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 9 · Séance 9.1 sur 6 · 7 min 22 s</p>
+<h1>Résumer sans perdre</h1>
+<p class='avertissement' role='note'><strong>Données réelles.</strong> 12 000 photos d&#x27;articles de mode de Fashion-MNIST (Xiao, Rasul et Vollgraf, 2017 ; licence MIT), réduites à 14 x 14 points ; inflation annuelle de 89 pays, dont l&#x27;Algérie, 1990 à 2025 (Banque mondiale, licence CC BY 4.0). Les copies des photos sont calculées. Avec beaucoup d&#x27;exemples, le réseau résume mieux que les composantes principales ; avec peu d&#x27;exemples, comme les pays, il apprend par cœur. Les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m9-s01/affiche.jpg" data-hls="../../../media/m9-s01/index.m3u8" aria-label="Résumer sans perdre">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m9-s01/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M9_S01_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M9_S01_cours.pdf · 349 Ko</span></li>
+<li><a href='docs/DLVA_M9_S01_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M9_S01_exercices.pdf · 249 Ko</span></li>
+<li><a href='docs/DLVA_M9_S01_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M9_S01_tp.pdf · 368 Ko</span></li>
+<li><a href='docs/DLVA_M9_S01_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M9_S01_synthese.pdf · 170 Ko</span></li>
+<li><a href='docs/articles.gz' download>Données (compressées)</a> <span>articles.gz · 5,0 Mo</span></li>
+<li><a href='docs/inflation_pays.csv' download>Données</a> <span>inflation_pays.csv · 30 Ko</span></li>
+<li><a href='docs/tp_m9s01.R' download>Programme R</a> <span>tp_m9s01.R · 9 Ko</span></li>
+<li><a href='docs/tp_m9s01.py' download>Programme Python</a> <span>tp_m9s01.py · 8 Ko</span></li>
+<li><a href='docs/DLVA_M9_S01_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M9_S01_documents.zip · 6,3 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Voici une petite photo : un
+pantalon. Elle est faite de 196 nombres.</li>
+<li><strong>00:14</strong> Peut-on garder l’essentiel avec deux nombres
+?</li>
+<li><strong>00:19</strong> Et comment savoir ce que l’on a perdu ?</li>
+<li><strong>00:25</strong> À la fin, vous saurez : un, coder et décoder
+un point, à la main.</li>
+<li><strong>00:31</strong> Deux : expliquer ce qu’est un
+autoencodeur.</li>
+<li><strong>00:36</strong> Trois : dire quand la courbe aide, et quand
+elle trompe.</li>
+<li><strong>00:42</strong> Quatre : comparer deux résumés, sur des
+données jamais vues.</li>
+<li><strong>00:49</strong> Un point a deux coordonnées : 2 et 1.
+Résumons-le par un seul nombre.</li>
+<li><strong>00:55</strong> On choisit une direction : 0,8 et 0,6.</li>
+<li><strong>01:00</strong> Coder : 0,8 fois 2, plus 0,6 fois 1. On
+trouve 2,2. C’est le résumé.</li>
+<li><strong>01:06</strong> Décoder : 2,2 fois la direction. On trouve
+1,76 et 1,32. C’est la copie.</li>
+<li><strong>01:13</strong> L’erreur est le carré de la distance entre le
+point et sa copie : 0,16.</li>
+<li><strong>01:20</strong> La direction qui donne la plus petite erreur
+pour tous les points s’appelle la première composante principale.</li>
+<li><strong>01:32</strong> Voici trois points, sur une courbe. La
+meilleure droite est horizontale.</li>
+<li><strong>01:39</strong> Elle garde 75 % de la dispersion. Elle ne
+voit pas la seconde coordonnée.</li>
+<li><strong>01:46</strong> Pourtant, un seul nombre suffit. Le code,
+c’est la première coordonnée. Le décodeur calcule la seconde : c’est son
+carré.</li>
+<li><strong>01:57</strong> On retrouve exactement les trois points. On
+garde 100 %.</li>
+<li><strong>02:03</strong> Un décodeur courbe peut donc faire beaucoup
+mieux qu’une droite.</li>
+<li><strong>02:10</strong> Prenons un réseau. On lui demande de recopier
+son entrée.</li>
+<li><strong>02:16</strong> À l’entrée, les 196 nombres de la photo. Puis
+64 neurones.</li>
+<li><strong>02:22</strong> Et au milieu, un obstacle : deux neurones
+seulement. Toute la photo doit passer par là.</li>
+<li><strong>02:30</strong> Ensuite, le réseau refait les 196
+nombres.</li>
+<li><strong>02:34</strong> C’est un autoencodeur. Personne ne lui donne
+de réponse. La bonne réponse, c’est l’entrée elle-même.</li>
+<li><strong>02:44</strong> Et si l’on enlève les couches courbes, il
+retrouve exactement les composantes principales. Nous l’avons
+vérifié.</li>
+<li><strong>02:55</strong> Voici cinq photos que le réseau n’a jamais
+vues.</li>
+<li><strong>03:00</strong> Leurs copies, avec deux composantes
+principales. C’est un mélange flou.</li>
+<li><strong>03:07</strong> Et leurs copies par l’autoencodeur. Deux
+nombres aussi. On reconnaît déjà le pantalon, et la bottine.</li>
+<li><strong>03:17</strong> Sur 4 000 photos jamais vues, les composantes
+gardent 54,6 %. L’autoencodeur, 70,3 %.</li>
+<li><strong>03:26</strong> Comparons, selon la taille du code. Toujours
+sur des photos jamais vues.</li>
+<li><strong>03:33</strong> Avec un nombre : 34,6 % contre 54,8 %.</li>
+<li><strong>03:37</strong> Avec deux : 54,6 contre 70,3.</li>
+<li><strong>03:41</strong> Avec quatre : 66,7 contre 80,5.</li>
+<li><strong>03:45</strong> Avec huit, l’écart se réduit : 78,8 contre
+84,8.</li>
+<li><strong>03:50</strong> Deux nombres de l’autoencodeur valent cinq
+composantes principales.</li>
+<li><strong>03:57</strong> Avec deux nombres, on peut placer chaque
+photo sur une carte. Nous n’avons jamais dit au réseau ce qu’elle
+montre.</li>
+<li><strong>04:08</strong> À gauche, les composantes principales. Les
+articles se mélangent.</li>
+<li><strong>04:14</strong> À droite, l’autoencodeur. Les pantalons, les
+bottines et les sacs se séparent tout seuls.</li>
+<li><strong>04:24</strong> Avec ces deux nombres, on devine l’article 51
+fois sur 100 à gauche, et 64 fois sur 100 à droite.</li>
+<li><strong>04:34</strong> Et en économie ? Un pays, c’est 36 années
+d’inflation. Résumons-le par quatre nombres. On apprend avec 69 pays, et
+l’on en cache 20.</li>
+<li><strong>04:46</strong> Sur les pays appris, l’autoencodeur semble
+bien meilleur : 83,1 % contre 68,6.</li>
+<li><strong>04:54</strong> Mais sur les pays jamais vus, tout s’inverse
+: 50,4 % contre 64,7.</li>
+<li><strong>05:00</strong> Le réseau a plus de mille poids, et seulement
+69 pays. Il les a retenus, au lieu de comprendre une forme
+générale.</li>
+<li><strong>05:11</strong> Et ce n’est pas un hasard : c’est arrivé dix
+fois sur dix. Avec un seul nombre, en revanche, il reste devant.</li>
+<li><strong>05:22</strong> Vérifions avec les photos. Donnons au réseau
+de moins en moins d’exemples.</li>
+<li><strong>05:29</strong> En bleu, les composantes principales.
+Cinquante photos leur suffisent presque.</li>
+<li><strong>05:37</strong> En orange, l’autoencodeur, sur les photos
+apprises. Avec 50 photos, il garde 92,7 %. Magnifique ?</li>
+<li><strong>05:46</strong> En vert, sur des photos jamais vues : 11,3 %.
+Il avait appris par cœur.</li>
+<li><strong>05:53</strong> Vers 200 photos, les deux se valent. Ensuite,
+la courbe l’emporte. La droite se contente de peu. La courbe demande
+beaucoup d’exemples.</li>
+<li><strong>06:08</strong> Retenons. Coder, décoder, puis mesurer la
+part gardée.</li>
+<li><strong>06:13</strong> Un autoencodeur, ce sont des composantes
+principales, avec des courbes en plus.</li>
+<li><strong>06:21</strong> Beaucoup d’exemples : la courbe. Peu
+d’exemples : la droite.</li>
+<li><strong>06:27</strong> Et l’on juge toujours sur des données jamais
+vues.</li>
+<li><strong>06:34</strong> À vous. a : la direction est 0,6 et 0,8. Le
+point est 3 et 1. Quel est son code ?</li>
+<li><strong>06:41</strong> Quelle est sa copie ? b : quelle est
+l’erreur, et la part gardée ?</li>
+<li><strong>06:46</strong> c : un autoencodeur a des couches de 196, 64,
+2, 64 et 196 neurones. Combien a-t-il de poids, avec les constantes
+?</li>
+<li><strong>06:57</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>07:02</strong> a : le code est 2,6. La copie est 1,56 et
+2,08. b : l’erreur est 3,24. Sur 10, on garde donc 67,6 %. c : il y a 25
+670 poids.</li>
+<li><strong>07:14</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

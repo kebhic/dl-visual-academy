@@ -473,6 +473,10 @@
   "m9-s04": {
    "titre": "Données réelles et salariés fabriqués.",
    "texte": "28 155 hommes salariés, États-Unis, mars 1988 (Current Population Survey, jeu CPS1988 du paquet R « AER ») ; ni femmes, ni indépendants ; les résultats ne valent pas pour l'Algérie. Les salariés « fabriqués » sortent du réseau : ce ne sont pas des personnes. Ils retrouvent la courbe des salaires, avec un petit biais, et rien ici ne garantit l'anonymat. Les calculs à la main sont inventés."
+  },
+  "m9-s01": {
+   "titre": "Données réelles.",
+   "texte": "12 000 photos d'articles de mode de Fashion-MNIST (Xiao, Rasul et Vollgraf, 2017 ; licence MIT), réduites à 14 x 14 points ; inflation annuelle de 89 pays, dont l'Algérie, 1990 à 2025 (Banque mondiale, licence CC BY 4.0). Les copies des photos sont calculées. Avec beaucoup d'exemples, le réseau résume mieux que les composantes principales ; avec peu d'exemples, comme les pays, il apprend par cœur. Les calculs à la main sont inventés."
   }
  },
  "parties": [
