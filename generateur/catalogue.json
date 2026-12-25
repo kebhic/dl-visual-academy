@@ -532,6 +532,10 @@
   "m10-s03": {
    "titre": "Crédits réels, mais d'origine non documentée",
    "texte": "Les 4 454 crédits sont réels, mais leur pays, leur date et leur banque ne sont pas documentés. Ils ne décrivent pas l'Algérie, et ne disent rien des célibataires ou des jeunes en général. Les coûts (3 et 7) et les calculs à la main sont inventés ; les réponses de la section « Un passé injuste » sont faussées par nous. Le calcul montre les écarts et leur prix ; il ne dit pas quelle égalité est la bonne."
+  },
+  "m10-s04": {
+   "titre": "Prix réels, coûts inventés",
+   "texte": "L'indice des prix d'Alger et le cours du dollar sont réels ; l'indice d'octobre 2026 est calculé à partir des taux publiés. La cantine et tous les coûts (3 pour 1, 9 pour 1…) sont inventés. Les nombres donnés pour octobre 2026 sont un exemple de calcul, pas un conseil. Un an à l'avance, la règle ne tient plus sa promesse depuis 2021."
   }
  },
  "parties": [

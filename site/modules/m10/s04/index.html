@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 10.4 — Combien coûte une erreur ? · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 10 · Du modèle à la décision</a> › Séance 10.4</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 10 · Séance 10.4 sur 6 · 7 min 57 s</p>
+<h1>Combien coûte une erreur ?</h1>
+<p class='avertissement' role='note'><strong>Prix réels, coûts inventés</strong> L&#x27;indice des prix d&#x27;Alger et le cours du dollar sont réels ; l&#x27;indice d&#x27;octobre 2026 est calculé à partir des taux publiés. La cantine et tous les coûts (3 pour 1, 9 pour 1…) sont inventés. Les nombres donnés pour octobre 2026 sont un exemple de calcul, pas un conseil. Un an à l&#x27;avance, la règle ne tient plus sa promesse depuis 2021.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m10-s04/affiche.jpg" data-hls="../../../media/m10-s04/index.m3u8" aria-label="Combien coûte une erreur ?">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m10-s04/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M10_S04_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M10_S04_cours.pdf · 361 Ko</span></li>
+<li><a href='docs/DLVA_M10_S04_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M10_S04_exercices.pdf · 244 Ko</span></li>
+<li><a href='docs/DLVA_M10_S04_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M10_S04_tp.pdf · 367 Ko</span></li>
+<li><a href='docs/DLVA_M10_S04_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M10_S04_synthese.pdf · 188 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2026.csv' download>Données</a> <span>ipc_alger_2002_2026.csv · 4 Ko</span></li>
+<li><a href='docs/monnaie_change_2001_2026.csv' download>Données</a> <span>monnaie_change_2001_2026.csv · 10 Ko</span></li>
+<li><a href='docs/tp_m10s04.R' download>Programme R</a> <span>tp_m10s04.R · 7 Ko</span></li>
+<li><a href='docs/tp_m10s04.py' download>Programme Python</a> <span>tp_m10s04.py · 7 Ko</span></li>
+<li><a href='docs/DLVA_M10_S04_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M10_S04_documents.zip · 1,3 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Une cantine prépare son budget. Si
+le budget est trop petit, la cantine s’arrête.</li>
+<li><strong>00:16</strong> S’il est trop grand, un peu d’argent dort
+dans la caisse.</li>
+<li><strong>00:21</strong> Depuis le début du cours, ces deux erreurs
+comptent pareil. Est-ce raisonnable ?</li>
+<li><strong>00:31</strong> À la fin, vous saurez : un, écrire ce que
+coûte une erreur, dans les deux sens.</li>
+<li><strong>00:38</strong> Deux : trouver le nombre qui coûte le
+moins.</li>
+<li><strong>00:43</strong> Trois : l’essayer sur les prix d’Alger.</li>
+<li><strong>00:47</strong> Quatre : séparer la prévision et la
+décision.</li>
+<li><strong>00:53</strong> Les prix peuvent monter de 0, 1, 2, 3 ou 4 %.
+Une chance sur cinq pour chaque cas. Un dinar qui manque coûte 3. Un
+dinar de trop coûte 1.</li>
+<li><strong>01:06</strong> Prévoyons 1 %. Si la hausse est de 0, il y a
+un point de trop : coût 1. Si elle est de 2, il manque un point : coût
+3. En moyenne : 3,8.</li>
+<li><strong>01:18</strong> Prévoyons 2 %, la hausse moyenne. Le coût
+moyen est de 2,4.</li>
+<li><strong>01:24</strong> Prévoyons 3 %. Le coût moyen n’est que de
+1,8. C’est le meilleur.</li>
+<li><strong>01:30</strong> Et 4 % ? 2,0 : c’est trop prudent.</li>
+<li><strong>01:34</strong> La moyenne est de 2 %. Mais le meilleur
+budget prévoit 3 %. La moyenne n’est pas fausse. Elle répond à une autre
+question.</li>
+<li><strong>01:47</strong> Peut-on trouver ce nombre sans tout essayer ?
+Oui. Augmentons le budget d’un petit pas.</li>
+<li><strong>01:55</strong> Si la hausse est au-dessus, ce pas évite un
+manque : on gagne 3.</li>
+<li><strong>02:01</strong> Si elle est en dessous, ce pas ajoute un
+surplus : on perd 1.</li>
+<li><strong>02:07</strong> On avance tant que le gain dépasse la
+perte.</li>
+<li><strong>02:11</strong> On s’arrête quand la part des cas couverts
+est le manque, divisé par le manque plus le trop. Ici, 75 %.</li>
+<li><strong>02:21</strong> Il faut couvrir 75 % des cas : la quatrième
+valeur sur cinq. C’est bien 3 %. Ce nombre s’appelle un quantile.</li>
+<li><strong>02:32</strong> Passons aux vrais prix. Nous sommes en
+octobre 2026. Quelle hausse prévoir pour les trois mois qui viennent
+?</li>
+<li><strong>02:43</strong> Le centre, c’est la hausse moyenne des mêmes
+mois dans le passé : 0,40 %. Autour de lui, nous connaissons 259
+surprises.</li>
+<li><strong>02:54</strong> Pour chaque nombre possible, on calcule le
+coût moyen de ces surprises. Si le surplus coûte plus cher, le meilleur
+nombre est bas.</li>
+<li><strong>03:06</strong> Si les deux erreurs coûtent pareil, il est au
+milieu.</li>
+<li><strong>03:11</strong> Si le manque coûte 3 fois plus, il faut
+donner 1,43 %.</li>
+<li><strong>03:17</strong> Et 9 fois plus : 2,67 %.</li>
+<li><strong>03:21</strong> Mêmes données. Même modèle. Seul le coût
+change.</li>
+<li><strong>03:27</strong> Une belle règle peut échouer. Essayons-la sur
+197 décisions, de 2010 à 2026, sans jamais regarder l’avenir.</li>
+<li><strong>03:37</strong> Quand les deux erreurs coûtent pareil, la
+règle ne gagne rien.</li>
+<li><strong>03:43</strong> À 3 pour 1, elle économise 22 %. Ce gain vaut
+3,2 erreurs types : il est réel.</li>
+<li><strong>03:50</strong> À 9 pour 1, 57 %.</li>
+<li><strong>03:54</strong> Dans l’autre sens, 10 %. Mais ce gain ne
+dépasse pas deux erreurs types. On ne conclut pas.</li>
+<li><strong>04:03</strong> La règle tient à peu près sa promesse : elle
+visait 75 % des cas, elle en couvre 73. Et plus les coûts sont inégaux,
+plus elle est utile.</li>
+<li><strong>04:17</strong> Donnons les mêmes nombres à deux juges.</li>
+<li><strong>04:21</strong> Avec l’erreur au carré, le centre gagne. Avec
+les coûts de la cantine, il perd.</li>
+<li><strong>04:28</strong> Et la règle fait l’inverse. Une bonne
+décision peut sembler une mauvaise prévision.</li>
+<li><strong>04:36</strong> La prévision décrit l’avenir : toutes les
+hausses possibles, avec leurs chances.</li>
+<li><strong>04:44</strong> La décision est un seul nombre, choisi avec
+un coût. Il faut dire lequel des deux on donne.</li>
+<li><strong>04:54</strong> Le vrai rapport est de 3 pour 1. Mais nous
+croyons autre chose. Combien cela coûte-t-il ?</li>
+<li><strong>05:02</strong> On croit que les deux erreurs coûtent pareil
+: 2,33.</li>
+<li><strong>05:08</strong> On croit 2 pour 1 : 2,01.</li>
+<li><strong>05:11</strong> On croit la vérité, 3 pour 1 : 1,93.</li>
+<li><strong>05:15</strong> On croit 5 pour 1 : 2,00.</li>
+<li><strong>05:19</strong> Croire 2 ou 5 ne coûte que 4 % de plus. Un
+rapport à peu près juste suffit.</li>
+<li><strong>05:26</strong> Mais ne pas se poser la question coûte 21 %
+de plus.</li>
+<li><strong>05:33</strong> Passons au budget d’une année entière. La
+règle doit couvrir 75 % des cas.</li>
+<li><strong>05:40</strong> Voilà la promesse : 75 %.</li>
+<li><strong>05:44</strong> Pour les décisions prises avant 2021, elle
+est tenue exactement.</li>
+<li><strong>05:50</strong> Depuis 2021, la règle ne couvre plus que 50 %
+des cas.</li>
+<li><strong>05:56</strong> L’inflation a changé de rythme. Les surprises
+du passé étaient trop petites.</li>
+<li><strong>06:03</strong> La règle suppose que l’avenir ressemble au
+passé. Et personne n’a sonné l’alarme. Ce sera notre prochaine
+séance.</li>
+<li><strong>06:15</strong> Avant de donner un nombre, posez quatre
+questions. Que se passe-t-il s’il est trop bas ? Et trop haut ?</li>
+<li><strong>06:25</strong> Lequel est le plus grave, et de combien ?
+Deux fois, trois fois, dix fois ?</li>
+<li><strong>06:33</strong> Quand faut-il décider ? Peut-on corriger
+ensuite ?</li>
+<li><strong>06:38</strong> Voulez-vous un seul nombre, ou aussi les
+hausses possibles ?</li>
+<li><strong>06:46</strong> Retenons. La moyenne n’est pas toujours le
+bon nombre à donner.</li>
+<li><strong>06:52</strong> Il faut couvrir une part des cas : le manque,
+divisé par le manque plus le trop.</li>
+<li><strong>07:00</strong> Un rapport de coûts à peu près juste
+suffit.</li>
+<li><strong>07:04</strong> Et il faut dire si l’on donne une prévision,
+ou une décision.</li>
+<li><strong>07:12</strong> À vous. a : dans une pharmacie, un médicament
+qui manque coûte 19, un médicament de trop coûte 1. Quelle part des cas
+faut-il couvrir ?</li>
+<li><strong>07:24</strong> b : un commerçant achète 60 dinars et vend
+100. L’invendu est perdu. Quelle part des cas faut-il couvrir ?</li>
+<li><strong>07:34</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>07:39</strong> a : 19 divisé par 20 : 95 %. b : une vente
+manquée coûte 40, un invendu coûte 60. 40 divisé par 100 : 40 %.</li>
+<li><strong>07:49</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
