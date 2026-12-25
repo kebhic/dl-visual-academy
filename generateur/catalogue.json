@@ -2,7 +2,7 @@
  "titre_site": "Deep Learning Visual Academy",
  "accroche": "Le deep learning, construit sous vos yeux",
  "presentation": "Un parcours en modules, de l'économétrie aux réseaux profonds, pour la licence, le master et le doctorat. Rien n'apparaît tout fait : équations, matrices, réseaux et courbes se construisent devant vous, et chaque nombre affiché est recalculé par un programme indépendant. Premier module en ligne : le perceptron multicouche.",
- "parcours": "Neuf modules qui se suivent. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
+ "parcours": "Dix modules qui se suivent. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
  "auteur": "Hicham Kebieche",
  "institution": "Université Abderrahmane Mira de Béjaïa — FSECSG",
  "youtube": "https://www.youtube.com/@hichamkebieche2062",
@@ -239,6 +239,33 @@
      "titre": "Prévoir l'Algérie"
     }
    }
+  },
+  {
+   "id": "m9",
+   "numero": 9,
+   "titre": "Résumer et créer des données",
+   "resume": "Jusqu'ici, les réseaux prévoyaient. Ceux-ci résument des données, puis en fabriquent de nouvelles : c'est la famille des outils qui créent des images. Que gardent ces données fabriquées, que perdent-elles, et protègent-elles vraiment les personnes ?",
+   "nb_seances": 6,
+   "seances": {
+    "1": {
+     "titre": "Résumer sans perdre"
+    },
+    "2": {
+     "titre": "Ce qui ne ressemble à rien"
+    },
+    "3": {
+     "titre": "Un espace où l'on peut tirer au sort"
+    },
+    "4": {
+     "titre": "Du bruit aux données"
+    },
+    "5": {
+     "titre": "Des salariés qui n'existent pas"
+    },
+    "6": {
+     "titre": "Les données inventées aident-elles ?"
+    }
+   }
   }
  ],
  "_avertissements": "Encadré affiché sous le titre d'une page. Clés : e23 (épisode 23), s08 (séance 8 du module MLP), m0-s01 (séance 1 du module 0)...",
@@ -442,6 +469,10 @@
   "m8-s06": {
    "titre": "Données réelles.",
    "texte": "Inflation annuelle de 89 pays, dont l'Algérie, 1990 à 2025 (Banque mondiale, licence CC BY 4.0) ; prix du Brent (U.S. Energy Information Administration, domaine public) ; indice des prix d'Alger jusqu'en octobre 2026 (ONS, classeur de la Banque d'Algérie ; octobre 2026 est calculé à partir des taux publiés). Vingt années ne suffisent pas à départager des méthodes aussi proches. La hausse de 2026 était déjà connue : ce n'est pas une prévision figée. Les calculs à la main sont inventés."
+  },
+  "m9-s04": {
+   "titre": "Données réelles et salariés fabriqués.",
+   "texte": "28 155 hommes salariés, États-Unis, mars 1988 (Current Population Survey, jeu CPS1988 du paquet R « AER ») ; ni femmes, ni indépendants ; les résultats ne valent pas pour l'Algérie. Les salariés « fabriqués » sortent du réseau : ce ne sont pas des personnes. Ils retrouvent la courbe des salaires, avec un petit biais, et rien ici ne garantit l'anonymat. Les calculs à la main sont inventés."
   }
  },
  "parties": [

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 9.4 — Du bruit aux données · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 9 · Résumer et créer des données</a> › Séance 9.4</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 9 · Séance 9.4 sur 6 · 8 min 55 s</p>
+<h1>Du bruit aux données</h1>
+<p class='avertissement' role='note'><strong>Données réelles et salariés fabriqués.</strong> 28 155 hommes salariés, États-Unis, mars 1988 (Current Population Survey, jeu CPS1988 du paquet R « AER ») ; ni femmes, ni indépendants ; les résultats ne valent pas pour l&#x27;Algérie. Les salariés « fabriqués » sortent du réseau : ce ne sont pas des personnes. Ils retrouvent la courbe des salaires, avec un petit biais, et rien ici ne garantit l&#x27;anonymat. Les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m9-s04/affiche.jpg" data-hls="../../../media/m9-s04/index.m3u8" aria-label="Du bruit aux données">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m9-s04/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M9_S04_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M9_S04_cours.pdf · 418 Ko</span></li>
+<li><a href='docs/DLVA_M9_S04_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M9_S04_exercices.pdf · 233 Ko</span></li>
+<li><a href='docs/DLVA_M9_S04_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M9_S04_tp.pdf · 416 Ko</span></li>
+<li><a href='docs/DLVA_M9_S04_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M9_S04_synthese.pdf · 178 Ko</span></li>
+<li><a href='docs/cps1988.csv' download>Données</a> <span>cps1988.csv · 869 Ko</span></li>
+<li><a href='docs/tp_m9s04.R' download>Programme R</a> <span>tp_m9s04.R · 10 Ko</span></li>
+<li><a href='docs/tp_m9s04.py' download>Programme Python</a> <span>tp_m9s04.py · 10 Ko</span></li>
+<li><a href='docs/DLVA_M9_S04_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M9_S04_documents.zip · 1,6 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Un fichier de salaires est
+confidentiel. On ne peut pas le publier.</li>
+<li><strong>00:14</strong> Peut-on fabriquer des salariés qui n’existent
+pas,</li>
+<li><strong>00:19</strong> et retrouver les mêmes relations ? C’est la
+méthode des réseaux qui créent des images. Elle s’appelle la
+diffusion.</li>
+<li><strong>00:32</strong> À la fin, vous saurez : un, ajouter du bruit
+à une donnée, et le retirer, à la main.</li>
+<li><strong>00:40</strong> Deux : comprendre pourquoi deviner le bruit
+suffit pour créer.</li>
+<li><strong>00:46</strong> Trois : voir le danger d’un débruiteur
+parfait.</li>
+<li><strong>00:51</strong> Quatre : juger des données fabriquées, avec
+une régression.</li>
+<li><strong>00:58</strong> Une donnée vaut 2. Gardons 64 % du signal, et
+ajoutons du bruit.</li>
+<li><strong>01:04</strong> On multiplie la donnée par la racine de 0,64,
+et le bruit par la racine de 0,36.</li>
+<li><strong>01:12</strong> Le bruit est tiré au hasard : ici, 0,5.</li>
+<li><strong>01:16</strong> On obtient 0,8 fois 2, plus 0,6 fois 0,5 :
+1,9.</li>
+<li><strong>01:21</strong> Pourquoi des racines ? Pour que le nuage de
+points garde la même taille. 0,64 plus 0,36 font 1.</li>
+<li><strong>01:31</strong> Si l’on connaît le bruit, on fait le chemin
+inverse.</li>
+<li><strong>01:36</strong> On retire 0,6 fois 0,5. On divise par 0,8. On
+retrouve 2 : la donnée de départ.</li>
+<li><strong>01:44</strong> Mais personne ne connaît le bruit. Il faut le
+deviner. Si l’on devine 0,2, on trouve 2,225.</li>
+<li><strong>01:52</strong> L’erreur sur le bruit devient une erreur sur
+la donnée.</li>
+<li><strong>01:58</strong> Savoir deviner le bruit, c’est donc savoir
+retrouver la donnée.</li>
+<li><strong>02:04</strong> Et l’on n’avance pas d’un seul coup. On fait
+un petit pas, puis on devine de nouveau.</li>
+<li><strong>02:13</strong> Voici de vrais salariés américains, en 1988.
+En bas, l’expérience. À gauche, le salaire.</li>
+<li><strong>02:21</strong> On voit une courbe : le salaire monte, puis
+il redescend un peu.</li>
+<li><strong>02:28</strong> Ajoutons du bruit, pas après pas. Après 10
+pas, il reste 78,5 % du signal.</li>
+<li><strong>02:35</strong> Après 20 pas, 36,1 %. La courbe
+s’efface.</li>
+<li><strong>02:39</strong> Après 50 pas, 0,1 %. Il ne reste rien à
+reconnaître.</li>
+<li><strong>02:45</strong> Mais ce bruit-là, tout le monde sait le
+fabriquer. Ce sera le départ du chemin de retour.</li>
+<li><strong>02:54</strong> Comment deviner ? Imaginons deux personnes.
+L’une vaut 1, l’autre moins 1. On voit 0,5, après le bruit. Qui est-ce
+?</li>
+<li><strong>03:05</strong> La première serait à 0,8. L’écart est petit :
+son poids est grand.</li>
+<li><strong>03:12</strong> La seconde serait à moins 0,8. L’écart est
+grand : son poids est petit.</li>
+<li><strong>03:19</strong> La meilleure réponse est une moyenne,
+pondérée par les chances.</li>
+<li><strong>03:25</strong> 0,902 fois 1, plus 0,098 fois moins 1 :
+0,804.</li>
+<li><strong>03:31</strong> Ce calcul, on peut le faire avec 300 vraies
+personnes. Le débruiteur est alors parfait. Utilisons-le pour créer 300
+salariés.</li>
+<li><strong>03:42</strong> 97 % des salariés créés sont la copie d’une
+vraie personne.</li>
+<li><strong>03:48</strong> Pour comparer : de vrais hommes, jamais vus,
+ne sont presque identiques que dans 6 % des cas.</li>
+<li><strong>03:57</strong> Il n’a rien créé. Il a recopié. Pour un
+fichier confidentiel, c’est un désastre.</li>
+<li><strong>04:05</strong> Voilà une surprise : pour créer du nouveau,
+il faut un débruiteur imparfait.</li>
+<li><strong>04:13</strong> Prenons un réseau. Il est trop petit pour
+retenir tout le monde. Il doit apprendre une forme générale.</li>
+<li><strong>04:23</strong> Il reçoit un salarié bruité, et le numéro du
+pas.</li>
+<li><strong>04:28</strong> Deux couches de 48 neurones.</li>
+<li><strong>04:32</strong> Et trois sorties : le bruit deviné.</li>
+<li><strong>04:35</strong> L’apprentissage est simple. On tire 256
+salariés. On ajoute un bruit que l’on connaît. Le réseau le devine. On
+corrige l’erreur. 4 000 fois.</li>
+<li><strong>04:48</strong> Sur des hommes jamais vus, il fait mieux que
+la meilleure règle droite. L’écart semble petit. Voyons ce qu’il
+change.</li>
+<li><strong>05:00</strong> Partons du bruit pur. À chaque pas, le réseau
+devine le bruit. On en retire un peu.</li>
+<li><strong>05:08</strong> Au pas 30, on ne voit encore rien.</li>
+<li><strong>05:12</strong> Au pas 20, le nuage se penche.</li>
+<li><strong>05:16</strong> Au pas 10, une forme apparaît.</li>
+<li><strong>05:20</strong> Au bout du chemin : des salariés. Aucun
+n’existe.</li>
+<li><strong>05:25</strong> Et la courbe est revenue. Pourtant, le réseau
+ne dessine pas. Il devine un bruit, cinquante fois.</li>
+<li><strong>05:35</strong> Comparons trois nuages. D’abord, les vrais
+salariés.</li>
+<li><strong>05:40</strong> Ensuite, une méthode ancienne : la loi
+normale. Elle a les mêmes moyennes, et les mêmes liens.</li>
+<li><strong>05:49</strong> Enfin, la diffusion.</li>
+<li><strong>05:53</strong> La loi normale invente des hommes avec une
+expérience négative : 6,7 %. La diffusion, presque pas.</li>
+<li><strong>06:02</strong> Et 37 % des vrais hommes ont 12 ans d’études.
+La loi normale en crée 13 %. La diffusion, 36 %.</li>
+<li><strong>06:12</strong> L’économiste, lui, estime l’équation de
+Mincer. Combien rapporte une année d’études ? Une année d’expérience
+?</li>
+<li><strong>06:23</strong> Chez les vrais salariés, le salaire est le
+plus haut vers 29 ans d’expérience.</li>
+<li><strong>06:30</strong> Avec la loi normale, la courbe a disparu. Le
+salaire monterait toute la vie.</li>
+<li><strong>06:38</strong> Avec la diffusion, la courbe est là. Le
+sommet est à 30 ans.</li>
+<li><strong>06:44</strong> Retenez cette leçon : la loi normale
+respectait tous les liens. Et elle a perdu la relation économique.</li>
+<li><strong>06:54</strong> Mais regardons mieux. Entraînons le réseau
+trois fois.</li>
+<li><strong>07:00</strong> Premier entraînement.</li>
+<li><strong>07:04</strong> Deuxième.</li>
+<li><strong>07:07</strong> Troisième.</li>
+<li><strong>07:11</strong> Et les vrais salariés.</li>
+<li><strong>07:15</strong> Les trois se trompent dans le même sens. Trop
+pour les études, pas assez pour l’expérience. Ce n’est pas de la
+malchance. C’est un biais.</li>
+<li><strong>07:28</strong> Et fabriquer un million de salariés n’y
+changerait rien. On n’a toujours appris que de 20 000 vrais hommes.</li>
+<li><strong>07:40</strong> Retenons. Le réseau devine un bruit. Créer,
+c’est débruiter, pas à pas.</li>
+<li><strong>07:47</strong> Un débruiteur parfait recopie les vraies
+personnes.</li>
+<li><strong>07:52</strong> On juge des données fabriquées avec une
+régression, et non à l’œil.</li>
+<li><strong>07:59</strong> Et l’on écrit toujours qu’elles sont
+fabriquées.</li>
+<li><strong>08:05</strong> À vous. a : une donnée vaut moins 1. On garde
+36 % du signal, et le bruit tiré est 1.</li>
+<li><strong>08:13</strong> Quelle est la donnée bruitée ? b : on voit 1,
+avec 64 % du signal.</li>
+<li><strong>08:19</strong> Le bruit deviné est 0,5. Quelle est la donnée
+? c : trois pas de bruit, de 10, 20, puis 50 %. Que reste-t-il du signal
+?</li>
+<li><strong>08:30</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>08:35</strong> a : 0,6 fois moins 1, plus 0,8 fois 1 : 0,2.
+b : 1 moins 0,3, divisé par 0,8 : 0,875. c : 0,9 fois 0,8 fois 0,5 : il
+reste 36 %.</li>
+<li><strong>08:46</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

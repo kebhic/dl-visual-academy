@@ -1,0 +1,293 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:13.967
+Bienvenue. Un fichier de salaires est confidentiel. On ne peut pas le publier.
+
+2
+00:00:14.767 --> 00:00:19.100
+Peut-on fabriquer des salariés qui n'existent pas,
+
+3
+00:00:19.900 --> 00:00:29.867
+et retrouver les mêmes relations ? C'est la méthode des réseaux qui créent des images. Elle s'appelle la diffusion.
+
+4
+00:00:32.367 --> 00:00:39.667
+À la fin, vous saurez : un, ajouter du bruit à une donnée, et le retirer, à la main.
+
+5
+00:00:40.467 --> 00:00:45.833
+Deux : comprendre pourquoi deviner le bruit suffit pour créer.
+
+6
+00:00:46.633 --> 00:00:50.700
+Trois : voir le danger d'un débruiteur parfait.
+
+7
+00:00:51.500 --> 00:00:56.600
+Quatre : juger des données fabriquées, avec une régression.
+
+8
+00:00:58.400 --> 00:01:03.933
+Une donnée vaut 2. Gardons 64 % du signal, et ajoutons du bruit.
+
+9
+00:01:04.733 --> 00:01:11.667
+On multiplie la donnée par la racine de 0,64, et le bruit par la racine de 0,36.
+
+10
+00:01:12.467 --> 00:01:15.833
+Le bruit est tiré au hasard : ici, 0,5.
+
+11
+00:01:16.633 --> 00:01:20.700
+On obtient 0,8 fois 2, plus 0,6 fois 0,5 : 1,9.
+
+12
+00:01:21.500 --> 00:01:29.733
+Pourquoi des racines ? Pour que le nuage de points garde la même taille. 0,64 plus 0,36 font 1.
+
+13
+00:01:31.533 --> 00:01:36.033
+Si l'on connaît le bruit, on fait le chemin inverse.
+
+14
+00:01:36.833 --> 00:01:43.700
+On retire 0,6 fois 0,5. On divise par 0,8. On retrouve 2 : la donnée de départ.
+
+15
+00:01:44.500 --> 00:01:52.457
+Mais personne ne connaît le bruit. Il faut le deviner. Si l'on devine 0,2, on trouve 2,225.
+
+16
+00:01:52.457 --> 00:01:57.267
+L'erreur sur le bruit devient une erreur sur la donnée.
+
+17
+00:01:58.067 --> 00:02:03.533
+Savoir deviner le bruit, c'est donc savoir retrouver la donnée.
+
+18
+00:02:04.333 --> 00:02:11.700
+Et l'on n'avance pas d'un seul coup. On fait un petit pas, puis on devine de nouveau.
+
+19
+00:02:13.500 --> 00:02:21.133
+Voici de vrais salariés américains, en 1988. En bas, l'expérience. À gauche, le salaire.
+
+20
+00:02:21.933 --> 00:02:27.467
+On voit une courbe : le salaire monte, puis il redescend un peu.
+
+21
+00:02:28.267 --> 00:02:34.700
+Ajoutons du bruit, pas après pas. Après 10 pas, il reste 78,5 % du signal.
+
+22
+00:02:35.500 --> 00:02:39.033
+Après 20 pas, 36,1 %. La courbe s'efface.
+
+23
+00:02:39.833 --> 00:02:44.333
+Après 50 pas, 0,1 %. Il ne reste rien à reconnaître.
+
+24
+00:02:45.133 --> 00:02:52.867
+Mais ce bruit-là, tout le monde sait le fabriquer. Ce sera le départ du chemin de retour.
+
+25
+00:02:54.667 --> 00:03:04.733
+Comment deviner ? Imaginons deux personnes. L'une vaut 1, l'autre moins 1. On voit 0,5, après le bruit. Qui est-ce ?
+
+26
+00:03:05.533 --> 00:03:11.267
+La première serait à 0,8. L'écart est petit : son poids est grand.
+
+27
+00:03:12.067 --> 00:03:18.233
+La seconde serait à moins 0,8. L'écart est grand : son poids est petit.
+
+28
+00:03:19.033 --> 00:03:24.500
+La meilleure réponse est une moyenne, pondérée par les chances.
+
+29
+00:03:25.300 --> 00:03:29.267
+0,902 fois 1, plus 0,098 fois moins 1 : 0,804.
+
+30
+00:03:31.067 --> 00:03:41.933
+Ce calcul, on peut le faire avec 300 vraies personnes. Le débruiteur est alors parfait. Utilisons-le pour créer 300 salariés.
+
+31
+00:03:42.733 --> 00:03:47.833
+97 % des salariés créés sont la copie d'une vraie personne.
+
+32
+00:03:48.633 --> 00:03:56.700
+Pour comparer : de vrais hommes, jamais vus, ne sont presque identiques que dans 6 % des cas.
+
+33
+00:03:57.500 --> 00:04:04.433
+Il n'a rien créé. Il a recopié. Pour un fichier confidentiel, c'est un désastre.
+
+34
+00:04:05.233 --> 00:04:11.833
+Voilà une surprise : pour créer du nouveau, il faut un débruiteur imparfait.
+
+35
+00:04:13.633 --> 00:04:22.500
+Prenons un réseau. Il est trop petit pour retenir tout le monde. Il doit apprendre une forme générale.
+
+36
+00:04:23.300 --> 00:04:27.533
+Il reçoit un salarié bruité, et le numéro du pas.
+
+37
+00:04:28.333 --> 00:04:31.333
+Deux couches de 48 neurones.
+
+38
+00:04:32.133 --> 00:04:35.167
+Et trois sorties : le bruit deviné.
+
+39
+00:04:35.967 --> 00:04:48.133
+L'apprentissage est simple. On tire 256 salariés. On ajoute un bruit que l'on connaît. Le réseau le devine. On corrige l'erreur. 4 000 fois.
+
+40
+00:04:48.933 --> 00:04:59.100
+Sur des hommes jamais vus, il fait mieux que la meilleure règle droite. L'écart semble petit. Voyons ce qu'il change.
+
+41
+00:05:00.900 --> 00:05:08.100
+Partons du bruit pur. À chaque pas, le réseau devine le bruit. On en retire un peu.
+
+42
+00:05:08.900 --> 00:05:11.900
+Au pas 30, on ne voit encore rien.
+
+43
+00:05:12.700 --> 00:05:15.700
+Au pas 20, le nuage se penche.
+
+44
+00:05:16.500 --> 00:05:19.467
+Au pas 10, une forme apparaît.
+
+45
+00:05:20.267 --> 00:05:24.500
+Au bout du chemin : des salariés. Aucun n'existe.
+
+46
+00:05:25.300 --> 00:05:33.733
+Et la courbe est revenue. Pourtant, le réseau ne dessine pas. Il devine un bruit, cinquante fois.
+
+47
+00:05:35.533 --> 00:05:40.033
+Comparons trois nuages. D'abord, les vrais salariés.
+
+48
+00:05:40.833 --> 00:05:49.000
+Ensuite, une méthode ancienne : la loi normale. Elle a les mêmes moyennes, et les mêmes liens.
+
+49
+00:05:49.800 --> 00:05:52.800
+Enfin, la diffusion.
+
+50
+00:05:53.600 --> 00:06:02.100
+La loi normale invente des hommes avec une expérience négative : 6,7 %. La diffusion, presque pas.
+
+51
+00:06:02.900 --> 00:06:11.067
+Et 37 % des vrais hommes ont 12 ans d'études. La loi normale en crée 13 %. La diffusion, 36 %.
+
+52
+00:06:12.867 --> 00:06:22.400
+L'économiste, lui, estime l'équation de Mincer. Combien rapporte une année d'études ? Une année d'expérience ?
+
+53
+00:06:23.200 --> 00:06:29.967
+Chez les vrais salariés, le salaire est le plus haut vers 29 ans d'expérience.
+
+54
+00:06:30.767 --> 00:06:37.367
+Avec la loi normale, la courbe a disparu. Le salaire monterait toute la vie.
+
+55
+00:06:38.167 --> 00:06:43.367
+Avec la diffusion, la courbe est là. Le sommet est à 30 ans.
+
+56
+00:06:44.167 --> 00:06:53.100
+Retenez cette leçon : la loi normale respectait tous les liens. Et elle a perdu la relation économique.
+
+57
+00:06:54.900 --> 00:06:59.567
+Mais regardons mieux. Entraînons le réseau trois fois.
+
+58
+00:07:00.367 --> 00:07:03.367
+Premier entraînement.
+
+59
+00:07:04.167 --> 00:07:07.167
+Deuxième.
+
+60
+00:07:07.967 --> 00:07:10.967
+Troisième.
+
+61
+00:07:11.767 --> 00:07:14.733
+Et les vrais salariés.
+
+62
+00:07:15.533 --> 00:07:27.433
+Les trois se trompent dans le même sens. Trop pour les études, pas assez pour l'expérience. Ce n'est pas de la malchance. C'est un biais.
+
+63
+00:07:28.233 --> 00:07:37.533
+Et fabriquer un million de salariés n'y changerait rien. On n'a toujours appris que de 20 000 vrais hommes.
+
+64
+00:07:40.233 --> 00:07:46.400
+Retenons. Le réseau devine un bruit. Créer, c'est débruiter, pas à pas.
+
+65
+00:07:47.200 --> 00:07:51.633
+Un débruiteur parfait recopie les vraies personnes.
+
+66
+00:07:52.433 --> 00:07:58.233
+On juge des données fabriquées avec une régression, et non à l'œil.
+
+67
+00:07:59.033 --> 00:08:03.200
+Et l'on écrit toujours qu'elles sont fabriquées.
+
+68
+00:08:05.800 --> 00:08:13.266
+À vous. a : une donnée vaut moins 1. On garde 36 % du signal, et le bruit tiré est 1.
+
+69
+00:08:13.266 --> 00:08:19.063
+Quelle est la donnée bruitée ? b : on voit 1, avec 64 % du signal.
+
+70
+00:08:19.063 --> 00:08:29.533
+Le bruit deviné est 0,5. Quelle est la donnée ? c : trois pas de bruit, de 10, 20, puis 50 %. Que reste-t-il du signal ?
+
+71
+00:08:30.333 --> 00:08:34.233
+Mettez la vidéo en pause. Voici les réponses.
+
+72
+00:08:35.033 --> 00:08:46.133
+a : 0,6 fois moins 1, plus 0,8 fois 1 : 0,2. b : 1 moins 0,3, divisé par 0,8 : 0,875. c : 0,9 fois 0,8 fois 0,5 : il reste 36 %.
+
+73
+00:08:46.933 --> 00:08:51.867
+Les références sont dans le chapitre de cours. À bientôt.
