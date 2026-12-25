@@ -426,6 +426,10 @@
   "m8-s01": {
    "titre": "Données réelles.",
    "texte": "PIB et émissions de CO2 par habitant de 162 pays, dont l'Algérie, 1990 à 2022 (Our World in Data, licence CC BY, d'après le Maddison Project 2023 et le Global Carbon Budget). Le PIB est une estimation ; les forêts et les sols ne sont pas comptés dans le CO2. Aucune des pentes calculées n'est une cause. Pour l'Algérie, la méthode la meilleure en moyenne se trompe davantage ; le cours le montre. Les calculs à la main sont inventés."
+  },
+  "m8-s02": {
+   "titre": "Données réelles, et une simulation.",
+   "texte": "PIB et émissions de CO2 par habitant de 162 pays, dont l'Algérie, 1990 à 2022 (Our World in Data, licence CC BY, d'après le Maddison Project 2023 et le Global Carbon Budget). Les « quatre mondes » sont une simulation : le CO2 y est fabriqué, pour connaître la vraie réponse. Les effets fixes n'éliminent que ce qui ne change pas : la pente trouvée n'est pas une cause, et elle dépend du modèle choisi. Les calculs à la main sont inventés."
   }
  },
  "parties": [

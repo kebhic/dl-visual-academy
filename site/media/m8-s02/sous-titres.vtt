@@ -1,0 +1,345 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:16.233
+Bienvenue. Le Qatar émet beaucoup de CO2 par habitant. Il est riche. Mais il a aussi du gaz sous le sol.
+
+2
+00:00:17.033 --> 00:00:21.000
+Comment séparer la richesse de tout le reste ?
+
+3
+00:00:21.800 --> 00:00:29.167
+Une idée simple : comparer chaque pays à lui-même. C'est la méthode des effets fixes.
+
+4
+00:00:31.667 --> 00:00:38.000
+À la fin, vous saurez : un, calculer une pente à effets fixes, à la main.
+
+5
+00:00:38.800 --> 00:00:41.800
+Deux : ajouter l'effet des années.
+
+6
+00:00:42.600 --> 00:00:45.633
+Trois : mesurer sa vraie précision.
+
+7
+00:00:46.433 --> 00:00:52.500
+Quatre : dire ce que la méthode corrige, et ce qu'elle ne corrige pas.
+
+8
+00:00:54.300 --> 00:01:00.467
+Deux pays, trois années chacun. En vert, le pays A. En bleu, le pays B.
+
+9
+00:01:01.267 --> 00:01:08.467
+Mélangeons tout, et traçons une droite. Elle descend ! La pente est de moins 0,343.
+
+10
+00:01:09.267 --> 00:01:13.067
+Pourtant, dans le pays A, y augmente avec x.
+
+11
+00:01:13.867 --> 00:01:16.833
+Et dans le pays B aussi.
+
+12
+00:01:17.633 --> 00:01:24.233
+Le pays A part de plus haut. C'est cet écart de départ qui trompe la droite.
+
+13
+00:01:26.033 --> 00:01:30.533
+Le remède : retirer à chaque pays sa propre moyenne.
+
+14
+00:01:31.333 --> 00:01:39.500
+Pour A, x devient moins 2, 0, 2, et y, moins 1, 0, 1. Pour B, moins 2, 0, 2, et moins 2, 0, 2.
+
+15
+00:01:40.900 --> 00:01:49.133
+Les produits : 4 pour A, 8 pour B. Les carrés : 8 et 8. La pente : 12 divisé par 16, soit 0,75.
+
+16
+00:01:49.933 --> 00:01:56.700
+Elle est entre celle de A et celle de B. Elle monte, comme dans les deux pays.
+
+17
+00:01:57.500 --> 00:02:06.167
+Et l'effet fixe ? C'est ce qui reste au pays, une fois x pris en compte. 7 pour A, moins 1,5 pour B.
+
+18
+00:02:07.967 --> 00:02:12.033
+Pourquoi cela marche-t-il ? Écrivons le modèle.
+
+19
+00:02:12.833 --> 00:02:22.300
+Pour le pays i, l'année t : y est égal à un nombre propre au pays, alpha i, plus bêta fois x, plus un hasard.
+
+20
+00:02:23.100 --> 00:02:30.467
+Prenons la moyenne du pays. Alpha i ne change pas : il est le même toutes les années.
+
+21
+00:02:31.267 --> 00:02:34.233
+Soustrayons. Alpha i disparaît.
+
+22
+00:02:35.033 --> 00:02:46.333
+Voilà la force de la méthode. Le sous-sol, le climat, l'histoire : tout ce qui est fixe est éliminé. Même si on ne le connaît pas.
+
+23
+00:02:48.133 --> 00:02:55.767
+Passons aux données réelles : le PIB et le CO2 par habitant de 162 pays, en logarithmes.
+
+24
+00:02:56.567 --> 00:03:02.900
+Chaque pays est ramené au centre. Il ne reste que ses propres mouvements.
+
+25
+00:03:03.700 --> 00:03:06.667
+La Chine.
+
+26
+00:03:07.467 --> 00:03:10.433
+l'Algérie.
+
+27
+00:03:11.233 --> 00:03:14.200
+la France.
+
+28
+00:03:15.000 --> 00:03:17.967
+La pente commune est de 0,438.
+
+29
+00:03:18.767 --> 00:03:29.700
+On peut centrer, donner une constante à chaque pays, ou ajouter la moyenne du pays. Trois chemins, et le même nombre : 0,4383.
+
+30
+00:03:31.300 --> 00:03:37.800
+Et que disent les effets fixes ? À PIB égal, ils montrent qui émet le plus.
+
+31
+00:03:38.600 --> 00:03:41.600
+En haut, on trouve le Qatar.
+
+32
+00:03:42.400 --> 00:03:45.400
+Puis Bahreïn.
+
+33
+00:03:46.200 --> 00:03:51.500
+Et Trinité-et-Tobago. Trois producteurs de gaz ou de pétrole.
+
+34
+00:03:52.300 --> 00:03:55.300
+L'Algérie est au 65e rang sur 162.
+
+35
+00:03:56.100 --> 00:04:01.781
+Et ces effets vont avec la richesse : la corrélation est de 0,86.
+
+36
+00:04:01.781 --> 00:04:10.433
+Voilà pourquoi la droite « tout mélangé » se trompait. Elle donnait au PIB ce qui revenait au pays.
+
+37
+00:04:12.233 --> 00:04:21.167
+Il reste un problème. Certaines choses arrivent à tout le monde, la même année. Une crise, par exemple.
+
+38
+00:04:21.967 --> 00:04:25.700
+Dans le pays A, x augmente de 3, et y de 5.
+
+39
+00:04:26.500 --> 00:04:30.233
+Dans le pays B, x augmente de 1, et y de 3.
+
+40
+00:04:31.033 --> 00:04:38.567
+Comparons les deux pays. x a augmenté de 2 de plus dans A, et y aussi. La pente vaut 1.
+
+41
+00:04:39.367 --> 00:04:46.233
+Et la hausse commune, celle de l'année, vaut 2. Elle est arrivée aux deux pays.
+
+42
+00:04:47.033 --> 00:04:54.933
+Sans l'effet de l'année, on aurait trouvé 1,8 : on aurait donné à x ce qui arrivait à tous.
+
+43
+00:04:56.733 --> 00:05:06.033
+Sur nos données, on retire donc la moyenne du pays, puis celle de l'année. La pente passe de 0,438 à 0,491.
+
+44
+00:05:06.833 --> 00:05:08.144
+Et les années ?
+
+45
+00:05:08.144 --> 00:05:19.500
+À PIB égal, un pays émet 5 % de moins en 2010 qu'en 1990, 8 % de moins en 2020, l'année des confinements, et 6 % de moins en 2022.
+
+46
+00:05:20.300 --> 00:05:23.767
+Moins 6 % en trente-deux ans. C'est peu.
+
+47
+00:05:25.567 --> 00:05:30.867
+Cette pente est-elle précise ? Il y a deux façons de compter.
+
+48
+00:05:31.667 --> 00:05:38.533
+La façon naïve compte chaque case comme une preuve. L'erreur type est de 0,017.
+
+49
+00:05:39.333 --> 00:05:48.267
+La façon groupée compte chaque pays comme une seule preuve. L'erreur type est de 0,102. Six fois plus !
+
+50
+00:05:49.067 --> 00:05:57.400
+Retirer la moyenne d'un pays ne rend pas ses années indépendantes. 2011 ressemble encore à 2010.
+
+51
+00:05:58.200 --> 00:06:02.633
+On publie donc l'intervalle large : de 0,29 à 0,69.
+
+52
+00:06:04.433 --> 00:06:12.167
+Voici une surprise. Au lieu de centrer, regardons la variation d'une année à la suivante.
+
+53
+00:06:12.967 --> 00:06:23.400
+La pente tombe à 0,225, avec une erreur type de 0,271. On ne voit plus rien. Le PIB ne compte-t-il plus, à court terme ?
+
+54
+00:06:24.200 --> 00:06:30.367
+Retirons les pays, un par un. 161 fois sur 162, presque rien ne change.
+
+55
+00:06:31.167 --> 00:06:34.967
+Mais sans le Koweït, la pente passe à 0,524.
+
+56
+00:06:35.767 --> 00:06:44.249
+Pourquoi ? En 1991, c'est la guerre du Golfe. Le PIB s'effondre, et les puits de pétrole brûlent.
+
+57
+00:06:44.249 --> 00:06:49.933
+Le CO2 passe de 23 à 365 tonnes par habitant. Un pays, une année.
+
+58
+00:06:51.733 --> 00:07:00.167
+Comparons, selon l'écart entre les deux années. En rouge, tous les pays. En bleu, sans le Koweït.
+
+59
+00:07:00.967 --> 00:07:11.180
+Sans le Koweït, toutes les réponses se ressemblent, autour de 0,5 ou 0,6. Faut-il donc le supprimer ? Pas en silence.
+
+60
+00:07:11.180 --> 00:07:23.400
+On montre les deux résultats, et l'on explique. En 1991, ce n'est pas le PIB qui a fait monter le CO2 : c'est la guerre qui a fait les deux.
+
+61
+00:07:25.200 --> 00:07:37.367
+Que corrige vraiment cette méthode ? Dans la réalité, personne ne connaît la vraie pente. Alors, fabriquons quatre mondes, où elle vaut 0,5.
+
+62
+00:07:38.167 --> 00:07:43.633
+Premier monde : rien de caché. Les deux méthodes trouvent 0,50.
+
+63
+00:07:44.433 --> 00:07:51.254
+Deuxième monde : une cause cachée, mais fixe. Du gaz sous le sol, par exemple.
+
+64
+00:07:51.254 --> 00:07:58.600
+Tout mélangé : 1,23, c'est faux. Les effets fixes retrouvent 0,50. C'est leur force.
+
+65
+00:07:59.400 --> 00:08:06.922
+Troisième monde : la cause cachée change avec le PIB. Une industrie lourde s'installe.
+
+66
+00:08:06.922 --> 00:08:11.733
+Les effets fixes se trompent : 0,80. C'est leur limite.
+
+67
+00:08:12.533 --> 00:08:21.400
+Quatrième monde : le PIB est mal mesuré. Les effets fixes donnent 0,37 : la pente est tirée vers zéro.
+
+68
+00:08:22.200 --> 00:08:29.567
+Retenez cette phrase : les effets fixes éliminent ce qui ne change pas. Rien d'autre.
+
+69
+00:08:31.367 --> 00:08:36.400
+Comment écrire notre résultat ? Voici une phrase à éviter.
+
+70
+00:08:37.200 --> 00:08:44.133
+Le mot « cause » est de trop. D'autres choses changent en même temps que le PIB.
+
+71
+00:08:44.933 --> 00:08:56.203
+Écrivons plutôt : à effets de pays et d'année donnés, un PIB plus élevé de 10 % va avec des émissions plus élevées d'environ 5 %.
+
+72
+00:08:56.203 --> 00:08:58.300
+Et donnons l'intervalle.
+
+73
+00:08:59.100 --> 00:09:07.840
+Dites aussi si le choix du modèle change le chiffre. Ici, selon les choix, on trouve de 0,44 à 0,77.
+
+74
+00:09:07.840 --> 00:09:13.433
+Il faut l'écrire, et ne pas garder seulement le chiffre préféré.
+
+75
+00:09:16.133 --> 00:09:24.033
+Retenons. L'effet fixe : on retire à chaque pays sa moyenne, puis à chaque année la sienne.
+
+76
+00:09:24.833 --> 00:09:29.067
+Il élimine ce qui ne change pas, et rien d'autre.
+
+77
+00:09:29.867 --> 00:09:33.067
+On groupe les erreurs types par pays.
+
+78
+00:09:33.867 --> 00:09:39.333
+Et l'on retire les pays un par un, pour voir si un seul décide.
+
+79
+00:09:41.933 --> 00:09:50.524
+À vous. a : un pays, avec x égal à 3, 5, 10, et y égal à 2, 4, 9. Centrez, puis calculez la pente.
+
+80
+00:09:50.524 --> 00:09:56.573
+b : d'une année à l'autre, x augmente de 4 et y de 7 dans le pays A ;
+
+81
+00:09:56.573 --> 00:10:03.323
+de 2 et de 4 dans le pays B. Quelle est la pente, avec un effet d'année ? c :
+
+82
+00:10:03.323 --> 00:10:11.300
+on veut l'effet de la distance à la mer, avec des effets fixes de pays. Que se passe-t-il ?
+
+83
+00:10:12.100 --> 00:10:16.000
+Mettez la vidéo en pause. Voici les réponses.
+
+84
+00:10:16.800 --> 00:10:25.625
+a : centrés, x et y valent moins 3, moins 1, et 4. La pente vaut 1. b : 3 divisé par 2, soit 1,5. c :
+
+85
+00:10:25.625 --> 00:10:34.100
+la distance ne change jamais. Une fois centrée, elle vaut zéro partout : on ne peut rien estimer.
+
+86
+00:10:34.900 --> 00:10:39.833
+Les références sont dans le chapitre de cours. À bientôt.

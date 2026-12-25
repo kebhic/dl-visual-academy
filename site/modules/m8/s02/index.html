@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 8.2 — Comparer un pays à lui-même · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 8 · Plusieurs pays à la fois</a> › Séance 8.2</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 8 · Séance 8.2 sur 6 · 10 min 43 s</p>
+<h1>Comparer un pays à lui-même</h1>
+<p class='avertissement' role='note'><strong>Données réelles, et une simulation.</strong> PIB et émissions de CO2 par habitant de 162 pays, dont l&#x27;Algérie, 1990 à 2022 (Our World in Data, licence CC BY, d&#x27;après le Maddison Project 2023 et le Global Carbon Budget). Les « quatre mondes » sont une simulation : le CO2 y est fabriqué, pour connaître la vraie réponse. Les effets fixes n&#x27;éliminent que ce qui ne change pas : la pente trouvée n&#x27;est pas une cause, et elle dépend du modèle choisi. Les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m8-s02/affiche.jpg" data-hls="../../../media/m8-s02/index.m3u8" aria-label="Comparer un pays à lui-même">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m8-s02/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M8_S02_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M8_S02_cours.pdf · 384 Ko</span></li>
+<li><a href='docs/DLVA_M8_S02_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M8_S02_exercices.pdf · 231 Ko</span></li>
+<li><a href='docs/DLVA_M8_S02_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M8_S02_tp.pdf · 378 Ko</span></li>
+<li><a href='docs/DLVA_M8_S02_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M8_S02_synthese.pdf · 172 Ko</span></li>
+<li><a href='docs/panel_pays.csv' download>Données</a> <span>panel_pays.csv · 165 Ko</span></li>
+<li><a href='docs/tp_m8s02.R' download>Programme R</a> <span>tp_m8s02.R · 7 Ko</span></li>
+<li><a href='docs/tp_m8s02.py' download>Programme Python</a> <span>tp_m8s02.py · 7 Ko</span></li>
+<li><a href='docs/DLVA_M8_S02_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M8_S02_documents.zip · 1,4 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Le Qatar émet beaucoup de CO2 par
+habitant. Il est riche. Mais il a aussi du gaz sous le sol.</li>
+<li><strong>00:17</strong> Comment séparer la richesse de tout le reste
+?</li>
+<li><strong>00:21</strong> Une idée simple : comparer chaque pays à
+lui-même. C’est la méthode des effets fixes.</li>
+<li><strong>00:31</strong> À la fin, vous saurez : un, calculer une
+pente à effets fixes, à la main.</li>
+<li><strong>00:38</strong> Deux : ajouter l’effet des années.</li>
+<li><strong>00:42</strong> Trois : mesurer sa vraie précision.</li>
+<li><strong>00:46</strong> Quatre : dire ce que la méthode corrige, et
+ce qu’elle ne corrige pas.</li>
+<li><strong>00:54</strong> Deux pays, trois années chacun. En vert, le
+pays A. En bleu, le pays B.</li>
+<li><strong>01:01</strong> Mélangeons tout, et traçons une droite. Elle
+descend ! La pente est de moins 0,343.</li>
+<li><strong>01:09</strong> Pourtant, dans le pays A, y augmente avec
+x.</li>
+<li><strong>01:13</strong> Et dans le pays B aussi.</li>
+<li><strong>01:17</strong> Le pays A part de plus haut. C’est cet écart
+de départ qui trompe la droite.</li>
+<li><strong>01:26</strong> Le remède : retirer à chaque pays sa propre
+moyenne.</li>
+<li><strong>01:31</strong> Pour A, x devient moins 2, 0, 2, et y, moins
+1, 0, 1. Pour B, moins 2, 0, 2, et moins 2, 0, 2.</li>
+<li><strong>01:40</strong> Les produits : 4 pour A, 8 pour B. Les carrés
+: 8 et 8. La pente : 12 divisé par 16, soit 0,75.</li>
+<li><strong>01:49</strong> Elle est entre celle de A et celle de B. Elle
+monte, comme dans les deux pays.</li>
+<li><strong>01:57</strong> Et l’effet fixe ? C’est ce qui reste au pays,
+une fois x pris en compte. 7 pour A, moins 1,5 pour B.</li>
+<li><strong>02:07</strong> Pourquoi cela marche-t-il ? Écrivons le
+modèle.</li>
+<li><strong>02:12</strong> Pour le pays i, l’année t : y est égal à un
+nombre propre au pays, alpha i, plus bêta fois x, plus un hasard.</li>
+<li><strong>02:23</strong> Prenons la moyenne du pays. Alpha i ne change
+pas : il est le même toutes les années.</li>
+<li><strong>02:31</strong> Soustrayons. Alpha i disparaît.</li>
+<li><strong>02:35</strong> Voilà la force de la méthode. Le sous-sol, le
+climat, l’histoire : tout ce qui est fixe est éliminé. Même si on ne le
+connaît pas.</li>
+<li><strong>02:48</strong> Passons aux données réelles : le PIB et le
+CO2 par habitant de 162 pays, en logarithmes.</li>
+<li><strong>02:56</strong> Chaque pays est ramené au centre. Il ne reste
+que ses propres mouvements.</li>
+<li><strong>03:03</strong> La Chine.</li>
+<li><strong>03:07</strong> l’Algérie.</li>
+<li><strong>03:11</strong> la France.</li>
+<li><strong>03:15</strong> La pente commune est de 0,438.</li>
+<li><strong>03:18</strong> On peut centrer, donner une constante à
+chaque pays, ou ajouter la moyenne du pays. Trois chemins, et le même
+nombre : 0,4383.</li>
+<li><strong>03:31</strong> Et que disent les effets fixes ? À PIB égal,
+ils montrent qui émet le plus.</li>
+<li><strong>03:38</strong> En haut, on trouve le Qatar.</li>
+<li><strong>03:42</strong> Puis Bahreïn.</li>
+<li><strong>03:46</strong> Et Trinité-et-Tobago. Trois producteurs de
+gaz ou de pétrole.</li>
+<li><strong>03:52</strong> L’Algérie est au 65e rang sur 162.</li>
+<li><strong>03:56</strong> Et ces effets vont avec la richesse : la
+corrélation est de 0,86.</li>
+<li><strong>04:01</strong> Voilà pourquoi la droite « tout mélangé » se
+trompait. Elle donnait au PIB ce qui revenait au pays.</li>
+<li><strong>04:12</strong> Il reste un problème. Certaines choses
+arrivent à tout le monde, la même année. Une crise, par exemple.</li>
+<li><strong>04:21</strong> Dans le pays A, x augmente de 3, et y de
+5.</li>
+<li><strong>04:26</strong> Dans le pays B, x augmente de 1, et y de
+3.</li>
+<li><strong>04:31</strong> Comparons les deux pays. x a augmenté de 2 de
+plus dans A, et y aussi. La pente vaut 1.</li>
+<li><strong>04:39</strong> Et la hausse commune, celle de l’année, vaut
+2. Elle est arrivée aux deux pays.</li>
+<li><strong>04:47</strong> Sans l’effet de l’année, on aurait trouvé 1,8
+: on aurait donné à x ce qui arrivait à tous.</li>
+<li><strong>04:56</strong> Sur nos données, on retire donc la moyenne du
+pays, puis celle de l’année. La pente passe de 0,438 à 0,491.</li>
+<li><strong>05:06</strong> Et les années ?</li>
+<li><strong>05:08</strong> À PIB égal, un pays émet 5 % de moins en 2010
+qu’en 1990, 8 % de moins en 2020, l’année des confinements, et 6 % de
+moins en 2022.</li>
+<li><strong>05:20</strong> Moins 6 % en trente-deux ans. C’est peu.</li>
+<li><strong>05:25</strong> Cette pente est-elle précise ? Il y a deux
+façons de compter.</li>
+<li><strong>05:31</strong> La façon naïve compte chaque case comme une
+preuve. L’erreur type est de 0,017.</li>
+<li><strong>05:39</strong> La façon groupée compte chaque pays comme une
+seule preuve. L’erreur type est de 0,102. Six fois plus !</li>
+<li><strong>05:49</strong> Retirer la moyenne d’un pays ne rend pas ses
+années indépendantes. 2011 ressemble encore à 2010.</li>
+<li><strong>05:58</strong> On publie donc l’intervalle large : de 0,29 à
+0,69.</li>
+<li><strong>06:04</strong> Voici une surprise. Au lieu de centrer,
+regardons la variation d’une année à la suivante.</li>
+<li><strong>06:12</strong> La pente tombe à 0,225, avec une erreur type
+de 0,271. On ne voit plus rien. Le PIB ne compte-t-il plus, à court
+terme ?</li>
+<li><strong>06:24</strong> Retirons les pays, un par un. 161 fois sur
+162, presque rien ne change.</li>
+<li><strong>06:31</strong> Mais sans le Koweït, la pente passe à
+0,524.</li>
+<li><strong>06:35</strong> Pourquoi ? En 1991, c’est la guerre du Golfe.
+Le PIB s’effondre, et les puits de pétrole brûlent.</li>
+<li><strong>06:44</strong> Le CO2 passe de 23 à 365 tonnes par habitant.
+Un pays, une année.</li>
+<li><strong>06:51</strong> Comparons, selon l’écart entre les deux
+années. En rouge, tous les pays. En bleu, sans le Koweït.</li>
+<li><strong>07:00</strong> Sans le Koweït, toutes les réponses se
+ressemblent, autour de 0,5 ou 0,6. Faut-il donc le supprimer ? Pas en
+silence.</li>
+<li><strong>07:11</strong> On montre les deux résultats, et l’on
+explique. En 1991, ce n’est pas le PIB qui a fait monter le CO2 : c’est
+la guerre qui a fait les deux.</li>
+<li><strong>07:25</strong> Que corrige vraiment cette méthode ? Dans la
+réalité, personne ne connaît la vraie pente. Alors, fabriquons quatre
+mondes, où elle vaut 0,5.</li>
+<li><strong>07:38</strong> Premier monde : rien de caché. Les deux
+méthodes trouvent 0,50.</li>
+<li><strong>07:44</strong> Deuxième monde : une cause cachée, mais fixe.
+Du gaz sous le sol, par exemple.</li>
+<li><strong>07:51</strong> Tout mélangé : 1,23, c’est faux. Les effets
+fixes retrouvent 0,50. C’est leur force.</li>
+<li><strong>07:59</strong> Troisième monde : la cause cachée change avec
+le PIB. Une industrie lourde s’installe.</li>
+<li><strong>08:06</strong> Les effets fixes se trompent : 0,80. C’est
+leur limite.</li>
+<li><strong>08:12</strong> Quatrième monde : le PIB est mal mesuré. Les
+effets fixes donnent 0,37 : la pente est tirée vers zéro.</li>
+<li><strong>08:22</strong> Retenez cette phrase : les effets fixes
+éliminent ce qui ne change pas. Rien d’autre.</li>
+<li><strong>08:31</strong> Comment écrire notre résultat ? Voici une
+phrase à éviter.</li>
+<li><strong>08:37</strong> Le mot « cause » est de trop. D’autres choses
+changent en même temps que le PIB.</li>
+<li><strong>08:44</strong> Écrivons plutôt : à effets de pays et d’année
+donnés, un PIB plus élevé de 10 % va avec des émissions plus élevées
+d’environ 5 %.</li>
+<li><strong>08:56</strong> Et donnons l’intervalle.</li>
+<li><strong>08:59</strong> Dites aussi si le choix du modèle change le
+chiffre. Ici, selon les choix, on trouve de 0,44 à 0,77.</li>
+<li><strong>09:07</strong> Il faut l’écrire, et ne pas garder seulement
+le chiffre préféré.</li>
+<li><strong>09:16</strong> Retenons. L’effet fixe : on retire à chaque
+pays sa moyenne, puis à chaque année la sienne.</li>
+<li><strong>09:24</strong> Il élimine ce qui ne change pas, et rien
+d’autre.</li>
+<li><strong>09:29</strong> On groupe les erreurs types par pays.</li>
+<li><strong>09:33</strong> Et l’on retire les pays un par un, pour voir
+si un seul décide.</li>
+<li><strong>09:41</strong> À vous. a : un pays, avec x égal à 3, 5, 10,
+et y égal à 2, 4, 9. Centrez, puis calculez la pente.</li>
+<li><strong>09:50</strong> b : d’une année à l’autre, x augmente de 4 et
+y de 7 dans le pays A ;</li>
+<li><strong>09:56</strong> de 2 et de 4 dans le pays B. Quelle est la
+pente, avec un effet d’année ? c :</li>
+<li><strong>10:03</strong> on veut l’effet de la distance à la mer, avec
+des effets fixes de pays. Que se passe-t-il ?</li>
+<li><strong>10:12</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>10:16</strong> a : centrés, x et y valent moins 3, moins 1,
+et 4. La pente vaut 1. b : 3 divisé par 2, soit 1,5. c :</li>
+<li><strong>10:25</strong> la distance ne change jamais. Une fois
+centrée, elle vaut zéro partout : on ne peut rien estimer.</li>
+<li><strong>10:34</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
