@@ -536,6 +536,10 @@
   "m10-s04": {
    "titre": "Prix réels, coûts inventés",
    "texte": "L'indice des prix d'Alger et le cours du dollar sont réels ; l'indice d'octobre 2026 est calculé à partir des taux publiés. La cantine et tous les coûts (3 pour 1, 9 pour 1…) sont inventés. Les nombres donnés pour octobre 2026 sont un exemple de calcul, pas un conseil. Un an à l'avance, la règle ne tient plus sa promesse depuis 2021."
+  },
+  "m10-s05": {
+   "titre": "Prix réels, réglages choisis par nous",
+   "texte": "L'indice des prix d'Alger est réel ; octobre 2026 est calculé à partir des taux publiés. La fin de l'apprentissage (décembre 2010), la marge (0,5) et le seuil (4) sont nos choix : avec un seuil de 5, seule l'alarme de 2023 reste. L'alarme ne regarde que les hausses. À douze mois, les écarts entre les façons de réapprendre ne dépassent pas deux erreurs types."
   }
  },
  "parties": [

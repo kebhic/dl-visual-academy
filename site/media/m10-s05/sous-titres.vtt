@@ -1,0 +1,261 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:14.300
+Bienvenue. À la séance précédente, notre règle promettait de couvrir 75 % des cas.
+
+2
+00:00:15.100 --> 00:00:18.300
+Depuis 2021, elle n'en couvre que 50.
+
+3
+00:00:19.100 --> 00:00:28.633
+Le programme tourne toujours. Il ne donne aucun message d'erreur. Un modèle ne prévient pas quand il vieillit.
+
+4
+00:00:31.133 --> 00:00:36.433
+À la fin, vous saurez : un, construire une alarme, à la main.
+
+5
+00:00:37.233 --> 00:00:42.600
+Deux : choisir entre une alarme rapide et une alarme sérieuse.
+
+6
+00:00:43.400 --> 00:00:46.767
+Trois : l'essayer sur les prix d'Alger.
+
+7
+00:00:47.567 --> 00:00:51.300
+Quatre : savoir que faire quand elle sonne.
+
+8
+00:00:53.100 --> 00:01:01.220
+Chaque mois, on mesure la surprise : la vraie valeur moins la valeur prévue, en écarts types.
+
+9
+00:01:01.220 --> 00:01:06.633
+On additionne, en retirant une marge de 0,5. Jamais sous zéro.
+
+10
+00:01:07.433 --> 00:01:12.300
+Mois 1 : 0,2 moins 0,5 : négatif. La somme reste à zéro.
+
+11
+00:01:13.100 --> 00:01:16.067
+Mois 2 : 1,1 moins 0,5 : 0,6.
+
+12
+00:01:16.867 --> 00:01:21.733
+Mois 3 : la somme redevient négative. On repart de zéro.
+
+13
+00:01:22.533 --> 00:01:25.500
+Mois 4 : 1,0.
+
+14
+00:01:26.300 --> 00:01:29.300
+Mois 5 : 2,4.
+
+15
+00:01:30.100 --> 00:01:33.100
+Mois 6 : 2,7.
+
+16
+00:01:33.900 --> 00:01:37.967
+Mois 7 : 4,4. Le seuil est 4 : l'alarme sonne !
+
+17
+00:01:38.767 --> 00:01:45.412
+Le dernier zéro est au mois 3. Le changement aurait donc commencé au mois 4.
+
+18
+00:01:45.412 --> 00:01:51.533
+Aucun mois n'est extraordinaire tout seul. C'est leur suite qui l'est.
+
+19
+00:01:53.333 --> 00:01:59.400
+Voici la règle. Page l'a proposée en 1954, pour surveiller des usines.
+
+20
+00:02:00.200 --> 00:02:07.567
+Si rien ne change, la surprise moyenne est nulle. La marge ramène la somme vers zéro.
+
+21
+00:02:08.367 --> 00:02:16.267
+Si tout monte d'un écart type, la somme gagne 0,5 par mois. Elle finit par passer le seuil.
+
+22
+00:02:17.067 --> 00:02:21.933
+La marge est la moitié du changement que l'on veut voir.
+
+23
+00:02:23.733 --> 00:02:33.033
+Une alarme peut sonner pour rien, ou sonner trop tard. Tirons 200 000 mois au hasard, et mesurons les deux.
+
+24
+00:02:33.833 --> 00:02:40.333
+Avec un seuil de 3, l'alarme est rapide. Mais elle sonne souvent pour rien.
+
+25
+00:02:41.133 --> 00:02:47.033
+Avec 4 : une fausse alerte tous les 339 mois, et un délai de 8 mois.
+
+26
+00:02:47.833 --> 00:02:54.767
+Avec 5, elle est plus sérieuse, mais plus lente. On ne gagne pas des deux côtés.
+
+27
+00:02:55.567 --> 00:03:05.100
+Et si l'on regarde un seul mois à la fois ? Pour le même sérieux, il faut 25 mois. Additionner est donc utile.
+
+28
+00:03:05.900 --> 00:03:17.967
+Prenons 4. Attention : en 190 mois, le risque de sonner au moins une fois pour rien est de 43 %. Une seule sonnerie ne prouve presque rien.
+
+29
+00:03:19.767 --> 00:03:30.267
+Notre modèle apprend la hausse moyenne de chaque mois, jusqu'en décembre 2010. Puis on le gèle, et on surveille 190 mois.
+
+30
+00:03:31.067 --> 00:03:37.133
+Mars 2012 : première alarme, après 3 mois seulement. Le choc est fort.
+
+31
+00:03:37.933 --> 00:03:42.700
+Puis dix ans sans alarme. Avril 2022 : deuxième alarme.
+
+32
+00:03:43.500 --> 00:03:46.467
+Avril 2023 : la troisième.
+
+33
+00:03:47.267 --> 00:03:50.233
+Et mars 2026 : la quatrième.
+
+34
+00:03:51.033 --> 00:04:01.967
+Est-ce le hasard ? Dans un monde où rien ne change, quatre alarmes n'arrivent qu'une fois sur mille. Le modèle a bien vieilli.
+
+35
+00:04:03.767 --> 00:04:09.567
+Quand l'alarme sonne, où en est la hausse des prix sur douze mois ?
+
+36
+00:04:10.367 --> 00:04:14.800
+En 2012, l'alarme est rapide, mais la hausse aussi.
+
+37
+00:04:15.600 --> 00:04:25.767
+En 2022, elle arrive très tard. Les surprises étaient petites, mais longues. Tout le monde avait déjà vu l'inflation.
+
+38
+00:04:26.567 --> 00:04:32.100
+En 2026, elle sonne à temps : la hausse n'est encore que de 4 %.
+
+39
+00:04:32.900 --> 00:04:38.000
+Six mois plus tard, en septembre 2026, elle atteint 10,1 %.
+
+40
+00:04:39.800 --> 00:04:49.000
+L'idée naturelle : oublier le passé, et réapprendre depuis le début du changement. Essayons, à douze mois.
+
+41
+00:04:49.800 --> 00:04:54.133
+On relit tout le passé, chaque mois : erreur 3,09.
+
+42
+00:04:54.933 --> 00:04:58.833
+On ne fait rien, le modèle reste gelé : 3,28.
+
+43
+00:04:59.633 --> 00:05:03.700
+On ne garde que les douze derniers mois : 3,85.
+
+44
+00:05:04.500 --> 00:05:09.533
+On réapprend depuis l'alarme : 4,50. C'est la pire façon !
+
+45
+00:05:10.333 --> 00:05:21.867
+À douze mois, ces écarts ne dépassent pas deux erreurs types. Mais à trois mois, obéir est clairement plus mauvais que ne rien faire.
+
+46
+00:05:22.667 --> 00:05:34.300
+Pourquoi ? L'alarme dit que quelque chose a changé. Elle ne dit pas si cela va durer. Trois fois sur quatre, la surprise est retombée.
+
+47
+00:05:37.000 --> 00:05:46.533
+Que faire, alors ? Quatre gestes. Vérifier les données : un fichier a-t-il changé, une définition, une unité ?
+
+48
+00:05:47.333 --> 00:05:52.000
+Chercher la cause : que s'est-il passé dans le monde ?
+
+49
+00:05:52.800 --> 00:05:58.000
+Prévenir celui qui décide : la promesse n'est plus garantie.
+
+50
+00:05:58.800 --> 00:06:03.400
+Et comparer les versions du modèle, avant de changer.
+
+51
+00:06:04.200 --> 00:06:09.833
+L'alarme appelle une personne. Elle ne remplace pas son jugement.
+
+52
+00:06:11.633 --> 00:06:15.800
+Nous avons choisi le seuil 4. Et avec un autre ?
+
+53
+00:06:16.600 --> 00:06:19.600
+Avec 3, on entend six alarmes.
+
+54
+00:06:20.400 --> 00:06:23.400
+Avec 4, quatre.
+
+55
+00:06:24.200 --> 00:06:27.200
+Avec 5, une seule, en 2023.
+
+56
+00:06:28.000 --> 00:06:33.800
+Il faut choisir le seuil avant de regarder les données. Et le dire.
+
+57
+00:06:36.500 --> 00:06:41.167
+Retenons. Un modèle ne prévient pas quand il vieillit.
+
+58
+00:06:41.967 --> 00:06:46.467
+Additionner les surprises montre un changement lent.
+
+59
+00:06:47.267 --> 00:06:51.767
+Une alarme est rapide, ou sérieuse. Il faut choisir.
+
+60
+00:06:52.567 --> 00:06:56.733
+Et quand elle sonne, on enquête. On n'obéit pas.
+
+61
+00:06:59.333 --> 00:07:05.455
+À vous. Voici six surprises : 0,9 ; 1,6 ; moins 0,2 ; 2,1 ; 1,4 ; 0,3.
+
+62
+00:07:05.455 --> 00:07:12.800
+La marge est de 0,5, le seuil est de 4. Calculez les sommes. L'alarme sonne-t-elle ?
+
+63
+00:07:13.600 --> 00:07:17.333
+Mettez la vidéo en pause. Voici la réponse.
+
+64
+00:07:18.133 --> 00:07:27.933
+0,4 ; 1,5 ; 0,8 ; 2,4 ; 3,3 ; 3,1. Non, l'alarme ne sonne pas. Mais la somme est montée haut : on reste attentif.
+
+65
+00:07:28.733 --> 00:07:33.667
+Les références sont dans le chapitre de cours. À bientôt.
