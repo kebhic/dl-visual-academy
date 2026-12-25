@@ -481,6 +481,10 @@
   "m9-s02": {
    "titre": "Données réelles, erreurs de saisie fabriquées.",
    "texte": "12 000 photos de Fashion-MNIST (Xiao, Rasul et Vollgraf, 2017 ; licence MIT) ; 4 454 crédits remboursés ou non, dont le pays, la date et la banque ne sont pas documentés, et qui ne décrivent pas l'Algérie ; inflation annuelle de 89 pays, 1990 à 2025 (Banque mondiale, licence CC BY 4.0). Les 60 erreurs de saisie sont fabriquées pour l'exercice ; les calculs à la main sont inventés. Un dossier étrange n'est ni une fraude ni un mauvais payeur : la moitié des plus étranges ont été remboursés."
+  },
+  "m9-s03": {
+   "titre": "Photos et salariés réels ; inventions fabriquées par les modèles.",
+   "texte": "12 000 photos de Fashion-MNIST (Xiao, Rasul et Vollgraf, 2017 ; licence MIT) ; 28 155 hommes salariés, États-Unis, mars 1988 (Current Population Survey, jeu CPS1988 du paquet R « AER »), qui ne décrivent pas l'Algérie. Les images et les salariés tirés au sort sont fabriqués par les modèles : aucun n'existe. Les calculs à la main sont inventés. L'autoencodeur variationnel n'est pas la meilleure méthode ici : un autoencodeur simple bien utilisé, et même des composantes principales, font mieux sur l'un des deux juges ; aucune image inventée ne trompe l'autre juge."
   }
  },
  "parties": [

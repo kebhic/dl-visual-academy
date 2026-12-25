@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 9.3 — Un espace où l&#x27;on peut tirer au sort · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 9 · Résumer et créer des données</a> › Séance 9.3</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 9 · Séance 9.3 sur 6 · 8 min 54 s</p>
+<h1>Un espace où l&#x27;on peut tirer au sort</h1>
+<p class='avertissement' role='note'><strong>Photos et salariés réels ; inventions fabriquées par les modèles.</strong> 12 000 photos de Fashion-MNIST (Xiao, Rasul et Vollgraf, 2017 ; licence MIT) ; 28 155 hommes salariés, États-Unis, mars 1988 (Current Population Survey, jeu CPS1988 du paquet R « AER »), qui ne décrivent pas l&#x27;Algérie. Les images et les salariés tirés au sort sont fabriqués par les modèles : aucun n&#x27;existe. Les calculs à la main sont inventés. L&#x27;autoencodeur variationnel n&#x27;est pas la meilleure méthode ici : un autoencodeur simple bien utilisé, et même des composantes principales, font mieux sur l&#x27;un des deux juges ; aucune image inventée ne trompe l&#x27;autre juge.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m9-s03/affiche.jpg" data-hls="../../../media/m9-s03/index.m3u8" aria-label="Un espace où l&#x27;on peut tirer au sort">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m9-s03/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M9_S03_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M9_S03_cours.pdf · 367 Ko</span></li>
+<li><a href='docs/DLVA_M9_S03_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M9_S03_exercices.pdf · 243 Ko</span></li>
+<li><a href='docs/DLVA_M9_S03_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M9_S03_tp.pdf · 405 Ko</span></li>
+<li><a href='docs/DLVA_M9_S03_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M9_S03_synthese.pdf · 167 Ko</span></li>
+<li><a href='docs/articles.gz' download>Données (compressées)</a> <span>articles.gz · 5,0 Mo</span></li>
+<li><a href='docs/cps1988.csv' download>Données</a> <span>cps1988.csv · 869 Ko</span></li>
+<li><a href='docs/tp_m9s03.R' download>Programme R</a> <span>tp_m9s03.R · 11 Ko</span></li>
+<li><a href='docs/tp_m9s03.py' download>Programme Python</a> <span>tp_m9s03.py · 10 Ko</span></li>
+<li><a href='docs/DLVA_M9_S03_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M9_S03_documents.zip · 6,5 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Notre réseau sait recopier. Il
+résume une photo en quelques nombres, puis il la redessine.</li>
+<li><strong>00:16</strong> Peut-il inventer ? Tirons des nombres au
+hasard. Le réseau va-t-il dessiner un vêtement crédible ?</li>
+<li><strong>00:27</strong> À la fin, vous saurez : un, dire pourquoi un
+tirage au hasard échoue.</li>
+<li><strong>00:34</strong> Deux : calculer le prix d’un code, à la
+main.</li>
+<li><strong>00:39</strong> Trois : expliquer l’autoencodeur
+variationnel.</li>
+<li><strong>00:44</strong> Quatre : juger des données inventées.</li>
+<li><strong>00:49</strong> Prenons l’autoencodeur de la séance 9.1, avec
+un code de huit nombres.</li>
+<li><strong>00:55</strong> Voici de vraies photos.</li>
+<li><strong>00:59</strong> Maintenant, tirons huit nombres au hasard,
+dans la loi normale simple : moyenne 0, écart type 1. Et dessinons.</li>
+<li><strong>01:10</strong> Cela ne ressemble à rien. Pourquoi ?</li>
+<li><strong>01:14</strong> Regardons les codes des vraies photos. Chaque
+point bleu est une photo.</li>
+<li><strong>01:21</strong> Les cercles rouges montrent où nous tirons.
+Nos tirages tombent souvent en dehors du nuage bleu.</li>
+<li><strong>01:31</strong> Là, le réseau n’a jamais rien appris. Il
+dessine n’importe quoi.</li>
+<li><strong>01:37</strong> Et c’est pire avec un long code. Supposons
+que tous les nombres restent entre moins 1 et 1.</li>
+<li><strong>01:46</strong> Un tirage normal y tombe dans 68 % des
+cas.</li>
+<li><strong>01:50</strong> Deux nombres à la fois : 47 %.</li>
+<li><strong>01:54</strong> Huit nombres à la fois : moins de 5 %.</li>
+<li><strong>01:59</strong> Voici l’idée de l’autoencodeur variationnel.
+Une photo ne devient plus un point.</li>
+<li><strong>02:06</strong> Elle devient une petite zone : un centre u,
+et une largeur s.</li>
+<li><strong>02:12</strong> On tire un hasard e, dans la loi normale
+simple. Le code est : u, plus s fois e.</li>
+<li><strong>02:20</strong> Si le hasard vaut moins 0,4, le code vaut
+0,8.</li>
+<li><strong>02:25</strong> S’il vaut 1, le code vaut 1,5.</li>
+<li><strong>02:28</strong> La même photo doit donc être bien copiée
+depuis plusieurs codes voisins. Autour de chaque photo, le réseau
+apprend une zone entière.</li>
+<li><strong>02:42</strong> Il faut aussi que toutes les zones soient au
+même endroit. On fait donc payer chaque code.</li>
+<li><strong>02:50</strong> Le prix augmente quand le centre s’éloigne de
+zéro, ou quand la largeur s’éloigne de 1.</li>
+<li><strong>02:59</strong> Centre 0, largeur 1 : le prix est nul. C’est
+la loi où nous tirons.</li>
+<li><strong>03:06</strong> Centre 1, largeur 1 : un demi.</li>
+<li><strong>03:09</strong> Centre 1, largeur un demi : 0,818.</li>
+<li><strong>03:13</strong> Le réseau cherche le plus petit total :
+l’erreur de la copie, plus bêta fois le prix. C’est un compromis.</li>
+<li><strong>03:24</strong> Regardons le résultat. À gauche, les codes du
+réseau simple.</li>
+<li><strong>03:30</strong> À droite, ceux du réseau variationnel. Ils
+remplissent la zone où nous tirons.</li>
+<li><strong>03:38</strong> Et la copie reste aussi bonne : 84,5 %,
+contre 83,3 % pour le réseau simple.</li>
+<li><strong>03:46</strong> Avec un code de deux nombres, on peut
+dessiner tout l’espace.</li>
+<li><strong>03:52</strong> On passe d’un pantalon à un pull, puis à une
+bottine, sans cassure. Au milieu, certaines images ne sont ni l’un, ni
+l’autre.</li>
+<li><strong>04:06</strong> L’œil ne suffit pas. Prenons deux juges. Le
+premier s’appelle l’énergie. Il mesure des distances.</li>
+<li><strong>04:15</strong> Entre un vrai et un faux, la distance moyenne
+est 4. Entre les deux vrais : 2. Entre les deux faux : 2.</li>
+<li><strong>04:25</strong> L’énergie vaut 2 fois 4, moins 2, moins 2 :
+4. Si les deux lois étaient les mêmes, elle serait nulle, en
+moyenne.</li>
+<li><strong>04:35</strong> Le second juge est un détective. On mélange
+vraies et fausses images. Pour chacune, le plus proche voisin est-il du
+même camp ?</li>
+<li><strong>04:47</strong> 50 % : il ne distingue rien. 100 % : il
+trouve toujours.</li>
+<li><strong>04:54</strong> Voici les images inventées, avec les mêmes
+tirages.</li>
+<li><strong>04:59</strong> Le réseau simple : énergie 0,795. Le
+détective gagne dans 96 % des cas.</li>
+<li><strong>05:06</strong> Le réseau variationnel : 0,113, et 84 %. Il
+tient sa promesse. Mais ses images sont floues.</li>
+<li><strong>05:15</strong> Et voici une surprise. Reprenons le réseau
+simple.</li>
+<li><strong>05:19</strong> Mesurons la forme de son nuage, et tirons
+dans cette forme. Énergie : 0,046. C’est mieux !</li>
+<li><strong>05:28</strong> Et sans aucun réseau, 32 composantes
+principales donnent 0,028. Pour l’énergie, c’est la meilleure
+méthode.</li>
+<li><strong>05:37</strong> Pour le détective, c’est le variationnel. Les
+deux juges ne sont pas d’accord.</li>
+<li><strong>05:46</strong> Bêta règle le compromis. Combien faut-il
+faire payer ?</li>
+<li><strong>05:51</strong> Trop petit : la copie est bonne, mais les
+codes sont mal rangés.</li>
+<li><strong>05:57</strong> 0,1 : un bon compromis.</li>
+<li><strong>06:01</strong> 0,5 : le détective se trompe un peu plus.
+Mais la copie est moins bonne.</li>
+<li><strong>06:08</strong> 2 : trop cher. Le réseau préfère se taire.
+Six nombres sur huit ne servent plus à rien.</li>
+<li><strong>06:18</strong> Quel est le milieu entre un pantalon et une
+bottine ?</li>
+<li><strong>06:24</strong> Première idée : mélanger les points. On voit
+deux images superposées, comme un fantôme.</li>
+<li><strong>06:32</strong> Seconde idée : marcher entre les deux codes,
+et décoder. L’image se transforme peu à peu.</li>
+<li><strong>06:40</strong> Sur 500 paires, le milieu des codes est plus
+près d’une vraie photo : 1,52 au lieu de 1,85.</li>
+<li><strong>06:48</strong> Mais une simple copie est à 1,21. Le milieu
+n’est pas encore une vraie photo.</li>
+<li><strong>06:57</strong> Et les salariés de la séance 9.4 ? Le même
+modèle peut en fabriquer. Le juge est la régression de Mincer.</li>
+<li><strong>07:07</strong> Chez les vrais salariés, une année d’études
+compte pour 0,086.</li>
+<li><strong>07:13</strong> Chez les salariés inventés : 0,140. C’est
+beaucoup trop. Le décodeur donne un salaire moyen ; les vrais salaires
+varient autour.</li>
+<li><strong>07:25</strong> Rajoutons ce bruit. L’expérience est bien
+retrouvée. Mais les études restent trop payées : 0,117.</li>
+<li><strong>07:34</strong> Pour ces données, la diffusion reste
+meilleure.</li>
+<li><strong>07:39</strong> Retenons : un décodeur donne une moyenne. Il
+faut lui rajouter le bruit.</li>
+<li><strong>07:48</strong> Retenons. Un autoencodeur simple ne dit pas
+où tirer.</li>
+<li><strong>07:53</strong> Le variationnel range ses codes autour de
+zéro : on peut tirer.</li>
+<li><strong>07:59</strong> Mesurer la forme du nuage marche aussi, et
+parfois mieux.</li>
+<li><strong>08:05</strong> Et il faut deux juges, et de bons
+concurrents.</li>
+<li><strong>08:12</strong> À vous. a : le centre est 2, la largeur 0,5,
+le hasard moins 2. Quel est le code ? b : le centre est 2, la largeur
+1.</li>
+<li><strong>08:22</strong> Quel est le prix ? c : les vrais sont 0 et 1,
+les faux sont 5 et 6. Quelle est l’énergie ?</li>
+<li><strong>08:31</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>08:35</strong> a : 2 moins 1, soit 1. b : la moitié de 4,
+soit 2. c : la distance moyenne est 5. 2 fois 5, moins 1, moins 1 :
+8.</li>
+<li><strong>08:46</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
