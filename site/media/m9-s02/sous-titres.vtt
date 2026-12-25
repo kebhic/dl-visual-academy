@@ -1,0 +1,237 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:14.567
+Bienvenue. Un auditeur reçoit 10 000 factures. Il peut en contrôler 100. Lesquelles ?
+
+2
+00:00:15.367 --> 00:00:19.700
+Personne ne lui a dit à quoi ressemble une fraude.
+
+3
+00:00:20.500 --> 00:00:27.100
+Il sait seulement à quoi ressemble une facture ordinaire. Est-ce suffisant ?
+
+4
+00:00:29.600 --> 00:00:35.667
+À la fin, vous saurez : un, distinguer un cas loin, et un cas étrange.
+
+5
+00:00:36.467 --> 00:00:41.067
+Deux : utiliser l'erreur d'une copie comme un signal.
+
+6
+00:00:41.867 --> 00:00:44.967
+Trois : compter les fausses alertes.
+
+7
+00:00:45.767 --> 00:00:50.633
+Quatre : dire pourquoi étrange ne veut pas dire mauvais.
+
+8
+00:00:52.433 --> 00:01:03.900
+Deux variables vont toujours ensemble. Quand l'une monte, l'autre monte aussi. Tous les points ordinaires sont près de la diagonale.
+
+9
+00:01:05.200 --> 00:01:15.867
+Voici le point A : 3 et 3. Il est loin : sa distance au carré vaut 18. Mais il est sur la diagonale. Sa copie est parfaite.
+
+10
+00:01:16.667 --> 00:01:27.533
+Voici le point B : 1 et moins 1. Il est près : 2 seulement. Mais il casse la règle. Sa copie est au centre : l'erreur vaut 2.
+
+11
+00:01:28.333 --> 00:01:35.867
+La distance remarque A : il est loin. L'erreur de la copie remarque B : il est étrange.
+
+12
+00:01:37.667 --> 00:01:48.167
+Reprenons l'autoencodeur de la séance 9.1. Il apprend à recopier des photos de mode. Mais nous lui cachons tous les sacs.
+
+13
+00:01:48.967 --> 00:01:56.267
+Un pantalon, une bottine, un pull. Les copies sont bonnes. Les erreurs sont petites.
+
+14
+00:01:57.067 --> 00:02:00.033
+Et maintenant, trois sacs.
+
+15
+00:02:00.833 --> 00:02:08.633
+Il ne sait pas dessiner un sac. Il le remplace par ce qu'il connaît : ici, une chaussure !
+
+16
+00:02:09.433 --> 00:02:17.767
+Sur 4 000 photos, l'erreur médiane est de 1,9 pour les photos ordinaires, et de 6 pour les sacs.
+
+17
+00:02:19.567 --> 00:02:26.600
+Regardons toutes les erreurs. En bleu, les photos ordinaires. En rouge, les sacs.
+
+18
+00:02:27.400 --> 00:02:35.900
+On choisit un seuil : l'erreur que 5 % des photos ordinaires dépassent. Au-dessus, l'alerte sonne.
+
+19
+00:02:36.700 --> 00:02:41.300
+On repère 57 % des sacs, avec 5 % de fausses alertes.
+
+20
+00:02:42.100 --> 00:02:48.700
+Si l'on baisse le seuil, on trouve plus de sacs, et plus de fausses alertes.
+
+21
+00:02:50.500 --> 00:02:57.267
+5 % de fausses alertes, c'est peu ? Prenons 1 000 dossiers. Dix sont étranges.
+
+22
+00:02:58.067 --> 00:03:02.133
+Le détecteur en repère 60 % : 6 vraies alertes.
+
+23
+00:03:02.933 --> 00:03:08.567
+Il se trompe sur 5 % des 990 autres : environ 50 fausses alertes.
+
+24
+00:03:09.367 --> 00:03:14.033
+6 sur 55 : une alerte sur dix seulement est justifiée.
+
+25
+00:03:14.833 --> 00:03:24.800
+Neuf alertes sur dix sont fausses. Une alerte n'est donc pas une preuve. Elle dit seulement : regardez ici d'abord.
+
+26
+00:03:26.600 --> 00:03:33.858
+Le sac était-il un cas facile ? Recommençons, en cachant chaque article à son tour.
+
+27
+00:03:33.858 --> 00:03:39.367
+Un score de 1 est parfait. Un score de 0,5, c'est pile ou face.
+
+28
+00:03:40.167 --> 00:03:45.800
+Le sac : 0,92. La bottine et la sandale sont bien repérées aussi.
+
+29
+00:03:46.600 --> 00:03:49.567
+Ensuite, c'est plus difficile.
+
+30
+00:03:50.367 --> 00:03:53.900
+Et la chemise : 0,49. Elle est invisible.
+
+31
+00:03:54.700 --> 00:04:06.500
+Pourquoi ? Le réseau connaît les pulls et les t-shirts. Il recopie très bien une chemise. Ce qui ressemble à l'ordinaire ne se voit pas.
+
+32
+00:04:08.300 --> 00:04:18.467
+Un dossier de crédit étrange est-il un mauvais payeur ? Les trois premiers scores n'ont jamais vu les remboursements.
+
+33
+00:04:19.267 --> 00:04:29.267
+La distance : 0,69. Parmi les 63 dossiers les plus étranges, 49 % n'ont pas été remboursés. La moyenne est de 27 %.
+
+34
+00:04:30.067 --> 00:04:33.967
+Les composantes principales : presque pareil.
+
+35
+00:04:34.767 --> 00:04:37.733
+Le réseau est dernier : 0,62.
+
+36
+00:04:38.533 --> 00:04:43.033
+Et le logit, qui a appris les remboursements : 0,84.
+
+37
+00:04:43.833 --> 00:04:53.833
+L'étrangeté dit quelque chose. Mais la moitié de ces dossiers ont été remboursés. Étrange ne veut pas dire mauvais.
+
+38
+00:04:54.633 --> 00:04:58.867
+Et quand on a les réponses, il faut les utiliser.
+
+39
+00:05:00.667 --> 00:05:08.467
+Voici un usage plus sûr. Dans 60 dossiers, échangeons l'âge et l'ancienneté dans l'emploi.
+
+40
+00:05:09.267 --> 00:05:16.900
+Par exemple : 45 ans, et 20 ans d'ancienneté, deviennent 20 ans, et 45 ans d'ancienneté.
+
+41
+00:05:17.700 --> 00:05:25.167
+Chaque nombre est possible. C'est leur relation qui est cassée. Comme pour le point B.
+
+42
+00:05:26.467 --> 00:05:31.767
+L'erreur de la copie les retrouve presque tous : de 0,98 à 1.
+
+43
+00:05:32.567 --> 00:05:40.800
+Nettoyer un fichier avant de l'analyser : c'est sans doute le meilleur emploi de cette méthode.
+
+44
+00:05:42.600 --> 00:05:50.767
+Et les pays ? Recopions 36 années d'inflation avec quatre composantes, calculées sans le pays.
+
+45
+00:05:51.567 --> 00:05:55.200
+En jaune, l'inflation algérienne, réduite.
+
+46
+00:05:56.000 --> 00:06:03.467
+En blanc, sa copie. Elle garde 77 %. L'Algérie n'est pas un pays étrange : 60e sur 89.
+
+47
+00:06:04.267 --> 00:06:10.500
+L'année la plus étrange est 1992 : elle fait le quart de toute l'erreur.
+
+48
+00:06:11.300 --> 00:06:20.045
+Les pays les plus étranges sont la Papouasie-Nouvelle-Guinée, le Burundi, le Bangladesh et l'Égypte.
+
+49
+00:06:20.045 --> 00:06:25.467
+Les mieux copiés : la Colombie, la Grèce, le Togo et l'Italie.
+
+50
+00:06:28.167 --> 00:06:33.900
+Retenons. Un modèle qui connaît l'ordinaire recopie mal l'étrange.
+
+51
+00:06:34.700 --> 00:06:39.133
+Mais il ne voit pas ce qui ressemble à l'ordinaire.
+
+52
+00:06:39.933 --> 00:06:45.300
+Quand les cas sont rares, la plupart des alertes sont fausses.
+
+53
+00:06:46.100 --> 00:06:49.200
+Et étrange ne veut pas dire mauvais.
+
+54
+00:06:51.800 --> 00:07:03.230
+À vous. a : le point est 4 et 2. La règle est la diagonale. Quelle est sa distance au carré ? Quelle est l'erreur de sa copie ? b :
+
+55
+00:07:03.230 --> 00:07:12.106
+10 000 factures, dont 50 fausses. Le détecteur repère 80 % des fausses, et sonne pour 2 % des vraies.
+
+56
+00:07:12.106 --> 00:07:15.533
+Quelle part des alertes est justifiée ?
+
+57
+00:07:16.333 --> 00:07:20.233
+Mettez la vidéo en pause. Voici les réponses.
+
+58
+00:07:21.033 --> 00:07:31.633
+a : 16 plus 4, soit 20. La copie est 3 et 3 : l'erreur vaut 2. b : 40 vraies alertes, et 199 fausses. 40 sur 239 : 16,7 %.
+
+59
+00:07:32.433 --> 00:07:37.367
+Les références sont dans le chapitre de cours. À bientôt.

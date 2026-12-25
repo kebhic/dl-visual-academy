@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 9.2 — Ce qui ne ressemble à rien · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 9 · Résumer et créer des données</a> › Séance 9.2</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 9 · Séance 9.2 sur 6 · 7 min 40 s</p>
+<h1>Ce qui ne ressemble à rien</h1>
+<p class='avertissement' role='note'><strong>Données réelles, erreurs de saisie fabriquées.</strong> 12 000 photos de Fashion-MNIST (Xiao, Rasul et Vollgraf, 2017 ; licence MIT) ; 4 454 crédits remboursés ou non, dont le pays, la date et la banque ne sont pas documentés, et qui ne décrivent pas l&#x27;Algérie ; inflation annuelle de 89 pays, 1990 à 2025 (Banque mondiale, licence CC BY 4.0). Les 60 erreurs de saisie sont fabriquées pour l&#x27;exercice ; les calculs à la main sont inventés. Un dossier étrange n&#x27;est ni une fraude ni un mauvais payeur : la moitié des plus étranges ont été remboursés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m9-s02/affiche.jpg" data-hls="../../../media/m9-s02/index.m3u8" aria-label="Ce qui ne ressemble à rien">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m9-s02/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M9_S02_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M9_S02_cours.pdf · 313 Ko</span></li>
+<li><a href='docs/DLVA_M9_S02_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M9_S02_exercices.pdf · 229 Ko</span></li>
+<li><a href='docs/DLVA_M9_S02_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M9_S02_tp.pdf · 380 Ko</span></li>
+<li><a href='docs/DLVA_M9_S02_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M9_S02_synthese.pdf · 174 Ko</span></li>
+<li><a href='docs/articles.gz' download>Données (compressées)</a> <span>articles.gz · 5,0 Mo</span></li>
+<li><a href='docs/credit.csv' download>Données</a> <span>credit.csv · 260 Ko</span></li>
+<li><a href='docs/inflation_pays.csv' download>Données</a> <span>inflation_pays.csv · 30 Ko</span></li>
+<li><a href='docs/tp_m9s02.R' download>Programme R</a> <span>tp_m9s02.R · 11 Ko</span></li>
+<li><a href='docs/tp_m9s02.py' download>Programme Python</a> <span>tp_m9s02.py · 11 Ko</span></li>
+<li><a href='docs/DLVA_M9_S02_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M9_S02_documents.zip · 6,2 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Un auditeur reçoit 10 000
+factures. Il peut en contrôler 100. Lesquelles ?</li>
+<li><strong>00:15</strong> Personne ne lui a dit à quoi ressemble une
+fraude.</li>
+<li><strong>00:20</strong> Il sait seulement à quoi ressemble une
+facture ordinaire. Est-ce suffisant ?</li>
+<li><strong>00:29</strong> À la fin, vous saurez : un, distinguer un cas
+loin, et un cas étrange.</li>
+<li><strong>00:36</strong> Deux : utiliser l’erreur d’une copie comme un
+signal.</li>
+<li><strong>00:41</strong> Trois : compter les fausses alertes.</li>
+<li><strong>00:45</strong> Quatre : dire pourquoi étrange ne veut pas
+dire mauvais.</li>
+<li><strong>00:52</strong> Deux variables vont toujours ensemble. Quand
+l’une monte, l’autre monte aussi. Tous les points ordinaires sont près
+de la diagonale.</li>
+<li><strong>01:05</strong> Voici le point A : 3 et 3. Il est loin : sa
+distance au carré vaut 18. Mais il est sur la diagonale. Sa copie est
+parfaite.</li>
+<li><strong>01:16</strong> Voici le point B : 1 et moins 1. Il est près
+: 2 seulement. Mais il casse la règle. Sa copie est au centre : l’erreur
+vaut 2.</li>
+<li><strong>01:28</strong> La distance remarque A : il est loin.
+L’erreur de la copie remarque B : il est étrange.</li>
+<li><strong>01:37</strong> Reprenons l’autoencodeur de la séance 9.1. Il
+apprend à recopier des photos de mode. Mais nous lui cachons tous les
+sacs.</li>
+<li><strong>01:48</strong> Un pantalon, une bottine, un pull. Les copies
+sont bonnes. Les erreurs sont petites.</li>
+<li><strong>01:57</strong> Et maintenant, trois sacs.</li>
+<li><strong>02:00</strong> Il ne sait pas dessiner un sac. Il le
+remplace par ce qu’il connaît : ici, une chaussure !</li>
+<li><strong>02:09</strong> Sur 4 000 photos, l’erreur médiane est de 1,9
+pour les photos ordinaires, et de 6 pour les sacs.</li>
+<li><strong>02:19</strong> Regardons toutes les erreurs. En bleu, les
+photos ordinaires. En rouge, les sacs.</li>
+<li><strong>02:27</strong> On choisit un seuil : l’erreur que 5 % des
+photos ordinaires dépassent. Au-dessus, l’alerte sonne.</li>
+<li><strong>02:36</strong> On repère 57 % des sacs, avec 5 % de fausses
+alertes.</li>
+<li><strong>02:42</strong> Si l’on baisse le seuil, on trouve plus de
+sacs, et plus de fausses alertes.</li>
+<li><strong>02:50</strong> 5 % de fausses alertes, c’est peu ? Prenons 1
+000 dossiers. Dix sont étranges.</li>
+<li><strong>02:58</strong> Le détecteur en repère 60 % : 6 vraies
+alertes.</li>
+<li><strong>03:02</strong> Il se trompe sur 5 % des 990 autres : environ
+50 fausses alertes.</li>
+<li><strong>03:09</strong> 6 sur 55 : une alerte sur dix seulement est
+justifiée.</li>
+<li><strong>03:14</strong> Neuf alertes sur dix sont fausses. Une alerte
+n’est donc pas une preuve. Elle dit seulement : regardez ici
+d’abord.</li>
+<li><strong>03:26</strong> Le sac était-il un cas facile ? Recommençons,
+en cachant chaque article à son tour.</li>
+<li><strong>03:33</strong> Un score de 1 est parfait. Un score de 0,5,
+c’est pile ou face.</li>
+<li><strong>03:40</strong> Le sac : 0,92. La bottine et la sandale sont
+bien repérées aussi.</li>
+<li><strong>03:46</strong> Ensuite, c’est plus difficile.</li>
+<li><strong>03:50</strong> Et la chemise : 0,49. Elle est
+invisible.</li>
+<li><strong>03:54</strong> Pourquoi ? Le réseau connaît les pulls et les
+t-shirts. Il recopie très bien une chemise. Ce qui ressemble à
+l’ordinaire ne se voit pas.</li>
+<li><strong>04:08</strong> Un dossier de crédit étrange est-il un
+mauvais payeur ? Les trois premiers scores n’ont jamais vu les
+remboursements.</li>
+<li><strong>04:19</strong> La distance : 0,69. Parmi les 63 dossiers les
+plus étranges, 49 % n’ont pas été remboursés. La moyenne est de 27
+%.</li>
+<li><strong>04:30</strong> Les composantes principales : presque
+pareil.</li>
+<li><strong>04:34</strong> Le réseau est dernier : 0,62.</li>
+<li><strong>04:38</strong> Et le logit, qui a appris les remboursements
+: 0,84.</li>
+<li><strong>04:43</strong> L’étrangeté dit quelque chose. Mais la moitié
+de ces dossiers ont été remboursés. Étrange ne veut pas dire
+mauvais.</li>
+<li><strong>04:54</strong> Et quand on a les réponses, il faut les
+utiliser.</li>
+<li><strong>05:00</strong> Voici un usage plus sûr. Dans 60 dossiers,
+échangeons l’âge et l’ancienneté dans l’emploi.</li>
+<li><strong>05:09</strong> Par exemple : 45 ans, et 20 ans d’ancienneté,
+deviennent 20 ans, et 45 ans d’ancienneté.</li>
+<li><strong>05:17</strong> Chaque nombre est possible. C’est leur
+relation qui est cassée. Comme pour le point B.</li>
+<li><strong>05:26</strong> L’erreur de la copie les retrouve presque
+tous : de 0,98 à 1.</li>
+<li><strong>05:32</strong> Nettoyer un fichier avant de l’analyser :
+c’est sans doute le meilleur emploi de cette méthode.</li>
+<li><strong>05:42</strong> Et les pays ? Recopions 36 années d’inflation
+avec quatre composantes, calculées sans le pays.</li>
+<li><strong>05:51</strong> En jaune, l’inflation algérienne,
+réduite.</li>
+<li><strong>05:56</strong> En blanc, sa copie. Elle garde 77 %.
+L’Algérie n’est pas un pays étrange : 60e sur 89.</li>
+<li><strong>06:04</strong> L’année la plus étrange est 1992 : elle fait
+le quart de toute l’erreur.</li>
+<li><strong>06:11</strong> Les pays les plus étranges sont la
+Papouasie-Nouvelle-Guinée, le Burundi, le Bangladesh et l’Égypte.</li>
+<li><strong>06:20</strong> Les mieux copiés : la Colombie, la Grèce, le
+Togo et l’Italie.</li>
+<li><strong>06:28</strong> Retenons. Un modèle qui connaît l’ordinaire
+recopie mal l’étrange.</li>
+<li><strong>06:34</strong> Mais il ne voit pas ce qui ressemble à
+l’ordinaire.</li>
+<li><strong>06:39</strong> Quand les cas sont rares, la plupart des
+alertes sont fausses.</li>
+<li><strong>06:46</strong> Et étrange ne veut pas dire mauvais.</li>
+<li><strong>06:51</strong> À vous. a : le point est 4 et 2. La règle est
+la diagonale. Quelle est sa distance au carré ? Quelle est l’erreur de
+sa copie ? b :</li>
+<li><strong>07:03</strong> 10 000 factures, dont 50 fausses. Le
+détecteur repère 80 % des fausses, et sonne pour 2 % des vraies.</li>
+<li><strong>07:12</strong> Quelle part des alertes est justifiée ?</li>
+<li><strong>07:16</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>07:21</strong> a : 16 plus 4, soit 20. La copie est 3 et 3 :
+l’erreur vaut 2. b : 40 vraies alertes, et 199 fausses. 40 sur 239 :
+16,7 %.</li>
+<li><strong>07:32</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
