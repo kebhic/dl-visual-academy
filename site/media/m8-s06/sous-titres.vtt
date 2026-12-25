@@ -1,0 +1,309 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:12.233
+Bienvenue. Pendant cinq séances, nous avons réuni 89 pays.
+
+2
+00:00:13.033 --> 00:00:19.633
+Posons maintenant la question simple. Pour prévoir l'inflation de l'Algérie,
+
+3
+00:00:20.433 --> 00:00:24.333
+les autres pays servent-ils à quelque chose ?
+
+4
+00:00:26.833 --> 00:00:32.133
+À la fin, vous saurez : un, comparer deux erreurs, à la main.
+
+5
+00:00:32.933 --> 00:00:38.233
+Deux : séparer l'expérience des autres pays, et leur présent.
+
+6
+00:00:39.033 --> 00:00:45.967
+Trois : reconnaître une donnée que l'on n'a pas encore, le jour de la prévision.
+
+7
+00:00:46.767 --> 00:00:50.767
+Quatre : dire honnêtement, nous ne savons pas.
+
+8
+00:00:52.567 --> 00:00:59.433
+Deux méthodes, cinq années. Voici leurs erreurs. Plus c'est petit, mieux c'est.
+
+9
+00:01:00.233 --> 00:01:03.700
+La méthode A se trompe de 2, en moyenne.
+
+10
+00:01:04.500 --> 00:01:07.500
+La méthode B, de 1,6.
+
+11
+00:01:08.300 --> 00:01:16.267
+Faisons l'écart, année par année : 1, moins 1, 1, 1, 0. En moyenne, 0,4. C'est le gain de B.
+
+12
+00:01:17.067 --> 00:01:24.700
+B semble meilleure. Mais est-ce solide ? Avec d'autres années, aurait-on la même chose ?
+
+13
+00:01:26.500 --> 00:01:33.800
+Regardons si les écarts sont réguliers. On retire d'abord la moyenne à chaque écart.
+
+14
+00:01:34.600 --> 00:01:37.700
+0,6. Moins 1,4. 0,6. 0,6. Moins 0,4.
+
+15
+00:01:38.500 --> 00:01:42.133
+On met au carré, et l'on additionne : 3,2.
+
+16
+00:01:42.933 --> 00:01:48.900
+On divise par 4, et l'on prend la racine : 0,894. C'est l'écart type.
+
+17
+00:01:49.700 --> 00:01:58.467
+On divise par la racine de 5 : 0,4. C'est l'erreur type. Elle dit de combien le gain pourrait bouger.
+
+18
+00:01:59.267 --> 00:02:08.567
+Le gain est égal à son erreur type. Le rapport vaut 1. On demande au moins 2. Nous ne pouvons pas conclure.
+
+19
+00:02:09.367 --> 00:02:15.433
+Pour doubler ce rapport, il faudrait 4 fois plus d'années : 20 années.
+
+20
+00:02:17.233 --> 00:02:22.867
+Les autres pays peuvent nous donner deux choses très différentes.
+
+21
+00:02:23.667 --> 00:02:32.967
+Leur expérience. Après une année à 8 %, que se passe-t-il d'habitude ? On apprend cette règle avec 89 pays.
+
+22
+00:02:33.767 --> 00:02:41.400
+Et leur présent. L'an dernier, les prix montaient partout ? On ajoute cette information.
+
+23
+00:02:42.700 --> 00:02:53.200
+Chaque année, on prévoit avec les seules années d'avant. Répéter l'an dernier : une erreur de 2,02 points pour l'Algérie.
+
+24
+00:02:54.000 --> 00:02:57.900
+Une règle apprise sur l'Algérie seule : 1,89.
+
+25
+00:02:58.700 --> 00:03:03.733
+Une règle apprise avec 89 pays : 1,77. C'est un peu mieux.
+
+26
+00:03:04.533 --> 00:03:09.400
+Ajouter le monde de l'an dernier : 1,78. Rien ne change.
+
+27
+00:03:10.200 --> 00:03:13.200
+Ajouter le pétrole : 1,78 aussi.
+
+28
+00:03:14.000 --> 00:03:20.433
+Et le monde ajouté à la règle de l'Algérie seule : 3,14. C'est bien pire !
+
+29
+00:03:22.233 --> 00:03:31.533
+Apprendre avec les autres : 1,77, au lieu de 1,89. Est-ce solide ? Voici les vingt écarts, année par année.
+
+30
+00:03:32.333 --> 00:03:37.000
+En vert, les autres pays aident. En rouge, ils gênent.
+
+31
+00:03:37.800 --> 00:03:47.967
+Dix années gagnées, dix années perdues : comme une pièce de monnaie. Le gain est de 0,12, et son erreur type de 0,16.
+
+32
+00:03:48.767 --> 00:03:54.833
+Pour conclure, il faudrait environ 146 années. Nous ne les aurons pas.
+
+33
+00:03:56.633 --> 00:04:05.133
+Un autre contrôle. Si les deux méthodes se valaient, le signe de chaque écart serait dû au hasard.
+
+34
+00:04:05.933 --> 00:04:10.800
+Tirons donc ces vingt signes à pile ou face, 5 000 fois.
+
+35
+00:04:11.600 --> 00:04:17.833
+Pour une seule méthode, le hasard fait aussi bien dans 24 % des tirages.
+
+36
+00:04:18.633 --> 00:04:24.663
+Mais nous avons essayé sept méthodes, et nous regardons la meilleure.
+
+37
+00:04:24.663 --> 00:04:30.867
+La meilleure de sept, au hasard, fait aussi bien dans 63 % des tirages.
+
+38
+00:04:31.667 --> 00:04:38.100
+Parmi sept pièces de monnaie, il y en a toujours une qui semble chanceuse.
+
+39
+00:04:39.900 --> 00:04:50.500
+Trichons, pour comprendre. Donnons au modèle l'inflation mondiale de l'année à prévoir. Personne ne la connaît ce jour-là.
+
+40
+00:04:51.300 --> 00:04:55.200
+En Italie, l'erreur tomberait de 1,53 à 0,94.
+
+41
+00:04:56.000 --> 00:04:58.967
+En France, de 1,23 à 0,76.
+
+42
+00:04:59.767 --> 00:05:02.733
+Au Maroc, de 1,46 à 1,15.
+
+43
+00:05:03.533 --> 00:05:07.167
+En Algérie : de 1,77 à 1,72. Presque rien.
+
+44
+00:05:07.967 --> 00:05:16.567
+Même une prévision parfaite du monde n'aiderait guère l'Algérie. C'est ce que disait la séance 8.5.
+
+45
+00:05:17.367 --> 00:05:24.133
+Et attention : utiliser une donnée de l'année à prévoir, ce n'est pas prévoir.
+
+46
+00:05:25.933 --> 00:05:34.100
+Pourquoi le monde fait-il si mal, dans la règle de l'Algérie seule ? Regardons ses prévisions.
+
+47
+00:05:34.900 --> 00:05:37.900
+En blanc, la vraie inflation.
+
+48
+00:05:38.700 --> 00:05:42.067
+En vert, la règle apprise avec 89 pays.
+
+49
+00:05:42.867 --> 00:05:50.667
+En rouge, l'Algérie seule, avec le monde. En 2009, elle prévoit 19,3 %. La vérité est 5,7.
+
+50
+00:05:51.467 --> 00:05:57.319
+Dans les années 1990, l'inflation baissait en Algérie, et ailleurs.
+
+51
+00:05:57.319 --> 00:06:05.967
+Avec si peu d'années, le modèle a pris ces deux baisses pour une loi. C'est le piège des tendances.
+
+52
+00:06:06.767 --> 00:06:14.067
+Voilà le vrai service des autres pays. Ils nous empêchent de croire une coïncidence.
+
+53
+00:06:15.867 --> 00:06:24.200
+Passons un vrai examen : l'année 2026. Les règles sont apprises avec les données de 1990 à 2025.
+
+54
+00:06:25.000 --> 00:06:28.000
+Répéter 2025 donne 1,42 %.
+
+55
+00:06:28.800 --> 00:06:32.000
+La règle de l'Algérie seule : 2,07 %.
+
+56
+00:06:32.800 --> 00:06:36.167
+La règle apprise avec 89 pays : 2,21 %.
+
+57
+00:06:36.967 --> 00:06:40.167
+Et la réalité, sur dix mois : 6,65 %.
+
+58
+00:06:40.967 --> 00:06:52.500
+L'erreur est de 4,44 points. C'est plus que toutes ses erreurs des vingt années passées. Et toutes les méthodes se trompent ensemble.
+
+59
+00:06:53.300 --> 00:07:02.233
+Une règle apprise sur le passé prévoit un retour vers la moyenne. Elle ne voit pas venir un changement.
+
+60
+00:07:03.033 --> 00:07:11.533
+Une précision. Nous connaissions déjà la hausse de 2026. Mais la règle, elle, ne l'a pas utilisée.
+
+61
+00:07:13.333 --> 00:07:16.300
+Faisons le bilan du module 8.
+
+62
+00:07:17.100 --> 00:07:26.033
+8.1 : comparer des pays entre eux, et suivre un pays dans le temps, ce sont deux questions différentes.
+
+63
+00:07:26.833 --> 00:07:30.900
+8.2 : un effet fixe compare un pays à lui-même.
+
+64
+00:07:31.700 --> 00:07:37.333
+8.3 : les autres aident beaucoup, quand un pays a peu d'histoire.
+
+65
+00:07:38.133 --> 00:07:43.500
+8.4 : un réseau peut connaître chaque pays, avec deux nombres.
+
+66
+00:07:44.300 --> 00:07:49.233
+8.5 : d'une année à l'autre, l'Algérie suit peu le monde.
+
+67
+00:07:50.033 --> 00:07:57.933
+Et 8.6 : pour la prévoir, l'expérience des autres aide peut-être un peu. Leur présent, non.
+
+68
+00:08:00.633 --> 00:08:05.400
+Retenons. Un gain se lit toujours avec son erreur type.
+
+69
+00:08:06.200 --> 00:08:11.067
+La meilleure de sept méthodes a souvent eu de la chance.
+
+70
+00:08:11.867 --> 00:08:16.200
+Les autres pays évitent de croire une coïncidence.
+
+71
+00:08:17.000 --> 00:08:22.467
+Et dire, nous ne savons pas, avec un calcul, c'est un résultat.
+
+72
+00:08:25.067 --> 00:08:36.150
+À vous. a : on a prévu 4, 5 et 6. On a observé 5, 5 et 3. Quelle est l'erreur moyenne ? b : les erreurs de A sont 3, 1, 2 et 2.
+
+73
+00:08:36.150 --> 00:08:45.400
+Celles de B sont 1, 1, 2 et 0. Quel est le gain de B ? c : son erreur type est de 0,58. Peut-on conclure ?
+
+74
+00:08:46.200 --> 00:08:50.100
+Mettez la vidéo en pause. Voici les réponses.
+
+75
+00:08:50.900 --> 00:08:57.636
+a : 1, plus 0, plus 3, divisé par 3 : 1,33. b : les écarts sont 2, 0, 0 et 2.
+
+76
+00:08:57.636 --> 00:09:05.333
+Le gain est de 1. c : le rapport est de 1,7. Il est plus petit que 2. On ne conclut pas.
+
+77
+00:09:06.133 --> 00:09:11.067
+Les références sont dans le chapitre de cours. À bientôt.

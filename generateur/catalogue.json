@@ -438,6 +438,10 @@
   "m8-s05": {
    "titre": "Données réelles.",
    "texte": "Inflation annuelle de 89 pays, dont l'Algérie, 1990 à 2025 (Banque mondiale, licence CC BY 4.0) ; prix moyen annuel du Brent, 1989 à 2025 (U.S. Energy Information Administration, domaine public). Une partie du TP est une simulation (89 pays sans aucun lien) ; les calculs à la main sont inventés. Le facteur commun résume, il ne prouve pas de cause : l'inflation algérienne le suit à 44 % en niveau, mais à 3 % seulement d'une année à la suivante."
+  },
+  "m8-s06": {
+   "titre": "Données réelles.",
+   "texte": "Inflation annuelle de 89 pays, dont l'Algérie, 1990 à 2025 (Banque mondiale, licence CC BY 4.0) ; prix du Brent (U.S. Energy Information Administration, domaine public) ; indice des prix d'Alger jusqu'en octobre 2026 (ONS, classeur de la Banque d'Algérie ; octobre 2026 est calculé à partir des taux publiés). Vingt années ne suffisent pas à départager des méthodes aussi proches. La hausse de 2026 était déjà connue : ce n'est pas une prévision figée. Les calculs à la main sont inventés."
   }
  },
  "parties": [
