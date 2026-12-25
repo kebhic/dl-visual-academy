@@ -1,0 +1,233 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:13.267
+Bienvenue. Un étudiant écrit : la monnaie annonce l'inflation d'Alger.
+
+2
+00:00:14.067 --> 00:00:22.933
+La chance d'un tel résultat par hasard est de 4 sur 1 000. Le calcul est juste. Il n'y a aucune fuite.
+
+3
+00:00:23.733 --> 00:00:28.767
+Mais il oublie une chose : il avait essayé 72 indicateurs.
+
+4
+00:00:31.267 --> 00:00:37.333
+À la fin, vous saurez : un, calculer le meilleur de plusieurs hasards.
+
+5
+00:00:38.133 --> 00:00:43.233
+Deux : corriger un résultat choisi parmi beaucoup d'essais.
+
+6
+00:00:44.033 --> 00:00:48.967
+Trois : choisir un modèle, sans se tromper sur sa valeur.
+
+7
+00:00:49.767 --> 00:00:53.133
+Quatre : écrire honnêtement ses essais.
+
+8
+00:00:54.933 --> 00:01:01.100
+Un dé donne 3,5 en moyenne. Lançons deux dés, et gardons le plus grand.
+
+9
+00:01:01.900 --> 00:01:08.067
+Voici les 36 cas. 11 fois sur 36, le plus grand est un 6. 9 fois, un 5.
+
+10
+00:01:08.867 --> 00:01:14.600
+Faisons la moyenne : 161 divisé par 36, soit 4,47, au lieu de 3,5.
+
+11
+00:01:15.400 --> 00:01:25.900
+Les dés ne sont pas meilleurs. Nous avons seulement choisi. Au prochain lancer, le gagnant donnera encore 3,5 en moyenne.
+
+12
+00:01:27.700 --> 00:01:34.733
+Une personne devine dix fois pile ou face. Réussir huit fois ou plus, c'est rare.
+
+13
+00:01:35.533 --> 00:01:40.633
+56 cas sur 1 024 : 5,5 %. On croirait cette personne douée.
+
+14
+00:01:41.433 --> 00:01:48.467
+Mais si 20 personnes essaient, la chance qu'au moins une réussisse est de 67,5 %.
+
+15
+00:01:49.267 --> 00:01:52.233
+Avec 100 personnes : 99,6 %.
+
+16
+00:01:53.033 --> 00:01:59.100
+Un exploit rare devient presque certain, si l'on essaie assez souvent.
+
+17
+00:02:00.900 --> 00:02:10.967
+Des devins tirent à pile ou face. Nous gardons le meilleur sur 60 mois. Puis nous le regardons sur 60 mois nouveaux.
+
+18
+00:02:11.767 --> 00:02:22.633
+En rouge, le score du meilleur, sur les mois qui ont servi à le choisir. 60 % avec 10 devins. 66 % avec 100. 70 % avec 1 000.
+
+19
+00:02:23.433 --> 00:02:28.633
+En vert, le même devin, ensuite. Il retombe toujours à 50 %.
+
+20
+00:02:29.433 --> 00:02:34.533
+Le champion n'avait aucun talent. Il avait 999 concurrents.
+
+21
+00:02:36.333 --> 00:02:43.941
+Passons à l'inflation d'Alger. Cherchons un indicateur parmi des séries tirées au sort.
+
+22
+00:02:43.941 --> 00:02:50.500
+On garde le meilleur sur une moitié des mois, puis on l'essaie sur l'autre.
+
+23
+00:02:51.300 --> 00:02:54.300
+Avec un seul essai, tout va bien.
+
+24
+00:02:55.100 --> 00:03:00.633
+Avec 10 essais, le meilleur semble significatif 40 fois sur 100.
+
+25
+00:03:01.433 --> 00:03:04.467
+Avec 50 essais : presque toujours !
+
+26
+00:03:05.267 --> 00:03:10.033
+Avec 200 : toujours. Et ensuite, il fait pire que rien.
+
+27
+00:03:12.533 --> 00:03:18.433
+Prenons maintenant de vraies séries : le dollar, l'euro, la monnaie.
+
+28
+00:03:19.233 --> 00:03:26.533
+Quatre durées de hausse, six retards. Cela paraît raisonnable. Comptons : 72 essais.
+
+29
+00:03:27.833 --> 00:03:35.733
+Le meilleur : la monnaie. Le lien est de 0,18. S'il était seul, sa chance serait de 0,0043.
+
+30
+00:03:36.533 --> 00:03:39.500
+Le deuxième.
+
+31
+00:03:40.300 --> 00:03:43.267
+Le troisième.
+
+32
+00:03:44.067 --> 00:03:52.733
+8 essais sur 72 semblent significatifs. Le hasard seul en donnerait 3 ou 4. Y a-t-il quelque chose ?
+
+33
+00:03:54.533 --> 00:04:03.196
+Cassons le lien : décalons l'inflation dans le temps. Les prix de 2010 font face au dollar de 2015.
+
+34
+00:04:03.196 --> 00:04:07.833
+Puis refaisons les 72 essais, et gardons le meilleur.
+
+35
+00:04:08.633 --> 00:04:19.300
+Voici le meilleur lien trouvé, pour chaque décalage. Il n'y a rien à trouver, et pourtant on trouve toujours quelque chose.
+
+36
+00:04:20.100 --> 00:04:23.067
+Notre lien, 0,18, est ici.
+
+37
+00:04:23.867 --> 00:04:31.933
+Le hasard fait aussi bien dans 14 % des cas. La chance n'est pas de 0,0043. Elle est de 0,14.
+
+38
+00:04:32.733 --> 00:04:44.033
+Autre contrôle : on choisit sur une moitié des mois. Le lien est de 0,24. Sur l'autre moitié : 0,07. Nous ne pouvons pas conclure.
+
+39
+00:04:45.833 --> 00:04:53.300
+Essayons 144 modèles d'inflation. On choisit sur 88 mois. On juge sur les 89 suivants.
+
+40
+00:04:54.100 --> 00:04:59.733
+Chaque point est un modèle. En rouge, celui que nous choisissons.
+
+41
+00:05:00.533 --> 00:05:08.533
+Sur les mois nouveaux, il fait 0,626. Il reste sixième sur 144. Ici, choisir n'a pas trompé.
+
+42
+00:05:09.333 --> 00:05:16.367
+Mais la règle simple, la moyenne passée du même mois, fait 0,632. Presque pareil.
+
+43
+00:05:17.167 --> 00:05:20.133
+Le modèle du milieu : 0,748.
+
+44
+00:05:20.933 --> 00:05:31.600
+Et quel est ce modèle choisi ? Aucun retard, la saison, tout le passé. C'est la règle simple, écrite comme une régression !
+
+45
+00:05:33.400 --> 00:05:43.833
+En 2000, White a proposé un test. Le meilleur des 144 bat-il vraiment une règle simple, ou est-ce la chance du gagnant ?
+
+46
+00:05:44.633 --> 00:05:51.733
+Contre une moyenne sans saison, le gain résiste à la correction. La saison existe.
+
+47
+00:05:52.533 --> 00:06:00.767
+Contre la moyenne du même mois : 0,943. Un gain aussi petit arrive presque toujours par chance.
+
+48
+00:06:01.567 --> 00:06:05.733
+Rien, parmi 144 modèles, ne bat la règle simple.
+
+49
+00:06:08.433 --> 00:06:13.200
+Retenons. Le score qui a servi à choisir est trop beau.
+
+50
+00:06:14.000 --> 00:06:18.233
+Il faut compter tous ses essais, et les corriger.
+
+51
+00:06:19.033 --> 00:06:24.133
+Il faut garder des mois que l'on n'ouvre qu'une seule fois.
+
+52
+00:06:24.933 --> 00:06:29.433
+Et ne pas trouver ne veut pas dire qu'il n'y a rien.
+
+53
+00:06:32.033 --> 00:06:41.507
+À vous. a : dix élèves devinent chacun cinq pièces. Quelle est la chance qu'au moins un réussisse les cinq ?
+
+54
+00:06:41.507 --> 00:06:46.507
+b : on fait 40 essais, sans aucun effet, au seuil de 5 %.
+
+55
+00:06:46.507 --> 00:06:56.533
+Combien semblent significatifs, en moyenne ? Et quel seuil faut-il prendre, si l'on divise par le nombre d'essais ?
+
+56
+00:06:57.333 --> 00:07:01.233
+Mettez la vidéo en pause. Voici les réponses.
+
+57
+00:07:02.033 --> 00:07:10.200
+a : 1 moins 31 sur 32, puissance 10 : 27 %. b : deux, en moyenne. Et le seuil devient 0,00125.
+
+58
+00:07:11.000 --> 00:07:15.933
+Les références sont dans le chapitre de cours. À bientôt.

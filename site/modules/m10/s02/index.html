@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 10.2 — Combien d&#x27;essais avant celui-ci ? · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 10 · Du modèle à la décision</a> › Séance 10.2</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 10 · Séance 10.2 sur 6 · 7 min 19 s</p>
+<h1>Combien d&#x27;essais avant celui-ci ?</h1>
+<p class='avertissement' role='note'><strong>Prix d&#x27;Alger, dollar, euro et monnaie réels ; devins et indicateurs tirés au hasard.</strong> Indice mensuel des prix d&#x27;Alger, janvier 2002 à octobre 2026 (ONS, classeur de la Banque d&#x27;Algérie ; octobre 2026 est calculé à partir des taux publiés). Dollar et euro en dinars, janvier 2001 à septembre 2026 ; M2, janvier 2001 à décembre 2024 (Banque d&#x27;Algérie ; la définition de M2 change en janvier 2007). Les devins et certains indicateurs sont tirés au hasard : c&#x27;est voulu, car on sait alors qu&#x27;il n&#x27;y a rien à trouver. Ne pas trouver d&#x27;effet ne prouve pas qu&#x27;il n&#x27;existe pas. Les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m10-s02/affiche.jpg" data-hls="../../../media/m10-s02/index.m3u8" aria-label="Combien d&#x27;essais avant celui-ci ?">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m10-s02/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M10_S02_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M10_S02_cours.pdf · 288 Ko</span></li>
+<li><a href='docs/DLVA_M10_S02_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M10_S02_exercices.pdf · 249 Ko</span></li>
+<li><a href='docs/DLVA_M10_S02_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M10_S02_tp.pdf · 376 Ko</span></li>
+<li><a href='docs/DLVA_M10_S02_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M10_S02_synthese.pdf · 167 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2026.csv' download>Données</a> <span>ipc_alger_2002_2026.csv · 4 Ko</span></li>
+<li><a href='docs/monnaie_change_2001_2026.csv' download>Données</a> <span>monnaie_change_2001_2026.csv · 10 Ko</span></li>
+<li><a href='docs/tp_m10s02.R' download>Programme R</a> <span>tp_m10s02.R · 9 Ko</span></li>
+<li><a href='docs/tp_m10s02.py' download>Programme Python</a> <span>tp_m10s02.py · 9 Ko</span></li>
+<li><a href='docs/DLVA_M10_S02_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M10_S02_documents.zip · 1,1 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Un étudiant écrit : la monnaie
+annonce l’inflation d’Alger.</li>
+<li><strong>00:14</strong> La chance d’un tel résultat par hasard est de
+4 sur 1 000. Le calcul est juste. Il n’y a aucune fuite.</li>
+<li><strong>00:23</strong> Mais il oublie une chose : il avait essayé 72
+indicateurs.</li>
+<li><strong>00:31</strong> À la fin, vous saurez : un, calculer le
+meilleur de plusieurs hasards.</li>
+<li><strong>00:38</strong> Deux : corriger un résultat choisi parmi
+beaucoup d’essais.</li>
+<li><strong>00:44</strong> Trois : choisir un modèle, sans se tromper
+sur sa valeur.</li>
+<li><strong>00:49</strong> Quatre : écrire honnêtement ses essais.</li>
+<li><strong>00:54</strong> Un dé donne 3,5 en moyenne. Lançons deux dés,
+et gardons le plus grand.</li>
+<li><strong>01:01</strong> Voici les 36 cas. 11 fois sur 36, le plus
+grand est un 6. 9 fois, un 5.</li>
+<li><strong>01:08</strong> Faisons la moyenne : 161 divisé par 36, soit
+4,47, au lieu de 3,5.</li>
+<li><strong>01:15</strong> Les dés ne sont pas meilleurs. Nous avons
+seulement choisi. Au prochain lancer, le gagnant donnera encore 3,5 en
+moyenne.</li>
+<li><strong>01:27</strong> Une personne devine dix fois pile ou face.
+Réussir huit fois ou plus, c’est rare.</li>
+<li><strong>01:35</strong> 56 cas sur 1 024 : 5,5 %. On croirait cette
+personne douée.</li>
+<li><strong>01:41</strong> Mais si 20 personnes essaient, la chance
+qu’au moins une réussisse est de 67,5 %.</li>
+<li><strong>01:49</strong> Avec 100 personnes : 99,6 %.</li>
+<li><strong>01:53</strong> Un exploit rare devient presque certain, si
+l’on essaie assez souvent.</li>
+<li><strong>02:00</strong> Des devins tirent à pile ou face. Nous
+gardons le meilleur sur 60 mois. Puis nous le regardons sur 60 mois
+nouveaux.</li>
+<li><strong>02:11</strong> En rouge, le score du meilleur, sur les mois
+qui ont servi à le choisir. 60 % avec 10 devins. 66 % avec 100. 70 %
+avec 1 000.</li>
+<li><strong>02:23</strong> En vert, le même devin, ensuite. Il retombe
+toujours à 50 %.</li>
+<li><strong>02:29</strong> Le champion n’avait aucun talent. Il avait
+999 concurrents.</li>
+<li><strong>02:36</strong> Passons à l’inflation d’Alger. Cherchons un
+indicateur parmi des séries tirées au sort.</li>
+<li><strong>02:43</strong> On garde le meilleur sur une moitié des mois,
+puis on l’essaie sur l’autre.</li>
+<li><strong>02:51</strong> Avec un seul essai, tout va bien.</li>
+<li><strong>02:55</strong> Avec 10 essais, le meilleur semble
+significatif 40 fois sur 100.</li>
+<li><strong>03:01</strong> Avec 50 essais : presque toujours !</li>
+<li><strong>03:05</strong> Avec 200 : toujours. Et ensuite, il fait pire
+que rien.</li>
+<li><strong>03:12</strong> Prenons maintenant de vraies séries : le
+dollar, l’euro, la monnaie.</li>
+<li><strong>03:19</strong> Quatre durées de hausse, six retards. Cela
+paraît raisonnable. Comptons : 72 essais.</li>
+<li><strong>03:27</strong> Le meilleur : la monnaie. Le lien est de
+0,18. S’il était seul, sa chance serait de 0,0043.</li>
+<li><strong>03:36</strong> Le deuxième.</li>
+<li><strong>03:40</strong> Le troisième.</li>
+<li><strong>03:44</strong> 8 essais sur 72 semblent significatifs. Le
+hasard seul en donnerait 3 ou 4. Y a-t-il quelque chose ?</li>
+<li><strong>03:54</strong> Cassons le lien : décalons l’inflation dans
+le temps. Les prix de 2010 font face au dollar de 2015.</li>
+<li><strong>04:03</strong> Puis refaisons les 72 essais, et gardons le
+meilleur.</li>
+<li><strong>04:08</strong> Voici le meilleur lien trouvé, pour chaque
+décalage. Il n’y a rien à trouver, et pourtant on trouve toujours
+quelque chose.</li>
+<li><strong>04:20</strong> Notre lien, 0,18, est ici.</li>
+<li><strong>04:23</strong> Le hasard fait aussi bien dans 14 % des cas.
+La chance n’est pas de 0,0043. Elle est de 0,14.</li>
+<li><strong>04:32</strong> Autre contrôle : on choisit sur une moitié
+des mois. Le lien est de 0,24. Sur l’autre moitié : 0,07. Nous ne
+pouvons pas conclure.</li>
+<li><strong>04:45</strong> Essayons 144 modèles d’inflation. On choisit
+sur 88 mois. On juge sur les 89 suivants.</li>
+<li><strong>04:54</strong> Chaque point est un modèle. En rouge, celui
+que nous choisissons.</li>
+<li><strong>05:00</strong> Sur les mois nouveaux, il fait 0,626. Il
+reste sixième sur 144. Ici, choisir n’a pas trompé.</li>
+<li><strong>05:09</strong> Mais la règle simple, la moyenne passée du
+même mois, fait 0,632. Presque pareil.</li>
+<li><strong>05:17</strong> Le modèle du milieu : 0,748.</li>
+<li><strong>05:20</strong> Et quel est ce modèle choisi ? Aucun retard,
+la saison, tout le passé. C’est la règle simple, écrite comme une
+régression !</li>
+<li><strong>05:33</strong> En 2000, White a proposé un test. Le meilleur
+des 144 bat-il vraiment une règle simple, ou est-ce la chance du gagnant
+?</li>
+<li><strong>05:44</strong> Contre une moyenne sans saison, le gain
+résiste à la correction. La saison existe.</li>
+<li><strong>05:52</strong> Contre la moyenne du même mois : 0,943. Un
+gain aussi petit arrive presque toujours par chance.</li>
+<li><strong>06:01</strong> Rien, parmi 144 modèles, ne bat la règle
+simple.</li>
+<li><strong>06:08</strong> Retenons. Le score qui a servi à choisir est
+trop beau.</li>
+<li><strong>06:14</strong> Il faut compter tous ses essais, et les
+corriger.</li>
+<li><strong>06:19</strong> Il faut garder des mois que l’on n’ouvre
+qu’une seule fois.</li>
+<li><strong>06:24</strong> Et ne pas trouver ne veut pas dire qu’il n’y
+a rien.</li>
+<li><strong>06:32</strong> À vous. a : dix élèves devinent chacun cinq
+pièces. Quelle est la chance qu’au moins un réussisse les cinq ?</li>
+<li><strong>06:41</strong> b : on fait 40 essais, sans aucun effet, au
+seuil de 5 %.</li>
+<li><strong>06:46</strong> Combien semblent significatifs, en moyenne ?
+Et quel seuil faut-il prendre, si l’on divise par le nombre d’essais
+?</li>
+<li><strong>06:57</strong> Mettez la vidéo en pause. Voici les
+réponses.</li>
+<li><strong>07:02</strong> a : 1 moins 31 sur 32, puissance 10 : 27 %. b
+: deux, en moyenne. Et le seuil devient 0,00125.</li>
+<li><strong>07:11</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
