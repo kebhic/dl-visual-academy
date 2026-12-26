@@ -1,0 +1,369 @@
+WEBVTT
+
+1
+00:00:06.000 --> 00:00:14.433
+Welcome. Here are five photos of fashion items. You recognise at once trousers, a sneaker, a bag.
+
+2
+00:00:15.233 --> 00:00:22.767
+Yet you have not read the 784 pixels of each picture. You have seen edges and outlines.
+
+3
+00:00:23.567 --> 00:00:30.767
+How can we give this idea to a machine? With a very small calculation: convolution.
+
+4
+00:00:33.267 --> 00:00:39.267
+At the end, you will know how to: one, compute a convolution by hand.
+
+5
+00:00:40.067 --> 00:00:44.667
+Two: count the weights, and say why there are so few.
+
+6
+00:00:45.467 --> 00:00:50.767
+Three: see that learning a filter means running a regression.
+
+7
+00:00:51.567 --> 00:00:56.867
+Four: measure what filters bring, and what they do not bring.
+
+8
+00:00:58.667 --> 00:01:04.633
+First, a reminder. For the computer, a picture is a table of numbers.
+
+9
+00:01:05.433 --> 00:01:11.600
+Here, 28 lines and 28 columns: 784 pixels. Zero is black. 255 is white.
+
+10
+00:01:12.400 --> 00:01:17.167
+Let us take this small square, and read its 36 numbers.
+
+11
+00:01:17.967 --> 00:01:25.834
+An ordinary model reads these pixels one by one, like variables with no link between them.
+
+12
+00:01:25.834 --> 00:01:30.467
+It does not even know that two pixels are neighbours.
+
+13
+00:01:32.267 --> 00:01:39.733
+Convolution, by hand. Here is a 5 by 5 picture: dark on the left, bright on the right.
+
+14
+00:01:40.533 --> 00:01:48.700
+And here is a filter: nine weights. Minus 1 on the left, 0 in the middle, plus 1 on the right.
+
+15
+00:01:50.100 --> 00:02:01.467
+We put the filter on the first square. We multiply cell by cell, and we add up: minus three times 0, plus three times 1. Result: 3.
+
+16
+00:02:02.267 --> 00:02:08.600
+We slide by one column. On the left, black; on the right, white. 3 again.
+
+17
+00:02:09.400 --> 00:02:15.900
+We slide again. This time, everything is white: minus 3, plus 3. Result: 0.
+
+18
+00:02:16.700 --> 00:02:22.233
+And we start again, line after line, with the same nine weights.
+
+19
+00:02:24.431 --> 00:02:34.064
+What does this response say? It is 3 where the picture goes from dark to bright. It is 0 where nothing changes.
+
+20
+00:02:34.864 --> 00:02:37.897
+It is a detector of vertical edges.
+
+21
+00:02:38.697 --> 00:02:45.631
+If the picture goes from bright to dark, the response becomes negative: minus 3.
+
+22
+00:02:46.431 --> 00:02:56.497
+Let us turn the filter. Now it looks for horizontal edges. In this picture, there are none: it answers 0 everywhere.
+
+23
+00:02:58.097 --> 00:03:04.566
+Here is the formula. We add up the weights times the pixels of the square.
+
+24
+00:03:04.566 --> 00:03:10.597
+And above all: these are the same weights, everywhere in the picture.
+
+25
+00:03:12.397 --> 00:03:20.297
+Let us try on real pictures. In orange, the positive responses. In blue, the negative ones.
+
+26
+00:03:21.097 --> 00:03:24.997
+Trousers. The vertical filter draws the legs.
+
+27
+00:03:25.797 --> 00:03:29.531
+The horizontal filter finds almost nothing.
+
+28
+00:03:30.331 --> 00:03:34.397
+A sneaker. The vertical filter sees few things.
+
+29
+00:03:35.197 --> 00:03:38.731
+But the horizontal filter finds the sole.
+
+30
+00:03:41.131 --> 00:03:51.364
+Let us summarise each picture with a single number: in the strength of the edges, what is the share of vertical edges?
+
+31
+00:03:52.164 --> 00:03:55.164
+For trousers: 95%.
+
+32
+00:03:55.964 --> 00:03:58.964
+Dresses: 83%.
+
+33
+00:03:59.764 --> 00:04:02.731
+Bags: 47%. About half and half.
+
+34
+00:04:03.531 --> 00:04:06.497
+Ankle boots: 38%.
+
+35
+00:04:07.297 --> 00:04:10.264
+And sneakers: only 20%.
+
+36
+00:04:11.064 --> 00:04:21.497
+One small filter, and its turned version, already separate trousers from a sneaker. And we have not learnt anything yet.
+
+37
+00:04:23.297 --> 00:04:31.897
+A practical remark. The response is smaller than the picture: the filter cannot go past the border.
+
+38
+00:04:32.697 --> 00:04:39.631
+We can compute the size. n is the size of the picture, k the size of the filter.
+
+39
+00:04:40.431 --> 00:04:49.097
+p is the padding: zeros added around the picture. s is the stride: how many cells we move at a time.
+
+40
+00:04:50.397 --> 00:04:53.364
+Without padding, 28 becomes 26.
+
+41
+00:04:54.164 --> 00:04:57.131
+With a padding of 1, we keep 28.
+
+42
+00:04:57.931 --> 00:05:02.697
+And with a stride of 2, the picture is cut by half: 14.
+
+43
+00:05:04.497 --> 00:05:11.531
+How many weights do we need to go from a 28 by 28 picture to a 26 by 26 response?
+
+44
+00:05:12.331 --> 00:05:22.331
+A dense layer links each pixel to each output. This makes 784 times 676 links, plus the constants: 530,660 weights.
+
+45
+00:05:23.131 --> 00:05:30.031
+A 3 by 3 filter looks only at neighbours, and uses the same weights everywhere.
+
+46
+00:05:30.031 --> 00:05:37.631
+Here, the same colour is the same weight. In total: nine weights and one constant. Ten.
+
+47
+00:05:38.431 --> 00:05:48.231
+So, two ideas: local links, and shared weights. For an econometrician, these are constraints on the coefficients.
+
+48
+00:05:50.031 --> 00:05:57.118
+Why share the weights? Because a bag is still a bag, on the left or on the right.
+
+49
+00:05:57.118 --> 00:06:03.331
+Let us take a single line of the picture, and the filter minus 1, 0, 1.
+
+50
+00:06:04.131 --> 00:06:07.864
+The response: 0, 1, 1, minus 1, minus 1, 0.
+
+51
+00:06:08.664 --> 00:06:16.997
+Let us push the object one cell to the right. The response is the same, also pushed by one cell.
+
+52
+00:06:17.797 --> 00:06:21.164
+We say that convolution is equivariant.
+
+53
+00:06:21.964 --> 00:06:33.497
+And if we summarise the response, by its maximum or by the sum of its positives, the summary does not change at all. It is invariant.
+
+54
+00:06:35.297 --> 00:06:43.897
+So far, we have chosen the filter. Can we learn it? Yes, and you already know the tool: regression.
+
+55
+00:06:44.697 --> 00:06:54.231
+Each small square is an observation. Its nine pixels are the variables. The nine weights are the coefficients.
+
+56
+00:06:55.031 --> 00:07:03.364
+Let us hide a filter. We give the model real pictures, and the responses, blurred by some noise.
+
+57
+00:07:04.164 --> 00:07:11.264
+With a single picture, so 676 squares, least squares already find the shape again.
+
+58
+00:07:12.064 --> 00:07:16.297
+With twenty pictures, the filter is almost exact.
+
+59
+00:07:17.097 --> 00:07:26.831
+This is the strength of sharing. A single picture gives hundreds of observations for the same nine coefficients.
+
+60
+00:07:28.631 --> 00:07:33.997
+Now let us classify. The aim: to recognise ten kinds of items.
+
+61
+00:07:34.797 --> 00:07:40.597
+We apply four filters: vertical, horizontal, and the two diagonals.
+
+62
+00:07:41.397 --> 00:07:45.564
+We separate the positive and negative responses.
+
+63
+00:07:46.364 --> 00:07:52.264
+We summarise each 4 by 4 square by its mean. This is called pooling.
+
+64
+00:07:53.064 --> 00:07:56.697
+Finally, a linear model chooses the class.
+
+65
+00:07:57.497 --> 00:08:07.031
+Instead of 784 pixels, the picture is described by 288 variables: where the edges are, and in which direction.
+
+66
+00:08:07.831 --> 00:08:16.064
+We learn on 6,000 pictures, we tune on 2,000, and we judge on 4,000 pictures never seen before.
+
+67
+00:08:17.864 --> 00:08:24.797
+Do filters help? The linear model is always the same. Only the variables change.
+
+68
+00:08:25.597 --> 00:08:29.231
+With raw pixels: 80.2% of correct answers.
+
+69
+00:08:30.031 --> 00:08:35.497
+With means alone, no filter: 73.8. Pooling alone makes us lose.
+
+70
+00:08:36.297 --> 00:08:40.097
+With the four filters, then the means: 84.3.
+
+71
+00:08:40.897 --> 00:08:52.097
+Sandals, made of straps, gain a lot: from 84 to 95%. Shirts remain difficult: 54%. They are confused with pullovers and t-shirts.
+
+72
+00:08:52.897 --> 00:08:59.931
+Let us be honest. With a better model, a logit, the gap shrinks: 83.2 against 85.
+
+73
+00:09:01.731 --> 00:09:11.464
+Here is a harder test. We push the test pictures to the right, by one to four columns. The models do not change.
+
+74
+00:09:12.264 --> 00:09:17.797
+With raw pixels, two columns are enough: we fall from 80 to 48%.
+
+75
+00:09:18.597 --> 00:09:21.564
+With filters, we keep 71.5.
+
+76
+00:09:22.364 --> 00:09:32.797
+And if we pool over large squares, 13 by 13? We start from lower, 71%, but we hold out better: still 53 at four columns.
+
+77
+00:09:33.597 --> 00:09:42.897
+So there is a choice. Knowing where the edge is helps to classify. Forgetting it helps to resist the shift.
+
+78
+00:09:44.697 --> 00:09:49.197
+What should we remember? And what should we not say?
+
+79
+00:09:49.997 --> 00:09:54.864
+A filter is the same weights, everywhere in the picture.
+
+80
+00:09:55.664 --> 00:10:01.897
+There are very few weights, so there are many observations for each one.
+
+81
+00:10:02.697 --> 00:10:07.464
+If the picture is shifted, the response is shifted too.
+
+82
+00:10:08.264 --> 00:10:16.597
+But our filters are not magic. With four filters drawn at random, we already get from 82 to 84%.
+
+83
+00:10:17.397 --> 00:10:25.464
+And these photos of clothes are here to teach the method. They say nothing about the economy.
+
+84
+00:10:27.064 --> 00:10:33.616
+So, why do economists care? In 2016, a team studied five African countries.
+
+85
+00:10:33.616 --> 00:10:45.497
+With satellite pictures and a convolutional network, they explained up to 75% of the differences in living standards between localities.
+
+86
+00:10:46.297 --> 00:10:53.497
+Next step: let the network learn its own filters, and stack several layers of them.
+
+87
+00:10:56.097 --> 00:11:02.328
+Your turn. a: the line 2, 2, 5, 5, 5, 1, with the filter minus 1, 0, 1.
+
+88
+00:11:02.328 --> 00:11:09.964
+What is the response? b: a picture of 32, a filter of 5, a padding of 2, a stride of 1.
+
+89
+00:11:09.964 --> 00:11:18.597
+What is the size of the output? c: eight filters, 3 by 3, with one constant each. How many weights?
+
+90
+00:11:19.397 --> 00:11:22.697
+Pause the video. Here are the answers.
+
+91
+00:11:23.497 --> 00:11:30.164
+a: 3, 3, 0, minus 4. b: 32, the size is kept. c: eight times ten, 80 weights.
+
+92
+00:11:30.964 --> 00:11:35.731
+The references are in the course chapter. See you soon.

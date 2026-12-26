@@ -1,0 +1,94 @@
+# Narration — DLVA_M7_S02_EN_convolution
+
+- **00:06** Welcome. Here are five photos of fashion items. You recognise at once trousers, a sneaker, a bag.
+- **00:15** Yet you have not read the 784 pixels of each picture. You have seen edges and outlines.
+- **00:23** How can we give this idea to a machine? With a very small calculation: convolution.
+- **00:33** At the end, you will know how to: one, compute a convolution by hand.
+- **00:40** Two: count the weights, and say why there are so few.
+- **00:45** Three: see that learning a filter means running a regression.
+- **00:51** Four: measure what filters bring, and what they do not bring.
+- **00:58** First, a reminder. For the computer, a picture is a table of numbers.
+- **01:05** Here, 28 lines and 28 columns: 784 pixels. Zero is black. 255 is white.
+- **01:12** Let us take this small square, and read its 36 numbers.
+- **01:17** An ordinary model reads these pixels one by one, like variables with no link between them.
+- **01:25** It does not even know that two pixels are neighbours.
+- **01:32** Convolution, by hand. Here is a 5 by 5 picture: dark on the left, bright on the right.
+- **01:40** And here is a filter: nine weights. Minus 1 on the left, 0 in the middle, plus 1 on the right.
+- **01:50** We put the filter on the first square. We multiply cell by cell, and we add up: minus three times 0, plus three times 1. Result: 3.
+- **02:02** We slide by one column. On the left, black; on the right, white. 3 again.
+- **02:09** We slide again. This time, everything is white: minus 3, plus 3. Result: 0.
+- **02:16** And we start again, line after line, with the same nine weights.
+- **02:24** What does this response say? It is 3 where the picture goes from dark to bright. It is 0 where nothing changes.
+- **02:34** It is a detector of vertical edges.
+- **02:38** If the picture goes from bright to dark, the response becomes negative: minus 3.
+- **02:46** Let us turn the filter. Now it looks for horizontal edges. In this picture, there are none: it answers 0 everywhere.
+- **02:58** Here is the formula. We add up the weights times the pixels of the square.
+- **03:04** And above all: these are the same weights, everywhere in the picture.
+- **03:12** Let us try on real pictures. In orange, the positive responses. In blue, the negative ones.
+- **03:21** Trousers. The vertical filter draws the legs.
+- **03:25** The horizontal filter finds almost nothing.
+- **03:30** A sneaker. The vertical filter sees few things.
+- **03:35** But the horizontal filter finds the sole.
+- **03:41** Let us summarise each picture with a single number: in the strength of the edges, what is the share of vertical edges?
+- **03:52** For trousers: 95%.
+- **03:55** Dresses: 83%.
+- **03:59** Bags: 47%. About half and half.
+- **04:03** Ankle boots: 38%.
+- **04:07** And sneakers: only 20%.
+- **04:11** One small filter, and its turned version, already separate trousers from a sneaker. And we have not learnt anything yet.
+- **04:23** A practical remark. The response is smaller than the picture: the filter cannot go past the border.
+- **04:32** We can compute the size. n is the size of the picture, k the size of the filter.
+- **04:40** p is the padding: zeros added around the picture. s is the stride: how many cells we move at a time.
+- **04:50** Without padding, 28 becomes 26.
+- **04:54** With a padding of 1, we keep 28.
+- **04:57** And with a stride of 2, the picture is cut by half: 14.
+- **05:04** How many weights do we need to go from a 28 by 28 picture to a 26 by 26 response?
+- **05:12** A dense layer links each pixel to each output. This makes 784 times 676 links, plus the constants: 530,660 weights.
+- **05:23** A 3 by 3 filter looks only at neighbours, and uses the same weights everywhere.
+- **05:30** Here, the same colour is the same weight. In total: nine weights and one constant. Ten.
+- **05:38** So, two ideas: local links, and shared weights. For an econometrician, these are constraints on the coefficients.
+- **05:50** Why share the weights? Because a bag is still a bag, on the left or on the right.
+- **05:57** Let us take a single line of the picture, and the filter minus 1, 0, 1.
+- **06:04** The response: 0, 1, 1, minus 1, minus 1, 0.
+- **06:08** Let us push the object one cell to the right. The response is the same, also pushed by one cell.
+- **06:17** We say that convolution is equivariant.
+- **06:21** And if we summarise the response, by its maximum or by the sum of its positives, the summary does not change at all. It is invariant.
+- **06:35** So far, we have chosen the filter. Can we learn it? Yes, and you already know the tool: regression.
+- **06:44** Each small square is an observation. Its nine pixels are the variables. The nine weights are the coefficients.
+- **06:55** Let us hide a filter. We give the model real pictures, and the responses, blurred by some noise.
+- **07:04** With a single picture, so 676 squares, least squares already find the shape again.
+- **07:12** With twenty pictures, the filter is almost exact.
+- **07:17** This is the strength of sharing. A single picture gives hundreds of observations for the same nine coefficients.
+- **07:28** Now let us classify. The aim: to recognise ten kinds of items.
+- **07:34** We apply four filters: vertical, horizontal, and the two diagonals.
+- **07:41** We separate the positive and negative responses.
+- **07:46** We summarise each 4 by 4 square by its mean. This is called pooling.
+- **07:53** Finally, a linear model chooses the class.
+- **07:57** Instead of 784 pixels, the picture is described by 288 variables: where the edges are, and in which direction.
+- **08:07** We learn on 6,000 pictures, we tune on 2,000, and we judge on 4,000 pictures never seen before.
+- **08:17** Do filters help? The linear model is always the same. Only the variables change.
+- **08:25** With raw pixels: 80.2% of correct answers.
+- **08:30** With means alone, no filter: 73.8. Pooling alone makes us lose.
+- **08:36** With the four filters, then the means: 84.3.
+- **08:40** Sandals, made of straps, gain a lot: from 84 to 95%. Shirts remain difficult: 54%. They are confused with pullovers and t-shirts.
+- **08:52** Let us be honest. With a better model, a logit, the gap shrinks: 83.2 against 85.
+- **09:01** Here is a harder test. We push the test pictures to the right, by one to four columns. The models do not change.
+- **09:12** With raw pixels, two columns are enough: we fall from 80 to 48%.
+- **09:18** With filters, we keep 71.5.
+- **09:22** And if we pool over large squares, 13 by 13? We start from lower, 71%, but we hold out better: still 53 at four columns.
+- **09:33** So there is a choice. Knowing where the edge is helps to classify. Forgetting it helps to resist the shift.
+- **09:44** What should we remember? And what should we not say?
+- **09:49** A filter is the same weights, everywhere in the picture.
+- **09:55** There are very few weights, so there are many observations for each one.
+- **10:02** If the picture is shifted, the response is shifted too.
+- **10:08** But our filters are not magic. With four filters drawn at random, we already get from 82 to 84%.
+- **10:17** And these photos of clothes are here to teach the method. They say nothing about the economy.
+- **10:27** So, why do economists care? In 2016, a team studied five African countries.
+- **10:33** With satellite pictures and a convolutional network, they explained up to 75% of the differences in living standards between localities.
+- **10:46** Next step: let the network learn its own filters, and stack several layers of them.
+- **10:56** Your turn. a: the line 2, 2, 5, 5, 5, 1, with the filter minus 1, 0, 1.
+- **11:02** What is the response? b: a picture of 32, a filter of 5, a padding of 2, a stride of 1.
+- **11:09** What is the size of the output? c: eight filters, 3 by 3, with one constant each. How many weights?
+- **11:19** Pause the video. Here are the answers.
+- **11:23** a: 3, 3, 0, minus 4. b: 32, the size is kept. c: eight times ten, 80 weights.
+- **11:30** The references are in the course chapter. See you soon.

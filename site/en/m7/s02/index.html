@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convolution · Deep Learning Visual Academy</title>
+<meta name="description" content="A filter with nine weights slides over a picture and finds its edges. Compute it by hand, count its weights, learn it with a regression, and see what happens when the object moves.">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../../modules/m7/s02/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../en/"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../../en/">Home</a>
+    <a href="../../../videotheque/en/">Video library</a>
+    <a href="../../../" hreflang="fr">Course (in French)</a>
+    <a href="../../../modules/m7/s02/" lang="fr" hreflang="fr">Version française</a>
+  </nav>
+</header>
+<main id="contenu">
+<article class="fiche seance">
+<p class="surtitre">Module 7 · Session 7.2 · 11 min 38 s</p>
+<h1>Convolution</h1>
+<p class="chapo">A filter with nine weights slides over a picture and finds its edges. Compute it by hand, count its weights, learn it with a regression, and see what happens when the object moves.</p>
+<p class='avertissement' role='note'><strong>Real pictures, simulated noise.</strong> 12,000 photos of fashion items (Fashion-MNIST, published by Zalando in 2017, MIT licence). They are here to teach the method; they say nothing about the Algerian economy. The noise used to learn a filter is simulated. The hand calculations are made up.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/en-m7-s02/affiche.jpg" data-hls="../../../media/en-m7-s02/film.m3u8" aria-label="Convolution">
+    <track kind="subtitles" srclang="en" label="English" src="../../../media/en-m7-s02/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Playback speed">
+    <span>Speed</span>
+    <button type="button" data-vitesse="0.75">0.75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1.25×</button>
+    <button type="button" data-vitesse="1.5">1.5×</button>
+    <span class="reprise" hidden>Resumed where you left off.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>This browser cannot play the video. Try a recent version of Firefox, Chrome, Edge or Safari.</p>
+</figure>
+<section class='bloc'><h2>Session documents</h2><ul class='documents'><li><a href='docs/DLVA_M7_S02_EN_course.pdf' download>Course chapter</a> <span>DLVA_M7_S02_EN_course.pdf · 117 KB</span></li><li><a href='docs/DLVA_M7_S02_EN_exercises.pdf' download>Exercises with solutions</a> <span>DLVA_M7_S02_EN_exercises.pdf · 61 KB</span></li><li><a href='docs/DLVA_M7_S02_EN_lab.pdf' download>Computer lab in R and Python</a> <span>DLVA_M7_S02_EN_lab.pdf · 137 KB</span></li><li><a href='docs/DLVA_M7_S02_EN_summary.pdf' download>Summary sheet</a> <span>DLVA_M7_S02_EN_summary.pdf · 32 KB</span></li><li><a href='docs/articles.gz' download>Data</a> <span>articles.gz · 5.0 MB</span></li><li><a href='docs/lab_m7s02.R' download>R program</a> <span>lab_m7s02.R · 8 KB</span></li><li><a href='docs/lab_m7s02.py' download>Python program</a> <span>lab_m7s02.py · 7 KB</span></li><li><a href='docs/DLVA_M7_S02_EN_sources.zip' download>Source files (zip)</a> <span>DLVA_M7_S02_EN_sources.zip · 5.4 MB</span></li></ul></section>
+<nav class="suite" aria-label="Other sessions in English"><a class="prec" href="../../../en/m7/s01/">← Session 7.1 · A Picture Is a Table of Numbers</a><a class="suiv" href="../../../en/m7/s05/">Session 7.5 · Algeria at Night →</a></nav>
+<details class='bloc'><summary>Timed transcript</summary><ul>
+<li><strong>00:06</strong> Welcome. Here are five photos of fashion
+items. You recognise at once trousers, a sneaker, a bag.</li>
+<li><strong>00:15</strong> Yet you have not read the 784 pixels of each
+picture. You have seen edges and outlines.</li>
+<li><strong>00:23</strong> How can we give this idea to a machine? With
+a very small calculation: convolution.</li>
+<li><strong>00:33</strong> At the end, you will know how to: one,
+compute a convolution by hand.</li>
+<li><strong>00:40</strong> Two: count the weights, and say why there are
+so few.</li>
+<li><strong>00:45</strong> Three: see that learning a filter means
+running a regression.</li>
+<li><strong>00:51</strong> Four: measure what filters bring, and what
+they do not bring.</li>
+<li><strong>00:58</strong> First, a reminder. For the computer, a
+picture is a table of numbers.</li>
+<li><strong>01:05</strong> Here, 28 lines and 28 columns: 784 pixels.
+Zero is black. 255 is white.</li>
+<li><strong>01:12</strong> Let us take this small square, and read its
+36 numbers.</li>
+<li><strong>01:17</strong> An ordinary model reads these pixels one by
+one, like variables with no link between them.</li>
+<li><strong>01:25</strong> It does not even know that two pixels are
+neighbours.</li>
+<li><strong>01:32</strong> Convolution, by hand. Here is a 5 by 5
+picture: dark on the left, bright on the right.</li>
+<li><strong>01:40</strong> And here is a filter: nine weights. Minus 1
+on the left, 0 in the middle, plus 1 on the right.</li>
+<li><strong>01:50</strong> We put the filter on the first square. We
+multiply cell by cell, and we add up: minus three times 0, plus three
+times 1. Result: 3.</li>
+<li><strong>02:02</strong> We slide by one column. On the left, black;
+on the right, white. 3 again.</li>
+<li><strong>02:09</strong> We slide again. This time, everything is
+white: minus 3, plus 3. Result: 0.</li>
+<li><strong>02:16</strong> And we start again, line after line, with the
+same nine weights.</li>
+<li><strong>02:24</strong> What does this response say? It is 3 where
+the picture goes from dark to bright. It is 0 where nothing
+changes.</li>
+<li><strong>02:34</strong> It is a detector of vertical edges.</li>
+<li><strong>02:38</strong> If the picture goes from bright to dark, the
+response becomes negative: minus 3.</li>
+<li><strong>02:46</strong> Let us turn the filter. Now it looks for
+horizontal edges. In this picture, there are none: it answers 0
+everywhere.</li>
+<li><strong>02:58</strong> Here is the formula. We add up the weights
+times the pixels of the square.</li>
+<li><strong>03:04</strong> And above all: these are the same weights,
+everywhere in the picture.</li>
+<li><strong>03:12</strong> Let us try on real pictures. In orange, the
+positive responses. In blue, the negative ones.</li>
+<li><strong>03:21</strong> Trousers. The vertical filter draws the
+legs.</li>
+<li><strong>03:25</strong> The horizontal filter finds almost
+nothing.</li>
+<li><strong>03:30</strong> A sneaker. The vertical filter sees few
+things.</li>
+<li><strong>03:35</strong> But the horizontal filter finds the
+sole.</li>
+<li><strong>03:41</strong> Let us summarise each picture with a single
+number: in the strength of the edges, what is the share of vertical
+edges?</li>
+<li><strong>03:52</strong> For trousers: 95%.</li>
+<li><strong>03:55</strong> Dresses: 83%.</li>
+<li><strong>03:59</strong> Bags: 47%. About half and half.</li>
+<li><strong>04:03</strong> Ankle boots: 38%.</li>
+<li><strong>04:07</strong> And sneakers: only 20%.</li>
+<li><strong>04:11</strong> One small filter, and its turned version,
+already separate trousers from a sneaker. And we have not learnt
+anything yet.</li>
+<li><strong>04:23</strong> A practical remark. The response is smaller
+than the picture: the filter cannot go past the border.</li>
+<li><strong>04:32</strong> We can compute the size. n is the size of the
+picture, k the size of the filter.</li>
+<li><strong>04:40</strong> p is the padding: zeros added around the
+picture. s is the stride: how many cells we move at a time.</li>
+<li><strong>04:50</strong> Without padding, 28 becomes 26.</li>
+<li><strong>04:54</strong> With a padding of 1, we keep 28.</li>
+<li><strong>04:57</strong> And with a stride of 2, the picture is cut by
+half: 14.</li>
+<li><strong>05:04</strong> How many weights do we need to go from a 28
+by 28 picture to a 26 by 26 response?</li>
+<li><strong>05:12</strong> A dense layer links each pixel to each
+output. This makes 784 times 676 links, plus the constants: 530,660
+weights.</li>
+<li><strong>05:23</strong> A 3 by 3 filter looks only at neighbours, and
+uses the same weights everywhere.</li>
+<li><strong>05:30</strong> Here, the same colour is the same weight. In
+total: nine weights and one constant. Ten.</li>
+<li><strong>05:38</strong> So, two ideas: local links, and shared
+weights. For an econometrician, these are constraints on the
+coefficients.</li>
+<li><strong>05:50</strong> Why share the weights? Because a bag is still
+a bag, on the left or on the right.</li>
+<li><strong>05:57</strong> Let us take a single line of the picture, and
+the filter minus 1, 0, 1.</li>
+<li><strong>06:04</strong> The response: 0, 1, 1, minus 1, minus 1,
+0.</li>
+<li><strong>06:08</strong> Let us push the object one cell to the right.
+The response is the same, also pushed by one cell.</li>
+<li><strong>06:17</strong> We say that convolution is equivariant.</li>
+<li><strong>06:21</strong> And if we summarise the response, by its
+maximum or by the sum of its positives, the summary does not change at
+all. It is invariant.</li>
+<li><strong>06:35</strong> So far, we have chosen the filter. Can we
+learn it? Yes, and you already know the tool: regression.</li>
+<li><strong>06:44</strong> Each small square is an observation. Its nine
+pixels are the variables. The nine weights are the coefficients.</li>
+<li><strong>06:55</strong> Let us hide a filter. We give the model real
+pictures, and the responses, blurred by some noise.</li>
+<li><strong>07:04</strong> With a single picture, so 676 squares, least
+squares already find the shape again.</li>
+<li><strong>07:12</strong> With twenty pictures, the filter is almost
+exact.</li>
+<li><strong>07:17</strong> This is the strength of sharing. A single
+picture gives hundreds of observations for the same nine
+coefficients.</li>
+<li><strong>07:28</strong> Now let us classify. The aim: to recognise
+ten kinds of items.</li>
+<li><strong>07:34</strong> We apply four filters: vertical, horizontal,
+and the two diagonals.</li>
+<li><strong>07:41</strong> We separate the positive and negative
+responses.</li>
+<li><strong>07:46</strong> We summarise each 4 by 4 square by its mean.
+This is called pooling.</li>
+<li><strong>07:53</strong> Finally, a linear model chooses the
+class.</li>
+<li><strong>07:57</strong> Instead of 784 pixels, the picture is
+described by 288 variables: where the edges are, and in which
+direction.</li>
+<li><strong>08:07</strong> We learn on 6,000 pictures, we tune on 2,000,
+and we judge on 4,000 pictures never seen before.</li>
+<li><strong>08:17</strong> Do filters help? The linear model is always
+the same. Only the variables change.</li>
+<li><strong>08:25</strong> With raw pixels: 80.2% of correct
+answers.</li>
+<li><strong>08:30</strong> With means alone, no filter: 73.8. Pooling
+alone makes us lose.</li>
+<li><strong>08:36</strong> With the four filters, then the means:
+84.3.</li>
+<li><strong>08:40</strong> Sandals, made of straps, gain a lot: from 84
+to 95%. Shirts remain difficult: 54%. They are confused with pullovers
+and t-shirts.</li>
+<li><strong>08:52</strong> Let us be honest. With a better model, a
+logit, the gap shrinks: 83.2 against 85.</li>
+<li><strong>09:01</strong> Here is a harder test. We push the test
+pictures to the right, by one to four columns. The models do not
+change.</li>
+<li><strong>09:12</strong> With raw pixels, two columns are enough: we
+fall from 80 to 48%.</li>
+<li><strong>09:18</strong> With filters, we keep 71.5.</li>
+<li><strong>09:22</strong> And if we pool over large squares, 13 by 13?
+We start from lower, 71%, but we hold out better: still 53 at four
+columns.</li>
+<li><strong>09:33</strong> So there is a choice. Knowing where the edge
+is helps to classify. Forgetting it helps to resist the shift.</li>
+<li><strong>09:44</strong> What should we remember? And what should we
+not say?</li>
+<li><strong>09:49</strong> A filter is the same weights, everywhere in
+the picture.</li>
+<li><strong>09:55</strong> There are very few weights, so there are many
+observations for each one.</li>
+<li><strong>10:02</strong> If the picture is shifted, the response is
+shifted too.</li>
+<li><strong>10:08</strong> But our filters are not magic. With four
+filters drawn at random, we already get from 82 to 84%.</li>
+<li><strong>10:17</strong> And these photos of clothes are here to teach
+the method. They say nothing about the economy.</li>
+<li><strong>10:27</strong> So, why do economists care? In 2016, a team
+studied five African countries.</li>
+<li><strong>10:33</strong> With satellite pictures and a convolutional
+network, they explained up to 75% of the differences in living standards
+between localities.</li>
+<li><strong>10:46</strong> Next step: let the network learn its own
+filters, and stack several layers of them.</li>
+<li><strong>10:56</strong> Your turn. a: the line 2, 2, 5, 5, 5, 1, with
+the filter minus 1, 0, 1.</li>
+<li><strong>11:02</strong> What is the response? b: a picture of 32, a
+filter of 5, a padding of 2, a stride of 1.</li>
+<li><strong>11:09</strong> What is the size of the output? c: eight
+filters, 3 by 3, with one constant each. How many weights?</li>
+<li><strong>11:19</strong> Pause the video. Here are the answers.</li>
+<li><strong>11:23</strong> a: 3, 3, 0, minus 4. b: 32, the size is kept.
+c: eight times ten, 80 weights.</li>
+<li><strong>11:30</strong> The references are in the course chapter. See
+you soon.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
