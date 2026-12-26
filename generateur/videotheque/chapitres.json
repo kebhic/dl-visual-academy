@@ -22444,5 +22444,258 @@
 ]
 }
 ]
+},
+"128": {
+"dur": 446.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Un lac plein de poissons, dix pêcheurs. Chacun fait le meilleur choix pour lui. Quelques saisons plus tard, le lac est presque vide.",
+"A lake full of fish, ten fishers. Each one makes the best choice for themselves. A few seasons later, the lake is almost empty."
+],
+[
+10.5,
+"En 1968, Garrett Hardin appelle cela la tragédie des biens communs. Peut-on y échapper ? Une femme a montré que oui.",
+"In 1968, Garrett Hardin called this the tragedy of the commons. Can we escape it? One woman showed that we can."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "La règle du lac",
+"en": "The rule of the lake",
+"b": [
+[
+28.5,
+"Chacun pose ses filets. Mais plus il y a de filets, moins chacun rapporte : un filet prend 220 − F poissons, où F est le total des filets.",
+"Everyone sets their nets. But the more nets, the less each one catches: a net takes 220 − F fish, where F is the total number of nets."
+],
+[
+44.0,
+"Avec 50 filets en tout, un filet prend 170 poissons. Avec 110, il en prend 110. Avec 200, 20 seulement. Chaque filet gêne tous les autres.",
+"With 50 nets in all, one net takes 170 fish. With 110, it takes 110. With 200, only 20. Every net hurts all the others."
+]
+]
+},
+{
+"t": 59.5,
+"fr": "À la main : un accord, puis un tricheur",
+"en": "By hand: a deal, then a cheater",
+"b": [
+[
+59.5,
+"Les dix se mettent d'accord : 11 filets chacun, donc 110 en tout. Un filet prend 110 poissons. Chaque pêcheur en ramène 11 × 110 = 1 210.",
+"The ten agree: 11 nets each, so 110 in all. One net takes 110 fish. Each fisher brings home 11 × 110 = 1,210."
+],
+[
+75.5,
+"Un seul triche, avec 60 filets : 159 en tout, 61 poissons par filet. Il en prend 3 660. Les autres tombent à 671. La tentation est énorme.",
+"One cheats, with 60 nets: 159 in all, 61 fish per net. The cheater takes 3,660. The others fall to 671. The temptation is huge."
+]
+]
+},
+{
+"t": 91.5,
+"fr": "Saison après saison",
+"en": "Season after season",
+"b": [
+[
+91.5,
+"Les autres ne se laissent pas faire. À chaque saison, chacun ajoute quelques filets. C'est logique : chacun gagne un peu, tout de suite…",
+"The others do not sit still. Every season, each one adds a few nets. It makes sense: everyone gains a little, right away…"
+],
+[
+107.5,
+"…mais tous le font. On passe de 110 à presque 200 filets. Chacun travaille presque deux fois plus, et ramène 400 poissons au lieu de 1 210.",
+"…but they all do it. From 110 nets we go to almost 200. Everyone works almost twice as hard, and brings home 400 fish instead of 1,210."
+]
+]
+},
+{
+"t": 123.5,
+"fr": "La preuve (1) : où cela s'arrête",
+"en": "Proof (1): where it stops",
+"b": [
+[
+123.5,
+"Un pêcheur pose x filets, les autres en ont G. Il gagne x (220 − G − x). Le meilleur choix annule la dérivée : x = (220 − G) ÷ 2.",
+"A fisher sets x nets, the others have G. The gain is x (220 − G − x). The best choice makes the derivative zero: x = (220 − G) ÷ 2."
+],
+[
+139.5,
+"Ils raisonnent tous pareil, donc G = 9x. On trouve 11x = 220, soit 20 filets chacun. CQFD. Personne n'a intérêt à bouger.",
+"They all think alike, so G = 9x. We find 11x = 220, that is 20 nets each. QED. Nobody gains by moving."
+]
+]
+},
+{
+"t": 155.5,
+"fr": "La preuve (2) : le meilleur pour tous",
+"en": "Proof (2): the best for all",
+"b": [
+[
+155.5,
+"Pour le village entier, le total est F (220 − F) : une parabole. Son sommet est au milieu : 110 filets, 12 100 poissons.",
+"For the whole village, the total is F (220 − F): a parabola. Its top is in the middle: 110 nets, 12,100 fish."
+],
+[
+171.5,
+"À l'équilibre, 200 filets : 4 000 poissons. Presque deux fois plus de filets, trois fois moins de poissons. CQFD. Chaque filet de trop nuit aux autres.",
+"At equilibrium, 200 nets: 4,000 fish. Almost twice the nets, a third of the fish. QED. Every extra net harms the others."
+]
+]
+},
+{
+"t": 187.5,
+"fr": "Plus on est nombreux, plus on perd",
+"en": "The more we are, the more we lose",
+"b": [
+[
+187.5,
+"Un pêcheur seul fait le bon choix. À deux, on garde 89 % du meilleur total. À dix, 33 %. À cinquante, il ne reste que 8 %.",
+"A lone fisher makes the right choice. With two, we keep 89% of the best total. With ten, 33%. With fifty, only 8% is left."
+],
+[
+203.5,
+"La formule est simple : 4n ÷ (n + 1)². CQFD. Quand n grandit, chacun sent de moins en moins le tort qu'il fait. Tout s'évapore.",
+"The formula is simple: 4n ÷ (n + 1)². QED. As n grows, each one feels less and less of the harm they do. It all evaporates."
+]
+]
+},
+{
+"t": 219.5,
+"fr": "Le lac est vivant",
+"en": "The lake is alive",
+"b": [
+[
+219.5,
+"Les poissons se reproduisent. Un lac à moitié plein en donne le plus, chaque année, pour toujours. Voilà la pêche partagée avec des règles.",
+"Fish reproduce. A half-full lake gives the most, every year, forever. That is shared fishing with rules."
+],
+[
+235.5,
+"Sans règles, la pêche monte d'abord : tout semble aller bien. Puis elle s'effondre, faute de poissons. Le succès cachait la chute.",
+"Without rules, the catch climbs at first: all seems well. Then it collapses, for lack of fish. Success was hiding the fall."
+]
+]
+},
+{
+"t": 251.5,
+"fr": "Terre-Neuve : la morue",
+"en": "Newfoundland: the cod",
+"b": [
+[
+251.5,
+"Pendant près de cinq siècles, on pêche la morue au large du Canada. En 1968, avec les grands chalutiers, un record : 810 000 tonnes.",
+"For nearly five centuries, people fished cod off Canada. In 1968, with big trawlers, a record: 810,000 tonnes."
+],
+[
+267.0,
+"En 1992, il reste 1 % du stock de reproduction. Le Canada ferme la pêche. Environ 30 000 personnes perdent leur travail dans la province.",
+"By 1992, 1% of the breeding stock is left. Canada closes the fishery. About 30,000 people lose their jobs in the province."
+]
+]
+},
+{
+"t": 282.5,
+"fr": "Sous le Sahara : l'eau partagée",
+"en": "Under the Sahara: shared water",
+"b": [
+[
+282.5,
+"Sous le désert dort une nappe immense, partagée par l'Algérie, la Tunisie et la Libye. 4,8 millions de personnes en vivent.",
+"Under the desert lies a huge aquifer, shared by Algeria, Tunisia and Libya. 4.8 million people live from it."
+],
+[
+298.0,
+"On y puise trois fois plus d'eau que la nature n'en remet : environ 1 km³ par an. La recharge exacte est discutée, et les trois pays se concertent.",
+"People draw three times more water than nature puts back: about 1 km³ a year. The exact recharge is debated, and the three countries cooperate."
+]
+]
+},
+{
+"t": 313.5,
+"fr": "Deux remèdes : le quota et la taxe",
+"en": "Two remedies: the quota and the tax",
+"b": [
+[
+313.5,
+"Premier remède, le quota : 11 filets par pêcheur, pas un de plus. On retrouve 1 210 poissons chacun. Mais il faut surveiller le lac.",
+"First remedy, the quota: 11 nets per fisher, not one more. We are back to 1,210 fish each. But someone must watch the lake."
+],
+[
+329.5,
+"Second remède, une taxe de 99 poissons par filet : le tort fait aux autres. Chacun choisit alors 11 filets. À condition de rendre la taxe.",
+"Second remedy, a tax of 99 fish per net: the harm done to others. Everyone then chooses 11 nets. Provided the tax is given back."
+]
+]
+},
+{
+"t": 345.5,
+"fr": "Troisième voie : décider ensemble",
+"en": "A third way: deciding together",
+"b": [
+[
+345.5,
+"À Törbel, en Suisse, une règle de 1517 : pas plus de vaches en montagne que l'on n'en nourrit l'hiver. Un villageois compte, et met des amendes.",
+"In Törbel, Switzerland, a rule from 1517: no more cows on the mountain than you can feed in winter. A villager counts, and gives fines."
+],
+[
+361.5,
+"Elinor Ostrom étudie de tels villages partout dans le monde. Elle en tire huit principes. Prix Nobel d'économie 2009 : une première pour une femme.",
+"Elinor Ostrom studied such villages around the world. She drew eight principles from them. Nobel Prize in economics 2009, the first woman."
+]
+]
+},
+{
+"t": 377.5,
+"fr": "Quand l'accord tient-il ?",
+"en": "When does the deal hold?",
+"b": [
+[
+377.5,
+"Tricher rapporte 3 660 une fois, puis 400 à chaque saison. Tenir parole rapporte 1 210, toujours. L'accord tient si la patience δ dépasse 0,75.",
+"Cheating brings 3,660 once, then 400 each season. Keeping one's word brings 1,210, always. The deal holds if patience δ is above 0.75."
+],
+[
+393.5,
+"Hardin décrivait un lieu ouvert à tous, sans règles. Un bien commun bien géré, c'est autre chose. Mais aucune recette ne marche partout.",
+"Hardin described a place open to all, without rules. A well-managed commons is something else. But no recipe works everywhere."
+]
+]
+},
+{
+"t": 409.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+409.5,
+"Ce qui est à tout le monde se vide, si chacun ne pense qu'à soi.",
+"What belongs to everyone runs dry, if everyone thinks only of themselves."
+],
+[
+419.0,
+"L'équilibre n'est pas l'optimum : ici, 200 filets au lieu de 110, trois fois moins de poissons.",
+"The equilibrium is not the optimum: here, 200 nets instead of 110, a third of the fish."
+],
+[
+428.5,
+"Ce n'est pas une fatalité : quota, taxe, ou des règles décidées ensemble.",
+"It is not fate: a quota, a tax, or rules decided together."
+],
+[
+438.0,
+"Et chez vous, qui veille sur l'eau que vous partagez ?",
+"And where you live, who looks after the water you share?"
+]
+]
+}
+]
 }
 }
