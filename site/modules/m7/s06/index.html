@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 7.6 — La lumière mesure-t-elle l&#x27;activité ? · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 7 · Les images comme donnée économique</a> › Séance 7.6</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 7 · Séance 7.6 sur 6 · 7 min 39 s</p>
+<h1>La lumière mesure-t-elle l&#x27;activité ?</h1>
+<p class='avertissement' role='note'><strong>Données réelles, et une hypothèse à dire.</strong> Lumière : NASA Black Marble, calcul data-dz. PIB : Banque mondiale. Électricité : Ember ; CO2 des torchères : Global Carbon Budget, par Our World in Data. Habitants en 2025 : WorldPop, une estimation par modèle qui utilise elle-même les lumières de la nuit (toutes ces sources : CC BY 4.0). Recensement de 2008 : ONS. Treize années de croissance seulement : les intervalles sont larges. Le poids donné à la lumière dépend d&#x27;une confiance choisie, pas mesurée. Les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m7-s06/affiche.jpg" data-hls="../../../media/m7-s06/index.m3u8" aria-label="La lumière mesure-t-elle l&#x27;activité ?">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m7-s06/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M7_S06_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M7_S06_cours.pdf · 377 Ko</span></li>
+<li><a href='docs/DLVA_M7_S06_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M7_S06_exercices.pdf · 253 Ko</span></li>
+<li><a href='docs/DLVA_M7_S06_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M7_S06_tp.pdf · 394 Ko</span></li>
+<li><a href='docs/DLVA_M7_S06_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M7_S06_synthese.pdf · 181 Ko</span></li>
+<li><a href='docs/habitants.csv' download>Données</a> <span>habitants.csv · 1 Ko</span></li>
+<li><a href='docs/lumieres_wilayas.csv' download>Données</a> <span>lumieres_wilayas.csv · 24 Ko</span></li>
+<li><a href='docs/pays.csv' download>Données</a> <span>pays.csv · 1 Ko</span></li>
+<li><a href='docs/tp_m7s06.R' download>Programme R</a> <span>tp_m7s06.R · 6 Ko</span></li>
+<li><a href='docs/tp_m7s06.py' download>Programme Python</a> <span>tp_m7s06.py · 7 Ko</span></li>
+<li><a href='docs/DLVA_M7_S06_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M7_S06_documents.zip · 1,4 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. À la séance précédente, nous avons
+vu la lumière de l’Algérie augmenter de 4,1 % par an.</li>
+<li><strong>00:16</strong> Et l’économie ? Le PIB d’une wilaya n’est pas
+publié chaque année. La lumière, elle, est connue partout.</li>
+<li><strong>00:26</strong> Alors, peut-on remplacer un PIB par une photo
+? Vérifions.</li>
+<li><strong>00:33</strong> À la fin, vous saurez : un, reconnaître une
+fausse corrélation.</li>
+<li><strong>00:40</strong> Deux : comparer des croissances, et dire
+l’incertitude.</li>
+<li><strong>00:45</strong> Trois : comparer la lumière et les habitants,
+dans 69 wilayas.</li>
+<li><strong>00:51</strong> Quatre : combiner deux mesures
+imparfaites.</li>
+<li><strong>00:57</strong> Deux instruments mesurent la même croissance.
+Lequel croire ?</li>
+<li><strong>01:03</strong> Le premier dit 3 %. Il est précis : sa
+variance est 1. Son poids sera de 0,8.</li>
+<li><strong>01:11</strong> Le second dit 5 %. Il est moins précis : sa
+variance est 4. Son poids sera de 0,2.</li>
+<li><strong>01:18</strong> La meilleure moyenne vaut 3,4.</li>
+<li><strong>01:22</strong> Et sa variance n’est que de 0,8. Le mélange
+est plus précis que le meilleur des deux !</li>
+<li><strong>01:30</strong> La lumière n’a donc pas besoin d’être
+parfaite pour être utile.</li>
+<li><strong>01:37</strong> Voici la lumière, l’électricité et le PIB de
+l’Algérie. En 2012, tout vaut 100.</li>
+<li><strong>01:45</strong> La lumière monte.</li>
+<li><strong>01:49</strong> L’électricité monte.</li>
+<li><strong>01:52</strong> Le PIB monte aussi.</li>
+<li><strong>01:56</strong> La corrélation entre la lumière et le PIB est
+de 0,98. Magnifique !</li>
+<li><strong>02:03</strong> Avec l’électricité, 0,97.</li>
+<li><strong>02:06</strong> Mais avec le simple numéro de l’année : 0,96
+! Il ne mesure pourtant aucune activité.</li>
+<li><strong>02:15</strong> Deux séries qui montent sont toujours
+corrélées. Cette preuve n’en est pas une.</li>
+<li><strong>02:23</strong> Posons une question plus dure. Les bonnes
+années du PIB sont-elles les bonnes années de la lumière ?</li>
+<li><strong>02:33</strong> Chaque point est une année.</li>
+<li><strong>02:37</strong> La corrélation est de 0,67. L’intervalle va
+de 0,20 à 0,89 : il ne contient pas zéro. Il y a bien un lien.</li>
+<li><strong>02:47</strong> Mais retirons une seule année, 2020. La
+corrélation tombe à 0,54, et l’intervalle touche zéro.</li>
+<li><strong>02:56</strong> La lumière suit donc l’activité, en gros, et
+avec du bruit. En 2024, le PIB gagne 3,6 % ; la lumière, presque
+rien.</li>
+<li><strong>03:07</strong> Et la lumière des zones sans habitants ? Elle
+vient surtout du gaz qui brûle. Elle devrait suivre les émissions des
+torchères.</li>
+<li><strong>03:19</strong> Cette lumière double en treize ans.</li>
+<li><strong>03:23</strong> Mais les émissions baissent un peu !</li>
+<li><strong>03:27</strong> La corrélation est même négative. Pourquoi ?
+Nous ne le savons pas.</li>
+<li><strong>03:33</strong> Une chose est sûre : la clarté d’une flamme
+n’est pas un volume de gaz. Une belle hypothèse doit être vérifiée.</li>
+<li><strong>03:45</strong> Passons aux wilayas. Plus d’habitants à
+droite, plus de lumière en haut. Chaque point est une wilaya.</li>
+<li><strong>03:54</strong> La lumière suit bien les habitants.</li>
+<li><strong>03:58</strong> Sans Ouargla ni Illizi, le R carré est de
+0,83.</li>
+<li><strong>04:03</strong> Mais Illizi a 23 fois la lumière attendue
+pour sa population. Ses habitants ne sont pas 23 fois plus riches :
+c’est le gaz.</li>
+<li><strong>04:15</strong> La lumière par habitant n’est donc pas un
+niveau de vie.</li>
+<li><strong>04:21</strong> Attention, il y a un piège dans ce beau
+résultat. D’où vient la population de chaque wilaya ?</li>
+<li><strong>04:30</strong> D’un modèle, qui place les habitants avec des
+images de satellite. Et parmi ces images, il y a les lumières de la nuit
+!</li>
+<li><strong>04:41</strong> Comparer la carte à la lumière, c’est donc un
+peu comparer la lumière à elle-même.</li>
+<li><strong>04:49</strong> Avec la carte, le R carré est de 0,83.</li>
+<li><strong>04:53</strong> Avec le recensement de 2008, qui a compté les
+gens porte à porte : 0,63. L’accord est réel, mais moins beau.</li>
+<li><strong>05:05</strong> Que faire, alors ? Ne pas remplacer le PIB,
+mais le combiner avec la lumière. Comme nos deux instruments.</li>
+<li><strong>05:14</strong> Si l’on croit totalement au PIB officiel, la
+lumière ne sert à rien.</li>
+<li><strong>05:21</strong> Avec une confiance de 0,9, la lumière prend
+un poids de 0,18.</li>
+<li><strong>05:27</strong> Avec 0,7, elle pèse plus que la moitié.</li>
+<li><strong>05:31</strong> Mais attention : cette confiance, personne ne
+l’a mesurée. C’est un choix, et il faut le dire.</li>
+<li><strong>05:40</strong> Cette méthode vient de Henderson, Storeygard
+et Weil.</li>
+<li><strong>05:47</strong> Dernière épreuve. La lumière de l’année
+aide-t-elle à deviner la croissance du PIB ? Essayons, de 2018 à
+2025.</li>
+<li><strong>05:57</strong> La simple moyenne du passé se trompe de 2,5
+points.</li>
+<li><strong>06:02</strong> Dire « comme l’an dernier » : 2,1.</li>
+<li><strong>06:06</strong> Avec la lumière : 2,4.</li>
+<li><strong>06:10</strong> Le gain est de 0,15 point, avec une erreur
+type de 0,40. Il n’est pas établi.</li>
+<li><strong>06:17</strong> Pour un pays entier, le PIB officiel reste la
+référence.</li>
+<li><strong>06:22</strong> La lumière sert là où il n’y a rien d’autre :
+une commune, une wilaya, une zone en crise.</li>
+<li><strong>06:33</strong> Le module 7 est terminé. Retenons. Une image
+est un tableau de nombres, et un filtre y trouve des motifs.</li>
+<li><strong>06:43</strong> Une belle image n’est pas une mesure.</li>
+<li><strong>06:47</strong> Deux séries qui montent se ressemblent
+toujours. Comparez les croissances.</li>
+<li><strong>06:54</strong> Et une mesure se vérifie avec une autre
+source, vraiment indépendante.</li>
+<li><strong>07:02</strong> À vous. Une mesure dit 4 %, avec une variance
+de 1. Une autre dit 1 %, avec une variance de 3.</li>
+<li><strong>07:11</strong> Quels sont les deux poids ? Et quelle est la
+meilleure moyenne ?</li>
+<li><strong>07:17</strong> Mettez la vidéo en pause. Voici la
+réponse.</li>
+<li><strong>07:22</strong> Les poids sont proportionnels à 1 et à un
+tiers : 0,75 et 0,25. La meilleure moyenne vaut 3,25 %.</li>
+<li><strong>07:31</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

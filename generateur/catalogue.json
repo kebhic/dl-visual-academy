@@ -601,6 +601,10 @@
   "m7-s05": {
    "titre": "Vraies mesures de lumière, et une image faite pour l'œil.",
    "texte": "Lumière de 69 wilayas de 2012 à 2025 : NASA Black Marble (VNP46A4), calcul par wilaya de data-dz (CC BY 4.0). L'image de la NASA est réelle, mais elle est décorée : elle ne sert pas à mesurer. Contours : GeoAlgeria, © les contributeurs d'OpenStreetMap (ODbL). La lumière n'est ni un revenu, ni une statistique officielle ; une partie vient des torchères de gaz. Les calculs à la main sont inventés."
+  },
+  "m7-s06": {
+   "titre": "Données réelles, et une hypothèse à dire.",
+   "texte": "Lumière : NASA Black Marble, calcul data-dz. PIB : Banque mondiale. Électricité : Ember ; CO2 des torchères : Global Carbon Budget, par Our World in Data. Habitants en 2025 : WorldPop, une estimation par modèle qui utilise elle-même les lumières de la nuit (toutes ces sources : CC BY 4.0). Recensement de 2008 : ONS. Treize années de croissance seulement : les intervalles sont larges. Le poids donné à la lumière dépend d'une confiance choisie, pas mesurée. Les calculs à la main sont inventés."
   }
  },
  "parties": [

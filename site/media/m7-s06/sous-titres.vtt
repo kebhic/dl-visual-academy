@@ -1,0 +1,253 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:15.800
+Bienvenue. À la séance précédente, nous avons vu la lumière de l'Algérie augmenter de 4,1 % par an.
+
+2
+00:00:16.600 --> 00:00:25.633
+Et l'économie ? Le PIB d'une wilaya n'est pas publié chaque année. La lumière, elle, est connue partout.
+
+3
+00:00:26.433 --> 00:00:31.467
+Alors, peut-on remplacer un PIB par une photo ? Vérifions.
+
+4
+00:00:33.967 --> 00:00:39.433
+À la fin, vous saurez : un, reconnaître une fausse corrélation.
+
+5
+00:00:40.233 --> 00:00:45.000
+Deux : comparer des croissances, et dire l'incertitude.
+
+6
+00:00:45.800 --> 00:00:51.167
+Trois : comparer la lumière et les habitants, dans 69 wilayas.
+
+7
+00:00:51.967 --> 00:00:55.700
+Quatre : combiner deux mesures imparfaites.
+
+8
+00:00:57.500 --> 00:01:02.800
+Deux instruments mesurent la même croissance. Lequel croire ?
+
+9
+00:01:03.600 --> 00:01:10.267
+Le premier dit 3 %. Il est précis : sa variance est 1. Son poids sera de 0,8.
+
+10
+00:01:11.067 --> 00:01:18.167
+Le second dit 5 %. Il est moins précis : sa variance est 4. Son poids sera de 0,2.
+
+11
+00:01:18.967 --> 00:01:21.933
+La meilleure moyenne vaut 3,4.
+
+12
+00:01:22.733 --> 00:01:30.256
+Et sa variance n'est que de 0,8. Le mélange est plus précis que le meilleur des deux !
+
+13
+00:01:30.256 --> 00:01:35.767
+La lumière n'a donc pas besoin d'être parfaite pour être utile.
+
+14
+00:01:37.567 --> 00:01:44.433
+Voici la lumière, l'électricité et le PIB de l'Algérie. En 2012, tout vaut 100.
+
+15
+00:01:45.233 --> 00:01:48.233
+La lumière monte.
+
+16
+00:01:49.033 --> 00:01:52.033
+L'électricité monte.
+
+17
+00:01:52.833 --> 00:01:55.800
+Le PIB monte aussi.
+
+18
+00:01:56.600 --> 00:02:02.400
+La corrélation entre la lumière et le PIB est de 0,98. Magnifique !
+
+19
+00:02:03.200 --> 00:02:06.167
+Avec l'électricité, 0,97.
+
+20
+00:02:06.967 --> 00:02:14.333
+Mais avec le simple numéro de l'année : 0,96 ! Il ne mesure pourtant aucune activité.
+
+21
+00:02:15.133 --> 00:02:22.000
+Deux séries qui montent sont toujours corrélées. Cette preuve n'en est pas une.
+
+22
+00:02:23.800 --> 00:02:32.467
+Posons une question plus dure. Les bonnes années du PIB sont-elles les bonnes années de la lumière ?
+
+23
+00:02:33.267 --> 00:02:36.267
+Chaque point est une année.
+
+24
+00:02:37.067 --> 00:02:46.267
+La corrélation est de 0,67. L'intervalle va de 0,20 à 0,89 : il ne contient pas zéro. Il y a bien un lien.
+
+25
+00:02:47.067 --> 00:02:55.233
+Mais retirons une seule année, 2020. La corrélation tombe à 0,54, et l'intervalle touche zéro.
+
+26
+00:02:56.033 --> 00:03:06.033
+La lumière suit donc l'activité, en gros, et avec du bruit. En 2024, le PIB gagne 3,6 % ; la lumière, presque rien.
+
+27
+00:03:07.833 --> 00:03:18.767
+Et la lumière des zones sans habitants ? Elle vient surtout du gaz qui brûle. Elle devrait suivre les émissions des torchères.
+
+28
+00:03:19.567 --> 00:03:22.600
+Cette lumière double en treize ans.
+
+29
+00:03:23.400 --> 00:03:26.500
+Mais les émissions baissent un peu !
+
+30
+00:03:27.300 --> 00:03:33.100
+La corrélation est même négative. Pourquoi ? Nous ne le savons pas.
+
+31
+00:03:33.900 --> 00:03:43.533
+Une chose est sûre : la clarté d'une flamme n'est pas un volume de gaz. Une belle hypothèse doit être vérifiée.
+
+32
+00:03:45.333 --> 00:03:54.100
+Passons aux wilayas. Plus d'habitants à droite, plus de lumière en haut. Chaque point est une wilaya.
+
+33
+00:03:54.900 --> 00:03:57.933
+La lumière suit bien les habitants.
+
+34
+00:03:58.733 --> 00:04:02.800
+Sans Ouargla ni Illizi, le R carré est de 0,83.
+
+35
+00:04:03.600 --> 00:04:14.267
+Mais Illizi a 23 fois la lumière attendue pour sa population. Ses habitants ne sont pas 23 fois plus riches : c'est le gaz.
+
+36
+00:04:15.067 --> 00:04:19.933
+La lumière par habitant n'est donc pas un niveau de vie.
+
+37
+00:04:21.733 --> 00:04:29.800
+Attention, il y a un piège dans ce beau résultat. D'où vient la population de chaque wilaya ?
+
+38
+00:04:30.600 --> 00:04:41.033
+D'un modèle, qui place les habitants avec des images de satellite. Et parmi ces images, il y a les lumières de la nuit !
+
+39
+00:04:41.833 --> 00:04:48.933
+Comparer la carte à la lumière, c'est donc un peu comparer la lumière à elle-même.
+
+40
+00:04:49.733 --> 00:04:53.033
+Avec la carte, le R carré est de 0,83.
+
+41
+00:04:53.833 --> 00:05:03.200
+Avec le recensement de 2008, qui a compté les gens porte à porte : 0,63. L'accord est réel, mais moins beau.
+
+42
+00:05:05.000 --> 00:05:14.100
+Que faire, alors ? Ne pas remplacer le PIB, mais le combiner avec la lumière. Comme nos deux instruments.
+
+43
+00:05:14.900 --> 00:05:20.800
+Si l'on croit totalement au PIB officiel, la lumière ne sert à rien.
+
+44
+00:05:21.600 --> 00:05:26.900
+Avec une confiance de 0,9, la lumière prend un poids de 0,18.
+
+45
+00:05:27.700 --> 00:05:31.067
+Avec 0,7, elle pèse plus que la moitié.
+
+46
+00:05:31.867 --> 00:05:40.033
+Mais attention : cette confiance, personne ne l'a mesurée. C'est un choix, et il faut le dire.
+
+47
+00:05:40.833 --> 00:05:45.433
+Cette méthode vient de Henderson, Storeygard et Weil.
+
+48
+00:05:47.233 --> 00:05:56.767
+Dernière épreuve. La lumière de l'année aide-t-elle à deviner la croissance du PIB ? Essayons, de 2018 à 2025.
+
+49
+00:05:57.567 --> 00:06:02.000
+La simple moyenne du passé se trompe de 2,5 points.
+
+50
+00:06:02.800 --> 00:06:05.767
+Dire « comme l'an dernier » : 2,1.
+
+51
+00:06:06.567 --> 00:06:09.533
+Avec la lumière : 2,4.
+
+52
+00:06:10.333 --> 00:06:17.000
+Le gain est de 0,15 point, avec une erreur type de 0,40. Il n'est pas établi.
+
+53
+00:06:17.800 --> 00:06:22.692
+Pour un pays entier, le PIB officiel reste la référence.
+
+54
+00:06:22.692 --> 00:06:30.467
+La lumière sert là où il n'y a rien d'autre : une commune, une wilaya, une zone en crise.
+
+55
+00:06:33.167 --> 00:06:42.267
+Le module 7 est terminé. Retenons. Une image est un tableau de nombres, et un filtre y trouve des motifs.
+
+56
+00:06:43.067 --> 00:06:46.267
+Une belle image n'est pas une mesure.
+
+57
+00:06:47.067 --> 00:06:53.500
+Deux séries qui montent se ressemblent toujours. Comparez les croissances.
+
+58
+00:06:54.300 --> 00:07:00.367
+Et une mesure se vérifie avec une autre source, vraiment indépendante.
+
+59
+00:07:02.967 --> 00:07:11.177
+À vous. Une mesure dit 4 %, avec une variance de 1. Une autre dit 1 %, avec une variance de 3.
+
+60
+00:07:11.177 --> 00:07:16.767
+Quels sont les deux poids ? Et quelle est la meilleure moyenne ?
+
+61
+00:07:17.567 --> 00:07:21.300
+Mettez la vidéo en pause. Voici la réponse.
+
+62
+00:07:22.100 --> 00:07:30.533
+Les poids sont proportionnels à 1 et à un tiers : 0,75 et 0,25. La meilleure moyenne vaut 3,25 %.
+
+63
+00:07:31.333 --> 00:07:36.267
+Les références sont dans le chapitre de cours. À bientôt.
