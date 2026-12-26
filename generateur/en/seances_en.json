@@ -1,4 +1,55 @@
 {
+ "m3/s01": {
+  "titre": "The Question and the Data",
+  "resume": "Can we forecast monthly inflation in Algiers? First, 288 real months, checked three times. Then food, which makes 92% of the movements, and Ramadan, whose effect has changed since 2018.",
+  "note": [
+   "Real data.",
+   "Consumer price index of the city of Algiers, 2002-2025 (ONS, the national statistics office, from the workbooks of the Bank of Algeria), and other monthly series of the Bank. One city, not the whole country, and a basket with the weights of 2001. The three questions at the end of the video use made-up numbers."
+  ],
+  "docs": [
+   [
+    "Course chapter",
+    "DLVA_M3_S01_EN_course.pdf"
+   ],
+   [
+    "Exercises with solutions",
+    "DLVA_M3_S01_EN_exercises.pdf"
+   ],
+   [
+    "Computer lab in R and Python",
+    "DLVA_M3_S01_EN_lab.pdf"
+   ],
+   [
+    "Summary sheet",
+    "DLVA_M3_S01_EN_summary.pdf"
+   ],
+   [
+    "Data",
+    "cpi_algiers_2002_2025.csv"
+   ],
+   [
+    "Data",
+    "cpi_algiers_2015_2024.csv"
+   ],
+   [
+    "Data",
+    "monthly_2002_2025.csv"
+   ],
+   [
+    "R program",
+    "lab_m3s01.R"
+   ],
+   [
+    "Python program",
+    "lab_m3s01.py"
+   ],
+   [
+    "Source files (zip)",
+    "DLVA_M3_S01_EN_sources.zip"
+   ]
+  ],
+  "affiche": 879
+ },
  "m7/s01": {
   "titre": "A Picture Is a Table of Numbers",
   "resume": "You see a dress; the computer sees 784 numbers. Mean, contrast and distance by hand, a surprise about light, and what is lost when a picture becomes a row in a file.",

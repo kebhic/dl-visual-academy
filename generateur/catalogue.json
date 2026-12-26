@@ -83,7 +83,8 @@
    "nb_seances": 7,
    "seances": {
     "1": {
-     "titre": "La question et les données"
+     "titre": "La question et les données",
+     "en": "en/m3/s01/"
     },
     "2": {
      "titre": "Une référence honnête : la saison et le Ramadan"

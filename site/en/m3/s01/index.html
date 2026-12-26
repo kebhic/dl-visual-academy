@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Question and the Data · Deep Learning Visual Academy</title>
+<meta name="description" content="Can we forecast monthly inflation in Algiers? First, 288 real months, checked three times. Then food, which makes 92% of the movements, and Ramadan, whose effect has changed since 2018.">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../../modules/m3/s01/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../en/"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../../en/">Home</a>
+    <a href="../../../videotheque/en/">Video library</a>
+    <a href="../../../" hreflang="fr">Course (in French)</a>
+    <a href="../../../modules/m3/s01/" lang="fr" hreflang="fr">Version française</a>
+  </nav>
+</header>
+<main id="contenu">
+<article class="fiche seance">
+<p class="surtitre">Module 3 · Session 3.1 · 22 min 44 s</p>
+<h1>The Question and the Data</h1>
+<p class="chapo">Can we forecast monthly inflation in Algiers? First, 288 real months, checked three times. Then food, which makes 92% of the movements, and Ramadan, whose effect has changed since 2018.</p>
+<p class='avertissement' role='note'><strong>Real data.</strong> Consumer price index of the city of Algiers, 2002-2025 (ONS, the national statistics office, from the workbooks of the Bank of Algeria), and other monthly series of the Bank. One city, not the whole country, and a basket with the weights of 2001. The three questions at the end of the video use made-up numbers.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/en-m3-s01/affiche.jpg" data-hls="../../../media/en-m3-s01/film.m3u8" aria-label="The Question and the Data">
+    <track kind="subtitles" srclang="en" label="English" src="../../../media/en-m3-s01/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Playback speed">
+    <span>Speed</span>
+    <button type="button" data-vitesse="0.75">0.75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1.25×</button>
+    <button type="button" data-vitesse="1.5">1.5×</button>
+    <span class="reprise" hidden>Resumed where you left off.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>This browser cannot play the video. Try a recent version of Firefox, Chrome, Edge or Safari.</p>
+</figure>
+<section class='bloc'><h2>Session documents</h2><ul class='documents'><li><a href='docs/DLVA_M3_S01_EN_course.pdf' download>Course chapter</a> <span>DLVA_M3_S01_EN_course.pdf · 104 KB</span></li><li><a href='docs/DLVA_M3_S01_EN_exercises.pdf' download>Exercises with solutions</a> <span>DLVA_M3_S01_EN_exercises.pdf · 54 KB</span></li><li><a href='docs/DLVA_M3_S01_EN_lab.pdf' download>Computer lab in R and Python</a> <span>DLVA_M3_S01_EN_lab.pdf · 149 KB</span></li><li><a href='docs/DLVA_M3_S01_EN_summary.pdf' download>Summary sheet</a> <span>DLVA_M3_S01_EN_summary.pdf · 36 KB</span></li><li><a href='docs/cpi_algiers_2002_2025.csv' download>Data</a> <span>cpi_algiers_2002_2025.csv · 21 KB</span></li><li><a href='docs/cpi_algiers_2015_2024.csv' download>Data</a> <span>cpi_algiers_2015_2024.csv · 3 KB</span></li><li><a href='docs/monthly_2002_2025.csv' download>Data</a> <span>monthly_2002_2025.csv · 13 KB</span></li><li><a href='docs/lab_m3s01.R' download>R program</a> <span>lab_m3s01.R · 8 KB</span></li><li><a href='docs/lab_m3s01.py' download>Python program</a> <span>lab_m3s01.py · 8 KB</span></li><li><a href='docs/DLVA_M3_S01_EN_sources.zip' download>Source files (zip)</a> <span>DLVA_M3_S01_EN_sources.zip · 443 KB</span></li></ul></section>
+<nav class="suite" aria-label="Other sessions in English"></nav>
+<details class='bloc'><summary>Timed transcript</summary><ul>
+<li><strong>00:07</strong> Session 3.1 of module 3. This module is a
+complete project, from the question to the forecast report. Six
+sessions.</li>
+<li><strong>00:18</strong> Today: the question and the data.</li>
+<li><strong>00:21</strong> Then an honest benchmark: the season and
+Ramadan.</li>
+<li><strong>00:26</strong> Then neural networks, against this
+benchmark.</li>
+<li><strong>00:31</strong> Then the evaluation and the tests.</li>
+<li><strong>00:35</strong> Then the analysis of the errors.</li>
+<li><strong>00:39</strong> And finally, the forecast report and its
+presentation.</li>
+<li><strong>00:45</strong> The data are real: the consumer price index
+of the city of Algiers, computed by the</li>
+<li><strong>00:52</strong> ONS, the national statistics office, and
+published in workbooks by the Bank of Algeria.</li>
+<li><strong>01:01</strong> 288 months, from January 2002 to December
+2025.</li>
+<li><strong>01:05</strong> And other series from the Bank of Algeria:
+the dinar, currency in circulation, the money supply, the interbank
+rate.</li>
+<li><strong>01:16</strong> This version of the project replaces a first
+one, limited to 2015-2024.</li>
+<li><strong>01:25</strong> At the end of this session, you will know how
+to: one, state a precise forecasting question.</li>
+<li><strong>01:34</strong> Two: check a series, by comparing several
+sources.</li>
+<li><strong>01:39</strong> Three: go from the index to inflation, and
+find which group of products makes it move.</li>
+<li><strong>01:47</strong> Four: measure the effect of Ramadan, which
+moves by eleven days a year.</li>
+<li><strong>01:54</strong> Five: see if other data can help.</li>
+<li><strong>01:58</strong> Six: split the period, once and for all.</li>
+<li><strong>02:03</strong> Here is the question of the project: forecast
+monthly inflation in Algiers, at one, three</li>
+<li><strong>02:11</strong> and twelve months, and measure the error over
+a period that the models have never seen.</li>
+<li><strong>02:22</strong> Why not the index itself? Here is the index
+from 2002 to 2025. It almost always rises.</li>
+<li><strong>02:30</strong> A model that repeats the last value would
+look excellent in levels. It would have learnt nothing.</li>
+<li><strong>02:39</strong> So we forecast the monthly change, in
+percent: pi t equals one hundred times, I t over I t minus one, minus
+one.</li>
+<li><strong>02:49</strong> It removes the trend and keeps what is hard
+to forecast.</li>
+<li><strong>02:55</strong> The error is measured by the root mean
+squared error, the RMSE.</li>
+<li><strong>03:01</strong> First example: from January to February 2002,
+the index goes from 101.74 to 102.16. The inflation of February is 0.413
+percent.</li>
+<li><strong>03:13</strong> Three horizons. At one month, recent
+information counts.</li>
+<li><strong>03:18</strong> At twelve months, there is almost nothing
+left but the season and the calendar. A model can win at one horizon and
+lose at another.</li>
+<li><strong>03:31</strong> The source: the workbook on the consumer
+price index, base 2001, published by the Bank of Algeria.</li>
+<li><strong>03:39</strong> The data are those of the ONS, the national
+statistics office. It gives the overall index and its eight groups of
+products.</li>
+<li><strong>03:51</strong> The eight groups, with their weight in
+household spending.</li>
+<li><strong>03:57</strong> Food weighs 43.09 percent. Transport and
+communication, 15.85.</li>
+<li><strong>04:03</strong> 288 months, no missing value. The index goes
+from 99.94 in June 2002 to 292.16 in March 2025. It ends at 288.28.</li>
+<li><strong>04:16</strong> Here are the twenty-four years. In
+twenty-four years, the index has almost tripled.</li>
+<li><strong>04:24</strong> Before we compute anything, one question: are
+these values right?</li>
+<li><strong>04:32</strong> First check, by hand. The overall index must
+be the mean of the eight groups, with their weights.</li>
+<li><strong>04:41</strong> Let us take January 2002. For each group: the
+weight, the index, their product, and the running sum.</li>
+<li><strong>04:50</strong> Food: 0.4309 times 102.47 gives 44.154.</li>
+<li><strong>04:55</strong> Clothing: 0.0745 times 100.79 gives 7.509.
+The running sum is 51.66.</li>
+<li><strong>05:01</strong> We go on in the same way for the six other
+groups.</li>
+<li><strong>05:06</strong> The sum is 101.74. The published index:
+101.74.</li>
+<li><strong>05:11</strong> Done again for the 288 months, the largest
+gap is 0.005: exactly the rounding to two decimals.</li>
+<li><strong>05:21</strong> Two more checks. Annual inflation, which the
+Bank of Algeria publishes in a second workbook.</li>
+<li><strong>05:29</strong> And another source: the yearly note of the
+ONS, copied separately for the first version of the project.</li>
+<li><strong>05:39</strong> Annual average inflation compares the last
+twelve months with the twelve months before.</li>
+<li><strong>05:50</strong> Here is the result of our calculation, month
+after month. Two surges: 2012, then 2021 to 2023.</li>
+<li><strong>05:59</strong> In green, the published values for each
+December, from 2004 to 2025. They fall on the curve.</li>
+<li><strong>06:08</strong> Over 264 months, the largest gap is 0.0065
+point.</li>
+<li><strong>06:13</strong> With the ONS note, over 120 months: 0.05 at
+most.</li>
+<li><strong>06:17</strong> This is rounding, because the ONS published
+only one decimal. In 2024, with two decimals, the gap is zero.</li>
+<li><strong>06:27</strong> Three independent checks. The file is
+validated.</li>
+<li><strong>06:34</strong> Now, a trap. For the inflation of January
+2002, we need the index of December 2001. It exists only in the old
+base, 1989 equals one hundred.</li>
+<li><strong>06:47</strong> There, December 2001 is 584.34; the mean of
+2001, 557.59.</li>
+<li><strong>06:53</strong> We link them: one hundred times 584.34 over
+557.59, that is 104.80.</li>
+<li><strong>06:59</strong> The inflation of January 2002 would be minus
+2.92 percent. It would be the largest fall of the whole series.</li>
+<li><strong>07:09</strong> But nobody observed this fall. The basket and
+the weights changed between the two bases. A link is not a
+measurement.</li>
+<li><strong>07:20</strong> So we start in February 2002, with 287 months
+of inflation.</li>
+<li><strong>07:27</strong> There are two ways to measure the inflation
+of a year.</li>
+<li><strong>07:32</strong> The annual average compares the means of the
+twelve index values. The other one compares December with December.</li>
+<li><strong>07:45</strong> Let us take 2022 and 2023. Here are the
+twenty-four monthly values.</li>
+<li><strong>07:51</strong> In yellow, the annual means: 247.4 in 2022,
+270.5 in 2023.</li>
+<li><strong>07:57</strong> In orange, the two months of December: 255.2
+and 275.2.</li>
+<li><strong>08:03</strong> Annual average of 2023: 9.32 percent.
+December on December: 7.84 percent.</li>
+<li><strong>08:10</strong> The December-on-December change is also the
+product of the twelve factors, one plus pi over one hundred: changes
+compound.</li>
+<li><strong>08:21</strong> The sum of the twelve changes gives 7.63, not
+7.84: it is only an approximation.</li>
+<li><strong>08:29</strong> Why is the average above the
+December-on-December change? In 2023, the index rose a lot in the first
+half of the year, then hardly any more.</li>
+<li><strong>08:41</strong> The annual average lags behind the turning
+points; December on December shows them earlier.</li>
+<li><strong>08:51</strong> Now, monthly inflation: 287 values, from
+February 2002 to December 2025.</li>
+<li><strong>09:01</strong> Here they are. The rises in blue, the falls
+in orange.</li>
+<li><strong>09:06</strong> Two measures: the mean, and the standard
+deviation.</li>
+<li><strong>09:11</strong> Mean: 0.367 percent per month. Standard
+deviation: 0.881. The minimum, minus 2.86, in May 2025; the maximum,
+2.41, in August 2008.</li>
+<li><strong>09:23</strong> More than one month in three has negative
+inflation: 35.5 percent.</li>
+<li><strong>09:30</strong> The standard deviation is more than twice the
+mean. Monthly inflation in Algiers is very noisy: this is what will make
+forecasting hard.</li>
+<li><strong>09:43</strong> Which group of products makes inflation move?
+We cut it into eight contributions.</li>
+<li><strong>09:52</strong> The contribution of a group: its weight,
+times the change of its index, divided by the overall index of the month
+before.</li>
+<li><strong>10:03</strong> The overall index is a weighted mean: so the
+eight contributions add up and give inflation back, up to rounding.</li>
+<li><strong>10:13</strong> By hand, in May 2025, the month of the
+largest fall. The food index loses 5.89 percent in one month.</li>
+<li><strong>10:23</strong> Its contribution: one hundred, times 0.4309,
+times the change of the index, divided by the overall index of April.
+Minus 2.77 points.</li>
+<li><strong>10:35</strong> The inflation of the month: minus 2.86. Food
+explains almost everything.</li>
+<li><strong>10:42</strong> And over all the months? We measure the share
+of each group in the variance of inflation.</li>
+<li><strong>10:53</strong> In grey, the weight in the basket. In colour,
+the share of the variance.</li>
+<li><strong>10:59</strong> Food is 43 percent of the basket, but makes
+92 percent of the variance.</li>
+<li><strong>11:06</strong> Transport: 16 percent of the basket, 4
+percent of the variance. The six other groups, almost nothing.</li>
+<li><strong>11:16</strong> Forecasting monthly inflation in Algiers is
+almost the same as forecasting food prices.</li>
+<li><strong>11:24</strong> This is also a limit: none of our models will
+see a harvest.</li>
+<li><strong>11:31</strong> Let us describe the structure of the series.
+Two questions: is there a season? And does last month say something
+about next month?</li>
+<li><strong>11:45</strong> Mean inflation for each calendar month, over
+twenty-four years.</li>
+<li><strong>11:51</strong> March and August reach about one percent or
+more. May, July, November and December are slightly negative.</li>
+<li><strong>12:01</strong> Be careful: from 2002 to 2025, Ramadan went
+from November to March.</li>
+<li><strong>12:07</strong> A part of these means is the effect of
+Ramadan, not of the season. We will come back to it.</li>
+<li><strong>12:16</strong> Second question. The autocorrelation at lag k
+is the correlation between the inflation of one month and that of k
+months earlier.</li>
+<li><strong>12:27</strong> With 287 months, a value outside the band,
+plus or minus 0.118, is significant.</li>
+<li><strong>12:35</strong> The first twelve autocorrelations.</li>
+<li><strong>12:39</strong> At lag one: 0.03, nothing. At lag twelve:
+0.31, the strongest. Lags two to seven also leave the band, by a
+little.</li>
+<li><strong>12:49</strong> Last month says almost nothing about next
+month; the same month of last year says more.</li>
+<li><strong>12:57</strong> A season is enough to create autocorrelations
+at several lags.</li>
+<li><strong>13:04</strong> Ramadan is a special problem.</li>
+<li><strong>13:07</strong> The Islamic year has 354 or 355 days: each
+year, Ramadan comes about eleven days earlier in the Gregorian
+calendar.</li>
+<li><strong>13:18</strong> So month dummies cannot capture it.</li>
+<li><strong>13:21</strong> We measure it by the share of the month that
+falls in Ramadan: r t, the number</li>
+<li><strong>13:28</strong> of days of the month in Ramadan, divided by
+the number of days of the month.</li>
+<li><strong>13:35</strong> The dates come from the arithmetical Islamic
+calendar: a formula gives the Julian day of each Islamic date.</li>
+<li><strong>13:44</strong> The real start, fixed by observing the
+crescent, may differ by one day.</li>
+<li><strong>13:52</strong> Here is the Ramadan share, month by month,
+from 2002 to 2025. The greener the cell, the more of the month is in
+Ramadan.</li>
+<li><strong>14:03</strong> In 2002, Ramadan falls in November. In 2025,
+it is almost entirely in March.</li>
+<li><strong>14:10</strong> The diagonal moves back by eight months in
+twenty-four years: it sweeps through almost all the seasons.</li>
+<li><strong>14:20</strong> An example: in 2024, the arithmetical
+calendar puts Ramadan from 11 March to 9 April.</li>
+<li><strong>14:27</strong> Twenty-one days of March out of thirty-one:
+0.677. Nine days of April out of thirty: 0.300.</li>
+<li><strong>14:36</strong> In 2015: 0.433 in June and 0.548 in July. In
+2025: 0.968 in March.</li>
+<li><strong>14:43</strong> Do prices in Algiers rise during Ramadan? And
+what happens the month after?</li>
+<li><strong>14:53</strong> Three groups of months. The twenty-four
+months at least half in Ramadan: mean inflation 1.09 percent.</li>
+<li><strong>15:03</strong> The twenty-four months that follow them:
+minus 0.09.</li>
+<li><strong>15:08</strong> The 239 others: 0.34.</li>
+<li><strong>15:12</strong> But these groups mix Ramadan and season. To
+separate them, we regress inflation on twelve month dummies, plus r t
+and r t minus one.</li>
+<li><strong>15:24</strong> The result, over the 287 months: beta zero is
+1.09, with a standard error of 0.21. Beta one is minus 0.80.</li>
+<li><strong>15:33</strong> A whole month of Ramadan adds about 1.1
+points to inflation, for the same season; the month after takes 0.8
+back.</li>
+<li><strong>15:44</strong> The R squared goes from 0.22 to 0.31. The F
+test that both are zero gives 19.79. The effect is clear.</li>
+<li><strong>15:54</strong> But is this effect the same for twenty-four
+years? Let us run the regression again on two sub-periods.</li>
+<li><strong>16:04</strong> From 2002 to 2017: 0.61 point.</li>
+<li><strong>16:08</strong> Since 2018: 1.86 points. Three times
+more.</li>
+<li><strong>16:12</strong> The gap, divided by its standard error, gives
+z equals 2.50. It is significant at five percent.</li>
+<li><strong>16:21</strong> Why? These data do not say. But the
+consequence is clear: a model estimated before 2018 will underestimate
+the recent Ramadans.</li>
+<li><strong>16:32</strong> We will meet this again in session 3.2.</li>
+<li><strong>16:37</strong> Can other data help? The Bank of Algeria
+publishes many.</li>
+<li><strong>16:42</strong> Three criteria decide: being monthly,
+covering the whole period, and being known in time.</li>
+<li><strong>16:51</strong> The dinar against the euro and the dollar:
+daily rates, known the same day.</li>
+<li><strong>16:58</strong> The interbank rate: monthly, with ten months
+without a value.</li>
+<li><strong>17:04</strong> Currency in circulation, in the balance sheet
+of the Bank: monthly, but published late.</li>
+<li><strong>17:13</strong> The money supply M2: the workbook stops at
+the end of 2024.</li>
+<li><strong>17:18</strong> Loans and deposits start in 2010: too
+short.</li>
+<li><strong>17:23</strong> GDP, the balance of payments, the reserves:
+quarterly or yearly. We do not turn them into made-up monthly
+values.</li>
+<li><strong>17:34</strong> For each variable, one question: do its last
+three months add something to the season, to Ramadan, and to the
+inflation of the month before?</li>
+<li><strong>17:48</strong> We add three lags to the regression, and we
+test if they are all zero.</li>
+<li><strong>17:54</strong> The F test compares the sums of squared
+residuals, without and with them.</li>
+<li><strong>18:01</strong> And this test uses only the estimation
+period, 2002 to 2017.</li>
+<li><strong>18:09</strong> Here are the five F statistics.</li>
+<li><strong>18:13</strong> Five tests: we correct the threshold, one
+percent instead of five. This is the dashed line. Only one goes above
+it: currency in circulation.</li>
+<li><strong>18:26</strong> The dinar, against the euro or the dollar,
+brings nothing at one, two or three months.</li>
+<li><strong>18:34</strong> It may act more slowly: this test does not
+look for that.</li>
+<li><strong>18:40</strong> And currency? Last month’s figure is not yet
+published when we forecast.</li>
+<li><strong>18:46</strong> With lags of thirteen to fifteen months,
+known in time, the signal is weaker but still there.</li>
+<li><strong>18:55</strong> But on 2018 to 2025, the same test no longer
+sees anything.</li>
+<li><strong>19:01</strong> So a signal found on the estimation period is
+only a candidate. The validation period will decide, in session
+3.2.</li>
+<li><strong>19:12</strong> Last step: split the period. This split will
+be the same for the whole module.</li>
+<li><strong>19:20</strong> Estimation: February 2002 to December 2017,
+191 months. There, we estimate the parameters.</li>
+<li><strong>19:29</strong> Validation: 2018 to 2020, thirty-six months.
+There, we choose between models and settings.</li>
+<li><strong>19:37</strong> Test: 2021 to 2025, sixty months. It will be
+opened only once, at the end.</li>
+<li><strong>19:44</strong> The three segments, in numbers.</li>
+<li><strong>19:48</strong> Mean 0.35 in estimation, 0.24 in validation,
+0.49 in the test.</li>
+<li><strong>19:54</strong> Thirty-one months touched by Ramadan in
+estimation, instead of twelve in the first version.</li>
+<li><strong>20:04</strong> Three remarks. One: the split is
+chronological.</li>
+<li><strong>20:08</strong> Shuffling the months would let the future
+inform the past, and the test error would be too optimistic.</li>
+<li><strong>20:18</strong> Two, to be honest: the test is not completely
+unknown.</li>
+<li><strong>20:23</strong> The years 2022 to 2025 were already used in
+the first version of the project. We must say so in the report.</li>
+<li><strong>20:33</strong> Three: so the year 2026 is kept aside. It
+will be opened only in session 3.6.</li>
+<li><strong>20:41</strong> Let us sum up the session.</li>
+<li><strong>20:45</strong> One: the question is fixed. Monthly
+inflation, at one, three and twelve months; the RMSE over 2021 to
+2025.</li>
+<li><strong>20:55</strong> Two: the series is real, and checked three
+times. A link is not a measurement: inflation starts in February
+2002.</li>
+<li><strong>21:06</strong> Three: food makes 92 percent of the variance
+of monthly inflation.</li>
+<li><strong>21:12</strong> Four: Ramadan adds about 1.1 points, then
+takes 0.8 back the month after; but this effect has changed since
+2018.</li>
+<li><strong>21:23</strong> Five: among the other data, a single
+candidate, currency in circulation.</li>
+<li><strong>21:31</strong> Your turn. a: the index goes from 250.0 to
+252.5. What is the inflation of the month?</li>
+<li><strong>21:39</strong> b: two months in a row, plus two percent then
+minus one percent.</li>
+<li><strong>21:45</strong> By how much has the index risen? c: a Ramadan
+from the first to the thirtieth of March.</li>
+<li><strong>21:52</strong> What is r for March, and what is the effect
+on March and on April?</li>
+<li><strong>21:59</strong> Pause the video. Here are the answers.</li>
+<li><strong>22:03</strong> a: one percent. b: 1.02 times 0.99, minus
+one: 0.98 percent, and not two minus one.</li>
+<li><strong>22:10</strong> c: thirty days out of thirty-one, 0.968; plus
+1.050 points in March, minus 0.776 in April.</li>
+<li><strong>22:20</strong> In session 3.2, we will build an honest
+benchmark: the season and Ramadan, estimated on 2002 to 2017 only.</li>
+<li><strong>22:30</strong> And we will put currency in circulation to
+the test on the validation period.</li>
+<li><strong>22:38</strong> The references are in the course
+chapter.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
