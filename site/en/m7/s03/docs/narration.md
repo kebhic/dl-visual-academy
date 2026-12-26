@@ -1,0 +1,90 @@
+# Narration — DLVA_M7_S03_EN_network
+
+- **00:07** Welcome. Last time, we drew four filters by hand. They were looking for edges.
+- **00:14** Today, we no longer choose anything. The network starts from filters drawn at random, and it learns them.
+- **00:24** Will it do better than us? The answer is less simple than people often say.
+- **00:33** At the end, you will know how to: one, describe a convolutional network, stage by stage.
+- **00:42** Two: compute a forward pass and a backward pass by hand.
+- **00:47** Three: read a learning curve.
+- **00:51** Four: compare honestly, with a logit and a forest.
+- **00:57** Here is the network. The picture comes in on the left.
+- **01:03** A first stage of eight filters. It gives eight responses, so eight tables. We keep the positive parts.
+- **01:12** We pool: in each 2 by 2 square, we keep the largest number.
+- **01:18** Then a second stage: sixteen filters, which read the eight tables at once.
+- **01:25** We pool again. 16 small tables are left, that is 400 numbers.
+- **01:32** Finally, a simple logit with ten classes. You know it: it is the last layer.
+- **01:39** The idea: the first stage sees edges. The second one joins these edges into larger pieces: a corner, a handle, a sleeve.
+- **01:51** The maximum, by hand. Here is a 4 by 4 response.
+- **01:56** First square: 1, 0, 4 and 2. The largest is 4.
+- **02:01** Second square: 3.
+- **02:05** Third: 1.
+- **02:09** Fourth: 5.
+- **02:12** The maximum answers a simple question: is this pattern present, somewhere around here? Its exact place no longer matters.
+- **02:25** Let us follow a bag from the test, inside the trained network.
+- **02:31** After the first stage: eight small pictures. Each one shows where a filter has found its pattern.
+- **02:40** After the second one: sixteen 5 by 5 tables. We no longer recognise anything. It is a summary, made for the machine.
+- **02:51** Finally, the ten probabilities. The network says: it is a bag. It is right.
+- **03:00** How many weights do we have to learn?
+- **03:04** First convolution: eight filters with nine weights, plus one constant. 80.
+- **03:11** Second one: each filter reads the eight tables. 9 times 8, plus 1. In total, 1,168.
+- **03:19** The final logit: 400 numbers and one constant, for ten classes. 4,010.
+- **03:26** In all, 5,258 weights. It is fewer than a logit applied to the pixels. And fifteen times fewer than a dense network with 100 neurons.
+- **03:39** How do we learn a filter? Let us take the smallest possible network. A picture of three pixels: 0, 2, 1.
+- **03:49** A filter with two weights: 1 and 0.5. A last weight, 2. And the right answer, 4.
+- **03:57** The filter slides. First response: 1. Second response: 2.5.
+- **04:03** We keep the maximum: 2.5. Note its place: the second one.
+- **04:08** The output is 2 times 2.5, that is 5. We wanted 4. The error is 1.
+- **04:15** The loss, half of the squared error, is 0.5.
+- **04:21** Now, the backward pass. It is the backpropagation of session 1.4. We start from the error, 1, and we go back up.
+- **04:31** Last weight: the error, times what it received. 2.5.
+- **04:37** We go through the maximum. Only the winning place receives a message: 2. The other one receives nothing.
+- **04:47** The filter: 2, times the pixels it was reading at this place, 2 and 1. This gives 4 and 2.
+- **04:56** We take a small step in the opposite direction: one hundredth of each derivative.
+- **05:03** We run the forward pass again. The output goes from 5 to 4.74. The loss goes from 0.5 to 0.274. The filter has learnt something.
+- **05:17** With ten classes, the loss is that of the logit: minus the logarithm of the probability given to the right class.
+- **05:27** If the network hesitates between the ten classes, it is 2.30. If it is 80% sure, 0.22.
+- **05:36** One epoch means having seen the 6,000 pictures once. The loss goes down: from 0.90 to 0.21.
+- **05:44** On the tuning pictures, never used to learn, we go up from 79 to 86%.
+- **05:51** After twelve epochs, the gain becomes very small. We stop.
+- **05:58** Let us look at the first eight filters. In orange, the positive weights. In blue, the negative ones.
+- **06:07** Here are the starting filters, drawn at random.
+- **06:12** And the same ones, after training. They have changed, and their contrasts are stronger.
+- **06:21** Can we name them? Vertical edge, horizontal edge? Let us be frank: most of them look like mixtures.
+- **06:30** We can at least measure their usefulness. If we switch off filter 8, the network loses 6.7 points. If we switch off the first one, only one.
+- **06:44** So, does it do better? All the models learn on the same 6,000 pictures.
+- **06:51** The logit: 83.6%.
+- **06:55** A forest of 300 trees: 84.2.
+- **06:58** Our four filters drawn by hand: 84.3.
+- **07:02** The dense network: 85.2.
+- **07:06** And the convolutional network: 85.0.
+- **07:10** And if we change the random start? We go from 84.1 to 85.9. So we must say it: with 6,000 pictures, it is a tie.
+- **07:21** A tie, but with fifteen times fewer weights than the dense network.
+- **07:28** What if we had more pictures? The full file holds 60,000. Let us do everything again, with three starts for each model.
+- **07:39** The logit goes up a little: 84.5. It is too simple to benefit from all these pictures.
+- **07:48** The forest: 87.6.
+- **07:51** The dense network: 87.9.
+- **07:55** The convolutional network: 88.9. It takes the lead.
+- **08:00** And with twice as many filters: 89.5.
+- **08:04** So with many pictures, it takes the lead. The lead is short. On larger and more varied photos, it becomes very wide.
+- **08:16** The success rate does not say everything. Here are two tests, with 6,000 learning pictures.
+- **08:25** At the start, they are level.
+- **08:29** We push the pictures by two columns. The dense network falls to 58.
+- **08:35** The convolutional network keeps 69.2. It does not resist everything, but it resists better.
+- **08:43** We shuffle the pixels, and we learn everything again. The dense network notices nothing.
+- **08:51** The convolutional network loses almost four points: we have taken its neighbours away.
+- **08:59** This is the proof that it uses the neighbourhood. This is its strength.
+- **09:06** And it is its assumption: without a neighbourhood, it gets in the way.
+- **09:14** What should we remember?
+- **09:17** Convolution, positive part, maximum: this is one stage.
+- **09:23** The filters are learnt by backpropagation, like all the weights.
+- **09:29** With few pictures, it ties with simpler models.
+- **09:34** Its strengths: few weights, and a better resistance to small shifts.
+- **09:41** And always compare with a logit, with several starts.
+- **09:47** In economics, pictures that already have a label are rare, and they are expensive.
+- **09:55** What can we do? Reuse a network already trained on something else. This will be the next session.
+- **10:06** Your turn. a: a square holds 7, 2, 0 and 5. What does the maximum keep? What would the mean give?
+- **10:14** b: sixteen 3 by 3 filters read eight tables, with one constant each.
+- **10:20** How many weights? c: the right class receives a probability of 0.5. What is the loss?
+- **10:29** Pause the video. Here are the answers.
+- **10:33** a: 7, and 3.5. b: 16 times 73, that is 1,168 weights. c: 0.69.
+- **10:39** The references are in the course chapter. See you soon.

@@ -86,6 +86,51 @@
   ],
   "affiche": 218,
   "precedente": "m7/s01",
+  "suivante": "m7/s03"
+ },
+ "m7/s03": {
+  "titre": "A Network That Sees",
+  "resume": "This time, the network learns its own filters. One forward and one backward pass by hand, a training curve, then an honest comparison with a logit and a forest: with few pictures, it is a tie.",
+  "note": [
+   "Real pictures, and a result to state openly.",
+   "Photos of fashion items (Fashion-MNIST, published by Zalando in 2017, MIT licence): 6,000 pictures to learn, then 60,000. They are here to teach the method; they say nothing about the Algerian economy. With 6,000 pictures, the convolutional network does no better than a dense network. The hand calculations are made up."
+  ],
+  "docs": [
+   [
+    "Course chapter",
+    "DLVA_M7_S03_EN_course.pdf"
+   ],
+   [
+    "Exercises with solutions",
+    "DLVA_M7_S03_EN_exercises.pdf"
+   ],
+   [
+    "Computer lab in R and Python",
+    "DLVA_M7_S03_EN_lab.pdf"
+   ],
+   [
+    "Summary sheet",
+    "DLVA_M7_S03_EN_summary.pdf"
+   ],
+   [
+    "Data",
+    "articles.gz"
+   ],
+   [
+    "R program",
+    "lab_m7s03.R"
+   ],
+   [
+    "Python program",
+    "lab_m7s03.py"
+   ],
+   [
+    "Source files (zip)",
+    "DLVA_M7_S03_EN_sources.zip"
+   ]
+  ],
+  "affiche": 177,
+  "precedente": "m7/s02",
   "suivante": "m7/s05"
  },
  "m7/s05": {
@@ -134,7 +179,7 @@
    ]
   ],
   "affiche": 171,
-  "precedente": "m7/s02",
+  "precedente": "m7/s03",
   "suivante": "m7/s06"
  },
  "m7/s06": {

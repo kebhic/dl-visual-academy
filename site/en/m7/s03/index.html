@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Network That Sees · Deep Learning Visual Academy</title>
+<meta name="description" content="This time, the network learns its own filters. One forward and one backward pass by hand, a training curve, then an honest comparison with a logit and a forest: with few pictures, it is a tie.">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../../modules/m7/s03/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../en/"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../../en/">Home</a>
+    <a href="../../../videotheque/en/">Video library</a>
+    <a href="../../../" hreflang="fr">Course (in French)</a>
+    <a href="../../../modules/m7/s03/" lang="fr" hreflang="fr">Version française</a>
+  </nav>
+</header>
+<main id="contenu">
+<article class="fiche seance">
+<p class="surtitre">Module 7 · Session 7.3 · 10 min 46 s</p>
+<h1>A Network That Sees</h1>
+<p class="chapo">This time, the network learns its own filters. One forward and one backward pass by hand, a training curve, then an honest comparison with a logit and a forest: with few pictures, it is a tie.</p>
+<p class='avertissement' role='note'><strong>Real pictures, and a result to state openly.</strong> Photos of fashion items (Fashion-MNIST, published by Zalando in 2017, MIT licence): 6,000 pictures to learn, then 60,000. They are here to teach the method; they say nothing about the Algerian economy. With 6,000 pictures, the convolutional network does no better than a dense network. The hand calculations are made up.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/en-m7-s03/affiche.jpg" data-hls="../../../media/en-m7-s03/film.m3u8" aria-label="A Network That Sees">
+    <track kind="subtitles" srclang="en" label="English" src="../../../media/en-m7-s03/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Playback speed">
+    <span>Speed</span>
+    <button type="button" data-vitesse="0.75">0.75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1.25×</button>
+    <button type="button" data-vitesse="1.5">1.5×</button>
+    <span class="reprise" hidden>Resumed where you left off.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>This browser cannot play the video. Try a recent version of Firefox, Chrome, Edge or Safari.</p>
+</figure>
+<section class='bloc'><h2>Session documents</h2><ul class='documents'><li><a href='docs/DLVA_M7_S03_EN_course.pdf' download>Course chapter</a> <span>DLVA_M7_S03_EN_course.pdf · 118 KB</span></li><li><a href='docs/DLVA_M7_S03_EN_exercises.pdf' download>Exercises with solutions</a> <span>DLVA_M7_S03_EN_exercises.pdf · 60 KB</span></li><li><a href='docs/DLVA_M7_S03_EN_lab.pdf' download>Computer lab in R and Python</a> <span>DLVA_M7_S03_EN_lab.pdf · 159 KB</span></li><li><a href='docs/DLVA_M7_S03_EN_summary.pdf' download>Summary sheet</a> <span>DLVA_M7_S03_EN_summary.pdf · 36 KB</span></li><li><a href='docs/articles.gz' download>Data</a> <span>articles.gz · 5.0 MB</span></li><li><a href='docs/lab_m7s03.R' download>R program</a> <span>lab_m7s03.R · 10 KB</span></li><li><a href='docs/lab_m7s03.py' download>Python program</a> <span>lab_m7s03.py · 10 KB</span></li><li><a href='docs/DLVA_M7_S03_EN_sources.zip' download>Source files (zip)</a> <span>DLVA_M7_S03_EN_sources.zip · 5.4 MB</span></li></ul></section>
+<nav class="suite" aria-label="Other sessions in English"><a class="prec" href="../../../en/m7/s02/">← Session 7.2 · Convolution</a><a class="suiv" href="../../../en/m7/s05/">Session 7.5 · Algeria at Night →</a></nav>
+<details class='bloc'><summary>Timed transcript</summary><ul>
+<li><strong>00:07</strong> Welcome. Last time, we drew four filters by
+hand. They were looking for edges.</li>
+<li><strong>00:14</strong> Today, we no longer choose anything. The
+network starts from filters drawn at random, and it learns them.</li>
+<li><strong>00:24</strong> Will it do better than us? The answer is less
+simple than people often say.</li>
+<li><strong>00:33</strong> At the end, you will know how to: one,
+describe a convolutional network, stage by stage.</li>
+<li><strong>00:42</strong> Two: compute a forward pass and a backward
+pass by hand.</li>
+<li><strong>00:47</strong> Three: read a learning curve.</li>
+<li><strong>00:51</strong> Four: compare honestly, with a logit and a
+forest.</li>
+<li><strong>00:57</strong> Here is the network. The picture comes in on
+the left.</li>
+<li><strong>01:03</strong> A first stage of eight filters. It gives
+eight responses, so eight tables. We keep the positive parts.</li>
+<li><strong>01:12</strong> We pool: in each 2 by 2 square, we keep the
+largest number.</li>
+<li><strong>01:18</strong> Then a second stage: sixteen filters, which
+read the eight tables at once.</li>
+<li><strong>01:25</strong> We pool again. 16 small tables are left, that
+is 400 numbers.</li>
+<li><strong>01:32</strong> Finally, a simple logit with ten classes. You
+know it: it is the last layer.</li>
+<li><strong>01:39</strong> The idea: the first stage sees edges. The
+second one joins these edges into larger pieces: a corner, a handle, a
+sleeve.</li>
+<li><strong>01:51</strong> The maximum, by hand. Here is a 4 by 4
+response.</li>
+<li><strong>01:56</strong> First square: 1, 0, 4 and 2. The largest is
+4.</li>
+<li><strong>02:01</strong> Second square: 3.</li>
+<li><strong>02:05</strong> Third: 1.</li>
+<li><strong>02:09</strong> Fourth: 5.</li>
+<li><strong>02:12</strong> The maximum answers a simple question: is
+this pattern present, somewhere around here? Its exact place no longer
+matters.</li>
+<li><strong>02:25</strong> Let us follow a bag from the test, inside the
+trained network.</li>
+<li><strong>02:31</strong> After the first stage: eight small pictures.
+Each one shows where a filter has found its pattern.</li>
+<li><strong>02:40</strong> After the second one: sixteen 5 by 5 tables.
+We no longer recognise anything. It is a summary, made for the
+machine.</li>
+<li><strong>02:51</strong> Finally, the ten probabilities. The network
+says: it is a bag. It is right.</li>
+<li><strong>03:00</strong> How many weights do we have to learn?</li>
+<li><strong>03:04</strong> First convolution: eight filters with nine
+weights, plus one constant. 80.</li>
+<li><strong>03:11</strong> Second one: each filter reads the eight
+tables. 9 times 8, plus 1. In total, 1,168.</li>
+<li><strong>03:19</strong> The final logit: 400 numbers and one
+constant, for ten classes. 4,010.</li>
+<li><strong>03:26</strong> In all, 5,258 weights. It is fewer than a
+logit applied to the pixels. And fifteen times fewer than a dense
+network with 100 neurons.</li>
+<li><strong>03:39</strong> How do we learn a filter? Let us take the
+smallest possible network. A picture of three pixels: 0, 2, 1.</li>
+<li><strong>03:49</strong> A filter with two weights: 1 and 0.5. A last
+weight, 2. And the right answer, 4.</li>
+<li><strong>03:57</strong> The filter slides. First response: 1. Second
+response: 2.5.</li>
+<li><strong>04:03</strong> We keep the maximum: 2.5. Note its place: the
+second one.</li>
+<li><strong>04:08</strong> The output is 2 times 2.5, that is 5. We
+wanted 4. The error is 1.</li>
+<li><strong>04:15</strong> The loss, half of the squared error, is
+0.5.</li>
+<li><strong>04:21</strong> Now, the backward pass. It is the
+backpropagation of session 1.4. We start from the error, 1, and we go
+back up.</li>
+<li><strong>04:31</strong> Last weight: the error, times what it
+received. 2.5.</li>
+<li><strong>04:37</strong> We go through the maximum. Only the winning
+place receives a message: 2. The other one receives nothing.</li>
+<li><strong>04:47</strong> The filter: 2, times the pixels it was
+reading at this place, 2 and 1. This gives 4 and 2.</li>
+<li><strong>04:56</strong> We take a small step in the opposite
+direction: one hundredth of each derivative.</li>
+<li><strong>05:03</strong> We run the forward pass again. The output
+goes from 5 to 4.74. The loss goes from 0.5 to 0.274. The filter has
+learnt something.</li>
+<li><strong>05:17</strong> With ten classes, the loss is that of the
+logit: minus the logarithm of the probability given to the right
+class.</li>
+<li><strong>05:27</strong> If the network hesitates between the ten
+classes, it is 2.30. If it is 80% sure, 0.22.</li>
+<li><strong>05:36</strong> One epoch means having seen the 6,000
+pictures once. The loss goes down: from 0.90 to 0.21.</li>
+<li><strong>05:44</strong> On the tuning pictures, never used to learn,
+we go up from 79 to 86%.</li>
+<li><strong>05:51</strong> After twelve epochs, the gain becomes very
+small. We stop.</li>
+<li><strong>05:58</strong> Let us look at the first eight filters. In
+orange, the positive weights. In blue, the negative ones.</li>
+<li><strong>06:07</strong> Here are the starting filters, drawn at
+random.</li>
+<li><strong>06:12</strong> And the same ones, after training. They have
+changed, and their contrasts are stronger.</li>
+<li><strong>06:21</strong> Can we name them? Vertical edge, horizontal
+edge? Let us be frank: most of them look like mixtures.</li>
+<li><strong>06:30</strong> We can at least measure their usefulness. If
+we switch off filter 8, the network loses 6.7 points. If we switch off
+the first one, only one.</li>
+<li><strong>06:44</strong> So, does it do better? All the models learn
+on the same 6,000 pictures.</li>
+<li><strong>06:51</strong> The logit: 83.6%.</li>
+<li><strong>06:55</strong> A forest of 300 trees: 84.2.</li>
+<li><strong>06:58</strong> Our four filters drawn by hand: 84.3.</li>
+<li><strong>07:02</strong> The dense network: 85.2.</li>
+<li><strong>07:06</strong> And the convolutional network: 85.0.</li>
+<li><strong>07:10</strong> And if we change the random start? We go from
+84.1 to 85.9. So we must say it: with 6,000 pictures, it is a tie.</li>
+<li><strong>07:21</strong> A tie, but with fifteen times fewer weights
+than the dense network.</li>
+<li><strong>07:28</strong> What if we had more pictures? The full file
+holds 60,000. Let us do everything again, with three starts for each
+model.</li>
+<li><strong>07:39</strong> The logit goes up a little: 84.5. It is too
+simple to benefit from all these pictures.</li>
+<li><strong>07:48</strong> The forest: 87.6.</li>
+<li><strong>07:51</strong> The dense network: 87.9.</li>
+<li><strong>07:55</strong> The convolutional network: 88.9. It takes the
+lead.</li>
+<li><strong>08:00</strong> And with twice as many filters: 89.5.</li>
+<li><strong>08:04</strong> So with many pictures, it takes the lead. The
+lead is short. On larger and more varied photos, it becomes very
+wide.</li>
+<li><strong>08:16</strong> The success rate does not say everything.
+Here are two tests, with 6,000 learning pictures.</li>
+<li><strong>08:25</strong> At the start, they are level.</li>
+<li><strong>08:29</strong> We push the pictures by two columns. The
+dense network falls to 58.</li>
+<li><strong>08:35</strong> The convolutional network keeps 69.2. It does
+not resist everything, but it resists better.</li>
+<li><strong>08:43</strong> We shuffle the pixels, and we learn
+everything again. The dense network notices nothing.</li>
+<li><strong>08:51</strong> The convolutional network loses almost four
+points: we have taken its neighbours away.</li>
+<li><strong>08:59</strong> This is the proof that it uses the
+neighbourhood. This is its strength.</li>
+<li><strong>09:06</strong> And it is its assumption: without a
+neighbourhood, it gets in the way.</li>
+<li><strong>09:14</strong> What should we remember?</li>
+<li><strong>09:17</strong> Convolution, positive part, maximum: this is
+one stage.</li>
+<li><strong>09:23</strong> The filters are learnt by backpropagation,
+like all the weights.</li>
+<li><strong>09:29</strong> With few pictures, it ties with simpler
+models.</li>
+<li><strong>09:34</strong> Its strengths: few weights, and a better
+resistance to small shifts.</li>
+<li><strong>09:41</strong> And always compare with a logit, with several
+starts.</li>
+<li><strong>09:47</strong> In economics, pictures that already have a
+label are rare, and they are expensive.</li>
+<li><strong>09:55</strong> What can we do? Reuse a network already
+trained on something else. This will be the next session.</li>
+<li><strong>10:06</strong> Your turn. a: a square holds 7, 2, 0 and 5.
+What does the maximum keep? What would the mean give?</li>
+<li><strong>10:14</strong> b: sixteen 3 by 3 filters read eight tables,
+with one constant each.</li>
+<li><strong>10:20</strong> How many weights? c: the right class receives
+a probability of 0.5. What is the loss?</li>
+<li><strong>10:29</strong> Pause the video. Here are the answers.</li>
+<li><strong>10:33</strong> a: 7, and 3.5. b: 16 times 73, that is 1,168
+weights. c: 0.69.</li>
+<li><strong>10:39</strong> The references are in the course chapter. See
+you soon.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
