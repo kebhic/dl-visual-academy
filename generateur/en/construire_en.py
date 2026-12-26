@@ -15,7 +15,7 @@ FR_EN = [('srclang="fr" label="Français"', 'srclang="en" label="English"'), ("V
          ("Reprise à l'endroit où vous vous étiez arrêté.", "Resumed where you left off."), ("Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.", "This browser cannot play the video. Try a recent version of Firefox, Chrome, Edge or Safari.")]
 for code, s in T.items():
     mod, se = code.split("/"); D = S / "en" / mod / se; M = S / "media" / f"en-{mod}-{se}"; (D / "docs").mkdir(parents=True, exist_ok=True); r = "../../../"; m = f"{r}media/{M.name}/"
-    if L:
+    if L and (L / code).exists():
         l = L / code; dur = decouper(outil("ffmpeg"), outil("ffprobe"), l / "video.mp4", M); (M / "sous-titres.vtt").write_text(srt_vers_vtt((l / "video.srt").read_text(encoding="utf-8")), encoding="utf-8")
         for f in (l / "docs").iterdir(): shutil.copy2(f, D / "docs" / f.name)
         (D / "docs" / "narration.md").write_text((l / "narration.md").read_text(encoding="utf-8"), encoding="utf-8")
@@ -24,6 +24,9 @@ for code, s in T.items():
     min_en = f"{int(dur) // 60} min {int(dur) % 60:02d} s"; fr = f"{r}{'modules/' + mod if mod != 'm1' else 'seances'}/{se}/index.html"
     taille = lambda f: fmt_taille(f.stat().st_size).replace("Mo", "MB").replace("Ko", "KB").replace(",", ".")
     docs = "".join(f"<li><a href='docs/{E(n)}' download>{E(t)}</a> <span>{E(n)} · {taille(D / 'docs' / n)}</span></li>" for t, n in s["docs"])
+    num = lambda c: f"{c.split('/')[0][1:]}.{int(c.split('/')[1][1:])}"
+    va = lambda k, cl, m1, m2: f'<a class="{cl}" href="{r}en/{s[k]}/index.html">{m1}Session {num(s[k])} · {E(T[s[k]]["titre"])}{m2}</a>' if s.get(k) else ""
+    nav = f'<nav class="suite" aria-label="Other sessions in English">{va("precedente", "prec", "← ", "")}{va("suivante", "suiv", "", " →")}</nav>'
     narr = md_vers_html(sans_titre((D / "docs" / "narration.md").read_text(encoding="utf-8")), pandoc_cmd())
     (D / "index.html").write_text(dossiers(f"""<!DOCTYPE html>
 <html lang="en">
@@ -55,6 +58,7 @@ for code, s in T.items():
 <p class='avertissement' role='note'><strong>{E(s['note'][0])}</strong> {E(s['note'][1])}</p>
 {v}
 <section class='bloc'><h2>Session documents</h2><ul class='documents'>{docs}</ul></section>
+{nav}
 <details class='bloc'><summary>Timed transcript</summary>{narr}</details>
 </article>
 </main>

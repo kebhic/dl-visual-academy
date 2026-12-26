@@ -1,0 +1,63 @@
+# Narration — DLVA_M7_S06_EN_activity
+
+- **00:07** Welcome. In the previous session, we saw Algeria's light grow by 4.1% a year.
+- **00:14** And the economy? The GDP of a wilaya, a province, is not published every year. Light is known everywhere.
+- **00:24** So, can a picture replace GDP? Let us check.
+- **00:30** At the end, you will know how to: one, recognise a false correlation.
+- **00:37** Two: compare growth rates, and state the uncertainty.
+- **00:43** Three: compare light and people, in 69 wilayas.
+- **00:47** Four: combine two imperfect measurements.
+- **00:53** Two instruments measure the same growth. Which one should we believe?
+- **01:00** The first says 3%. It is precise: its variance is 1. Its weight will be 0.8.
+- **01:07** The second says 5%. It is less precise: its variance is 4. Its weight will be 0.2.
+- **01:15** The best mean is 3.4.
+- **01:19** And its variance is only 0.8. The mix is more precise than the better of the two! So light does not need to be perfect to be useful.
+- **01:32** Here are Algeria's light, electricity and GDP. In 2012, everything is worth 100.
+- **01:40** Light rises.
+- **01:43** Electricity rises.
+- **01:47** GDP rises too.
+- **01:51** The correlation between light and GDP is 0.98. Wonderful!
+- **01:57** With electricity, 0.97.
+- **02:00** But with the mere number of the year: 0.96! Yet it measures no activity at all.
+- **02:08** Two series that rise are always correlated. This proof is no proof.
+- **02:16** Let us ask a harder question. Are the good years of GDP the good years of light?
+- **02:23** Each point is a year.
+- **02:27** The correlation is 0.67. The interval goes from 0.20 to 0.89: it does not contain zero. So there is a link.
+- **02:37** But let us leave out one single year, 2020. The correlation falls to 0.54, and the interval touches zero.
+- **02:47** So light follows activity, roughly, and with noise. In 2024, GDP gains 3.6%; light, almost nothing.
+- **02:58** And the light of the areas without people? It comes mainly from burning gas. It should follow the emissions of the flares.
+- **03:09** This light doubles in thirteen years.
+- **03:13** But the emissions fall a little!
+- **03:17** The correlation is even negative. Why? We do not know.
+- **03:22** One thing is certain: the brightness of a flame is not a volume of gas. A beautiful assumption must be checked.
+- **03:34** Now the wilayas. More people to the right, more light at the top. Each point is a wilaya.
+- **03:42** Light follows people well.
+- **03:46** Without Ouargla and Illizi, the R squared is 0.83.
+- **03:51** But Illizi has 23 times the light expected for its population. Its people are not 23 times richer: it is the gas.
+- **04:02** So light per person is not a standard of living.
+- **04:08** Careful, there is a trap in this beautiful result. Where does the population of each wilaya come from?
+- **04:17** From a model, which places people with satellite images. And among these images, there are the night lights!
+- **04:28** So comparing the map with light is, in part, comparing light with itself.
+- **04:35** With the map, the R squared is 0.83.
+- **04:39** With the 2008 census, which counted people door to door: 0.63. The agreement is real, but less beautiful.
+- **04:50** So what should we do? Not replace GDP, but combine it with light. Like our two instruments.
+- **04:58** If we trust official GDP completely, light is useless.
+- **05:04** With a trust of 0.9, light takes a weight of 0.18.
+- **05:09** With 0.7, it weighs more than one half.
+- **05:13** But be careful: nobody has measured this trust. It is a choice, and we must say so.
+- **05:21** This method comes from Henderson, Storeygard and Weil.
+- **05:27** The last test. Does the light of the year help to guess GDP growth? Let us try, from 2018 to 2025.
+- **05:37** The simple mean of the past is wrong by 2.5 points.
+- **05:42** Saying “same as last year”: 2.1.
+- **05:46** With light: 2.4.
+- **05:50** The gain is 0.15 point, with a standard error of 0.40. It is not established.
+- **05:57** For a whole country, official GDP remains the reference. Light is useful where there is nothing else: a town, a wilaya, an area in crisis.
+- **06:12** Module 7 is over. Let us remember. A picture is a table of numbers, and a filter finds patterns in it.
+- **06:21** A beautiful picture is not a measurement.
+- **06:26** Two series that rise always look alike. Compare the growth rates.
+- **06:32** And a measurement is checked with another source, a truly independent one.
+- **06:41** Your turn. One measurement says 4%, with a variance of 1.
+- **06:46** Another says 1%, with a variance of 3. What are the two weights? And what is the best mean?
+- **06:55** Pause the video. Here is the answer.
+- **06:59** The weights are proportional to 1 and to one third: 0.75 and 0.25. The best mean is 3.25%.
+- **07:07** The references are in the course chapter. See you soon.

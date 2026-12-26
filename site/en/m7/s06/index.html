@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does Light Measure Activity? · Deep Learning Visual Academy</title>
+<meta name="description" content="Night light rises, and so does GDP. Is this a proof? A trap that catches many studies, two calculations by hand, and an honest test on Algeria and its 69 provinces.">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../../modules/m7/s06/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../" hreflang="fr"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../../videotheque/en/">Video library</a>
+    <a href="../../../" hreflang="fr">Course (in French)</a>
+    <a href="../../../modules/m7/s06/" lang="fr" hreflang="fr">Version française</a>
+  </nav>
+</header>
+<main id="contenu">
+<article class="fiche seance">
+<p class="surtitre">Module 7 · Session 7.6 · 7 min 15 s</p>
+<h1>Does Light Measure Activity?</h1>
+<p class="chapo">Night light rises, and so does GDP. Is this a proof? A trap that catches many studies, two calculations by hand, and an honest test on Algeria and its 69 provinces.</p>
+<p class='avertissement' role='note'><strong>Real data, and an assumption to state.</strong> Light: NASA Black Marble, computed by data-dz. GDP: World Bank. Electricity: Ember; CO2 from flares: Global Carbon Budget, through Our World in Data. People in 2025: WorldPop, a model estimate that itself uses night lights (all these sources: CC BY 4.0). 2008 census: ONS. Only thirteen years of growth: the intervals are wide. The weight given to light depends on a trust that is chosen, not measured. The hand calculations are made up.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/en-m7-s06/affiche.jpg" data-hls="../../../media/en-m7-s06/film.m3u8" aria-label="Does Light Measure Activity?">
+    <track kind="subtitles" srclang="en" label="English" src="../../../media/en-m7-s06/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Playback speed">
+    <span>Speed</span>
+    <button type="button" data-vitesse="0.75">0.75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1.25×</button>
+    <button type="button" data-vitesse="1.5">1.5×</button>
+    <span class="reprise" hidden>Resumed where you left off.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>This browser cannot play the video. Try a recent version of Firefox, Chrome, Edge or Safari.</p>
+</figure>
+<section class='bloc'><h2>Session documents</h2><ul class='documents'><li><a href='docs/DLVA_M7_S06_EN_course.pdf' download>Course chapter</a> <span>DLVA_M7_S06_EN_course.pdf · 169 KB</span></li><li><a href='docs/DLVA_M7_S06_EN_exercises.pdf' download>Exercises with solutions</a> <span>DLVA_M7_S06_EN_exercises.pdf · 60 KB</span></li><li><a href='docs/DLVA_M7_S06_EN_lab.pdf' download>Computer lab in R and Python</a> <span>DLVA_M7_S06_EN_lab.pdf · 128 KB</span></li><li><a href='docs/DLVA_M7_S06_EN_summary.pdf' download>Summary sheet</a> <span>DLVA_M7_S06_EN_summary.pdf · 34 KB</span></li><li><a href='docs/lights_wilayas.csv' download>Data</a> <span>lights_wilayas.csv · 24 KB</span></li><li><a href='docs/country.csv' download>Data</a> <span>country.csv · 1 KB</span></li><li><a href='docs/people.csv' download>Data</a> <span>people.csv · 1 KB</span></li><li><a href='docs/lab_m7s06.R' download>R program</a> <span>lab_m7s06.R · 6 KB</span></li><li><a href='docs/lab_m7s06.py' download>Python program</a> <span>lab_m7s06.py · 6 KB</span></li><li><a href='docs/DLVA_M7_S06_EN_sources.zip' download>Source files (zip)</a> <span>DLVA_M7_S06_EN_sources.zip · 562 KB</span></li></ul></section>
+<nav class="suite" aria-label="Other sessions in English"><a class="prec" href="../../../en/m7/s05/">← Session 7.5 · Algeria at Night</a></nav>
+<details class='bloc'><summary>Timed transcript</summary><ul>
+<li><strong>00:07</strong> Welcome. In the previous session, we saw
+Algeria’s light grow by 4.1% a year.</li>
+<li><strong>00:14</strong> And the economy? The GDP of a wilaya, a
+province, is not published every year. Light is known everywhere.</li>
+<li><strong>00:24</strong> So, can a picture replace GDP? Let us
+check.</li>
+<li><strong>00:30</strong> At the end, you will know how to: one,
+recognise a false correlation.</li>
+<li><strong>00:37</strong> Two: compare growth rates, and state the
+uncertainty.</li>
+<li><strong>00:43</strong> Three: compare light and people, in 69
+wilayas.</li>
+<li><strong>00:47</strong> Four: combine two imperfect
+measurements.</li>
+<li><strong>00:53</strong> Two instruments measure the same growth.
+Which one should we believe?</li>
+<li><strong>01:00</strong> The first says 3%. It is precise: its
+variance is 1. Its weight will be 0.8.</li>
+<li><strong>01:07</strong> The second says 5%. It is less precise: its
+variance is 4. Its weight will be 0.2.</li>
+<li><strong>01:15</strong> The best mean is 3.4.</li>
+<li><strong>01:19</strong> And its variance is only 0.8. The mix is more
+precise than the better of the two! So light does not need to be perfect
+to be useful.</li>
+<li><strong>01:32</strong> Here are Algeria’s light, electricity and
+GDP. In 2012, everything is worth 100.</li>
+<li><strong>01:40</strong> Light rises.</li>
+<li><strong>01:43</strong> Electricity rises.</li>
+<li><strong>01:47</strong> GDP rises too.</li>
+<li><strong>01:51</strong> The correlation between light and GDP is
+0.98. Wonderful!</li>
+<li><strong>01:57</strong> With electricity, 0.97.</li>
+<li><strong>02:00</strong> But with the mere number of the year: 0.96!
+Yet it measures no activity at all.</li>
+<li><strong>02:08</strong> Two series that rise are always correlated.
+This proof is no proof.</li>
+<li><strong>02:16</strong> Let us ask a harder question. Are the good
+years of GDP the good years of light?</li>
+<li><strong>02:23</strong> Each point is a year.</li>
+<li><strong>02:27</strong> The correlation is 0.67. The interval goes
+from 0.20 to 0.89: it does not contain zero. So there is a link.</li>
+<li><strong>02:37</strong> But let us leave out one single year, 2020.
+The correlation falls to 0.54, and the interval touches zero.</li>
+<li><strong>02:47</strong> So light follows activity, roughly, and with
+noise. In 2024, GDP gains 3.6%; light, almost nothing.</li>
+<li><strong>02:58</strong> And the light of the areas without people? It
+comes mainly from burning gas. It should follow the emissions of the
+flares.</li>
+<li><strong>03:09</strong> This light doubles in thirteen years.</li>
+<li><strong>03:13</strong> But the emissions fall a little!</li>
+<li><strong>03:17</strong> The correlation is even negative. Why? We do
+not know.</li>
+<li><strong>03:22</strong> One thing is certain: the brightness of a
+flame is not a volume of gas. A beautiful assumption must be
+checked.</li>
+<li><strong>03:34</strong> Now the wilayas. More people to the right,
+more light at the top. Each point is a wilaya.</li>
+<li><strong>03:42</strong> Light follows people well.</li>
+<li><strong>03:46</strong> Without Ouargla and Illizi, the R squared is
+0.83.</li>
+<li><strong>03:51</strong> But Illizi has 23 times the light expected
+for its population. Its people are not 23 times richer: it is the
+gas.</li>
+<li><strong>04:02</strong> So light per person is not a standard of
+living.</li>
+<li><strong>04:08</strong> Careful, there is a trap in this beautiful
+result. Where does the population of each wilaya come from?</li>
+<li><strong>04:17</strong> From a model, which places people with
+satellite images. And among these images, there are the night
+lights!</li>
+<li><strong>04:28</strong> So comparing the map with light is, in part,
+comparing light with itself.</li>
+<li><strong>04:35</strong> With the map, the R squared is 0.83.</li>
+<li><strong>04:39</strong> With the 2008 census, which counted people
+door to door: 0.63. The agreement is real, but less beautiful.</li>
+<li><strong>04:50</strong> So what should we do? Not replace GDP, but
+combine it with light. Like our two instruments.</li>
+<li><strong>04:58</strong> If we trust official GDP completely, light is
+useless.</li>
+<li><strong>05:04</strong> With a trust of 0.9, light takes a weight of
+0.18.</li>
+<li><strong>05:09</strong> With 0.7, it weighs more than one half.</li>
+<li><strong>05:13</strong> But be careful: nobody has measured this
+trust. It is a choice, and we must say so.</li>
+<li><strong>05:21</strong> This method comes from Henderson, Storeygard
+and Weil.</li>
+<li><strong>05:27</strong> The last test. Does the light of the year
+help to guess GDP growth? Let us try, from 2018 to 2025.</li>
+<li><strong>05:37</strong> The simple mean of the past is wrong by 2.5
+points.</li>
+<li><strong>05:42</strong> Saying “same as last year”: 2.1.</li>
+<li><strong>05:46</strong> With light: 2.4.</li>
+<li><strong>05:50</strong> The gain is 0.15 point, with a standard error
+of 0.40. It is not established.</li>
+<li><strong>05:57</strong> For a whole country, official GDP remains the
+reference. Light is useful where there is nothing else: a town, a
+wilaya, an area in crisis.</li>
+<li><strong>06:12</strong> Module 7 is over. Let us remember. A picture
+is a table of numbers, and a filter finds patterns in it.</li>
+<li><strong>06:21</strong> A beautiful picture is not a
+measurement.</li>
+<li><strong>06:26</strong> Two series that rise always look alike.
+Compare the growth rates.</li>
+<li><strong>06:32</strong> And a measurement is checked with another
+source, a truly independent one.</li>
+<li><strong>06:41</strong> Your turn. One measurement says 4%, with a
+variance of 1.</li>
+<li><strong>06:46</strong> Another says 1%, with a variance of 3. What
+are the two weights? And what is the best mean?</li>
+<li><strong>06:55</strong> Pause the video. Here is the answer.</li>
+<li><strong>06:59</strong> The weights are proportional to 1 and to one
+third: 0.75 and 0.25. The best mean is 3.25%.</li>
+<li><strong>07:07</strong> The references are in the course chapter. See
+you soon.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
