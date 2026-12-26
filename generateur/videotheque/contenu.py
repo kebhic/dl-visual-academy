@@ -28,7 +28,7 @@ ETAPES = {
  (("Les illusions des chiffres", "When numbers deceive"), ["084", "073", "074", "075"]),
 ],
 "hasard": [
- (("Quand le hasard se calme", "When chance settles down"), ["072", "071", "085"]),
+ (("Quand le hasard se calme", "When chance settles down"), ["072", "071", "085", "123"]),
  (("Avancer pas à pas", "One step at a time"), ["049", "048"]),
  (("Quand l'intuition se trompe", "When intuition is wrong"), ["118", "115", "112", "116"]),
  (("Des chiffres, des lettres, des mots", "Digits, letters, words"), ["079", "078", "114"]),
@@ -776,3 +776,12 @@ S["110"] = dict(slug=("chaos-logistique", "logistic-chaos"), t=("Le chaos de la 
     ["With $r=2$ and a start at 0.2: $2\\times0.2\\times0.8=0.32$.", "Then $2\\times0.32\\times0.68=0.4352$, then 0.4916. The sequence settles at 0.5.", "Same start with $r=4$: 0.64, then 0.9216, then 0.2890, then 0.8219. It settles nowhere."]),
  c=("Un laser chaotique et l'euro face au dollar se ressemblent à l'œil. On trace chaque valeur contre la précédente : le laser cache une forme, l'euro ne montre qu'un nuage.", "A chaotic laser and the euro against the dollar look alike to the eye. Plot each value against the previous one: the laser hides a shape, the euro shows only a cloud."),
  l=("Mesurer mille fois mieux le départ n'achète que dix pas de prévision. Et une série agitée n'est pas forcément chaotique : cherchez d'abord la forme.", "Measuring the start a thousand times better buys only ten more steps of forecast. And a restless series is not necessarily chaotic: look for the shape first."))
+S["123"] = dict(slug=("aiguille-de-buffon", "buffons-needle"), t=("L'aiguille de Buffon", "Buffon's needle"),
+ q=("Comment trouver π en jetant des aiguilles sur un parquet ?", "How can you find π by throwing needles on a wooden floor?"),
+ r=("En comptant celles qui touchent une ligne. La chance de toucher vaut 2/π, car toutes les directions sont possibles : le cercle est caché dans l'angle.", "By counting those that touch a line. The chance of touching is 2/π, because every direction is possible: the circle is hidden in the angle."),
+ f=[(r"P=\frac{1/2}{\pi/4}=\frac{2}{\pi}\approx 63{,}7\,\%", ("L'aire sous la courbe $\\tfrac12\\sin\\theta$, divisée par l'aire de tous les lancers possibles. L'aiguille est aussi longue que la lame est large.", "The area under the curve $\\tfrac12\\sin\\theta$, divided by the area of all possible throws. The needle is as long as the board is wide.")),
+    (r"E[N]=\frac{2}{\pi}\,L", ("Le nombre moyen de croisements ne dépend que de la longueur $L$, mesurée en largeurs de lame. Droite ou courbe, peu importe.", "The average number of crossings depends only on the length $L$, measured in board widths. Straight or curved, it makes no difference."))],
+ m=(["On jette 20 aiguilles, et 16 touchent une ligne. La recette : $\\pi\\approx2\\times20/16=2{,}5$. C'est décevant.", "Après 1 000 lancers, 632 croisements : $2\\times1\\,000/632\\approx3{,}16$.", "D'où vient la recette ? Un cercle de diamètre 1 coupe toujours les lignes 2 fois, et sa longueur est $\\pi$. Donc chaque unité de longueur coupe $2/\\pi$ fois en moyenne."],
+    ["Throw 20 needles, and 16 touch a line. The recipe: $\\pi\\approx2\\times20/16=2.5$. Disappointing.", "After 1,000 throws, 632 crossings: $2\\times1000/632\\approx3.16$.", "Where does the recipe come from? A circle of diameter 1 always cuts the lines twice, and its length is $\\pi$. So each unit of length crosses $2/\\pi$ times on average."]),
+ c=("La côte algérienne, coupée par des droites posées au hasard tous les 50 km. En comptant les croisements sur 1 000 grilles, on trouve 1 202 km. La carte, mesurée point par point, donne 1 208 km.", "The Algerian coast, cut by lines laid at random every 50 km. Counting the crossings over 1,000 grids gives 1,202 km. The map, measured point by point, gives 1,208 km."),
+ l=("La méthode est très lente : une décimale de plus demande cent fois plus de lancers. En 1901, Lazzarini annonça six décimales en 3 408 lancers : c'est trop beau, il s'est sans doute arrêté au bon moment.", "The method is very slow: one more decimal takes a hundred times more throws. In 1901, Lazzarini announced six decimals in 3,408 throws: too good to be true, he probably stopped at the right moment."))

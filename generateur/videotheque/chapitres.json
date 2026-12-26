@@ -21179,5 +21179,258 @@
 ]
 }
 ]
+},
+"123": {
+"dur": 443.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Jetez des aiguilles sur un parquet. Comptez celles qui touchent une ligne. Le nombre π apparaît. Pourtant, il n'y a aucun cercle.",
+"Throw needles on a wooden floor. Count those that touch a line. The number π appears. And yet, there is no circle anywhere."
+],
+[
+10.5,
+"Le comte de Buffon étudie ce jeu dès 1733. D'où vient ce π ? Et pourquoi une expérience célèbre était-elle trop belle pour être vraie ?",
+"The Count of Buffon studied this game as early as 1733. Where does this π come from? And why was a famous experiment too good to be true?"
+]
+]
+},
+{
+"t": 29.0,
+"fr": "La règle du jeu",
+"en": "The rules of the game",
+"b": [
+[
+29.0,
+"Des lames de même largeur. Une aiguille aussi longue que la largeur. On la jette au hasard : elle touche une ligne, ou bien elle reste entre deux.",
+"Boards of equal width. A needle as long as the width. Throw it at random: it touches a line, or it stays in between."
+],
+[
+44.5,
+"Quelle est la chance de toucher ? Ici, après 100 lancers : 71 croisements. Bien plus d'une fois sur deux. Et exactement ?",
+"What is the chance of touching? Here, after 100 throws: 71 crossings. Well over one in two. Can we be more precise?"
+]
+]
+},
+{
+"t": 60.0,
+"fr": "À la main : vingt lancers",
+"en": "By hand: twenty throws",
+"b": [
+[
+60.0,
+"La recette, que nous allons prouver : π ≈ 2 × lancers ÷ croisements. Avec 20 lancers, 16 croisements : 40 ÷ 16 = 2,5. C'est décevant.",
+"The recipe, which we are going to prove: π ≈ 2 × throws ÷ crossings. With 20 throws, 16 crossings: 40 ÷ 16 = 2.5. Disappointing."
+],
+[
+75.5,
+"Continuons. À 200 lancers : 3,01. À 1 000 lancers : 3,16. Le résultat s'approche de 3,14… mais en zigzag, et lentement.",
+"Let us go on. At 200 throws: 3.01. At 1,000 throws: 3.16. The result gets closer to 3.14… but in zigzags, and slowly."
+]
+]
+},
+{
+"t": 91.0,
+"fr": "Deux nombres suffisent",
+"en": "Two numbers are enough",
+"b": [
+[
+91.0,
+"Pour décrire un lancer, il faut la distance x entre le milieu de l'aiguille et la ligne la plus proche. Et l'angle θ entre l'aiguille et les lignes.",
+"To describe a throw, we need the distance x between the middle of the needle and the nearest line. And the angle θ between needle and lines."
+],
+[
+107.0,
+"La moitié de l'aiguille monte d'une hauteur ½ sin θ. Elle touche la ligne si cette hauteur atteint x. Couchée : presque jamais. Debout : toujours.",
+"Half the needle rises by a height of ½ sin θ. It touches the line if this height reaches x. Lying flat: almost never. Upright: always."
+]
+]
+},
+{
+"t": 123.0,
+"fr": "Chaque lancer devient un point",
+"en": "Every throw becomes a point",
+"b": [
+[
+123.0,
+"Plaçons l'angle en largeur, la distance en hauteur. Chaque lancer devient un point dans ce rectangle. Au hasard, tous les endroits se valent.",
+"Put the angle across, the distance upwards. Every throw becomes a point in this rectangle. At random, all places are equally likely."
+],
+[
+138.5,
+"La courbe ½ sin θ coupe le rectangle en deux. En dessous, l'aiguille touche. Au-dessus, elle ne touche pas. La chance est donc un rapport d'aires.",
+"The curve ½ sin θ cuts the rectangle in two. Below, the needle touches. Above, it does not. So the chance is a ratio of areas."
+]
+]
+},
+{
+"t": 154.0,
+"fr": "La preuve (1) : deux aires",
+"en": "Proof (1): two areas",
+"b": [
+[
+154.0,
+"Le rectangle : largeur π/2, hauteur ½. Son aire vaut π/4. Voici π : un quart de tour, mesuré en radians. Il vient de l'angle.",
+"The rectangle: width π/2, height ½. Its area is π/4. Here is π: a quarter turn, measured in radians. It comes from the angle."
+],
+[
+170.0,
+"Sous la courbe, l'aire du sinus vaut 1, donc la moitié : ½. On divise : la chance vaut 2/π, soit 63,7 %. CQFD.",
+"Under the curve, the area of the sine is 1, so half of that: ½. Divide: the chance is 2/π, or 63.7%. QED."
+]
+]
+},
+{
+"t": 186.0,
+"fr": "Où se cache le cercle ?",
+"en": "Where is the circle hiding?",
+"b": [
+[
+186.0,
+"Regardons l'ombre de l'aiguille sur le côté : sa hauteur est sin θ. Couchée, 0. Debout, 1. C'est exactement sa chance de toucher une ligne.",
+"Look at the needle's shadow on the side: its height is sin θ. Flat, 0. Upright, 1. This is exactly its chance of touching a line."
+],
+[
+201.5,
+"Mais toutes les directions sont possibles : la pointe parcourt un cercle. La hauteur moyenne sur ce tour vaut 2/π = 0,637. Voilà le cercle.",
+"But every direction is possible: the tip travels around a circle. The average height over that tour is 2/π = 0.637. There is the circle."
+]
+]
+},
+{
+"t": 217.0,
+"fr": "La nouille de Barbier",
+"en": "Barbier's noodle",
+"b": [
+[
+217.0,
+"1860, Joseph-Émile Barbier. Collons deux aiguilles bout à bout. En moyenne, deux fois plus de croisements. Cinq aiguilles : cinq fois plus.",
+"1860, Joseph-Émile Barbier. Glue two needles end to end. On average, twice as many crossings. Five needles: five times as many."
+],
+[
+233.0,
+"Et si on plie ? Chaque morceau ignore ses voisins. La moyenne ne change pas ! Seule la longueur compte : droite, courbe, ou nouille.",
+"And if we bend it? Each piece ignores its neighbours. The average does not change! Only the length matters: straight, curved, or noodle."
+]
+]
+},
+{
+"t": 249.0,
+"fr": "La preuve (2) : le cercle tranche",
+"en": "Proof (2): the circle decides",
+"b": [
+[
+249.0,
+"Reste à trouver c. Lançons un cercle, de diamètre égal à la largeur. Où qu'il tombe, il coupe les lignes exactement deux fois. Toujours.",
+"We still need c. Throw a circle, with diameter equal to the width. Wherever it lands, it cuts the lines exactly twice. Always."
+],
+[
+265.0,
+"Or sa longueur est π. Donc c × π = 2, et c = 2/π. L'aiguille de longueur 1 croise en moyenne 2/π fois. Sans aucune intégrale ! CQFD.",
+"But its length is π. So c × π = 2, and c = 2/π. The needle of length 1 crosses 2/π times on average. Without any integral! QED."
+]
+]
+},
+{
+"t": 281.0,
+"fr": "Une méthode terriblement lente",
+"en": "A terribly slow method",
+"b": [
+[
+281.0,
+"Voici 30 joueurs patients, avec chacun un million de lancers. Tous finissent près de π. Mais l'erreur fond comme 2,37 ÷ √n : c'est très lent.",
+"Here are 30 patient players, each with a million throws. They all end up near π. But the error shrinks like 2.37 ÷ √n: very slowly."
+],
+[
+296.5,
+"Pour être sûr de 3,14, il faut déjà des centaines de milliers de lancers. Une décimale de plus ? Cent fois plus de lancers. Archimède faisait mieux.",
+"To be sure of 3.14, you already need hundreds of thousands of throws. One more decimal? A hundred times more throws. Archimedes did better."
+]
+]
+},
+{
+"t": 312.0,
+"fr": "Un vrai cas : 5 000 lancers à Zurich",
+"en": "A real case: 5,000 throws in Zurich",
+"b": [
+[
+312.0,
+"Vers 1850, le Suisse Rudolf Wolf lance vraiment une aiguille 5 000 fois. Elle mesure 36 mm, les bandes 45. Il compte 2 532 croisements.",
+"Around 1850, the Swiss Rudolf Wolf really throws a needle 5,000 times. It is 36 mm long, the bands 45 wide. He counts 2,532 crossings."
+],
+[
+327.5,
+"Il obtient π ≈ 3,16. La théorie attendait 2 546 croisements, à 35 près. Un écart de 14 est tout à fait normal : voilà un résultat honnête.",
+"He gets π ≈ 3.16. Theory expected 2,546 crossings, give or take 35. A gap of 14 is quite normal: this is an honest result."
+]
+]
+},
+{
+"t": 343.0,
+"fr": "Trop beau pour être vrai",
+"en": "Too good to be true",
+"b": [
+[
+343.0,
+"1901, Mario Lazzarini : 3 408 lancers, 1 808 croisements. π ≈ 3,1415929 ! Six décimales exactes. Or un seul croisement de plus donnait 3,1399.",
+"1901, Mario Lazzarini: 3,408 throws, 1,808 crossings. π ≈ 3.1415929! Six correct decimals. Yet a single extra crossing gave 3.1399."
+],
+[
+359.0,
+"Son résultat est la fraction 355/113, déjà célèbre. Il suffit de lancer par paquets de 213, et d'arrêter au bon moment : 29 % de réussite en 16 paquets.",
+"His result is the fraction 355/113, already famous. Just throw in batches of 213, and stop at the right moment. Within 16 batches: 29% success."
+]
+]
+},
+{
+"t": 375.0,
+"fr": "Mesurer une côte avec des droites",
+"en": "Measuring a coast with straight lines",
+"b": [
+[
+375.0,
+"Retournons le jeu. La nouille, c'est la côte algérienne. On pose des droites au hasard, tous les 50 km, et on compte : longueur = ½ π × 50 × croisements.",
+"Turn the game around. The noodle is the Algerian coast. Lay lines at random, every 50 km, and count: length = ½ π × 50 × crossings."
+],
+[
+391.0,
+"Une grille : 550 km. Une autre : 1 414. Seule, elle ne vaut rien. Mais la moyenne de 1 000 grilles donne 1 202 km. La carte, elle, dit 1 208.",
+"One grid: 550 km. Another: 1,414. Alone, it is worthless. But the average of 1,000 grids gives 1,202 km. The map, measured point by point: 1,208."
+]
+]
+},
+{
+"t": 407.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+407.0,
+"L'aiguille touche une ligne avec une chance de 2/π. Le cercle vient des directions.",
+"The needle touches a line with a chance of 2/π. The circle comes from the directions."
+],
+[
+416.5,
+"En moyenne, seule la longueur compte : on mesure une courbe en comptant des croisements.",
+"On average, only the length matters: you can measure a curve by counting crossings."
+],
+[
+426.0,
+"La méthode est lente. Un résultat trop précis doit éveiller les soupçons.",
+"The method is slow. A result that is too precise should raise suspicion."
+],
+[
+435.5,
+"Et vous, combien de lancers auriez-vous la patience de faire ?",
+"And you, how many throws would you have the patience to make?"
+]
+]
+}
+]
 }
 }
