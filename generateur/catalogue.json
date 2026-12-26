@@ -573,6 +573,10 @@
   "m11-s01": {
    "titre": "Sujets types pour réviser, non officiels",
    "texte": "Quatre sujets sur les modules 0 et 1, niveau licence : ajuster une droite, juger un crédit avec un neurone, la propagation avant, la rétropropagation. Chaque sujet dure 1 h 30, sans ordinateur : 8 points de cours, 12 points de calculs. Tous les nombres sont inventés. Conseil : faire le sujet en entier avant d'ouvrir le corrigé."
+  },
+  "m11-s02": {
+   "titre": "Sujets types pour réviser, non officiels",
+   "texte": "Quatre sujets sur les modules 2, 3 et 4, niveau master : un réseau qui se souvient, l'attention, juger une prévision, dire l'incertitude. Chaque sujet dure 1 h 30, sans ordinateur : 8 points de cours, 12 points de calculs. Tous les nombres sont inventés. Conseil : faire le sujet en entier avant d'ouvrir le corrigé."
   }
  },
  "parties": [
