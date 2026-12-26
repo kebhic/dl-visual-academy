@@ -315,7 +315,11 @@
      "titre": "Comparer, inventer, décider"
     },
     "5": {
-     "titre": "Projets et grilles d'évaluation"
+     "titre": "Projets et grilles d'évaluation",
+     "libelles": {
+      "projet": "Six projets : règles communes et cahiers des charges",
+      "grille": "Grilles d'évaluation et feuille de notation"
+     }
     }
    }
   }
@@ -585,6 +589,10 @@
   "m11-s04": {
    "titre": "Sujets types pour réviser, non officiels",
    "texte": "Quatre sujets sur les modules 8, 9 et 10, niveau master : plusieurs pays à la fois, résumer et repérer, inventer des données, passer du score à la décision. Chaque sujet dure 1 h 30, sans ordinateur : 8 points de cours, 12 points de calculs. Tous les nombres sont inventés. Conseil : faire le sujet en entier avant d'ouvrir le corrigé."
+  },
+  "m11-s05": {
+   "titre": "Projets types : votre enseignant fixe les règles",
+   "texte": "Six projets sur des données réelles : les prix d'un groupe, un mot dans les rapports de la Banque d'Algérie, une année d'études, un crédit, une formation, l'inflation d'un pays. Chaque étudiant a sa variante. L'archive contient les données et deux programmes de départ, en R et en Python. Conseil : lire la grille avant de commencer."
   }
  },
  "parties": [

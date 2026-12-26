@@ -491,7 +491,7 @@ def construire(args):
             cle_doc = spec["suffixe"].split(".")[0]
             f = plus_recent(d["docs"].get(cle_doc, []))
             if f:
-                docs.append((spec["libelle"], f))
+                docs.append((conf.get("libelles", {}).get(cle_doc, spec["libelle"]), f))
         progs = [plus_recent(v) for k, v in sorted(d["progs"].items())]
         arch = plus_recent(d["zip"])
         liens = []
