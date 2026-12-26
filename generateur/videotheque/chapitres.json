@@ -22950,5 +22950,258 @@
 ]
 }
 ]
+},
+"130": {
+"dur": 448.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Deux restaurants côte à côte. L'un est plein, l'autre est vide. Vous suivez la foule, comme tout le monde. Et si la foule se trompait ?",
+"Two restaurants, side by side. One is full, the other is empty. You follow the crowd, like everybody. What if the crowd is wrong?"
+],
+[
+10.5,
+"Parfois, deux personnes suffisent à entraîner toutes les autres. Chacun est raisonnable, et tous vont au mauvais endroit.",
+"Sometimes, two people are enough to pull in all the others. Everyone is reasonable, and all go to the wrong place."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "La règle du jeu",
+"en": "The rules of the game",
+"b": [
+[
+28.5,
+"Deux restaurants, A et B. Un seul est bon, mais personne ne sait lequel. Chaque client a un indice, un avis d'ami, juste deux fois sur trois.",
+"Two restaurants, A and B. Only one is good, but nobody knows which. Each customer has a clue, a tip from a friend, right two times out of three."
+],
+[
+44.0,
+"Ils arrivent un par un. Chacun voit où sont allés les autres, mais pas leurs indices. Puis il choisit au mieux. À égalité, il suit son indice.",
+"They arrive one by one. Each one sees where the others went, but not their clues. Then they choose as best they can. In a tie, they follow their clue."
+]
+]
+},
+{
+"t": 59.5,
+"fr": "À la main : les trois premiers",
+"en": "By hand: the first three",
+"b": [
+[
+59.5,
+"Premier client : son indice dit A. Sa confiance en A passe de 50 % à 67 %. L'indice du deuxième dit A aussi : deux indices, 80 %.",
+"First customer: their clue says A. Their trust in A goes from 50% to 67%. The second one's clue says A too: two clues, 80%."
+],
+[
+75.5,
+"Le troisième a l'indice B. Mais il a vu deux clients aller en A : 2 × 2 × ½ = 2. A garde 67 %. Il suit les autres, et son indice est perdu.",
+"The third has clue B. But two customers went to A: 2 × 2 × ½ = 2. A keeps 67%. They follow the others, and their clue is lost."
+]
+]
+},
+{
+"t": 91.5,
+"fr": "La foule cesse d'apprendre",
+"en": "The crowd stops learning",
+"b": [
+[
+91.5,
+"Le quatrième voit trois clients en A. Mais le troisième n'apprend rien à personne : il aurait choisi A de toute façon. Donc le quatrième suit aussi.",
+"The fourth sees three customers in A. But the third one teaches nothing: they would have chosen A anyway. So the fourth follows too."
+],
+[
+107.5,
+"Et le cinquième, et le centième. Cent personnes dans la file, mais seulement deux indices. La foule a cessé d'apprendre.",
+"So do the fifth and the hundredth. A hundred people in line, but only two clues. The crowd has stopped learning."
+]
+]
+},
+{
+"t": 123.5,
+"fr": "La preuve (1) : deux d'écart suffisent",
+"en": "Proof (1): a lead of two is enough",
+"b": [
+[
+123.5,
+"La cote de A : ses chances contre celles de B. Un indice A la double, un indice B la divise par deux. Avec d indices A de plus, elle vaut 2ᵈ.",
+"The odds of A: its chances against those of B. A clue for A doubles them, a clue for B halves them. With d more clues for A, they are 2ᵈ."
+],
+[
+139.5,
+"Dès que d = 2, même un indice B laisse 2 contre 1 pour A. On suit toujours, donc d ne bouge plus. CQFD. La cascade commence à deux d'écart.",
+"Once d = 2, even a clue for B leaves 2 to 1 for A. People always follow, so d stays still. QED. The cascade starts at a lead of two."
+]
+]
+},
+{
+"t": 155.5,
+"fr": "La preuve (2) : une foule sur cinq",
+"en": "Proof (2): one crowd in five",
+"b": [
+[
+155.5,
+"Quelle chance de se tromper ? Prenons les clients deux par deux. Deux faux indices : 1/9. Deux bons : 4/9. Un de chaque : on recommence à zéro.",
+"What is the chance of error? Take the customers two by two. Two wrong clues: 1/9. Two right ones: 4/9. One of each: back to zero."
+],
+[
+171.5,
+"La chance d'erreur e vérifie donc e = 1/9 + 4/9 e. On trouve e = 1/5. CQFD. Une foule sur cinq va au mauvais restaurant, pour toujours.",
+"So the chance of error e satisfies e = 1/9 + 4/9 e. We find e = 1/5. QED. One crowd in five goes to the bad restaurant, forever."
+]
+]
+},
+{
+"t": 187.5,
+"fr": "Cent rues, cent foules",
+"en": "A hundred streets, a hundred crowds",
+"b": [
+[
+187.5,
+"Vérifions avec cent rues, toutes pareilles. En quelques clients, chaque file se fige d'un côté. Il en faut 3,6 en moyenne.",
+"Let us check with a hundred streets, all alike. Within a few customers, each line freezes on one side. It takes 3.6 on average."
+],
+[
+203.5,
+"Ici, 20 files sur 100 sont du mauvais côté : la théorie disait 20. Un autre tirage donnerait un peu plus ou un peu moins. Personne n'a mal calculé.",
+"Here, 20 lines out of 100 are on the wrong side: the theory said 20. Another draw would give a little more or less. Nobody miscalculated."
+]
+]
+},
+{
+"t": 219.5,
+"fr": "Et si l'on partageait les indices ?",
+"en": "What if we shared the clues?",
+"b": [
+[
+219.5,
+"Si chacun montrait son indice, et pas seulement son choix, la foule apprendrait encore. Avec 11 indices, 12 % d'erreur. Avec 41, environ 1 %.",
+"If everyone showed their clue, and not only their choice, the crowd would keep learning. With 11 clues, 12% error. With 41, about 1%."
+],
+[
+235.5,
+"La cascade, elle, reste bloquée à 20 %, même avec un million de clients. Voir les choix ne remplace pas connaître les raisons.",
+"The cascade stays stuck at 20%, even with a million customers. Seeing the choices does not replace knowing the reasons."
+]
+]
+},
+{
+"t": 251.5,
+"fr": "La qualité des indices",
+"en": "The quality of the clues",
+"b": [
+[
+251.5,
+"Avec des indices faibles, justes 6 fois sur 10, 31 % des foules se trompent. Avec des indices justes 9 fois sur 10, à peine 1 %.",
+"With weak clues, right 6 times out of 10, 31% of crowds are wrong. With clues right 9 times out of 10, barely 1%."
+],
+[
+267.5,
+"La même preuve donne e = q² ÷ (p² + q²), avec q = 1 − p. Moins on en sait, plus la foule est dangereuse. Et plus on a envie de la suivre.",
+"The same proof gives e = q² ÷ (p² + q²), with q = 1 − p. The less we know, the more dangerous the crowd. And the more we want to follow it."
+]
+]
+},
+{
+"t": 283.5,
+"fr": "Une foule fragile",
+"en": "A fragile crowd",
+"b": [
+[
+283.5,
+"Mille clients en B : cela paraît solide. Mais tout repose sur deux indices : la cote n'est que de 4 contre 1. Une bonne information peut tout renverser.",
+"A thousand customers in B: it looks solid. But it all rests on two clues: the odds are only 4 to 1. One good piece of information can overturn it."
+],
+[
+299.5,
+"Un critique, juste 9 fois sur 10, recommande A. La cote devient ¼ × 9 = 9 contre 4 pour A. Tous les suivants vont en A. La file a changé de côté.",
+"A critic, right 9 times out of 10, recommends A. The odds become ¼ × 9 = 9 to 4 for A. All the next ones go to A. The line has switched sides."
+]
+]
+},
+{
+"t": 315.5,
+"fr": "En vrai : l'urne et la musique",
+"en": "In reality: the urn and the music",
+"b": [
+[
+315.5,
+"En 1997, Anderson et Holt font jouer des étudiants avec deux urnes. Dès que les premiers choix concordent, la plupart suivent, même contre leur indice.",
+"In 1997, Anderson and Holt had students play with two urns. Once the first choices agree, most people follow, even against their own clue."
+],
+[
+331.5,
+"En 2006, 14 341 internautes choisissent des chansons inconnues. S'ils voient les choix des autres, le succès devient plus inégal, et moins prévisible.",
+"In 2006, 14,341 internet users chose among unknown songs. When they saw what others chose, success became more unequal, and less predictable."
+]
+]
+},
+{
+"t": 347.5,
+"fr": "Ce que le modèle ne dit pas",
+"en": "What the model does not say",
+"b": [
+[
+347.5,
+"Une panique bancaire, c'est plus que cela. Quand les gens retirent leur argent, ils fragilisent la banque. L'information et l'effet réel se mêlent.",
+"A bank panic is more than this. When people take out their money, they weaken the bank. Information and real effects mix together."
+],
+[
+363.5,
+"Et en laboratoire, les cascades se brisent souvent, puis se reforment. Certains croient leur propre indice, d'autres se trompent. Le modèle simplifie.",
+"And in the lab, cascades often break, then form again. Some people trust their own clue, others make mistakes. The model simplifies."
+]
+]
+},
+{
+"t": 379.5,
+"fr": "Garder une foule intelligente",
+"en": "Keeping a crowd smart",
+"b": [
+[
+379.5,
+"Trois conseils : écrire son avis avant d'écouter les autres, donner ses raisons, pas seulement son choix, et laisser le chef parler en dernier.",
+"Three tips: write down your view before hearing the others, give your reasons, not only your choice, and let the boss speak last."
+],
+[
+395.5,
+"Et pour une rumeur : cent personnes la répètent, mais combien l'ont vérifiée ? Peut-être une seule. Comptez les sources, pas les voix.",
+"And for a rumor: a hundred people repeat it, but how many checked it? Perhaps just one. Count the sources, not the voices."
+]
+]
+},
+{
+"t": 411.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+411.5,
+"Suivre les autres est souvent raisonnable, et peut tromper toute la foule.",
+"Following others is often reasonable, and can mislead the whole crowd."
+],
+[
+421.0,
+"Avec deux indices d'écart, plus personne n'apprend rien.",
+"With a lead of two clues, nobody learns anything more."
+],
+[
+430.5,
+"Ce qui compte, ce sont les indices, pas le nombre de gens.",
+"What counts is the clues, not the number of people."
+],
+[
+440.0,
+"Et vous, avez-vous déjà suivi une foule qui se trompait ?",
+"And you, have you ever followed a crowd that was wrong?"
+]
+]
+}
+]
 }
 }

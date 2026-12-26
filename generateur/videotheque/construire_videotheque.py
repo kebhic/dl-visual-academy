@@ -37,6 +37,9 @@ def insecables(t):
     for i in range(0, len(q), 2):
         q[i] = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "\u00a0", q[i]); q[i] = re.sub(r"(?<=\d) (?=(?:km|mm|m|cm|euros|dollars|ans|h|min)\b)", "\u00a0", q[i]); q[i] = re.sub(r" ([?!:;»%])", "\u00a0\\1", q[i]).replace("« ", "«\u00a0")
     return "".join(q)
+def uni(t):
+    """Trait d'union insécable devant un pronom : « peut-elle » ne se coupe pas."""
+    return re.sub(r"(?<=\w)-(?=(?:t-)?(?:ils?|elles?|on|nous|vous|ce)\b)", "\u2011", t)
 def md(t):
     t = insecables(t)
     r = subprocess.run(["pandoc", "-f", "markdown-smart", "-t", "html", "--mathml", "--wrap=none"], input=t.encode(), capture_output=True, check=True).stdout.decode().strip()
@@ -123,7 +126,7 @@ def sujet(l, n):
     corps = f"""<article class="vt-sujet s-{salle[0]}">
 <nav class="ariane" aria-label="{'Fil d’Ariane' if l == 0 else 'Breadcrumb'}"><a href="{acc}">{t('nom')}</a> › <a href="{acc}#{salle[0]}">{h(salle[1][l])}</a></nav>
 <h1>{h(titre)}</h1>
-<p class="vt-question">{h(s['q'][l])}</p>
+<p class="vt-question">{uni(h(s['q'][l]))}</p>
 <div class="vt-scene">
 <div>{ecran(l, n, 'l', titre, r)}</div>
 <nav class="vt-chapitres" aria-label="{t('chapitres')}"><h2>{t('chapitres')}</h2><ol>{chap}</ol></nav>
@@ -159,7 +162,7 @@ def accueil(l):
         if liste is None:
             for i, (e, l_) in enumerate(ETAPES[ident]):
                 x += f'<div class="vt-etape"><h3><b>{i + 1}</b>{h(e[l])}</h3><ul class="vt-films">' + "".join(
-                    f'<li data-cle="{h(" ".join((n, S[n]["t"][0], S[n]["t"][1], S[n]["q"][l], S[n]["r"][l], S[n]["c"][l], S[n]["l"][l])))}"><a href="{v}{adresse(l, n)}"><span class="cadre"><img src="{r}media/v{n}/l-{L}/carte.jpg" alt="" loading="{"eager" if i == 0 and ident == ouvertes[0][0] else "lazy"}" width="640" height="283"><span class="duree">{temps(CH[n]["dur"]) if a_voir(l, n) else t("uneminute")}</span></span><span class="t">{h(S[n]["t"][l])}</span><span class="q">{h(S[n]["q"][l])}</span></a></li>' for n in l_) + "</ul></div>"
+                    f'<li data-cle="{h(" ".join((n, S[n]["t"][0], S[n]["t"][1], S[n]["q"][l], S[n]["r"][l], S[n]["c"][l], S[n]["l"][l])))}"><a href="{v}{adresse(l, n)}"><span class="cadre"><img src="{r}media/v{n}/l-{L}/carte.jpg" alt="" loading="{"eager" if i == 0 and ident == ouvertes[0][0] else "lazy"}" width="640" height="283"><span class="duree">{temps(CH[n]["dur"]) if a_voir(l, n) else t("uneminute")}</span></span><span class="t">{h(S[n]["t"][l])}</span><span class="q">{uni(h(S[n]["q"][l]))}</span></a></li>' for n in l_) + "</ul></div>"
         else:
             x += '<ul class="vt-attente">' + "".join(f'<li data-cle="{h(" ".join(s))}">{h(s[1 + l])}</li>' for s in liste) + "</ul>"
         b.append(x + "</section>")
