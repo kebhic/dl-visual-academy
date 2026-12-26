@@ -18,7 +18,7 @@ def lie(t, f):  # « séance 11.5 », « 11.2, n° 1 » : liens vers le module 1
 lh = lambda c: f"<a href='../{(f'modules/m11/s0{c[-1]}' if c[:2] == '11' else 'seances/s0' + c[-1])}/index.html'>{c}</a>"
 ltx = lambda c: f"[{c}]({BASE}{(f'modules/m11/s0{c[-1]}' if c[:2] == '11' else 'seances/s0' + c[-1])}/index.html)"
 h = ["<link rel='stylesheet' href='../assets/plan.css'>", "<article class='plan'><p class='surtitre'>Pour les étudiants et les enseignants</p><h1>Par où commencer ?</h1>",
-     "<p class='chapo'>Le site a 68 séances. Personne ne les suit toutes en un semestre. Voici trois plans de quatorze semaines, et une aide pour choisir quand on écrit un mémoire.</p><ul class='choix'>"]
+     "<p class='chapo'>Le site a 76 séances. Personne ne les suit toutes en un semestre. Voici trois plans de quatorze semaines, et une aide pour choisir quand on écrit un mémoire.</p><ul class='choix'>"]
 h += [f"<li><a href='#{p['cle']}'><strong>{E(p['titre'])}</strong><span>{E(p['but'])}</span></a></li>" for p in P] + ["<li><a href='#memoire'><strong>J'écris un mémoire</strong><span>Choisir ses séances selon sa question.</span></a></li></ul>",
      "<p class='actions'><a class='bouton second' href='plan_de_cours.pdf' download>Télécharger les plans (PDF)</a></p>", "<h2>Une semaine type</h2><dl class='semaine'>"] + [f"<div><dt>{a}</dt><dd>{E(b)}</dd></div>" for a, b in SEMAINE] + ["</dl>"]
 q = ["## Une semaine type {-}\n"] + [f"- **{a}.** {b}" for a, b in SEMAINE] + ["\n**À savoir.**\n"] + [f"- {r}" for r in RESERVES]
