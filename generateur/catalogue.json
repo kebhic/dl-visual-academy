@@ -2,7 +2,7 @@
  "titre_site": "Deep Learning Visual Academy",
  "accroche": "Le deep learning, construit sous vos yeux",
  "presentation": "Un parcours en modules, de l'économétrie aux réseaux profonds, pour la licence, le master et le doctorat. Rien n'apparaît tout fait : équations, matrices, réseaux et courbes se construisent devant vous, et chaque nombre affiché est recalculé par un programme indépendant. Le dernier module apprend à décider avec un modèle, et finit par le bilan de tout le cours.",
- "parcours": "Onze modules qui se suivent, puis une rubrique pour s'évaluer. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
+ "parcours": "Onze modules qui se suivent, puis une rubrique pour s'évaluer. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python).",
  "auteur": "Hicham Kebieche",
  "institution": "Université Abderrahmane Mira de Béjaïa — FSECSG",
  "youtube": "https://www.youtube.com/@hichamkebieche2062",
