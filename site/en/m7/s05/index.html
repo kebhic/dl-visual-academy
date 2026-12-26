@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algeria at Night · Deep Learning Visual Academy</title>
+<meta name="description" content="Every night, a satellite sees the lights of the 69 provinces of Algeria. What does it really measure? A filter computed by hand, a trap, and fourteen years of real measurements.">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../../modules/m7/s05/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../" hreflang="fr"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../../videotheque/en/">Video library</a>
+    <a href="../../../" hreflang="fr">Course (in French)</a>
+    <a href="../../../modules/m7/s05/" lang="fr" hreflang="fr">Version française</a>
+  </nav>
+</header>
+<main id="contenu">
+<article class="fiche seance">
+<p class="surtitre">Module 7 · Session 7.5 · 7 min 22 s</p>
+<h1>Algeria at Night</h1>
+<p class="chapo">Every night, a satellite sees the lights of the 69 provinces of Algeria. What does it really measure? A filter computed by hand, a trap, and fourteen years of real measurements.</p>
+<p class='avertissement' role='note'><strong>Real measurements of light, and a picture made for the eye.</strong> Light of the 69 wilayas (provinces) from 2012 to 2025: NASA Black Marble (VNP46A4), computed per wilaya by data-dz (CC BY 4.0). The NASA picture is real, but it is decorated: it is not used to measure. Borders: GeoAlgeria, © OpenStreetMap contributors (ODbL). Light is neither income nor an official statistic; part of it comes from gas flares. The hand calculations are made up.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/en-m7-s05/affiche.jpg" data-hls="../../../media/en-m7-s05/index.m3u8" aria-label="Algeria at Night">
+    <track kind="subtitles" srclang="en" label="English" src="../../../media/en-m7-s05/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Playback speed">
+    <span>Speed</span>
+    <button type="button" data-vitesse="0.75">0.75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1.25×</button>
+    <button type="button" data-vitesse="1.5">1.5×</button>
+    <span class="reprise" hidden>Resumed where you left off.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>This browser cannot play the video. Try a recent version of Firefox, Chrome, Edge or Safari.</p>
+</figure>
+<section class='bloc'><h2>Session documents</h2><ul class='documents'><li><a href='docs/DLVA_M7_S05_EN_course.pdf' download>Course chapter</a> <span>DLVA_M7_S05_EN_course.pdf · 414 KB</span></li><li><a href='docs/DLVA_M7_S05_EN_exercises.pdf' download>Exercises with solutions</a> <span>DLVA_M7_S05_EN_exercises.pdf · 60 KB</span></li><li><a href='docs/DLVA_M7_S05_EN_lab.pdf' download>Computer lab in R and Python</a> <span>DLVA_M7_S05_EN_lab.pdf · 137 KB</span></li><li><a href='docs/DLVA_M7_S05_EN_summary.pdf' download>Summary sheet</a> <span>DLVA_M7_S05_EN_summary.pdf · 31 KB</span></li><li><a href='docs/lights_wilayas.csv' download>Data</a> <span>lights_wilayas.csv · 24 KB</span></li><li><a href='docs/night_algeria.csv' download>Data</a> <span>night_algeria.csv · 1.2 MB</span></li><li><a href='docs/lab_m7s05.R' download>R program</a> <span>lab_m7s05.R · 7 KB</span></li><li><a href='docs/lab_m7s05.py' download>Python program</a> <span>lab_m7s05.py · 7 KB</span></li><li><a href='docs/DLVA_M7_S05_EN_sources.zip' download>Source files (zip)</a> <span>DLVA_M7_S05_EN_sources.zip · 1.3 MB</span></li></ul></section>
+<details class='bloc'><summary>Timed transcript</summary><ul>
+<li><strong>00:07</strong> Welcome. Every night, at about half past one,
+a satellite flies over Algeria.</li>
+<li><strong>00:14</strong> It asks nobody anything. And it sees all 69
+wilayas, the provinces of Algeria, in the same way. For an economist,
+this is precious.</li>
+<li><strong>00:26</strong> But what does it really see? Towns, roads…
+and burning gas.</li>
+<li><strong>00:34</strong> At the end, you will know how to: one, find
+lights in a picture, with a filter.</li>
+<li><strong>00:42</strong> Two: tell a beautiful picture from a
+measurement.</li>
+<li><strong>00:47</strong> Three: read fourteen years of light, wilaya
+by wilaya.</li>
+<li><strong>00:52</strong> Four: separate the light of people from the
+light of oil and gas.</li>
+<li><strong>01:00</strong> Here are nine points of a picture. On the
+left, a small town. On the right, bright sand.</li>
+<li><strong>01:08</strong> The middle point is 90 in both cases.
+Brightness cannot tell them apart.</li>
+<li><strong>01:15</strong> Let us compute the contrast: the point, minus
+the mean of its eight neighbours.</li>
+<li><strong>01:23</strong> For the town: 90 minus 40 is 50. This is a
+light.</li>
+<li><strong>01:28</strong> For the sand: 90 minus 90 is zero. There is
+nothing. This calculation is a convolution, as in session 7.2.</li>
+<li><strong>01:39</strong> Let us take a NASA picture of the Earth at
+night. We keep Algeria, and look at its brightness.</li>
+<li><strong>01:48</strong> In the north, mean brightness is 32.</li>
+<li><strong>01:52</strong> In the south, it is 43! Is the Sahara
+brighter than Algiers?</li>
+<li><strong>01:58</strong> If we add everything up, the south would have
+91% of the country’s light.</li>
+<li><strong>02:05</strong> No! This picture was made to be beautiful.
+The ground is painted in, and sand is pale. We have been adding up
+sand.</li>
+<li><strong>02:17</strong> Let us apply our filter. We keep the points
+that are redder than their neighbours.</li>
+<li><strong>02:25</strong> With a small contrast, we find 790 points.
+But some of them are rocks.</li>
+<li><strong>02:31</strong> With 20: 127 points, and 74% are in the
+north.</li>
+<li><strong>02:36</strong> With 30: 87%. The north is only 12% of the
+country, and it has most of the lights.</li>
+<li><strong>02:44</strong> The filter has found the towns. But to
+measure, a beautiful picture is not enough. We need the file of
+radiances.</li>
+<li><strong>02:56</strong> Here are the real measurements. NASA corrects
+for the moon and the clouds. Then we add up, wilaya by wilaya.</li>
+<li><strong>03:06</strong> The light of populated areas goes from 388 to
+657. That is 69% more, or 4.1% a year.</li>
+<li><strong>03:14</strong> And here is the light of the areas without
+people. We will come back to it.</li>
+<li><strong>03:21</strong> In 2020, the year of the pandemic, light
+falls by 2.9%. 46 of the 69 wilayas go down.</li>
+<li><strong>03:29</strong> Three years jump: 2022, 2023 and 2025. Is it
+activity, new lamps, or the instrument? Light alone does not say.</li>
+<li><strong>03:41</strong> Which wilayas shine the most, in 2025? Let us
+look at populated areas first.</li>
+<li><strong>03:48</strong> First: Ouargla, with 9.2% of the country’s
+light.</li>
+<li><strong>03:53</strong> Algiers is only second!</li>
+<li><strong>03:57</strong> Illizi is third. Yet very few people live
+there.</li>
+<li><strong>04:02</strong> Then Oran.</li>
+<li><strong>04:06</strong> And Sétif.</li>
+<li><strong>04:10</strong> Béjaïa is nineteenth. But its light has
+doubled in thirteen years.</li>
+<li><strong>04:16</strong> Why are Ouargla and Illizi so high?</li>
+<li><strong>04:21</strong> Because of oil and gas. The flares burn all
+night long. Let us count the light of the areas without people.</li>
+<li><strong>04:31</strong> If we count everything, Ouargla rises to
+14.7%.</li>
+<li><strong>04:36</strong> And Illizi moves ahead of Algiers.</li>
+<li><strong>04:40</strong> Algiers falls to third place.</li>
+<li><strong>04:43</strong> This light without people is 23% of the
+country’s light. Ouargla and Illizi have almost two thirds of it.</li>
+<li><strong>04:53</strong> A researcher who forgets it is studying gas,
+not people.</li>
+<li><strong>05:00</strong> Do the dark wilayas catch up with the others?
+Each point is a wilaya. On the left, the darkest in 2012.</li>
+<li><strong>05:10</strong> On the left, Bordj Badji Mokhtar: almost 15%
+a year. On the right, Ouargla: almost zero.</li>
+<li><strong>05:18</strong> The slope is negative: the darker a wilaya is
+at the start, the faster it goes.</li>
+<li><strong>05:26</strong> This is called convergence. But be careful:
+it is light that converges. A village with its first street lamps is not
+ten times richer.</li>
+<li><strong>05:39</strong> Can we forecast the light of a wilaya, one
+year ahead? Let us try, from 2018 to 2025.</li>
+<li><strong>05:47</strong> Saying “same as last year”: 9% error.</li>
+<li><strong>05:51</strong> Adding its own past growth: 8.7.</li>
+<li><strong>05:55</strong> Adding the past growth of all the wilayas:
+8.2.</li>
+<li><strong>06:00</strong> The gain is 0.8 point. Its standard error is
+0.9.</li>
+<li><strong>06:05</strong> So it is not established. We have 69 wilayas,
+but only eight years, and the wilayas move together.</li>
+<li><strong>06:16</strong> Let us remember. A beautiful picture is not a
+measurement.</li>
+<li><strong>06:22</strong> A contrast filter erases the background, and
+keeps the lights.</li>
+<li><strong>06:28</strong> Burning gas shines more than Algiers. We must
+count it separately.</li>
+<li><strong>06:35</strong> And light is not income. So what does it
+measure? That is the next session.</li>
+<li><strong>06:44</strong> Your turn. A point is worth 70. Six of its
+neighbours are worth 30, and two are worth 70. What is its
+contrast?</li>
+<li><strong>06:54</strong> Then four cells of 0.2 square kilometre, with
+radiances 12, 3, 0.4 and 0. What is the total light?</li>
+<li><strong>07:03</strong> Pause the video. Here is the answer.</li>
+<li><strong>07:07</strong> The mean of the neighbours is 40: the
+contrast is 30. And the total light is 3.08.</li>
+<li><strong>07:15</strong> The references are in the course chapter. See
+you soon.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

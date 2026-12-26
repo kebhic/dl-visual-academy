@@ -531,7 +531,7 @@ def construire(args):
             liens.append((libelle, f.name, f.stat().st_size))
         seances[(mod, int(code))] = {
             "mod": mod, "code": code, "titre": conf["titre"], "duree": dur, "film": bool(film),
-            "liens": liens, "lies": conf.get("episodes_lies", []), "vtt": vtt,
+            "liens": liens, "lies": conf.get("episodes_lies", []), "vtt": vtt, "en": conf.get("en"),
             "dp": dp, "dm": dm, "prof": prof, "cle": cle,
             "narration": lire(plus_recent(d["narr"])) if d["narr"] else ""}
 
@@ -550,6 +550,8 @@ def construire(args):
 <p class="surtitre">Module {mo['numero']} · Séance {nn}{(' sur ' + str(total)) if total else ''}{(' · ' + fmt_duree(s['duree'])) if s['film'] else ''}</p>
 <h1>{html.escape(s['titre'])}</h1>
 {avertissement(cat, s['cle'])}"""]
+        if s["en"]:
+            corps.append(f"<p class='chapo'><a href='{r}{s['en']}index.html' lang='en' hreflang='en'>English version of this session</a></p>")
         if s["film"]:
             corps.append(lecteur(m + "index.m3u8", m + "affiche.jpg", (m + s["vtt"]) if s["vtt"] else None, s["titre"]))
         elif not mo.get("sans_video"):

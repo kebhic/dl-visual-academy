@@ -119,3 +119,7 @@ est simplement laissé de côté, avec un avertissement.
 ## Plans de cours (`/plan/`)
 
 `plan/plan.py` contient les trois plans et l'aide pour les mémoires ; `python plan/construire_plan.py ../site` fabrique la page, le PDF et sa source, à partir des titres et des durées des pages déjà construites. À lancer après `construire.py`. Le bouton de l'accueil vient de `construire.py`.
+
+## Séances en anglais (`/en/`)
+
+`en/seances_en.json` décrit les séances traduites ; `python en/construire_en.py ../site livraison` fabrique les pages. Le lien de la page française vient de la clé « en » de la séance, dans `catalogue.json`.

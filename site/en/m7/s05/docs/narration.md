@@ -1,0 +1,62 @@
+# Narration — DLVA_M7_S05_EN_night
+
+- **00:07** Welcome. Every night, at about half past one, a satellite flies over Algeria.
+- **00:14** It asks nobody anything. And it sees all 69 wilayas, the provinces of Algeria, in the same way. For an economist, this is precious.
+- **00:26** But what does it really see? Towns, roads... and burning gas.
+- **00:34** At the end, you will know how to: one, find lights in a picture, with a filter.
+- **00:42** Two: tell a beautiful picture from a measurement.
+- **00:47** Three: read fourteen years of light, wilaya by wilaya.
+- **00:52** Four: separate the light of people from the light of oil and gas.
+- **01:00** Here are nine points of a picture. On the left, a small town. On the right, bright sand.
+- **01:08** The middle point is 90 in both cases. Brightness cannot tell them apart.
+- **01:15** Let us compute the contrast: the point, minus the mean of its eight neighbours.
+- **01:23** For the town: 90 minus 40 is 50. This is a light.
+- **01:28** For the sand: 90 minus 90 is zero. There is nothing. This calculation is a convolution, as in session 7.2.
+- **01:39** Let us take a NASA picture of the Earth at night. We keep Algeria, and look at its brightness.
+- **01:48** In the north, mean brightness is 32.
+- **01:52** In the south, it is 43! Is the Sahara brighter than Algiers?
+- **01:58** If we add everything up, the south would have 91% of the country's light.
+- **02:05** No! This picture was made to be beautiful. The ground is painted in, and sand is pale. We have been adding up sand.
+- **02:17** Let us apply our filter. We keep the points that are redder than their neighbours.
+- **02:25** With a small contrast, we find 790 points. But some of them are rocks.
+- **02:31** With 20: 127 points, and 74% are in the north.
+- **02:36** With 30: 87%. The north is only 12% of the country, and it has most of the lights.
+- **02:44** The filter has found the towns. But to measure, a beautiful picture is not enough. We need the file of radiances.
+- **02:56** Here are the real measurements. NASA corrects for the moon and the clouds. Then we add up, wilaya by wilaya.
+- **03:06** The light of populated areas goes from 388 to 657. That is 69% more, or 4.1% a year.
+- **03:14** And here is the light of the areas without people. We will come back to it.
+- **03:21** In 2020, the year of the pandemic, light falls by 2.9%. 46 of the 69 wilayas go down.
+- **03:29** Three years jump: 2022, 2023 and 2025. Is it activity, new lamps, or the instrument? Light alone does not say.
+- **03:41** Which wilayas shine the most, in 2025? Let us look at populated areas first.
+- **03:48** First: Ouargla, with 9.2% of the country's light.
+- **03:53** Algiers is only second!
+- **03:57** Illizi is third. Yet very few people live there.
+- **04:02** Then Oran.
+- **04:06** And Sétif.
+- **04:10** Béjaïa is nineteenth. But its light has doubled in thirteen years.
+- **04:16** Why are Ouargla and Illizi so high?
+- **04:21** Because of oil and gas. The flares burn all night long. Let us count the light of the areas without people.
+- **04:31** If we count everything, Ouargla rises to 14.7%.
+- **04:36** And Illizi moves ahead of Algiers.
+- **04:40** Algiers falls to third place.
+- **04:43** This light without people is 23% of the country's light. Ouargla and Illizi have almost two thirds of it.
+- **04:53** A researcher who forgets it is studying gas, not people.
+- **05:00** Do the dark wilayas catch up with the others? Each point is a wilaya. On the left, the darkest in 2012.
+- **05:10** On the left, Bordj Badji Mokhtar: almost 15% a year. On the right, Ouargla: almost zero.
+- **05:18** The slope is negative: the darker a wilaya is at the start, the faster it goes.
+- **05:26** This is called convergence. But be careful: it is light that converges. A village with its first street lamps is not ten times richer.
+- **05:39** Can we forecast the light of a wilaya, one year ahead? Let us try, from 2018 to 2025.
+- **05:47** Saying “same as last year”: 9% error.
+- **05:51** Adding its own past growth: 8.7.
+- **05:55** Adding the past growth of all the wilayas: 8.2.
+- **06:00** The gain is 0.8 point. Its standard error is 0.9.
+- **06:05** So it is not established. We have 69 wilayas, but only eight years, and the wilayas move together.
+- **06:16** Let us remember. A beautiful picture is not a measurement.
+- **06:22** A contrast filter erases the background, and keeps the lights.
+- **06:28** Burning gas shines more than Algiers. We must count it separately.
+- **06:35** And light is not income. So what does it measure? That is the next session.
+- **06:44** Your turn. A point is worth 70. Six of its neighbours are worth 30, and two are worth 70. What is its contrast?
+- **06:54** Then four cells of 0.2 square kilometre, with radiances 12, 3, 0.4 and 0. What is the total light?
+- **07:03** Pause the video. Here is the answer.
+- **07:07** The mean of the neighbours is 40: the contrast is 30. And the total light is 3.08.
+- **07:15** The references are in the course chapter. See you soon.

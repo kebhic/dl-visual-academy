@@ -1,0 +1,8 @@
+{
+ "m7/s05": {
+  "titre": "Algeria at Night",
+  "resume": "Every night, a satellite sees the lights of the 69 provinces of Algeria. What does it really measure? A filter computed by hand, a trap, and fourteen years of real measurements.",
+  "note": ["Real measurements of light, and a picture made for the eye.", "Light of the 69 wilayas (provinces) from 2012 to 2025: NASA Black Marble (VNP46A4), computed per wilaya by data-dz (CC BY 4.0). The NASA picture is real, but it is decorated: it is not used to measure. Borders: GeoAlgeria, © OpenStreetMap contributors (ODbL). Light is neither income nor an official statistic; part of it comes from gas flares. The hand calculations are made up."],
+  "docs": [["Course chapter", "DLVA_M7_S05_EN_course.pdf"], ["Exercises with solutions", "DLVA_M7_S05_EN_exercises.pdf"], ["Computer lab in R and Python", "DLVA_M7_S05_EN_lab.pdf"], ["Summary sheet", "DLVA_M7_S05_EN_summary.pdf"], ["Data", "lights_wilayas.csv"], ["Data", "night_algeria.csv"], ["R program", "lab_m7s05.R"], ["Python program", "lab_m7s05.py"], ["Source files (zip)", "DLVA_M7_S05_EN_sources.zip"]]
+ }
+}
