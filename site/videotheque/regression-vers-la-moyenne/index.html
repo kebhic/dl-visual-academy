@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La régression vers la moyenne · Vidéothèque</title>
+<meta name="description" content="Pourquoi les meilleurs d&#x27;un examen baissent-ils au suivant ?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="en" href="../en/regression-to-the-mean/">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../" aria-current="true">Vidéothèque</a>
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../a-propos/">À propos</a>
+    <span class="langue"><span lang="fr">FR</span><a href="../en/regression-to-the-mean/" lang="en" hreflang="en" aria-label="English">EN</a></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-statistique">
+<nav class="ariane" aria-label="Fil d’Ariane"><a href="../">Vidéothèque</a> › <a href="../#statistique">Statistique et tests</a></nav>
+<h1>La régression vers la moyenne</h1>
+<p class="vt-question">Pourquoi les meilleurs d&#x27;un examen baissent-ils au suivant ?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../media/v074/l-fr/affiche.jpg" alt=""><p><strong>Version longue bientôt sur YouTube</strong><br><a href="#court">En attendant, regardez la version d'une minute.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapitres"><h2>Chapitres</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:28</time><span>Une classe, deux examens</span></div></li><li><div><time>1:07</time><span>À la main : talent + chance</span></div></li><li><div><time>1:33</time><span>Le deuxième examen, à la main</span></div></li><li><div><time>1:59</time><span>Ce que l&#x27;on trie vraiment</span></div></li><li><div><time>2:25</time><span>La preuve (1) : la meilleure prévision</span></div></li><li><div><time>2:52</time><span>La preuve (2) : toujours vers le centre</span></div></li><li><div><time>3:31</time><span>Le vrai cas : Galton, 1886</span></div></li><li><div><time>3:57</time><span>Les enfants des grands</span></div></li><li><div><time>4:25</time><span>Et à l&#x27;envers ?</span></div></li><li><div><time>4:51</time><span>Finirons-nous tous moyens ?</span></div></li><li><div><time>5:29</time><span>Le piège du radar</span></div></li><li><div><time>5:55</time><span>Le remède : un groupe témoin</span></div></li><li><div><time>6:24</time><span>À retenir</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>La réponse courte</h2><p class="vt-reponse">Parce qu'un résultat exceptionnel contient du talent et de la chance. Le talent revient, la chance repart de zéro. Personne n'a changé.</p></section>
+<section><h2>Ce que dit la formule</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mn>2</mn></msub><mo>=</mo><mi>μ</mi><mo>+</mo><mi>ρ</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></p></div><figcaption><p>La meilleure prévision : partir de la moyenne, et ne garder que la fraction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi></semantics></math> de l'écart.</p></figcaption></figure></section>
+<section><h2>À la main</h2><ol class="vt-main"><li><p>Note = talent (10 ou 14) + chance (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn></mrow></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>2</mn></mrow></semantics></math>). Les quatre cas donnent 8, 12, 12 et 16.</p></li><li><p>Ceux qui ont eu 16 ont un talent de 14. À l'examen suivant, ils auront 16 ou 12 : 14 en moyenne.</p></li><li><p>Ceux qui ont eu 8 remontent à 10. L'écart à la moyenne passe de 4 à 2.</p></li></ol></section>
+<section><h2>Sur de vraies données</h2><p>Galton, 1886 : les parents les plus grands dépassent la moyenne de 8,4 cm, leurs enfants de 6,1 cm seulement. Et cela marche aussi dans l'autre sens.</p></section>
+<section><h2>À garder en tête</h2><p>Un remède donné aux pires cas semble toujours marcher. Avant d'y croire, demandez où est le groupe témoin.</p></section>
+
+<details class="bloc"><summary>Le texte du film, chapitre par chapitre</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Les vingt meilleurs du premier examen. Au second… ils baissent. Se sont-ils relâchés ?</p><p>Les vingt derniers, eux, remontent. Miracle ? Non. Personne n&#x27;a rien changé. C&#x27;est mathématique.</p><h3>0:28 · Une classe, deux examens</h3><p>Une classe simulée : 200 élèves, deux examens, aucun changement. Moyenne : 12 les deux fois.</p><p>Les 20 premiers passent de 16,7 à 14,4. Les 20 derniers remontent de 7,5 à 9,7.</p><p>Un professeur félicite les premiers : ils baissent. Il gronde les derniers : ils montent. Il conclut : punir marche. Erreur !</p><h3>1:07 · À la main : talent + chance</h3><p>Un modèle tout simple. Note = talent + chance. Talent : 10 ou 14. Chance du jour : −2 ou +2, à pile ou face.</p><p>Quatre cas, aussi fréquents les uns que les autres : 8, 12, 12 et 16. Qui obtient 16 ? Seulement les talentueux chanceux.</p><h3>1:33 · Le deuxième examen, à la main</h3><p>Prenons ceux qui ont eu 16. Leur talent reste : 14. Leur chance est retirée au sort : 16 ou 12. En moyenne, 14.</p><p>Même calcul pour ceux qui ont eu 8 : ils remontent à 10. L&#x27;écart à la moyenne passe de 4 à 2. Divisé par deux.</p><h3>1:59 · Ce que l&#x27;on trie vraiment</h3><p>Choisir les meilleurs, c&#x27;est choisir du talent… et de la chance. Dans notre classe, les 20 premiers ont 14,1 de talent, pas 16,7.</p><p>À l&#x27;examen suivant, le talent revient. La chance, non : elle repart de zéro. Il ne reste que 14,4. Rien ne s&#x27;est cassé.</p><h3>2:25 · La preuve (1) : la meilleure prévision</h3><p>Mesurons les écarts en unités standard : moyenne 0, écart-type 1. On prévoit z₂ par une fraction b de z₁. Quelle fraction ?</p><p>L&#x27;erreur carrée moyenne est une parabole en b. Son minimum : b = ρ, la corrélation. Pas 1 : ρ !</p><h3>2:52 · La preuve (2) : toujours vers le centre</h3><p>Pourquoi un rapprochement ? Un carré n&#x27;est jamais négatif : 2 − 2ρ ≥ 0. Donc ρ ne dépasse jamais 1.</p><p>La droite des prévisions, en ambre, est toujours moins raide que la diagonale. Moins il y a de lien, plus elle se couche.</p><p>En unités d&#x27;origine : partir de la moyenne, garder la fraction ρ de l&#x27;écart. Notre 16 devient 14.</p><h3>3:31 · Le vrai cas : Galton, 1886</h3><p>En 1886, Francis Galton compare la taille des parents et celle de leurs enfants adultes : 934 enfants, 205 familles.</p><p>Les moyennes sont presque identiques : 175,8 et 175,9 cm. Si l&#x27;enfant copiait ses parents, les points suivraient la diagonale.</p><h3>3:57 · Les enfants des grands</h3><p>Prenons les parents les plus grands : 8,4 cm au-dessus de la moyenne. Leurs enfants : seulement 6,1 cm au-dessus.</p><p>Chaque tranche raconte la même chose. La droite a pour pente 0,71, pas 1. Galton l&#x27;appelle régression. Le mot est resté !</p><h3>4:25 · Et à l&#x27;envers ?</h3><p>Retournons la question. Les enfants les plus grands : 11 cm au-dessus de la moyenne. Leurs parents ? Seulement 4,8 cm.</p><p>La régression marche dans les deux sens du temps. Ce n&#x27;est donc pas une force qui tire vers le centre : c&#x27;est l&#x27;effet du tri.</p><h3>4:51 · Finirons-nous tous moyens ?</h3><p>Si les extrêmes reviennent au centre, la classe va-t-elle se tasser ? Oui, si l&#x27;on s&#x27;en tenait aux prévisions.</p><p>Mais une nouvelle chance disperse à nouveau tout le monde. D&#x27;autres élèves deviennent exceptionnels.</p><p>Le compte est exact : ρ² venant du passé, plus 1 − ρ² de nouveauté, égale 1. La dispersion ne bouge pas.</p><h3>5:29 · Le piège du radar</h3><p>400 carrefours simulés. On repère les 20 pires de l&#x27;année : 231 accidents. On y installe… rien du tout.</p><p>L&#x27;année suivante : 147 accidents. Moins 36 %, sans rien faire ! Avec un radar, on aurait crié victoire.</p><h3>5:55 · Le remède : un groupe témoin</h3><p>Des carrefours à 11 accidents. On tire au sort : la moitié reçoit un radar, l&#x27;autre moitié non. Voilà le témoin.</p><p>Le témoin tombe seul à 7,5. Avec radar : 6. Avant–après, on croirait à −45 %. Le vrai effet : 1,5 sur 7,5, soit −20 %.</p><h3>6:24 · À retenir</h3><p>Une idée : un résultat exceptionnel contient du talent et de la chance. La chance ne se répète pas sur commande.</p><p>Un calcul : partir de la moyenne, garder la fraction ρ de l&#x27;écart.</p><p>Un réflexe : avant de féliciter un remède, demander où est le groupe témoin.</p><p>Et vous, quel « miracle » n&#x27;était qu&#x27;un retour à la moyenne ?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>En une minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../media/v074/s-fr/affiche.jpg" data-hls="../../media/v074/s-fr/index.m3u8" aria-label="La régression vers la moyenne (en une minute)"></video><button class="vt-lancer" type="button" aria-label="Lancer la vidéo"><span></span></button></div><noscript><p>Activez JavaScript pour lire la vidéo.</p></noscript><p class="vt-erreur" hidden>Cette vidéo ne se charge pas. Vérifiez votre connexion, puis rechargez la page.</p><p>La même idée, en version courte, à partager sur un téléphone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../paradoxe-de-simpson/"><small>Sujet précédent</small><br>Le paradoxe de Simpson</a><a class="suiv" href="../paradoxe-de-stein/"><small>Sujet suivant</small><br>Le paradoxe de Stein</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/videotheque.js" defer></script>
+</body>
+</html>

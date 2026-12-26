@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simpson&#x27;s paradox · Video library</title>
+<meta name="description" content="Can you win in every group, and lose overall?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../paradoxe-de-simpson/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../paradoxe-de-simpson/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-statistique">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#statistique">Statistics and testing</a></nav>
+<h1>Simpson&#x27;s paradox</h1>
+<p class="vt-question">Can you win in every group, and lose overall?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v073/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:28</time><span>Two hospitals: which one to choose?</span></div></li><li><div><time>0:51</time><span>By hand: splitting the cases</span></div></li><li><div><time>1:28</time><span>The trap: who treats whom?</span></div></li><li><div><time>1:54</time><span>The proof (1): a weighted average</span></div></li><li><div><time>2:20</time><span>The proof (2): with arrows</span></div></li><li><div><time>2:59</time><span>With an equal mix, no more paradox</span></div></li><li><div><time>3:24</time><span>The real case: Berkeley, 1973</span></div></li><li><div><time>3:50</time><span>Department by department</span></div></li><li><div><time>4:16</time><span>The key: where each group applied</span></div></li><li><div><time>4:42</time><span>With equal applications</span></div></li><li><div><time>5:20</time><span>The same trap with a line</span></div></li><li><div><time>5:46</time><span>Should we always split?</span></div></li><li><div><time>6:23</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">Yes, if the mixes are different. A total also compares who was treated, not just the results. With equal mixes, the reversal disappears.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>t</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>t</mi><mn>2</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></p></div><figcaption><p>The overall rate is a weighted average of each group's rate. It is the weights that deceive.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>Mild cases: hospital A cures 90%, B 80%. Severe cases: A cures 30%, B 20%. A wins twice.</p></li><li><p>But A receives 80% severe cases: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.2</mn><mo>×</mo><mn>90</mn><mo>+</mo><mn>0.8</mn><mo>×</mo><mn>30</mn><mo>=</mo><mn>42</mn><mi>%</mi></mrow></semantics></math> cured.</p></li><li><p>B receives 80% mild cases: <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8</mn><mo>×</mo><mn>80</mn><mo>+</mo><mn>0.2</mn><mo>×</mo><mn>20</mn><mo>=</mo><mn>68</mn><mi>%</mi></mrow></semantics></math>.</span> A loses overall.</p></li></ol></section>
+<section><h2>On real data</h2><p>Berkeley, 1973: 45% of men admitted, 30% of women. But in four departments out of six, women do better. They mostly applied where almost everyone is refused.</p></section>
+<section><h2>Keep in mind</h2><p>Splitting is not always right: it all depends on what causes what. And the Berkeley figures do not say why the applications were so different.</p></section>
+<section><h2>Going deeper in the course (in French)</h2><ul class="vt-aussi" lang="fr"><li><a href="../../../modules/m6/s06/">Module 6, Prévoir n&#x27;est pas expliquer</a></li></ul></section>
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Berkeley, 1973. 45% of male applicants admitted to the six largest departments. And only 30% of the women.</p><p>Look department by department… and the gap vanishes. It even flips, four times out of six. Magic? No: averages.</p><h3>0:28 · Two hospitals: which one to choose?</h3><p>Two hospitals, 100 patients each. A made-up example. Hospital A: 42 cured. Hospital B: 68 cured.</p><p>The choice seems obvious: B, by far. Really?</p><h3>0:51 · By hand: splitting the cases</h3><p>Let us split the patients. Mild cases: A cures 18 out of 20, that is 90%. B, 64 out of 80: 80%. A is better.</p><p>Severe cases: A cures 24 out of 80, that is 30%. B, 4 out of 20: 20%. A is better again!</p><p>A wins on mild cases. A wins on severe cases. And A loses overall. This is Simpson&#x27;s paradox.</p><h3>1:28 · The trap: who treats whom?</h3><p>Look at the mix. A mostly receives severe cases: 80 out of 100. B mostly receives mild cases: 80 out of 100.</p><p>A is not worse: it does the hard work. The total does not compare two hospitals, but two sets of patients.</p><h3>1:54 · The proof (1): a weighted average</h3><p>The overall rate is a weighted average: each rate counts according to its number of cases. For A: 0.2 times 90, plus 0.8 times 30, that is 42.</p><p>On the axis, A can slide from 30 to 90. B, from 20 to 80. The two ranges overlap: the mix decides who comes first.</p><h3>2:20 · The proof (2): with arrows</h3><p>A group becomes an arrow: patients to the right, cured upward. Its slope is the rate. Steeper means better.</p><p>Each amber arrow is steeper than the matching blue one. A wins twice.</p><p>Put them end to end. The total is the sum of the arrows. And this time, the blue one is steeper! No contradiction: just geometry.</p><h3>2:59 · With an equal mix, no more paradox</h3><p>Give both hospitals the same patients: half mild, half severe. A: 60%. B: 50%. Order is restored.</p><p>And whatever the mix, as long as it is shared, A stays 10 points ahead. A reversal requires different mixes. That is the key.</p><h3>3:24 · The real case: Berkeley, 1973</h3><p>Fall 1973, the six largest departments: 4,526 applications. Men: 1,198 admitted out of 2,691. Women: 557 out of 1,835.</p><p>45% against 30: a 14-point gap. This is not luck. It looks very much like discrimination.</p><h3>3:50 · Department by department</h3><p>But each department decides on its own. Let us open all six. Department A: men 62%, women 82%. B: 63 against 68.</p><p>In four departments out of six, women do better. In the other two, the gap is 3 to 4 points. Where did the 14 points go?</p><h3>4:16 · The key: where each group applied</h3><p>Departments A and B admit nearly two thirds of applicants. Half of the men apply there. And 7% of the women.</p><p>Women mostly apply where most people are rejected: C, D, E, F. Like hospital A, they face the hard cases.</p><h3>4:42 · With equal applications</h3><p>Let us redo the total, with the same mix of departments for everyone. This is called standardizing.</p><p>Men: 39%. Women: 43%. The gap has not only vanished: it has changed sign.</p><p>One question remains that the numbers do not settle: why these different choices? Inequality may have arisen long before the admissions committee.</p><h3>5:20 · The same trap with a line</h3><p>342 penguins. Bill length, bill depth. The line goes down: the longer the bill, the thinner it would be?</p><p>Let us color the three species. In each one, the line goes up! Mixing the species manufactured a false trend.</p><h3>5:46 · Should we always split?</h3><p>No! It all depends on what causes what. Severity drives both the hospital and recovery: it is a common cause. There, we must split.</p><p>But if a treatment works by lowering blood pressure, splitting by blood pressure erases its effect. There, the total is right.</p><p>Numbers alone do not say which table to believe. We need a causal story, and common sense.</p><h3>6:23 · Key takeaways</h3><p>One idea: a total blends the rates… and the mixes. It can tell the opposite of the groups.</p><p>One computation: the total is a weighted average. Same mix, never a reversal.</p><p>One limit: splitting is not always right. We must know what causes what.</p><p>And you, which overall figure deserves to be split?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v073/s-en/affiche.jpg" data-hls="../../../media/v073/s-en/index.m3u8" aria-label="Simpson&#x27;s paradox (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/correlation/"><small>Previous topic</small><br>Correlation</a><a class="suiv" href="../../en/regression-to-the-mean/"><small>Next topic</small><br>Regression to the mean</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The bootstrap · Video library</title>
+<meta name="description" content="Can a study be repeated a thousand times with the same data?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../bootstrap/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../bootstrap/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-statistique">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#statistique">Statistics and testing</a></nav>
+<h1>The bootstrap</h1>
+<p class="vt-question">Can a study be repeated a thousand times with the same data?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v068/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:28</time><span>The dream: starting all over</span></div></li><li><div><time>1:04</time><span>The idea: draw with replacement</span></div></li><li><div><time>1:30</time><span>By hand: the 27 possible draws</span></div></li><li><div><time>1:56</time><span>The proof: for the mean, it is exact</span></div></li><li><div><time>2:34</time><span>Who is missing? The proof of the 63%</span></div></li><li><div><time>3:10</time><span>Let us check: 100 values, 100 draws</span></div></li><li><div><time>3:35</time><span>No simple formula: the median</span></div></li><li><div><time>4:01</time><span>The real case: 15 law schools</span></div></li><li><div><time>4:27</time><span>Ten thousand clouds, from 15 points</span></div></li><li><div><time>4:53</time><span>The interval: cutting both ends</span></div></li><li><div><time>5:30</time><span>The truth revealed: all 82 schools</span></div></li><li><div><time>6:09</time><span>The limits: what it cannot invent</span></div></li><li><div><time>6:36</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">Yes, by drawing from it with replacement. The sample plays the part of the population, and the spread of the results measures the doubt, with no formula.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo minsize="1.8" maxsize="1.8" stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><msup><mo minsize="1.8" maxsize="1.8" stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mspace width="0.222em"></mspace><mo>→</mo><mspace width="0.222em"></mspace><mfrac><mn>1</mn><mi>e</mi></mfrac><mo>≈</mo><mn>0.368</mn></mrow></semantics></math></p></div><figcaption><p>The share of observations left out of each draw. So each one contains about 63% of them.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>Three waiting times: 2, 3 and 7 minutes. Drawing three times with replacement gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mn>3</mn></msup><mo>=</mo><mn>27</mn></mrow></semantics></math> possible draws.</p></li><li><p>Their averages go from 2 to 7, and gather around 4. Their standard deviation is 1.25.</p></li><li><p>The formula gives the same: <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>3</mn><mi>/</mi><mn>3</mn></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>14</mn><mi>/</mi><mn>9</mn></mrow></msqrt><mo>≈</mo><mn>1.25</mn></mrow></semantics></math>.</span></p></li></ol></section>
+<section><h2>On real data</h2><p>15 American law schools. The correlation between the entry test and grades is 0.776, and the bootstrap gives an interval from 0.45 to 0.96. The true value, which is known, is 0.760.</p></section>
+<section><h2>Keep in mind</h2><p>The bootstrap does not invent new values. If the sample is badly chosen, a thousand draws change nothing. And for a time series, whole blocks must be drawn.</p></section>
+
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>One single survey, one single result. Is it solid? To find out, we would have to start all over… a thousand times.</p><p>In 1979, Bradley Efron publishes an almost magical idea: start over a thousand times… with the same data.</p><h3>0:28 · The dream: starting all over</h3><p>Here is a population. We take a sample from it, and compute its mean. Another sample would give another mean.</p><p>With many samples, we would see the mean tremble. The width of this trembling is the doubt: the standard error. A simulation.</p><p>But in real life, we have only one sample. The rest is invisible.</p><h3>1:04 · The idea: draw with replacement</h3><p>Three waits at a counter: 2, 3 and 7 minutes. A made-up example. Put them in a bag, and draw three times, putting the marble back.</p><p>Some values come out twice, others never. Each draw is a new sample, with its own mean.</p><h3>1:30 · By hand: the 27 possible draws</h3><p>Three choices, three times: 3 times 3 times 3, that is 27 possible draws, all equally likely. Here they are, all of them.</p><p>Stack up their means. They run from 2 to 7, and gather around 4, the mean of the data. Their standard deviation: 1.25 minutes.</p><h3>1:56 · The proof: for the mean, it is exact</h3><p>A random draw from the bag has the variance of the data. Here: 4, plus 1, plus 9, divided by 3, that is 14 thirds.</p><p>The draws are independent: their variances add up. When we divide the sum by n, the variance is divided by n squared.</p><p>What remains is the variance divided by n: 14 ninths. Its square root is 1.25. Exactly what the 27 draws had found.</p><h3>2:34 · Who is missing? The proof of the 63%</h3><p>Follow one single value among n. At each draw, we miss it with chance 1 minus 1 over n. Over n draws, we multiply n times.</p><p>As n grows, the logarithm tends to minus 1. So the chance of being forgotten tends to 1 over e: 36.8%.</p><p>So each draw contains about 63% of the observations. The others are repeats.</p><h3>3:10 · Let us check: 100 values, 100 draws</h3><p>One hundred cells, one hundred draws. Each draw lights up a cell, or lands on a cell already lit.</p><p>Result: 63 cells lit, 37 forgotten. Theory said 63.4. This mix of gaps and repeats is what creates the variation.</p><h3>3:35 · No simple formula: the median</h3><p>For the mean, a formula existed. For the median, the middle value, it is much trickier. The bootstrap does not change.</p><p>Same 27 draws. We read the middle of each one: 7 times 2, 13 times 3, 7 times 7. That is the uncertainty of the median.</p><h3>4:01 · The real case: 15 law schools</h3><p>Fifteen US law schools, drawn at random. Across, the entrance test score; up, the average grade.</p><p>The two go together: the correlation is 0.776. But with only 15 points, can we trust it?</p><h3>4:27 · Ten thousand clouds, from 15 points</h3><p>We draw 15 schools out of the 15, with replacement. The cloud changes, the line tilts, and so does the correlation. We write it down.</p><p>And we start again 10,000 times. The standard deviation of all these correlations gives the doubt: about 0.13.</p><h3>4:53 · The interval: cutting both ends</h3><p>Sort the 10,000 correlations from smallest to largest. We cut 2.5% on each side.</p><p>95% of the draws remain: from 0.45 to 0.96. The histogram is skewed: so is the interval, without being asked.</p><p>Verdict: zero is far outside, so having no link is very implausible. But the strength of the link remains very uncertain.</p><h3>5:30 · The truth revealed: all 82 schools</h3><p>Here, we can cheat: the whole population is known, 82 schools. Its true correlation: 0.760. It is indeed inside the interval.</p><p>Let us draw 10,000 real samples of 15. Their actual doubt: 0.12. The bootstrap said 0.13, seeing only 15 points.</p><p>And the interval? Redone on 1,500 samples, it contains the truth 92 times out of 100. A bit less than the 95 promised: 15 points is not much.</p><h3>6:09 · The limits: what it cannot invent</h3><p>First, the maximum. In 19 draws out of 27, it stays stuck at 7. And it never exceeds 7: the bootstrap does not invent new values.</p><p>Another trap: time series. Drawing dates one by one breaks the memory of the series. We must draw whole blocks.</p><h3>6:36 · Key takeaways</h3><p>One idea: the sample plays the part of the population. We draw with replacement from it.</p><p>One computation: the spread of the results measures the doubt. And each draw sees about 63% of the data.</p><p>One limit: if the sample is badly chosen or tiny, a thousand draws will not fix it.</p><p>And you, which result would you like to put to the test?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v068/s-en/affiche.jpg" data-hls="../../../media/v068/s-en/index.m3u8" aria-label="The bootstrap (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/confidence-interval/"><small>Previous topic</small><br>The confidence interval</a><a class="suiv" href="../../en/p-value/"><small>Next topic</small><br>The p-value</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

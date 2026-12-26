@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le test t de Student · Vidéothèque</title>
+<meta name="description" content="Dix patients seulement. Peut-on conclure ?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="en" href="../en/t-test/">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../" aria-current="true">Vidéothèque</a>
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../a-propos/">À propos</a>
+    <span class="langue"><span lang="fr">FR</span><a href="../en/t-test/" lang="en" hreflang="en" aria-label="English">EN</a></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-statistique">
+<nav class="ariane" aria-label="Fil d’Ariane"><a href="../">Vidéothèque</a> › <a href="../#statistique">Statistique et tests</a></nav>
+<h1>Le test t de Student</h1>
+<p class="vt-question">Dix patients seulement. Peut-on conclure ?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../media/v087/l-fr/affiche.jpg" alt=""><p><strong>Version longue bientôt sur YouTube</strong><br><a href="#court">En attendant, regardez la version d'une minute.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapitres"><h2>Chapitres</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:28</time><span>Le problème des petits nombres</span></div></li><li><div><time>0:59</time><span>À la main : moyenne et dispersion</span></div></li><li><div><time>1:29</time><span>À la main : le rapport t</span></div></li><li><div><time>2:00</time><span>La preuve (1) : des queues plus épaisses</span></div></li><li><div><time>2:31</time><span>La preuve (2) : t est un angle</span></div></li><li><div><time>3:03</time><span>La preuve (3) : la sphère du hasard</span></div></li><li><div><time>3:35</time><span>La table de Student</span></div></li><li><div><time>4:05</time><span>Le vrai cas : dix patients, deux produits</span></div></li><li><div><time>4:35</time><span>Le bon calcul : par paires</span></div></li><li><div><time>5:06</time><span>Le mauvais calcul : tout mélanger</span></div></li><li><div><time>5:37</time><span>Dire l&#x27;effet, pas seulement oui ou non</span></div></li><li><div><time>6:08</time><span>Le piège : une seule valeur étrange</span></div></li><li><div><time>6:38</time><span>À retenir</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>La réponse courte</h2><p class="vt-reponse">Oui, à condition d'être plus sévère. Avec peu de mesures, la dispersion est mal connue, et le seuil monte. Comparer chacun à soi-même change tout.</p></section>
+<section><h2>Ce que dit la formule</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mover><mi>x</mi><mo accent="true">‾</mo></mover><mrow><mi>s</mi><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow></semantics></math></p></div><figcaption><p>La moyenne divisée par son erreur type, à comparer au seuil de Student à <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></semantics></math> degrés de liberté.</p></figcaption></figure></section>
+<section><h2>À la main</h2><ol class="vt-main"><li><p>Cinq élèves gagnent 1, 3, 4, 5 et 7 points. Moyenne : 4.</p></li><li><p>Les carrés des écarts font 20. Variance : <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>/</mi><mn>4</mn><mo>=</mo><mn>5</mn></mrow></semantics></math>.</span> Erreur type : <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>5</mn><mi>/</mi><mn>5</mn></mrow></msqrt><mo>=</mo><mn>1</mn></mrow></semantics></math>.</span></p></li><li><p>Donc <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>4</mn><mi>/</mi><mn>1</mn><mo>=</mo><mn>4</mn></mrow></semantics></math>.</span> Le seuil est 2,78 avec cinq mesures, et non 1,96 : on conclut quand même à un effet.</p></li></ol></section>
+<section><h2>Sur de vraies données</h2><p>L'exemple de Student, 1908 : dix patients, deux produits pour dormir. Par paires, t = 4,06 : le second fait gagner 1,58 heure de plus. En mélangeant tout, t = 1,86 : on ne voit plus rien.</p></section>
+<section><h2>À garder en tête</h2><p>Une seule valeur étrange peut faire monter ou descendre t. Avec peu de données, dessinez toujours les points avant de calculer.</p></section>
+<section><h2>Pour approfondir dans le cours</h2><ul class="vt-aussi" lang="fr"><li><a href="../../modules/m0/s05/">Module 0, Les moindres carrés : estimer, tester, prévoir</a></li></ul></section>
+<details class="bloc"><summary>Le texte du film, chapitre par chapitre</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Dix patients seulement. Un produit les fait-il dormir plus qu&#x27;un autre ? Avec si peu de données, peut-on conclure ?</p><p>En 1908, un employé de la brasserie Guinness trouve la réponse. Il signe d&#x27;un pseudonyme : Student.</p><h3>0:28 · Le problème des petits nombres</h3><p>Pour juger une moyenne, il faut connaître la dispersion des données. Avec mille mesures, on l&#x27;estime bien. Avec cinq, c&#x27;est une loterie.</p><p>Ici, le vrai écart type vaut 1. Estimé sur cinq mesures, il va couramment de 0,42 à 1,55. Trop petit, il fait croire à un exploit.</p><h3>0:59 · À la main : moyenne et dispersion</h3><p>Cinq élèves révisent. Points gagnés : 1, 3, 4, 5 et 7. Moyenne : 20 divisé par 5, soit 4. Est-ce plus que zéro, pour de bon ?</p><p>Les écarts à la moyenne : −3, −1, 0, 1, 3. Leurs carrés font 20. Divisés par 4, c&#x27;est-à-dire n − 1 : la variance vaut 5.</p><h3>1:29 · À la main : le rapport t</h3><p>Une moyenne de n mesures bouge moins qu&#x27;une seule : on divise la variance par n. 5 / 5 = 1, et la racine de 1 vaut 1. C&#x27;est l&#x27;erreur type.</p><p>Le rapport : 4 / 1, donc t = 4. La cloche dirait : seuil 1,96. Mais avec cinq mesures, le bon seuil est 2,78. On le dépasse : on conclut à un effet.</p><h3>2:00 · La preuve (1) : des queues plus épaisses</h3><p>Jouons au hasard pur, avec cinq mesures. Si l&#x27;on connaît le vrai écart type, le rapport suit la cloche : il dépasse 1,96 dans 5 % des cas.</p><p>Si on l&#x27;estime, il dépasse 1,96 dans 12 % des cas ! Quand s tombe trop petit, t s&#x27;envole. Utiliser 1,96, c&#x27;est plus que doubler les fausses alertes.</p><h3>2:31 · La preuve (2) : t est un angle</h3><p>Voyons nos cinq mesures comme une flèche. Une part suit la direction « tous égaux » : c&#x27;est la moyenne. L&#x27;autre, perpendiculaire : la dispersion.</p><p>Alors t ne dépend que de l&#x27;angle entre la flèche et cette direction. Petit angle : grand t. Ici 26,6 degrés, et t = 2 × 2 = 4.</p><h3>3:03 · La preuve (3) : la sphère du hasard</h3><p>Sans effet, la flèche pointe dans n&#x27;importe quelle direction. Avec trois mesures, son bout tombe sur une sphère. Le danger : les calottes.</p><p>Archimède l&#x27;a montré : l&#x27;aire d&#x27;une tranche ne dépend que de sa hauteur. Donc la chance vaut 1 − cos θ. Pour 5 %, il faut t = 4,30.</p><h3>3:35 · La table de Student</h3><p>Chaque taille d&#x27;échantillon a sa courbe. Avec n − 1 petit, les queues sont épaisses et le seuil monte. Une seule valeur libre : 12,7 !</p><p>Quand les données s&#x27;accumulent, la courbe rejoint la cloche, et le seuil redescend vers 1,96. À trente mesures, il vaut déjà 2,05.</p><h3>4:05 · Le vrai cas : dix patients, deux produits</h3><p>Une étude de 1905, reprise par Student. Chaque patient essaie les deux produits. On note les heures gagnées par rapport à une nuit normale.</p><p>En moyenne : 0,75 heure avec A, 2,33 heures avec B. Mais les patients sont très différents entre eux. B est-il vraiment meilleur ?</p><h3>4:35 · Le bon calcul : par paires</h3><p>Le bon réflexe : pour chaque patient, on prend la différence B − A. Le tempérament du patient disparaît. Restent dix nombres.</p><p>Moyenne 1,58. Erreur type 1,23 / √10 = 0,39. Donc t = 4,06, pour un seuil de 2,26. Le hasard seul : moins de 3 fois sur 1 000.</p><h3>5:06 · Le mauvais calcul : tout mélanger</h3><p>Oublions maintenant qui est qui : dix valeurs d&#x27;un côté, dix de l&#x27;autre. L&#x27;écart est le même, 1,58. Mais l&#x27;erreur type double : 0,85.</p><p>t tombe à 1,86, sous le seuil de 2,10. On ne conclut plus rien ! La différence entre patients noie l&#x27;effet. Comparer chacun à soi-même change tout.</p><h3>5:37 · Dire l&#x27;effet, pas seulement oui ou non</h3><p>Un test répond oui ou non. Mieux : donner une fourchette. 1,58 plus ou moins 2,26 fois 0,39 : de 0,70 à 2,46 heures de sommeil en plus.</p><p>Avec 1,96, on aurait annoncé 0,82 à 2,34 : trop beau. La loi de Student élargit la fourchette juste ce qu&#x27;il faut. C&#x27;est le prix des petits nombres.</p><h3>6:08 · Le piège : une seule valeur étrange</h3><p>Le patient 9 a gagné 4,6 heures, bien plus que les autres. Sans lui, la moyenne baisse à 1,24. Et t ? Il monte de 4,06 à 5,66 !</p><p>Paradoxe : une valeur extrême gonfle la dispersion plus que la moyenne. Avec peu de données, dessinez toujours les points avant de calculer.</p><h3>6:38 · À retenir</h3><p>Un rapport : la moyenne divisée par son erreur type.</p><p>Une loi : estimer la dispersion épaissit les queues, donc le seuil monte.</p><p>Un réflexe : comparez chacun à soi-même quand c&#x27;est possible.</p><p>Et vous, que testeriez-vous avec dix mesures ?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>En une minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../media/v087/s-fr/affiche.jpg" data-hls="../../media/v087/s-fr/index.m3u8" aria-label="Le test t de Student (en une minute)"></video><button class="vt-lancer" type="button" aria-label="Lancer la vidéo"><span></span></button></div><noscript><p>Activez JavaScript pour lire la vidéo.</p></noscript><p class="vt-erreur" hidden>Cette vidéo ne se charge pas. Vérifiez votre connexion, puis rechargez la page.</p><p>La même idée, en version courte, à partager sur un téléphone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../p-valeur/"><small>Sujet précédent</small><br>La p-valeur</a><a class="suiv" href="../test-du-khi-deux/"><small>Sujet suivant</small><br>Le test du khi-deux</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/videotheque.js" defer></script>
+</body>
+</html>

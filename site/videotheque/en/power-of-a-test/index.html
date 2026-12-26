@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The power of a test · Video library</title>
+<meta name="description" content="Ten teams study a very real effect. Why do half of them find nothing?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../puissance-d-un-test/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../puissance-d-un-test/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-statistique">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#statistique">Statistics and testing</a></nav>
+<h1>The power of a test</h1>
+<p class="vt-question">Ten teams study a very real effect. Why do half of them find nothing?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v088/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:28</time><span>Two ways to be wrong</span></div></li><li><div><time>0:59</time><span>By hand: the luck in an average</span></div></li><li><div><time>1:29</time><span>By hand: a coin toss</span></div></li><li><div><time>2:00</time><span>The proof (1): two bells moving apart</span></div></li><li><div><time>2:32</time><span>The proof (2): the sample size formula</span></div></li><li><div><time>3:04</time><span>The square law</span></div></li><li><div><time>3:34</time><span>Three levers</span></div></li><li><div><time>4:04</time><span>The real case: 22,071 physicians</span></div></li><li><div><time>4:35</time><span>What if the trial had been smaller?</span></div></li><li><div><time>5:07</time><span>A hundred small trials</span></div></li><li><div><time>5:38</time><span>The winner&#x27;s curse</span></div></li><li><div><time>6:09</time><span>The trap: “not significant”</span></div></li><li><div><time>6:40</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">Because their studies are too small. Power is the chance of seeing an effect that exists. It is computed before collecting data, never after.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.96</mn><mo>+</mo><mn>0.84</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>σ</mi></mrow><mi>δ</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></semantics></math></p></div><figcaption><p>The size needed for 80% power, at the 5% level. The effect <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi></semantics></math> is squared: half as large, four times as much data.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>A method adds 2 points, with a spread of 4. With 16 students, the standard error is <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><msqrt><mn>16</mn></msqrt><mo>=</mo><mn>1</mn></mrow></semantics></math>.</span></p></li><li><p>You must exceed 1.96, and the true mean is at 2: you succeed 52 times in 100, a coin toss.</p></li><li><p>For 80% power: <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2.8</mn><mo>×</mo><mn>4</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>≈</mo><mn>31.4</mn></mrow></semantics></math>.</span> It took 32 students.</p></li></ol></section>
+<section><h2>On real data</h2><p>The aspirin trial: 22,071 physicians, and a very clear effect. With 1,000 per group, it would have been seen only one time in three.</p></section>
+<section><h2>Keep in mind</h2><p>“Not significant” does not mean “no effect”. And small studies that succeed exaggerate: here, the reported effect would be inflated by 70%. This page is about statistics, not treatment.</p></section>
+
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Ten teams study the same effect, and it is perfectly real. Yet half of them conclude… nothing.</p><p>Nobody cheated. Their studies were simply too small. How much data did they need? It can be computed.</p><h3>0:28 · Two ways to be wrong</h3><p>Think of a smoke detector. It can ring with no fire: a false alarm. We set this risk in advance, usually at 5%.</p><p>It can also stay silent during a fire: a missed effect. Power is the chance that it rings when there really is a fire.</p><h3>0:59 · By hand: the luck in an average</h3><p>A study method truly brings 2 points. But pupils vary a lot: their spread is 4 points.</p><p>We measure 16 pupils. The average varies less than one pupil: 4 divided by √16, or 1 point. It is four times more precise.</p><h3>1:29 · By hand: a coin toss</h3><p>With no effect, the average falls around zero. At a 5% risk, we only conclude beyond 1.96 standard errors.</p><p>But the true average is centred on 2, just past the threshold. It exceeds it 52 times in 100. The study is worth a coin toss!</p><h3>2:00 · The proof (1): two bells moving apart</h3><p>With more data, the standard error shrinks. Measured in that unit, the bells move apart: their distance is δ√n / σ.</p><p>The green part, beyond the threshold, is the power. It goes from 17% with 4 pupils to 81% with 32.</p><h3>2:32 · The proof (2): the sample size formula</h3><p>We want 80% power. Go from the blue centre to the threshold: 1.96. Then from there to the yellow centre: 0.84, as 80% of the bell lies to the right.</p><p>Total: 2.80. Solve for n and square: 7.85 times (4 / 2)², or 31.4. So we needed 32 pupils, not 16.</p><h3>3:04 · The square law</h3><p>The effect is squared, under the fraction. A large effect of 4 points shows with 8 pupils. An effect of 2 points needs 32.</p><p>And an effect of a single point? 126 pupils! Half the size, four times the data. Subtle effects are expensive.</p><h3>3:34 · Three levers</h3><p>Power rises with n, then flattens. First lever: more data. Second: less noise. Halve the noise: 8 pupils are enough.</p><p>Third lever: the false alarm risk. Stricter, at 1%, we need 47 pupils. You never win on both sides for free.</p><h3>4:04 · The real case: 22,071 physicians</h3><p>United States, 1980s. Half of the volunteer physicians take aspirin, the others a placebo. Heart attacks are counted for about five years.</p><p>Placebo: 189 heart attacks, or 1.71%. Aspirin: 104, or 0.94%. The gap, 0.77 points, is 5 standard errors: a very clear effect.</p><h3>4:35 · What if the trial had been smaller?</h3><p>Suppose 0.77 points is the true effect. With 1,000 physicians per group, already an impressive trial, power is only 33%!</p><p>It takes about 3,500 per group to reach 80%. The real trial, with 11,000, had more than a 99% chance to see it.</p><h3>5:07 · A hundred small trials</h3><p>Let us simulate a hundred trials with 1,000 physicians per group and the same real effect. Each dot is one trial, placed at the gap it observes.</p><p>Only 28 in 100 detect the effect; theory predicts 33. The others would wrongly conclude that aspirin changes nothing.</p><h3>5:38 · The winner&#x27;s curse</h3><p>Worse: to pass the threshold, a small trial must be lucky. Those that succeed announce 1.32 points on average, instead of 0.77.</p><p>So the published effect is inflated by 70%. In 2013, one team put the median power of studies in neuroscience at 21%.</p><h3>6:09 · The trap: “not significant”</h3><p>“Not significant” does not mean “no effect”. Look at the range: when very wide, it only says “we do not know”.</p><p>Narrow and close to zero, it truly says “negligible effect”. Conversely, a giant sample makes an unimportant effect significant.</p><h3>6:40 · Key takeaways</h3><p>Power: the chance of seeing an effect that truly exists.</p><p>The square law: half the effect, four times the data.</p><p>One reflex: compute n before collecting data, never after.</p><p>And you, are your studies large enough?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v088/s-en/affiche.jpg" data-hls="../../../media/v088/s-en/index.m3u8" aria-label="The power of a test (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/analysis-of-variance/"><small>Previous topic</small><br>Analysis of variance</a><a class="suiv" href="../../en/multiple-testing/"><small>Next topic</small><br>Multiple testing</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

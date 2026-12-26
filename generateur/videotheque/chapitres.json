@@ -11788,5 +11788,3775 @@
 ]
 }
 ]
+},
+"046": {
+"dur": 448.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Dix lancers. Sept piles, trois faces.",
+"Ten tosses. Seven heads, three tails."
+],
+[
+6.0,
+"Quelle est la vraie probabilité de pile ? Nous ne la verrons jamais directement.",
+"What is the true probability of heads? We will never see it directly."
+],
+[
+13.0,
+"Alors, on retourne la question : quelle valeur rend ce que l'on a vu le plus probable ?",
+"So we flip the question: which value makes what we saw the most probable?"
+]
+]
+},
+{
+"t": 28.0,
+"fr": "Probabilité ou vraisemblance ?",
+"en": "Probability or likelihood?",
+"b": [
+[
+28.0,
+"Fixons p. La formule donne alors la probabilité de chaque résultat, de 0 à 10 piles.",
+"Fix p. The formula then gives the probability of each result, from 0 to 10 heads."
+],
+[
+37.0,
+"Mais le résultat, nous le connaissons déjà : 7 piles. L'inconnue, c'est p. On change donc de regard.",
+"But we already know the result: 7 heads. The unknown is p. So we change our point of view."
+],
+[
+46.5,
+"Faisons varier p. La hauteur de la barre 7 dessine une nouvelle courbe : la vraisemblance de p.",
+"Let p vary. The height of bar 7 draws a new curve: the likelihood of p."
+],
+[
+57.5,
+"Même formule, deux lectures. Mais ce n'est pas une probabilité pour p : l'aire sous la courbe vaut 1/11, pas 1.",
+"Same formula, two readings. But it is not a probability for p: the area under the curve is 1/11, not 1."
+],
+[
+67.0,
+"Le sommet est en p = 0,7. C'est la valeur sous laquelle nos données étaient les plus probables.",
+"The peak is at p = 0.7. It is the value under which our data were the most probable."
+]
+]
+},
+{
+"t": 75.5,
+"fr": "L'astuce du logarithme",
+"en": "The logarithm trick",
+"b": [
+[
+75.5,
+"Le coefficient devant ne dépend pas de p : oublions-le. Il reste un produit de dix facteurs, un par lancer.",
+"The coefficient in front does not depend on p: drop it. What remains is a product of ten factors, one per toss."
+],
+[
+85.5,
+"Un produit est pénible à dériver. L'astuce : prendre le logarithme. Il transforme les produits en sommes.",
+"A product is painful to differentiate. The trick: take the logarithm. It turns products into sums."
+],
+[
+95.5,
+"Et le sommet ne bouge pas. Le logarithme est croissant : quand L monte, ln L monte aussi.",
+"And the peak does not move. The logarithm is increasing: when L goes up, ln L goes up too."
+]
+]
+},
+{
+"t": 106.0,
+"fr": "La preuve pour la pièce",
+"en": "The proof for the coin",
+"b": [
+[
+106.0,
+"Notons ℓ le logarithme de L. Dérivons : la dérivée de ln p est 1/p. Pour ln(1 − p), un signe moins apparaît.",
+"Call ℓ the log of L. Differentiate: ln p gives 1/p. For ln(1 − p), a minus sign appears."
+],
+[
+115.0,
+"Au sommet, la pente est nulle. Les deux fractions sont donc égales.",
+"At the peak, the slope is zero. So the two fractions are equal."
+],
+[
+123.5,
+"On chasse les dénominateurs, puis on isole p : 7 = 10 p.",
+"Clear the denominators, then isolate p: 7 = 10 p."
+],
+[
+132.0,
+"Voici 7/10. En général, la meilleure estimation est la fréquence observée : k sur n.",
+"Here is 7/10. In general, the best estimate is the observed frequency: k over n."
+],
+[
+140.5,
+"Est-ce bien un maximum ? La dérivée seconde est toujours négative : la courbe est en dôme. C'est démontré.",
+"Is it truly a maximum? The second derivative is always negative: the curve is a dome. The proof is done."
+]
+]
+},
+{
+"t": 149.5,
+"fr": "Une cloche sur des mesures",
+"en": "A bell over measurements",
+"b": [
+[
+149.5,
+"Passons à cinq mesures. On suppose qu'elles viennent d'une loi normale, de centre μ et de largeur σ.",
+"Now five measurements. Assume they come from a normal distribution, with center μ and width σ."
+],
+[
+159.0,
+"Sous la cloche, chaque mesure reçoit une hauteur. La vraisemblance est le produit des cinq hauteurs.",
+"Under the bell, each measurement gets a height. The likelihood is the product of the five heights."
+],
+[
+168.5,
+"Faisons glisser la cloche. Trop loin, une hauteur s'écrase, et tout le produit s'effondre.",
+"Slide the bell. Too far away, one height gets crushed, and the whole product collapses."
+],
+[
+179.5,
+"Le sommet est atteint quand la cloche se centre en 4 : c'est la moyenne des cinq mesures.",
+"The peak is reached when the bell is centered at 4: the mean of the five measurements."
+]
+]
+},
+{
+"t": 188.0,
+"fr": "La preuve pour la loi normale",
+"en": "The proof for the normal distribution",
+"b": [
+[
+188.0,
+"Avec n mesures indépendantes, la vraisemblance est le produit de n densités.",
+"With n independent measurements, the likelihood is the product of n densities."
+],
+[
+196.5,
+"Le logarithme transforme le produit en somme, et l'exponentielle disparaît. Un carré se révèle.",
+"The logarithm turns the product into a sum, and the exponential disappears. A square is revealed."
+],
+[
+206.0,
+"Dérivons par rapport à μ. La somme des écarts doit être nulle…",
+"Differentiate with respect to μ. The sum of the deviations must be zero…"
+],
+[
+215.0,
+"… donc le meilleur centre est la moyenne. Un premier résultat, valable quel que soit σ.",
+"… so the best center is the mean. A first result, whatever the value of σ."
+],
+[
+223.0,
+"Pour la largeur, dérivons par rapport à σ². Un terme pousse à serrer la cloche, l'autre à l'élargir.",
+"For the width, differentiate with respect to σ². One term narrows the bell, the other widens it."
+],
+[
+233.0,
+"L'équilibre donne la moyenne des carrés des écarts. Ici : 10 divisé par 5, soit 2.",
+"The balance gives the mean of the squared deviations. Here: 10 divided by 5, which is 2."
+],
+[
+242.0,
+"Attention : on divise par n, et non par n − 1. En moyenne, cette estimation est un peu trop petite.",
+"Careful: we divide by n, not by n − 1. On average, this estimate is slightly too small."
+]
+]
+},
+{
+"t": 251.5,
+"fr": "Et les moindres carrés ?",
+"en": "What about least squares?",
+"b": [
+[
+251.5,
+"Prenons une droite. Supposons des erreurs indépendantes et normales : une cloche se dresse autour de chaque point de la droite.",
+"Take a line. Assume independent, normal errors: a bell stands around every point of the line."
+],
+[
+261.5,
+"Le même calcul s'applique. Dans ℓ apparaît la somme des carrés des erreurs, avec un signe moins.",
+"The same calculation applies. In ℓ appears the sum of squared errors, with a minus sign."
+],
+[
+271.5,
+"Donc, maximiser la vraisemblance, c'est minimiser la somme des carrés. On retrouve la même droite.",
+"So maximizing the likelihood means minimizing the sum of squares. We get the very same line."
+],
+[
+281.0,
+"Changeons la loi des erreurs : avec celle de Laplace, on minimise les valeurs absolues, et la droite change.",
+"Change the error distribution: with Laplace errors, we minimize absolute values, and the line changes."
+]
+]
+},
+{
+"t": 292.0,
+"fr": "Un cas réel célèbre",
+"en": "A famous real case",
+"b": [
+[
+292.0,
+"Prusse, 1875 à 1894. On compte les soldats tués par un coup de pied de cheval, dans dix corps d'armée.",
+"Prussia, 1875 to 1894. Count the soldiers killed by a horse kick, in ten army corps."
+],
+[
+302.5,
+"Dix corps, vingt ans : 200 relevés, 122 décès. Pour un événement rare, on essaie la loi de Poisson.",
+"Ten corps, twenty years: 200 records, 122 deaths. For a rare event, we try the Poisson distribution."
+],
+[
+312.5,
+"Même recette : logarithme, dérivée, zéro. Le paramètre λ est encore une moyenne : 122 / 200 = 0,61.",
+"Same recipe: logarithm, derivative, zero. The parameter λ is again a mean: 122 / 200 = 0.61."
+],
+[
+324.5,
+"Avec ce seul nombre, le modèle retrouve presque exactement les cinq fréquences observées.",
+"With this single number, the model recovers almost exactly the five observed frequencies."
+]
+]
+},
+{
+"t": 334.5,
+"fr": "Quelle confiance ?",
+"en": "How confident?",
+"b": [
+[
+334.5,
+"Revenons à la pièce. Avec 10 lancers, la courbe est large : une pièce équilibrée, p = 0,5, reste tout à fait plausible.",
+"Back to the coin. With 10 tosses, the curve is wide: a fair coin, p = 0.5, remains quite plausible."
+],
+[
+344.5,
+"Gardons 70 % de piles et ajoutons des lancers. À 100, la courbe se resserre. À 1 000, c'est une aiguille.",
+"Keep 70% heads and add tosses. At 100, the curve tightens. At 1,000, it is a needle."
+],
+[
+355.5,
+"La précision se lit dans la courbure du sommet. Fisher l'a appelée l'information.",
+"Precision can be read in the curvature of the peak. Fisher called it information."
+],
+[
+365.0,
+"L'erreur-type en découle : 0,145 pour 10 lancers, 0,046 pour 100, et 0,014 pour 1 000.",
+"The standard error follows: 0.145 for 10 tosses, 0.046 for 100, and 0.014 for 1,000."
+]
+]
+},
+{
+"t": 375.0,
+"fr": "Les pièges",
+"en": "The pitfalls",
+"b": [
+[
+375.0,
+"Trois lancers, trois piles : la vraisemblance monte jusqu'à p = 1. Conclure que « face » est impossible serait absurde.",
+"Three tosses, three heads: the likelihood climbs all the way to p = 1. Concluding that tails is impossible would be absurd."
+],
+[
+385.5,
+"La courbe peut aussi avoir plusieurs sommets. Un algorithme qui grimpe peut s'arrêter sur le mauvais.",
+"The curve may also have several peaks. A climbing algorithm can stop on the wrong one."
+],
+[
+396.0,
+"Enfin, la méthode choisit le meilleur réglage dans votre modèle. Elle ne dit pas si le modèle est bon.",
+"Finally, the method picks the best setting within your model. It does not say whether the model is right."
+]
+]
+},
+{
+"t": 406.5,
+"fr": "À retenir",
+"en": "Key ideas",
+"b": [
+[
+406.5,
+"Ronald Fisher propose la méthode en 1912. En 1922, il lui donne son nom : maximum likelihood.",
+"Ronald Fisher proposed the method in 1912. In 1922, he gave it its name: maximum likelihood."
+],
+[
+416.0,
+"Une question : quel paramètre rend mes données les plus probables ?",
+"One question: which parameter makes my data the most probable?"
+],
+[
+424.0,
+"Une recette : logarithme, dérivée, zéro.",
+"One recipe: logarithm, derivative, zero."
+],
+[
+431.5,
+"Une unité : la fréquence, la moyenne et les moindres carrés en sont des cas particuliers.",
+"One idea: the frequency, the mean and least squares are all special cases."
+],
+[
+441.0,
+"Et vos données, quel modèle racontent-elles ?",
+"And your data, which model do they speak for?"
+]
+]
+}
+]
+},
+"047": {
+"dur": 449.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Un test détecte 90 % des malades. Le vôtre est positif.",
+"A test detects 90% of sick people. Yours is positive."
+],
+[
+7.0,
+"Quelle est la probabilité que vous soyez vraiment malade ? On a envie de répondre : 90 %.",
+"What is the probability that you are really sick? It is tempting to answer: 90%."
+],
+[
+14.5,
+"Mais la réponse dépend d'un nombre que l'on oublie. Ici, elle peut tomber à 8 %.",
+"But the answer depends on a number we tend to forget. Here, it can fall to 8%."
+]
+]
+},
+{
+"t": 30.5,
+"fr": "Mille personnes",
+"en": "One thousand people",
+"b": [
+[
+30.5,
+"Prenons 1 000 personnes. La maladie touche 1 % d'entre elles : dix malades.",
+"Take 1,000 people. The disease affects 1% of them: ten sick people."
+],
+[
+39.5,
+"Le test repère 90 % des malades : 9 sur 10 sont positifs.",
+"The test catches 90% of the sick: 9 out of 10 are positive."
+],
+[
+47.5,
+"Mais il se trompe aussi chez 10 % des 990 personnes saines. Cela fait 99 fausses alertes.",
+"But it is also wrong for 10% of the 990 healthy people. That makes 99 false alarms."
+],
+[
+57.0,
+"Rassemblons tous les positifs. Ils sont 108, et seulement 9 sont malades.",
+"Gather all the positives. There are 108 of them, and only 9 are sick."
+],
+[
+66.0,
+"9 sur 108, soit 8,3 %. Et non 90 %. Les fausses alertes sont bien plus nombreuses que les vraies.",
+"9 out of 108: 8.3%. Not 90%. False alarms far outnumber the true ones."
+]
+]
+},
+{
+"t": 75.5,
+"fr": "Une question de surface",
+"en": "A question of area",
+"b": [
+[
+75.5,
+"Dessinons la population comme un carré. À gauche, les malades. À droite, les personnes saines.",
+"Draw the population as a square. On the left, sick people. On the right, healthy people."
+],
+[
+85.5,
+"Dans chaque colonne, colorions les tests positifs : 90 % à gauche, 10 % à droite.",
+"In each column, fill in the positive tests: 90% on the left, 10% on the right."
+],
+[
+94.5,
+"Un test positif nous place dans la zone coloriée. La question devient : quelle part se trouve à gauche ?",
+"A positive test puts us in the filled zone. The question becomes: what share of it is on the left?"
+],
+[
+104.0,
+"Avec 30 % de malades, la réponse est 79 %. Mais si la maladie est rare, la colonne s'amincit et tout s'effondre.",
+"With 30% sick, the answer is 79%. But if the disease is rare, the column gets thin and everything collapses."
+]
+]
+},
+{
+"t": 115.5,
+"fr": "La preuve",
+"en": "The proof",
+"b": [
+[
+115.5,
+"On cherche la probabilité d'être malade et positif : le rectangle rouge. Il y a deux façons de le calculer.",
+"We want the probability of being sick and positive: the red rectangle. There are two ways to compute it."
+],
+[
+125.0,
+"Première façon : prendre la colonne des malades, puis sa part positive. Largeur fois hauteur.",
+"First way: take the column of sick people, then its positive share. Width times height."
+],
+[
+134.0,
+"Seconde façon : prendre toute la zone coloriée, puis la part de malades qu'elle contient.",
+"Second way: take the whole filled zone, then the share of sick people inside it."
+],
+[
+143.5,
+"C'est la même surface. Les deux produits sont donc égaux.",
+"It is the same area. So the two products are equal."
+],
+[
+151.5,
+"On divise par P(+), et voici le théorème de Bayes. Rien de plus.",
+"Divide by P(+), and here is Bayes' theorem. Nothing more."
+],
+[
+160.0,
+"Les mots à retenir : l'a priori, ce que l'on savait. La vraisemblance des données. L'a posteriori, ce que l'on sait maintenant.",
+"Words to remember: the prior, what we knew. The likelihood of the data. The posterior, what we know now."
+]
+]
+},
+{
+"t": 171.0,
+"fr": "Le calcul à la main",
+"en": "Working it out by hand",
+"b": [
+[
+171.0,
+"Il manque P(+). Un test positif peut venir d'un malade ou d'une personne saine : deux chemins, que l'on additionne.",
+"We still need P(+). A positive test can come from a sick person or a healthy one: two paths, which we add up."
+],
+[
+181.0,
+"Le long d'un chemin, on multiplie : 0,01 × 0,9 = 0,009 d'un côté, et 0,99 × 0,1 = 0,099 de l'autre.",
+"Along a path, we multiply: 0.01 × 0.9 = 0.009 on one side, and 0.99 × 0.1 = 0.099 on the other."
+],
+[
+191.5,
+"Il reste à diviser : 0,009 sur 0,108, soit 8,3 %. On retrouve bien 9 personnes sur 108.",
+"Now divide: 0.009 over 0.108, which is 8.3%. We get back our 9 people out of 108."
+]
+]
+},
+{
+"t": 201.5,
+"fr": "Tout dépend du point de départ",
+"en": "It all depends on the starting point",
+"b": [
+[
+201.5,
+"Gardons le même test et faisons varier la fréquence de la maladie. La réponse parcourt toute une courbe.",
+"Keep the same test and vary how common the disease is. The answer travels along a whole curve."
+],
+[
+211.5,
+"À 1 %, on obtient 8 %. À 10 %, on obtient 50 %. À 30 %, 79 %. Le test n'a pas changé, le contexte oui.",
+"At 1%, we get 8%. At 10%, we get 50%. At 30%, 79%. The test did not change; the context did."
+],
+[
+222.0,
+"Voilà pourquoi un médecin interroge avant de tester : des symptômes déplacent le point de départ.",
+"That is why a doctor asks questions before testing: symptoms move the starting point."
+]
+]
+},
+{
+"t": 232.0,
+"fr": "Un second test",
+"en": "A second test",
+"b": [
+[
+232.0,
+"Et si l'on refait un test ? La réponse d'hier devient simplement l'a priori d'aujourd'hui.",
+"What if we test again? Yesterday's answer simply becomes today's prior."
+],
+[
+241.0,
+"Écrivons la formule pour les malades, puis pour les personnes saines, et divisons. P(+) disparaît.",
+"Write the formula for the sick, then for the healthy, and divide. P(+) disappears."
+],
+[
+252.0,
+"On raisonne alors en cotes. Chaque test positif multiplie la cote par 0,9 / 0,1, c'est-à-dire par 9.",
+"Now we think in odds. Each positive test multiplies the odds by 0.9 / 0.1, that is, by 9."
+],
+[
+262.0,
+"1 contre 99, puis 9, puis 81, puis 729 contre 99. En probabilité : 1 %, 8 %, 45 %, et enfin 88 %.",
+"1 to 99, then 9, then 81, then 729 to 99. In probability: 1%, 8%, 45%, and finally 88%."
+],
+[
+273.5,
+"Une condition, tout de même : les erreurs des tests doivent être indépendantes.",
+"One condition, though: the errors of the tests must be independent."
+]
+]
+},
+{
+"t": 282.0,
+"fr": "Bayes sur une courbe",
+"en": "Bayes on a curve",
+"b": [
+[
+282.0,
+"Reprenons la pièce : 7 piles sur 10. Avant de lancer, on la croyait plutôt équilibrée. Voici l'a priori.",
+"Back to the coin: 7 heads out of 10. Before tossing, we thought it was roughly fair. Here is the prior."
+],
+[
+293.0,
+"Les données apportent leur vraisemblance, avec un sommet en 0,7.",
+"The data bring their likelihood, with a peak at 0.7."
+],
+[
+301.5,
+"On multiplie les deux courbes point par point, puis on ramène l'aire à 1. Voici l'a posteriori.",
+"Multiply the two curves point by point, then rescale the area to 1. Here is the posterior."
+],
+[
+312.0,
+"Dans la formule, les exposants s'ajoutent. Le sommet est à 11/18, soit 0,61 : un compromis entre 0,5 et 0,7.",
+"In the formula, the exponents add up. The peak is at 11/18, or 0.61: a compromise between 0.5 and 0.7."
+]
+]
+},
+{
+"t": 322.5,
+"fr": "Deux avis opposés",
+"en": "Two opposite opinions",
+"b": [
+[
+322.5,
+"Deux personnes ne sont pas d'accord. L'une croit que pile est rare. L'autre, que pile est fréquent.",
+"Two people disagree. One believes heads is rare. The other believes heads is frequent."
+],
+[
+331.5,
+"Montrons-leur les mêmes lancers, un par un. Chaque donnée déplace les deux courbes, et les resserre.",
+"Show them the same tosses, one by one. Each new piece of data moves both curves, and tightens them."
+],
+[
+343.5,
+"Après 500 lancers, elles se superposent presque. Les données ont pris le dessus.",
+"After 500 tosses, they almost coincide. The data have taken over."
+],
+[
+352.5,
+"Sauf si l'on part d'une certitude absolue : un a priori nul reste nul, quelles que soient les données.",
+"Unless you start from absolute certainty: a prior of zero stays zero, whatever the data."
+]
+]
+},
+{
+"t": 362.5,
+"fr": "Un cas réel : la mammographie",
+"en": "A real case: mammography",
+"b": [
+[
+362.5,
+"États-Unis, 2007 à 2013 : 1,68 million de mammographies de dépistage. Sur 1 000 examens, environ 6 cancers.",
+"United States, 2007 to 2013: 1.68 million screening mammograms. In 1,000 exams, about 6 cancers."
+],
+[
+373.5,
+"L'examen en repère 86,9 %. Mais 11,1 % des femmes sans cancer sont rappelées pour d'autres examens.",
+"The exam detects 86.9% of them. But 11.1% of women without cancer are called back for more tests."
+],
+[
+384.0,
+"Bayes donne 4,4 %. C'est exactement ce que mesure l'étude : environ 5 cancers pour 116 rappels.",
+"Bayes gives 4.4%. This is exactly what the study measured: about 5 cancers for 116 callbacks."
+],
+[
+394.5,
+"Un rappel n'est donc pas un diagnostic : c'est une vérification. Et un résultat négatif rassure : moins d'un cancer manqué sur 1 000.",
+"So a callback is not a diagnosis: it is a check. And a negative result is reassuring: fewer than one missed cancer in 1,000."
+]
+]
+},
+{
+"t": 406.0,
+"fr": "À retenir",
+"en": "Key ideas",
+"b": [
+[
+406.0,
+"Londres, 23 décembre 1763. Richard Price lit à la Royal Society l'essai de son ami Thomas Bayes, mort deux ans plus tôt.",
+"London, December 23, 1763. Richard Price reads to the Royal Society the essay of his friend Thomas Bayes, who had died two years earlier."
+],
+[
+417.0,
+"Un piège : confondre la probabilité du test sachant la maladie, et celle de la maladie sachant le test.",
+"One trap: confusing the probability of the test given the disease with that of the disease given the test."
+],
+[
+425.5,
+"Une formule : ce que l'on savait, multiplié par ce que disent les données.",
+"One formula: what we knew, multiplied by what the data say."
+],
+[
+433.5,
+"Une habitude : changer d'avis quand les données arrivent, ni trop, ni trop peu.",
+"One habit: change your mind when data arrive, neither too much nor too little."
+],
+[
+442.0,
+"Et vous, quelle était votre première réponse ?",
+"And you, what was your first answer?"
+]
+]
+}
+]
+},
+"070": {
+"dur": 421.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"« 52 %, marge d'erreur plus ou moins 3 points, à 95 % ». On le lit partout. Mais 95 % de quoi ?",
+"“52%, margin of error plus or minus 3 points, at 95%.” We read it everywhere. But 95% of what?"
+],
+[
+10.5,
+"La plupart des gens répondent… à côté. Et sur de vrais sondages, la promesse n'est pas tenue. On va le mesurer.",
+"Most people give… the wrong answer. And on real polls, the promise is not kept. We are going to measure it."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Un sondage ne tombe jamais juste",
+"en": "A poll never lands exactly right",
+"b": [
+[
+28.5,
+"Voici un pays. En réalité, 58 % des gens disent oui. Mais personne ne le sait. On interroge seulement quelques personnes, au hasard.",
+"Here is a country. In reality, 58% of people say yes. But nobody knows it. We only question a few people, at random."
+],
+[
+41.5,
+"Un sondage donne 60. Un autre, 57. Un autre, 47. Chacun se trompe un peu. La vérité, elle, ne bouge pas. Simulation.",
+"One poll gives 60. Another, 57. Another, 47. Each one is off by a little. The truth itself does not move. A simulation."
+],
+[
+54.5,
+"Peut-on dire de combien on se trompe… sans connaître la vérité ?",
+"Can we say how far off we are… without knowing the truth?"
+]
+]
+},
+{
+"t": 64.0,
+"fr": "À la main : 360 oui sur 600",
+"en": "By hand: 360 yes out of 600",
+"b": [
+[
+64.0,
+"600 personnes interrogées, 360 disent oui : 60 %. Exemple construit. L'erreur type : 0,6 fois 0,4, divisé par 600. Racine : 0,02.",
+"600 people questioned, 360 say yes: 60%. A made-up example. The standard error: 0.6 times 0.4, divided by 600. Square root: 0.02."
+],
+[
+77.0,
+"Donc 2 points d'erreur type. On multiplie par 1,96 : la marge vaut 3,9 points.",
+"So the standard error is 2 points. Multiply by 1.96: the margin is 3.9 points."
+],
+[
+90.0,
+"L'intervalle va de 56,1 à 63,9 %. Tout le calcul tient sur une ligne. Reste à comprendre pourquoi.",
+"The interval runs from 56.1 to 63.9%. The whole computation fits on one line. Now we need to understand why."
+]
+]
+},
+{
+"t": 103.0,
+"fr": "D'où vient l'erreur type ?",
+"en": "Where does the standard error come from?",
+"b": [
+[
+103.0,
+"Une réponse vaut 1 pour oui, 0 pour non. Sa variance : p fois 1 moins p. C'est une parabole : le doute est maximal à 50-50.",
+"An answer is 1 for yes, 0 for no. Its variance: p times 1 minus p. It is a parabola: the doubt is greatest at 50-50."
+],
+[
+116.0,
+"On fait la moyenne de n réponses indépendantes : la variance est divisée par n. L'erreur type, elle, est divisée par racine de n.",
+"We average n independent answers: the variance is divided by n. The standard error is divided by the square root of n."
+]
+]
+},
+{
+"t": 129.0,
+"fr": "Pourquoi 1,96 ?",
+"en": "Why 1.96?",
+"b": [
+[
+129.0,
+"Refait mille fois, le sondage dessine une cloche autour de la vérité. Combien d'erreurs types faut-il pour couvrir 95 % de la cloche ?",
+"Repeated a thousand times, the poll draws a bell around the truth. How many standard errors does it take to cover 95% of the bell?"
+],
+[
+142.0,
+"Une seule : 68 %. Deux : un peu plus de 95. Pour tomber pile : 1,96. Il reste 2,5 % dehors, de chaque côté.",
+"One: 68%. Two: slightly over 95. To land exactly: 1.96. 2.5% remains outside, on each side."
+]
+]
+},
+{
+"t": 154.5,
+"fr": "La preuve : une distance se lit dans les deux sens",
+"en": "The proof: a distance reads both ways",
+"b": [
+[
+154.5,
+"Notre sondage tombe à moins d'une marge de la vérité, 95 fois sur 100. C'est la cloche qui le dit. Mais où est la vérité ?",
+"Our poll lands within one margin of the truth, 95 times out of 100. The bell says so. But where is the truth?"
+],
+[
+167.5,
+"Si je suis à moins de 4 mètres de vous, vous êtes à moins de 4 mètres de moi. La vérité est donc à moins d'une marge du sondage.",
+"If I am within 4 meters of you, then you are within 4 meters of me. So the truth is within one margin of the poll."
+],
+[
+180.5,
+"On retourne la phrase, et l'intervalle change de centre. Il est maintenant autour de ce qu'on connaît : le sondage.",
+"Turn the sentence around, and the interval changes its center. It is now around what we do know: the poll."
+]
+]
+},
+{
+"t": 192.5,
+"fr": "Cent sondages, cent intervalles",
+"en": "One hundred polls, one hundred intervals",
+"b": [
+[
+192.5,
+"La vérité reste fixe. Ce sont les intervalles qui bougent, comme des anneaux lancés vers un piquet. La plupart l'attrapent. Simulation.",
+"The truth stays fixed. It is the intervals that move, like rings tossed at a peg. Most of them catch it. A simulation."
+],
+[
+205.5,
+"Ici, 93 sur 100 touchent, et 7 ratent. Une autre série donnerait 95, 96, 94… 95 % est la moyenne à long terme de la méthode.",
+"Here, 93 out of 100 hit, and 7 miss. Another series would give 95, 96, 94… 95% is the long-run average of the method."
+]
+]
+},
+{
+"t": 218.5,
+"fr": "Ce que « 95 % » ne veut pas dire",
+"en": "What “95%” does not mean",
+"b": [
+[
+218.5,
+"« Il y a 95 % de chances que la vérité soit entre 56 et 64 » : non. Une fois calculé, l'intervalle la contient… ou ne la contient pas.",
+"“There is a 95% chance that the truth is between 56 and 64”: no. Once computed, the interval contains it… or it does not."
+],
+[
+231.5,
+"C'est la méthode qui réussit 95 fois sur 100, pas ce résultat-là. Comme une pièce déjà tombée, mais encore cachée sous la main.",
+"It is the method that succeeds 95 times out of 100, not this particular result. Like a coin already tossed, still hidden under the hand."
+]
+]
+},
+{
+"t": 243.5,
+"fr": "La preuve par le sous-marin",
+"en": "The submarine proof",
+"b": [
+[
+243.5,
+"Un sous-marin de 10 mètres. Deux bulles sortent au hasard de la coque. L'écoutille est au milieu. Entre les bulles : un intervalle à 50 %.",
+"A 10-meter submarine. Two bubbles rise from random spots on the hull. The hatch is in the middle. Between the bubbles: a 50% interval."
+],
+[
+256.5,
+"Bulles écartées de 9 mètres ? L'écoutille est entre elles, c'est certain. Écartées de 1 mètre ? À peine 11 %. Pourtant, la méthode fait bien 50 %.",
+"Bubbles 9 meters apart? The hatch is between them, that is certain. 1 meter apart? Barely 11%. And yet, the method does score 50%."
+]
+]
+},
+{
+"t": 269.5,
+"fr": "Deux fois plus précis : quatre fois plus cher",
+"en": "Twice as precise: four times the price",
+"b": [
+[
+269.5,
+"Pour réduire la marge, il faut plus de monde. Mais elle suit la racine : 600 personnes, 3,9 points. 2 400 personnes : seulement 2 fois moins.",
+"To shrink the margin, we need more people. But it follows the square root: 600 people, 3.9 points. 2,400 people: only half as much."
+],
+[
+282.5,
+"Et pour arriver à 1 point ? Il en faut 9 600. C'est pourquoi tant de sondages s'arrêtent vers 1 000 personnes.",
+"And to get down to 1 point? You need 9,600. That is why so many polls stop at around 1,000 people."
+]
+]
+},
+{
+"t": 295.0,
+"fr": "Le vrai test : 4 900 sondages",
+"en": "The real test: 4,900 polls",
+"b": [
+[
+295.0,
+"4 900 sondages américains, 767 élections, de 1998 à 2022. Pour chacun, on connaît la vérité : le résultat du vote.",
+"4,900 US polls, 767 elections, from 1998 to 2022. For each one, we know the truth: the result of the vote."
+],
+[
+307.5,
+"On calcule chaque intervalle, et on regarde s'il contient le résultat. Ambre : il le contient. Corail : raté.",
+"We compute each interval, and check whether it contains the result. Amber: it does. Coral: a miss."
+],
+[
+320.0,
+"Promis : 95 %. Obtenu : 77 %. Plus d'un intervalle sur cinq rate la vérité. La promesse n'est pas tenue.",
+"Promised: 95%. Delivered: 77%. More than one interval in five misses the truth. The promise is not kept."
+]
+]
+},
+{
+"t": 332.5,
+"fr": "Pourquoi ? La formule ne voit que le hasard",
+"en": "Why? The formula only sees chance",
+"b": [
+[
+332.5,
+"La marge mesure le hasard du tirage, rien d'autre. Mais qui répond ? Qui ira vraiment voter ? Qui changera d'avis ? Tout cela décale la cloche.",
+"The margin measures the luck of the draw, nothing else. But who answers? Who will really vote? Who will change their mind? All this shifts the bell."
+],
+[
+345.5,
+"En pratique, l'erreur réelle est bien plus grande. Doublez la marge affichée, et vous retrouvez 96 % de réussite.",
+"In practice, the real error is much larger. Double the announced margin, and you get back to a 96% success rate."
+]
+]
+},
+{
+"t": 358.5,
+"fr": "Le piège : l'écart entre deux candidats",
+"en": "The trap: the gap between two candidates",
+"b": [
+[
+358.5,
+"1 000 personnes : 52 contre 48, marge de 3 points. Le premier est-il devant ? Attention : ce que l'un gagne, l'autre le perd.",
+"1,000 people: 52 against 48, a margin of 3 points. Is the first one ahead? Careful: what one gains, the other loses."
+],
+[
+371.5,
+"L'écart vaut 4 points, mais sa marge double : plus ou moins 6. De moins 2 à plus 10, zéro est dedans. Trop serré pour conclure.",
+"So the gap is 4 points, but its margin doubles: plus or minus 6. The interval runs from minus 2 to plus 10: zero is inside. Too close to call."
+]
+]
+},
+{
+"t": 384.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+384.5,
+"Une idée : la vérité est fixe. C'est l'intervalle qui bouge, d'un sondage à l'autre.",
+"One idea: the truth is fixed. It is the interval that moves, from one poll to the next."
+],
+[
+394.0,
+"Un calcul : l'estimation, plus ou moins 1,96 erreur type. Pour diviser la marge par 2, 4 fois plus de monde.",
+"One computation: the estimate, plus or minus 1.96 standard errors. To halve the margin, 4 times more people."
+],
+[
+403.5,
+"Une limite : la marge ne compte que le hasard. Les erreurs partagées n'y sont pas.",
+"One limit: the margin only counts chance. Shared errors are not in it."
+],
+[
+413.0,
+"Et vous, quel sondage aimeriez-vous vérifier ?",
+"And you, which poll would you like to check?"
+]
+]
+}
+]
+},
+"068": {
+"dur": 432.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Un seul sondage, un seul résultat. Est-il solide ? Pour le savoir, il faudrait tout recommencer… mille fois.",
+"One single survey, one single result. Is it solid? To find out, we would have to start all over… a thousand times."
+],
+[
+10.5,
+"En 1979, Bradley Efron publie une idée presque magique : recommencer mille fois… avec les mêmes données.",
+"In 1979, Bradley Efron publishes an almost magical idea: start over a thousand times… with the same data."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Le rêve : tout recommencer",
+"en": "The dream: starting all over",
+"b": [
+[
+28.5,
+"Voici une population. On y prend un échantillon, on calcule sa moyenne. Un autre échantillon donnerait une autre moyenne.",
+"Here is a population. We take a sample from it, and compute its mean. Another sample would give another mean."
+],
+[
+41.5,
+"Avec beaucoup d'échantillons, on verrait la moyenne trembler. La largeur de ce tremblement, c'est le doute : l'erreur type. Simulation.",
+"With many samples, we would see the mean tremble. The width of this trembling is the doubt: the standard error. A simulation."
+],
+[
+54.5,
+"Mais dans la vraie vie, on n'a qu'un seul échantillon. Le reste est invisible.",
+"But in real life, we have only one sample. The rest is invisible."
+]
+]
+},
+{
+"t": 64.0,
+"fr": "L'idée : tirer avec remise",
+"en": "The idea: draw with replacement",
+"b": [
+[
+64.0,
+"Trois attentes à un guichet : 2, 3 et 7 minutes. Exemple construit. On les met dans un sac, et on tire trois fois, en remettant la bille.",
+"Three waits at a counter: 2, 3 and 7 minutes. A made-up example. Put them in a bag, and draw three times, putting the marble back."
+],
+[
+77.0,
+"Certaines valeurs sortent deux fois, d'autres jamais. Chaque tirage est un nouvel échantillon, avec sa propre moyenne.",
+"Some values come out twice, others never. Each draw is a new sample, with its own mean."
+]
+]
+},
+{
+"t": 90.0,
+"fr": "À la main : les 27 tirages possibles",
+"en": "By hand: the 27 possible draws",
+"b": [
+[
+90.0,
+"Trois choix, trois fois : 3 fois 3 fois 3, soit 27 tirages possibles, tous aussi probables. Les voici, tous.",
+"Three choices, three times: 3 times 3 times 3, that is 27 possible draws, all equally likely. Here they are, all of them."
+],
+[
+103.0,
+"Empilons leurs moyennes. Elles vont de 2 à 7, et se rassemblent autour de 4, la moyenne des données. Leur écart-type : 1,25 minute.",
+"Stack up their means. They run from 2 to 7, and gather around 4, the mean of the data. Their standard deviation: 1.25 minutes."
+]
+]
+},
+{
+"t": 116.0,
+"fr": "La preuve : pour la moyenne, c'est exact",
+"en": "The proof: for the mean, it is exact",
+"b": [
+[
+116.0,
+"Un tirage au hasard dans le sac a pour variance celle des données. Ici : 4, plus 1, plus 9, divisé par 3, soit 14 tiers.",
+"A random draw from the bag has the variance of the data. Here: 4, plus 1, plus 9, divided by 3, that is 14 thirds."
+],
+[
+129.0,
+"Les tirages sont indépendants : leurs variances s'ajoutent. En divisant la somme par n, la variance est divisée par n au carré.",
+"The draws are independent: their variances add up. When we divide the sum by n, the variance is divided by n squared."
+],
+[
+142.0,
+"Il reste la variance divisée par n : 14 neuvièmes. Sa racine vaut 1,25. Exactement ce que les 27 tirages avaient trouvé.",
+"What remains is the variance divided by n: 14 ninths. Its square root is 1.25. Exactly what the 27 draws had found."
+]
+]
+},
+{
+"t": 154.0,
+"fr": "Qui manque à l'appel ? La preuve des 63 %",
+"en": "Who is missing? The proof of the 63%",
+"b": [
+[
+154.0,
+"Suivons une seule valeur parmi n. À chaque tirage, on la rate avec la chance 1 moins 1 sur n. Sur n tirages, on multiplie n fois.",
+"Follow one single value among n. At each draw, we miss it with chance 1 minus 1 over n. Over n draws, we multiply n times."
+],
+[
+167.0,
+"Quand n grandit, le logarithme tend vers moins 1. La chance d'être oublié tend donc vers 1 sur e : 36,8 %.",
+"As n grows, the logarithm tends to minus 1. So the chance of being forgotten tends to 1 over e: 36.8%."
+],
+[
+180.0,
+"Chaque tirage contient donc environ 63 % des observations. Les autres sont des répétitions.",
+"So each draw contains about 63% of the observations. The others are repeats."
+]
+]
+},
+{
+"t": 190.5,
+"fr": "Vérifions : 100 valeurs, 100 tirages",
+"en": "Let us check: 100 values, 100 draws",
+"b": [
+[
+190.5,
+"Cent cases, cent tirages. Chaque tirage allume une case, ou retombe sur une case déjà allumée.",
+"One hundred cells, one hundred draws. Each draw lights up a cell, or lands on a cell already lit."
+],
+[
+203.5,
+"Résultat : 63 cases allumées, 37 oubliées. La théorie annonçait 63,4. C'est ce mélange d'oublis et de répétitions qui crée la variation.",
+"Result: 63 cells lit, 37 forgotten. Theory said 63.4. This mix of gaps and repeats is what creates the variation."
+]
+]
+},
+{
+"t": 215.5,
+"fr": "Sans formule simple : la médiane",
+"en": "No simple formula: the median",
+"b": [
+[
+215.5,
+"Pour la moyenne, la formule existait. Pour la médiane, la valeur du milieu, elle est bien plus délicate. Le bootstrap, lui, ne change pas.",
+"For the mean, a formula existed. For the median, the middle value, it is much trickier. The bootstrap does not change."
+],
+[
+228.5,
+"Mêmes 27 tirages. On lit le milieu de chacun : 7 fois 2, 13 fois 3, 7 fois 7. Voilà l'incertitude de la médiane.",
+"Same 27 draws. We read the middle of each one: 7 times 2, 13 times 3, 7 times 7. That is the uncertainty of the median."
+]
+]
+},
+{
+"t": 241.5,
+"fr": "Le vrai cas : 15 facultés de droit",
+"en": "The real case: 15 law schools",
+"b": [
+[
+241.5,
+"Quinze facultés de droit américaines, tirées au hasard. En abscisse, la note au test d'entrée ; en ordonnée, la moyenne des notes.",
+"Fifteen US law schools, drawn at random. Across, the entrance test score; up, the average grade."
+],
+[
+254.5,
+"Les deux vont ensemble : la corrélation vaut 0,776. Mais avec 15 points seulement, peut-on s'y fier ?",
+"The two go together: the correlation is 0.776. But with only 15 points, can we trust it?"
+]
+]
+},
+{
+"t": 267.0,
+"fr": "Dix mille nuages, avec 15 points",
+"en": "Ten thousand clouds, from 15 points",
+"b": [
+[
+267.0,
+"On tire 15 facultés parmi les 15, avec remise. Le nuage change, la droite bascule, et la corrélation aussi. On la note.",
+"We draw 15 schools out of the 15, with replacement. The cloud changes, the line tilts, and so does the correlation. We write it down."
+],
+[
+280.0,
+"Et on recommence 10 000 fois. L'écart-type de toutes ces corrélations donne le doute : environ 0,13.",
+"And we start again 10,000 times. The standard deviation of all these correlations gives the doubt: about 0.13."
+]
+]
+},
+{
+"t": 293.0,
+"fr": "L'intervalle : couper les deux bouts",
+"en": "The interval: cutting both ends",
+"b": [
+[
+293.0,
+"Rangeons les 10 000 corrélations de la plus petite à la plus grande. On coupe 2,5 % de chaque côté.",
+"Sort the 10,000 correlations from smallest to largest. We cut 2.5% on each side."
+],
+[
+305.5,
+"Il reste 95 % des tirages : de 0,45 à 0,96. L'histogramme est penché : l'intervalle l'est aussi, sans qu'on le demande.",
+"95% of the draws remain: from 0.45 to 0.96. The histogram is skewed: so is the interval, without being asked."
+],
+[
+318.0,
+"Verdict : zéro est loin dehors, donc l'absence de lien est très peu plausible. Mais la force du lien reste très incertaine.",
+"Verdict: zero is far outside, so having no link is very implausible. But the strength of the link remains very uncertain."
+]
+]
+},
+{
+"t": 330.0,
+"fr": "La vérité dévoilée : les 82 facultés",
+"en": "The truth revealed: all 82 schools",
+"b": [
+[
+330.0,
+"Ici, on peut tricher : la population entière est connue, 82 facultés. Sa vraie corrélation : 0,760. Elle est bien dans l'intervalle.",
+"Here, we can cheat: the whole population is known, 82 schools. Its true correlation: 0.760. It is indeed inside the interval."
+],
+[
+343.0,
+"Tirons 10 000 vrais échantillons de 15. Leur doute réel : 0,12. Le bootstrap disait 0,13, en ne voyant que 15 points.",
+"Let us draw 10,000 real samples of 15. Their actual doubt: 0.12. The bootstrap said 0.13, seeing only 15 points."
+],
+[
+356.5,
+"Et l'intervalle ? Refait sur 1 500 échantillons, il contient la vérité 92 fois sur 100. Un peu moins que les 95 promis : 15 points, c'est peu.",
+"And the interval? Redone on 1,500 samples, it contains the truth 92 times out of 100. A bit less than the 95 promised: 15 points is not much."
+]
+]
+},
+{
+"t": 369.5,
+"fr": "Les limites : ce qu'il ne peut pas inventer",
+"en": "The limits: what it cannot invent",
+"b": [
+[
+369.5,
+"Le maximum, d'abord. Dans 19 tirages sur 27, il reste collé à 7. Et jamais il ne dépasse 7 : le bootstrap n'invente pas de nouvelles valeurs.",
+"First, the maximum. In 19 draws out of 27, it stays stuck at 7. And it never exceeds 7: the bootstrap does not invent new values."
+],
+[
+382.5,
+"Autre piège : les séries temporelles. Tirer les dates une à une casse la mémoire de la série. Il faut tirer des blocs entiers.",
+"Another trap: time series. Drawing dates one by one breaks the memory of the series. We must draw whole blocks."
+]
+]
+},
+{
+"t": 396.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+396.0,
+"Une idée : l'échantillon joue le rôle de la population. On y tire avec remise.",
+"One idea: the sample plays the part of the population. We draw with replacement from it."
+],
+[
+405.5,
+"Un calcul : la dispersion des résultats mesure le doute. Et chaque tirage revoit environ 63 % des données.",
+"One computation: the spread of the results measures the doubt. And each draw sees about 63% of the data."
+],
+[
+415.0,
+"Une limite : si l'échantillon est mal choisi ou minuscule, mille tirages n'y changeront rien.",
+"One limit: if the sample is badly chosen or tiny, a thousand draws will not fix it."
+],
+[
+424.5,
+"Et vous, quel résultat aimeriez-vous mettre à l'épreuve ?",
+"And you, which result would you like to put to the test?"
+]
+]
+}
+]
+},
+"069": {
+"dur": 420.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Un médicament, une réforme, une publicité : « l'effet est significatif ». Mais que veut dire cette phrase ?",
+"A drug, a reform, an ad: “the effect is significant”. But what does this sentence mean?"
+],
+[
+10.5,
+"Elle repose sur un seul petit nombre, la p-valeur. L'un des plus utilisés de la science… et des plus mal compris.",
+"It rests on one small number, the p-value. One of the most used in science… and one of the most misunderstood."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "La dame qui goûte le thé",
+"en": "The lady tasting tea",
+"b": [
+[
+28.5,
+"Angleterre, années 1920. Une dame affirme : je sens au goût si le lait a été versé avant ou après le thé. Ronald Fisher veut vérifier.",
+"England, the 1920s. A lady claims: I can taste whether the milk was poured before or after the tea. Ronald Fisher wants to check."
+],
+[
+41.5,
+"Il prépare 8 tasses, en ordre mélangé : 4 avec le lait d'abord, 4 avec le thé d'abord. Elle doit retrouver les quatre premières.",
+"He prepares 8 cups, in shuffled order: 4 with milk first, 4 with tea first. She must find the four milk-first cups."
+],
+[
+54.5,
+"On raconte qu'elle les trouva toutes. A-t-elle un don… ou de la chance ?",
+"The story says she found all of them. Is it a gift… or luck?"
+]
+]
+},
+{
+"t": 64.0,
+"fr": "Supposons qu'elle réponde au hasard",
+"en": "Suppose she is just guessing",
+"b": [
+[
+64.0,
+"L'idée de Fisher : faire comme si elle n'avait aucun don. C'est l'hypothèse nulle. Choisir 4 tasses sur 8 peut alors se faire de 70 façons.",
+"Fisher's idea: act as if she had no gift at all. This is the null hypothesis. Choosing 4 cups out of 8 can then be done in 70 ways."
+],
+[
+77.0,
+"Les voici toutes, aussi probables les unes que les autres. Une seule est parfaite.",
+"Here they all are, each as likely as any other. Only one is perfect."
+]
+]
+},
+{
+"t": 89.5,
+"fr": "À la main : 1 chance sur 70",
+"en": "By hand: 1 chance in 70",
+"b": [
+[
+89.5,
+"Rangeons les 70 choix par nombre de bonnes tasses : 1, 16, 36, 16, 1. Tout réussir au hasard : 1 sur 70, soit 1,4 %.",
+"Sort the 70 choices by number of correct cups: 1, 16, 36, 16, 1. Getting everything right by chance: 1 in 70, that is 1.4%."
+],
+[
+102.5,
+"Et avec une erreur, 3 sur 4 ? Il faut compter 3 ou mieux : 17 sur 70, soit 24 %. Le hasard y arrive souvent : on ne conclut rien.",
+"And with one mistake, 3 out of 4? We must count 3 or better: 17 in 70, that is 24%. Chance often does it: we conclude nothing."
+]
+]
+},
+{
+"t": 115.5,
+"fr": "La définition, mot à mot",
+"en": "The definition, word by word",
+"b": [
+[
+115.5,
+"La p-valeur, c'est la chance d'obtenir un résultat au moins aussi extrême que le nôtre, si seul le hasard agissait.",
+"The p-value is the chance of getting a result at least as extreme as ours, if only chance were at work."
+],
+[
+128.5,
+"C'est une aire sous la courbe. Plus le résultat s'éloigne, plus l'aire fond. Par convention, sous 5 %, on parle de résultat significatif.",
+"It is an area under the curve. The further the result, the smaller the area. By convention, below 5%, we call the result significant."
+]
+]
+},
+{
+"t": 141.5,
+"fr": "La preuve : sans effet, tout est possible",
+"en": "The proof: with no effect, anything goes",
+"b": [
+[
+141.5,
+"Découpons la courbe du hasard en 10 tranches de même aire. Un résultat tombe dans chacune avec la même chance : une sur dix.",
+"Cut the curve of chance into 10 slices of equal area. A result falls in each with the same chance: one in ten."
+],
+[
+154.5,
+"Or chaque tranche correspond à une dizaine de p-valeurs : la dernière à 0–10 %, la précédente à 10–20 %… Les barres sont toutes égales.",
+"But each slice matches a ten-point range of p-values: the last one 0–10%, the one before 10–20%… The bars are all equal."
+],
+[
+167.5,
+"Donc, sans aucun effet, la p-valeur est uniforme. Elle passe sous 5 %… exactement 5 fois sur 100.",
+"So, with no effect at all, the p-value is uniform. It falls below 5%… exactly 5 times out of 100."
+]
+]
+},
+{
+"t": 179.5,
+"fr": "Vérifions : 2 000 études sans effet",
+"en": "Let us check: 2,000 studies with no effect",
+"b": [
+[
+179.5,
+"L'ordinateur invente 2 000 études où il ne se passe rien, et calcule 2 000 p-valeurs. Le paysage est plat, comme prévu.",
+"The computer invents 2,000 studies where nothing happens, and computes 2,000 p-values. The landscape is flat, as expected."
+],
+[
+192.5,
+"Et pourtant, 104 d'entre elles sont « significatives ». Ce sont des fausses alertes, produites par le hasard seul.",
+"And yet, 104 of them are “significant”. These are false alarms, produced by chance alone."
+]
+]
+},
+{
+"t": 205.0,
+"fr": "Et quand l'effet existe ?",
+"en": "And when the effect is real?",
+"b": [
+[
+205.0,
+"Ajoutons un vrai effet, de plus en plus fort. Les p-valeurs glissent vers zéro : le tas monte à gauche.",
+"Let us add a real effect, stronger and stronger. The p-values slide toward zero: the pile grows on the left."
+],
+[
+218.0,
+"La part sous 5 %, c'est la puissance : la chance de détecter l'effet. À 80 %, on en rate encore un sur cinq. Ne rien voir ne prouve pas qu'il n'y a rien.",
+"The share below 5% is the power: the chance to detect the effect. At 80%, we still miss one in five. Seeing nothing does not prove there is nothing."
+]
+]
+},
+{
+"t": 231.0,
+"fr": "Le vrai cas : une formation tirée au sort",
+"en": "The real case: training by lottery",
+"b": [
+[
+231.0,
+"États-Unis, années 1970. 445 personnes en difficulté. Un tirage au sort en envoie 185 en formation ; les 260 autres servent de comparaison.",
+"United States, the 1970s. 445 people struggling to find work. A lottery sends 185 of them to training; the other 260 serve as a comparison."
+],
+[
+244.0,
+"En 1978, les formés gagnent en moyenne 6 349 dollars par an, les autres 4 555. Écart : 1 794 dollars. Effet… ou hasard du tirage ?",
+"In 1978, trained people earn $6,349 a year on average, the others $4,555. Gap: $1,794. An effect… or the luck of the draw?"
+]
+]
+},
+{
+"t": 257.0,
+"fr": "Laisser parler le hasard : on mélange",
+"en": "Letting chance speak: shuffle",
+"b": [
+[
+257.0,
+"Si la formation ne servait à rien, les étiquettes « formé » seraient interchangeables. Alors mélangeons-les, et recalculons l'écart.",
+"If training were useless, the “trained” labels would be interchangeable. So let us shuffle them, and recompute the gap."
+],
+[
+270.0,
+"Encore, et encore : 10 000 mélanges. Voilà ce que le hasard seul sait produire. Deux fois sur trois, moins de 640 dollars d'écart.",
+"Again, and again: 10,000 shuffles. This is what chance alone can produce. Two times out of three, a gap of less than $640."
+]
+]
+},
+{
+"t": 283.0,
+"fr": "Le verdict",
+"en": "The verdict",
+"b": [
+[
+283.0,
+"Plaçons notre écart : 1 794 dollars. Des deux côtés, seuls 47 mélanges sur 10 000 vont aussi loin. p vaut 0,5 %.",
+"Place our gap: $1,794. On both sides, only 47 shuffles out of 10,000 go that far. p equals 0.5%."
+],
+[
+295.5,
+"Le hasard seul aurait bien du mal à produire cela. Et comme le groupe était tiré au sort, on peut parler d'un effet de la formation.",
+"Chance alone would have a hard time producing this. And since the group was drawn by lottery, we can speak of an effect of training."
+],
+[
+308.0,
+"Mais p ne dit pas si l'effet est grand. Pour cela, il faut l'intervalle : entre 470 et 3 110 dollars. C'est large.",
+"But p does not say whether the effect is large. For that, we need the interval: between $470 and $3,110. That is wide."
+]
+]
+},
+{
+"t": 320.5,
+"fr": "Ce que p ne dit pas",
+"en": "What p does not say",
+"b": [
+[
+320.5,
+"« p = 5 %, donc 95 % de chances que ce soit vrai » : c'est faux. Prenons 1 000 idées à tester, dont 100 sont vraies. Exemple construit.",
+"“p = 5%, so a 95% chance that it is true”: this is wrong. Take 1,000 ideas to test, of which 100 are true. A made-up example."
+],
+[
+333.5,
+"On détecte 80 des vraies idées. Mais 5 % des 900 fausses passent aussi : 45 fausses alertes.",
+"We detect 80 of the true ideas. But 5% of the 900 false ones get through too: 45 false alarms."
+],
+[
+346.5,
+"Sur 125 succès annoncés, 45 sont faux : 36 %. Bien plus que 5 %. Tout dépend de la part d'idées vraies au départ.",
+"Out of 125 announced successes, 45 are false: 36%. Much more than 5%. It all depends on the share of true ideas at the start."
+]
+]
+},
+{
+"t": 358.0,
+"fr": "Le piège : essayer vingt fois",
+"en": "The trap: trying twenty times",
+"b": [
+[
+358.0,
+"Testez 20 idées toutes fausses. Chacune a 95 % de chances de rester sage. Toutes ensemble ? 0,95 puissance 20, soit 36 %.",
+"Test 20 ideas, all of them false. Each has a 95% chance of staying quiet. All together? 0.95 to the power 20, that is 36%."
+],
+[
+371.0,
+"Il y a donc 64 % de chances de trouver au moins un « effet ». N'en publier qu'un, en taisant les autres, c'est tromper.",
+"So there is a 64% chance of finding at least one “effect”. Publishing only that one, and hiding the others, is misleading."
+]
+]
+},
+{
+"t": 384.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+384.0,
+"Une idée : supposer que rien ne se passe, et voir si le hasard suffit.",
+"One idea: suppose nothing is happening, and see whether chance is enough."
+],
+[
+393.5,
+"Un calcul : la part des résultats au moins aussi extrêmes que le nôtre.",
+"One computation: the share of results at least as extreme as ours."
+],
+[
+403.0,
+"Une limite : p n'est ni la chance d'avoir raison, ni la taille de l'effet.",
+"One limit: p is neither the chance of being right, nor the size of the effect."
+],
+[
+412.5,
+"Et vous, quel « résultat significatif » vous a paru suspect ?",
+"And you, which “significant result” looked suspicious to you?"
+]
+]
+}
+]
+},
+"087": {
+"dur": 434.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Dix patients seulement. Un produit les fait-il dormir plus qu'un autre ? Avec si peu de données, peut-on conclure ?",
+"Only ten patients. Does one product make them sleep longer than another? With so little data, can we conclude?"
+],
+[
+10.5,
+"En 1908, un employé de la brasserie Guinness trouve la réponse. Il signe d'un pseudonyme : Student.",
+"In 1908, an employee of the Guinness brewery finds the answer. He signs with a pen name: Student."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Le problème des petits nombres",
+"en": "The problem of small numbers",
+"b": [
+[
+28.5,
+"Pour juger une moyenne, il faut connaître la dispersion des données. Avec mille mesures, on l'estime bien. Avec cinq, c'est une loterie.",
+"To judge an average, you need to know the spread of the data. With a thousand values, the estimate is good. With five, it is a lottery."
+],
+[
+44.0,
+"Ici, le vrai écart type vaut 1. Estimé sur cinq mesures, il va couramment de 0,42 à 1,55. Trop petit, il fait croire à un exploit.",
+"Here the true standard deviation is 1. Estimated from five values, it commonly goes from 0.42 to 1.55. Too small, it suggests a feat."
+]
+]
+},
+{
+"t": 59.5,
+"fr": "À la main : moyenne et dispersion",
+"en": "By hand: average and spread",
+"b": [
+[
+59.5,
+"Cinq élèves révisent. Points gagnés : 1, 3, 4, 5 et 7. Moyenne : 20 divisé par 5, soit 4. Est-ce plus que zéro, pour de bon ?",
+"Five pupils revise. Points gained: 1, 3, 4, 5 and 7. Average: 20 divided by 5, or 4. Is it really more than zero?"
+],
+[
+74.5,
+"Les écarts à la moyenne : −3, −1, 0, 1, 3. Leurs carrés font 20. Divisés par 4, c'est-à-dire n − 1 : la variance vaut 5.",
+"The gaps to the average: −3, −1, 0, 1, 3. Their squares sum to 20. Divided by 4, that is n − 1: the variance is 5."
+]
+]
+},
+{
+"t": 89.5,
+"fr": "À la main : le rapport t",
+"en": "By hand: the t ratio",
+"b": [
+[
+89.5,
+"Une moyenne de n mesures bouge moins qu'une seule : on divise la variance par n. 5 / 5 = 1, et la racine de 1 vaut 1. C'est l'erreur type.",
+"An average of n values moves less than a single one: divide the variance by n. 5 / 5 = 1, and the root of 1 is 1. That is the standard error."
+],
+[
+105.0,
+"Le rapport : 4 / 1, donc t = 4. La cloche dirait : seuil 1,96. Mais avec cinq mesures, le bon seuil est 2,78. On le dépasse : on conclut à un effet.",
+"The ratio: 4 / 1, so t = 4. The bell curve says 1.96. But with five values, the right threshold is 2.78. We exceed it, so we conclude there is an effect."
+]
+]
+},
+{
+"t": 120.5,
+"fr": "La preuve (1) : des queues plus épaisses",
+"en": "The proof (1): thicker tails",
+"b": [
+[
+120.5,
+"Jouons au hasard pur, avec cinq mesures. Si l'on connaît le vrai écart type, le rapport suit la cloche : il dépasse 1,96 dans 5 % des cas.",
+"Play with pure luck, five values each time. If we know the true spread, the ratio follows the bell curve: it exceeds 1.96 in 5% of cases."
+],
+[
+136.0,
+"Si on l'estime, il dépasse 1,96 dans 12 % des cas ! Quand s tombe trop petit, t s'envole. Utiliser 1,96, c'est plus que doubler les fausses alertes.",
+"If we estimate it, it exceeds 1.96 in 12% of cases! When s comes out too small, t shoots up. Using 1.96 more than doubles the false alarms."
+]
+]
+},
+{
+"t": 151.5,
+"fr": "La preuve (2) : t est un angle",
+"en": "The proof (2): t is an angle",
+"b": [
+[
+151.5,
+"Voyons nos cinq mesures comme une flèche. Une part suit la direction « tous égaux » : c'est la moyenne. L'autre, perpendiculaire : la dispersion.",
+"See our five values as an arrow. One part follows the “all equal” direction: the average. The other, perpendicular: the spread."
+],
+[
+167.5,
+"Alors t ne dépend que de l'angle entre la flèche et cette direction. Petit angle : grand t. Ici 26,6 degrés, et t = 2 × 2 = 4.",
+"So t depends only on the angle between the arrow and that direction. Small angle: large t. Here 26.6 degrees, and t = 2 × 2 = 4."
+]
+]
+},
+{
+"t": 183.0,
+"fr": "La preuve (3) : la sphère du hasard",
+"en": "The proof (3): the sphere of chance",
+"b": [
+[
+183.0,
+"Sans effet, la flèche pointe dans n'importe quelle direction. Avec trois mesures, son bout tombe sur une sphère. Le danger : les calottes.",
+"With no effect, the arrow points in any direction at all. With three values, its tip lands at random on a sphere. The danger: the two caps."
+],
+[
+199.0,
+"Archimède l'a montré : l'aire d'une tranche ne dépend que de sa hauteur. Donc la chance vaut 1 − cos θ. Pour 5 %, il faut t = 4,30.",
+"Archimedes showed it: the area of a slice depends only on its height. So the chance is 1 − cos θ. For 5%, we need t = 4.30."
+]
+]
+},
+{
+"t": 215.0,
+"fr": "La table de Student",
+"en": "Student's table",
+"b": [
+[
+215.0,
+"Chaque taille d'échantillon a sa courbe. Avec n − 1 petit, les queues sont épaisses et le seuil monte. Une seule valeur libre : 12,7 !",
+"Each sample size has its own curve. When n − 1 is small, the tails are thick and the threshold rises. One free value only: 12.7!"
+],
+[
+230.0,
+"Quand les données s'accumulent, la courbe rejoint la cloche, et le seuil redescend vers 1,96. À trente mesures, il vaut déjà 2,05.",
+"As data pile up, the curve joins the bell, and the threshold comes back down to 1.96. With thirty values, it is already 2.05."
+]
+]
+},
+{
+"t": 245.0,
+"fr": "Le vrai cas : dix patients, deux produits",
+"en": "The real case: ten patients, two products",
+"b": [
+[
+245.0,
+"Une étude de 1905, reprise par Student. Chaque patient essaie les deux produits. On note les heures gagnées par rapport à une nuit normale.",
+"A 1905 study, reused by Student. Each patient tries both products. We record the hours gained compared with a normal night."
+],
+[
+260.0,
+"En moyenne : 0,75 heure avec A, 2,33 heures avec B. Mais les patients sont très différents entre eux. B est-il vraiment meilleur ?",
+"On average: 0.75 hours with A, 2.33 hours with B. But the patients are very different from one another. Is B really better?"
+]
+]
+},
+{
+"t": 275.0,
+"fr": "Le bon calcul : par paires",
+"en": "The right computation: in pairs",
+"b": [
+[
+275.0,
+"Le bon réflexe : pour chaque patient, on prend la différence B − A. Le tempérament du patient disparaît. Restent dix nombres.",
+"The right reflex: for each patient, take the difference B − A. The patient's own nature disappears. Ten numbers remain."
+],
+[
+290.5,
+"Moyenne 1,58. Erreur type 1,23 / √10 = 0,39. Donc t = 4,06, pour un seuil de 2,26. Le hasard seul : moins de 3 fois sur 1 000.",
+"Mean 1.58. Standard error 1.23 / √10 = 0.39. So t = 4.06, for a threshold of 2.26. Luck alone: fewer than 3 times in 1,000."
+]
+]
+},
+{
+"t": 306.0,
+"fr": "Le mauvais calcul : tout mélanger",
+"en": "The wrong computation: mixing everything",
+"b": [
+[
+306.0,
+"Oublions maintenant qui est qui : dix valeurs d'un côté, dix de l'autre. L'écart est le même, 1,58. Mais l'erreur type double : 0,85.",
+"Now forget who is who: ten values on one side, ten on the other. The gap is the same, 1.58. But the standard error doubles: 0.85."
+],
+[
+321.5,
+"t tombe à 1,86, sous le seuil de 2,10. On ne conclut plus rien ! La différence entre patients noie l'effet. Comparer chacun à soi-même change tout.",
+"t falls to 1.86, below the threshold of 2.10. Inconclusive! Differences between patients drown the effect. Compare each patient with themselves."
+]
+]
+},
+{
+"t": 337.0,
+"fr": "Dire l'effet, pas seulement oui ou non",
+"en": "State the effect, not just yes or no",
+"b": [
+[
+337.0,
+"Un test répond oui ou non. Mieux : donner une fourchette. 1,58 plus ou moins 2,26 fois 0,39 : de 0,70 à 2,46 heures de sommeil en plus.",
+"A test answers yes or no. Better: give a range. 1.58 plus or minus 2.26 times 0.39: from 0.70 to 2.46 hours of extra sleep."
+],
+[
+352.5,
+"Avec 1,96, on aurait annoncé 0,82 à 2,34 : trop beau. La loi de Student élargit la fourchette juste ce qu'il faut. C'est le prix des petits nombres.",
+"With 1.96, we would have announced 0.82 to 2.34: too good. Student's law widens the range by just enough. This is the price of small numbers."
+]
+]
+},
+{
+"t": 368.0,
+"fr": "Le piège : une seule valeur étrange",
+"en": "The trap: a single odd value",
+"b": [
+[
+368.0,
+"Le patient 9 a gagné 4,6 heures, bien plus que les autres. Sans lui, la moyenne baisse à 1,24. Et t ? Il monte de 4,06 à 5,66 !",
+"Patient 9 gained 4.6 hours, far more than the others. Without him, the mean drops to 1.24. And t? It rises from 4.06 to 5.66!"
+],
+[
+383.0,
+"Paradoxe : une valeur extrême gonfle la dispersion plus que la moyenne. Avec peu de données, dessinez toujours les points avant de calculer.",
+"A paradox: an extreme value inflates the spread more than the mean. With little data, always draw the points before computing."
+]
+]
+},
+{
+"t": 398.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+398.0,
+"Un rapport : la moyenne divisée par son erreur type.",
+"One ratio: the average divided by its standard error."
+],
+[
+407.5,
+"Une loi : estimer la dispersion épaissit les queues, donc le seuil monte.",
+"One law: estimating the spread thickens the tails, so the threshold rises."
+],
+[
+417.0,
+"Un réflexe : comparez chacun à soi-même quand c'est possible.",
+"One reflex: compare each one with themselves whenever possible."
+],
+[
+426.5,
+"Et vous, que testeriez-vous avec dix mesures ?",
+"And you, what would you test with ten measurements?"
+]
+]
+}
+]
+},
+"082": {
+"dur": 431.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Un dé, 60 lancers. On attend 10 fois chaque face. Et le six sort 20 fois !",
+"One die, 60 rolls. We expect each face 10 times. And the six comes up 20 times!"
+],
+[
+10.5,
+"Dé truqué, ou simple coup de hasard ? Un seul nombre permet de trancher, en gardant le risque sous contrôle.",
+"A loaded die, or just luck? A single number lets us decide, while keeping the risk under control."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "L'idée : mesurer tous les écarts",
+"en": "The idea: measure all the gaps",
+"b": [
+[
+28.5,
+"Pour chaque face, l'écart entre l'observé et l'attendu : −5, −3, −2, −1, +1, +10. Si on les additionne : zéro ! Toujours.",
+"For each face, the gap between observed and expected: −5, −3, −2, −1, +1, +10. Add them up: zero! Always."
+],
+[
+43.5,
+"Alors on met chaque écart au carré : plus de signe moins. Et les grands écarts comptent beaucoup plus que les petits.",
+"So we square each gap: no more minus signs. And the large gaps count far more than the small ones."
+]
+]
+},
+{
+"t": 58.5,
+"fr": "À la main : le khi-deux",
+"en": "By hand: the chi-square",
+"b": [
+[
+58.5,
+"Un écart de 10, c'est énorme si l'on attend 10, mais presque rien si l'on attend 10 000. On divise donc chaque carré par l'attendu.",
+"A gap of 10 is huge if we expect 10, but almost nothing if we expect 10,000. So we divide each square by the expected count."
+],
+[
+73.5,
+"2,5 + 0,9 + 0,4 + 0,1 + 0,1 + 10 = 14. Voilà notre khi-deux. À lui seul, le six en apporte 10. Mais 14, est-ce beaucoup ?",
+"2.5 + 0.9 + 0.4 + 0.1 + 0.1 + 10 = 14. That is our chi-square. The six alone brings 10. But is 14 a lot?"
+]
+]
+},
+{
+"t": 88.5,
+"fr": "Que fait un dé honnête ?",
+"en": "What does a fair die do?",
+"b": [
+[
+88.5,
+"Prenons un dé parfait. On joue 60 lancers, on calcule son khi-deux, et on recommence 20 000 fois. Le hasard fabrique toujours des écarts.",
+"Take a perfect die. Roll it 60 times, compute its chi-square, and repeat 20,000 times. Luck always creates gaps."
+],
+[
+103.5,
+"En moyenne, le khi-deux vaut 5. Atteindre 14 n'arrive que dans moins de 2 % des parties. Notre dé est très suspect.",
+"On average, the chi-square is 5. Reaching 14 happens in fewer than 2% of the games. Our die is highly suspicious."
+]
+]
+},
+{
+"t": 118.5,
+"fr": "La preuve (1) : deux cases, un seul carré",
+"en": "The proof (1): two cells, one square",
+"b": [
+[
+118.5,
+"Commençons par une pièce : deux cases. Ce qui manque d'un côté se retrouve de l'autre. Les deux écarts sont les mêmes, au signe près.",
+"Start with a coin: two cells. What is missing on one side turns up on the other. The two gaps are the same, up to the sign."
+],
+[
+134.0,
+"Les deux fractions se réunissent en un seul carré, Z². Et Z, l'écart ramené à sa taille normale, suit la courbe en cloche.",
+"The two fractions merge into a single square, Z². And Z, the gap scaled to its normal size, follows the bell curve."
+]
+]
+},
+{
+"t": 149.5,
+"fr": "La preuve (2) : trois cases, un plan",
+"en": "The proof (2): three cells, a plane",
+"b": [
+[
+149.5,
+"Trois cases : trois écarts, mais leur somme est nulle. Deux suffisent à deviner le troisième. Il reste 2 degrés de liberté : un point dans un plan.",
+"Three cells: three gaps, but they sum to zero. Two are enough to guess the third. That leaves 2 degrees of freedom: a point in a plane."
+],
+[
+165.0,
+"Chaque expérience donne un point. Le khi-deux, c'est sa distance au centre, au carré : du Pythagore ! Le hasard dessine un nuage rond.",
+"Each experiment gives one point. The chi-square is its squared distance to the center: pure Pythagoras! Luck draws a round cloud."
+]
+]
+},
+{
+"t": 180.5,
+"fr": "La preuve (3) : la loi exacte du plan",
+"en": "The proof (3): the exact law of the plane",
+"b": [
+[
+180.5,
+"Quelle est la chance de tomber hors du cercle ? On additionne la cloche sur des anneaux. L'intégrale se calcule exactement.",
+"What is the chance of landing outside the circle? Add up the bell over rings. The integral can be computed exactly."
+],
+[
+196.0,
+"Résultat : e puissance −x/2. Pour ne laisser que 5 % dehors, il faut x = 5,99. C'est le seuil que donnent les tables !",
+"Result: e to the power −x/2. To leave only 5% outside, we need x = 5.99. That is the threshold printed in the tables!"
+]
+]
+},
+{
+"t": 211.5,
+"fr": "Le verdict : lire le seuil",
+"en": "The verdict: reading the threshold",
+"b": [
+[
+211.5,
+"Plus il y a de cases, plus le hasard a d'occasions de s'écarter : la courbe glisse à droite. À chaque nombre de degrés son seuil à 5 %.",
+"The more cells, the more chances luck has to stray: the curve slides right. Each number of degrees has its own 5% threshold."
+],
+[
+226.5,
+"Un dé : 6 cases, donc 5 degrés. Seuil : 11,07. Notre 14 le dépasse : on rejette l'idée d'un dé honnête, au risque de 5 %.",
+"A die: 6 cells, so 5 degrees. Threshold: 11.07. Our 14 exceeds it: we reject the idea of a fair die, at the 5% risk level."
+]
+]
+},
+{
+"t": 241.5,
+"fr": "Le vrai cas : les dés de Weldon",
+"en": "The real case: Weldon's dice",
+"b": [
+[
+241.5,
+"En 1894, Weldon lance 12 dés, 26 306 fois, et compte les cinq et les six. Le hasard en prévoit 105 224. Il en trouve 106 602.",
+"In 1894, Weldon rolled 12 dice, 26,306 times, and counted the fives and sixes. Chance predicts 105,224. He found 106,602."
+],
+[
+257.0,
+"33,8 % au lieu de 33,3 % : un écart invisible à l'œil. Mais le khi-deux vaut 27, pour un seuil de 3,84. Ces dés étaient sans doute légèrement déséquilibrés.",
+"33.8% instead of 33.3%: a gap invisible to the eye. But the chi-square is 27, against a threshold of 3.84. These dice were probably slightly unbalanced."
+]
+]
+},
+{
+"t": 272.5,
+"fr": "Deux caractères sont-ils liés ?",
+"en": "Are two traits linked?",
+"b": [
+[
+272.5,
+"592 étudiants, classés par couleur de cheveux et d'yeux. Les blonds ont-ils plus souvent les yeux bleus ? Ici, personne ne nous donne l'attendu.",
+"592 students, sorted by hair and eye color. Do blonds have blue eyes more often? Here, nobody hands us the expected counts."
+],
+[
+288.0,
+"S'il n'y avait aucun lien, chaque case vaudrait ligne × colonne ÷ total. Blonds aux yeux bleus : 127 × 215 / 592 = 46. On en observe 94.",
+"If there were no link, each cell would be row × column ÷ total. Blonds with blue eyes: 127 × 215 / 592 = 46. We observe 94."
+]
+]
+},
+{
+"t": 304.0,
+"fr": "Le khi-deux du tableau",
+"en": "The chi-square of the table",
+"b": [
+[
+304.0,
+"On fait de même pour les 16 cases : observé, attendu, puis l'écart au carré divisé par l'attendu. La somme donne 138.",
+"Do the same for all 16 cells: observed, expected, then the squared gap divided by the expected. The sum is 138."
+],
+[
+319.5,
+"Degrés de liberté : (4 − 1) × (4 − 1) = 9. Seuil : 16,92. Avec 138, aucun doute : cheveux et yeux sont liés.",
+"Degrees of freedom: (4 − 1) × (4 − 1) = 9. Threshold: 16.92. With 138, no doubt: hair and eyes are linked."
+]
+]
+},
+{
+"t": 335.0,
+"fr": "Où se cache le lien ?",
+"en": "Where is the link hiding?",
+"b": [
+[
+335.0,
+"Le khi-deux dit qu'il y a un lien, pas où. Pour le voir, on garde le signe : l'écart divisé par la racine de l'attendu.",
+"The chi-square says that there is a link, not where. To see it, keep the sign: the gap divided by the square root of the expected count."
+],
+[
+350.0,
+"En rouge, trop de monde : blonds aux yeux bleus, +7,0. En bleu, trop peu : blonds aux yeux marron, −5,9.",
+"In red, too many: blonds with blue eyes, +7.0. In blue, too few: blonds with brown eyes, −5.9."
+]
+]
+},
+{
+"t": 365.0,
+"fr": "Le piège : significatif ne veut pas dire fort",
+"en": "The trap: significant does not mean strong",
+"b": [
+[
+365.0,
+"Un même petit écart entre deux groupes, 52 % contre 48 %. Avec 100 personnes : khi-deux 0,16. Avec 1 000 : 1,6. Avec 10 000 : 16 !",
+"The same small gap between two groups, 52% versus 48%. With 100 people: chi-square 0.16. With 1,000: 1.6. With 10,000: 16!"
+],
+[
+380.0,
+"Pour mesurer la force du lien, on corrige par l'effectif : le V de Cramér, entre 0 et 1. Ici 0,04. Cheveux et yeux : 0,28.",
+"To measure the strength of the link, correct for the sample size: Cramér's V, between 0 and 1. Here 0.04. Hair and eyes: 0.28."
+]
+]
+},
+{
+"t": 395.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+395.0,
+"Un nombre : la somme des écarts au carré, divisés par l'attendu.",
+"One number: the sum of the squared gaps, divided by the expected."
+],
+[
+404.5,
+"Une loi : celle du hasard seul, réglée par les degrés de liberté.",
+"One law: that of pure chance, set by the degrees of freedom."
+],
+[
+414.0,
+"Un réflexe : après le verdict, regardez où est l'écart et s'il compte.",
+"One reflex: after the verdict, look at where the gap is and whether it matters."
+],
+[
+423.5,
+"Et vous, quel hasard voudriez-vous mettre à l'épreuve ?",
+"And you, which coincidence would you put to the test?"
+]
+]
+}
+]
+},
+"083": {
+"dur": 422.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Trois lots de plantes, trois traitements. Les moyennes sont différentes. Mais les plantes d'un même lot le sont aussi !",
+"Three batches of plants, three treatments. The averages are different. But plants in the same batch differ too!"
+],
+[
+10.5,
+"Le traitement agit-il vraiment, ou est-ce le hasard ? La réponse tient dans un rapport : ce qui sépare les groupes, sur ce qui les agite.",
+"Does the treatment really work, or is it luck? The answer lies in one ratio: what separates the groups over what shakes them."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Pourquoi pas deux à deux ?",
+"en": "Why not two by two?",
+"b": [
+[
+28.5,
+"Première idée : comparer les groupes deux à deux. Mais chaque comparaison a 5 % de risque de crier au loup sans raison.",
+"First idea: compare the groups two by two. But each comparison has a 5% risk of crying wolf for no reason."
+],
+[
+43.5,
+"Et les risques s'accumulent ! 3 groupes : 12 % de fausses alertes. 6 groupes, 15 comparaisons : 36 %. Il faut un seul test pour tous.",
+"And the risks add up! 3 groups: 12% false alarms. 6 groups, 15 comparisons: 36%. We need a single test for all."
+]
+]
+},
+{
+"t": 58.5,
+"fr": "À la main : quatre moyennes",
+"en": "By hand: four averages",
+"b": [
+[
+58.5,
+"Trois groupes de trois mesures. Leurs moyennes : 3, 5 et 7. Et la moyenne générale des neuf mesures : 5.",
+"Three groups of three measurements. Their averages: 3, 5 and 7. And the overall average of the nine: 5."
+],
+[
+73.0,
+"Prenons le point 8. Il est à 3 de la moyenne générale. Ce trajet se coupe en deux : 2 jusqu'à son groupe, puis 1 dans son groupe.",
+"Take the point 8. It is 3 away from the overall average. This path splits in two: 2 to reach its group, then 1 inside its group."
+]
+]
+},
+{
+"t": 87.5,
+"fr": "À la main : partager la variation",
+"en": "By hand: splitting the variation",
+"b": [
+[
+87.5,
+"On met tous ces écarts au carré, et on additionne. Écarts à la moyenne générale : 30. Écarts entre groupes : 24. Écarts dans les groupes : 6.",
+"Square all these gaps and add them up. Gaps to the overall average: 30. Gaps between groups: 24. Gaps within groups: 6."
+],
+[
+102.5,
+"30 = 24 + 6 : le partage est exact. Les groupes expliquent 80 % de la variation. Le reste, c'est l'agitation interne.",
+"30 = 24 + 6: the split is exact. The groups explain 80% of the variation. The rest is inner noise."
+]
+]
+},
+{
+"t": 117.0,
+"fr": "La preuve (1) : encore Pythagore",
+"en": "The proof (1): Pythagoras again",
+"b": [
+[
+117.0,
+"Chaque écart se coupe en deux. Au carré, il apparaît un double produit. Mais dans un groupe, les écarts à la moyenne ont une somme nulle.",
+"Each gap splits in two. Once squared, a cross term appears. But within a group, the gaps to the average sum to zero."
+],
+[
+132.0,
+"Le double produit s'annule. Il reste des carrés, rien d'autre : c'est Pythagore dans un espace à neuf dimensions. Angle droit : partage exact.",
+"The cross term vanishes. Only squares remain: this is Pythagoras in a nine-dimensional space. Right angle: exact split."
+]
+]
+},
+{
+"t": 147.0,
+"fr": "La preuve (2) : deux mesures du même hasard",
+"en": "The proof (2): two gauges of the same luck",
+"b": [
+[
+147.0,
+"Si le traitement ne fait rien, on peut mesurer le hasard de deux façons. Dans les groupes : la variance interne, σ².",
+"If the treatment does nothing, we can measure luck in two ways. Within the groups: the inner variance, σ²."
+],
+[
+162.0,
+"Et entre les groupes : une moyenne de n mesures a pour variance σ²/n. En multipliant par n, on retrouve encore σ² ! Sinon, l'effet s'ajoute.",
+"And between groups: the average of n values has variance σ²/n. Multiply by n, and we get σ² again! Otherwise, the effect adds up."
+]
+]
+},
+{
+"t": 177.5,
+"fr": "Le rapport F",
+"en": "The F ratio",
+"b": [
+[
+177.5,
+"On divise donc l'entre par le dans, chacun ramené à ses degrés de liberté : 24 / 2 = 12, et 6 / 6 = 1. Notre rapport vaut F = 12.",
+"So we divide between by within, each scaled by its degrees of freedom: 24 / 2 = 12, and 6 / 6 = 1. Our ratio is F = 12."
+],
+[
+192.5,
+"Sans effet, F tourne autour de 1. Si les groupes s'éloignent, F grandit. Si l'agitation interne augmente, F s'effondre.",
+"With no effect, F hovers around 1. If the groups move apart, F grows. If the inner noise increases, F collapses."
+]
+]
+},
+{
+"t": 207.5,
+"fr": "La preuve (3) : la loi exacte de F",
+"en": "The proof (3): the exact law of F",
+"b": [
+[
+207.5,
+"Avec trois groupes, l'entre suit un khi-deux à 2 degrés : la chance de dépasser x vaut e puissance −x/2. On en fait la moyenne sur le dans.",
+"With three groups, between follows a chi-square with 2 degrees: the chance of exceeding x is e to the power −x/2. Average over all values of within."
+],
+[
+223.0,
+"On obtient une formule exacte. Pour F = 12 et 6 degrés : 5 puissance −3, soit 0,8 %. Le hasard seul ne fait presque jamais cela.",
+"We get an exact formula. For F = 12 and 6 degrees: 5 to the power −3, or 0.8%. Luck alone almost never does this."
+]
+]
+},
+{
+"t": 238.0,
+"fr": "Le vrai cas : trente plantes",
+"en": "The real case: thirty plants",
+"b": [
+[
+238.0,
+"30 plantes, trois lots de dix : témoin, traitement 1, traitement 2. On mesure la masse sèche. Les moyennes : 5,03, 4,66 et 5,53.",
+"30 plants, three batches of ten: control, treatment 1, treatment 2. Dry weight is measured. The averages: 5.03, 4.66 and 5.53."
+],
+[
+252.5,
+"Entre : 3,77. Dans : 10,49. Le rapport vaut F = 4,85, au-dessus du seuil de 3,35. Le hasard seul ferait cela 1,6 fois sur 100.",
+"Between: 3.77. Within: 10.49. The ratio is F = 4.85, above the threshold of 3.35. Luck alone would do this 1.6 times in 100."
+]
+]
+},
+{
+"t": 267.5,
+"fr": "Vérifier sans formule : on mélange",
+"en": "Checking without a formula: shuffle",
+"b": [
+[
+267.5,
+"Une autre façon de juger : si le traitement ne sert à rien, les étiquettes sont interchangeables. Alors on les mélange au hasard, et on recalcule F.",
+"Another way to judge: if the treatment does nothing, the labels are interchangeable. So we shuffle them at random, and recompute F."
+],
+[
+282.5,
+"20 000 mélanges. Le vrai F, 4,85, n'est atteint que 1,6 fois sur 100. C'est bien ce que disait la formule !",
+"20,000 shuffles. The true F, 4.85, is reached only 1.6 times in 100. Just what the formula said!"
+]
+]
+},
+{
+"t": 297.5,
+"fr": "Quel groupe est différent ?",
+"en": "Which group is different?",
+"b": [
+[
+297.5,
+"Attention : F dit qu'au moins une moyenne diffère, pas laquelle. Après lui, on compare les paires, avec des intervalles élargis : la méthode de Tukey.",
+"Careful: F says at least one mean differs, not which one. Afterwards, compare the pairs with wider intervals: Tukey's method."
+],
+[
+312.5,
+"Un seul intervalle évite zéro : traitement 2 contre traitement 1. Face au témoin, aucun des deux traitements n'est clairement différent.",
+"Only one interval avoids zero: treatment 2 versus treatment 1. Against the control, neither treatment is clearly different."
+]
+]
+},
+{
+"t": 327.5,
+"fr": "Un effet qui saute aux yeux : 71 poussins",
+"en": "An effect you cannot miss: 71 chicks",
+"b": [
+[
+327.5,
+"71 poussins, six aliments. La féverole donne 160 grammes en moyenne, le tournesol 329. Le rapport vaut F = 15,4, pour un seuil de 2,36.",
+"71 chicks, six feeds. Horsebean gives 160 grams on average, sunflower 329. The ratio is F = 15.4, for a threshold of 2.36."
+],
+[
+342.0,
+"L'aliment explique 54 % de la variation : c'est la part expliquée, η². Pour les plantes, elle n'était que de 26 %.",
+"Feed explains 54% of the variation: this is the explained share, η². For the plants, it was only 26%."
+]
+]
+},
+{
+"t": 356.5,
+"fr": "Le piège : des groupes trop inégaux",
+"en": "The trap: groups that are too unequal",
+"b": [
+[
+356.5,
+"L'ANOVA suppose que les groupes ont la même agitation. Si c'est vrai, le risque de fausse alerte est bien de 5 %.",
+"ANOVA assumes that all groups have the same noise. If that holds, the false alarm risk is indeed 5%."
+],
+[
+371.0,
+"Mais si le petit groupe est aussi le plus agité, il monte à 29 % ! Remède : des groupes de même taille, ou mieux, la version de Welch.",
+"But if the small group is also the noisiest, it climbs to 29%! The remedy: groups of equal size or, better, Welch's version."
+]
+]
+},
+{
+"t": 386.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+386.0,
+"Un partage : la variation totale, c'est l'entre plus le dans, exactement.",
+"One split: total variation is between plus within, exactly."
+],
+[
+395.5,
+"Un rapport : F compare ce qui sépare les groupes à ce qui les agite.",
+"One ratio: F compares what separates the groups to what shakes them."
+],
+[
+405.0,
+"Un réflexe : après F, cherchez quel groupe, et regardez la part expliquée.",
+"One reflex: after F, find which group, and look at the explained share."
+],
+[
+414.5,
+"Et vous, quels groupes voudriez-vous comparer ?",
+"And you, which groups would you compare?"
+]
+]
+}
+]
+},
+"088": {
+"dur": 436.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Dix équipes étudient le même effet, qui est bien réel. Pourtant, la moitié d'entre elles conclut… à rien.",
+"Ten teams study the same effect, and it is perfectly real. Yet half of them conclude… nothing."
+],
+[
+10.5,
+"Personne n'a triché. Leurs études étaient simplement trop petites. Combien de données fallait-il ? Cela se calcule.",
+"Nobody cheated. Their studies were simply too small. How much data did they need? It can be computed."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Deux façons de se tromper",
+"en": "Two ways to be wrong",
+"b": [
+[
+28.5,
+"Pensez à un détecteur de fumée. Il peut sonner sans feu : fausse alarme. On règle ce risque d'avance, en général à 5 %.",
+"Think of a smoke detector. It can ring with no fire: a false alarm. We set this risk in advance, usually at 5%."
+],
+[
+44.0,
+"Il peut aussi rester muet pendant un incendie : effet raté. La puissance, c'est la chance de sonner quand il y a vraiment le feu.",
+"It can also stay silent during a fire: a missed effect. Power is the chance that it rings when there really is a fire."
+]
+]
+},
+{
+"t": 59.5,
+"fr": "À la main : le hasard de la moyenne",
+"en": "By hand: the luck in an average",
+"b": [
+[
+59.5,
+"Une méthode de révision fait vraiment gagner 2 points. Mais les élèves varient beaucoup : leur dispersion est de 4 points.",
+"A study method truly brings 2 points. But pupils vary a lot: their spread is 4 points."
+],
+[
+74.5,
+"On mesure 16 élèves. La moyenne varie moins qu'un seul élève : 4 divisé par √16, soit 1 point. Elle est quatre fois plus précise.",
+"We measure 16 pupils. The average varies less than one pupil: 4 divided by √16, or 1 point. It is four times more precise."
+]
+]
+},
+{
+"t": 89.5,
+"fr": "À la main : une chance sur deux",
+"en": "By hand: a coin toss",
+"b": [
+[
+89.5,
+"Sans effet, la moyenne tombe autour de zéro. Avec un risque de 5 %, on ne conclut qu'au-delà de 1,96 erreur type.",
+"With no effect, the average falls around zero. At a 5% risk, we only conclude beyond 1.96 standard errors."
+],
+[
+105.0,
+"Mais la vraie moyenne est centrée sur 2, juste après le seuil. Elle le dépasse 52 fois sur 100. L'étude vaut un pile ou face !",
+"But the true average is centred on 2, just past the threshold. It exceeds it 52 times in 100. The study is worth a coin toss!"
+]
+]
+},
+{
+"t": 120.5,
+"fr": "La preuve (1) : deux cloches qui s'écartent",
+"en": "The proof (1): two bells moving apart",
+"b": [
+[
+120.5,
+"Avec plus de données, l'erreur type rétrécit. Mesurées dans cette unité, les cloches s'écartent : leur distance vaut δ√n / σ.",
+"With more data, the standard error shrinks. Measured in that unit, the bells move apart: their distance is δ√n / σ."
+],
+[
+136.5,
+"La partie verte, au-delà du seuil, est la puissance. Elle passe de 17 % avec 4 élèves à 81 % avec 32.",
+"The green part, beyond the threshold, is the power. It goes from 17% with 4 pupils to 81% with 32."
+]
+]
+},
+{
+"t": 152.0,
+"fr": "La preuve (2) : la formule de la taille",
+"en": "The proof (2): the sample size formula",
+"b": [
+[
+152.0,
+"On veut 80 % de puissance. Il faut aller du centre bleu au seuil : 1,96. Puis du seuil au centre jaune : 0,84, car 80 % de la cloche est à droite.",
+"We want 80% power. Go from the blue centre to the threshold: 1.96. Then from there to the yellow centre: 0.84, as 80% of the bell lies to the right."
+],
+[
+168.0,
+"Total : 2,80. On isole n et on met au carré : 7,85 fois (4 / 2)², soit 31,4. Il fallait donc 32 élèves, pas 16.",
+"Total: 2.80. Solve for n and square: 7.85 times (4 / 2)², or 31.4. So we needed 32 pupils, not 16."
+]
+]
+},
+{
+"t": 184.0,
+"fr": "La loi du carré",
+"en": "The square law",
+"b": [
+[
+184.0,
+"L'effet est au carré, sous la fraction. Un gros effet de 4 points se voit avec 8 élèves. Un effet de 2 points en demande 32.",
+"The effect is squared, under the fraction. A large effect of 4 points shows with 8 pupils. An effect of 2 points needs 32."
+],
+[
+199.0,
+"Et un effet d'un seul point ? 126 élèves ! Deux fois plus petit, quatre fois plus de données. Les effets subtils coûtent cher.",
+"And an effect of a single point? 126 pupils! Half the size, four times the data. Subtle effects are expensive."
+]
+]
+},
+{
+"t": 214.0,
+"fr": "Trois leviers",
+"en": "Three levers",
+"b": [
+[
+214.0,
+"La puissance monte avec n, puis s'aplatit. Premier levier : plus de données. Deuxième : moins de bruit. Bruit divisé par deux : 8 élèves suffisent.",
+"Power rises with n, then flattens. First lever: more data. Second: less noise. Halve the noise: 8 pupils are enough."
+],
+[
+229.5,
+"Troisième levier : le risque de fausse alarme. Plus sévère, à 1 %, il faut 47 élèves. On ne gagne jamais sur les deux tableaux gratuitement.",
+"Third lever: the false alarm risk. Stricter, at 1%, we need 47 pupils. You never win on both sides for free."
+]
+]
+},
+{
+"t": 244.5,
+"fr": "Le vrai cas : 22 071 médecins",
+"en": "The real case: 22,071 physicians",
+"b": [
+[
+244.5,
+"États-Unis, années 1980. La moitié des médecins volontaires prend de l'aspirine, l'autre un placebo. On compte les infarctus durant cinq ans.",
+"United States, 1980s. Half of the volunteer physicians take aspirin, the others a placebo. Heart attacks are counted for about five years."
+],
+[
+260.0,
+"Placebo : 189 infarctus, soit 1,71 %. Aspirine : 104, soit 0,94 %. L'écart, 0,77 point, vaut 5 erreurs types : effet très net.",
+"Placebo: 189 heart attacks, or 1.71%. Aspirin: 104, or 0.94%. The gap, 0.77 points, is 5 standard errors: a very clear effect."
+]
+]
+},
+{
+"t": 275.5,
+"fr": "Et si l'essai avait été plus petit ?",
+"en": "What if the trial had been smaller?",
+"b": [
+[
+275.5,
+"Supposons que 0,77 point soit le vrai effet. Avec 1 000 médecins par groupe, un essai déjà imposant, la puissance n'est que de 33 % !",
+"Suppose 0.77 points is the true effect. With 1,000 physicians per group, already an impressive trial, power is only 33%!"
+],
+[
+291.5,
+"Il en faut environ 3 500 par groupe pour atteindre 80 %. L'essai réel, avec 11 000, avait plus de 99 % de chances de le voir.",
+"It takes about 3,500 per group to reach 80%. The real trial, with 11,000, had more than a 99% chance to see it."
+]
+]
+},
+{
+"t": 307.0,
+"fr": "Cent petits essais",
+"en": "A hundred small trials",
+"b": [
+[
+307.0,
+"Simulons cent essais de 1 000 médecins par groupe, avec le même effet réel. Chaque point est un essai, placé selon l'écart qu'il observe.",
+"Let us simulate a hundred trials with 1,000 physicians per group and the same real effect. Each dot is one trial, placed at the gap it observes."
+],
+[
+322.5,
+"Seuls 28 sur 100 détectent l'effet ; la théorie en prévoit 33. Les autres concluraient à tort que l'aspirine ne change rien.",
+"Only 28 in 100 detect the effect; theory predicts 33. The others would wrongly conclude that aspirin changes nothing."
+]
+]
+},
+{
+"t": 338.0,
+"fr": "La malédiction du gagnant",
+"en": "The winner's curse",
+"b": [
+[
+338.0,
+"Pire : pour franchir le seuil, un petit essai doit avoir de la chance. Ceux qui réussissent annoncent en moyenne 1,32 point, au lieu de 0,77.",
+"Worse: to pass the threshold, a small trial must be lucky. Those that succeed announce 1.32 points on average, instead of 0.77."
+],
+[
+353.5,
+"L'effet publié est donc gonflé de 70 %. En 2013, une équipe estimait à 21 % la puissance médiane des études en neurosciences.",
+"So the published effect is inflated by 70%. In 2013, one team put the median power of studies in neuroscience at 21%."
+]
+]
+},
+{
+"t": 369.0,
+"fr": "Le piège : « non significatif »",
+"en": "The trap: “not significant”",
+"b": [
+[
+369.0,
+"« Non significatif » ne veut pas dire « aucun effet ». Regardez la fourchette : très large, elle dit seulement « on ne sait pas ».",
+"“Not significant” does not mean “no effect”. Look at the range: when very wide, it only says “we do not know”."
+],
+[
+384.5,
+"Étroite et collée à zéro, elle dit vraiment « effet négligeable ». À l'inverse, un échantillon géant rend significatif un effet sans importance.",
+"Narrow and close to zero, it truly says “negligible effect”. Conversely, a giant sample makes an unimportant effect significant."
+]
+]
+},
+{
+"t": 400.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+400.0,
+"La puissance : la chance de voir un effet qui existe vraiment.",
+"Power: the chance of seeing an effect that truly exists."
+],
+[
+409.5,
+"La loi du carré : effet deux fois plus petit, quatre fois plus de données.",
+"The square law: half the effect, four times the data."
+],
+[
+419.0,
+"Un réflexe : calculez n avant de collecter, jamais après.",
+"One reflex: compute n before collecting data, never after."
+],
+[
+428.5,
+"Et vous, vos études sont-elles assez grandes ?",
+"And you, are your studies large enough?"
+]
+]
+}
+]
+},
+"089": {
+"dur": 438.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"2009 : des chercheurs placent un saumon dans un scanner cérébral et lui montrent des photos. Des points s'allument, jusque dans son cerveau !",
+"2009: researchers put a salmon in a brain scanner and show it photographs. Spots light up, even in its brain!"
+],
+[
+11.0,
+"Un détail : le saumon était mort. On avait fait 8 064 tests d'un coup. Le hasard en a allumé seize.",
+"One detail: the salmon was dead. 8,064 tests had been run at once. Chance lit up sixteen of them."
+]
+]
+},
+{
+"t": 29.0,
+"fr": "Vingt tests, zéro effet",
+"en": "Twenty tests, zero effect",
+"b": [
+[
+29.0,
+"Un test sonne à tort une fois sur vingt : c'est la règle des 5 %. Lançons-en vingt à la fois, là où il n'y a rien à trouver.",
+"A test rings wrongly one time in twenty: that is the 5% rule. Run twenty at once, where there is nothing to find."
+],
+[
+44.5,
+"Recommençons encore et encore. Près de deux séries sur trois contiennent au moins une fausse alarme. Et c'est elle qu'on publiera.",
+"Do it again and again. Almost two series in three contain at least one false alarm. And that one gets published."
+]
+]
+},
+{
+"t": 60.0,
+"fr": "À la main : 64 %",
+"en": "By hand: 64%",
+"b": [
+[
+60.0,
+"Un test reste muet 95 fois sur 100. Vingt tests indépendants restent tous muets : 0,95 multiplié vingt fois, soit 36 %.",
+"One test stays silent 95 times in 100. Twenty independent tests all stay silent: 0.95 multiplied twenty times, or 36%."
+],
+[
+75.0,
+"Donc 64 % de chances d'au moins une fausse alarme. Avec 100 tests, 99 %. Trouver quelque chose devient presque certain.",
+"So there is a 64% chance of at least one false alarm. With 100 tests, 99%. Finding something becomes almost certain."
+]
+]
+},
+{
+"t": 90.0,
+"fr": "La signature du hasard",
+"en": "The signature of chance",
+"b": [
+[
+90.0,
+"Quand il n'y a rien à trouver, la valeur p tombe n'importe où entre 0 et 1. Dix mille tests donnent un histogramme plat.",
+"When there is nothing to find, the p-value lands anywhere between 0 and 1. Ten thousand tests give a flat histogram."
+],
+[
+105.0,
+"La première barre, sous 0,05, contient donc 5 % de tous les tests. Avec m tests sans effet, on attend 0,05 × m fausses alarmes.",
+"The first bar, below 0.05, therefore holds 5% of all the tests. With m tests and no effect, expect 0.05 × m false alarms."
+]
+]
+},
+{
+"t": 120.0,
+"fr": "La preuve de Bonferroni",
+"en": "The proof of Bonferroni",
+"b": [
+[
+120.0,
+"Chaque tache est un risque de fausse alarme. La surface couverte ne dépasse jamais la somme des surfaces, car des taches se recouvrent.",
+"Each patch is a risk of false alarm. The area covered never exceeds the sum of the areas: overlaps count twice."
+],
+[
+136.0,
+"On veut un total d'au plus 5 % ? Il suffit d'exiger de chacun des m tests 5 % divisé par m. C'est la correction de Bonferroni.",
+"Want a total of at most 5%? Simply require each of the m tests to meet 5% divided by m. This is the Bonferroni correction."
+]
+]
+},
+{
+"t": 151.5,
+"fr": "Dix valeurs p à la main",
+"en": "Ten p-values by hand",
+"b": [
+[
+151.5,
+"Dix tests, dix valeurs p rangées. Sans précaution, le seuil de 0,05 en garde six. Mais lesquelles sont de vraies découvertes ?",
+"Ten tests, ten sorted p-values. With no care, the 0.05 threshold keeps six. But which are true discoveries?"
+],
+[
+167.0,
+"Bonferroni exige 0,05 / 10 = 0,005. Il n'en reste qu'une seule ! On est protégé, mais on risque de jeter de vrais effets.",
+"Bonferroni requires 0.05 / 10 = 0.005. Only one is left! We are protected, but we may throw away real effects."
+]
+]
+},
+{
+"t": 182.5,
+"fr": "Changer de question",
+"en": "Changing the question",
+"b": [
+[
+182.5,
+"En 1995, Benjamini et Hochberg changent la question. Non plus « ai-je fait une seule erreur ? », mais quelle proportion de mes découvertes est fausse ?",
+"In 1995, Benjamini and Hochberg change the question. No longer: “is there a single error?” But: what proportion of my discoveries are errors?"
+],
+[
+198.0,
+"Cent découvertes dont cinq fausses : souvent, c'est très acceptable. Cette proportion moyenne est le taux de fausses découvertes, ou FDR.",
+"A hundred discoveries, five of them false: often quite acceptable. This average proportion is the false discovery rate, or FDR."
+]
+]
+},
+{
+"t": 213.5,
+"fr": "Une droite au lieu d'un mur",
+"en": "A line instead of a wall",
+"b": [
+[
+213.5,
+"Rangeons les valeurs p. Le seuil devient une droite qui monte : 0,005 pour la première, 0,010 pour la deuxième, 0,015 pour la troisième…",
+"Sort the p-values. The threshold becomes a rising line: 0.005 for the first, 0.010 for the second, 0.015 for the third…"
+],
+[
+229.0,
+"On cherche le dernier point sous la droite : le quatrième, 0,019 contre 0,020. On garde les quatre premiers. Bonferroni n'en gardait qu'un.",
+"Look for the last point below the line: the fourth, 0.019 against 0.020. Keep the first four. Bonferroni kept only one."
+]
+]
+},
+{
+"t": 244.5,
+"fr": "Pourquoi ça marche : la preuve",
+"en": "Why it works: the proof",
+"b": [
+[
+244.5,
+"Un test sans effet compte pour 1/k dans la proportion, si l'on fait k découvertes. Il est retenu si p ≤ αk/m : sa chance vaut αk/m.",
+"A test with no effect counts for 1/k in the proportion, if we make k discoveries. It is kept if p ≤ αk/m: its chance is αk/m."
+],
+[
+261.0,
+"Les k se simplifient ! Chaque test sans effet pèse exactement α/m. Il y en a au plus m. Le total ne dépasse donc jamais α = 5 %.",
+"The k's cancel! Each test with no effect weighs exactly α/m. There are at most m of them. So the total never exceeds α = 5%."
+]
+]
+},
+{
+"t": 277.5,
+"fr": "Le vrai cas : 7 129 mesures de gènes",
+"en": "The real case: 7,129 gene measurements",
+"b": [
+[
+277.5,
+"1999 : 72 patients atteints de leucémie, de deux types : 47 LAL et 25 LAM. Pour chacun, une puce mesure l'activité de 7 129 sondes génétiques.",
+"1999: 72 leukemia patients, of two types: 47 ALL and 25 AML. For each, a chip measures the activity of 7,129 gene probes."
+],
+[
+293.0,
+"Pour chaque sonde, un test t compare les deux groupes. Voici la plus nette : p = 3 sur mille milliards. Mais il y en a 7 128 autres.",
+"For each probe, a t-test compares the two groups. Here is the clearest one: p = 3 in a trillion. But there are 7,128 others."
+]
+]
+},
+{
+"t": 308.5,
+"fr": "Ce que dit l'histogramme",
+"en": "What the histogram says",
+"b": [
+[
+308.5,
+"Rangeons les 7 129 valeurs p. À droite, une plaine : le hasard, comme tout à l'heure. À gauche, un pic géant : de vraies différences.",
+"Sort the 7,129 p-values. On the right, a plain: chance, as before. On the left, a giant peak: real differences."
+],
+[
+324.0,
+"Sous 0,05, on compte 2 046 sondes. Mais le hasard seul pourrait en donner jusqu'à 356 en moyenne. Il faut trier.",
+"Below 0.05, we count 2,046 probes. But chance alone could give up to 356 on average. We must sort them out."
+]
+]
+},
+{
+"t": 339.5,
+"fr": "Trois filtres, trois réponses",
+"en": "Three filters, three answers",
+"b": [
+[
+339.5,
+"Sans correction : 2 046 sondes, sans garantie. Bonferroni : 143, avec 5 % de risque au plus d'une seule erreur. Sévère, mais très sûr.",
+"No correction: 2,046 probes, no guarantee. Bonferroni: 143, with at most a 5% risk of even one error. Strict, but very safe."
+],
+[
+355.0,
+"Benjamini-Hochberg : 1 056, dont environ 5 % de fausses au plus, en moyenne. Le bon choix pour explorer, avant de confirmer.",
+"Benjamini-Hochberg: 1,056, with about 5% false at most, on average. The right choice for exploring, before confirming."
+]
+]
+},
+{
+"t": 370.5,
+"fr": "L'épreuve de vérité",
+"en": "The moment of truth",
+"b": [
+[
+370.5,
+"Mélangeons au hasard les étiquettes des patients. Il n'y a plus rien à trouver. Sans correction, on « découvre » pourtant 242 sondes !",
+"Shuffle the patients' labels at random. There is nothing left to find. Yet with no correction, we “discover” 242 probes!"
+],
+[
+386.5,
+"Bonferroni : zéro. Benjamini-Hochberg : zéro. Le vrai piège est ailleurs : taire le nombre de tests. Dites toujours combien vous en avez fait.",
+"Bonferroni: zero. Benjamini-Hochberg: zero. The real trap lies elsewhere: hiding the number of tests. Always say how many you ran."
+]
+]
+},
+{
+"t": 402.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+402.0,
+"Vingt tests sans effet : 64 % de chances d'une fausse alarme.",
+"Twenty tests with no effect: a 64% chance of a false alarm."
+],
+[
+411.5,
+"Bonferroni : ne se tromper nulle part. On divise le seuil par m.",
+"Bonferroni: be wrong nowhere. Divide the threshold by m."
+],
+[
+421.0,
+"Benjamini-Hochberg : limiter la part d'erreurs parmi les découvertes.",
+"Benjamini-Hochberg: limit the share of errors among discoveries."
+],
+[
+430.5,
+"Et vous, combien de tests avez-vous vraiment faits ?",
+"And you, how many tests did you really run?"
+]
+]
+}
+]
+},
+"084": {
+"dur": 432.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Quand une grandeur monte, l'autre monte-t-elle aussi ? Regardez ce nuage : il se resserre, se disperse, puis s'inverse.",
+"When one quantity goes up, does the other go up too? Watch this cloud: it tightens, scatters, then reverses."
+],
+[
+10.5,
+"Un seul nombre suit tout cela, de −1 à 1. Mais il cache aussi de beaux pièges : même r, réalités opposées.",
+"A single number tracks all of this, from −1 to 1. But it also hides fine traps: same r, opposite realities."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "L'idée : quatre quartiers",
+"en": "The idea: four quarters",
+"b": [
+[
+28.5,
+"Traçons les deux moyennes : elles coupent le nuage en quatre quartiers. En haut à droite et en bas à gauche, les écarts ont le même signe.",
+"Draw the two averages: they cut the cloud into four quarters. Top right and bottom left, the gaps have the same sign."
+],
+[
+43.5,
+"Multiplions les deux écarts : positif dans ces quartiers, négatif dans les autres. La somme des produits dit qui l'emporte.",
+"Multiply the two gaps: positive in those quarters, negative in the others. The sum of the products says who wins."
+]
+]
+},
+{
+"t": 58.5,
+"fr": "À la main : la somme des produits",
+"en": "By hand: the sum of products",
+"b": [
+[
+58.5,
+"Cinq points. x : 1, 2, 3, 4, 5. y : 2, 1, 4, 3, 5. Les deux moyennes valent 3. On écrit les écarts à la moyenne.",
+"Five points. x: 1, 2, 3, 4, 5. y: 2, 1, 4, 3, 5. Both averages are 3. Write down the gaps to the average."
+],
+[
+73.5,
+"On multiplie ligne par ligne : 2, 2, 0, 0 et 4. La somme vaut 8 : elle est positive, les deux grandeurs montent ensemble.",
+"Multiply row by row: 2, 2, 0, 0 and 4. The sum is 8: it is positive, the two quantities rise together."
+]
+]
+},
+{
+"t": 88.5,
+"fr": "À la main : enlever les unités",
+"en": "By hand: removing the units",
+"b": [
+[
+88.5,
+"Mais 8, est-ce beaucoup ? Tout dépend des unités. Si x passe des mètres aux centimètres, la somme devient 800. Le lien, lui, n'a pas changé.",
+"But is 8 a lot? It depends on the units. If x goes from meters to centimeters, the sum becomes 800. Yet the link has not changed."
+],
+[
+104.0,
+"On divise donc par la taille des écarts de x et de y : racine de 10, deux fois. Résultat : 8 / 10 = 0,8. Ce nombre n'a plus d'unité.",
+"So we divide by the size of the gaps of x and y: root 10, twice. The result: 8 / 10 = 0.8. This number has no unit."
+]
+]
+},
+{
+"t": 119.5,
+"fr": "La preuve (1) : r est un cosinus",
+"en": "The proof (1): r is a cosine",
+"b": [
+[
+119.5,
+"Rangeons les cinq écarts de x dans une flèche u. Ceux de y dans une flèche v. Deux flèches, dans un espace à cinq dimensions.",
+"Store the five gaps of x in an arrow u. Those of y in an arrow v. Two arrows, in a five-dimensional space."
+],
+[
+135.0,
+"La formule de r est mot pour mot celle du cosinus de leur angle. Ici : 0,8, soit 36,9 degrés. Même direction, r = 1. Angle droit, r = 0.",
+"The formula for r is word for word that of the cosine of their angle. Here: 0.8, or 36.9 degrees. Same direction, r = 1. Right angle, r = 0."
+]
+]
+},
+{
+"t": 150.5,
+"fr": "La preuve (2) : jamais plus que 1",
+"en": "The proof (2): never more than 1",
+"b": [
+[
+150.5,
+"Ramenons les deux flèches à la longueur 1. Leur somme a une longueur au carré, donc jamais négative. En développant : 2 + 2r.",
+"Scale both arrows to length 1. Their sum has a squared length, so it is never negative. Expanding gives 2 + 2r."
+],
+[
+166.0,
+"D'où r ≥ −1. Même chose avec la différence : r ≤ 1. Et r vaut ±1 seulement si les points sont exactement alignés.",
+"Hence r ≥ −1. Same with the difference: r ≤ 1. And r equals ±1 only if the points lie exactly on a line."
+]
+]
+},
+{
+"t": 181.5,
+"fr": "La preuve (3) : r² est une part",
+"en": "The proof (3): r² is a share",
+"b": [
+[
+181.5,
+"Traçons la meilleure droite : sa pente vaut 8 / 10 = 0,8. La variation de y se partage : ce que la droite explique, et ce qui reste.",
+"Draw the best line: its slope is 8 / 10 = 0.8. The variation of y splits: what the line explains, and what is left."
+],
+[
+197.0,
+"Pythagore : 10 = 6,4 + 3,6. La part expliquée vaut r² = 0,64. Attention donc : r = 0,8 n'explique que 64 % de la variation.",
+"Pythagoras: 10 = 6.4 + 3.6. The explained share is r² = 0.64. So careful: r = 0.8 explains only 64% of the variation."
+]
+]
+},
+{
+"t": 212.5,
+"fr": "À quoi ressemble r = 0,6 ?",
+"en": "What does r = 0.6 look like?",
+"b": [
+[
+212.5,
+"On peut fabriquer un nuage sur commande. On prend x, puis un bruit z sans aucun lien avec lui, et on les mélange.",
+"We can build a cloud to order. Take x, then a noise z with no link to it, and mix them."
+],
+[
+227.5,
+"0,3 : une ombre de lien. 0,6 : une pente visible. 0,9 : un cigare. L'œil se trompe facilement : r = 0,6 n'explique que 36 %.",
+"0.3: a hint of a link. 0.6: a visible slope. 0.9: a cigar. The eye is easily fooled: r = 0.6 explains only 36%."
+]
+]
+},
+{
+"t": 243.0,
+"fr": "Le vrai cas : richesse et espérance de vie",
+"en": "The real case: wealth and life expectancy",
+"b": [
+[
+243.0,
+"142 pays en 2007. Horizontalement, le PIB par habitant. Verticalement, l'espérance de vie. Algérie : 6 223 dollars et 72,3 ans.",
+"142 countries in 2007. Horizontally, GDP per person. Vertically, life expectancy. Algeria: 6,223 dollars and 72.3 years."
+],
+[
+258.0,
+"On calcule r = 0,68. Mais regardez la droite : elle passe à côté. Le nuage est courbe, et r ne sait mesurer que l'alignement.",
+"We get r = 0.68. But look at the line: it misses the point. The cloud is curved, and r can only measure straightness."
+]
+]
+},
+{
+"t": 273.0,
+"fr": "Changer de lunettes : le logarithme",
+"en": "Changing glasses: the logarithm",
+"b": [
+[
+273.0,
+"Passer de 1 000 à 2 000 dollars change une vie. De 41 000 à 42 000, presque rien. Comptons donc en multiplications : l'échelle logarithmique.",
+"Going from 1,000 to 2,000 dollars changes a life. From 41,000 to 42,000, almost nothing. So count in multiplications: the logarithmic scale."
+],
+[
+288.5,
+"Le nuage se redresse, et r monte à 0,81. La droite dit : quand le PIB par habitant double, on observe 5 ans de vie en plus.",
+"The cloud straightens, and r climbs to 0.81. The line says: when GDP per person doubles, we observe 5 more years of life."
+]
+]
+},
+{
+"t": 303.5,
+"fr": "Les quatre nuages d'Anscombe",
+"en": "Anscombe's four clouds",
+"b": [
+[
+303.5,
+"1973. Francis Anscombe publie quatre petits tableaux. Mêmes moyennes, mêmes variances, même droite, et partout r = 0,82. Des jumeaux ?",
+"1973. Francis Anscombe publishes four small tables. Same means, same variances, same line, and everywhere r = 0.82. Twins?"
+],
+[
+319.0,
+"Une vraie droite bruitée. Une courbe. Une droite parfaite, gâchée par un point. Et un lien créé par un seul point. Morale : dessinez toujours !",
+"A true noisy line. A curve. A perfect line, spoiled by one point. And a link created by a single point. The moral: always draw!"
+]
+]
+},
+{
+"t": 334.5,
+"fr": "Deux illusions",
+"en": "Two illusions",
+"b": [
+[
+334.5,
+"Ici, y est exactement le carré de x. Le lien est parfait, et pourtant r = 0 ! r nul veut dire : pas de lien en ligne droite.",
+"Here, y is exactly the square of x. The link is perfect, and yet r = 0! A zero r means: no straight-line link."
+],
+[
+349.5,
+"Là, vingt points sans aucun lien : r = 0. Ajoutons un seul point et éloignons-le. r grimpe jusqu'à 0,83. Tout seul !",
+"There, twenty points with no link at all: r = 0. Add a single point and pull it away. r climbs up to 0.83. All by itself!"
+]
+]
+},
+{
+"t": 364.5,
+"fr": "Le piège : corrélation n'est pas cause",
+"en": "The trap: correlation is not cause",
+"b": [
+[
+364.5,
+"Glaces vendues et coups de soleil montent ensemble : r = 0,74 dans cette simulation. Les glaces brûlent-elles la peau ? Non : il fait chaud !",
+"Ice cream sales and sunburns rise together: r = 0.74 in this simulation. Does ice cream burn the skin? No: it is hot!"
+],
+[
+380.0,
+"Colorons les jours par température, puis enlevons son effet. Il ne reste plus rien : r = 0. Une cause commune avait tout fabriqué.",
+"Color the days by temperature, then remove its effect. Nothing is left: r = 0. A common cause had made it all."
+]
+]
+},
+{
+"t": 395.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+395.5,
+"Un angle : r est le cosinus entre deux flèches d'écarts, donc toujours entre −1 et 1.",
+"One angle: r is the cosine between two arrows of gaps, so always between −1 and 1."
+],
+[
+405.0,
+"Une part : r² dit quelle fraction de la variation la droite explique.",
+"One share: r² tells what fraction of the variation the line explains."
+],
+[
+414.5,
+"Un réflexe : dessinez le nuage, et cherchez la cause commune.",
+"One reflex: draw the cloud, and look for the common cause."
+],
+[
+424.0,
+"Et vous, quelle corrélation vous a déjà trompé ?",
+"And you, which correlation has already fooled you?"
+]
+]
+}
+]
+},
+"073": {
+"dur": 420.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Berkeley, 1973. 45 % des candidats hommes admis dans les six grands départements. Et seulement 30 % des femmes.",
+"Berkeley, 1973. 45% of male applicants admitted to the six largest departments. And only 30% of the women."
+],
+[
+10.5,
+"On regarde département par département… et l'écart disparaît. Il s'inverse même, quatre fois sur six. Magie ? Non : des moyennes.",
+"Look department by department… and the gap vanishes. It even flips, four times out of six. Magic? No: averages."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Deux hôpitaux : lequel choisir ?",
+"en": "Two hospitals: which one to choose?",
+"b": [
+[
+28.5,
+"Deux hôpitaux, 100 patients chacun. Exemple construit. Hôpital A : 42 guéris. Hôpital B : 68 guéris.",
+"Two hospitals, 100 patients each. A made-up example. Hospital A: 42 cured. Hospital B: 68 cured."
+],
+[
+41.5,
+"Le choix semble évident : B, et de loin. Vraiment ?",
+"The choice seems obvious: B, by far. Really?"
+]
+]
+},
+{
+"t": 51.0,
+"fr": "À la main : on sépare les cas",
+"en": "By hand: splitting the cases",
+"b": [
+[
+51.0,
+"Séparons les patients. Cas légers : A guérit 18 sur 20, soit 90 %. B, 64 sur 80 : 80 %. A est meilleur.",
+"Let us split the patients. Mild cases: A cures 18 out of 20, that is 90%. B, 64 out of 80: 80%. A is better."
+],
+[
+64.0,
+"Cas graves : A guérit 24 sur 80, soit 30 %. B, 4 sur 20 : 20 %. A est encore meilleur !",
+"Severe cases: A cures 24 out of 80, that is 30%. B, 4 out of 20: 20%. A is better again!"
+],
+[
+77.0,
+"A gagne chez les légers. A gagne chez les graves. Et A perd au total. C'est le paradoxe de Simpson.",
+"A wins on mild cases. A wins on severe cases. And A loses overall. This is Simpson's paradox."
+]
+]
+},
+{
+"t": 88.0,
+"fr": "Le piège : qui soigne qui ?",
+"en": "The trap: who treats whom?",
+"b": [
+[
+88.0,
+"Regardez le mélange. A reçoit surtout des cas graves : 80 sur 100. B reçoit surtout des cas légers : 80 sur 100.",
+"Look at the mix. A mostly receives severe cases: 80 out of 100. B mostly receives mild cases: 80 out of 100."
+],
+[
+101.0,
+"A n'est pas moins bon : il fait le travail difficile. Le total ne compare pas deux hôpitaux, mais deux clientèles.",
+"A is not worse: it does the hard work. The total does not compare two hospitals, but two sets of patients."
+]
+]
+},
+{
+"t": 114.0,
+"fr": "La preuve (1) : une moyenne pondérée",
+"en": "The proof (1): a weighted average",
+"b": [
+[
+114.0,
+"Le taux total est une moyenne pondérée : chaque taux compte selon son nombre de cas. Pour A : 0,2 fois 90, plus 0,8 fois 30, soit 42.",
+"The overall rate is a weighted average: each rate counts according to its number of cases. For A: 0.2 times 90, plus 0.8 times 30, that is 42."
+],
+[
+127.0,
+"Sur l'axe, A peut glisser de 30 à 90. B, de 20 à 80. Les deux plages se chevauchent : le mélange décide qui est devant.",
+"On the axis, A can slide from 30 to 90. B, from 20 to 80. The two ranges overlap: the mix decides who comes first."
+]
+]
+},
+{
+"t": 140.0,
+"fr": "La preuve (2) : avec des flèches",
+"en": "The proof (2): with arrows",
+"b": [
+[
+140.0,
+"Un groupe devient une flèche : patients vers la droite, guéris vers le haut. Sa pente, c'est le taux. Plus raide, donc meilleur.",
+"A group becomes an arrow: patients to the right, cured upward. Its slope is the rate. Steeper means better."
+],
+[
+153.0,
+"Chaque flèche ambre est plus raide que la bleue correspondante. A gagne deux fois.",
+"Each amber arrow is steeper than the matching blue one. A wins twice."
+],
+[
+166.0,
+"Mettons-les bout à bout. Le total, c'est la somme des flèches. Et cette fois, la bleue est plus raide ! Aucune contradiction : juste de la géométrie.",
+"Put them end to end. The total is the sum of the arrows. And this time, the blue one is steeper! No contradiction: just geometry."
+]
+]
+},
+{
+"t": 179.0,
+"fr": "À mélange égal, plus de paradoxe",
+"en": "With an equal mix, no more paradox",
+"b": [
+[
+179.0,
+"Donnons aux deux hôpitaux les mêmes patients : moitié légers, moitié graves. A : 60 %. B : 50 %. L'ordre est rétabli.",
+"Give both hospitals the same patients: half mild, half severe. A: 60%. B: 50%. Order is restored."
+],
+[
+192.0,
+"Et quel que soit le mélange, s'il est commun, A reste devant de 10 points. L'inversion exige des mélanges différents. C'est la clé.",
+"And whatever the mix, as long as it is shared, A stays 10 points ahead. A reversal requires different mixes. That is the key."
+]
+]
+},
+{
+"t": 204.5,
+"fr": "Le vrai cas : Berkeley, 1973",
+"en": "The real case: Berkeley, 1973",
+"b": [
+[
+204.5,
+"Automne 1973, six plus grands départements : 4 526 candidatures. Hommes : 1 198 admis sur 2 691. Femmes : 557 sur 1 835.",
+"Fall 1973, the six largest departments: 4,526 applications. Men: 1,198 admitted out of 2,691. Women: 557 out of 1,835."
+],
+[
+217.5,
+"45 % contre 30 : 14 points d'écart. Le hasard n'y est pour rien. Cela ressemble fort à une discrimination.",
+"45% against 30: a 14-point gap. This is not luck. It looks very much like discrimination."
+]
+]
+},
+{
+"t": 230.0,
+"fr": "Département par département",
+"en": "Department by department",
+"b": [
+[
+230.0,
+"Mais chaque département décide seul. Ouvrons les six. Département A : hommes 62 %, femmes 82 %. B : 63 contre 68.",
+"But each department decides on its own. Let us open all six. Department A: men 62%, women 82%. B: 63 against 68."
+],
+[
+243.0,
+"Dans quatre départements sur six, les femmes font mieux. Dans les deux autres, l'écart est de 3 à 4 points. Où sont passés les 14 points ?",
+"In four departments out of six, women do better. In the other two, the gap is 3 to 4 points. Where did the 14 points go?"
+]
+]
+},
+{
+"t": 256.0,
+"fr": "La clé : où chacun a postulé",
+"en": "The key: where each group applied",
+"b": [
+[
+256.0,
+"Les départements A et B admettent près des deux tiers des candidats. La moitié des hommes y postule. Et 7 % des femmes.",
+"Departments A and B admit nearly two thirds of applicants. Half of the men apply there. And 7% of the women."
+],
+[
+269.0,
+"Les femmes postulent surtout là où la plupart sont refusés : C, D, E, F. Comme l'hôpital A, elles affrontent les cas difficiles.",
+"Women mostly apply where most people are rejected: C, D, E, F. Like hospital A, they face the hard cases."
+]
+]
+},
+{
+"t": 282.0,
+"fr": "À candidatures égales",
+"en": "With equal applications",
+"b": [
+[
+282.0,
+"Refaisons le total, avec le même mélange de départements pour tous. C'est ce qu'on appelle standardiser.",
+"Let us redo the total, with the same mix of departments for everyone. This is called standardizing."
+],
+[
+294.5,
+"Hommes : 39 %. Femmes : 43 %. L'écart n'a pas seulement disparu : il a changé de signe.",
+"Men: 39%. Women: 43%. The gap has not only vanished: it has changed sign."
+],
+[
+307.0,
+"Reste une question que les chiffres ne tranchent pas : pourquoi ces choix différents ? L'inégalité a pu naître bien avant le jury.",
+"One question remains that the numbers do not settle: why these different choices? Inequality may have arisen long before the admissions committee."
+]
+]
+},
+{
+"t": 320.0,
+"fr": "Même piège avec une droite",
+"en": "The same trap with a line",
+"b": [
+[
+320.0,
+"342 manchots. Longueur du bec, épaisseur du bec. La droite descend : plus le bec est long, plus il serait fin ?",
+"342 penguins. Bill length, bill depth. The line goes down: the longer the bill, the thinner it would be?"
+],
+[
+333.0,
+"Colorons les trois espèces. Dans chacune, la droite monte ! Le mélange des espèces fabriquait une fausse tendance.",
+"Let us color the three species. In each one, the line goes up! Mixing the species manufactured a false trend."
+]
+]
+},
+{
+"t": 346.0,
+"fr": "Faut-il toujours découper ?",
+"en": "Should we always split?",
+"b": [
+[
+346.0,
+"Non ! Tout dépend de qui cause quoi. La gravité décide de l'hôpital et de la guérison : c'est une cause commune. Là, il faut découper.",
+"No! It all depends on what causes what. Severity drives both the hospital and recovery: it is a common cause. There, we must split."
+],
+[
+359.0,
+"Mais si un traitement agit en faisant baisser la tension, découper selon la tension efface son effet. Là, le total a raison.",
+"But if a treatment works by lowering blood pressure, splitting by blood pressure erases its effect. There, the total is right."
+],
+[
+372.0,
+"Les chiffres seuls ne disent pas quel tableau croire. Il faut une histoire causale, et du bon sens.",
+"Numbers alone do not say which table to believe. We need a causal story, and common sense."
+]
+]
+},
+{
+"t": 383.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+383.5,
+"Une idée : un total mélange les taux… et les mélanges. Il peut raconter l'inverse des groupes.",
+"One idea: a total blends the rates… and the mixes. It can tell the opposite of the groups."
+],
+[
+393.0,
+"Un calcul : le total est une moyenne pondérée. Même mélange, jamais d'inversion.",
+"One computation: the total is a weighted average. Same mix, never a reversal."
+],
+[
+402.5,
+"Une limite : découper n'est pas toujours juste. Il faut savoir qui cause quoi.",
+"One limit: splitting is not always right. We must know what causes what."
+],
+[
+412.0,
+"Et vous, quel chiffre global mériterait d'être découpé ?",
+"And you, which overall figure deserves to be split?"
+]
+]
+}
+]
+},
+"074": {
+"dur": 420.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Les vingt meilleurs du premier examen. Au second… ils baissent. Se sont-ils relâchés ?",
+"The twenty best at the first exam. At the second… they drop. Did they slack off?"
+],
+[
+10.5,
+"Les vingt derniers, eux, remontent. Miracle ? Non. Personne n'a rien changé. C'est mathématique.",
+"The bottom twenty climb back. A miracle? No. Nobody changed anything. It is pure mathematics."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Une classe, deux examens",
+"en": "One class, two exams",
+"b": [
+[
+28.5,
+"Une classe simulée : 200 élèves, deux examens, aucun changement. Moyenne : 12 les deux fois.",
+"A simulated class: 200 students, two exams, nothing changes. Average: 12 both times."
+],
+[
+41.5,
+"Les 20 premiers passent de 16,7 à 14,4. Les 20 derniers remontent de 7,5 à 9,7.",
+"The top 20 go from 16.7 to 14.4. The bottom 20 climb from 7.5 to 9.7."
+],
+[
+54.0,
+"Un professeur félicite les premiers : ils baissent. Il gronde les derniers : ils montent. Il conclut : punir marche. Erreur !",
+"A teacher praises the best: they drop. He scolds the last: they rise. He concludes: punishment works. Wrong!"
+]
+]
+},
+{
+"t": 67.5,
+"fr": "À la main : talent + chance",
+"en": "By hand: skill + luck",
+"b": [
+[
+67.5,
+"Un modèle tout simple. Note = talent + chance. Talent : 10 ou 14. Chance du jour : −2 ou +2, à pile ou face.",
+"A very simple model. Score = skill + luck. Skill: 10 or 14. Luck of the day: −2 or +2, on a coin flip."
+],
+[
+80.5,
+"Quatre cas, aussi fréquents les uns que les autres : 8, 12, 12 et 16. Qui obtient 16 ? Seulement les talentueux chanceux.",
+"Four cases, all equally likely: 8, 12, 12 and 16. Who gets 16? Only the skilled who were also lucky."
+]
+]
+},
+{
+"t": 93.5,
+"fr": "Le deuxième examen, à la main",
+"en": "The second exam, by hand",
+"b": [
+[
+93.5,
+"Prenons ceux qui ont eu 16. Leur talent reste : 14. Leur chance est retirée au sort : 16 ou 12. En moyenne, 14.",
+"Take those who scored 16. Their skill stays: 14. Their luck is drawn again: 16 or 12. On average, 14."
+],
+[
+106.5,
+"Même calcul pour ceux qui ont eu 8 : ils remontent à 10. L'écart à la moyenne passe de 4 à 2. Divisé par deux.",
+"Same computation for those who scored 8: they climb to 10. The distance to the average goes from 4 to 2. Cut in half."
+]
+]
+},
+{
+"t": 119.5,
+"fr": "Ce que l'on trie vraiment",
+"en": "What we really select",
+"b": [
+[
+119.5,
+"Choisir les meilleurs, c'est choisir du talent… et de la chance. Dans notre classe, les 20 premiers ont 14,1 de talent, pas 16,7.",
+"Picking the best means picking skill… and luck. In our class, the top 20 have a skill of 14.1, not 16.7."
+],
+[
+132.5,
+"À l'examen suivant, le talent revient. La chance, non : elle repart de zéro. Il ne reste que 14,4. Rien ne s'est cassé.",
+"At the next exam, skill comes back. Luck does not: it restarts from zero. Only 14.4 remains. Nothing broke."
+]
+]
+},
+{
+"t": 145.5,
+"fr": "La preuve (1) : la meilleure prévision",
+"en": "The proof (1): the best forecast",
+"b": [
+[
+145.5,
+"Mesurons les écarts en unités standard : moyenne 0, écart-type 1. On prévoit z₂ par une fraction b de z₁. Quelle fraction ?",
+"Measure deviations in standard units: mean 0, standard deviation 1. We forecast z₂ by a fraction b of z₁. Which fraction?"
+],
+[
+158.5,
+"L'erreur carrée moyenne est une parabole en b. Son minimum : b = ρ, la corrélation. Pas 1 : ρ !",
+"The mean squared error is a parabola in b. Its minimum: b = ρ, the correlation. Not 1: ρ!"
+]
+]
+},
+{
+"t": 172.0,
+"fr": "La preuve (2) : toujours vers le centre",
+"en": "The proof (2): always toward the center",
+"b": [
+[
+172.0,
+"Pourquoi un rapprochement ? Un carré n'est jamais négatif : 2 − 2ρ ≥ 0. Donc ρ ne dépasse jamais 1.",
+"Why closer? A square is never negative: 2 − 2ρ ≥ 0. So ρ never exceeds 1."
+],
+[
+185.0,
+"La droite des prévisions, en ambre, est toujours moins raide que la diagonale. Moins il y a de lien, plus elle se couche.",
+"The forecast line, in amber, is always flatter than the diagonal. The weaker the link, the flatter it lies."
+],
+[
+200.0,
+"En unités d'origine : partir de la moyenne, garder la fraction ρ de l'écart. Notre 16 devient 14.",
+"In original units: start from the average, keep the fraction ρ of the gap. Our 16 becomes 14."
+]
+]
+},
+{
+"t": 211.5,
+"fr": "Le vrai cas : Galton, 1886",
+"en": "The real case: Galton, 1886",
+"b": [
+[
+211.5,
+"En 1886, Francis Galton compare la taille des parents et celle de leurs enfants adultes : 934 enfants, 205 familles.",
+"In 1886, Francis Galton compares the heights of parents and of their adult children: 934 children, 205 families."
+],
+[
+224.5,
+"Les moyennes sont presque identiques : 175,8 et 175,9 cm. Si l'enfant copiait ses parents, les points suivraient la diagonale.",
+"The averages are almost identical: 175.8 and 175.9 cm. If children copied their parents, the points would follow the diagonal."
+]
+]
+},
+{
+"t": 237.5,
+"fr": "Les enfants des grands",
+"en": "Children of the tall",
+"b": [
+[
+237.5,
+"Prenons les parents les plus grands : 8,4 cm au-dessus de la moyenne. Leurs enfants : seulement 6,1 cm au-dessus.",
+"Take the tallest parents: 8.4 cm above average. Their children: only 6.1 cm above."
+],
+[
+250.5,
+"Chaque tranche raconte la même chose. La droite a pour pente 0,71, pas 1. Galton l'appelle régression. Le mot est resté !",
+"Every slice tells the same story. The line has slope 0.71, not 1. Galton calls it regression. The word stuck!"
+]
+]
+},
+{
+"t": 265.0,
+"fr": "Et à l'envers ?",
+"en": "And backward?",
+"b": [
+[
+265.0,
+"Retournons la question. Les enfants les plus grands : 11 cm au-dessus de la moyenne. Leurs parents ? Seulement 4,8 cm.",
+"Turn the question around. The tallest children: 11 cm above average. Their parents? Only 4.8 cm."
+],
+[
+278.0,
+"La régression marche dans les deux sens du temps. Ce n'est donc pas une force qui tire vers le centre : c'est l'effet du tri.",
+"Regression works in both directions of time. So it is not a force pulling toward the center: it is the effect of selection."
+]
+]
+},
+{
+"t": 291.0,
+"fr": "Finirons-nous tous moyens ?",
+"en": "Will we all end up average?",
+"b": [
+[
+291.0,
+"Si les extrêmes reviennent au centre, la classe va-t-elle se tasser ? Oui, si l'on s'en tenait aux prévisions.",
+"If extremes return to the center, will the class shrink? Yes, if only the forecasts counted."
+],
+[
+303.5,
+"Mais une nouvelle chance disperse à nouveau tout le monde. D'autres élèves deviennent exceptionnels.",
+"But new luck spreads everyone out again. Other students become exceptional."
+],
+[
+316.0,
+"Le compte est exact : ρ² venant du passé, plus 1 − ρ² de nouveauté, égale 1. La dispersion ne bouge pas.",
+"The balance is exact: ρ² from the past, plus 1 − ρ² of novelty, equals 1. The spread does not move."
+]
+]
+},
+{
+"t": 329.0,
+"fr": "Le piège du radar",
+"en": "The speed-camera trap",
+"b": [
+[
+329.0,
+"400 carrefours simulés. On repère les 20 pires de l'année : 231 accidents. On y installe… rien du tout.",
+"400 simulated crossroads. We spot the 20 worst of the year: 231 accidents. There we install… nothing at all."
+],
+[
+342.0,
+"L'année suivante : 147 accidents. Moins 36 %, sans rien faire ! Avec un radar, on aurait crié victoire.",
+"The following year: 147 accidents. Down 36%, without doing anything! With a camera, we would have claimed victory."
+]
+]
+},
+{
+"t": 355.0,
+"fr": "Le remède : un groupe témoin",
+"en": "The cure: a control group",
+"b": [
+[
+355.0,
+"Des carrefours à 11 accidents. On tire au sort : la moitié reçoit un radar, l'autre moitié non. Voilà le témoin.",
+"Crossroads with 11 accidents. We draw lots: half receive a camera, the other half do not. That is the control."
+],
+[
+368.0,
+"Le témoin tombe seul à 7,5. Avec radar : 6. Avant–après, on croirait à −45 %. Le vrai effet : 1,5 sur 7,5, soit −20 %.",
+"The control falls by itself to 7.5. With a camera: 6. Before–after suggests −45%. The true effect: 1.5 out of 7.5, that is −20%."
+]
+]
+},
+{
+"t": 384.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+384.0,
+"Une idée : un résultat exceptionnel contient du talent et de la chance. La chance ne se répète pas sur commande.",
+"One idea: an exceptional result contains skill and luck. Luck does not repeat on demand."
+],
+[
+393.5,
+"Un calcul : partir de la moyenne, garder la fraction ρ de l'écart.",
+"One computation: start from the average, keep the fraction ρ of the gap."
+],
+[
+403.0,
+"Un réflexe : avant de féliciter un remède, demander où est le groupe témoin.",
+"One reflex: before praising a cure, ask where the control group is."
+],
+[
+412.5,
+"Et vous, quel « miracle » n'était qu'un retour à la moyenne ?",
+"And you, which “miracle” was just a return to the mean?"
+]
+]
+}
+]
+},
+"075": {
+"dur": 420.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"1970. Dix-huit joueurs de baseball, 45 essais chacun. Faut-il croire leurs débuts pour prévoir la suite ?",
+"1970. Eighteen baseball players, 45 tries each. Should we trust their start to forecast the rest?"
+],
+[
+10.5,
+"Non ! En les rapprochant tous de la moyenne, l'erreur totale est divisée par 3,5. Et cela marche même pour des choses sans rapport.",
+"No! By pulling them all toward the average, the total error is divided by 3.5. And it even works for unrelated things."
+]
+]
+},
+{
+"t": 29.0,
+"fr": "Cinq mesures sans rapport",
+"en": "Five unrelated measurements",
+"b": [
+[
+29.0,
+"Cinq grandeurs sans aucun rapport. Chacune a une vraie valeur, inconnue. On la mesure une seule fois, avec du bruit.",
+"Five quantities, completely unrelated. Each has a true value, unknown. We measure it once, with noise."
+],
+[
+43.0,
+"Bon sens : la meilleure estimation, c'est la mesure. Pour une seule grandeur, c'est vrai. Pour trois ou plus… c'est faux. Stein, 1956.",
+"Common sense: the best estimate is the measurement. For one quantity, true. For three or more… it is false. Stein, 1956."
+]
+]
+},
+{
+"t": 57.0,
+"fr": "À la main : la recette",
+"en": "By hand: the recipe",
+"b": [
+[
+57.0,
+"Nos cinq mesures : 3, −2, 1, 1, 0. Additionnons leurs carrés : 9 + 4 + 1 + 1 + 0 = 15.",
+"Our five measurements: 3, −2, 1, 1, 0. Add up their squares: 9 + 4 + 1 + 1 + 0 = 15."
+],
+[
+71.0,
+"Le facteur de Stein : 1 − 3/15 = 0,8. On multiplie toutes les mesures par 0,8. Elles glissent ensemble vers zéro.",
+"Stein's factor: 1 − 3/15 = 0.8. Multiply all measurements by 0.8. They slide together toward zero."
+]
+]
+},
+{
+"t": 85.0,
+"fr": "À la main : les erreurs",
+"en": "By hand: the errors",
+"b": [
+[
+85.0,
+"Dévoilons les vraies valeurs : 2, −1, 1, 0, 0. Erreurs carrées des mesures : 1 + 1 + 0 + 1 + 0 = 3.",
+"Reveal the true values: 2, −1, 1, 0, 0. Squared errors of the measurements: 1 + 1 + 0 + 1 + 0 = 3."
+],
+[
+99.0,
+"Avec Stein : 0,16 + 0,36 + 0,04 + 0,64 + 0 = 1,2. Mieux au total ! Mais l'étoile, elle, y perd un peu.",
+"With Stein: 0.16 + 0.36 + 0.04 + 0.64 + 0 = 1.2. Better overall! But the star loses a little."
+]
+]
+},
+{
+"t": 113.5,
+"fr": "Pourquoi ? Le bruit allonge",
+"en": "Why? Noise makes things longer",
+"b": [
+[
+113.5,
+"Rangeons les cinq valeurs dans une seule flèche, θ. Le bruit part au hasard, presque toujours de côté. La mesure X est donc trop longue.",
+"Put the five values into one single arrow, θ. The noise goes at random, almost always sideways. So the measurement X is too long."
+],
+[
+127.5,
+"Pythagore : 6 + 5 = 11, en moyenne. Sur la droite de X, le point le plus proche de θ est plus court que X. Il faut raccourcir !",
+"Pythagoras: 6 + 5 = 11, on average. On the line of X, the point closest to θ is shorter than X. We must shorten!"
+]
+]
+},
+{
+"t": 141.5,
+"fr": "La preuve (1) : raccourcir paie",
+"en": "The proof (1): shortening pays off",
+"b": [
+[
+141.5,
+"Multiplions X par c. L'erreur moyenne a deux morceaux : le bruit, réduit en c², et le biais que l'on crée.",
+"Multiply X by c. The mean error has two parts: the noise, cut by c², and the bias we create."
+],
+[
+155.5,
+"En c = 1, la pente vaut 2p, jamais zéro. Donc raccourcir un tout petit peu fait toujours gagner. Le meilleur c dépend de θ… inconnu !",
+"At c = 1, the slope is 2p, never zero. So shortening just a little always helps. The best c depends on θ… which is unknown!"
+]
+]
+},
+{
+"t": 170.0,
+"fr": "La preuve (2) : le lemme de Stein",
+"en": "The proof (2): Stein's lemma",
+"b": [
+[
+170.0,
+"La courbe en cloche a un secret : sa pente vaut −z fois elle-même. On intègre par parties : z g(z) devient g′(z).",
+"The bell curve has a secret: its slope equals −z times itself. Integrate by parts: z g(z) becomes g′(z)."
+],
+[
+184.5,
+"En dimension p, avec g(X) = X/‖X‖², la dérivée totale vaut (p − 2)/‖X‖². Voilà d'où vient le 2 !",
+"In dimension p, with g(X) = X/‖X‖², the total derivative equals (p − 2)/‖X‖². That is where the 2 comes from!"
+]
+]
+},
+{
+"t": 199.0,
+"fr": "La preuve (3) : le verdict",
+"en": "The proof (3): the verdict",
+"b": [
+[
+199.0,
+"Retirons à X la fraction a/‖X‖². Le carré se développe, le lemme calcule le terme du milieu : encore une parabole, cette fois en a.",
+"Take the fraction a/‖X‖² away from X. Expand the square, let the lemma compute the middle term: again a parabola, now in a."
+],
+[
+213.5,
+"Minimum en a = p − 2. Et le θ inconnu n'apparaît pas dans la recette ! Dès que p ≥ 3, l'erreur est toujours inférieure à p.",
+"Minimum at a = p − 2. And the unknown θ does not appear in the recipe! As soon as p ≥ 3, the error is always below p."
+]
+]
+},
+{
+"t": 229.0,
+"fr": "Combien gagne-t-on ?",
+"en": "How much do we gain?",
+"b": [
+[
+229.0,
+"En abscisse : la distance entre la vérité et le point visé. Bonne cible, gain énorme. Mauvaise cible, gain minuscule, mais jamais de perte.",
+"Horizontally: the distance between the truth and the target point. Good target, huge gain. Bad target, tiny gain, but never a loss."
+],
+[
+243.5,
+"Plus il y a de grandeurs, plus on gagne. Avec une ou deux, rien : la mesure reste imbattable.",
+"The more quantities, the more we gain. With one or two, nothing: the measurement remains unbeatable."
+]
+]
+},
+{
+"t": 257.5,
+"fr": "La preuve par le hasard",
+"en": "The proof by chance",
+"b": [
+[
+257.5,
+"Refaisons nos cinq mesures 100 000 fois, avec un nouveau bruit. La mesure seule se trompe de 5 en moyenne, comme prévu.",
+"Redo our five measurements 100,000 times, with fresh noise. The measurement alone is off by 5 on average, as expected."
+],
+[
+271.5,
+"Stein se trompe de 3,8 : ce que dit la formule. Il gagne 81 fois sur 100. Pas à chaque fois, mais en moyenne, toujours.",
+"Stein is off by 3.8: what the formula says. It wins 81 times out of 100. Not every time, but on average, always."
+]
+]
+},
+{
+"t": 285.5,
+"fr": "Le vrai cas : 18 joueurs, 1970",
+"en": "The real case: 18 players, 1970",
+"b": [
+[
+285.5,
+"Après 45 essais, Clemente en réussit 40 %, Alvis 16 %. La moyenne du groupe : 26,5 %.",
+"After 45 tries, Clemente succeeds 40% of the time, Alvis 16%. The group average: 26.5%."
+],
+[
+299.0,
+"Ici, on vise la moyenne du groupe. Le facteur vaut 0,21 : on ne garde que 21 % de chaque écart. Clemente tombe à 29,4 %.",
+"Here, the target is the group average. The factor is 0.21: we keep only 21% of each gap. Clemente falls to 29.4%."
+],
+[
+313.0,
+"Puis vient la vérité : le reste de la saison. Les vrais taux sont bien plus serrés que les débuts. Stein l'avait vu.",
+"Then comes the truth: the rest of the season. The true rates are much closer together than the starts. Stein saw it."
+]
+]
+},
+{
+"t": 326.5,
+"fr": "Le bilan : 3,5 fois moins d'erreur",
+"en": "The outcome: 3.5 times less error",
+"b": [
+[
+326.5,
+"Joueur par joueur, voici les erreurs carrées. En ambre, croire les débuts. En bleu, croire Stein.",
+"Player by player, here are the squared errors. In amber, trusting the start. In blue, trusting Stein."
+],
+[
+340.5,
+"Total : 0,075 contre 0,021. L'erreur est divisée par 3,5. Et 16 joueurs sur 18 sont mieux prévus.",
+"Total: 0.075 against 0.021. The error is divided by 3.5. And 16 players out of 18 are better forecast."
+]
+]
+},
+{
+"t": 354.5,
+"fr": "Attention : le total, pas chacun",
+"en": "Careful: the total, not each one",
+"b": [
+[
+354.5,
+"Clemente était vraiment exceptionnel : 34,6 % ensuite. Stein l'a trop rabaissé. Celui qui sort réellement du lot peut y perdre.",
+"Clemente was truly exceptional: 34.6% afterwards. Stein pulled him down too much. Someone who really stands out can lose."
+],
+[
+368.5,
+"Et pour deux joueurs, Swoboda et Rodriguez, c'est pire. La promesse porte sur la somme des erreurs, jamais sur chaque cas.",
+"And for two players, Swoboda and Rodriguez, it is worse. The promise is about the sum of errors, never about each case."
+]
+]
+},
+{
+"t": 383.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+383.0,
+"Une idée : le bruit écarte les mesures. Les resserrer corrige l'ensemble.",
+"One idea: noise spreads measurements apart. Pulling them in corrects the whole."
+],
+[
+393.0,
+"Un calcul : facteur 1 − (p − 2)/‖X‖², dès que p ≥ 3.",
+"One computation: factor 1 − (p − 2)/‖X‖², as soon as p ≥ 3."
+],
+[
+403.0,
+"Un héritage : accepter un peu de biais pour moins d'erreur. C'est l'idée de la régression ridge et de l'IA moderne.",
+"One legacy: accept a little bias for less error. That is the idea behind ridge regression and modern AI."
+],
+[
+412.5,
+"Et vous, quelles estimations feriez-vous mieux de resserrer ?",
+"And you, which estimates should you pull closer together?"
+]
+]
+}
+]
 }
 }

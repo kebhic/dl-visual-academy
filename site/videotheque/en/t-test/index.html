@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student&#x27;s t-test · Video library</title>
+<meta name="description" content="Only ten patients. Can we conclude?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../test-de-student/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../test-de-student/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-statistique">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#statistique">Statistics and testing</a></nav>
+<h1>Student&#x27;s t-test</h1>
+<p class="vt-question">Only ten patients. Can we conclude?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v087/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:28</time><span>The problem of small numbers</span></div></li><li><div><time>0:59</time><span>By hand: average and spread</span></div></li><li><div><time>1:29</time><span>By hand: the t ratio</span></div></li><li><div><time>2:00</time><span>The proof (1): thicker tails</span></div></li><li><div><time>2:31</time><span>The proof (2): t is an angle</span></div></li><li><div><time>3:03</time><span>The proof (3): the sphere of chance</span></div></li><li><div><time>3:35</time><span>Student&#x27;s table</span></div></li><li><div><time>4:05</time><span>The real case: ten patients, two products</span></div></li><li><div><time>4:35</time><span>The right computation: in pairs</span></div></li><li><div><time>5:06</time><span>The wrong computation: mixing everything</span></div></li><li><div><time>5:37</time><span>State the effect, not just yes or no</span></div></li><li><div><time>6:08</time><span>The trap: a single odd value</span></div></li><li><div><time>6:38</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">Yes, provided you are stricter. With few measurements, the spread is poorly known, and the threshold rises. Comparing each person with themselves changes everything.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mover><mi>x</mi><mo accent="true">‾</mo></mover><mrow><mi>s</mi><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow></semantics></math></p></div><figcaption><p>The mean divided by its standard error, compared with Student's threshold at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></semantics></math> degrees of freedom.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>Five students gain 1, 3, 4, 5 and 7 points. Mean: 4.</p></li><li><p>The squared deviations add up to 20. Variance: <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>/</mi><mn>4</mn><mo>=</mo><mn>5</mn></mrow></semantics></math>.</span> Standard error: <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>5</mn><mi>/</mi><mn>5</mn></mrow></msqrt><mo>=</mo><mn>1</mn></mrow></semantics></math>.</span></p></li><li><p>So <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>4</mn><mi>/</mi><mn>1</mn><mo>=</mo><mn>4</mn></mrow></semantics></math>.</span> The threshold is 2.78 with five measurements, not 1.96: we still conclude there is an effect.</p></li></ol></section>
+<section><h2>On real data</h2><p>Student's example, 1908: ten patients, two sleep products. In pairs, t = 4.06: the second gives 1.58 more hours. Mixing everything, t = 1.86: nothing can be seen.</p></section>
+<section><h2>Keep in mind</h2><p>A single odd value can push t up or down. With little data, always plot the points before calculating.</p></section>
+<section><h2>Going deeper in the course (in French)</h2><ul class="vt-aussi" lang="fr"><li><a href="../../../modules/m0/s05/">Module 0, Les moindres carrés : estimer, tester, prévoir</a></li></ul></section>
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Only ten patients. Does one product make them sleep longer than another? With so little data, can we conclude?</p><p>In 1908, an employee of the Guinness brewery finds the answer. He signs with a pen name: Student.</p><h3>0:28 · The problem of small numbers</h3><p>To judge an average, you need to know the spread of the data. With a thousand values, the estimate is good. With five, it is a lottery.</p><p>Here the true standard deviation is 1. Estimated from five values, it commonly goes from 0.42 to 1.55. Too small, it suggests a feat.</p><h3>0:59 · By hand: average and spread</h3><p>Five pupils revise. Points gained: 1, 3, 4, 5 and 7. Average: 20 divided by 5, or 4. Is it really more than zero?</p><p>The gaps to the average: −3, −1, 0, 1, 3. Their squares sum to 20. Divided by 4, that is n − 1: the variance is 5.</p><h3>1:29 · By hand: the t ratio</h3><p>An average of n values moves less than a single one: divide the variance by n. 5 / 5 = 1, and the root of 1 is 1. That is the standard error.</p><p>The ratio: 4 / 1, so t = 4. The bell curve says 1.96. But with five values, the right threshold is 2.78. We exceed it, so we conclude there is an effect.</p><h3>2:00 · The proof (1): thicker tails</h3><p>Play with pure luck, five values each time. If we know the true spread, the ratio follows the bell curve: it exceeds 1.96 in 5% of cases.</p><p>If we estimate it, it exceeds 1.96 in 12% of cases! When s comes out too small, t shoots up. Using 1.96 more than doubles the false alarms.</p><h3>2:31 · The proof (2): t is an angle</h3><p>See our five values as an arrow. One part follows the “all equal” direction: the average. The other, perpendicular: the spread.</p><p>So t depends only on the angle between the arrow and that direction. Small angle: large t. Here 26.6 degrees, and t = 2 × 2 = 4.</p><h3>3:03 · The proof (3): the sphere of chance</h3><p>With no effect, the arrow points in any direction at all. With three values, its tip lands at random on a sphere. The danger: the two caps.</p><p>Archimedes showed it: the area of a slice depends only on its height. So the chance is 1 − cos θ. For 5%, we need t = 4.30.</p><h3>3:35 · Student&#x27;s table</h3><p>Each sample size has its own curve. When n − 1 is small, the tails are thick and the threshold rises. One free value only: 12.7!</p><p>As data pile up, the curve joins the bell, and the threshold comes back down to 1.96. With thirty values, it is already 2.05.</p><h3>4:05 · The real case: ten patients, two products</h3><p>A 1905 study, reused by Student. Each patient tries both products. We record the hours gained compared with a normal night.</p><p>On average: 0.75 hours with A, 2.33 hours with B. But the patients are very different from one another. Is B really better?</p><h3>4:35 · The right computation: in pairs</h3><p>The right reflex: for each patient, take the difference B − A. The patient&#x27;s own nature disappears. Ten numbers remain.</p><p>Mean 1.58. Standard error 1.23 / √10 = 0.39. So t = 4.06, for a threshold of 2.26. Luck alone: fewer than 3 times in 1,000.</p><h3>5:06 · The wrong computation: mixing everything</h3><p>Now forget who is who: ten values on one side, ten on the other. The gap is the same, 1.58. But the standard error doubles: 0.85.</p><p>t falls to 1.86, below the threshold of 2.10. Inconclusive! Differences between patients drown the effect. Compare each patient with themselves.</p><h3>5:37 · State the effect, not just yes or no</h3><p>A test answers yes or no. Better: give a range. 1.58 plus or minus 2.26 times 0.39: from 0.70 to 2.46 hours of extra sleep.</p><p>With 1.96, we would have announced 0.82 to 2.34: too good. Student&#x27;s law widens the range by just enough. This is the price of small numbers.</p><h3>6:08 · The trap: a single odd value</h3><p>Patient 9 gained 4.6 hours, far more than the others. Without him, the mean drops to 1.24. And t? It rises from 4.06 to 5.66!</p><p>A paradox: an extreme value inflates the spread more than the mean. With little data, always draw the points before computing.</p><h3>6:38 · Key takeaways</h3><p>One ratio: the average divided by its standard error.</p><p>One law: estimating the spread thickens the tails, so the threshold rises.</p><p>One reflex: compare each one with themselves whenever possible.</p><p>And you, what would you test with ten measurements?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v087/s-en/affiche.jpg" data-hls="../../../media/v087/s-en/index.m3u8" aria-label="Student&#x27;s t-test (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/p-value/"><small>Previous topic</small><br>The p-value</a><a class="suiv" href="../../en/chi-square-test/"><small>Next topic</small><br>The chi-square test</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

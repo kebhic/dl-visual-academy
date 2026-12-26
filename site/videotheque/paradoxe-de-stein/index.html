@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le paradoxe de Stein · Vidéothèque</title>
+<meta name="description" content="Peut-on mieux estimer cinq choses sans rapport en les mélangeant ?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="en" href="../en/steins-paradox/">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../" aria-current="true">Vidéothèque</a>
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../a-propos/">À propos</a>
+    <span class="langue"><span lang="fr">FR</span><a href="../en/steins-paradox/" lang="en" hreflang="en" aria-label="English">EN</a></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-statistique">
+<nav class="ariane" aria-label="Fil d’Ariane"><a href="../">Vidéothèque</a> › <a href="../#statistique">Statistique et tests</a></nav>
+<h1>Le paradoxe de Stein</h1>
+<p class="vt-question">Peut-on mieux estimer cinq choses sans rapport en les mélangeant ?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../media/v075/l-fr/affiche.jpg" alt=""><p><strong>Version longue bientôt sur YouTube</strong><br><a href="#court">En attendant, regardez la version d'une minute.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapitres"><h2>Chapitres</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:29</time><span>Cinq mesures sans rapport</span></div></li><li><div><time>0:57</time><span>À la main : la recette</span></div></li><li><div><time>1:25</time><span>À la main : les erreurs</span></div></li><li><div><time>1:53</time><span>Pourquoi ? Le bruit allonge</span></div></li><li><div><time>2:21</time><span>La preuve (1) : raccourcir paie</span></div></li><li><div><time>2:50</time><span>La preuve (2) : le lemme de Stein</span></div></li><li><div><time>3:19</time><span>La preuve (3) : le verdict</span></div></li><li><div><time>3:49</time><span>Combien gagne-t-on ?</span></div></li><li><div><time>4:17</time><span>La preuve par le hasard</span></div></li><li><div><time>4:45</time><span>Le vrai cas : 18 joueurs, 1970</span></div></li><li><div><time>5:26</time><span>Le bilan : 3,5 fois moins d&#x27;erreur</span></div></li><li><div><time>5:54</time><span>Attention : le total, pas chacun</span></div></li><li><div><time>6:23</time><span>À retenir</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>La réponse courte</h2><p class="vt-reponse">Oui, dès qu'il y en a trois. Le bruit écarte les mesures ; les resserrer toutes vers un même point réduit l'erreur totale, même si l'une d'elles y perd.</p></section>
+<section><h2>Ce que dit la formule</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>p</mi><mo>−</mo><mn>2</mn></mrow><mrow><mo stretchy="false" form="prefix">∥</mo><mi>X</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>X</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>≥</mo><mn>3</mn></mrow></semantics></math></p></div><figcaption><p>Des mesures de bruit 1, rapprochées de zéro d'une même fraction.</p></figcaption></figure></section>
+<section><h2>À la main</h2><ol class="vt-main"><li><p>Cinq mesures : 3, <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn></mrow></semantics></math>,</span> 1, 1, 0. La somme de leurs carrés vaut 15.</p></li><li><p>Le facteur vaut <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>3</mn><mi>/</mi><mn>15</mn><mo>=</mo><mn>0,8</mn></mrow></semantics></math> : on multiplie toutes les mesures par 0,8.</p></li><li><p>Les vraies valeurs étaient 2, <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow></semantics></math>,</span> 1, 0, 0. L'erreur totale tombe de 3 à 1,2.</p></li></ol></section>
+<section><h2>Sur de vraies données</h2><p>Dix-huit joueurs de baseball, 1970. En rapprochant tous leurs débuts de la moyenne, l'erreur sur la suite de la saison est divisée par 3,5.</p></section>
+<section><h2>À garder en tête</h2><p>La promesse porte sur le total, jamais sur chaque cas. Celui qui sort vraiment du lot, comme Clemente, est rabaissé à tort.</p></section>
+<section><h2>Pour approfondir dans le cours</h2><ul class="vt-aussi" lang="fr"><li><a href="../../seances/s07/">Module 1, Généralisation et approximation universelle</a></li></ul></section>
+<details class="bloc"><summary>Le texte du film, chapitre par chapitre</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>1970. Dix-huit joueurs de baseball, 45 essais chacun. Faut-il croire leurs débuts pour prévoir la suite ?</p><p>Non ! En les rapprochant tous de la moyenne, l&#x27;erreur totale est divisée par 3,5. Et cela marche même pour des choses sans rapport.</p><h3>0:29 · Cinq mesures sans rapport</h3><p>Cinq grandeurs sans aucun rapport. Chacune a une vraie valeur, inconnue. On la mesure une seule fois, avec du bruit.</p><p>Bon sens : la meilleure estimation, c&#x27;est la mesure. Pour une seule grandeur, c&#x27;est vrai. Pour trois ou plus… c&#x27;est faux. Stein, 1956.</p><h3>0:57 · À la main : la recette</h3><p>Nos cinq mesures : 3, −2, 1, 1, 0. Additionnons leurs carrés : 9 + 4 + 1 + 1 + 0 = 15.</p><p>Le facteur de Stein : 1 − 3/15 = 0,8. On multiplie toutes les mesures par 0,8. Elles glissent ensemble vers zéro.</p><h3>1:25 · À la main : les erreurs</h3><p>Dévoilons les vraies valeurs : 2, −1, 1, 0, 0. Erreurs carrées des mesures : 1 + 1 + 0 + 1 + 0 = 3.</p><p>Avec Stein : 0,16 + 0,36 + 0,04 + 0,64 + 0 = 1,2. Mieux au total ! Mais l&#x27;étoile, elle, y perd un peu.</p><h3>1:53 · Pourquoi ? Le bruit allonge</h3><p>Rangeons les cinq valeurs dans une seule flèche, θ. Le bruit part au hasard, presque toujours de côté. La mesure X est donc trop longue.</p><p>Pythagore : 6 + 5 = 11, en moyenne. Sur la droite de X, le point le plus proche de θ est plus court que X. Il faut raccourcir !</p><h3>2:21 · La preuve (1) : raccourcir paie</h3><p>Multiplions X par c. L&#x27;erreur moyenne a deux morceaux : le bruit, réduit en c², et le biais que l&#x27;on crée.</p><p>En c = 1, la pente vaut 2p, jamais zéro. Donc raccourcir un tout petit peu fait toujours gagner. Le meilleur c dépend de θ… inconnu !</p><h3>2:50 · La preuve (2) : le lemme de Stein</h3><p>La courbe en cloche a un secret : sa pente vaut −z fois elle-même. On intègre par parties : z g(z) devient g′(z).</p><p>En dimension p, avec g(X) = X/‖X‖², la dérivée totale vaut (p − 2)/‖X‖². Voilà d&#x27;où vient le 2 !</p><h3>3:19 · La preuve (3) : le verdict</h3><p>Retirons à X la fraction a/‖X‖². Le carré se développe, le lemme calcule le terme du milieu : encore une parabole, cette fois en a.</p><p>Minimum en a = p − 2. Et le θ inconnu n&#x27;apparaît pas dans la recette ! Dès que p ≥ 3, l&#x27;erreur est toujours inférieure à p.</p><h3>3:49 · Combien gagne-t-on ?</h3><p>En abscisse : la distance entre la vérité et le point visé. Bonne cible, gain énorme. Mauvaise cible, gain minuscule, mais jamais de perte.</p><p>Plus il y a de grandeurs, plus on gagne. Avec une ou deux, rien : la mesure reste imbattable.</p><h3>4:17 · La preuve par le hasard</h3><p>Refaisons nos cinq mesures 100 000 fois, avec un nouveau bruit. La mesure seule se trompe de 5 en moyenne, comme prévu.</p><p>Stein se trompe de 3,8 : ce que dit la formule. Il gagne 81 fois sur 100. Pas à chaque fois, mais en moyenne, toujours.</p><h3>4:45 · Le vrai cas : 18 joueurs, 1970</h3><p>Après 45 essais, Clemente en réussit 40 %, Alvis 16 %. La moyenne du groupe : 26,5 %.</p><p>Ici, on vise la moyenne du groupe. Le facteur vaut 0,21 : on ne garde que 21 % de chaque écart. Clemente tombe à 29,4 %.</p><p>Puis vient la vérité : le reste de la saison. Les vrais taux sont bien plus serrés que les débuts. Stein l&#x27;avait vu.</p><h3>5:26 · Le bilan : 3,5 fois moins d&#x27;erreur</h3><p>Joueur par joueur, voici les erreurs carrées. En ambre, croire les débuts. En bleu, croire Stein.</p><p>Total : 0,075 contre 0,021. L&#x27;erreur est divisée par 3,5. Et 16 joueurs sur 18 sont mieux prévus.</p><h3>5:54 · Attention : le total, pas chacun</h3><p>Clemente était vraiment exceptionnel : 34,6 % ensuite. Stein l&#x27;a trop rabaissé. Celui qui sort réellement du lot peut y perdre.</p><p>Et pour deux joueurs, Swoboda et Rodriguez, c&#x27;est pire. La promesse porte sur la somme des erreurs, jamais sur chaque cas.</p><h3>6:23 · À retenir</h3><p>Une idée : le bruit écarte les mesures. Les resserrer corrige l&#x27;ensemble.</p><p>Un calcul : facteur 1 − (p − 2)/‖X‖², dès que p ≥ 3.</p><p>Un héritage : accepter un peu de biais pour moins d&#x27;erreur. C&#x27;est l&#x27;idée de la régression ridge et de l&#x27;IA moderne.</p><p>Et vous, quelles estimations feriez-vous mieux de resserrer ?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>En une minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../media/v075/s-fr/affiche.jpg" data-hls="../../media/v075/s-fr/index.m3u8" aria-label="Le paradoxe de Stein (en une minute)"></video><button class="vt-lancer" type="button" aria-label="Lancer la vidéo"><span></span></button></div><noscript><p>Activez JavaScript pour lire la vidéo.</p></noscript><p class="vt-erreur" hidden>Cette vidéo ne se charge pas. Vérifiez votre connexion, puis rechargez la page.</p><p>La même idée, en version courte, à partager sur un téléphone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../regression-vers-la-moyenne/"><small>Sujet précédent</small><br>La régression vers la moyenne</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/videotheque.js" defer></script>
+</body>
+</html>

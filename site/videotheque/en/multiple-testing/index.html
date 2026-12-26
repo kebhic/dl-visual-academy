@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiple testing · Video library</title>
+<meta name="description" content="How could a dead salmon react to photos?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../tests-multiples/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../tests-multiples/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-statistique">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#statistique">Statistics and testing</a></nav>
+<h1>Multiple testing</h1>
+<p class="vt-question">How could a dead salmon react to photos?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v089/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:29</time><span>Twenty tests, zero effect</span></div></li><li><div><time>1:00</time><span>By hand: 64%</span></div></li><li><div><time>1:30</time><span>The signature of chance</span></div></li><li><div><time>2:00</time><span>The proof of Bonferroni</span></div></li><li><div><time>2:31</time><span>Ten p-values by hand</span></div></li><li><div><time>3:02</time><span>Changing the question</span></div></li><li><div><time>3:33</time><span>A line instead of a wall</span></div></li><li><div><time>4:04</time><span>Why it works: the proof</span></div></li><li><div><time>4:37</time><span>The real case: 7,129 gene measurements</span></div></li><li><div><time>5:08</time><span>What the histogram says</span></div></li><li><div><time>5:39</time><span>Three filters, three answers</span></div></li><li><div><time>6:10</time><span>The moment of truth</span></div></li><li><div><time>6:42</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">It did not: 8,064 tests had been run at once, and chance lit up sixteen. When you multiply tests, you must change the threshold.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">at least one false alarm</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup></mrow></semantics></math></p></div><figcaption><p>With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi></semantics></math> independent tests and no effect at all.</p></figcaption></figure><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></msub><mo>≤</mo><mfrac><mi>i</mi><mi>m</mi></mfrac><mspace width="0.167em"></mspace><mi>α</mi></mrow></semantics></math></p></div><figcaption><p>The Benjamini-Hochberg line: it limits the share of errors among discoveries. Bonferroni demands <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mi>/</mi><mi>m</mi></mrow></semantics></math> for all.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>A test stays silent 95 times in 100. Twenty tests all stay silent: <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.95</mn><mn>20</mn></msup><mo>≈</mo><mn>36</mn><mi>%</mi></mrow></semantics></math>.</span></p></li><li><p>So there is a 64% chance of at least one false alarm.</p></li><li><p>Out of ten p-values, the 5% threshold keeps six, Bonferroni only one, and Benjamini-Hochberg four.</p></li></ol></section>
+<section><h2>On real data</h2><p>72 patients, 7,129 gene measurements. No correction: 2,046 discoveries. Bonferroni: 143. Benjamini-Hochberg: 1,056, with at most about 5% false on average.</p></section>
+<section><h2>Keep in mind</h2><p>The real trap is hiding the number of tests. Always say how many you ran.</p></section>
+<section><h2>Going deeper in the course (in French)</h2><ul class="vt-aussi" lang="fr"><li><a href="../../../modules/m10/s02/">Module 10, Combien d&#x27;essais avant celui-ci ?</a></li></ul></section>
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>2009: researchers put a salmon in a brain scanner and show it photographs. Spots light up, even in its brain!</p><p>One detail: the salmon was dead. 8,064 tests had been run at once. Chance lit up sixteen of them.</p><h3>0:29 · Twenty tests, zero effect</h3><p>A test rings wrongly one time in twenty: that is the 5% rule. Run twenty at once, where there is nothing to find.</p><p>Do it again and again. Almost two series in three contain at least one false alarm. And that one gets published.</p><h3>1:00 · By hand: 64%</h3><p>One test stays silent 95 times in 100. Twenty independent tests all stay silent: 0.95 multiplied twenty times, or 36%.</p><p>So there is a 64% chance of at least one false alarm. With 100 tests, 99%. Finding something becomes almost certain.</p><h3>1:30 · The signature of chance</h3><p>When there is nothing to find, the p-value lands anywhere between 0 and 1. Ten thousand tests give a flat histogram.</p><p>The first bar, below 0.05, therefore holds 5% of all the tests. With m tests and no effect, expect 0.05 × m false alarms.</p><h3>2:00 · The proof of Bonferroni</h3><p>Each patch is a risk of false alarm. The area covered never exceeds the sum of the areas: overlaps count twice.</p><p>Want a total of at most 5%? Simply require each of the m tests to meet 5% divided by m. This is the Bonferroni correction.</p><h3>2:31 · Ten p-values by hand</h3><p>Ten tests, ten sorted p-values. With no care, the 0.05 threshold keeps six. But which are true discoveries?</p><p>Bonferroni requires 0.05 / 10 = 0.005. Only one is left! We are protected, but we may throw away real effects.</p><h3>3:02 · Changing the question</h3><p>In 1995, Benjamini and Hochberg change the question. No longer: “is there a single error?” But: what proportion of my discoveries are errors?</p><p>A hundred discoveries, five of them false: often quite acceptable. This average proportion is the false discovery rate, or FDR.</p><h3>3:33 · A line instead of a wall</h3><p>Sort the p-values. The threshold becomes a rising line: 0.005 for the first, 0.010 for the second, 0.015 for the third…</p><p>Look for the last point below the line: the fourth, 0.019 against 0.020. Keep the first four. Bonferroni kept only one.</p><h3>4:04 · Why it works: the proof</h3><p>A test with no effect counts for 1/k in the proportion, if we make k discoveries. It is kept if p ≤ αk/m: its chance is αk/m.</p><p>The k&#x27;s cancel! Each test with no effect weighs exactly α/m. There are at most m of them. So the total never exceeds α = 5%.</p><h3>4:37 · The real case: 7,129 gene measurements</h3><p>1999: 72 leukemia patients, of two types: 47 ALL and 25 AML. For each, a chip measures the activity of 7,129 gene probes.</p><p>For each probe, a t-test compares the two groups. Here is the clearest one: p = 3 in a trillion. But there are 7,128 others.</p><h3>5:08 · What the histogram says</h3><p>Sort the 7,129 p-values. On the right, a plain: chance, as before. On the left, a giant peak: real differences.</p><p>Below 0.05, we count 2,046 probes. But chance alone could give up to 356 on average. We must sort them out.</p><h3>5:39 · Three filters, three answers</h3><p>No correction: 2,046 probes, no guarantee. Bonferroni: 143, with at most a 5% risk of even one error. Strict, but very safe.</p><p>Benjamini-Hochberg: 1,056, with about 5% false at most, on average. The right choice for exploring, before confirming.</p><h3>6:10 · The moment of truth</h3><p>Shuffle the patients&#x27; labels at random. There is nothing left to find. Yet with no correction, we “discover” 242 probes!</p><p>Bonferroni: zero. Benjamini-Hochberg: zero. The real trap lies elsewhere: hiding the number of tests. Always say how many you ran.</p><h3>6:42 · Key takeaways</h3><p>Twenty tests with no effect: a 64% chance of a false alarm.</p><p>Bonferroni: be wrong nowhere. Divide the threshold by m.</p><p>Benjamini-Hochberg: limit the share of errors among discoveries.</p><p>And you, how many tests did you really run?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v089/s-en/affiche.jpg" data-hls="../../../media/v089/s-en/index.m3u8" aria-label="Multiple testing (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/power-of-a-test/"><small>Previous topic</small><br>The power of a test</a><a class="suiv" href="../../en/correlation/"><small>Next topic</small><br>Correlation</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

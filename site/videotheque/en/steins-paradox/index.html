@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stein&#x27;s paradox · Video library</title>
+<meta name="description" content="Can five unrelated things be estimated better by blending them?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../paradoxe-de-stein/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../paradoxe-de-stein/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-statistique">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#statistique">Statistics and testing</a></nav>
+<h1>Stein&#x27;s paradox</h1>
+<p class="vt-question">Can five unrelated things be estimated better by blending them?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v075/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:29</time><span>Five unrelated measurements</span></div></li><li><div><time>0:57</time><span>By hand: the recipe</span></div></li><li><div><time>1:25</time><span>By hand: the errors</span></div></li><li><div><time>1:53</time><span>Why? Noise makes things longer</span></div></li><li><div><time>2:21</time><span>The proof (1): shortening pays off</span></div></li><li><div><time>2:50</time><span>The proof (2): Stein&#x27;s lemma</span></div></li><li><div><time>3:19</time><span>The proof (3): the verdict</span></div></li><li><div><time>3:49</time><span>How much do we gain?</span></div></li><li><div><time>4:17</time><span>The proof by chance</span></div></li><li><div><time>4:45</time><span>The real case: 18 players, 1970</span></div></li><li><div><time>5:26</time><span>The outcome: 3.5 times less error</span></div></li><li><div><time>5:54</time><span>Careful: the total, not each one</span></div></li><li><div><time>6:23</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">Yes, as soon as there are three. Noise spreads the measurements; pulling them all towards one point reduces the total error, even if one of them loses out.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>p</mi><mo>−</mo><mn>2</mn></mrow><mrow><mo stretchy="false" form="prefix">∥</mo><mi>X</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>X</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>≥</mo><mn>3</mn></mrow></semantics></math></p></div><figcaption><p>Measurements with noise 1, pulled towards zero by the same fraction.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>Five measurements: 3, <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn></mrow></semantics></math>,</span> 1, 1, 0. Their squares add up to 15.</p></li><li><p>The factor is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>3</mn><mi>/</mi><mn>15</mn><mo>=</mo><mn>0.8</mn></mrow></semantics></math>: multiply every measurement by 0.8.</p></li><li><p>The true values were 2, <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow></semantics></math>,</span> 1, 0, 0. The total error drops from 3 to 1.2.</p></li></ol></section>
+<section><h2>On real data</h2><p>Eighteen baseball players, 1970. Pulling all their early results towards the average divides the error on the rest of the season by 3.5.</p></section>
+<section><h2>Keep in mind</h2><p>The promise is about the total, never about each case. The truly exceptional one, like Clemente, is wrongly pulled down.</p></section>
+<section><h2>Going deeper in the course (in French)</h2><ul class="vt-aussi" lang="fr"><li><a href="../../../seances/s07/">Module 1, Généralisation et approximation universelle</a></li></ul></section>
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>1970. Eighteen baseball players, 45 tries each. Should we trust their start to forecast the rest?</p><p>No! By pulling them all toward the average, the total error is divided by 3.5. And it even works for unrelated things.</p><h3>0:29 · Five unrelated measurements</h3><p>Five quantities, completely unrelated. Each has a true value, unknown. We measure it once, with noise.</p><p>Common sense: the best estimate is the measurement. For one quantity, true. For three or more… it is false. Stein, 1956.</p><h3>0:57 · By hand: the recipe</h3><p>Our five measurements: 3, −2, 1, 1, 0. Add up their squares: 9 + 4 + 1 + 1 + 0 = 15.</p><p>Stein&#x27;s factor: 1 − 3/15 = 0.8. Multiply all measurements by 0.8. They slide together toward zero.</p><h3>1:25 · By hand: the errors</h3><p>Reveal the true values: 2, −1, 1, 0, 0. Squared errors of the measurements: 1 + 1 + 0 + 1 + 0 = 3.</p><p>With Stein: 0.16 + 0.36 + 0.04 + 0.64 + 0 = 1.2. Better overall! But the star loses a little.</p><h3>1:53 · Why? Noise makes things longer</h3><p>Put the five values into one single arrow, θ. The noise goes at random, almost always sideways. So the measurement X is too long.</p><p>Pythagoras: 6 + 5 = 11, on average. On the line of X, the point closest to θ is shorter than X. We must shorten!</p><h3>2:21 · The proof (1): shortening pays off</h3><p>Multiply X by c. The mean error has two parts: the noise, cut by c², and the bias we create.</p><p>At c = 1, the slope is 2p, never zero. So shortening just a little always helps. The best c depends on θ… which is unknown!</p><h3>2:50 · The proof (2): Stein&#x27;s lemma</h3><p>The bell curve has a secret: its slope equals −z times itself. Integrate by parts: z g(z) becomes g′(z).</p><p>In dimension p, with g(X) = X/‖X‖², the total derivative equals (p − 2)/‖X‖². That is where the 2 comes from!</p><h3>3:19 · The proof (3): the verdict</h3><p>Take the fraction a/‖X‖² away from X. Expand the square, let the lemma compute the middle term: again a parabola, now in a.</p><p>Minimum at a = p − 2. And the unknown θ does not appear in the recipe! As soon as p ≥ 3, the error is always below p.</p><h3>3:49 · How much do we gain?</h3><p>Horizontally: the distance between the truth and the target point. Good target, huge gain. Bad target, tiny gain, but never a loss.</p><p>The more quantities, the more we gain. With one or two, nothing: the measurement remains unbeatable.</p><h3>4:17 · The proof by chance</h3><p>Redo our five measurements 100,000 times, with fresh noise. The measurement alone is off by 5 on average, as expected.</p><p>Stein is off by 3.8: what the formula says. It wins 81 times out of 100. Not every time, but on average, always.</p><h3>4:45 · The real case: 18 players, 1970</h3><p>After 45 tries, Clemente succeeds 40% of the time, Alvis 16%. The group average: 26.5%.</p><p>Here, the target is the group average. The factor is 0.21: we keep only 21% of each gap. Clemente falls to 29.4%.</p><p>Then comes the truth: the rest of the season. The true rates are much closer together than the starts. Stein saw it.</p><h3>5:26 · The outcome: 3.5 times less error</h3><p>Player by player, here are the squared errors. In amber, trusting the start. In blue, trusting Stein.</p><p>Total: 0.075 against 0.021. The error is divided by 3.5. And 16 players out of 18 are better forecast.</p><h3>5:54 · Careful: the total, not each one</h3><p>Clemente was truly exceptional: 34.6% afterwards. Stein pulled him down too much. Someone who really stands out can lose.</p><p>And for two players, Swoboda and Rodriguez, it is worse. The promise is about the sum of errors, never about each case.</p><h3>6:23 · Key takeaways</h3><p>One idea: noise spreads measurements apart. Pulling them in corrects the whole.</p><p>One computation: factor 1 − (p − 2)/‖X‖², as soon as p ≥ 3.</p><p>One legacy: accept a little bias for less error. That is the idea behind ridge regression and modern AI.</p><p>And you, which estimates should you pull closer together?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v075/s-en/affiche.jpg" data-hls="../../../media/v075/s-en/index.m3u8" aria-label="Stein&#x27;s paradox (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/regression-to-the-mean/"><small>Previous topic</small><br>Regression to the mean</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayes&#x27; theorem · Video library</title>
+<meta name="description" content="A test detects 90% of sick people, and yours is positive. Are you 90% likely to be sick?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../theoreme-de-bayes/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../theoreme-de-bayes/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-statistique">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#statistique">Statistics and testing</a></nav>
+<h1>Bayes&#x27; theorem</h1>
+<p class="vt-question">A test detects 90% of sick people, and yours is positive. Are you 90% likely to be sick?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v047/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:30</time><span>One thousand people</span></div></li><li><div><time>1:15</time><span>A question of area</span></div></li><li><div><time>1:55</time><span>The proof</span></div></li><li><div><time>2:51</time><span>Working it out by hand</span></div></li><li><div><time>3:21</time><span>It all depends on the starting point</span></div></li><li><div><time>3:52</time><span>A second test</span></div></li><li><div><time>4:42</time><span>Bayes on a curve</span></div></li><li><div><time>5:22</time><span>Two opposite opinions</span></div></li><li><div><time>6:02</time><span>A real case: mammography</span></div></li><li><div><time>6:46</time><span>Key ideas</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">No, and the true answer can drop to 8%. When the disease is rare, false alarms far outnumber true ones.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo>∣</mo><mo>+</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>+</mo><mo>∣</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>+</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow></semantics></math></p></div><figcaption><p>What you knew, <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math>,</span> multiplied by what the data say.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>Out of 1,000 people, 10 are sick. The test finds 9 of them.</p></li><li><p>It is also wrong for 10% of the 990 healthy people: 99 false alarms.</p></li><li><p>Among the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>+</mo><mn>99</mn><mo>=</mo><mn>108</mn></mrow></semantics></math> positives, 9 are sick: <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi>/</mi><mn>108</mn><mo>≈</mo><mn>8.3</mn><mi>%</mi></mrow></semantics></math>.</span></p></li></ol></section>
+<section><h2>On real data</h2><p>1.68 million screening mammograms in the United States, from 2007 to 2013. Among women called back for further tests, about 4.4% have cancer.</p></section>
+<section><h2>Keep in mind</h2><p>A callback is not a diagnosis, it is a check. For a result that concerns you, talk to a doctor: your symptoms change the starting point.</p></section>
+
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>A test detects 90% of sick people. Yours is positive.</p><p>What is the probability that you are really sick? It is tempting to answer: 90%.</p><p>But the answer depends on a number we tend to forget. Here, it can fall to 8%.</p><h3>0:30 · One thousand people</h3><p>Take 1,000 people. The disease affects 1% of them: ten sick people.</p><p>The test catches 90% of the sick: 9 out of 10 are positive.</p><p>But it is also wrong for 10% of the 990 healthy people. That makes 99 false alarms.</p><p>Gather all the positives. There are 108 of them, and only 9 are sick.</p><p>9 out of 108: 8.3%. Not 90%. False alarms far outnumber the true ones.</p><h3>1:15 · A question of area</h3><p>Draw the population as a square. On the left, sick people. On the right, healthy people.</p><p>In each column, fill in the positive tests: 90% on the left, 10% on the right.</p><p>A positive test puts us in the filled zone. The question becomes: what share of it is on the left?</p><p>With 30% sick, the answer is 79%. But if the disease is rare, the column gets thin and everything collapses.</p><h3>1:55 · The proof</h3><p>We want the probability of being sick and positive: the red rectangle. There are two ways to compute it.</p><p>First way: take the column of sick people, then its positive share. Width times height.</p><p>Second way: take the whole filled zone, then the share of sick people inside it.</p><p>It is the same area. So the two products are equal.</p><p>Divide by P(+), and here is Bayes&#x27; theorem. Nothing more.</p><p>Words to remember: the prior, what we knew. The likelihood of the data. The posterior, what we know now.</p><h3>2:51 · Working it out by hand</h3><p>We still need P(+). A positive test can come from a sick person or a healthy one: two paths, which we add up.</p><p>Along a path, we multiply: 0.01 × 0.9 = 0.009 on one side, and 0.99 × 0.1 = 0.099 on the other.</p><p>Now divide: 0.009 over 0.108, which is 8.3%. We get back our 9 people out of 108.</p><h3>3:21 · It all depends on the starting point</h3><p>Keep the same test and vary how common the disease is. The answer travels along a whole curve.</p><p>At 1%, we get 8%. At 10%, we get 50%. At 30%, 79%. The test did not change; the context did.</p><p>That is why a doctor asks questions before testing: symptoms move the starting point.</p><h3>3:52 · A second test</h3><p>What if we test again? Yesterday&#x27;s answer simply becomes today&#x27;s prior.</p><p>Write the formula for the sick, then for the healthy, and divide. P(+) disappears.</p><p>Now we think in odds. Each positive test multiplies the odds by 0.9 / 0.1, that is, by 9.</p><p>1 to 99, then 9, then 81, then 729 to 99. In probability: 1%, 8%, 45%, and finally 88%.</p><p>One condition, though: the errors of the tests must be independent.</p><h3>4:42 · Bayes on a curve</h3><p>Back to the coin: 7 heads out of 10. Before tossing, we thought it was roughly fair. Here is the prior.</p><p>The data bring their likelihood, with a peak at 0.7.</p><p>Multiply the two curves point by point, then rescale the area to 1. Here is the posterior.</p><p>In the formula, the exponents add up. The peak is at 11/18, or 0.61: a compromise between 0.5 and 0.7.</p><h3>5:22 · Two opposite opinions</h3><p>Two people disagree. One believes heads is rare. The other believes heads is frequent.</p><p>Show them the same tosses, one by one. Each new piece of data moves both curves, and tightens them.</p><p>After 500 tosses, they almost coincide. The data have taken over.</p><p>Unless you start from absolute certainty: a prior of zero stays zero, whatever the data.</p><h3>6:02 · A real case: mammography</h3><p>United States, 2007 to 2013: 1.68 million screening mammograms. In 1,000 exams, about 6 cancers.</p><p>The exam detects 86.9% of them. But 11.1% of women without cancer are called back for more tests.</p><p>Bayes gives 4.4%. This is exactly what the study measured: about 5 cancers for 116 callbacks.</p><p>So a callback is not a diagnosis: it is a check. And a negative result is reassuring: fewer than one missed cancer in 1,000.</p><h3>6:46 · Key ideas</h3><p>London, December 23, 1763. Richard Price reads to the Royal Society the essay of his friend Thomas Bayes, who had died two years earlier.</p><p>One trap: confusing the probability of the test given the disease with that of the disease given the test.</p><p>One formula: what we knew, multiplied by what the data say.</p><p>One habit: change your mind when data arrive, neither too much nor too little.</p><p>And you, what was your first answer?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v047/s-en/affiche.jpg" data-hls="../../../media/v047/s-en/index.m3u8" aria-label="Bayes&#x27; theorem (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/maximum-likelihood/"><small>Previous topic</small><br>Maximum likelihood</a><a class="suiv" href="../../en/confidence-interval/"><small>Next topic</small><br>The confidence interval</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

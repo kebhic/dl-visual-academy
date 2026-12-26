@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis of variance · Video library</title>
+<meta name="description" content="Three treatments, three different means. Does the treatment really work?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../analyse-de-la-variance/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../analyse-de-la-variance/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-statistique">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#statistique">Statistics and testing</a></nav>
+<h1>Analysis of variance</h1>
+<p class="vt-question">Three treatments, three different means. Does the treatment really work?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v083/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:28</time><span>Why not two by two?</span></div></li><li><div><time>0:58</time><span>By hand: four averages</span></div></li><li><div><time>1:27</time><span>By hand: splitting the variation</span></div></li><li><div><time>1:57</time><span>The proof (1): Pythagoras again</span></div></li><li><div><time>2:27</time><span>The proof (2): two gauges of the same luck</span></div></li><li><div><time>2:57</time><span>The F ratio</span></div></li><li><div><time>3:27</time><span>The proof (3): the exact law of F</span></div></li><li><div><time>3:58</time><span>The real case: thirty plants</span></div></li><li><div><time>4:27</time><span>Checking without a formula: shuffle</span></div></li><li><div><time>4:57</time><span>Which group is different?</span></div></li><li><div><time>5:27</time><span>An effect you cannot miss: 71 chicks</span></div></li><li><div><time>5:56</time><span>The trap: groups that are too unequal</span></div></li><li><div><time>6:26</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">It all comes down to a ratio: what separates the groups, divided by what stirs them. If it is large, chance alone is no longer enough.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><mi>S</mi><msub><mi>S</mi><mtext mathvariant="normal">between</mtext></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>S</mi><msub><mi>S</mi><mtext mathvariant="normal">within</mtext></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow></semantics></math></p></div><figcaption><p>The variation between groups, compared with the variation within groups. With no effect, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi></semantics></math> hovers around 1.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>Three groups of three measurements, with means 3, 5 and 7. Overall mean: 5.</p></li><li><p>The total variation splits exactly: <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mo>=</mo><mn>24</mn><mo>+</mo><mn>6</mn></mrow></semantics></math>,</span> between groups and within groups.</p></li><li><p><span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac displaystyle="true"><mrow><mn>24</mn><mi>/</mi><mn>2</mn></mrow><mrow><mn>6</mn><mi>/</mi><mn>6</mn></mrow></mfrac><mo>=</mo><mn>12</mn></mrow></semantics></math>.</span> Chance alone does this only 0.8 times in 100.</p></li></ol></section>
+<section><h2>On real data</h2><p>30 plants in three lots. F = 4.85, above the threshold of 3.35. But only the two treatments differ from each other: neither is clearly different from the control.</p></section>
+<section><h2>Keep in mind</h2><p>F says that one mean differs, not which one. And if the small group is also the most restless, false alarms rise to 29%: then prefer Welch's version.</p></section>
+
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Three batches of plants, three treatments. The averages are different. But plants in the same batch differ too!</p><p>Does the treatment really work, or is it luck? The answer lies in one ratio: what separates the groups over what shakes them.</p><h3>0:28 · Why not two by two?</h3><p>First idea: compare the groups two by two. But each comparison has a 5% risk of crying wolf for no reason.</p><p>And the risks add up! 3 groups: 12% false alarms. 6 groups, 15 comparisons: 36%. We need a single test for all.</p><h3>0:58 · By hand: four averages</h3><p>Three groups of three measurements. Their averages: 3, 5 and 7. And the overall average of the nine: 5.</p><p>Take the point 8. It is 3 away from the overall average. This path splits in two: 2 to reach its group, then 1 inside its group.</p><h3>1:27 · By hand: splitting the variation</h3><p>Square all these gaps and add them up. Gaps to the overall average: 30. Gaps between groups: 24. Gaps within groups: 6.</p><p>30 = 24 + 6: the split is exact. The groups explain 80% of the variation. The rest is inner noise.</p><h3>1:57 · The proof (1): Pythagoras again</h3><p>Each gap splits in two. Once squared, a cross term appears. But within a group, the gaps to the average sum to zero.</p><p>The cross term vanishes. Only squares remain: this is Pythagoras in a nine-dimensional space. Right angle: exact split.</p><h3>2:27 · The proof (2): two gauges of the same luck</h3><p>If the treatment does nothing, we can measure luck in two ways. Within the groups: the inner variance, σ².</p><p>And between groups: the average of n values has variance σ²/n. Multiply by n, and we get σ² again! Otherwise, the effect adds up.</p><h3>2:57 · The F ratio</h3><p>So we divide between by within, each scaled by its degrees of freedom: 24 / 2 = 12, and 6 / 6 = 1. Our ratio is F = 12.</p><p>With no effect, F hovers around 1. If the groups move apart, F grows. If the inner noise increases, F collapses.</p><h3>3:27 · The proof (3): the exact law of F</h3><p>With three groups, between follows a chi-square with 2 degrees: the chance of exceeding x is e to the power −x/2. Average over all values of within.</p><p>We get an exact formula. For F = 12 and 6 degrees: 5 to the power −3, or 0.8%. Luck alone almost never does this.</p><h3>3:58 · The real case: thirty plants</h3><p>30 plants, three batches of ten: control, treatment 1, treatment 2. Dry weight is measured. The averages: 5.03, 4.66 and 5.53.</p><p>Between: 3.77. Within: 10.49. The ratio is F = 4.85, above the threshold of 3.35. Luck alone would do this 1.6 times in 100.</p><h3>4:27 · Checking without a formula: shuffle</h3><p>Another way to judge: if the treatment does nothing, the labels are interchangeable. So we shuffle them at random, and recompute F.</p><p>20,000 shuffles. The true F, 4.85, is reached only 1.6 times in 100. Just what the formula said!</p><h3>4:57 · Which group is different?</h3><p>Careful: F says at least one mean differs, not which one. Afterwards, compare the pairs with wider intervals: Tukey&#x27;s method.</p><p>Only one interval avoids zero: treatment 2 versus treatment 1. Against the control, neither treatment is clearly different.</p><h3>5:27 · An effect you cannot miss: 71 chicks</h3><p>71 chicks, six feeds. Horsebean gives 160 grams on average, sunflower 329. The ratio is F = 15.4, for a threshold of 2.36.</p><p>Feed explains 54% of the variation: this is the explained share, η². For the plants, it was only 26%.</p><h3>5:56 · The trap: groups that are too unequal</h3><p>ANOVA assumes that all groups have the same noise. If that holds, the false alarm risk is indeed 5%.</p><p>But if the small group is also the noisiest, it climbs to 29%! The remedy: groups of equal size or, better, Welch&#x27;s version.</p><h3>6:26 · Key takeaways</h3><p>One split: total variation is between plus within, exactly.</p><p>One ratio: F compares what separates the groups to what shakes them.</p><p>One reflex: after F, find which group, and look at the explained share.</p><p>And you, which groups would you compare?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v083/s-en/affiche.jpg" data-hls="../../../media/v083/s-en/index.m3u8" aria-label="Analysis of variance (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/chi-square-test/"><small>Previous topic</small><br>The chi-square test</a><a class="suiv" href="../../en/power-of-a-test/"><small>Next topic</small><br>The power of a test</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>
