@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Networks against the Benchmark · Deep Learning Visual Academy</title>
+<meta name="description" content="Three networks receive the same information as the simple model of session 3.2: the month and Ramadan. None of the fifteen trained networks beats it. We see where they lose, what more data bring, and why the encoding of the month matters.">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../../modules/m3/s03/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../en/"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../../en/">Home</a>
+    <a href="../../../videotheque/en/">Video library</a>
+    <a href="../../../" hreflang="fr">Course (in French)</a>
+    <a href="../../../modules/m3/s03/" lang="fr" hreflang="fr">Version française</a>
+  </nav>
+</header>
+<main id="contenu">
+<article class="fiche seance">
+<p class="surtitre">Module 3 · Session 3.3 · 16 min 20 s</p>
+<h1>The Networks against the Benchmark</h1>
+<p class="chapo">Three networks receive the same information as the simple model of session 3.2: the month and Ramadan. None of the fifteen trained networks beats it. We see where they lose, what more data bring, and why the encoding of the month matters.</p>
+<p class='avertissement' role='note'><strong>Real data.</strong> Consumer price index of the city of Algiers, 2002-2025 (ONS, the national statistics office, from the workbooks of the Bank of Algeria). The series is short: 179 training windows. The result does not say that networks are useless. The small network computed by hand and the questions at the end of the video use made-up numbers.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/en-m3-s03/affiche.jpg" data-hls="../../../media/en-m3-s03/film.m3u8" aria-label="The Networks against the Benchmark">
+    <track kind="subtitles" srclang="en" label="English" src="../../../media/en-m3-s03/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Playback speed">
+    <span>Speed</span>
+    <button type="button" data-vitesse="0.75">0.75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1.25×</button>
+    <button type="button" data-vitesse="1.5">1.5×</button>
+    <span class="reprise" hidden>Resumed where you left off.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>This browser cannot play the video. Try a recent version of Firefox, Chrome, Edge or Safari.</p>
+</figure>
+<section class='bloc'><h2>Session documents</h2><ul class='documents'><li><a href='docs/DLVA_M3_S03_EN_course.pdf' download>Course chapter</a> <span>DLVA_M3_S03_EN_course.pdf · 79 KB</span></li><li><a href='docs/DLVA_M3_S03_EN_exercises.pdf' download>Exercises with solutions</a> <span>DLVA_M3_S03_EN_exercises.pdf · 57 KB</span></li><li><a href='docs/DLVA_M3_S03_EN_lab.pdf' download>Computer lab in R and Python</a> <span>DLVA_M3_S03_EN_lab.pdf · 211 KB</span></li><li><a href='docs/DLVA_M3_S03_EN_summary.pdf' download>Summary sheet</a> <span>DLVA_M3_S03_EN_summary.pdf · 41 KB</span></li><li><a href='docs/cpi_algiers_2002_2025.csv' download>Data</a> <span>cpi_algiers_2002_2025.csv · 21 KB</span></li><li><a href='docs/lab_m3s03.R' download>R program</a> <span>lab_m3s03.R · 17 KB</span></li><li><a href='docs/lab_m3s03.py' download>Python program</a> <span>lab_m3s03.py · 15 KB</span></li><li><a href='docs/DLVA_M3_S03_EN_sources.zip' download>Source files (zip)</a> <span>DLVA_M3_S03_EN_sources.zip · 466 KB</span></li></ul></section>
+<nav class="suite" aria-label="Other sessions in English"><a class="prec" href="../../../en/m3/s02/">← Session 3.2 · An Honest Benchmark: the Season and Ramadan</a></nav>
+<details class='bloc'><summary>Timed transcript</summary><ul>
+<li><strong>00:07</strong> Session 3.3 of module 3, the project.</li>
+<li><strong>00:10</strong> In session 3.2, we built an honest benchmark
+for inflation in Algiers: the seasonal AR with the Ramadan share.</li>
+<li><strong>00:20</strong> Its test error, at one month, is 0.827. This
+is the bar to clear.</li>
+<li><strong>00:27</strong> Today, three networks receive the same
+information as the benchmark: the month and the Ramadan share.</li>
+<li><strong>00:36</strong> Do they do better, on the real data of the
+ONS, the national statistics office?</li>
+<li><strong>00:45</strong> At the end of this session, you will know how
+to: one, give the calendar to a network, at each step.</li>
+<li><strong>00:55</strong> Two: count the parameters, against the number
+of examples.</li>
+<li><strong>01:00</strong> Three: train three networks on five seeds,
+and choose on the validation period.</li>
+<li><strong>01:08</strong> Four: measure what more data bring.</li>
+<li><strong>01:12</strong> Five: see that the way we encode a piece of
+information matters as much as the information itself.</li>
+<li><strong>01:22</strong> What does a recurrent network see?</li>
+<li><strong>01:25</strong> At each step of a window of twelve months, it
+sees the value of the month, and the calendar of the next month.</li>
+<li><strong>01:35</strong> So at the last step, it is the calendar of
+the month to forecast.</li>
+<li><strong>01:41</strong> Four numbers per step: the standardised
+value, with the mean 0.352 and the standard deviation 0.848 of the
+estimation period;</li>
+<li><strong>01:52</strong> the sine and the cosine of the next month;
+and its Ramadan share.</li>
+<li><strong>01:59</strong> Why a sine and a cosine? They put the months
+on a circle.</li>
+<li><strong>02:04</strong> December becomes a neighbour of January,
+which a number from one to twelve does not say.</li>
+<li><strong>02:13</strong> Example: to forecast January 2018, the last
+step carries the value of December 2017, minus</li>
+<li><strong>02:21</strong> 0.110, then the sine and the cosine of
+January, zero and one, and a Ramadan share of zero.</li>
+<li><strong>02:29</strong> The MLP, which has no memory, receives
+sixteen numbers at once: twelve past</li>
+<li><strong>02:36</strong> values, the month, and the Ramadan shares of
+the month and of the month before.</li>
+<li><strong>02:45</strong> Before the real networks, let us do the
+calculation by hand, with a very small network: two inputs, two
+neurons.</li>
+<li><strong>02:55</strong> The weights are made up; the two inputs are
+real.</li>
+<li><strong>03:00</strong> The inputs: the standardised inflation of
+February 2024, minus 1.099; and the Ramadan share of March, 0.677.</li>
+<li><strong>03:10</strong> We multiply by the matrix of weights, we add
+the biases: 0.228 and 0.781.</li>
+<li><strong>03:17</strong> We apply the hyperbolic tangent: 0.224 and
+0.653. Then the output layer gives 0.759.</li>
+<li><strong>03:25</strong> Finally, we go back to percent: 0.995. The
+real MLP does exactly this, with 289 numbers, learnt by Adam.</li>
+<li><strong>03:36</strong> Let us count the parameters of each
+model.</li>
+<li><strong>03:40</strong> The MLP: sixteen inputs to sixteen neurons,
+their biases, then the output. 289 parameters.</li>
+<li><strong>03:49</strong> The LSTM with eight cells: four blocks of
+weights, two bias vectors, then the output. 457.</li>
+<li><strong>03:57</strong> The Transformer of session 2.6, with four
+inputs instead of one: 585.</li>
+<li><strong>04:04</strong> And the benchmark: twelve month effects, two
+lags, two Ramadan variables. Sixteen.</li>
+<li><strong>04:12</strong> On the other side: 191 months of estimation,
+minus the twelve of the window.</li>
+<li><strong>04:19</strong> There are 179 examples left, of which
+twenty-nine months are touched by Ramadan.</li>
+<li><strong>04:27</strong> This is three times more than in the first
+version of the project.</li>
+<li><strong>04:32</strong> The networks, the window, the seeds: all the
+rest is the same. So we will see what the data bring.</li>
+<li><strong>04:43</strong> The protocol is that of module 2.</li>
+<li><strong>04:47</strong> One: we minimise the mean squared error, on
+the 179 estimation windows.</li>
+<li><strong>04:53</strong> Two: with Adam, for three hundred steps.</li>
+<li><strong>04:58</strong> Three: every ten steps, we measure the error
+on 2018 to 2020, and we keep the best network. This is early
+stopping.</li>
+<li><strong>05:09</strong> Four: five seeds per network. The seed is
+chosen on the validation period, never on the test.</li>
+<li><strong>05:17</strong> Five: on the test, the weights are fixed, and
+the calendar is known in advance, as for the benchmark.</li>
+<li><strong>05:28</strong> Let us train the MLP, seed 3301, and follow
+its two errors.</li>
+<li><strong>05:34</strong> The estimation error keeps falling: 0.790 at
+step ten, 0.280 at step one hundred, 0.005 at step three hundred.</li>
+<li><strong>05:43</strong> By then, the network recites the 179 months
+almost exactly.</li>
+<li><strong>05:49</strong> But the validation error is lowest as early
+as step ten, at 0.773.</li>
+<li><strong>05:55</strong> Then it almost doubles: 1.49 at step three
+hundred. Early stopping keeps the network of step ten.</li>
+<li><strong>06:04</strong> A useful mark: the estimation error of the
+benchmark is 0.720. The MLP goes below it between steps forty and
+fifty.</li>
+<li><strong>06:14</strong> By then, its validation error is already
+getting worse: it mostly learns the noise.</li>
+<li><strong>06:24</strong> Same training for the LSTM and the
+Transformer, with the same seed. Let us look at their validation
+error.</li>
+<li><strong>06:34</strong> The LSTM is at its lowest at step twenty:
+0.820. Then it gets much worse, up to 1.79.</li>
+<li><strong>06:42</strong> The Transformer also stops at step twenty:
+0.806. It rises afterwards, but less.</li>
+<li><strong>06:49</strong> The benchmark has 0.736 on the validation
+period.</li>
+<li><strong>06:54</strong> With this seed, neither of the two comes
+close. But one seed is not enough to judge a network.</li>
+<li><strong>07:04</strong> Each network is trained with five seeds. In
+each box, the validation error. Below, the test error, which we do not
+look at when we choose.</li>
+<li><strong>07:17</strong> The MLP: the validation chooses seed 3302, at
+0.764.</li>
+<li><strong>07:22</strong> The LSTM: seed 3302, at 0.809.</li>
+<li><strong>07:26</strong> The Transformer: seed 3303, at 0.741. This is
+the best validation error of the fifteen networks.</li>
+<li><strong>07:35</strong> Now, let us look at the test. This
+Transformer, first on the validation period, is also the first on the
+test: 0.887.</li>
+<li><strong>07:45</strong> In the first version, with twelve months of
+validation, the first had finished last. Thirty-six months judge better
+than twelve.</li>
+<li><strong>07:57</strong> But none of the fifteen networks goes below
+the benchmark. Neither on the validation period, 0.736. Nor on the test,
+0.827.</li>
+<li><strong>08:09</strong> Here is the full test, at one, three and
+twelve months, with the networks chosen on the validation period.</li>
+<li><strong>08:19</strong> First, three marks. A simple constant: 0.998
+at one month. The seasonal naive model: 0.983. The benchmark:
+0.827.</li>
+<li><strong>08:30</strong> The MLP: 0.921 at one month, 0.905 at three
+months, 0.877 at twelve months.</li>
+<li><strong>08:37</strong> The LSTM: 1.041 at one month. It does worse
+than the constant.</li>
+<li><strong>08:43</strong> The Transformer: 0.887. It is the closest to
+the benchmark.</li>
+<li><strong>08:49</strong> The benchmark is ahead, at the three
+horizons. Why? Let us look at the forecasts themselves.</li>
+<li><strong>08:59</strong> The sixty months of the test, with the
+one-month forecasts.</li>
+<li><strong>09:05</strong> In white, actual inflation.</li>
+<li><strong>09:09</strong> In blue, the LSTM. Its forecasts move little,
+and not at the right time.</li>
+<li><strong>09:16</strong> The MLP follows a part of the season and of
+the rises of Ramadan.</li>
+<li><strong>09:22</strong> So does the Transformer. But, like all the
+models, it misses the fall of May 2025: minus 2.86.</li>
+<li><strong>09:31</strong> A constant has 0.998. The LSTM, 1.041: it
+does worse than nothing.</li>
+<li><strong>09:37</strong> Without the constant, this number would alert
+nobody. The habit to keep: always compare with a constant as well.</li>
+<li><strong>09:49</strong> Have the networks learnt the effect of
+Ramadan? Let us separate the nine months of Ramadan of the test from the
+fifty-one others.</li>
+<li><strong>10:01</strong> On the months of Ramadan: 1.303 without the
+variable, 1.042 for the benchmark.</li>
+<li><strong>10:07</strong> A surprise: the MLP does as well, 1.038, and
+the Transformer a little better, 0.992. They have learnt Ramadan. The
+LSTM has not.</li>
+<li><strong>10:19</strong> On the ordinary months, it is the opposite:
+0.783 for the benchmark, 0.899 for the MLP, 0.867 for the
+Transformer.</li>
+<li><strong>10:30</strong> So the networks do not lose because of
+Ramadan. They lose on the ordinary season.</li>
+<li><strong>10:37</strong> Let us keep this lead. Nine months is not
+much: it is a clue, not a proof.</li>
+<li><strong>10:45</strong> Do more data really help? Let us run the
+experiment. Same networks, same seeds, same test.</li>
+<li><strong>10:53</strong> Only one thing changes: the number of
+training windows.</li>
+<li><strong>10:59</strong> In grey, the last sixty windows, from 2013 to
+2017. One dot per seed, one line for the mean: this is the test error at
+one month.</li>
+<li><strong>11:11</strong> In colour, the 179 windows. The MLP goes from
+0.990 to 0.915. The LSTM, from 1.025 to 1.004. The Transformer, from
+1.125 to 0.954.</li>
+<li><strong>11:23</strong> For the MLP and the Transformer, the worst
+seed with 179 windows beats the best one with sixty.</li>
+<li><strong>11:31</strong> The data help the three networks. They are
+not enough to catch up with the benchmark.</li>
+<li><strong>11:41</strong> Why do the networks lose on the ordinary
+months? One lead.</li>
+<li><strong>11:46</strong> The benchmark receives the month in twelve
+boxes. The networks receive it as a point on a circle.</li>
+<li><strong>11:55</strong> On the circle, March is a pair of numbers,
+close to that of April. With the boxes, March is a one in the third
+box.</li>
+<li><strong>12:05</strong> Each month becomes independent. The MLP then
+has twenty-six inputs, and 449 parameters.</li>
+<li><strong>12:14</strong> But in Algiers, neighbouring months do not
+look alike. March: a mean of 1.10.</li>
+<li><strong>12:20</strong> April: 0.31. A circle does not go easily from
+one value to the other. Boxes do.</li>
+<li><strong>12:28</strong> Validation, and test in brackets. For the
+five seeds, the boxes do better than the circle, on the validation
+period and on the test.</li>
+<li><strong>12:43</strong> Seed 3302, with its twelve boxes, has 0.732
+on the validation period. This is, only just, below the benchmark:
+0.736.</li>
+<li><strong>12:54</strong> On the test, it has 0.872, 0.871 and 0.844.
+Still behind the benchmark, but closer.</li>
+<li><strong>13:02</strong> The gap is no longer significant, at any
+horizon.</li>
+<li><strong>13:07</strong> And, to be honest: this idea came after we
+had seen the test. It is a lead to confirm on the year 2026, not a
+proof.</li>
+<li><strong>13:19</strong> A point at doctoral level: are these gaps
+significant?</li>
+<li><strong>13:24</strong> We apply the Diebold and Mariano test with
+correction, each network against the benchmark.</li>
+<li><strong>13:32</strong> The MLP: 0.011 at one month, then 0.097 and
+0.328. At one month, the benchmark is clearly ahead.</li>
+<li><strong>13:41</strong> The LSTM: 0.001, 0.016, 0.020. The
+Transformer: 0.178 and 0.295 at one and three months: we cannot separate
+it from the benchmark.</li>
+<li><strong>13:53</strong> At twelve months, 0.009. And the average of
+the three is behind too.</li>
+<li><strong>13:59</strong> Eight tests out of twelve are below five
+percent. By chance, we would expect 0.6. So, as a whole, the networks
+are not behind by accident.</li>
+<li><strong>14:12</strong> But one by one, with a threshold corrected
+for twelve tests, a single gap is left: the LSTM at one month.</li>
+<li><strong>14:21</strong> And remember: at twelve months, these
+p-values are fragile.</li>
+<li><strong>14:28</strong> Let us sum up the session.</li>
+<li><strong>14:32</strong> One: none of the fifteen networks beats the
+benchmark.</li>
+<li><strong>14:38</strong> Two: the MLP and the Transformer have learnt
+Ramadan. They lose on the ordinary months.</li>
+<li><strong>14:46</strong> Three: three times more data improve the
+three networks.</li>
+<li><strong>14:52</strong> Four: the encoding matters. For the month,
+twelve boxes are better than a circle.</li>
+<li><strong>15:00</strong> Five: always compare with a constant as well.
+Here, the LSTM does worse than nothing.</li>
+<li><strong>15:07</strong> All this does not prove that networks are
+useless: the series is still short.</li>
+<li><strong>15:16</strong> Your turn. a: how many parameters for an LSTM
+with sixteen cells, four inputs and a linear output?</li>
+<li><strong>15:25</strong> b: if sigma is 0.8, what is the standard
+deviation of the RMSE on fifty months?</li>
+<li><strong>15:32</strong> c: two networks have 0.80 and 0.85 on the
+validation period, 0.90 and 0.82 on the test. Which one should we
+report?</li>
+<li><strong>15:42</strong> Pause the video. Here are the answers.</li>
+<li><strong>15:47</strong> a: 1425. b: 0.8 over the square root of one
+hundred, that is 0.08.</li>
+<li><strong>15:52</strong> c: the first, chosen on the validation
+period. We report its test error, 0.90, even if the other does
+better.</li>
+<li><strong>16:04</strong> In session 3.4, we will evaluate these models
+more finely: updated models, sub-periods, robustness.</li>
+<li><strong>16:14</strong> The references are in the course
+chapter.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

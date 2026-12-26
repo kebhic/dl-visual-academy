@@ -97,7 +97,52 @@
    ]
   ],
   "affiche": 989,
-  "precedente": "m3/s01"
+  "precedente": "m3/s01",
+  "suivante": "m3/s03"
+ },
+ "m3/s03": {
+  "titre": "The Networks against the Benchmark",
+  "resume": "Three networks receive the same information as the simple model of session 3.2: the month and Ramadan. None of the fifteen trained networks beats it. We see where they lose, what more data bring, and why the encoding of the month matters.",
+  "note": [
+   "Real data.",
+   "Consumer price index of the city of Algiers, 2002-2025 (ONS, the national statistics office, from the workbooks of the Bank of Algeria). The series is short: 179 training windows. The result does not say that networks are useless. The small network computed by hand and the questions at the end of the video use made-up numbers."
+  ],
+  "docs": [
+   [
+    "Course chapter",
+    "DLVA_M3_S03_EN_course.pdf"
+   ],
+   [
+    "Exercises with solutions",
+    "DLVA_M3_S03_EN_exercises.pdf"
+   ],
+   [
+    "Computer lab in R and Python",
+    "DLVA_M3_S03_EN_lab.pdf"
+   ],
+   [
+    "Summary sheet",
+    "DLVA_M3_S03_EN_summary.pdf"
+   ],
+   [
+    "Data",
+    "cpi_algiers_2002_2025.csv"
+   ],
+   [
+    "R program",
+    "lab_m3s03.R"
+   ],
+   [
+    "Python program",
+    "lab_m3s03.py"
+   ],
+   [
+    "Source files (zip)",
+    "DLVA_M3_S03_EN_sources.zip"
+   ]
+  ],
+  "affiche": 638,
+  "precedente": "m3/s02"
  },
  "m7/s01": {
   "titre": "A Picture Is a Table of Numbers",
