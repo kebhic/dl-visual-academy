@@ -177,6 +177,7 @@ def accueil(l):
 
 
 if __name__ == "__main__":
+    for l in (0, 1): _sl = [v['slug'][l] for v in S.values()]; assert len(set(_sl)) == len(_sl), 'même adresse pour deux sujets : '+str({x for x in _sl if _sl.count(x) > 1})
     if SORTIE.exists(): shutil.rmtree(SORTIE)
     for f in ("videotheque.css", "videotheque.js"): shutil.copy2(ICI / f, SITE / "assets" / f)
     for l in (0, 1):

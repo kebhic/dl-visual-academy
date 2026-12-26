@@ -23456,5 +23456,275 @@
 ]
 }
 ]
+},
+"132": {
+"dur": 482.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Un parlement de 100 sièges. Le parti A en a 49, le parti B 49, et C seulement 2. Il faut 51 voix. Qui a le plus de pouvoir ?",
+"A parliament with 100 seats. Party A has 49, party B 49, and C only 2. It takes 51 votes. Who has the most power?"
+],
+[
+10.5,
+"Réponse : personne. C compte autant que les deux géants. Et un pays d'Europe a voté pendant des années sans aucun pouvoir.",
+"Answer: nobody. C counts as much as the two giants. And one country in Europe voted for years with no power at all."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Compter les alliances",
+"en": "Counting the alliances",
+"b": [
+[
+28.5,
+"Personne ne gagne seul : 49, 49 et 2 sont sous 51. Mais A avec B font 98, A avec C font 51, et B avec C font 51. Ces trois alliances gagnent.",
+"Nobody wins alone: 49, 49 and 2 are below 51. But A with B make 98, A with C make 51, and B with C make 51. These three alliances win."
+],
+[
+44.5,
+"Chacun a besoin d'un allié, et n'importe lequel suffit. Les 49 sièges de A ne servent pas plus que les 2 de C. Les trois ont le même rôle.",
+"Each one needs an ally, and any ally will do. A's 49 seats are no more useful than C's 2 seats. All three play the same role."
+]
+]
+},
+{
+"t": 60.0,
+"fr": "À la main : trouver le pivot",
+"en": "By hand: finding the pivot",
+"b": [
+[
+60.0,
+"Les partis disent oui l'un après l'autre. A, puis C, puis B : 49, puis 51. C fait passer le total au seuil. On dit que C est le pivot.",
+"The parties say yes one after the other. A, then C, then B: 49, then 51. C takes the total to the threshold. We say that C is the pivot."
+],
+[
+76.0,
+"Dans l'ordre C, B, A : 2, puis 51. Cette fois, le pivot est B. Le pivot, c'est celui dont le oui change tout : avant lui on perd, avec lui on gagne.",
+"In the order C, B, A: 2, then 51. This time, the pivot is B. The pivot is the one whose yes changes everything: before, we lose; after, we win."
+]
+]
+},
+{
+"t": 92.0,
+"fr": "Les six ordres",
+"en": "The six orders",
+"b": [
+[
+92.0,
+"Trois partis, donc six ordres possibles. Dans chacun, cherchons le pivot. C'est toujours le deuxième arrivé : seul, personne n'atteint 51.",
+"Three parties, so six possible orders. In each one, let us find the pivot. It is always the second to arrive: alone, nobody reaches 51."
+],
+[
+108.0,
+"Chacun est pivot deux fois sur six. Un tiers du pouvoir chacun : c'est l'indice de Shapley et Shubik, publié en 1954.",
+"Each one is the pivot two times out of six. One third of the power each: this is the Shapley–Shubik index, published in 1954."
+]
+]
+},
+{
+"t": 124.0,
+"fr": "La preuve (1) : un seul pivot par ordre",
+"en": "Proof (1): one pivot per order",
+"b": [
+[
+124.0,
+"Prenons un vote quelconque. À chaque arrivée, le total monte. Il part de 0, il finit à 100, et il ne redescend jamais.",
+"Take any vote. With each arrival, the total goes up. It starts at 0, it ends at 100, and it never comes down."
+],
+[
+140.0,
+"Il franchit donc le seuil une fois, et une seule. Chaque ordre a exactement un pivot : la somme des pouvoirs vaut toujours 1. CQFD.",
+"So it crosses the threshold once, and only once. Every order has exactly one pivot: the powers always add up to 1. QED."
+]
+]
+},
+{
+"t": 156.0,
+"fr": "La preuve (2) : la formule",
+"en": "Proof (2): the formula",
+"b": [
+[
+156.0,
+"Avec beaucoup de votants, comptons les ordres. Une équipe S arrive avant vous : elle a |S|! façons d'entrer. Les autres, après, en ont (n − |S| − 1)!",
+"With many voters, count the orders. A team S arrives before you: it has |S|! ways to enter. The others, after you, have (n − |S| − 1)!"
+],
+[
+172.0,
+"On garde les équipes qui perdent sans vous et gagnent avec vous. On divise par n!, le nombre d'ordres : voilà votre pouvoir. CQFD.",
+"Keep only the teams that lose without you and win with you. Divide by n!, the number of orders: this is your power. QED."
+]
+]
+},
+{
+"t": 188.0,
+"fr": "Un siège change tout",
+"en": "One seat changes everything",
+"b": [
+[
+188.0,
+"A prend un siège à C : 50, 49, 1. Son pouvoir double, à deux tiers. B a 49 sièges, et C un seul : ils ont pourtant le même pouvoir, un sixième.",
+"A takes one seat from C: 50, 49, 1. A's power doubles, to two thirds. B has 49 seats, and C only one: yet they have the same power, one sixth."
+],
+[
+204.5,
+"Encore un siège, pris à B : 51, 48, 1. A décide seul. Les 49 autres sièges n'ont plus aucun pouvoir.",
+"One more seat, taken from B: 51, 48, 1. A decides alone. The 49 other seats have no power left."
+]
+]
+},
+{
+"t": 220.0,
+"fr": "Le vrai cas : l'Europe de 1958",
+"en": "The real case: Europe in 1958",
+"b": [
+[
+220.0,
+"En 1958, six pays votent au Conseil de la CEE. Trois grands ont 4 voix, la Belgique et les Pays-Bas 2, et le Luxembourg une seule.",
+"In 1958, six countries vote in the EEC Council. Three large ones have 4 votes, Belgium and the Netherlands 2, and Luxembourg only one."
+],
+[
+237.0,
+"Sur les 720 ordres, un grand est pivot 23,3 fois sur 100, un moyen 15 fois, et le Luxembourg, jamais. Son vote ne change rien.",
+"Over the 720 orders, a large country is the pivot 23.3% of the time, a middle one 15%, and Luxembourg, never. Its vote changes nothing."
+]
+]
+},
+{
+"t": 253.0,
+"fr": "La preuve : pair ou impair",
+"en": "The proof: even or odd",
+"b": [
+[
+253.0,
+"Pour être le pivot, le Luxembourg doit arriver quand le total vaut exactement 11 : 11 + 1 = 12. Or les autres pays n'ont que des 4 et des 2.",
+"To be the pivot, Luxembourg must arrive when the total is exactly 11: 11 + 1 = 12. But the other countries only have 4s and 2s."
+],
+[
+269.0,
+"4 et 2 sont pairs : leur somme est toujours paire. 11 est impair. Cela n'arrive donc jamais, dans aucun ordre : pouvoir zéro. CQFD.",
+"4 and 2 are even: their sum is always even. 11 is odd. So it never happens, in any order: zero power. QED."
+]
+]
+},
+{
+"t": 285.0,
+"fr": "Changer le seuil",
+"en": "Changing the threshold",
+"b": [
+[
+285.0,
+"Gardons les mêmes voix, et changeons le seuil. À 13 au lieu de 12, le Luxembourg passe de 0 à 11,7 % du pouvoir, sans gagner une seule voix.",
+"Same votes, new threshold. At 13 instead of 12, Luxembourg goes from 0 to 11.7% of the power, without gaining a single vote."
+],
+[
+301.0,
+"C'est la même preuve : il faut arriver à « seuil moins un ». Seuil pair, pouvoir nul. Seuil impair, pouvoir réel. La règle compte autant que les voix.",
+"It is the same proof: the total must be “threshold minus one”. Even threshold, no power. Odd threshold, real power. The rule matters as much as the votes."
+]
+]
+},
+{
+"t": 317.0,
+"fr": "Au Conseil de sécurité",
+"en": "At the Security Council",
+"b": [
+[
+317.0,
+"À l'ONU, le Conseil de sécurité a 15 membres. Il faut 9 voix, et l'accord des 5 permanents, qui ont un droit de veto. Qui a le pouvoir ?",
+"The UN Security Council has 15 members. It takes 9 votes, and the 5 permanent members all have a veto. Who has the power?"
+],
+[
+333.0,
+"L'indice donne 19,6 % à chaque permanent, et 0,19 % à chacun des dix autres. C'est environ cent fois moins. Regardons pourquoi.",
+"The index gives 19.6% to each permanent member, and 0.19% to each of the ten others. That is about a hundred times less. Let us see why."
+]
+]
+},
+{
+"t": 349.0,
+"fr": "À la main : le neuvième",
+"en": "By hand: the ninth",
+"b": [
+[
+349.0,
+"Un membre élu est pivot s'il arrive neuvième, avec les 5 permanents et 3 élus avant lui. C'est très rare : les permanents doivent tous être déjà là.",
+"An elected member is the pivot if it arrives ninth, with the 5 permanent and 3 elected members before it. This is very rare: all five must already be there."
+],
+[
+365.5,
+"On choisit 3 élus parmi 9 : 84 façons. Puis 8! ordres avant, 6! après, sur 15! en tout : 0,19 %. Les permanents se partagent tout le reste. CQFD.",
+"Choose 3 elected members out of 9: 84 ways. Then 8! orders before, 6! after, out of 15! in all: 0.19%. The permanent members share all the rest. QED."
+]
+]
+},
+{
+"t": 381.5,
+"fr": "Une autre façon de mesurer",
+"en": "Another way to measure",
+"b": [
+[
+381.5,
+"En 1965, le juriste John Banzhaf compte autrement. Il oublie l'ordre, et cherche les équipes gagnantes qui perdent si vous partez.",
+"In 1965, the lawyer John Banzhaf counts in another way. He forgets the order, and looks for the winning teams that lose if you leave."
+],
+[
+397.5,
+"À l'ONU, un permanent pèse alors dix fois plus qu'un élu, et non cent. Les deux calculs sont exacts : leurs questions sont différentes.",
+"At the UN, a permanent member then weighs ten times more than an elected one, not a hundred. Both are exact: they ask different questions."
+]
+]
+},
+{
+"t": 413.5,
+"fr": "Les limites",
+"en": "The limits",
+"b": [
+[
+413.5,
+"L'indice suppose toutes les alliances possibles. En vrai, certains partis refusent de voter ensemble. Il mesure la règle, pas la politique.",
+"These indices assume that all alliances are possible. In real life, some parties refuse to vote together. The index measures the rule, not the politics."
+],
+[
+429.5,
+"Et chaque détail compte. Pour certaines décisions, il fallait 12 voix et 4 pays sur 6. Avec cette règle, le Luxembourg avait 1,7 %, et non zéro.",
+"And every detail matters. For some decisions, it took 12 votes and 4 countries out of 6. Under that rule, Luxembourg had 1.7%, not zero."
+]
+]
+},
+{
+"t": 446.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+446.0,
+"Votre pouvoir, c'est votre chance d'être le pivot.",
+"Your power is your chance of being the pivot."
+],
+[
+455.5,
+"Un siège de plus, ou un autre seuil, et tout peut changer.",
+"One more seat, or another threshold, and everything can change."
+],
+[
+465.0,
+"Avoir une voix ne veut pas dire avoir un pouvoir.",
+"Having a vote does not mean having power."
+],
+[
+474.5,
+"Et dans votre assemblée, qui est le pivot ?",
+"And in your own assembly, who is the pivot?"
+]
+]
+}
+]
 }
 }
