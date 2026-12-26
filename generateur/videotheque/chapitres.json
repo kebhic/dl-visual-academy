@@ -21685,5 +21685,258 @@
 ]
 }
 ]
+},
+"125": {
+"dur": 442.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"On lance une pièce. Tant qu'elle tombe sur face, votre gain double. Au premier pile, on vous paie. En moyenne, ce jeu rapporte… l'infini.",
+"Toss a coin. As long as it lands on tails, your prize doubles. At the first heads, you are paid. On average, this game pays… infinity."
+],
+[
+10.5,
+"Alors, combien paieriez-vous pour jouer ? Mille ? Un million ? La plupart des gens refusent même d'en donner dix. Qui a raison ?",
+"So how much would you pay to play? A thousand? A million? Most people would not even give ten. Who is right?"
+]
+]
+},
+{
+"t": 28.5,
+"fr": "La règle du jeu",
+"en": "The rules of the game",
+"b": [
+[
+28.5,
+"On lance jusqu'au premier pile. S'il vient tout de suite, vous gagnez 1 ducat. Au deuxième lancer, 2. Au troisième, 4. Chaque face double le gain.",
+"Toss until the first heads. If it comes at once, you win 1 ducat. On the second toss, 2. On the third, 4. Each tails doubles the prize."
+],
+[
+44.0,
+"Nicolas Bernoulli pose la question en 1713. Son cousin Daniel y répond en 1738, dans la revue de l'Académie de Saint-Pétersbourg. D'où le nom.",
+"Nicolas Bernoulli asks the question in 1713. His cousin Daniel answers in 1738, in the journal of the Academy of St. Petersburg. Hence the name."
+]
+]
+},
+{
+"t": 59.5,
+"fr": "À la main : chaque ligne vaut une demie",
+"en": "By hand: every line is worth a half",
+"b": [
+[
+59.5,
+"Une moyenne, c'est chance × gain, puis on additionne. Pile au premier lancer : ½ × 1 = ½. Au deuxième : ¼ × 2 = ½. Au troisième : ⅛ × 4 = ½.",
+"An average is chance × prize, then you add up. Heads on toss one: ½ × 1 = ½. On toss two: ¼ × 2 = ½. On toss three: ⅛ × 4 = ½."
+],
+[
+75.0,
+"La chance est divisée par deux, le gain multiplié par deux. Tout se compense, à chaque ligne. Et il y a une infinité de lignes…",
+"The chance is halved, the prize is doubled. It balances out, on every line. And there are infinitely many lines…"
+]
+]
+},
+{
+"t": 90.5,
+"fr": "La preuve : une somme sans fin",
+"en": "The proof: an endless sum",
+"b": [
+[
+90.5,
+"Empilons ces demies. Quatre lignes : 2. Vingt lignes : 10. Deux cents lignes : 100. Dépassez n'importe quel nombre : il suffit de continuer.",
+"Stack up these halves. Four lines: 2. Twenty lines: 10. Two hundred lines: 100. To pass any number, just keep going."
+],
+[
+106.0,
+"La somme n'a pas de limite : la moyenne est infinie. CQFD. D'après la règle classique, il faudrait donc accepter n'importe quel prix. C'est absurde.",
+"The sum has no limit: the average is infinite. QED. By the classical rule, you should then accept any price at all. That is absurd."
+]
+]
+},
+{
+"t": 121.5,
+"fr": "Mais que gagne-t-on vraiment ?",
+"en": "But what do you really win?",
+"b": [
+[
+121.5,
+"Mille joueurs simulés. 495 gagnent 1 ducat, 246 en gagnent 2. Trois joueurs sur quatre repartent avec 1 ou 2 ducats. Un seul en gagne 16 384.",
+"A thousand simulated players. 495 win 1 ducat, 246 win 2. Three players in four leave with 1 or 2 ducats. A single one wins 16,384."
+],
+[
+137.0,
+"En 2009, deux chercheurs font payer le jeu en vrais dollars à 20 personnes. L'offre médiane : 1,75 dollar. On est très loin de l'infini.",
+"In 2009, two researchers let 20 people bid real dollars for the game. The median bid: 1.75 dollars. A long way from infinity."
+]
+]
+},
+{
+"t": 152.5,
+"fr": "Une moyenne qui ne se pose jamais",
+"en": "An average that never settles",
+"b": [
+[
+152.5,
+"Six joueurs, un million de parties chacun. D'habitude, une moyenne se calme. Ici, elle bondit : un seul gain énorme efface des milliers de petites parties.",
+"Six players, a million games each. Usually, an average settles down. Here, it leaps: a single huge prize wipes out thousands of small games."
+],
+[
+168.0,
+"Elle grandit, mais très lentement : à peu près ½ log₂ n. Après un million de parties, entre 10 et 20 ducats ici. L'infini est vrai, mais très loin.",
+"It grows, but very slowly: roughly ½ log₂ n. After a million games, between 10 and 20 ducats here. Infinity is true, but very far away."
+]
+]
+},
+{
+"t": 183.5,
+"fr": "L'enfant de Buffon",
+"en": "Buffon's child",
+"b": [
+[
+183.5,
+"Au dix-huitième siècle, Buffon fait jouer un enfant 2 048 fois. Il note tout : 1 061 parties finies au premier lancer, 494 au deuxième, 232 au troisième…",
+"In the eighteenth century, Buffon has a child play 2,048 times. He writes it all down: 1,061 games end on toss one, 494 on toss two, 232 on toss three…"
+],
+[
+199.0,
+"Le total : 10 057 écus, soit 4,91 par partie. La règle ½ log₂ n annonçait 5,5. Même après 2 048 parties, l'infini ne se montre pas.",
+"The total: 10,057 écus, or 4.91 per game. The rule ½ log₂ n predicted 5.5. Even after 2,048 games, infinity does not show up."
+]
+]
+},
+{
+"t": 214.5,
+"fr": "Et si la banque a une limite ?",
+"en": "What if the bank has a limit?",
+"b": [
+[
+214.5,
+"Première réponse : personne ne peut payer l'infini. Avec une banque limitée à un million, la moyenne tombe à 11 ducats. Avec un milliard : 16.",
+"First answer: nobody can pay infinity. With a bank limited to one million, the average falls to 11 ducats. With a billion: 16."
+],
+[
+230.0,
+"Avec mille milliards : 21. Multiplier la banque par mille n'ajoute que 5 ducats. Le géant qui faisait l'infini n'arrive jamais, ou n'est jamais payé.",
+"With a trillion: 21. Multiplying the bank by a thousand adds only 5 ducats. The giant behind the infinity never comes, or is never paid."
+]
+]
+},
+{
+"t": 245.5,
+"fr": "L'idée de Bernoulli",
+"en": "Bernoulli's idea",
+"b": [
+[
+245.5,
+"Autre réponse, plus profonde. Mille ducats changent la vie d'un pauvre, à peine celle d'un riche. Ce qui compte, c'est l'utilité de l'argent.",
+"A second, far deeper answer. A thousand ducats change a poor man's life, hardly a rich man's. What matters is not money, but its utility."
+],
+[
+261.5,
+"Il propose : doubler sa fortune fait toujours le même plaisir. C'est le logarithme. Les gains doublent, mais l'utilité ne monte que d'une marche.",
+"He proposes: doubling your fortune always brings the same pleasure. That is the logarithm. The prizes double, but utility climbs only one step."
+]
+]
+},
+{
+"t": 277.5,
+"fr": "La preuve (1) : ranger des blocs",
+"en": "Proof (1): sorting blocks",
+"b": [
+[
+277.5,
+"L'utilité moyenne : 0, 1, 2, 3 marches… avec les chances ½, ¼, ⅛, 1/16… Quelle est la somme ? Rangeons-la en blocs : une colonne par lancer.",
+"The average utility: 0, 1, 2, 3 steps… with chances ½, ¼, ⅛, 1/16… What is the sum? Let us sort it into blocks: one column per toss."
+],
+[
+293.5,
+"Lisons maintenant ligne par ligne. La première fait ½, la deuxième ¼, la troisième ⅛… Et ½ + ¼ + ⅛ + … = 1. Cette fois, la somme est finie !",
+"Now read it row by row. The first makes ½, the second ¼, the third ⅛… And ½ + ¼ + ⅛ + … = 1. This time, the sum is finite!"
+]
+]
+},
+{
+"t": 309.5,
+"fr": "La preuve (2) : deux ducats",
+"en": "Proof (2): two ducats",
+"b": [
+[
+309.5,
+"Donc, en moyenne, on monte d'une seule marche : ln 2. Quel gain sûr donne ce même plaisir ? Deux ducats. L'infini est devenu deux. CQFD.",
+"So on average, you climb just one step: ln 2. Which certain prize gives the same pleasure? Two ducats. Infinity has become two. QED."
+],
+[
+325.5,
+"C'est pour celui qui n'a rien. Bernoulli refait le calcul : avec 10 ducats de fortune, environ 3. Avec 100, environ 4. Avec 1 000, environ 6.",
+"That is for someone who owns nothing. Bernoulli redoes the calculation: with a fortune of 10 ducats, about 3. With 100, about 4. With 1,000, about 6."
+]
+]
+},
+{
+"t": 341.5,
+"fr": "Un vrai marché : assurer un navire",
+"en": "A real market: insuring a ship",
+"b": [
+[
+341.5,
+"Même texte. Un marchand attend 10 000 roubles de biens par mer. 5 navires sur 100 coulent. L'assurance coûte 800, la perte moyenne 500.",
+"In the same paper, a merchant expects 10,000 roubles of goods by sea. 5 ships in 100 sink. Insurance costs 800, the average loss is 500."
+],
+[
+357.5,
+"Trop cher ? Pas pour tous. Il faut s'assurer si l'on possède moins de 5 043 roubles. Voilà pourquoi l'assurance existe : chacun y gagne.",
+"Too expensive? Not for everyone. With the logarithm, insure if you own less than 5,043 roubles. This is why insurance exists, and why both sides gain."
+]
+]
+},
+{
+"t": 373.5,
+"fr": "La question piège",
+"en": "The trick question",
+"b": [
+[
+373.5,
+"Le logarithme règle-t-il tout ? Non. Changeons les gains : e², e⁴, e⁸, e¹⁶… L'utilité vaut alors 2, 4, 8, 16. Et chaque ligne vaut de nouveau 1 !",
+"Does the logarithm settle everything? No. Change the prizes: e², e⁴, e⁸, e¹⁶… Utility is then 2, 4, 8, 16. And every line is worth 1 again!"
+],
+[
+389.5,
+"Karl Menger le remarque en 1934 : pour fermer la porte, l'utilité doit avoir un plafond. Aucune formule simple ne décrit toutes nos décisions.",
+"Karl Menger points it out in 1934: to close the door, utility must have a ceiling. No simple formula describes all our decisions."
+]
+]
+},
+{
+"t": 405.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+405.5,
+"Une moyenne peut être infinie et ne rien dire de ce que vous gagnerez.",
+"An average can be infinite and say nothing about what you will win."
+],
+[
+415.0,
+"Ce qui guide nos choix, c'est l'utilité : un ducat compte plus pour celui qui en a peu.",
+"What guides our choices is utility: a ducat means more to those who have few."
+],
+[
+424.5,
+"Elle explique l'aversion au risque et l'assurance.",
+"It explains risk aversion and insurance."
+],
+[
+434.0,
+"Et vous, combien paieriez-vous pour jouer ?",
+"And you, how much would you pay to play?"
+]
+]
+}
+]
 }
 }
