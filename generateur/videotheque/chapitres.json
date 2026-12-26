@@ -23726,5 +23726,292 @@
 ]
 }
 ]
+},
+"133": {
+"dur": 513.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Une longue plage, et deux marchands de glaces. Pour les baigneurs, l'idéal serait de les voir bien séparés. Et pourtant…",
+"A long beach, and two ice cream sellers. For the bathers, it would be best to have them well apart. And yet…"
+],
+[
+10.5,
+"Ils finissent côte à côte, au milieu. Magasins, restaurants, partis politiques : pourquoi les concurrents se collent-ils ?",
+"They end up side by side, in the middle. Shops, restaurants, political parties: why do rivals stick together?"
+]
+]
+},
+{
+"t": 28.5,
+"fr": "La règle du jeu",
+"en": "The rules of the game",
+"b": [
+[
+28.5,
+"Une plage de 1 000 mètres, des baigneurs partout. Les glaces sont les mêmes, au même prix. Chacun va donc au marchand le plus proche.",
+"A beach of 1,000 meters, with bathers everywhere. The ice creams are the same, at the same price. So each one goes to the nearest seller."
+],
+[
+44.5,
+"A est à 250 mètres, et B à 750. La frontière est au milieu des deux, à 500 mètres. Chacun a la moitié des clients.",
+"A is at 250 meters, and B at 750. The border is halfway between them, at 500 meters. Each one has half of the customers."
+]
+]
+},
+{
+"t": 60.5,
+"fr": "À la main : A avance",
+"en": "By hand: A moves in",
+"b": [
+[
+60.5,
+"A avance jusqu'à 400 mètres. La frontière devient (400 + 750) / 2 = 575. A a maintenant 575 mètres de plage, et B seulement 425.",
+"A moves to 400 meters. The border becomes (400 + 750) / 2 = 575. A now has 575 meters of beach, and B only 425."
+],
+[
+76.5,
+"B répond, et va à 600 mètres. La frontière revient à 500. Chacun a de nouveau la moitié, mais ils se sont rapprochés.",
+"B answers, and goes to 600 meters. The border goes back to 500. Each one has half again, but they are now closer."
+]
+]
+},
+{
+"t": 92.5,
+"fr": "La course vers le milieu",
+"en": "The race to the middle",
+"b": [
+[
+92.5,
+"Chacun son tour, on avance un peu, car avancer rapporte toujours des clients. 400 et 600, puis 475 et 525, puis 495 et 505…",
+"Each in turn, they move in a little, because moving in always brings customers. 400 and 600, then 475 and 525, then 495 and 505…"
+],
+[
+108.5,
+"Ils s'arrêtent à 500, côte à côte. Chacun a la moitié des clients, exactement comme au début. Ils ont bougé pour rien.",
+"They stop at 500, side by side. Each one has half of the customers, just as at the start. They moved for nothing."
+]
+]
+},
+{
+"t": 124.5,
+"fr": "La preuve (1) : un seul équilibre",
+"en": "Proof (1): only one equilibrium",
+"b": [
+[
+124.5,
+"Au milieu, si A recule de d mètres, la frontière recule de d/2. A perd des clients. Pour B, c'est pareil : personne ne veut bouger.",
+"In the middle, if A moves back by d meters, the border moves back by d/2. A loses customers. The same holds for B: nobody wants to move."
+],
+[
+140.5,
+"Séparés ? Celui qui avance gagne. Collés ailleurs ? On passe du grand côté. Il n'y a donc qu'un équilibre : tous les deux au milieu. CQFD.",
+"Apart? Whoever moves in wins. Together elsewhere? You step to the longer side. So there is only one equilibrium: both in the middle. QED."
+]
+]
+},
+{
+"t": 156.5,
+"fr": "Et les baigneurs ?",
+"en": "What about the bathers?",
+"b": [
+[
+156.5,
+"Regardons la marche. Avec les marchands à 250 et 750, un baigneur fait 125 mètres en moyenne, et au pire 250.",
+"Look at the walking. With the sellers at 250 and 750, a bather walks 125 meters on average, and 250 at worst."
+],
+[
+172.5,
+"Avec les deux au milieu, il fait 250 mètres en moyenne, deux fois plus. Les marchands n'ont rien gagné, et les baigneurs ont perdu.",
+"With both in the middle, it is 250 meters on average, twice as much. The sellers gained nothing, and the bathers lost."
+]
+]
+},
+{
+"t": 188.5,
+"fr": "La preuve (2) : les meilleures places",
+"en": "Proof (2): the best places",
+"b": [
+[
+188.5,
+"Prenons une plage de longueur 1. La marche totale est l'aire des triangles : a²/2 à gauche, (b − a)²/4 entre les deux, (1 − b)²/2 à droite.",
+"Take a beach of length 1. The total walk is the area of the triangles: a²/2 on the left, (b − a)²/4 in between, (1 − b)²/2 on the right."
+],
+[
+204.5,
+"Au minimum, les deux pentes sont nulles : a = (b − a)/2 = 1 − b. Donc a = 1/4 et b = 3/4. Le marché n'y va pas tout seul. CQFD.",
+"At the minimum, both slopes are zero: a = (b − a)/2 = 1 − b. So a = 1/4 and b = 3/4. The market does not go there alone. QED."
+]
+]
+},
+{
+"t": 220.5,
+"fr": "Une foule inégale",
+"en": "An uneven crowd",
+"b": [
+[
+220.5,
+"En vrai, la foule est plus serrée près du parking. Où vont les marchands ? Pas au milieu de la plage, mais là où la foule se coupe en deux moitiés.",
+"In real life, the crowd is denser near the car park. Where do the sellers go? Not to the middle of the beach, but where the crowd splits into two halves."
+],
+[
+236.5,
+"C'est la médiane : ici, 264 mètres. Celui qui la quitte laisse plus de la moitié des clients à l'autre. Personne ne bouge donc. CQFD.",
+"This is the median: here, 264 meters. Whoever leaves it gives more than half of the customers to the other. So nobody moves. QED."
+]
+]
+},
+{
+"t": 252.5,
+"fr": "Des glaces aux idées",
+"en": "From ice cream to ideas",
+"b": [
+[
+252.5,
+"Remplaçons la plage par les opinions, et les glaces par des programmes. Chacun vote pour le plus proche. Les deux partis vont vers l'électeur médian.",
+"Replace the beach with opinions, and ice creams with programs. Each one votes for the nearest. The two parties move to the median voter."
+],
+[
+268.5,
+"Duncan Black écrit ce théorème en 1948, et Anthony Downs l'applique aux partis en 1957. Cela explique des programmes qui se ressemblent.",
+"Duncan Black wrote this theorem in 1948, and Anthony Downs applied it to parties in 1957. It explains why programs can look alike."
+]
+]
+},
+{
+"t": 284.5,
+"fr": "Trois marchands : le chaos",
+"en": "Three sellers: chaos",
+"b": [
+[
+284.5,
+"Un troisième marchand arrive. Celui du milieu est pris en étau : il ne lui reste presque rien. Alors il saute dehors, et un autre se retrouve coincé.",
+"A third seller arrives. The one in the middle is squeezed: almost nothing is left. So this seller jumps out, and another one gets stuck."
+],
+[
+300.5,
+"Le suivant saute à son tour, et tout recommence. Ici, chacun prend la meilleure place libre. Après 12 coups, on revient au même point.",
+"The next one jumps in turn, and it all starts again. Here, each one takes the best free place. After 12 moves, we are back to the same point."
+]
+]
+},
+{
+"t": 316.5,
+"fr": "La preuve (3) : pas d'équilibre à trois",
+"en": "Proof (3): no equilibrium with three",
+"b": [
+[
+316.5,
+"Supposons un équilibre. Un marchand au bord, seul, gagne à se rapprocher : il est donc collé à un voisin. Des deux côtés : ils sont collés tous les trois.",
+"Suppose there is one. An outside seller, alone in place, gains by moving in: so this seller is next to another. On both sides, so all three are together."
+],
+[
+333.0,
+"Chacun a alors un tiers des clients. Mais un petit pas du grand côté en donne presque la moitié, ou plus. Un équilibre est donc impossible. CQFD.",
+"Each one then has a third of the customers. But a small step to the longer side gives almost half, or more. So no equilibrium can exist. QED."
+]
+]
+},
+{
+"t": 349.0,
+"fr": "Et si le prix est libre ?",
+"en": "What if sellers set the price?",
+"b": [
+[
+349.0,
+"Jusqu'ici, le prix était fixé. S'ils le choisissent, côte à côte, c'est la guerre : un centime de moins, et l'on prend tous les clients. Le prix s'écroule.",
+"Until now, the price was fixed. If they choose it, side by side means war: one cent less, and you take all the customers. The price collapses."
+],
+[
+365.0,
+"Éloignés, chacun garde ses voisins, qui ne veulent pas marcher. Il peut vendre plus cher. La distance protège le prix.",
+"Far apart, each one keeps the neighbors, who do not want to walk. They can sell at a higher price. Distance protects the price."
+]
+]
+},
+{
+"t": 381.0,
+"fr": "La preuve (4) : la distance fait le prix",
+"en": "Proof (4): distance makes the price",
+"b": [
+[
+381.0,
+"Prenons des places symétriques, à distance d, et une marche qui coûte t × (distance)². Le client du milieu est celui qui hésite : on trouve sa place x.",
+"Take symmetric places, at distance d, and a walk that costs t × (distance)². The customer in between is the one who hesitates: we find the place x."
+],
+[
+397.0,
+"A choisit le prix qui rend p × x le plus grand. À l'équilibre, les deux prix sont égaux : p = t × d. Distance nulle, prix nul. CQFD.",
+"A chooses the price that makes p × x the largest. At equilibrium, both prices are equal: p = t × d. Zero distance, zero price. QED."
+]
+]
+},
+{
+"t": 413.0,
+"fr": "Le vrai cas : les stations-service",
+"en": "The real case: gas stations",
+"b": [
+[
+413.0,
+"En 2002, Netz et Taylor publient une étude sur les stations-service de Los Angeles. Quand la concurrence monte, les stations s'éloignent.",
+"Netz and Taylor studied gas stations in the Los Angeles area, in a paper from 2002. When competition goes up, the stations move apart."
+],
+[
+429.0,
+"Elles évitent la guerre des prix. En 1979, trois économistes l'avaient montré : avec des prix libres, la conclusion de Hotelling ne tient pas.",
+"They avoid a price war. In 1979, three economists had shown it: when sellers set the price, Hotelling's conclusion fails."
+]
+]
+},
+{
+"t": 445.0,
+"fr": "Les limites",
+"en": "The limits",
+"b": [
+[
+445.0,
+"Deux forces s'opposent. Les clients attirent vers le centre, les prix poussent vers les bords. Selon le marché, l'une ou l'autre l'emporte.",
+"Two forces pull against each other. Customers attract to the center, prices push to the edges. Depending on the market, one or the other wins."
+],
+[
+461.0,
+"En politique, un électeur trop loin peut rester chez lui, et il y a plus d'un sujet. Les partis ne se rejoignent donc pas toujours.",
+"In politics, a voter who is too far away may stay at home, and there is more than one topic. So parties do not always meet."
+]
+]
+},
+{
+"t": 477.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+477.0,
+"À prix égal, deux concurrents se collent à la médiane.",
+"At the same price, two rivals stick together at the median."
+],
+[
+486.5,
+"Cet équilibre n'est pas le meilleur pour les clients : ils marchent deux fois plus.",
+"This equilibrium is not the best for customers: they walk twice as much."
+],
+[
+496.0,
+"Quand le prix est libre, la distance protège.",
+"When sellers set the price, distance protects."
+],
+[
+505.5,
+"Et dans votre rue, les concurrents sont-ils côte à côte ?",
+"And in your street, are the rivals side by side?"
+]
+]
+}
+]
 }
 }
