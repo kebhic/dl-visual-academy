@@ -8,7 +8,7 @@ Le lien « English version » de la page française vient de la clé "en" de la 
 import html, json, re, shutil, sys
 from pathlib import Path
 ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI.parent)]; sys.dont_write_bytecode = True
-from construire import decouper, dossiers, fmt_duree, fmt_taille, lecteur, md_vers_html, outil, pandoc_cmd, sans_titre, srt_vers_vtt
+from construire import decouper, dossiers, fmt_taille, lecteur, liste_video, md_vers_html, outil, pandoc_cmd, sans_titre, srt_vers_vtt
 S = Path(sys.argv[1]).resolve(); L = Path(sys.argv[2]) if len(sys.argv) > 2 else None; E = html.escape
 T = json.loads((ICI / "seances_en.json").read_text(encoding="utf-8"))
 FR_EN = [('srclang="fr" label="Français"', 'srclang="en" label="English"'), ("Vitesse de lecture", "Playback speed"), ("<span>Vitesse</span>", "<span>Speed</span>"), ("0,75×", "0.75×"), ("1,25×", "1.25×"), ("1,5×", "1.5×"),
@@ -19,7 +19,7 @@ for code, s in T.items():
         l = L / code; dur = decouper(outil("ffmpeg"), outil("ffprobe"), l / "video.mp4", M); (M / "sous-titres.vtt").write_text(srt_vers_vtt((l / "video.srt").read_text(encoding="utf-8")), encoding="utf-8")
         for f in (l / "docs").iterdir(): shutil.copy2(f, D / "docs" / f.name)
         (D / "docs" / "narration.md").write_text((l / "narration.md").read_text(encoding="utf-8"), encoding="utf-8")
-    dur = json.loads((M / "source.json").read_text())["duree"]; v = lecteur(m + "index.m3u8", m + "affiche.jpg", m + "sous-titres.vtt", s["titre"])
+    dur = json.loads((M / "source.json").read_text())["duree"]; v = lecteur(m + liste_video(M), m + "affiche.jpg", m + "sous-titres.vtt", s["titre"])
     for a, b in FR_EN: assert a in v, a; v = v.replace(a, b)
     min_en = f"{int(dur) // 60} min {int(dur) % 60:02d} s"; fr = f"{r}{'modules/' + mod if mod != 'm1' else 'seances'}/{se}/index.html"
     taille = lambda f: fmt_taille(f.stat().st_size).replace("Mo", "MB").replace("Ko", "KB").replace(",", ".")

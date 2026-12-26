@@ -41,6 +41,7 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 LIMITE_FICHIER = 25 * 1024 * 1024        # Cloudflare Workers : 25 Mio par fichier
 LIMITE_NB = 20000                        # Cloudflare Workers : 20 000 fichiers par version
+VIDEOS_6S = set((Path(__file__).resolve().parent / "videos_6s.txt").read_text(encoding="utf-8").split())
 MARGE = 24 * 1024 * 1024                 # on vise moins de 24 Mio par segment
 
 RE_EP = re.compile(r"^MLP_Visual_Academy_E(\d\d)_(.+?)(_sans_sous_titres)?\.mp4$", re.I)
@@ -214,20 +215,27 @@ def inventaire(sources):
 
 
 # ----------------------------------------------------------------------------- vidéo
+def liste_video(dossier):
+    """Nom de la liste de lecture. Les vidéos de videos_6s.txt gardent leur premier découpage (6 s) : les refaire doublerait
+    la taille du dépôt Git, qui conserve tout. Les nouvelles vidéos sont en morceaux d'environ 14 s, soit deux fois moins de fichiers."""
+    return "index.m3u8" if dossier.name in VIDEOS_6S else "film.m3u8"
+
+
 def decouper(ffmpeg, ffprobe, film, dossier, recoder=False):
     """Découpe un film en HLS dans `dossier`. Renvoie la durée en secondes."""
+    liste = liste_video(dossier); pas, morceau = ("6", "seg_%04d.ts") if liste == "index.m3u8" else ("14", "p_%04d.ts")
     dossier.mkdir(parents=True, exist_ok=True)
     marque = dossier / "source.json"
     st = film.stat()
     signe = {"fichier": film.name, "taille": st.st_size, "date": int(st.st_mtime), "recode": recoder}
-    if marque.exists() and (dossier / "index.m3u8").exists():
+    if marque.exists() and (dossier / liste).exists():
         try:
             ancien = json.loads(marque.read_text(encoding="utf-8"))
             if {k: ancien.get(k) for k in signe} == signe:
                 return ancien.get("duree", duree(ffprobe, film))
         except ValueError:
             pass
-    for vieux in dossier.glob("seg_*.ts"):
+    for vieux in dossier.glob("*.ts"):
         vieux.unlink()
     d = duree(ffprobe, film)
 
@@ -239,14 +247,14 @@ def decouper(ffmpeg, ffprobe, film, dossier, recoder=False):
                     "-c:a", "aac", "-b:a", "128k"]
         else:
             cmd += ["-c", "copy"]
-        cmd += ["-f", "hls", "-hls_time", "6", "-hls_playlist_type", "vod",
-                "-hls_segment_filename", str(dossier / "seg_%04d.ts"), str(dossier / "index.m3u8")]
+        cmd += ["-f", "hls", "-hls_time", pas, "-hls_playlist_type", "vod",
+                "-hls_segment_filename", str(dossier / morceau), str(dossier / liste)]
         subprocess.run(cmd, check=True)
 
     lancer(recoder)
-    if not recoder and any(p.stat().st_size > MARGE for p in dossier.glob("seg_*.ts")):
+    if not recoder and any(p.stat().st_size > MARGE for p in dossier.glob("*.ts")):
         info(f"   segments trop gros pour {film.name} : réencodage (plus long)")
-        for vieux in dossier.glob("seg_*.ts"):
+        for vieux in dossier.glob("*.ts"):
             vieux.unlink()
         lancer(True)
         signe["recode"] = True
@@ -449,7 +457,7 @@ def construire(args):
 <p class="surtitre">Épisode {e['code']} · Partie {p['lettre']} · {fmt_duree(e['duree'])}</p>
 <h1>{html.escape(e['titre'])}</h1>
 {avertissement(cat, 'e' + e['code'])}
-{lecteur(m + 'index.m3u8', m + 'affiche.jpg', (m + e['vtt']) if e['vtt'] else None, e['titre'])}
+{lecteur(m + liste_video(Path(m)), m + 'affiche.jpg', (m + e['vtt']) if e['vtt'] else None, e['titre'])}
 <nav class="suite" aria-label="Épisodes voisins">"""]
         if i > 0:
             a = episodes[nums[i - 1]]
@@ -553,7 +561,7 @@ def construire(args):
         if s["en"]:
             corps.append(f"<p class='chapo'><a href='{r}{s['en']}index.html' lang='en' hreflang='en'>English version of this session</a></p>")
         if s["film"]:
-            corps.append(lecteur(m + "index.m3u8", m + "affiche.jpg", (m + s["vtt"]) if s["vtt"] else None, s["titre"]))
+            corps.append(lecteur(m + liste_video(s["dm"]), m + "affiche.jpg", (m + s["vtt"]) if s["vtt"] else None, s["titre"]))
         elif not mo.get("sans_video"):
             corps.append("<p class='vide'>La vidéo de cette séance n'est pas encore publiée.</p>")
         if s["liens"]:

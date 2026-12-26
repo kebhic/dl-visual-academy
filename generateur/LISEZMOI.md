@@ -14,6 +14,9 @@ cette taille. `construire.py` découpe donc chaque film en segments de quelques 
 (format HLS), sans le réencoder : la qualité reste identique et l'opération prend quelques
 secondes par film. Le navigateur lit les segments à la suite, comme sur une plateforme vidéo.
 
+Les vidéos de `videos_6s.txt` (décembre 2026) sont en morceaux d'environ 6 secondes ; les suivantes, d'environ 14 secondes,
+pour rester loin des 20 000 fichiers permis. Ne pas refaire les anciennes : Git garde tout, et le dépôt doublerait de taille.
+
 ## Ce qu'il faut installer une fois
 
 1. **Python 3.9 ou plus récent** (celui de python.org convient).
