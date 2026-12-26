@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cointegration · Video library</title>
+<meta name="description" content="Two series wander aimlessly. How can you tell whether they are really linked?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../cointegration/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../cointegration/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-temps">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#temps">Time series</a></nav>
+<h1>Cointegration</h1>
+<p class="vt-question">Two series wander aimlessly. How can you tell whether they are really linked?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v050/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:22</time><span>Marriages and mortality</span></div></li><li><div><time>0:53</time><span>The test gets it wrong</span></div></li><li><div><time>1:24</time><span>The experiment: a thousand false pairs</span></div></li><li><div><time>1:57</time><span>The proof: why the test goes wild</span></div></li><li><div><time>2:32</time><span>First remedy: differences</span></div></li><li><div><time>3:14</time><span>The walker and the dog</span></div></li><li><div><time>3:45</time><span>The proof: the shared walk cancels out</span></div></li><li><div><time>4:20</time><span>The pull back</span></div></li><li><div><time>4:52</time><span>A real case: interest rates</span></div></li><li><div><time>5:35</time><span>The verdict</span></div></li><li><div><time>6:19</time><span>Key ideas</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">By looking at their gap. A walker and a dog both wander, but the leash brings them back together. If the gap always closes, the link is real.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>y</mi><mi>t</mi></msub><mo>=</mo><mi>α</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mi>β</mi><msub><mi>x</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>γ</mi><mspace width="0.167em"></mspace><mi>Δ</mi><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>u</mi><mi>t</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>α</mi><mo>&lt;</mo><mn>0</mn></mrow></semantics></math></p></div><figcaption><p>Error correction: the short run, and the pull back to equilibrium.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>The gap between the walker and the dog is 4. At each step, the dog corrects a quarter of the gap.</p></li><li><p>It becomes <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>0.75</mn><mo>=</mo><mn>3</mn></mrow></semantics></math>,</span> then 2.25, then 1.69.</p></li><li><p>Without a leash, nothing corrects it: the gap grows like the square root of time.</p></li></ol></section>
+<section><h2>On real data</h2><p>US 3-month and 10-year rates, from 1946 to 1991. Each one wanders, but the test on their gap gives −4.2: the threshold is crossed, the leash exists.</p></section>
+<section><h2>Keep in mind</h2><p>A high <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup></semantics></math> proves nothing: two unrelated walks reach 0.87. And over the last 24 years alone, the evidence is weaker.</p></section>
+
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Two curves rise and fall together. The R² is 0.87. An obvious link, right?</p><p>Well, no. They are two games of chance, with nothing in common.</p><h3>0:22 · Marriages and mortality</h3><p>In 1926, the statistician Udny Yule compares two English series, from 1866 to 1911: Church of England marriages, and mortality.</p><p>Their correlation reaches 0.95. Should we close the churches to live longer?</p><p>Of course not. Both series fall, each for its own reasons. Yule speaks of nonsense correlations.</p><h3>0:53 · The test gets it wrong</h3><p>Back to our two random walks. For each date, one point: the value of X, the value of Y.</p><p>Draw the least squares line. It fits the cloud very well.</p><p>The usual test says there is a link when t is above 2. Here, t is 26! The test is certain… and it is wrong.</p><h3>1:24 · The experiment: a thousand false pairs</h3><p>Was it bad luck? Let us make 1,000 pairs of unrelated walks, and test them all.</p><p>A good test should be wrong 5 times in 100. Here, it sees a link in 76% of the cases!</p><p>What about more data? It gets worse: 67% errors with 50 dates, 89% with 500.</p><h3>1:57 · The proof: why the test goes wild</h3><p>With independent data, the numerator grows like root n, the denominator like n. The slope melts to zero.</p><p>But a walk already drifts like root n. Both sums then grow like n squared. The slope never fades.</p><p>And the test believes its error is shrinking. So t grows like root n, without limit: more data, more errors.</p><h3>2:32 · First remedy: differences</h3><p>Instead of levels, look at the changes: what moves from one date to the next.</p><p>For example, 2, 3, 5, 4 becomes: +1, +2, −1. We simply subtract the previous value.</p><p>The neat, aligned cloud bursts into a ball. The t drops from 26 to 1.6, and the false link is gone.</p><p>On our 1,000 pairs, the test is now wrong 5 times in 100, as expected. But we have lost the long run…</p><h3>3:14 · The walker and the dog</h3><p>Yet some series are truly linked. Here is a random walker, with a dog on a leash.</p><p>Each one wanders aimlessly. But the leash calls them back: they never stay apart for long.</p><p>A stray dog goes its own way. Nothing brings it back. That is the whole difference.</p><h3>3:45 · The proof: the shared walk cancels out</h3><p>The walker and the dog follow the same hidden walk, W. Each one adds a little noise.</p><p>Subtract: W cancels out. Only noise is left. The gap is stable: this is cointegration.</p><p>With no shared walk, nothing cancels. The random steps add up, and the gap grows like the square root of 2n.</p><h3>4:20 · The pull back</h3><p>When the dog is too far, it comes back. At each step, it corrects, for example, one quarter of the gap.</p><p>A gap of 4 becomes 3, then 2.25, then 1.69… This is the error correction model.</p><p>It brings together the short run, the changes, and the long run, the gap to equilibrium.</p><h3>4:52 · A real case: interest rates</h3><p>Here are two real series: the American 3-month rate and the 10-year rate, from 1946 to 1991.</p><p>On its own, each series wanders like a walk. The tests give −2.2 and −1.5: the threshold of −2.9 is not crossed.</p><p>Their R² is 0.89. Almost the same as our false curves! The R² cannot settle the matter.</p><p>Look at the gap between the two rates instead. It stretches, then returns, again and again: the leash is there.</p><h3>5:35 · The verdict</h3><p>The Engle–Granger test asks: is the gap pulled back? The more negative the statistic, the stronger the leash.</p><p>Our two walks: −2.2. Not enough. The test sees no leash, despite the beautiful R².</p><p>The interest rates: −4.2. The threshold is crossed: the data speak for cointegration.</p><p>Let us be careful: over the last 24 years alone, the evidence is weaker. A test is never a certainty.</p><h3>6:19 · Key ideas</h3><p>One trap: two wandering series can look linked by pure chance.</p><p>One habit: never trust a high R² without looking at the gap.</p><p>One question: does the gap come back, or does it leave forever?</p><p>In 2003, Granger receives the Nobel prize in economics for cointegration. He shares it with Engle.</p><p>And you, which false correlation has fooled you?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v050/s-en/affiche.jpg" data-hls="../../../media/v050/s-en/index.m3u8" aria-label="Cointegration (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/spurious-regression/"><small>Previous topic</small><br>Spurious regression</a><a class="suiv" href="../../en/ardl-model/"><small>Next topic</small><br>The ARDL model</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

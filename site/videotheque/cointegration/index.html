@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La cointégration · Vidéothèque</title>
+<meta name="description" content="Deux séries errent sans but. Comment savoir si elles sont vraiment liées ?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="en" href="../en/cointegration/">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../" aria-current="true">Vidéothèque</a>
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../a-propos/">À propos</a>
+    <span class="langue"><span lang="fr">FR</span><a href="../en/cointegration/" lang="en" hreflang="en" aria-label="English">EN</a></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-temps">
+<nav class="ariane" aria-label="Fil d’Ariane"><a href="../">Vidéothèque</a> › <a href="../#temps">Séries temporelles</a></nav>
+<h1>La cointégration</h1>
+<p class="vt-question">Deux séries errent sans but. Comment savoir si elles sont vraiment liées ?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../media/v050/l-fr/affiche.jpg" alt=""><p><strong>Version longue bientôt sur YouTube</strong><br><a href="#court">En attendant, regardez la version d'une minute.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapitres"><h2>Chapitres</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:22</time><span>Mariages et mortalité</span></div></li><li><div><time>0:53</time><span>Le test se trompe</span></div></li><li><div><time>1:24</time><span>L&#x27;expérience : mille fausses paires</span></div></li><li><div><time>1:57</time><span>La preuve : pourquoi le test s&#x27;emballe</span></div></li><li><div><time>2:32</time><span>Premier remède : les différences</span></div></li><li><div><time>3:14</time><span>Le marcheur et son chien</span></div></li><li><div><time>3:45</time><span>La preuve : la marche commune disparaît</span></div></li><li><div><time>4:20</time><span>La force de rappel</span></div></li><li><div><time>4:52</time><span>Un cas réel : les taux d&#x27;intérêt</span></div></li><li><div><time>5:35</time><span>Le verdict</span></div></li><li><div><time>6:19</time><span>À retenir</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>La réponse courte</h2><p class="vt-reponse">En regardant leur écart. Un marcheur et son chien errent tous les deux, mais la laisse les ramène l'un vers l'autre. Si l'écart revient toujours, le lien est réel.</p></section>
+<section><h2>Ce que dit la formule</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>y</mi><mi>t</mi></msub><mo>=</mo><mi>α</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mi>β</mi><msub><mi>x</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>γ</mi><mspace width="0.167em"></mspace><mi>Δ</mi><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>u</mi><mi>t</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>α</mi><mo>&lt;</mo><mn>0</mn></mrow></semantics></math></p></div><figcaption><p>La correction d'erreur : le court terme, et le rappel vers l'équilibre.</p></figcaption></figure></section>
+<section><h2>À la main</h2><ol class="vt-main"><li><p>L'écart entre le marcheur et le chien vaut 4. À chaque pas, le chien corrige un quart de l'écart.</p></li><li><p>Il devient <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>0,75</mn><mo>=</mo><mn>3</mn></mrow></semantics></math>,</span> puis 2,25, puis 1,69.</p></li><li><p>Sans laisse, rien ne le corrige : l'écart grandit comme la racine du temps.</p></li></ol></section>
+<section><h2>Sur de vraies données</h2><p>Les taux américains à 3 mois et à 10 ans, de 1946 à 1991. Chacun erre, mais le test sur leur écart donne −4,2 : le seuil est franchi, la laisse existe.</p></section>
+<section><h2>À garder en tête</h2><p>Un <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup></semantics></math> élevé ne prouve rien : deux marches sans aucun lien atteignent 0,87. Et sur les 24 dernières années seulement, la preuve est plus faible.</p></section>
+
+<details class="bloc"><summary>Le texte du film, chapitre par chapitre</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Deux courbes montent et descendent ensemble. Le R² vaut 0,87. Un lien évident, non ?</p><p>Eh bien non. Ce sont deux jeux de hasard, sans aucun rapport entre eux.</p><h3>0:22 · Mariages et mortalité</h3><p>En 1926, le statisticien Udny Yule compare deux séries anglaises, de 1866 à 1911 : les mariages à l&#x27;église anglicane, et la mortalité.</p><p>Leur corrélation atteint 0,95. Faut-il fermer les églises pour vivre plus longtemps ?</p><p>Bien sûr que non. Les deux séries baissent, chacune pour ses raisons. Yule parle de « corrélations absurdes ».</p><h3>0:53 · Le test se trompe</h3><p>Reprenons nos deux marches aléatoires. À chaque date, un point : la valeur de X, la valeur de Y.</p><p>Traçons la droite des moindres carrés. Elle colle très bien au nuage.</p><p>Le test habituel dit qu&#x27;un lien existe quand t dépasse 2. Ici, t vaut 26 ! Le test est certain… et il a tort.</p><h3>1:24 · L&#x27;expérience : mille fausses paires</h3><p>Est-ce un coup de malchance ? Fabriquons 1 000 paires de marches sans lien, et testons-les toutes.</p><p>Un bon test devrait se tromper 5 fois sur 100. Ici, il voit un lien dans 76 % des cas !</p><p>Et plus de données ? C&#x27;est pire : 67 % d&#x27;erreurs avec 50 dates, 89 % avec 500.</p><h3>1:57 · La preuve : pourquoi le test s&#x27;emballe</h3><p>Avec des données indépendantes, le numérateur croît comme racine de n, le dénominateur comme n. La pente fond vers zéro.</p><p>Mais une marche s&#x27;éloigne déjà comme racine de n. Les deux sommes croissent alors comme n². La pente ne s&#x27;efface jamais.</p><p>Et le test croit que son erreur rétrécit. Le t grandit donc comme racine de n, sans limite : plus de données, plus d&#x27;erreurs.</p><h3>2:32 · Premier remède : les différences</h3><p>Au lieu des niveaux, regardons les variations : ce qui change d&#x27;une date à la suivante.</p><p>Par exemple, 2, 3, 5, 4 devient : +1, +2, −1. On soustrait simplement la valeur précédente.</p><p>Le beau nuage aligné éclate en une boule. Le t tombe de 26 à 1,6, et le faux lien disparaît.</p><p>Sur nos 1 000 paires, le test se trompe maintenant 5 fois sur 100, comme prévu. Mais on a perdu le long terme…</p><h3>3:14 · Le marcheur et son chien</h3><p>Certaines séries sont pourtant vraiment liées. Voici un marcheur au hasard, et son chien en laisse.</p><p>Chacun erre sans but. Mais la laisse les rappelle : ils ne s&#x27;éloignent jamais longtemps l&#x27;un de l&#x27;autre.</p><p>Un chien errant, lui, part de son côté. Rien ne le ramène. Voilà toute la différence.</p><h3>3:45 · La preuve : la marche commune disparaît</h3><p>Le marcheur et le chien suivent la même marche cachée, W. Chacun y ajoute un petit bruit.</p><p>Soustrayons : W s&#x27;annule. Il ne reste que du bruit. L&#x27;écart est stable : c&#x27;est la cointégration.</p><p>Sans marche commune, rien ne s&#x27;annule. Les hasards s&#x27;ajoutent, et l&#x27;écart grandit comme la racine de 2n.</p><h3>4:20 · La force de rappel</h3><p>Quand le chien est trop loin, il revient. À chaque pas, il corrige par exemple un quart de l&#x27;écart.</p><p>Un écart de 4 devient 3, puis 2,25, puis 1,69… C&#x27;est le modèle à correction d&#x27;erreur.</p><p>Il réunit le court terme, les variations, et le long terme, l&#x27;écart à l&#x27;équilibre.</p><h3>4:52 · Un cas réel : les taux d&#x27;intérêt</h3><p>Voici deux vraies séries : le taux américain à 3 mois et le taux à 10 ans, de 1946 à 1991.</p><p>Prise seule, chaque série erre comme une marche. Les tests donnent −2,2 et −1,5 : le seuil de −2,9 n&#x27;est pas franchi.</p><p>Leur R² vaut 0,89. Presque le même que nos fausses courbes ! Le R² ne permet pas de trancher.</p><p>Regardons plutôt l&#x27;écart entre les deux taux. Il s&#x27;étire, puis revient, encore et encore : la laisse est là.</p><h3>5:35 · Le verdict</h3><p>Le test d&#x27;Engle et Granger demande : l&#x27;écart est-il rappelé ? Plus la statistique est négative, plus la laisse est forte.</p><p>Nos deux marches : −2,2. Pas assez. Le test ne voit aucune laisse, malgré le beau R².</p><p>Les taux d&#x27;intérêt : −4,2. Le seuil est franchi : les données plaident pour la cointégration.</p><p>Soyons prudents : sur les 24 dernières années seulement, la preuve est plus faible. Un test n&#x27;est jamais une certitude.</p><h3>6:19 · À retenir</h3><p>Un piège : deux séries qui errent peuvent sembler liées par pur hasard.</p><p>Un réflexe : ne jamais croire un R² élevé sans regarder l&#x27;écart.</p><p>Une question : l&#x27;écart revient-il, ou s&#x27;en va-t-il pour toujours ?</p><p>En 2003, Granger reçoit le prix Nobel d&#x27;économie pour la cointégration. Il le partage avec Engle.</p><p>Et vous, quelle fausse corrélation vous a déjà trompé ?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>En une minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../media/v050/s-fr/affiche.jpg" data-hls="../../media/v050/s-fr/index.m3u8" aria-label="La cointégration (en une minute)"></video><button class="vt-lancer" type="button" aria-label="Lancer la vidéo"><span></span></button></div><noscript><p>Activez JavaScript pour lire la vidéo.</p></noscript><p class="vt-erreur" hidden>Cette vidéo ne se charge pas. Vérifiez votre connexion, puis rechargez la page.</p><p>La même idée, en version courte, à partager sur un téléphone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../regression-fallacieuse/"><small>Sujet précédent</small><br>La régression fallacieuse</a><a class="suiv" href="../modele-ardl/"><small>Sujet suivant</small><br>Le modèle ARDL</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/videotheque.js" defer></script>
+</body>
+</html>

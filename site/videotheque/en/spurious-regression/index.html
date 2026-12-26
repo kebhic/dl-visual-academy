@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spurious regression · Video library</title>
+<meta name="description" content="When the sea rises, prices rise. Should we empty the ocean?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../regression-fallacieuse/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../regression-fallacieuse/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-temps">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#temps">Time series</a></nav>
+<h1>Spurious regression</h1>
+<p class="vt-question">When the sea rises, prices rise. Should we empty the ocean?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v095/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:29</time><span>A result too good to be true</span></div></li><li><div><time>1:00</time><span>The random walk</span></div></li><li><div><time>1:30</time><span>By hand: the levels</span></div></li><li><div><time>2:01</time><span>By hand: the steps</span></div></li><li><div><time>2:32</time><span>The experiment</span></div></li><li><div><time>3:03</time><span>More data, more errors</span></div></li><li><div><time>3:34</time><span>The proof: a variance without limit</span></div></li><li><div><time>4:06</time><span>The error in the formula</span></div></li><li><div><time>4:38</time><span>The unit root test</span></div></li><li><div><time>5:10</time><span>A stricter threshold</span></div></li><li><div><time>5:41</time><span>Back to the sea and prices</span></div></li><li><div><time>6:12</time><span>The traps</span></div></li><li><div><time>6:43</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">No: two drifting series look related, even with nothing in common. The remedy is to test for a unit root, then compare the changes.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>t</mi></msub><mo>=</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>u</mi><mi>t</mi></msub><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>t</mi><mspace width="0.167em"></mspace><msup><mi>σ</mi><mn>2</mn></msup></mrow></semantics></math></p></div><figcaption><p>A random walk: its variance grows without limit, and the usual tests no longer hold.</p></figcaption></figure><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>y</mi><mi>t</mi></msub><mo>=</mo><mi>γ</mi><mspace width="0.167em"></mspace><msub><mi>y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>u</mi><mi>t</mi></msub></mrow></semantics></math></p></div><figcaption><p>The Dickey-Fuller test: if <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>0</mn></mrow></semantics></math>,</span> nothing pulls the series back to its level.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>Two walkers take eight steps each and end at 8. In positions, the slope is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>70</mn><mi>/</mi><mn>70</mn><mo>=</mo><mn>1</mn></mrow></semantics></math> and the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup></semantics></math> reaches 95%.</p></li><li><p>Look at the steps. Each averages 1; multiply the deviations from 1, then add up.</p></li><li><p>Total: zero. The levels looked alike, the movements have nothing in common.</p></li></ol></section>
+<section><h2>On real data</h2><p>Sea level and US prices, from 1880 to 2013. In levels, the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup></semantics></math> is 95%. In yearly changes, it drops to 0.1%.</p></section>
+<section><h2>Keep in mind</h2><p>The test is short-sighted: with 100 dates, it rarely spots a series that is pulled back very slowly. And always switching to changes would erase true long-run links.</p></section>
+
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Since 1880, when the sea rises, prices rise in the United States. The sea “explains” 95% of prices. Should we drain the ocean to live more cheaply?</p><p>Of course not: these two series have no direct link. Yet every statistical light is green. Where does the illusion come from?</p><h3>0:29 · A result too good to be true</h3><p>Each dot is one year, from 1880 to 2013. The line passes almost everywhere. The computer prints t = 49: 2 is enough to convince.</p><p>With such a score, any software would say: certain relationship. The computation is right. It is the decision rule that does not apply here.</p><h3>1:00 · The random walk</h3><p>Picture a walker. At every step, a random shock pushes them up or down. They never come back to correct it: every shock stays forever.</p><p>So their position is the sum of all past shocks. Many economic series, such as prices or exchange rates, look like this.</p><h3>1:30 · By hand: the levels</h3><p>Two walkers, eight steps each. We add up the steps to get their positions: 0, 1, 1, 3… and 0, 0, 2, 3… Both end at 8.</p><p>The averages are 4. The sum of the products of deviations is 70, that of the squares 70: slope 1. And R² reaches 95%! An obvious link?</p><h3>2:01 · By hand: the steps</h3><p>Now let us look at the steps themselves. Each step is 1 on average. We multiply the deviations from 1, column by column, then add up.</p><p>Total: zero. When x takes a big step, y does nothing special. The levels looked alike, but the movements are unrelated.</p><h3>2:32 · The experiment</h3><p>Let us make pairs of totally independent walkers, one hundred steps each. We regress one on the other, and check whether t exceeds 2.</p><p>Out of 20,000 pairs, 76% look related! The rule promised 5. By comparing the steps instead of the positions, we do get 5%.</p><h3>3:03 · More data, more errors</h3><p>Usually, more data fixes mistakes. Here, it is the opposite! With 25 steps: 52% false links. With 1,600: 94%.</p><p>The typical t grows like the square root of the number of steps: four times more data, t twice as large. Waiting will save no one.</p><h3>3:34 · The proof: a variance without limit</h3><p>The position is a sum of independent shocks. And variances add up. After t steps, the variance is therefore t times that of one shock.</p><p>It grows without limit: there is no normal level to return to. The law of large numbers, which makes our tests work, no longer applies.</p><h3>4:06 · The error in the formula</h3><p>To compute t, the computer assumes independent errors: every year would bring fresh information. Let us look at those of the sea and prices.</p><p>They stay on the same side for decades. The Durbin-Watson statistic measures it: 2 if all is well, here 0.19. That is the alarm.</p><h3>4:38 · The unit root test</h3><p>How do we spot a random walk? Dickey and Fuller ask one question: after a deviation, is the series pulled back towards its level?</p><p>If gamma is zero, no pull: it is a random walk. If gamma is negative, the series is brought back as if by a rubber band.</p><h3>5:10 · A stricter threshold</h3><p>Careful: for a random walk, the t of this test does not follow the usual bell curve. It leans to the left, almost always negative.</p><p>With the usual threshold, −1.64, we would be wrong 46 times out of 100. We must go down to −2.90: the Dickey-Fuller table.</p><h3>5:41 · Back to the sea and prices</h3><p>Sea level: −1.8. Prices: −2.9. The threshold, with a trend, is −3.4. Neither crosses it: we treat them as random walks.</p><p>So let us compare the changes from one year to the next. R² falls from 95% to 0.1%, and t from 49 to 0.4. The link is gone.</p><h3>6:12 · The traps</h3><p>The test is short-sighted. Facing a series pulled back very slowly, over 100 dates, it recognises it only 12 times out of 100. Not rejecting is not proving.</p><p>And do not always switch to changes! A walker and their dog wander, but the leash holds them together: this is cointegration, a real link.</p><h3>6:43 · Key takeaways</h3><p>Two drifting series look related, even with no link at all.</p><p>A warning sign: a high R² with a Durbin-Watson close to zero.</p><p>The reflex: test for a unit root, then compare the changes.</p><p>Which false correlation has fooled you before?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v095/s-en/affiche.jpg" data-hls="../../../media/v095/s-en/index.m3u8" aria-label="Spurious regression (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/arima-model/"><small>Previous topic</small><br>The ARIMA model</a><a class="suiv" href="../../en/cointegration/"><small>Next topic</small><br>Cointegration</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

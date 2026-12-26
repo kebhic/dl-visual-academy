@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granger causality · Video library</title>
+<meta name="description" content="Which comes first: the chicken or the egg?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../causalite-de-granger/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../causalite-de-granger/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-temps">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#temps">Time series</a></nav>
+<h1>Granger causality</h1>
+<p class="vt-question">Which comes first: the chicken or the egg?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v096/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:28</time><span>Two forecasters</span></div></li><li><div><time>0:58</time><span>Seeing the delay</span></div></li><li><div><time>1:28</time><span>By hand: without x</span></div></li><li><div><time>1:59</time><span>By hand: with x</span></div></li><li><div><time>2:30</time><span>The gain is always positive</span></div></li><li><div><time>3:01</time><span>Fisher&#x27;s test</span></div></li><li><div><time>3:32</time><span>Checking on a known world</span></div></li><li><div><time>4:02</time><span>The real case: egg and chicken</span></div></li><li><div><time>4:32</time><span>The verdict</span></div></li><li><div><time>5:03</time><span>Solid or fragile?</span></div></li><li><div><time>5:34</time><span>Trap 1: the hidden cause</span></div></li><li><div><time>6:05</time><span>Trap 2: predicting is not causing</span></div></li><li><div><time>6:35</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">According to US farm statistics, the egg: its past helps to forecast chickens, and not the other way round. But forecasting is not causing.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>S</mi><mn>0</mn></msub><mo>−</mo><msub><mi>S</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>q</mi></mrow><mrow><msub><mi>S</mi><mn>1</mn></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow></semantics></math></p></div><figcaption><p>The gain brought by the past of <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math>,</span> compared with the remaining error. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mn>0</mn></msub></semantics></math>: error without <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math>; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mn>1</mn></msub></semantics></math>: error with <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math>.</span></p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>Eight forecasts. With the past of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi></semantics></math> alone, the total squared error is 20.</p></li><li><p>Adding the previous value of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math> brings it down to 8. The gain is 12.</p></li><li><p><span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac displaystyle="true"><mrow><mn>12</mn><mi>/</mi><mn>1</mn></mrow><mrow><mn>8</mn><mi>/</mi><mn>6</mn></mrow></mfrac><mo>=</mo><mn>9</mn></mrow></semantics></math>,</span> above the threshold of 5.99: probably not luck.</p></li></ol></section>
+<section><h2>On real data</h2><p>United States, 1930 to 1983. Eggs cut the error on chickens by 27% (F = 8.8). Chickens hardly help to forecast eggs (F = 0.9).</p></section>
+<section><h2>Keep in mind</h2><p>The rooster's crow forecasts dawn without causing it. A hidden cause can fool the test, and with a single year of past data, the link vanishes.</p></section>
+<section><h2>Going deeper in the course (in French)</h2><ul class="vt-aussi" lang="fr"><li><a href="../../../modules/m3/s07/">Module 3, Qu&#x27;est-ce qui annonce un changement de niveau ?</a></li></ul></section>
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Which came first: the egg or the chicken? In 1988, two economists put the question… to US farm statistics.</p><p>And the numbers picked a side. The tool they used also serves central banks and researchers. Let us see how it decides.</p><h3>0:28 · Two forecasters</h3><p>The first one predicts y from its own past, nothing else. The second one may also use the past of x. Who makes smaller errors?</p><p>If the second one does clearly better, we say that x Granger-causes y. The idea fits in one sentence: the cause comes first and informs.</p><h3>0:58 · Seeing the delay</h3><p>Look at these two curves. When x moves, y does the same thing a little later. Let us slide x to the right, date by date…</p><p>With a delay of three dates, they overlap. This is what the method looks for: information that arrived earlier and is still useful later.</p><h3>1:28 · By hand: without x</h3><p>Eight forecasts to make. Without x, the best is to take half of the previous value of y. We write down each error.</p><p>We square the errors, then add them up: 1 + 0 + 0.25 + 2.25 + 2.25 + 4 + 6.25 + 4 = 20. Let us keep this number.</p><h3>1:59 · By hand: with x</h3><p>Now let us add the previous value of x. The best formula becomes: half of y, plus x. The forecasts get closer.</p><p>The total of squared errors falls from 20 to 8. The past of x wiped out 60% of the error. But is it real help or luck?</p><h3>2:30 · The gain is always positive</h3><p>Careful: adding a variable, even an absurd one, can never increase the error. At worst, the computer gives it a zero coefficient.</p><p>The smallest error lies at the bottom of the valley. With b free, we search more widely: we always go at least as low.</p><h3>3:01 · Fisher&#x27;s test</h3><p>So we must compare the gain with the error that remains. The gain is 12. The remaining error, 8, is shared among 8 − 2 = 6 degrees of freedom.</p><p>F = 9. If x were useless, F would exceed 5.99 only one time in twenty. Here, it does exceed it: the gain is probably not luck.</p><h3>3:32 · Checking on a known world</h3><p>Let us make 4,000 worlds where x acts on y one date later, and never the reverse. The test must find the right direction of the arrow.</p><p>From x to y: detected 99 times out of 100. From y to x: 5 times out of 100, the announced error. The method sees the direction of time.</p><h3>4:02 · The real case: egg and chicken</h3><p>Here are the US data, from 1930 to 1983: egg production and the number of chickens. By eye, it is hard to tell who follows whom.</p><p>Their correlation is only −0.19. So let us ask both questions: do past eggs help predict the chickens? And the reverse?</p><h3>4:32 · The verdict</h3><p>We compare using two years of past. Eggs cut the error on chickens by 27%: F = 8.8, well above the threshold of 3.2.</p><p>Chickens barely help predict eggs: F = 0.9. According to Granger, the egg comes first! Riddle solved?</p><h3>5:03 · Solid or fragile?</h3><p>With only one year of past, the link vanishes: p = 0.28. With two to six, it is clear. The number of lags matters: show them all.</p><p>Another check: these series look like random walks. We redo everything on yearly changes: same verdict, at every lag.</p><h3>5:34 · Trap 1: the hidden cause</h3><p>The rooster crows, then the sun rises. The crowing helps predict dawn… but it does not cause it! The Earth&#x27;s rotation drives both.</p><p>Let us simulate: z acts on x, then later on y. The test accuses x 100 times out of 100. Once we add the past of z, it goes silent: 4%.</p><h3>6:05 · Trap 2: predicting is not causing</h3><p>Greeting cards arrive before Christmas, every year. Do they cause Christmas? No: we send them because it is coming.</p><p>In economics, people anticipate: the stock market moves before the recession. The test says who informs, not who acts.</p><h3>6:35 · Key takeaways</h3><p>x Granger-causes y if its past improves the forecast of y.</p><p>Fisher&#x27;s test tells whether the gain exceeds what luck would give.</p><p>The trap: informing is not acting. Look for the hidden cause.</p><p>So, the egg or the chicken? Tell us in the comments!</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v096/s-en/affiche.jpg" data-hls="../../../media/v096/s-en/index.m3u8" aria-label="Granger causality (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/ardl-model/"><small>Previous topic</small><br>The ARDL model</a><a class="suiv" href="../../en/var-models/"><small>Next topic</small><br>VAR models</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

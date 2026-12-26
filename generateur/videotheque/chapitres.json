@@ -9071,5 +9071,2722 @@
 ]
 }
 ]
+},
+"097": {
+"dur": 433.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Dix ans de trafic aérien, de 1949 à 1958. Que se passera-t-il ensuite ? On n'a ni le prix des billets, ni la croissance : juste cette courbe.",
+"Ten years of air traffic, from 1949 to 1958. What happens next? We have neither ticket prices nor economic growth: just this curve."
+],
+[
+11.0,
+"Et pourtant, sa seule mémoire suffit pour prévoir vingt-quatre mois. À la fin, on soulèvera le rideau pour comparer avec la réalité.",
+"And yet, its memory alone is enough to forecast twenty-four months. At the end, we will lift the curtain and compare with reality."
+]
+]
+},
+{
+"t": 29.0,
+"fr": "La mémoire d'une série",
+"en": "The memory of a series",
+"b": [
+[
+29.0,
+"Une série a de la mémoire si aujourd'hui ressemble à hier. Pour le voir, on place chaque valeur face à la précédente, point par point.",
+"A series has memory if today looks like yesterday. To see it, we plot each value against the previous one, point by point."
+],
+[
+44.0,
+"Le nuage monte : la mémoire est forte. En comparant avec des dates de plus en plus lointaines, il s'arrondit. Le souvenir s'efface.",
+"The cloud slopes up: memory is strong. When we compare with dates further and further away, it turns round. The memory fades."
+]
+]
+},
+{
+"t": 59.0,
+"fr": "À la main : l'autocorrélation",
+"en": "By hand: the autocorrelation",
+"b": [
+[
+59.0,
+"Huit valeurs, de moyenne 10. On écrit les écarts à la moyenne, puis on multiplie chaque écart par le précédent : 3, 6, 2, − 1…",
+"Eight values, with average 10. We write the deviations from the average, then multiply each deviation by the previous one: 3, 6, 2, −1…"
+],
+[
+74.5,
+"La somme des produits fait 21. La somme des carrés, 30. Le rapport vaut 0,7 : c'est l'autocorrélation d'ordre 1, la force de la mémoire.",
+"The products add up to 21. The squares, to 30. The ratio is 0.7: this is the autocorrelation at lag 1, the strength of memory."
+]
+]
+},
+{
+"t": 90.0,
+"fr": "La lettre AR : se souvenir de soi",
+"en": "The letters AR: remembering itself",
+"b": [
+[
+90.0,
+"AR veut dire autorégressif : demain garde une part de l'écart d'aujourd'hui. Moyenne 10, valeur 18, part de moitié : la prévision est 14.",
+"AR stands for autoregressive: tomorrow keeps a share of today's deviation. Average 10, value 18, a share of one half: the forecast is 14."
+],
+[
+105.5,
+"On recommence : 14, puis 12, puis 11… L'écart est divisé par deux à chaque pas. La prévision revient doucement vers la moyenne.",
+"We repeat: 14, then 12, then 11… The deviation is halved at every step. The forecast gently returns to the average."
+]
+]
+},
+{
+"t": 121.0,
+"fr": "La lettre MA : se souvenir des surprises",
+"en": "The letters MA: remembering surprises",
+"b": [
+[
+121.0,
+"MA veut dire moyenne mobile. Ici, on ne retient pas la série, mais la dernière surprise. Une grève, une fête… l'effet déborde sur la date suivante.",
+"MA stands for moving average. Here, we do not remember the series, but the last surprise. A strike, a holiday… the effect spills over to the next date."
+],
+[
+136.5,
+"La différence est nette. Après un choc, un AR s'éteint lentement. Un MA d'ordre 1 oublie tout après une date. Deux mémoires opposées.",
+"The difference is clear. After a shock, an AR dies out slowly. An MA of order 1 forgets everything after one date. Two opposite memories."
+]
+]
+},
+{
+"t": 152.0,
+"fr": "Reconnaître la signature",
+"en": "Recognising the signature",
+"b": [
+[
+152.0,
+"Comment savoir lequel choisir ? On trace l'autocorrélation pour chaque retard. Pour un AR, les barres diminuent peu à peu.",
+"How do we know which one to choose? We plot the autocorrelation at each lag. For an AR, the bars shrink little by little."
+],
+[
+167.0,
+"Pour un MA d'ordre 1 : une seule barre, puis plus rien. La zone grise contient le bruit du hasard. Le graphique désigne le modèle.",
+"For an MA of order 1: a single bar, then nothing. The grey area holds the noise of luck. The chart points to the model."
+]
+]
+},
+{
+"t": 182.0,
+"fr": "La preuve : pourquoi ces barres fondent",
+"en": "The proof: why the bars melt",
+"b": [
+[
+182.0,
+"Partons de l'équation AR. On multiplie tout par une valeur du passé, puis on prend la moyenne. La surprise du jour est indépendante du passé.",
+"Start from the AR equation. We multiply everything by a past value, then take the average. Today's surprise is independent of the past."
+],
+[
+197.5,
+"Son terme disparaît. Chaque autocorrélation vaut donc phi fois la précédente : phi, phi², phi³… Voilà la fonte régulière.",
+"Its term vanishes. So each autocorrelation is phi times the previous one: phi, phi², phi³… That is the steady melting."
+]
+]
+},
+{
+"t": 213.0,
+"fr": "La lettre I : effacer la pente",
+"en": "The letter I: removing the slope",
+"b": [
+[
+213.0,
+"Ces signatures n'ont de sens que si la série tourne autour d'un niveau. Or beaucoup de séries montent sans cesse. Comment faire ?",
+"These signatures only make sense if the series hovers around a level. But many series keep climbing. What can we do?"
+],
+[
+228.0,
+"On étudie les variations d'une date à l'autre : c'est différencier. Après la prévision, on les additionne pour revenir au niveau : I, comme intégré.",
+"We study the changes from one date to the next: this is differencing. After forecasting, we add them back to return to the level: I, as in integrated."
+]
+]
+},
+{
+"t": 243.0,
+"fr": "Trois réglages, un modèle",
+"en": "Three dials, one model",
+"b": [
+[
+243.0,
+"On assemble. p : combien de valeurs passées. d : combien de différences. q : combien de surprises passées. C'est ARIMA (p, d, q).",
+"Let us put it together. p: how many past values. d: how many differences. q: how many past surprises. This is ARIMA (p, d, q)."
+],
+[
+258.0,
+"La méthode de Box et Jenkins tourne en trois temps : identifier, estimer, vérifier. Si la vérification échoue, on recommence.",
+"The method of Box and Jenkins runs in three steps: identify, estimate, check. If the check fails, we start again."
+]
+]
+},
+{
+"t": 273.0,
+"fr": "Le vrai cas : préparer la série",
+"en": "The real case: preparing the series",
+"b": [
+[
+273.0,
+"Le trafic monte, et chaque été fait un pic, de plus en plus haut. Première étape : le logarithme. Les vagues prennent la même taille.",
+"Traffic climbs, and every summer brings a peak, higher and higher. First step: the logarithm. The waves become the same size."
+],
+[
+288.5,
+"Ensuite, on compare chaque mois au même mois de l'an dernier, puis au mois précédent. Pente et saisons ont disparu : il reste la mémoire.",
+"Then we compare each month with the same month last year, then with the previous month. Slope and seasons are gone: memory remains."
+]
+]
+},
+{
+"t": 304.0,
+"fr": "Lire les barres, choisir le modèle",
+"en": "Reading the bars, choosing the model",
+"b": [
+[
+304.0,
+"Voici ses autocorrélations. Deux barres dominent : au retard 1 et au retard 12. Le reste tient presque entièrement dans le bruit.",
+"Here are its autocorrelations. Two bars stand out: at lag 1 and at lag 12. The rest lies almost entirely within the noise."
+],
+[
+319.5,
+"Des barres isolées : c'est la signature MA. On retient donc la surprise du mois dernier et celle d'il y a un an. Deux coefficients suffisent.",
+"Isolated bars: this is the MA signature. So we keep the surprise of last month and the one from a year ago. Two coefficients are enough."
+]
+]
+},
+{
+"t": 335.0,
+"fr": "Le rideau se lève",
+"en": "The curtain rises",
+"b": [
+[
+335.0,
+"Le modèle ne connaît que 1949 à 1958. Il prévoit vingt-quatre mois, avec une bande d'incertitude qui s'élargit avec la distance.",
+"The model only knows 1949 to 1958. It forecasts twenty-four months, with an uncertainty band that widens with distance."
+],
+[
+350.5,
+"Et voici la réalité ! L'erreur moyenne est de 8,5 %. Recopier l'année précédente en donne 15,5 %. Mais le modèle reste trop bas chaque mois.",
+"And here is reality! The average error is 8.5%. Copying the last known year gives 15.5%. But the model is too low every month."
+]
+]
+},
+{
+"t": 366.0,
+"fr": "Vérifier, puis se méfier",
+"en": "Check, then stay wary",
+"b": [
+[
+366.0,
+"Dernier contrôle : les erreurs du modèle doivent être du bruit pur. Presque aucune barre ne dépasse : il a utilisé toute la mémoire.",
+"Last check: the model's errors must be pure noise. Almost no bar sticks out: it has used up all the memory."
+],
+[
+381.5,
+"Mais en 1958, la croissance faiblit d'un coup. Le modèle continue de monter : il perd contre une simple copie. Il ne voit pas les ruptures.",
+"But in 1958, growth suddenly weakens. The model keeps climbing: it loses to a mere copy. It cannot see breaks coming."
+]
+]
+},
+{
+"t": 397.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+397.0,
+"AR se souvient des valeurs, MA des surprises, I efface la pente.",
+"AR remembers values, MA remembers surprises, I removes the slope."
+],
+[
+406.5,
+"Les barres désignent le modèle : elles fondent pour AR, s'arrêtent pour MA.",
+"The bars point to the model: they melt for AR, they stop for MA."
+],
+[
+416.0,
+"Un réflexe : comparez toujours votre prévision à une méthode naïve.",
+"One reflex: always compare your forecast with a naive method."
+],
+[
+425.5,
+"Quelle série aimeriez-vous prévoir ?",
+"Which series would you like to forecast?"
+]
+]
+}
+]
+},
+"095": {
+"dur": 440.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Depuis 1880, quand la mer monte, les prix montent aux États-Unis. La mer « explique » 95 % des prix. Faut-il vider l'océan pour vivre moins cher ?",
+"Since 1880, when the sea rises, prices rise in the United States. The sea “explains” 95% of prices. Should we drain the ocean to live more cheaply?"
+],
+[
+11.5,
+"Bien sûr que non : ces deux séries n'ont aucun lien direct. Pourtant, tous les voyants statistiques sont au vert. D'où vient l'illusion ?",
+"Of course not: these two series have no direct link. Yet every statistical light is green. Where does the illusion come from?"
+]
+]
+},
+{
+"t": 29.5,
+"fr": "Un résultat trop beau",
+"en": "A result too good to be true",
+"b": [
+[
+29.5,
+"Chaque point est une année, de 1880 à 2013. La droite passe presque partout. L'ordinateur affiche t = 49 : il en faut 2 pour convaincre.",
+"Each dot is one year, from 1880 to 2013. The line passes almost everywhere. The computer prints t = 49: 2 is enough to convince."
+],
+[
+45.0,
+"Avec un tel score, n'importe quel logiciel dirait : relation certaine. Le calcul est juste. C'est la règle de décision qui ne s'applique pas ici.",
+"With such a score, any software would say: certain relationship. The computation is right. It is the decision rule that does not apply here."
+]
+]
+},
+{
+"t": 60.5,
+"fr": "La marche au hasard",
+"en": "The random walk",
+"b": [
+[
+60.5,
+"À chaque pas, un choc au hasard pousse le marcheur vers le haut ou vers le bas. Rien ne le corrige : chaque choc reste pour toujours.",
+"Picture a walker. At every step, a random shock pushes them up or down. They never come back to correct it: every shock stays forever."
+],
+[
+75.5,
+"Sa position est donc la somme de tous les chocs passés. Beaucoup de séries économiques, comme les prix ou les changes, lui ressemblent.",
+"So their position is the sum of all past shocks. Many economic series, such as prices or exchange rates, look like this."
+]
+]
+},
+{
+"t": 90.5,
+"fr": "À la main : les niveaux",
+"en": "By hand: the levels",
+"b": [
+[
+90.5,
+"Deux marcheurs, huit pas chacun. On additionne les pas pour obtenir leurs positions : 0, 1, 1, 3… et 0, 0, 2, 3… Les deux finissent à 8.",
+"Two walkers, eight steps each. We add up the steps to get their positions: 0, 1, 1, 3… and 0, 0, 2, 3… Both end at 8."
+],
+[
+106.0,
+"Les moyennes valent 4. La somme des produits d'écarts vaut 70, celle des carrés 70 : pente 1. Et le R² atteint 95 % ! Lien évident ?",
+"The averages are 4. The sum of the products of deviations is 70, that of the squares 70: slope 1. And R² reaches 95%! An obvious link?"
+]
+]
+},
+{
+"t": 121.5,
+"fr": "À la main : les pas",
+"en": "By hand: the steps",
+"b": [
+[
+121.5,
+"Regardons maintenant les pas eux-mêmes. Chaque pas vaut 1 en moyenne. On multiplie les écarts à 1, colonne par colonne, puis on additionne.",
+"Now let us look at the steps themselves. Each step is 1 on average. We multiply the deviations from 1, column by column, then add up."
+],
+[
+137.0,
+"Total : zéro. Quand x fait un grand pas, y ne fait rien de spécial. Les niveaux se ressemblaient, mais les mouvements n'ont aucun rapport.",
+"Total: zero. When x takes a big step, y does nothing special. The levels looked alike, but the movements are unrelated."
+]
+]
+},
+{
+"t": 152.5,
+"fr": "L'expérience",
+"en": "The experiment",
+"b": [
+[
+152.5,
+"Fabriquons des paires de marcheurs totalement indépendants, cent pas chacun. On régresse l'un sur l'autre, et on regarde si t dépasse 2.",
+"Let us make pairs of totally independent walkers, one hundred steps each. We regress one on the other, and check whether t exceeds 2."
+],
+[
+168.0,
+"Sur 20 000 paires, 76 % semblent liées ! La règle en promettait 5. En comparant les pas plutôt que les positions, on retrouve bien 5 %.",
+"Out of 20,000 pairs, 76% look related! The rule promised 5. By comparing the steps instead of the positions, we do get 5%."
+]
+]
+},
+{
+"t": 183.5,
+"fr": "Plus de données, plus d'erreurs",
+"en": "More data, more errors",
+"b": [
+[
+183.5,
+"D'habitude, plus de données corrige les erreurs. Ici, c'est l'inverse ! Avec 25 pas : 52 % de faux liens. Avec 1 600 : 94 %.",
+"Usually, more data fixes mistakes. Here, it is the opposite! With 25 steps: 52% false links. With 1,600: 94%."
+],
+[
+199.0,
+"Le t typique grandit comme la racine du nombre de pas : quatre fois plus de données, t deux fois plus grand. Attendre ne sauvera personne.",
+"The typical t grows like the square root of the number of steps: four times more data, t twice as large. Waiting will save no one."
+]
+]
+},
+{
+"t": 214.5,
+"fr": "La preuve : une variance sans limite",
+"en": "The proof: a variance without limit",
+"b": [
+[
+214.5,
+"La position est une somme de chocs indépendants. Or les variances s'additionnent. Après t pas, la variance vaut donc t fois celle d'un choc.",
+"The position is a sum of independent shocks. And variances add up. After t steps, the variance is therefore t times that of one shock."
+],
+[
+230.5,
+"Elle grandit sans limite : il n'y a pas de niveau normal où revenir. La loi des grands nombres, qui fait marcher nos tests, ne s'applique plus.",
+"It grows without limit: there is no normal level to return to. The law of large numbers, which makes our tests work, no longer applies."
+]
+]
+},
+{
+"t": 246.5,
+"fr": "L'erreur dans la formule",
+"en": "The error in the formula",
+"b": [
+[
+246.5,
+"Pour calculer t, l'ordinateur suppose des erreurs indépendantes : chaque année apporterait du neuf. Regardons celles de la mer et des prix.",
+"To compute t, the computer assumes independent errors: every year would bring fresh information. Let us look at those of the sea and prices."
+],
+[
+262.5,
+"Elles restent du même côté pendant des décennies. La statistique de Durbin-Watson le mesure : 2 si tout va bien, ici 0,19. C'est l'alarme.",
+"They stay on the same side for decades. The Durbin-Watson statistic measures it: 2 if all is well, here 0.19. That is the alarm."
+]
+]
+},
+{
+"t": 278.5,
+"fr": "Le test de racine unitaire",
+"en": "The unit root test",
+"b": [
+[
+278.5,
+"Comment repérer une marche au hasard ? Dickey et Fuller posent une question : après un écart, la série est-elle rappelée vers son niveau ?",
+"How do we spot a random walk? Dickey and Fuller ask one question: after a deviation, is the series pulled back towards its level?"
+],
+[
+294.5,
+"Si gamma est nul, aucun rappel : c'est une marche au hasard. Si gamma est négatif, la série est ramenée comme par un élastique.",
+"If gamma is zero, no pull: it is a random walk. If gamma is negative, the series is brought back as if by a rubber band."
+]
+]
+},
+{
+"t": 310.5,
+"fr": "Un seuil plus sévère",
+"en": "A stricter threshold",
+"b": [
+[
+310.5,
+"Attention : sur une marche au hasard, le t de ce test ne suit pas la cloche habituelle. Il penche vers la gauche, presque toujours négatif.",
+"Careful: for a random walk, the t of this test does not follow the usual bell curve. It leans to the left, almost always negative."
+],
+[
+326.0,
+"Avec le seuil habituel, − 1,64, on se tromperait 46 fois sur 100. Il faut descendre jusqu'à − 2,90 : la table de Dickey et Fuller.",
+"With the usual threshold, −1.64, we would be wrong 46 times out of 100. We must go down to −2.90: the Dickey-Fuller table."
+]
+]
+},
+{
+"t": 341.5,
+"fr": "Retour à la mer et aux prix",
+"en": "Back to the sea and prices",
+"b": [
+[
+341.5,
+"Niveau de la mer : − 1,8. Prix : − 2,9. Le seuil, avec tendance, est − 3,4. Aucune des deux ne le franchit : on les traite comme des marches au hasard.",
+"Sea level: −1.8. Prices: −2.9. The threshold, with a trend, is −3.4. Neither crosses it: we treat them as random walks."
+],
+[
+357.0,
+"Comparons donc les variations d'une année à l'autre. Le R² tombe de 95 % à 0,1 %, et t de 49 à 0,4. Le lien a disparu.",
+"So let us compare the changes from one year to the next. R² falls from 95% to 0.1%, and t from 49 to 0.4. The link is gone."
+]
+]
+},
+{
+"t": 372.5,
+"fr": "Les pièges",
+"en": "The traps",
+"b": [
+[
+372.5,
+"Le test est myope. Face à une série rappelée très lentement, sur 100 dates, il ne la reconnaît que 12 fois sur 100. Ne pas rejeter n'est pas prouver.",
+"The test is short-sighted. Facing a series pulled back very slowly, over 100 dates, it recognises it only 12 times out of 100. Not rejecting is not proving."
+],
+[
+388.0,
+"Et ne passez pas toujours aux variations ! Un promeneur et son chien errent, mais la laisse les tient ensemble : c'est la cointégration, un vrai lien.",
+"And do not always switch to changes! A walker and their dog wander, but the leash holds them together: this is cointegration, a real link."
+]
+]
+},
+{
+"t": 403.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+403.5,
+"Deux séries qui dérivent semblent liées, même sans aucun lien.",
+"Two drifting series look related, even with no link at all."
+],
+[
+413.0,
+"Un signal d'alarme : un R² élevé avec un Durbin-Watson proche de zéro.",
+"A warning sign: a high R² with a Durbin-Watson close to zero."
+],
+[
+422.5,
+"Le réflexe : testez la racine unitaire, puis comparez les variations.",
+"The reflex: test for a unit root, then compare the changes."
+],
+[
+432.0,
+"Quelle fausse corrélation vous a déjà trompé ?",
+"Which false correlation has fooled you before?"
+]
+]
+}
+]
+},
+"050": {
+"dur": 422.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Deux courbes montent et descendent ensemble. Le R² vaut 0,87. Un lien évident, non ?",
+"Two curves rise and fall together. The R² is 0.87. An obvious link, right?"
+],
+[
+8.0,
+"Eh bien non. Ce sont deux jeux de hasard, sans aucun rapport entre eux.",
+"Well, no. They are two games of chance, with nothing in common."
+]
+]
+},
+{
+"t": 22.5,
+"fr": "Mariages et mortalité",
+"en": "Marriages and mortality",
+"b": [
+[
+22.5,
+"En 1926, le statisticien Udny Yule compare deux séries anglaises, de 1866 à 1911 : les mariages à l'église anglicane, et la mortalité.",
+"In 1926, the statistician Udny Yule compares two English series, from 1866 to 1911: Church of England marriages, and mortality."
+],
+[
+34.5,
+"Leur corrélation atteint 0,95. Faut-il fermer les églises pour vivre plus longtemps ?",
+"Their correlation reaches 0.95. Should we close the churches to live longer?"
+],
+[
+44.0,
+"Bien sûr que non. Les deux séries baissent, chacune pour ses raisons. Yule parle de « corrélations absurdes ».",
+"Of course not. Both series fall, each for its own reasons. Yule speaks of nonsense correlations."
+]
+]
+},
+{
+"t": 53.5,
+"fr": "Le test se trompe",
+"en": "The test gets it wrong",
+"b": [
+[
+53.5,
+"Reprenons nos deux marches aléatoires. À chaque date, un point : la valeur de X, la valeur de Y.",
+"Back to our two random walks. For each date, one point: the value of X, the value of Y."
+],
+[
+64.0,
+"Traçons la droite des moindres carrés. Elle colle très bien au nuage.",
+"Draw the least squares line. It fits the cloud very well."
+],
+[
+73.0,
+"Le test habituel dit qu'un lien existe quand t dépasse 2. Ici, t vaut 26 ! Le test est certain… et il a tort.",
+"The usual test says there is a link when t is above 2. Here, t is 26! The test is certain… and it is wrong."
+]
+]
+},
+{
+"t": 84.5,
+"fr": "L'expérience : mille fausses paires",
+"en": "The experiment: a thousand false pairs",
+"b": [
+[
+84.5,
+"Est-ce un coup de malchance ? Fabriquons 1 000 paires de marches sans lien, et testons-les toutes.",
+"Was it bad luck? Let us make 1,000 pairs of unrelated walks, and test them all."
+],
+[
+95.5,
+"Un bon test devrait se tromper 5 fois sur 100. Ici, il voit un lien dans 76 % des cas !",
+"A good test should be wrong 5 times in 100. Here, it sees a link in 76% of the cases!"
+],
+[
+106.0,
+"Et plus de données ? C'est pire : 67 % d'erreurs avec 50 dates, 89 % avec 500.",
+"What about more data? It gets worse: 67% errors with 50 dates, 89% with 500."
+]
+]
+},
+{
+"t": 117.0,
+"fr": "La preuve : pourquoi le test s'emballe",
+"en": "The proof: why the test goes wild",
+"b": [
+[
+117.0,
+"Avec des données indépendantes, le numérateur croît comme racine de n, le dénominateur comme n. La pente fond vers zéro.",
+"With independent data, the numerator grows like root n, the denominator like n. The slope melts to zero."
+],
+[
+128.5,
+"Mais une marche s'éloigne déjà comme racine de n. Les deux sommes croissent alors comme n². La pente ne s'efface jamais.",
+"But a walk already drifts like root n. Both sums then grow like n squared. The slope never fades."
+],
+[
+140.5,
+"Et le test croit que son erreur rétrécit. Le t grandit donc comme racine de n, sans limite : plus de données, plus d'erreurs.",
+"And the test believes its error is shrinking. So t grows like root n, without limit: more data, more errors."
+]
+]
+},
+{
+"t": 152.0,
+"fr": "Premier remède : les différences",
+"en": "First remedy: differences",
+"b": [
+[
+152.0,
+"Au lieu des niveaux, regardons les variations : ce qui change d'une date à la suivante.",
+"Instead of levels, look at the changes: what moves from one date to the next."
+],
+[
+162.5,
+"Par exemple, 2, 3, 5, 4 devient : +1, +2, −1. On soustrait simplement la valeur précédente.",
+"For example, 2, 3, 5, 4 becomes: +1, +2, −1. We simply subtract the previous value."
+],
+[
+173.0,
+"Le beau nuage aligné éclate en une boule. Le t tombe de 26 à 1,6, et le faux lien disparaît.",
+"The neat, aligned cloud bursts into a ball. The t drops from 26 to 1.6, and the false link is gone."
+],
+[
+183.5,
+"Sur nos 1 000 paires, le test se trompe maintenant 5 fois sur 100, comme prévu. Mais on a perdu le long terme…",
+"On our 1,000 pairs, the test is now wrong 5 times in 100, as expected. But we have lost the long run…"
+]
+]
+},
+{
+"t": 194.0,
+"fr": "Le marcheur et son chien",
+"en": "The walker and the dog",
+"b": [
+[
+194.0,
+"Certaines séries sont pourtant vraiment liées. Voici un marcheur au hasard, et son chien en laisse.",
+"Yet some series are truly linked. Here is a random walker, with a dog on a leash."
+],
+[
+204.0,
+"Chacun erre sans but. Mais la laisse les rappelle : ils ne s'éloignent jamais longtemps l'un de l'autre.",
+"Each one wanders aimlessly. But the leash calls them back: they never stay apart for long."
+],
+[
+214.5,
+"Un chien errant, lui, part de son côté. Rien ne le ramène. Voilà toute la différence.",
+"A stray dog goes its own way. Nothing brings it back. That is the whole difference."
+]
+]
+},
+{
+"t": 225.0,
+"fr": "La preuve : la marche commune disparaît",
+"en": "The proof: the shared walk cancels out",
+"b": [
+[
+225.0,
+"Le marcheur et le chien suivent la même marche cachée, W. Chacun y ajoute un petit bruit.",
+"The walker and the dog follow the same hidden walk, W. Each one adds a little noise."
+],
+[
+236.0,
+"Soustrayons : W s'annule. Il ne reste que du bruit. L'écart est stable : c'est la cointégration.",
+"Subtract: W cancels out. Only noise is left. The gap is stable: this is cointegration."
+],
+[
+247.0,
+"Sans marche commune, rien ne s'annule. Les hasards s'ajoutent, et l'écart grandit comme la racine de 2n.",
+"With no shared walk, nothing cancels. The random steps add up, and the gap grows like the square root of 2n."
+]
+]
+},
+{
+"t": 260.0,
+"fr": "La force de rappel",
+"en": "The pull back",
+"b": [
+[
+260.0,
+"Quand le chien est trop loin, il revient. À chaque pas, il corrige par exemple un quart de l'écart.",
+"When the dog is too far, it comes back. At each step, it corrects, for example, one quarter of the gap."
+],
+[
+270.5,
+"Un écart de 4 devient 3, puis 2,25, puis 1,69… C'est le modèle à correction d'erreur.",
+"A gap of 4 becomes 3, then 2.25, then 1.69… This is the error correction model."
+],
+[
+282.0,
+"Il réunit le court terme, les variations, et le long terme, l'écart à l'équilibre.",
+"It brings together the short run, the changes, and the long run, the gap to equilibrium."
+]
+]
+},
+{
+"t": 292.0,
+"fr": "Un cas réel : les taux d'intérêt",
+"en": "A real case: interest rates",
+"b": [
+[
+292.0,
+"Voici deux vraies séries : le taux américain à 3 mois et le taux à 10 ans, de 1946 à 1991.",
+"Here are two real series: the American 3-month rate and the 10-year rate, from 1946 to 1991."
+],
+[
+303.0,
+"Prise seule, chaque série erre comme une marche. Les tests donnent −2,2 et −1,5 : le seuil de −2,9 n'est pas franchi.",
+"On its own, each series wanders like a walk. The tests give −2.2 and −1.5: the threshold of −2.9 is not crossed."
+],
+[
+314.0,
+"Leur R² vaut 0,89. Presque le même que nos fausses courbes ! Le R² ne permet pas de trancher.",
+"Their R² is 0.89. Almost the same as our false curves! The R² cannot settle the matter."
+],
+[
+324.0,
+"Regardons plutôt l'écart entre les deux taux. Il s'étire, puis revient, encore et encore : la laisse est là.",
+"Look at the gap between the two rates instead. It stretches, then returns, again and again: the leash is there."
+]
+]
+},
+{
+"t": 335.5,
+"fr": "Le verdict",
+"en": "The verdict",
+"b": [
+[
+335.5,
+"Le test d'Engle et Granger demande : l'écart est-il rappelé ? Plus la statistique est négative, plus la laisse est forte.",
+"The Engle–Granger test asks: is the gap pulled back? The more negative the statistic, the stronger the leash."
+],
+[
+347.0,
+"Nos deux marches : −2,2. Pas assez. Le test ne voit aucune laisse, malgré le beau R².",
+"Our two walks: −2.2. Not enough. The test sees no leash, despite the beautiful R²."
+],
+[
+357.5,
+"Les taux d'intérêt : −4,2. Le seuil est franchi : les données plaident pour la cointégration.",
+"The interest rates: −4.2. The threshold is crossed: the data speak for cointegration."
+],
+[
+367.5,
+"Soyons prudents : sur les 24 dernières années seulement, la preuve est plus faible. Un test n'est jamais une certitude.",
+"Let us be careful: over the last 24 years alone, the evidence is weaker. A test is never a certainty."
+]
+]
+},
+{
+"t": 379.0,
+"fr": "À retenir",
+"en": "Key ideas",
+"b": [
+[
+379.0,
+"Un piège : deux séries qui errent peuvent sembler liées par pur hasard.",
+"One trap: two wandering series can look linked by pure chance."
+],
+[
+387.5,
+"Un réflexe : ne jamais croire un R² élevé sans regarder l'écart.",
+"One habit: never trust a high R² without looking at the gap."
+],
+[
+396.0,
+"Une question : l'écart revient-il, ou s'en va-t-il pour toujours ?",
+"One question: does the gap come back, or does it leave forever?"
+],
+[
+404.5,
+"En 2003, Granger reçoit le prix Nobel d'économie pour la cointégration. Il le partage avec Engle.",
+"In 2003, Granger receives the Nobel prize in economics for cointegration. He shares it with Engle."
+],
+[
+414.5,
+"Et vous, quelle fausse corrélation vous a déjà trompé ?",
+"And you, which false correlation has fooled you?"
+]
+]
+}
+]
+},
+"051": {
+"dur": 425.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Le taux d'intérêt court monte d'un point. Le taux à dix ans suit… mais pas tout de suite.",
+"The short interest rate rises by one point. The ten-year rate follows… but not right away."
+],
+[
+9.0,
+"Quel est l'effet aujourd'hui ? Et l'effet à long terme ?",
+"What is the effect today? And the long-run effect?"
+]
+]
+},
+{
+"t": 24.0,
+"fr": "Un effet qui prend du temps",
+"en": "An effect that takes time",
+"b": [
+[
+24.0,
+"Ouvrez un radiateur dans une pièce froide. La chaleur ne remplit pas la pièce d'un seul coup.",
+"Turn on a radiator in a cold room. The heat does not fill the room all at once."
+],
+[
+34.5,
+"La température garde la mémoire du passé : elle part de sa valeur d'hier, puis monte un peu.",
+"The temperature keeps a memory of the past: it starts from yesterday's value, then rises a little."
+],
+[
+45.0,
+"L'économie réagit souvent ainsi : salaires, prix, consommation, taux. L'effet est étalé dans le temps.",
+"The economy often reacts this way: wages, prices, spending, rates. The effect is spread over time."
+]
+]
+},
+{
+"t": 55.0,
+"fr": "Les pièces du modèle",
+"en": "The parts of the model",
+"b": [
+[
+55.0,
+"AR, pour autorégressif : Y dépend de sa propre valeur passée. C'est la mémoire, notée phi.",
+"AR, for autoregressive: Y depends on its own past value. This is the memory, written phi."
+],
+[
+65.5,
+"DL, pour retards échelonnés : X agit tout de suite, puis encore à la période suivante.",
+"DL, for distributed lags: X acts right away, then again in the next period."
+],
+[
+76.5,
+"Réunissons les deux : voici l'ARDL. On peut ajouter d'autres retards, l'idée reste la même.",
+"Put both together: this is ARDL. More lags can be added; the idea stays the same."
+]
+]
+},
+{
+"t": 86.0,
+"fr": "Le calcul à la main",
+"en": "The calculation by hand",
+"b": [
+[
+86.0,
+"Prenons phi = 0,5, bêta zéro = 0,3 et bêta un = 0,1. X augmente de 1, pour toujours.",
+"Take phi = 0.5, beta zero = 0.3 and beta one = 0.1. X rises by 1, forever."
+],
+[
+96.5,
+"Première période : Y monte de 0,3. Deuxième : la mémoire donne 0,15, plus 0,3, plus 0,1. Total : 0,55.",
+"First period: Y rises by 0.3. Second: memory gives 0.15, plus 0.3, plus 0.1. Total: 0.55."
+],
+[
+107.0,
+"Puis 0,675, puis 0,74… Chaque marche est deux fois plus petite. La courbe s'approche de 0,8.",
+"Then 0.675, then 0.74… Each step is half the size. The curve gets close to 0.8."
+]
+]
+},
+{
+"t": 117.5,
+"fr": "L'effet de long terme",
+"en": "The long-run effect",
+"b": [
+[
+117.5,
+"À long terme, plus rien ne bouge : Y d'hier et Y d'aujourd'hui sont égaux. X aussi est constant.",
+"In the long run, nothing moves any more: yesterday's Y and today's Y are equal. X is constant too."
+],
+[
+128.5,
+"On résout. L'effet total est la somme des bêtas, divisée par un moins phi. Ici : 0,4 sur 0,5, soit 0,8.",
+"Solve. The total effect is the sum of the betas, divided by one minus phi. Here: 0.4 over 0.5, or 0.8."
+],
+[
+139.0,
+"Plus la mémoire est forte, plus l'effet final est grand, et plus il est lent à venir.",
+"The stronger the memory, the larger the final effect, and the slower it is to come."
+]
+]
+},
+{
+"t": 150.0,
+"fr": "Un choc passager",
+"en": "A temporary shock",
+"b": [
+[
+150.0,
+"Et si X n'augmente que pendant une seule période ? L'effet naît, puis s'éteint : 0,3, 0,25, 0,125…",
+"What if X rises for only one period? The effect is born, then fades: 0.3, 0.25, 0.125…"
+],
+[
+160.5,
+"Empilons ces effets passagers. Leur somme donne exactement 0,8 : l'effet de long terme.",
+"Stack these temporary effects. Their sum is exactly 0.8: the long-run effect."
+],
+[
+172.0,
+"Un choc permanent n'est donc qu'une suite de chocs passagers qui s'accumulent.",
+"A permanent shock is just a series of temporary shocks that add up."
+]
+]
+},
+{
+"t": 182.0,
+"fr": "La même équation, vue autrement",
+"en": "The same equation, seen differently",
+"b": [
+[
+182.0,
+"Retirons Y d'hier des deux côtés. À gauche apparaît la variation de Y.",
+"Subtract yesterday's Y from both sides. On the left appears the change in Y."
+],
+[
+193.0,
+"Remplaçons X par sa valeur d'hier plus sa variation, puis regroupons les termes.",
+"Replace X by yesterday's value plus its change, then collect the terms."
+],
+[
+203.5,
+"Factorisons. On retrouve la correction d'erreur : un effet immédiat, et un rappel vers l'équilibre de long terme.",
+"Factorise. We find error correction again: an immediate effect, and a pull back to the long-run equilibrium."
+],
+[
+215.5,
+"Rien n'a été ajouté : c'est la même équation. Elle contient à la fois le court et le long terme.",
+"Nothing was added: it is the same equation. It holds both the short run and the long run."
+]
+]
+},
+{
+"t": 225.0,
+"fr": "Le test des bornes",
+"en": "The bounds test",
+"b": [
+[
+225.0,
+"Mais le long terme existe-t-il vraiment ? On teste si les niveaux d'hier comptent, avec une statistique F.",
+"But does the long run really exist? We test whether yesterday's levels matter, with an F statistic."
+],
+[
+236.0,
+"Problème : le seuil dépend de la nature de X. Il vaut 4,94 si X est stationnaire, 5,73 si X est une marche.",
+"Problem: the threshold depends on the nature of X. It is 4.94 if X is stationary, 5.73 if X is a walk."
+],
+[
+248.0,
+"En 2001, Pesaran, Shin et Smith gardent les deux bornes. Au-dessus : un lien. Au-dessous : pas de preuve. Entre les deux : on ne sait pas.",
+"In 2001, Pesaran, Shin and Smith keep both bounds. Above: a link. Below: no evidence. In between: we cannot tell."
+]
+]
+},
+{
+"t": 260.5,
+"fr": "Un cas réel : du taux court au taux long",
+"en": "A real case: from short to long rate",
+"b": [
+[
+260.5,
+"Reprenons les taux américains, de 1946 à 1991. X : le taux à 3 mois. Y : le taux à 10 ans.",
+"Back to American rates, from 1946 to 1991. X: the 3-month rate. Y: the 10-year rate."
+],
+[
+271.5,
+"Combien de retards garder ? Le critère BIC punit les modèles trop lourds. Le meilleur : un retard pour chacun.",
+"How many lags should we keep? The BIC criterion punishes heavy models. The best one: one lag for each."
+],
+[
+282.0,
+"Les moindres carrés donnent une mémoire très forte : phi = 0,95. L'effet immédiat vaut 0,30.",
+"Least squares gives a very strong memory: phi = 0.95. The immediate effect is 0.30."
+],
+[
+293.0,
+"Bêta un est négatif. Ce n'est pas une erreur : la mémoire conserve déjà presque tout le premier effet.",
+"Beta one is negative. This is not a mistake: the memory already keeps almost all of the first effect."
+],
+[
+303.5,
+"L'effet de long terme : 0,30 moins 0,25, divisé par 0,05. On trouve 0,98, presque un pour un.",
+"The long-run effect: 0.30 minus 0.25, divided by 0.05. We find 0.98, almost one for one."
+]
+]
+},
+{
+"t": 315.0,
+"fr": "La réponse, mois après mois",
+"en": "The response, month after month",
+"b": [
+[
+315.0,
+"Le taux court monte d'un point et y reste. Le taux long réagit de 0,30 dans le mois.",
+"The short rate rises by one point and stays there. The long rate reacts by 0.30 within the month."
+],
+[
+326.0,
+"Un an plus tard : 0,62. Deux ans : 0,78. Cinq ans : 0,95.",
+"One year later: 0.62. Two years: 0.78. Five years: 0.95."
+],
+[
+336.5,
+"La moitié du chemin restant est parcourue tous les 13 mois environ. C'est la demi-vie.",
+"Half of the remaining distance is covered about every 13 months. This is the half-life."
+]
+]
+},
+{
+"t": 347.5,
+"fr": "Le verdict",
+"en": "The verdict",
+"b": [
+[
+347.5,
+"Pour les taux, F vaut 13,9. C'est bien au-dessus des deux bornes : les données soutiennent un lien de long terme.",
+"For the rates, F is 13.9. That is well above both bounds: the data support a long-run link."
+],
+[
+358.0,
+"Et sur 1966–1991 seulement ? F vaut encore 9,4. Le résultat tient.",
+"What about 1966–1991 alone? F is still 9.4. The result holds."
+],
+[
+368.0,
+"Et nos deux marches sans lien, au R² de 0,87 ? F vaut 4,8, juste sous la borne basse. Pas de preuve.",
+"And our two unrelated walks, with an R² of 0.87? F is 4.8, just below the lower bound. No evidence."
+],
+[
+379.0,
+"Attention : ces deux taux réagissent aussi aux mêmes nouvelles. Le modèle décrit une réponse, il ne prouve pas une cause.",
+"Careful: both rates also react to the same news. The model describes a response, it does not prove a cause."
+]
+]
+},
+{
+"t": 391.0,
+"fr": "À retenir",
+"en": "Key ideas",
+"b": [
+[
+391.0,
+"Une mémoire : l'effet d'aujourd'hui se prolonge demain.",
+"One memory: today's effect carries on tomorrow."
+],
+[
+399.5,
+"Deux effets : bêta zéro tout de suite, thêta à long terme.",
+"Two effects: beta zero right away, theta in the long run."
+],
+[
+408.0,
+"Deux bornes : avant de croire au long terme, on vérifie qu'il existe.",
+"Two bounds: before believing in the long run, check that it exists."
+],
+[
+417.0,
+"Et vous, quel effet lent jugez-vous trop tôt ?",
+"And you, which slow effect do you judge too early?"
+]
+]
+}
+]
+},
+"096": {
+"dur": 432.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Qui vient en premier : l'œuf ou la poule ? En 1988, deux économistes ont posé la question… aux statistiques agricoles américaines.",
+"Which came first: the egg or the chicken? In 1988, two economists put the question… to US farm statistics."
+],
+[
+10.5,
+"Et les chiffres ont choisi un camp. L'outil utilisé sert aussi aux banques centrales et aux chercheurs. Voyons comment il décide.",
+"And the numbers picked a side. The tool they used also serves central banks and researchers. Let us see how it decides."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Deux prévisionnistes",
+"en": "Two forecasters",
+"b": [
+[
+28.5,
+"Le premier prévoit y avec son propre passé, rien d'autre. Le second a droit, en plus, au passé de x. Lequel se trompe le moins ?",
+"The first one predicts y from its own past, nothing else. The second one may also use the past of x. Who makes smaller errors?"
+],
+[
+43.5,
+"Si le second fait nettement mieux, on dit que x cause y au sens de Granger. L'idée tient en une phrase : la cause précède et renseigne.",
+"If the second one does clearly better, we say that x Granger-causes y. The idea fits in one sentence: the cause comes first and informs."
+]
+]
+},
+{
+"t": 58.5,
+"fr": "Voir le décalage",
+"en": "Seeing the delay",
+"b": [
+[
+58.5,
+"Regardez ces deux courbes. Quand x bouge, y fait la même chose un peu plus tard. Faisons glisser x vers la droite, date après date…",
+"Look at these two curves. When x moves, y does the same thing a little later. Let us slide x to the right, date by date…"
+],
+[
+73.5,
+"Avec un retard de trois dates, elles se superposent. C'est ce que cherche la méthode : une information arrivée avant, encore utile après.",
+"With a delay of three dates, they overlap. This is what the method looks for: information that arrived earlier and is still useful later."
+]
+]
+},
+{
+"t": 88.5,
+"fr": "À la main : sans x",
+"en": "By hand: without x",
+"b": [
+[
+88.5,
+"Huit prévisions à faire. Sans x, le mieux est de prendre la moitié de la valeur précédente de y. On note chaque erreur.",
+"Eight forecasts to make. Without x, the best is to take half of the previous value of y. We write down each error."
+],
+[
+104.0,
+"On met les erreurs au carré, puis on additionne : 1 + 0 + 0,25 + 2,25 + 2,25 + 4 + 6,25 + 4 = 20. Retenons ce nombre.",
+"We square the errors, then add them up: 1 + 0 + 0.25 + 2.25 + 2.25 + 4 + 6.25 + 4 = 20. Let us keep this number."
+]
+]
+},
+{
+"t": 119.5,
+"fr": "À la main : avec x",
+"en": "By hand: with x",
+"b": [
+[
+119.5,
+"Ajoutons maintenant la valeur précédente de x. La meilleure formule devient : la moitié de y, plus x. Les prévisions se rapprochent.",
+"Now let us add the previous value of x. The best formula becomes: half of y, plus x. The forecasts get closer."
+],
+[
+135.0,
+"Le total des erreurs au carré tombe de 20 à 8. Le passé de x a effacé 60 % de l'erreur. Mais est-ce une vraie aide ou de la chance ?",
+"The total of squared errors falls from 20 to 8. The past of x wiped out 60% of the error. But is it real help or luck?"
+]
+]
+},
+{
+"t": 150.5,
+"fr": "Le gain est toujours positif",
+"en": "The gain is always positive",
+"b": [
+[
+150.5,
+"Attention : ajouter une variable, même absurde, ne peut jamais augmenter l'erreur. Au pire, l'ordinateur lui donne un coefficient nul.",
+"Careful: adding a variable, even an absurd one, can never increase the error. At worst, the computer gives it a zero coefficient."
+],
+[
+166.0,
+"L'erreur minimale est au fond de la vallée. Avec b libre, on cherche plus largement : on descend toujours au moins aussi bas.",
+"The smallest error lies at the bottom of the valley. With b free, we search more widely: we always go at least as low."
+]
+]
+},
+{
+"t": 181.5,
+"fr": "Le test de Fisher",
+"en": "Fisher's test",
+"b": [
+[
+181.5,
+"Il faut donc comparer le gain à l'erreur qui reste. Le gain vaut 12. L'erreur restante, 8, se partage entre 8 − 2 = 6 degrés de liberté.",
+"So we must compare the gain with the error that remains. The gain is 12. The remaining error, 8, is shared among 8 − 2 = 6 degrees of freedom."
+],
+[
+197.0,
+"F = 9. Si x était inutile, F dépasserait 5,99 une fois sur vingt seulement. Ici, il le dépasse : le gain n'est sans doute pas un hasard.",
+"F = 9. If x were useless, F would exceed 5.99 only one time in twenty. Here, it does exceed it: the gain is probably not luck."
+]
+]
+},
+{
+"t": 212.5,
+"fr": "Vérifions sur un monde connu",
+"en": "Checking on a known world",
+"b": [
+[
+212.5,
+"Fabriquons 4 000 mondes où x agit sur y une date plus tard, et jamais l'inverse. Le test doit trouver le bon sens de la flèche.",
+"Let us make 4,000 worlds where x acts on y one date later, and never the reverse. The test must find the right direction of the arrow."
+],
+[
+227.5,
+"De x vers y : détecté 99 fois sur 100. De y vers x : 5 fois sur 100, l'erreur annoncée. La méthode voit le sens du temps.",
+"From x to y: detected 99 times out of 100. From y to x: 5 times out of 100, the announced error. The method sees the direction of time."
+]
+]
+},
+{
+"t": 242.5,
+"fr": "Le vrai cas : l'œuf et la poule",
+"en": "The real case: egg and chicken",
+"b": [
+[
+242.5,
+"Voici les données américaines, de 1930 à 1983 : la production d'œufs et le nombre de poules. À l'œil, difficile de dire qui suit qui.",
+"Here are the US data, from 1930 to 1983: egg production and the number of chickens. By eye, it is hard to tell who follows whom."
+],
+[
+257.5,
+"Leur corrélation n'est que de − 0,19. Posons donc les deux questions : les œufs passés aident-ils à prévoir les poules ? Et l'inverse ?",
+"Their correlation is only −0.19. So let us ask both questions: do past eggs help predict the chickens? And the reverse?"
+]
+]
+},
+{
+"t": 272.5,
+"fr": "Le verdict",
+"en": "The verdict",
+"b": [
+[
+272.5,
+"On compare avec deux années de passé. Les œufs réduisent de 27 % l'erreur sur les poules : F = 8,8, bien au-dessus du seuil de 3,2.",
+"We compare using two years of past. Eggs cut the error on chickens by 27%: F = 8.8, well above the threshold of 3.2."
+],
+[
+288.0,
+"Les poules, elles, n'aident presque pas à prévoir les œufs : F = 0,9. Selon Granger, l'œuf vient en premier ! Énigme résolue ?",
+"Chickens barely help predict eggs: F = 0.9. According to Granger, the egg comes first! Riddle solved?"
+]
+]
+},
+{
+"t": 303.5,
+"fr": "Solide ou fragile ?",
+"en": "Solid or fragile?",
+"b": [
+[
+303.5,
+"Avec une seule année de passé, le lien disparaît : p = 0,28. Avec deux à six, il est net. Le nombre de retards compte : montrez-les tous.",
+"With only one year of past, the link vanishes: p = 0.28. With two to six, it is clear. The number of lags matters: show them all."
+],
+[
+319.0,
+"Autre contrôle : ces séries ressemblent à des marches au hasard. On refait tout sur les variations annuelles : même verdict, à tous les retards.",
+"Another check: these series look like random walks. We redo everything on yearly changes: same verdict, at every lag."
+]
+]
+},
+{
+"t": 334.5,
+"fr": "Piège 1 : la cause cachée",
+"en": "Trap 1: the hidden cause",
+"b": [
+[
+334.5,
+"Le coq chante, puis le soleil se lève. Le chant aide à prévoir l'aube… mais il ne la provoque pas ! La rotation de la Terre commande les deux.",
+"The rooster crows, then the sun rises. The crowing helps predict dawn… but it does not cause it! The Earth's rotation drives both."
+],
+[
+350.0,
+"Simulons : z agit sur x, puis plus tard sur y. Le test accuse x 100 fois sur 100. Dès qu'on ajoute le passé de z, il se tait : 4 %.",
+"Let us simulate: z acts on x, then later on y. The test accuses x 100 times out of 100. Once we add the past of z, it goes silent: 4%."
+]
+]
+},
+{
+"t": 365.5,
+"fr": "Piège 2 : prévoir n'est pas causer",
+"en": "Trap 2: predicting is not causing",
+"b": [
+[
+365.5,
+"Les cartes de vœux arrivent avant Noël, chaque année. Elles le prévoient parfaitement. Causent-elles Noël ? Non : on les envoie parce qu'il approche.",
+"Greeting cards arrive before Christmas, every year. Do they cause Christmas? No: we send them because it is coming."
+],
+[
+380.5,
+"En économie, les gens anticipent : la bourse bouge avant la récession. Le test dit qui informe, pas qui agit. Pour agir, il faut une expérience.",
+"In economics, people anticipate: the stock market moves before the recession. The test says who informs, not who acts."
+]
+]
+},
+{
+"t": 395.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+395.5,
+"x cause y au sens de Granger si son passé améliore la prévision de y.",
+"x Granger-causes y if its past improves the forecast of y."
+],
+[
+405.0,
+"Le test de Fisher dit si le gain dépasse ce que donnerait le hasard.",
+"Fisher's test tells whether the gain exceeds what luck would give."
+],
+[
+414.5,
+"Le piège : informer n'est pas agir. Cherchez la cause cachée.",
+"The trap: informing is not acting. Look for the hidden cause."
+],
+[
+424.0,
+"Alors, l'œuf ou la poule ? Votre avis en commentaire !",
+"So, the egg or the chicken? Tell us in the comments!"
+]
+]
+}
+]
+},
+"064": {
+"dur": 439.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Le prix du pétrole bondit de 10 %. Le mois suivant, les transports suivent. Puis les prix, puis tout le reste…",
+"The price of oil jumps by 10%. The next month, transport follows. Then prices, then everything else…"
+],
+[
+10.5,
+"Un choc se propage comme une onde. Peut-on mesurer sa force, sa durée, et le moment où elle est la plus haute ?",
+"A shock spreads like a wave. Can we measure its strength, its duration, and the moment when it peaks?"
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Tout dépend de tout, avec un mois de retard",
+"en": "Everything depends on everything, one month later",
+"b": [
+[
+28.5,
+"Deux variables, en variation mensuelle : le pétrole et les transports. Chacune garde 60 % de son propre élan. Exemple construit.",
+"Two variables, as monthly changes: oil and transport. Each keeps 60% of its own momentum. A made-up example."
+],
+[
+41.5,
+"Et chacune transmet 20 % de son mouvement à l'autre. Quatre nombres suffisent : on les range dans une matrice A.",
+"And each passes 20% of its movement to the other. Four numbers are enough: we store them in a matrix A."
+],
+[
+54.0,
+"C'est un VAR, un modèle vectoriel autorégressif : aujourd'hui dépend d'hier, plus un choc imprévu.",
+"This is a VAR, a vector autoregressive model: today depends on yesterday, plus an unexpected shock."
+]
+]
+},
+{
+"t": 65.0,
+"fr": "À la main : lancer le choc",
+"en": "By hand: launching the shock",
+"b": [
+[
+65.0,
+"Au mois 0, le pétrole fait +10, les transports 0. Mois 1 : 0,6 fois 10 donne 6, et 0,2 fois 10 donne 2.",
+"In month 0, oil does +10, transport 0. Month 1: 0.6 times 10 gives 6, and 0.2 times 10 gives 2."
+],
+[
+77.0,
+"Mois 2 : le pétrole fait 3,6 plus 0,4, soit 4. Les transports : 1,2 plus 1,2, soit 2,4. Ils montent encore !",
+"Month 2: oil does 3.6 plus 0.4, that is 4. Transport: 1.2 plus 1.2, that is 2.4. It is still rising!"
+],
+[
+90.0,
+"Mois 3 : 2,88 et 2,24. Même règle à chaque pas. Il suffit de multiplier par la matrice, encore et encore.",
+"Month 3: 2.88 and 2.24. The same rule at each step. We just multiply by the matrix, again and again."
+]
+]
+},
+{
+"t": 101.0,
+"fr": "La fonction de réponse",
+"en": "The impulse response function",
+"b": [
+[
+101.0,
+"Continuons dix mois. La courbe du transport ne démarre pas en haut : elle monte, culmine au mois 2, puis redescend.",
+"Let us continue for ten months. The transport curve does not start at the top: it rises, peaks in month 2, then comes down."
+],
+[
+113.5,
+"Cette courbe s'appelle la fonction de réponse à un choc. Elle dit combien, quand, et combien de temps.",
+"This curve is called the impulse response function. It says how much, when, and for how long."
+],
+[
+126.0,
+"Et si l'on additionne tous les mois ? Le pétrole aura pris 33 %, et les transports 17 %. L'onde s'éteint, mais les prix restent hauts.",
+"And if we add up all the months? Oil will have gained 33%, and transport 17%. The wave dies out, but prices stay high."
+]
+]
+},
+{
+"t": 138.0,
+"fr": "La géométrie : deux directions secrètes",
+"en": "The geometry: two secret directions",
+"b": [
+[
+138.0,
+"Plaçons le point (pétrole, transports) dans un plan. À chaque mois, la matrice le déplace. Il glisse vers la diagonale, puis vers zéro.",
+"Place the point (oil, transport) in a plane. Each month, the matrix moves it. It slides towards the diagonal, then towards zero."
+],
+[
+151.0,
+"Il existe deux directions où la matrice ne fait que rétrécir : par 0,8 sur une diagonale, par 0,4 sur l'autre. Ce sont les valeurs propres.",
+"There are two directions where the matrix only shrinks: by 0.8 along one diagonal, by 0.4 along the other. These are the eigenvalues."
+]
+]
+},
+{
+"t": 164.0,
+"fr": "La preuve : pourquoi l'onde s'éteint",
+"en": "The proof: why the wave dies out",
+"b": [
+[
+164.0,
+"Coupons le choc en deux morceaux, un par direction : 10 et 0, c'est cinq fois (1, 1) plus cinq fois (1, −1).",
+"Split the shock into two pieces, one per direction: 10 and 0 is five times (1, 1) plus five times (1, −1)."
+],
+[
+176.5,
+"Appliquer A pendant h mois, c'est multiplier chaque morceau par 0,8 ou 0,4, h fois. On obtient une formule exacte.",
+"Applying A for h months means multiplying each piece by 0.8 or 0.4, h times. We get an exact formula."
+],
+[
+189.5,
+"Les deux nombres sont plus petits que 1 : leurs puissances tendent vers zéro. L'onde s'éteint : le VAR est stable.",
+"Both numbers are smaller than 1: their powers go to zero. The wave dies out: the VAR is stable."
+]
+]
+},
+{
+"t": 201.0,
+"fr": "Le cercle de la stabilité",
+"en": "The circle of stability",
+"b": [
+[
+201.0,
+"Les valeurs propres peuvent aussi être complexes : la réponse oscille en spirale. Tout dépend de leur place par rapport au cercle de rayon 1.",
+"The eigenvalues can also be complex: the response oscillates in a spiral. Everything depends on where they sit relative to the circle of radius 1."
+],
+[
+214.0,
+"Dedans, le choc s'éteint. Sur le cercle, il ne meurt jamais. Dehors, il explose : le modèle n'a plus de sens.",
+"Inside, the shock dies out. On the circle, it never dies. Outside, it explodes: the model no longer makes sense."
+]
+]
+},
+{
+"t": 227.5,
+"fr": "Estimer le modèle, et le payer",
+"en": "Estimating the model, and paying for it",
+"b": [
+[
+227.5,
+"Pour estimer un VAR, une régression ordinaire par équation suffit. Mais chaque variable ajoutée coûte cher.",
+"To estimate a VAR, one ordinary regression per equation is enough. But every added variable is expensive."
+],
+[
+240.0,
+"Deux variables et 2 mois de mémoire : 10 coefficients. Sept variables et 12 mois : 595 ! Il faut rester sobre.",
+"Two variables and 2 months of memory: 10 coefficients. Seven variables and 12 months: 595! We must stay frugal."
+]
+]
+},
+{
+"t": 253.0,
+"fr": "Le piège : des chocs emmêlés",
+"en": "The trap: tangled shocks",
+"b": [
+[
+253.0,
+"Les surprises des deux équations arrivent ensemble : le nuage est penché. Quel choc est venu en premier ?",
+"The surprises of the two equations arrive together: the cloud is tilted. Which shock came first?"
+],
+[
+266.0,
+"Une réponse classique : fixer un ordre. Le pétrole bouge d'abord ; les autres prix réagissent le mois même, mais pas l'inverse.",
+"A classic answer: fix an order. Oil moves first; other prices react within the month, but not the other way around."
+],
+[
+279.0,
+"En calcul, c'est la factorisation de Cholesky : une matrice triangulaire B, dont le zéro porte toute l'hypothèse.",
+"In computation, this is the Cholesky factorization: a triangular matrix B, whose zero carries the whole assumption."
+]
+]
+},
+{
+"t": 291.5,
+"fr": "Les vraies données : pétrole et prix américains",
+"en": "The real data: oil and US prices",
+"b": [
+[
+291.5,
+"De 1986 à 2019, mois par mois : le prix du pétrole américain, et les prix à la consommation aux États-Unis.",
+"From 1986 to 2019, month by month: the price of American oil, and consumer prices in the United States."
+],
+[
+304.0,
+"Le pétrole est trente fois plus agité. Mais regardez 2008 : quand il s'effondre, les prix à la consommation plongent aussi.",
+"Oil is about thirty times more restless. But look at 2008: when it collapses, consumer prices dive too."
+]
+]
+},
+{
+"t": 317.0,
+"fr": "La réponse mesurée",
+"en": "The measured response",
+"b": [
+[
+317.0,
+"Voici un choc de +10 % sur le pétrole. Son prix monte encore un peu, puis se stabilise vers +13 %.",
+"Here is a +10% shock on oil. Its price rises a little more, then settles around +13%."
+],
+[
+330.0,
+"Les prix à la consommation, eux, montent de 0,13 % tout de suite, puis de 0,37 % au total. L'essentiel arrive en trois mois.",
+"Consumer prices rise by 0.13% at once, then by 0.37% in total. Most of it arrives within three months."
+],
+[
+343.0,
+"La bande montre l'incertitude à 90 % : entre 0,29 et 0,45 %. C'est petit, mais c'est toute la consommation d'un pays.",
+"The band shows the 90% uncertainty: between 0.29 and 0.45%. It is small, but it is the whole consumption of a country."
+]
+]
+},
+{
+"t": 355.0,
+"fr": "Quelle part de l'inflation vient du pétrole ?",
+"en": "How much of inflation comes from oil?",
+"b": [
+[
+355.0,
+"Le VAR sait aussi partager les surprises. À un an, 41 % des mouvements imprévus de l'inflation viennent des chocs pétroliers.",
+"The VAR can also split the surprises. At one year, 41% of the unexpected movements of inflation come from oil shocks."
+],
+[
+368.0,
+"Et le passé du pétrole aide à prévoir les prix. L'inverse n'est pas établi. On parle de causalité au sens de Granger : c'est de la prévision.",
+"And past oil helps to forecast prices. The reverse is not established. We call this Granger causality: it is about forecasting."
+]
+]
+},
+{
+"t": 381.0,
+"fr": "Le résultat est-il solide ?",
+"en": "Is the result robust?",
+"b": [
+[
+381.0,
+"Changeons la période. Avant 2000, la réponse est de 0,23 % ; après, de 0,42 %. Avec 12 mois de mémoire : 0,43 %.",
+"Change the period. Before 2000, the response is 0.23%; after, 0.42%. With 12 months of memory: 0.43%."
+],
+[
+394.0,
+"Mais inversons l'ordre, avec les prix en premier : la réponse tombe à 0,18 %. Moitié moins ! L'ordre est une hypothèse, à défendre.",
+"But reverse the order, with prices first: the response falls to 0.18%. Half as much! The order is an assumption, to be defended."
+]
+]
+},
+{
+"t": 407.0,
+"fr": "À retenir",
+"en": "Key ideas",
+"b": [
+[
+407.0,
+"Une idée : chaque variable dépend du passé de toutes les autres.",
+"One idea: each variable depends on the past of all the others."
+],
+[
+415.0,
+"Un calcul : multiplier par la matrice, mois après mois, pour suivre l'onde.",
+"One computation: multiply by the matrix, month after month, to follow the wave."
+],
+[
+423.0,
+"Deux conditions : des valeurs propres dans le cercle, et un ordre des chocs que l'on sait défendre.",
+"Two conditions: eigenvalues inside the circle, and an order of shocks that we can defend."
+],
+[
+431.5,
+"Et vous, quel choc aimeriez-vous suivre dans votre pays ?",
+"And you, which shock would you like to follow in your country?"
+]
+]
+}
+]
+},
+"065": {
+"dur": 448.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Voici les mouvements du pétrole, jour après jour. Des mois calmes… puis la tempête, qui dure des semaines.",
+"Here are the movements of oil, day after day. Months of calm… then the storm, which lasts for weeks."
+],
+[
+10.5,
+"On ne sait pas prédire si demain sera en hausse ou en baisse. Mais on peut prédire si demain sera agité.",
+"We cannot predict whether tomorrow will go up or down. But we can predict whether tomorrow will be rough."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Le sens est imprévisible, l'agitation ne l'est pas",
+"en": "The direction is unpredictable, the turbulence is not",
+"b": [
+[
+28.5,
+"Hier et aujourd'hui se ressemblent-ils ? Pour les variations du pétrole, la corrélation est presque nulle. Le sens ne se devine pas.",
+"Are yesterday and today alike? For oil changes, the correlation is almost zero. The direction cannot be guessed."
+],
+[
+41.5,
+"Mais oublions le signe, et gardons la taille du mouvement. La corrélation est nette, encore visible un mois et demi plus tard.",
+"But forget the sign, and keep the size of the movement. The correlation is clear, still visible a month and a half later."
+],
+[
+54.5,
+"C'est le regroupement de volatilité : les gros mouvements appellent les gros mouvements.",
+"This is volatility clustering: big movements call for big movements."
+]
+]
+},
+{
+"t": 64.0,
+"fr": "La recette : trois ingrédients",
+"en": "The recipe: three ingredients",
+"b": [
+[
+64.0,
+"L'agitation de demain, c'est une variance, σ². On la fabrique avec un socle ω, qui ne bouge jamais…",
+"Tomorrow's turbulence is a variance, σ². We build it with a base ω, which never moves…"
+],
+[
+77.0,
+"…plus une part du choc du jour, au carré, plus une part de l'agitation d'aujourd'hui. C'est tout.",
+"…plus a share of today's shock, squared, plus a share of today's turbulence. That is all."
+],
+[
+90.0,
+"Robert Engle ouvre la voie en 1982, avec le modèle ARCH. Tim Bollerslev ajoute la mémoire en 1986 : c'est le GARCH.",
+"Robert Engle opens the way in 1982, with the ARCH model. Tim Bollerslev adds the memory in 1986: this is GARCH."
+]
+]
+},
+{
+"t": 101.0,
+"fr": "À la main : le risque de demain",
+"en": "By hand: tomorrow's risk",
+"b": [
+[
+101.0,
+"Exemple construit : ω = 0,4, α = 0,1, β = 0,8. Aujourd'hui, σ² vaut 4, soit des mouvements typiques de 2 %.",
+"A made-up example: ω = 0.4, α = 0.1, β = 0.8. Today, σ² is 4, that is, typical movements of 2%."
+],
+[
+113.5,
+"Le marché chute de 6 %. Calculons : 0,4, plus 0,1 fois 36, plus 0,8 fois 4. Total : 7,2. Demain, σ passe à 2,7 %.",
+"The market falls by 6%. Compute: 0.4, plus 0.1 times 36, plus 0.8 times 4. Total: 7.2. Tomorrow, σ goes to 2.7%."
+],
+[
+126.5,
+"Le lendemain est calme : +1 %. On recommence : 0,4 plus 0,1 plus 5,76, soit 6,26. La peur redescend, mais lentement.",
+"The next day is calm: +1%. We start again: 0.4 plus 0.1 plus 5.76, that is 6.26. Fear comes down, but slowly."
+]
+]
+},
+{
+"t": 139.5,
+"fr": "Le retour au calme",
+"en": "The return to calm",
+"b": [
+[
+139.5,
+"Et ensuite ? Si plus rien ne se passe d'anormal, la variance prévue redescend vers un niveau de croisière : 4.",
+"And then? If nothing abnormal happens, the forecast variance comes back down to a cruising level: 4."
+],
+[
+152.0,
+"Ce niveau se calcule : ω divisé par 1 moins α moins β, soit 0,4 sur 0,1. Et chaque jour, il reste 90 % de l'écart.",
+"This level can be computed: ω divided by 1 minus α minus β, that is 0.4 over 0.1. And each day, 90% of the gap remains."
+],
+[
+164.5,
+"La moitié du choc est oubliée en 6,6 jours. C'est la demi-vie, comme pour un corps radioactif.",
+"Half of the shock is forgotten in 6.6 days. This is the half-life, as for a radioactive substance."
+]
+]
+},
+{
+"t": 175.0,
+"fr": "La preuve",
+"en": "The proof",
+"b": [
+[
+175.0,
+"Le carré du choc vaut, en moyenne, la variance. Remplaçons : la prévision d'après-demain ne dépend que de celle de demain.",
+"On average, the squared shock equals the variance. Substitute: the forecast for two days ahead depends only on tomorrow's."
+],
+[
+187.5,
+"Retirons le niveau de croisière de chaque côté. Il reste une suite géométrique de raison α + β.",
+"Subtract the cruising level on each side. What remains is a geometric sequence of ratio α + β."
+],
+[
+200.0,
+"Si α + β est plus petit que 1, l'écart fond vers zéro. À 1, la peur ne s'oublie jamais : le niveau de croisière n'existe plus.",
+"If α + β is smaller than 1, the gap melts to zero. At 1, fear is never forgotten: the cruising level no longer exists."
+]
+]
+},
+{
+"t": 212.0,
+"fr": "Nerveux ou tenace ?",
+"en": "Jumpy or stubborn?",
+"b": [
+[
+212.0,
+"Prenons les mêmes hasards, et changeons les réglages. Avec un α fort, le marché est nerveux : il bondit, puis oublie vite.",
+"Take the same random draws, and change the settings. With a high α, the market is jumpy: it leaps, then forgets fast."
+],
+[
+225.0,
+"Avec un β fort, il est tenace : l'agitation monte peu, mais s'installe pour longtemps.",
+"With a high β, it is stubborn: turbulence rises little, but settles in for a long time."
+]
+]
+},
+{
+"t": 238.0,
+"fr": "Les jours impossibles",
+"en": "The impossible days",
+"b": [
+[
+238.0,
+"Avec une cloche de Gauss, un mouvement de plus de 4 écarts-types devrait arriver moins d'une fois en 6 287 jours.",
+"With a bell curve, a movement of more than 4 standard deviations should happen less than once in 6,287 days."
+],
+[
+251.0,
+"Le pétrole en a connu 30 ! La cloche unique ignore qu'il y a des jours calmes et des jours de tempête.",
+"Oil had 30 of them! A single bell ignores that there are calm days and stormy days."
+],
+[
+263.5,
+"Divisons chaque jour par sa propre volatilité, celle du GARCH. Il n'en reste que 21. Mieux, mais pas parfait.",
+"Divide each day by its own volatility, the one from GARCH. Only 21 remain. Better, but not perfect."
+]
+]
+},
+{
+"t": 276.0,
+"fr": "Trouver les réglages : gravir la montagne",
+"en": "Finding the settings: climbing the mountain",
+"b": [
+[
+276.0,
+"Comment choisir α et β ? On note chaque couple par sa vraisemblance : la chance qu'il donne aux données observées.",
+"How do we choose α and β? We score each pair by its likelihood: the chance it gives to the observed data."
+],
+[
+289.0,
+"Puis l'ordinateur grimpe jusqu'au sommet. Pour le pétrole : α = 0,09 et β = 0,90. Tout près de la limite α + β = 1.",
+"Then the computer climbs to the summit. For oil: α = 0.09 and β = 0.90. Very close to the limit α + β = 1."
+]
+]
+},
+{
+"t": 302.0,
+"fr": "Le vrai cas : 26 ans de pétrole",
+"en": "The real case: 26 years of oil",
+"b": [
+[
+302.0,
+"Voici la volatilité du Brent, jour par jour. Un jour ordinaire : environ 2 %. En avril 2020, en pleine pandémie : 25 % !",
+"Here is the volatility of Brent, day by day. An ordinary day: about 2%. In April 2020, during the pandemic: 25%!"
+],
+[
+315.0,
+"Avec α + β = 0,995, la mémoire est immense : il faut 126 jours de marché, environ six mois, pour oublier la moitié d'un choc.",
+"With α + β = 0.995, the memory is huge: it takes 126 trading days, about six months, to forget half of a shock."
+]
+]
+},
+{
+"t": 328.0,
+"fr": "À quoi ça sert : fixer la limite de perte",
+"en": "What it is for: setting the loss limit",
+"b": [
+[
+328.0,
+"Une banque veut un seuil de perte dépassé 1 jour sur 20 seulement. Règle fixe : 3,7 % tous les jours. Règle GARCH : elle respire.",
+"A bank wants a loss limit exceeded only 1 day in 20. Fixed rule: 3.7% every day. GARCH rule: it breathes."
+],
+[
+341.0,
+"Réglées avant 2013 et jugées après, les deux règles font 4,8 % et 4,9 % de dépassements. À égalité ? Non.",
+"Tuned before 2013 and judged after, both rules give 4.8% and 4.9% of breaches. A tie? No."
+],
+[
+353.5,
+"En 2020, la règle fixe est dépassée 12 % des jours ; le GARCH, 7 %. La règle fixe échoue quand on en a besoin.",
+"In 2020, the fixed rule is breached on 12% of days; GARCH, on 7%. The fixed rule fails when we need it."
+]
+]
+},
+{
+"t": 366.0,
+"fr": "Pétrole ou Bitcoin ?",
+"en": "Oil or Bitcoin?",
+"b": [
+[
+366.0,
+"Même modèle, autre marché. Le Bitcoin bouge plus : 3,6 % par jour, contre 2,7 % pour le pétrole.",
+"Same model, another market. Bitcoin moves more: 3.6% per day, against 2.7% for oil."
+],
+[
+379.0,
+"Mais il oublie plus vite : la moitié d'un choc s'efface en 22 jours, au lieu de 126 pour le pétrole.",
+"But it forgets faster: half of a shock fades in 22 days, instead of 126 for oil."
+]
+]
+},
+{
+"t": 391.5,
+"fr": "Ce que le GARCH ne sait pas faire",
+"en": "What GARCH cannot do",
+"b": [
+[
+391.5,
+"Il ne prédit pas la tempête. Il ne la voit que quand le premier choc est tombé. En avril 2020, il a réagi le lendemain.",
+"It does not predict the storm. It only sees it once the first shock has hit. In April 2020, it reacted the next day."
+],
+[
+404.5,
+"Et il traite une hausse et une baisse de la même façon. D'autres versions, comme EGARCH ou GJR, corrigent cette symétrie.",
+"And it treats a rise and a fall in the same way. Other versions, such as EGARCH or GJR, correct this symmetry."
+]
+]
+},
+{
+"t": 417.0,
+"fr": "À retenir",
+"en": "Key ideas",
+"b": [
+[
+417.0,
+"Une idée : on ne prévoit pas le sens, mais on prévoit l'agitation.",
+"One idea: we do not forecast the direction, but we forecast the turbulence."
+],
+[
+425.0,
+"Un calcul : un socle, le choc du jour, et la mémoire d'hier.",
+"One computation: a base, today's shock, and yesterday's memory."
+],
+[
+433.0,
+"Un nombre : α + β. Près de 1, la peur s'oublie très lentement.",
+"One number: α + β. Close to 1, fear is forgotten very slowly."
+],
+[
+441.0,
+"Et vous, quel marché vous semble le plus nerveux ?",
+"And you, which market seems the most jumpy to you?"
+]
+]
+}
+]
+},
+"066": {
+"dur": 434.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Votre téléphone affiche une position. Mais chaque mesure GPS tremble de plusieurs mètres. Où êtes-vous vraiment ?",
+"Your phone shows a position. But each GPS reading shakes by several meters. Where are you really?"
+],
+[
+10.5,
+"Un petit calcul, répété chaque seconde, retrouve la route cachée sous le bruit. Il a guidé les fusées, et il est dans votre poche.",
+"One small computation, repeated every second, finds the hidden road beneath the noise. It guided rockets, and it is in your pocket."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Deux sources, deux doutes",
+"en": "Two sources, two doubts",
+"b": [
+[
+28.5,
+"Une voiture roule. Le calcul dit : d'après sa vitesse, elle est à 100 mètres. Mais il est peu sûr : sa variance vaut 12.",
+"A car is moving. The computation says: given its speed, it is at 100 meters. But it is not very sure: its variance is 12."
+],
+[
+41.5,
+"Le GPS dit : 108 mètres. Il est plus précis : sa variance vaut 4. Exemple construit. Qui croire ?",
+"The GPS says: 108 meters. It is more precise: its variance is 4. A made-up example. Who should we believe?"
+],
+[
+54.0,
+"Ni l'un, ni l'autre : on mélange les deux. Toute la question est le dosage.",
+"Neither one, nor the other: we blend both. The whole question is the dose."
+]
+]
+},
+{
+"t": 63.5,
+"fr": "À la main : le dosage",
+"en": "By hand: the dose",
+"b": [
+[
+63.5,
+"La part donnée à la mesure s'appelle le gain K. C'est le doute du calcul, divisé par le doute total : 12 sur 16, soit 0,75.",
+"The share given to the reading is called the gain K. It is the doubt of the computation, divided by the total doubt: 12 over 16, that is 0.75."
+],
+[
+76.0,
+"Le GPS nous surprend de 8 mètres. On corrige de trois quarts : 100 plus 6, soit 106 mètres.",
+"The GPS surprises us by 8 meters. We correct by three quarters: 100 plus 6, that is 106 meters."
+],
+[
+88.5,
+"Et le nouveau doute ? Un quart de 12 : 3. C'est moins que chacune des deux sources. Mélanger rend plus sûr.",
+"And the new doubt? One quarter of 12: 3. This is less than either source. Blending makes us more certain."
+]
+]
+},
+{
+"t": 100.5,
+"fr": "La preuve : aucun autre dosage ne fait mieux",
+"en": "The proof: no other dose does better",
+"b": [
+[
+100.5,
+"Essayons tous les dosages. L'erreur du mélange a pour variance une somme : une part du doute du calcul, une part du doute du GPS.",
+"Try all doses. The error of the blend has a variance that is a sum: a share of the computation's doubt, a share of the GPS's doubt."
+],
+[
+113.0,
+"C'est une parabole. Sa dérivée s'annule en un seul point : le doute du calcul sur le doute total.",
+"It is a parabola. Its derivative is zero at a single point: the computation's doubt over the total doubt."
+],
+[
+125.5,
+"Au fond de la parabole : K = 0,75, et une variance de 3. C'est le plus petit doute possible.",
+"At the bottom of the parabola: K = 0.75, and a variance of 3. This is the smallest possible doubt."
+]
+]
+},
+{
+"t": 136.5,
+"fr": "Les précisions s'additionnent",
+"en": "Precisions add up",
+"b": [
+[
+136.5,
+"Une autre façon de voir : la précision, c'est l'inverse de la variance. Un douzième pour le calcul, un quart pour le GPS.",
+"Another way to see it: precision is the inverse of variance. One twelfth for the computation, one quarter for the GPS."
+],
+[
+149.0,
+"Un douzième plus trois douzièmes, cela fait un tiers. Les précisions s'additionnent : chaque mesure, même mauvaise, aide un peu.",
+"One twelfth plus three twelfths makes one third. Precisions add up: each reading, even a poor one, helps a little."
+]
+]
+},
+{
+"t": 161.5,
+"fr": "Le cycle : prédire, puis corriger",
+"en": "The cycle: predict, then correct",
+"b": [
+[
+161.5,
+"La voiture avance. On prédit : 106 plus 10, soit 116 mètres. Mais la route réserve des imprévus : le doute remonte de 3 à 4.",
+"The car moves on. We predict: 106 plus 10, that is 116 meters. But the road has surprises: the doubt goes back up from 3 to 4."
+],
+[
+174.5,
+"Puis on corrige : le GPS dit 112. Le gain vaut 4 sur 8, soit la moitié. Nouvelle position : 114 mètres, et un doute de 2.",
+"Then we correct: the GPS says 112. The gain is 4 over 8, that is one half. New position: 114 meters, and a doubt of 2."
+],
+[
+187.5,
+"Prédire, corriger, recommencer. Pas besoin de garder le passé : tout tient dans deux nombres, la position et le doute.",
+"Predict, correct, start again. No need to keep the past: everything fits in two numbers, the position and the doubt."
+]
+]
+},
+{
+"t": 198.5,
+"fr": "Le gain trouve son équilibre",
+"en": "The gain finds its balance",
+"b": [
+[
+198.5,
+"Suivons le doute. À chaque prédiction, il monte. À chaque mesure, il descend. Des dents de scie, de plus en plus régulières.",
+"Let us follow the doubt. With each prediction, it goes up. With each reading, it goes down. A sawtooth, more and more regular."
+],
+[
+211.5,
+"Le gain passe de 0,75 à 0,5, puis 0,43… et se fixe à 0,39. Le filtre a appris à qui faire confiance, et dans quelle proportion.",
+"The gain goes from 0.75 to 0.5, then 0.43… and settles at 0.39. The filter has learned whom to trust, and in what proportion."
+]
+]
+},
+{
+"t": 224.5,
+"fr": "En deux dimensions, et dans un tunnel",
+"en": "In two dimensions, and in a tunnel",
+"b": [
+[
+224.5,
+"Sur une vraie route, le filtre suit la position et la vitesse, que personne ne mesure. L'ellipse montre son doute. Simulation.",
+"On a real road, the filter tracks the position and the speed, which nobody measures. The ellipse shows its doubt. Simulation."
+],
+[
+237.5,
+"Voici un tunnel : plus de GPS pendant 10 secondes. Le filtre continue sur sa lancée. L'ellipse gonfle, puis se resserre à la sortie.",
+"Here is a tunnel: no GPS for 10 seconds. The filter keeps going on its momentum. The ellipse swells, then tightens at the exit."
+],
+[
+250.5,
+"Bilan : une erreur typique de 3,6 mètres pour le GPS, et de 1,9 mètre pour le filtre.",
+"Result: a typical error of 3.6 meters for the GPS, and 1.9 meters for the filter."
+]
+]
+},
+{
+"t": 260.0,
+"fr": "Trop crédule, ou trop têtu",
+"en": "Too gullible, or too stubborn",
+"b": [
+[
+260.0,
+"Tout dépend d'un réglage : combien la réalité peut-elle bouger entre deux mesures ? Trop, et le filtre croit tout : il copie le bruit.",
+"Everything depends on one setting: how much can reality move between two readings? Too much, and the filter believes everything: it copies the noise."
+],
+[
+273.0,
+"Pas assez, et il devient têtu : il n'écoute plus les mesures, et rate les vrais changements. Ici, c'est le débit du Nil.",
+"Not enough, and it becomes stubborn: it no longer listens to the readings, and misses real changes. Here, this is the flow of the Nile."
+]
+]
+},
+{
+"t": 286.0,
+"fr": "1960 : du tableau noir à la Lune",
+"en": "1960: from the blackboard to the Moon",
+"b": [
+[
+286.0,
+"Rudolf Kalman publie son idée en 1960. Stanley Schmidt, à la NASA, comprend tout de suite : elle peut guider un vaisseau.",
+"Rudolf Kalman publishes his idea in 1960. Stanley Schmidt, at NASA, understands at once: it can guide a spacecraft."
+],
+[
+299.0,
+"Une version du filtre navigue avec Apollo, avec quelques kilo-octets de mémoire vive. Son atout : il ne garde que deux choses, l'état et le doute.",
+"A version of the filter flies with Apollo, with a few kilobytes of working memory. Its strength: it keeps only two things, the state and the doubt."
+]
+]
+},
+{
+"t": 312.0,
+"fr": "Le vrai cas : le niveau caché du Nil",
+"en": "The real case: the hidden level of the Nile",
+"b": [
+[
+312.0,
+"Cent ans de débit du Nil à Assouan, de 1871 à 1970. D'une année à l'autre, il saute. Quel est son vrai niveau ?",
+"One hundred years of Nile flow at Aswan, from 1871 to 1970. From year to year, it jumps. What is its true level?"
+],
+[
+325.0,
+"Le filtre avance année par année, avec un gain de 0,27 : il ne croit qu'un quart de chaque surprise. La bande montre son doute.",
+"The filter moves year by year, with a gain of 0.27: it believes only a quarter of each surprise. The band shows its doubt."
+],
+[
+338.0,
+"Il révèle une chute à la fin du XIXe siècle. En moyenne : 1 098 avant 1899, et 850 après. Une baisse de 23 %.",
+"It reveals a drop at the end of the 19th century. On average: 1,098 before 1899, and 850 after. A fall of 23%."
+]
+]
+},
+{
+"t": 350.0,
+"fr": "Des trous dans les données ? Aucun problème",
+"en": "Gaps in the data? No problem",
+"b": [
+[
+350.0,
+"Effaçons 40 années. Quand la mesure manque, le filtre saute la correction : il garde son niveau, et son doute s'élargit.",
+"Let us erase 40 years. When the reading is missing, the filter skips the correction: it keeps its level, and its doubt widens."
+],
+[
+363.0,
+"Et après 1970 ? C'est la même chose : prévoir, c'est avancer sans mesure. Le cône s'ouvre, honnêtement.",
+"And after 1970? It is the same thing: forecasting is moving on without readings. The cone opens, honestly."
+]
+]
+},
+{
+"t": 375.5,
+"fr": "Revenir en arrière : le lissage",
+"en": "Going back: smoothing",
+"b": [
+[
+375.5,
+"Le filtre ne connaît que le passé : devant la chute, il hésite et arrive en retard. Mais une fois tout l'historique connu…",
+"The filter only knows the past: faced with the drop, it hesitates and arrives late. But once the whole history is known…"
+],
+[
+388.5,
+"…on peut repasser à l'envers, de 1970 vers 1871. C'est le lissage : chaque année profite aussi de son futur, et le doute diminue.",
+"…we can go through it backwards, from 1970 to 1871. This is smoothing: each year also benefits from its future, and the doubt shrinks."
+]
+]
+},
+{
+"t": 401.5,
+"fr": "À retenir",
+"en": "Key ideas",
+"b": [
+[
+401.5,
+"Une idée : mélanger ce que l'on prévoit et ce que l'on mesure.",
+"One idea: blend what we predict and what we measure."
+],
+[
+409.5,
+"Un calcul : le gain, c'est le doute du calcul sur le doute total.",
+"One computation: the gain is the computation's doubt over the total doubt."
+],
+[
+417.5,
+"Une limite : il suppose un modèle linéaire, un bruit en cloche, et de bons réglages. Une mesure aberrante peut le tromper.",
+"One limit: it assumes a linear model, bell-shaped noise, and good settings. An outlier can fool it."
+],
+[
+427.0,
+"Et vous, quelle grandeur cachée aimeriez-vous suivre ?",
+"And you, which hidden quantity would you like to track?"
+]
+]
+}
+]
+},
+"067": {
+"dur": 422.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Personne ne sonne une cloche quand une récession commence. On ne voit que la croissance, qui saute.",
+"Nobody rings a bell when a recession starts. All we see is growth, jumping up and down."
+],
+[
+10.5,
+"Pourtant, un calcul lit ces barres et dit, trimestre après trimestre : quelle est la chance que l'économie ait basculé ?",
+"Yet one computation reads these bars and says, quarter after quarter: what is the chance that the economy has tipped over?"
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Deux régimes cachés",
+"en": "Two hidden regimes",
+"b": [
+[
+28.5,
+"Imaginons une économie à deux visages. En expansion, elle croît en moyenne de 1,2 % par trimestre. En récession, elle recule de 0,4 %.",
+"Imagine an economy with two faces. In expansion, it grows by 1.2% per quarter on average. In recession, it shrinks by 0.4%."
+],
+[
+41.5,
+"Elle saute de l'un à l'autre. Mais le visage reste caché : on ne voit que des points, brouillés par le hasard. Exemple construit.",
+"It jumps from one to the other. But the face stays hidden: we only see dots, blurred by chance. A made-up example."
+],
+[
+54.5,
+"La question : devant ces points, qui était au pouvoir, et quand ?",
+"The question: looking at these dots, who was in charge, and when?"
+]
+]
+},
+{
+"t": 64.0,
+"fr": "Les régimes ont de la mémoire",
+"en": "Regimes have memory",
+"b": [
+[
+64.0,
+"Un régime dure. En expansion, on y reste 9 fois sur 10. En récession, 3 fois sur 4. Le reste du temps, on bascule.",
+"A regime lasts. In expansion, we stay 9 times out of 10. In recession, 3 times out of 4. The rest of the time, we switch."
+],
+[
+77.0,
+"C'est une chaîne de Markov : demain ne dépend que d'aujourd'hui. Deux nombres suffisent, 0,90 et 0,75.",
+"This is a Markov chain: tomorrow depends only on today. Two numbers are enough, 0.90 and 0.75."
+]
+]
+},
+{
+"t": 90.0,
+"fr": "Combien de temps dure une récession ?",
+"en": "How long does a recession last?",
+"b": [
+[
+90.0,
+"Prenons 64 récessions qui commencent ensemble. À chaque trimestre, une sur quatre s'arrête : il en reste 48, puis 36, puis 27…",
+"Take 64 recessions that start together. Each quarter, one in four ends: 48 are left, then 36, then 27…"
+],
+[
+103.0,
+"La durée moyenne, c'est l'aire de toutes les barres, partagée entre les 64. Elle vaut… 4 trimestres, pile.",
+"The average duration is the area of all the bars, shared among the 64. It equals… 4 quarters, exactly."
+]
+]
+},
+{
+"t": 115.0,
+"fr": "La preuve : l'astuce du décalage",
+"en": "The proof: the shifting trick",
+"b": [
+[
+115.0,
+"Notons p la chance de rester. La durée moyenne est la somme S : 1, plus p, plus p au carré… une infinité de barres.",
+"Let p be the chance of staying. The average duration is the sum S: 1, plus p, plus p squared… infinitely many bars."
+],
+[
+128.0,
+"Multiplions tout par p. Chaque barre prend la taille de sa voisine : c'est la même somme, sans la première barre.",
+"Multiply everything by p. Each bar takes the size of its neighbor: it is the same sum, without the first bar."
+],
+[
+141.0,
+"En soustrayant, il ne reste que 1. La durée moyenne vaut 1 sur 1 moins p : 4 trimestres de récession, 10 d'expansion.",
+"Subtract, and only 1 remains. The average duration is 1 over 1 minus p: 4 quarters of recession, 10 of expansion."
+]
+]
+},
+{
+"t": 153.5,
+"fr": "Un chiffre, deux suspects",
+"en": "One number, two suspects",
+"b": [
+[
+153.5,
+"Un trimestre tombe : la croissance vaut −0,4 %. Quel régime a produit ce chiffre ? Demandons à chaque cloche sa hauteur.",
+"A quarter comes in: growth is −0.4%. Which regime produced this number? Let us ask each bell for its height."
+],
+[
+166.5,
+"Sous la récession, ce chiffre est banal : hauteur 0,50. Sous l'expansion, il est rare : 0,067. La récession l'explique 7 fois mieux.",
+"Under recession, this number is ordinary: height 0.50. Under expansion, it is rare: 0.067. Recession explains it 7 times better."
+]
+]
+},
+{
+"t": 179.5,
+"fr": "À la main : la chance d'être en récession",
+"en": "By hand: the chance of being in recession",
+"b": [
+[
+179.5,
+"Hier, la récession avait 20 % de chances. Prédire : elle a pu durer, ou commencer. Pour aujourd'hui, cela fait 23 %.",
+"Yesterday, recession had a 20% chance. Predict: it may have lasted, or just started. For today, that makes 23%."
+],
+[
+192.5,
+"Corriger : chaque chance est multipliée par la hauteur de sa cloche. La récession grandit, l'expansion fond.",
+"Correct: each chance is multiplied by the height of its bell. Recession grows, expansion melts."
+],
+[
+205.5,
+"On partage le total : 0,115 sur 0,167. Un seul mauvais trimestre, et la chance passe de 20 à 69 %.",
+"Share out the total: 0.115 over 0.167. One single bad quarter, and the chance goes from 20 to 69%."
+]
+]
+},
+{
+"t": 217.5,
+"fr": "Et on recommence, trimestre après trimestre",
+"en": "And again, quarter after quarter",
+"b": [
+[
+217.5,
+"Le verdict devient le point de départ suivant. Encore −0,4 % : la chance monte à 90 %. Deux mauvais chiffres, et le doute recule.",
+"The verdict becomes the next starting point. Another −0.4%: the chance climbs to 90%. Two bad numbers, and the doubt shrinks."
+],
+[
+230.5,
+"Puis la croissance revient, à 1,2 %. La chance retombe à 23 %, puis à 4 %. C'est le filtre de Hamilton.",
+"Then growth comes back, at 1.2%. The chance falls to 23%, then to 4%. This is the Hamilton filter."
+]
+]
+},
+{
+"t": 243.5,
+"fr": "Le même chiffre, deux verdicts",
+"en": "The same number, two verdicts",
+"b": [
+[
+243.5,
+"Faites varier la croissance : la chance de récession dessine une courbe en S. Mais cette courbe se déplace selon le passé.",
+"Let growth vary: the chance of recession draws an S-shaped curve. But this curve moves depending on the past."
+],
+[
+256.5,
+"Une croissance de 0,2 % : après une expansion, 15 % de chances de récession. Après une récession, 83 %. Le contexte juge le chiffre.",
+"Growth of 0.2%: after an expansion, a 15% chance of recession. After a recession, 83%. The context judges the number."
+]
+]
+},
+{
+"t": 270.0,
+"fr": "Qui donne les nombres ? Les données",
+"en": "Who gives the numbers? The data",
+"b": [
+[
+270.0,
+"Sur de vraies données, on ne connaît ni les moyennes, ni les chances de rester. On part d'une mauvaise idée, et on filtre.",
+"On real data, we know neither the means, nor the chances of staying. We start from a bad guess, and we filter."
+],
+[
+283.0,
+"On partage chaque trimestre selon ses chances, on recalcule les moyennes, et on recommence. Les deux cloches se séparent seules.",
+"We split each quarter according to its chances, recompute the means, and start again. The two bells separate by themselves."
+]
+]
+},
+{
+"t": 296.0,
+"fr": "Le vrai cas : les États-Unis, 1951-1984",
+"en": "The real case: the United States, 1951-1984",
+"b": [
+[
+296.0,
+"En 1989, James Hamilton donne au filtre la croissance américaine. Rien d'autre : ni chômage, ni bourse, ni aucune date.",
+"In 1989, James Hamilton feeds the filter with US growth. Nothing else: no unemployment, no stock market, and no dates."
+],
+[
+309.0,
+"Voici la chance de récession, avec une version simple de son filtre. Les bandes grises sont les récessions officielles, datées par un comité d'experts.",
+"Here is the chance of recession, with a simple version of his filter. The gray bands are the official recessions, dated by a committee of experts."
+],
+[
+322.0,
+"Sept récessions officielles, sept retrouvées. Et 94 % des trimestres sont classés comme par les experts.",
+"Seven official recessions, seven found. And 94% of the quarters are classified as the experts did."
+]
+]
+},
+{
+"t": 334.0,
+"fr": "En direct, ou avec le recul",
+"en": "Live, or with hindsight",
+"b": [
+[
+334.0,
+"Attention : cette courbe connaît la suite de l'histoire. En direct, on n'a que le passé. Regardons la crise de 1974.",
+"Careful: this curve knows the rest of the story. Live, we only have the past. Let us look at the 1974 crisis."
+],
+[
+347.0,
+"Au printemps 1974, en direct : 43 %, on hésite. Avec le recul : 85 %. Les trimestres suivants ont éclairé celui-là.",
+"In spring 1974, live: 43%, we hesitate. With hindsight: 85%. The following quarters shed light on that one."
+]
+]
+},
+{
+"t": 360.0,
+"fr": "La limite : une récession peut se cacher",
+"en": "The limit: a recession can hide",
+"b": [
+[
+360.0,
+"Prolongeons, de 1959 à 2009. 1990 et 2008 sont bien vues. Mais 2001 passe sous le radar : 43 % au plus. La chute était trop douce.",
+"Let us extend, from 1959 to 2009. 1990 and 2008 are clearly seen. But 2001 slips under the radar: 43% at most. The fall was too mild."
+],
+[
+373.0,
+"Les experts, eux, prennent leur temps. Le début de la grande récession, décembre 2007, fut annoncé le 1er décembre 2008.",
+"The experts take their time. The start of the Great Recession, December 2007, was announced on December 1, 2008."
+]
+]
+},
+{
+"t": 386.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+386.0,
+"Une idée : l'économie change de visage, et ce visage est caché.",
+"One idea: the economy changes its face, and that face is hidden."
+],
+[
+395.5,
+"Un calcul : prédire avec la chaîne, corriger avec le chiffre. Et une durée : 1 sur 1 moins p.",
+"One computation: predict with the chain, correct with the number. And a duration: 1 over 1 minus p."
+],
+[
+405.0,
+"Une limite : on obtient une probabilité, pas une certitude. Et le nombre de régimes, c'est nous qui l'avons choisi.",
+"One limit: we get a probability, not a certainty. And the number of regimes was chosen by us."
+],
+[
+414.5,
+"Et vous, quel changement de régime aimeriez-vous détecter ?",
+"And you, which regime change would you like to detect?"
+]
+]
+}
+]
+},
+"103": {
+"dur": 437.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Voici le PIB des États-Unis depuis 1959. Il monte… mais il tremble. Où est la route, et où sont les virages ?",
+"Here is US GDP since 1959. It climbs… but it shakes. Where is the road, and where are the bends?"
+],
+[
+10.5,
+"Un outil sépare la tendance et les cycles : le filtre de Hodrick-Prescott. Très utilisé… et très critiqué. Voyons pourquoi.",
+"One tool separates the trend from the cycles: the Hodrick-Prescott filter. Widely used… and widely criticised. Let us see why."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Une règle plus ou moins souple",
+"en": "A more or less flexible ruler",
+"b": [
+[
+28.5,
+"Imaginez une règle flexible posée sur les points. Très souple, elle passe partout : elle ne sépare rien. Très rigide, elle devient une droite.",
+"Picture a flexible ruler laid on the points. Very flexible, it goes everywhere: it separates nothing. Very stiff, it becomes a straight line."
+],
+[
+43.5,
+"Le filtre cherche un compromis entre deux envies : rester près des données et rester lisse. Un seul bouton règle ce compromis : lambda.",
+"The filter seeks a compromise between two wishes: stay close to the data and stay smooth. One knob sets this compromise: lambda."
+]
+]
+},
+{
+"t": 58.5,
+"fr": "La formule du compromis",
+"en": "The formula of the compromise",
+"b": [
+[
+58.5,
+"Première somme : les écarts au carré entre les données et la tendance. C'est notre cycle. Si l'on ne regardait qu'elle, la tendance collerait aux données.",
+"First sum: the squared gaps between data and trend. That is our cycle. If we looked only at it, the trend would stick to the data."
+],
+[
+74.0,
+"Seconde somme : les changements de pente au carré. Une droite n'en a aucun. Lambda dit combien coûte un virage.",
+"Second sum: the squared changes of slope. A straight line has none. Lambda says how much a bend costs."
+]
+]
+},
+{
+"t": 89.5,
+"fr": "Trois points, trois candidats",
+"en": "Three points, three candidates",
+"b": [
+[
+89.5,
+"Trois données : 2, 9 et 2, avec λ = 1. Coller aux données ? Aucun écart, mais un virage énorme : −14 au carré, soit 196.",
+"Three data points: 2, 9 and 2, with λ = 1. Stick to the data? No gap, but a huge bend: −14 squared, that is 196."
+],
+[
+105.0,
+"Une ligne plate à 4,33 ? Aucun virage, mais 32,7 d'écarts. Et 4, 5, 4 ? 24 d'écarts plus 4 de virage : 28. Le compromis gagne !",
+"A flat line at 4.33? No bend, but gaps of 32.7. And 4, 5, 4? Gaps of 24 plus a bend of 4: 28. The compromise wins!"
+]
+]
+},
+{
+"t": 120.5,
+"fr": "La solution en une seule ligne",
+"en": "The solution in a single line",
+"b": [
+[
+120.5,
+"Rangeons les changements de pente dans une matrice K, faite de 1, −2, 1. Le coût devient une simple expression, et on annule sa dérivée.",
+"Let us store the changes of slope in a matrix K, made of 1, −2, 1. The cost becomes a simple expression, and we set its derivative to zero."
+],
+[
+136.5,
+"La tendance sort d'un seul coup : une matrice inverse fois les données. Elle existe toujours et elle est unique. Aucun essai, aucun hasard.",
+"The trend comes out in one go: an inverse matrix times the data. It always exists and it is unique. No trial, no randomness."
+]
+]
+},
+{
+"t": 152.5,
+"fr": "Vérifions avec nos trois points",
+"en": "Checking with our three points",
+"b": [
+[
+152.5,
+"Avec trois points, K n'a qu'une ligne : 1, −2, 1. On multiplie K par elle-même, on ajoute la matrice identité : voilà le système.",
+"With three points, K has a single row: 1, −2, 1. We multiply K by itself, add the identity matrix: here is the system."
+],
+[
+168.0,
+"Essayons 4, 5, 4. Première ligne : 8 − 10 + 4 = 2. Deuxième : −8 + 25 − 8 = 9. Troisième : 2. On retrouve les données.",
+"Let us try 4, 5, 4. First row: 8 − 10 + 4 = 2. Second: −8 + 25 − 8 = 9. Third: 2. We get the data back."
+]
+]
+},
+{
+"t": 183.5,
+"fr": "Pourquoi lambda vaut 1 600",
+"en": "Why lambda equals 1,600",
+"b": [
+[
+183.5,
+"Le filtre trie les vagues selon leur longueur. Une vague de 2 ans passe dans le cycle. Une vague de 25 ans reste dans la tendance.",
+"The filter sorts waves by length. A 2-year wave goes into the cycle. A 25-year wave stays in the trend."
+],
+[
+199.0,
+"En données trimestrielles, λ = 1 600 place la coupure à dix ans. En données annuelles, 6,25 donne presque la même frontière. C'est un choix, pas une loi.",
+"With quarterly data, λ = 1,600 puts the cut at ten years. With annual data, 6.25 gives almost the same border. It is a choice, not a law."
+]
+]
+},
+{
+"t": 214.5,
+"fr": "Le vrai cas : soixante ans de PIB",
+"en": "The real case: sixty years of GDP",
+"b": [
+[
+214.5,
+"Tournons le bouton sur le PIB américain. Lambda petit : la tendance suit tout. Lambda immense : une droite. À 1 600, elle ondule doucement.",
+"Let us turn the knob on US GDP. Small lambda: the trend follows everything. Huge lambda: a straight line. At 1,600, it bends gently."
+],
+[
+230.0,
+"Le cycle fait ressortir les récessions : −4,8 % fin 1982, −8,8 % au printemps 2020. Voilà pourquoi ce filtre a séduit tant d'économistes.",
+"The cycle brings out the recessions: −4.8% in late 1982, −8.8% in spring 2020. This is why the filter won over so many economists."
+]
+]
+},
+{
+"t": 245.5,
+"fr": "Une moyenne pondérée cachée",
+"en": "A hidden weighted average",
+"b": [
+[
+245.5,
+"Chaque point de la tendance est une moyenne pondérée : des données d'avant et d'après. Au milieu, son propre poids n'est que de 6 %.",
+"Deep down, each trend point is a weighted average of the data: those before and those after. In the middle, its own weight is only 6%."
+],
+[
+261.0,
+"Mais au bord, il n'y a pas d'après ! Le dernier point pèse alors 20 % à lui seul. La tendance se laisse tirer par la dernière donnée.",
+"But at the edge, there is no after! The last point then weighs 20% on its own. The trend gets pulled by the latest data."
+]
+]
+},
+{
+"t": 276.5,
+"fr": "Piège 1 : le bord de la fenêtre",
+"en": "Trap 1: the edge of the window",
+"b": [
+[
+276.5,
+"Fin 2007, juste avant la crise. Avec les données disponibles jusque-là, le filtre dit : le PIB est 0,5 % sous sa tendance. Rien d'inquiétant.",
+"Late 2007, just before the crisis. With the data up to that point, the filter says: GDP is 0.5% below its trend. Nothing to worry about."
+],
+[
+292.0,
+"Avec les années suivantes, le passé change ! Le même trimestre passe à 2,3 % au-dessus. En temps réel, le signe est faux 4 fois sur 10.",
+"With the following years, the past changes! The same quarter moves to 2.3% above. In real time, the sign is wrong 4 times out of 10."
+]
+]
+},
+{
+"t": 307.5,
+"fr": "Piège 2 : des cycles inventés",
+"en": "Trap 2: invented cycles",
+"b": [
+[
+307.5,
+"Fabriquons une série par pur hasard : à chaque pas, on tire à pile ou face, ou presque. Aucun cycle n'y est caché. Passons-la au filtre.",
+"Let us build a series by pure chance: each step is like a coin toss, or nearly. No cycle is hidden in it. Now apply the filter."
+],
+[
+323.0,
+"Le filtre montre pourtant de belles vagues ! Leur mémoire, 0,69 d'un trimestre à l'autre, ressemble à celle du vrai PIB : 0,77. Le filtre a créé le rythme.",
+"Yet the filter shows beautiful waves! Their memory, 0.69 from one quarter to the next, resembles that of real GDP: 0.77. The filter made the rhythm."
+]
+]
+},
+{
+"t": 338.5,
+"fr": "Et l'Algérie ?",
+"en": "And Algeria?",
+"b": [
+[
+338.5,
+"PIB algérien, de 1960 à 2019. La tendance raconte trois époques : 5,6 % par an de 1970 à 1985, 0,5 % de 1986 à 1994, puis 3,8 % dans les années 2000.",
+"Algeria's GDP, 1960 to 2019. The trend tells of three eras: 5.6% a year from 1970 to 1985, 0.5% from 1986 to 1994, then 3.8% in the 2000s."
+],
+[
+354.0,
+"Mais en 1962, le PIB chute de 38 %. Et le filtre invente une surchauffe en 1961 : +13 % ! Il lisse le choc vers le passé, avant qu'il n'arrive.",
+"But in 1962, GDP falls by 38%. And the filter invents an overheating in 1961: +13%! It smooths the shock into the past, before it happens."
+]
+]
+},
+{
+"t": 369.5,
+"fr": "Que faire alors ?",
+"en": "So what should we do?",
+"b": [
+[
+369.5,
+"En 2018, James Hamilton propose autre chose : prédire le PIB deux ans à l'avance avec quatre trimestres. Le cycle, c'est l'erreur de prévision.",
+"In 2018, James Hamilton suggests something else: predict GDP two years ahead from four quarters. The cycle is then the forecast error."
+],
+[
+385.0,
+"Sa méthode n'utilise pas les données futures pour lisser. Mi-2009, elle dit −7 %, le filtre HP −2,8 %. Un cycle n'est pas une donnée, c'est un calcul.",
+"His method does not use future data to smooth. But for mid-2009 it says −7% and the HP filter −2.8%. No cycle is a fact: it is a calculation."
+]
+]
+},
+{
+"t": 400.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+400.5,
+"Le filtre HP cherche une tendance lisse, mais pas trop loin des données.",
+"The HP filter looks for a smooth trend, but not too far from the data."
+],
+[
+410.0,
+"Lambda est votre choix : il fixe la frontière entre tendance et cycle.",
+"Lambda is your choice: it sets the border between trend and cycle."
+],
+[
+419.5,
+"Méfiance sur les derniers points, et avec les cycles trop beaux.",
+"Be careful with the last points, and with cycles that look too good."
+],
+[
+429.0,
+"Et dans votre série, quel cycle est vraiment là ?",
+"And in your series, which cycle is really there?"
+]
+]
+}
+]
 }
 }

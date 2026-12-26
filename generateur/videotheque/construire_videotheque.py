@@ -140,7 +140,7 @@ def sujet(l, n):
 
 
 def anglais(f):
-    for a, b in (("arrivée", "arrival"), ("départ", "start"), ("forêt", "forest"), ("totale", "total"), ("intra", "within"), ("inter", "between"), ("biais", "bias"), ("écart-type", "std. dev."), ("moyenne", "mean"), ("1{,}18", "1.18"), ("0{,}5", "0.5"), ("aire du creux", "area of the sag"), ("bonne", "good"), ("mauvaise", "bad"), ("demandes", "requests"), ("rang moyen", "average rank"), ("contre", "versus"), ("pente maximale", "maximum slope"), ("MCO", "OLS"), (" part}", " leaves}"), ("présents", "present")): f = f.replace(a, b)
+    for a, b in (("durée moyenne", "average duration"), ("arrivée", "arrival"), ("départ", "start"), ("forêt", "forest"), ("totale", "total"), ("intra", "within"), ("inter", "between"), ("biais", "bias"), ("écart-type", "std. dev."), ("moyenne", "mean"), ("1{,}18", "1.18"), ("0{,}5", "0.5"), ("aire du creux", "area of the sag"), ("bonne", "good"), ("mauvaise", "bad"), ("demandes", "requests"), ("rang moyen", "average rank"), ("contre", "versus"), ("pente maximale", "maximum slope"), ("MCO", "OLS"), (" part}", " leaves}"), ("présents", "present"), ("récession", "recession")): f = f.replace(a, b)
     return f
 
 
