@@ -281,6 +281,7 @@ def page(cat, titre, corps, prof, classe=""):
     <a href="{r}index.html#parcours">Parcours</a>
     <a href="{r}index.html#cours">Cours MLP</a>
     <a href="{r}index.html#serie">Série MLP</a>
+    <a href="{r}videotheque/index.html">Vidéothèque</a>
     <a href="{r}a-propos/index.html">À propos</a>
   </nav>
 </header>
@@ -358,6 +359,20 @@ def reseau_svg():
             noeuds.append(f'<circle cx="{x}" cy="{y:.1f}" r="15" stroke="{couleurs[l]}" class="noeud"/>')
     return ('<svg class="motif" viewBox="0 0 510 330" role="img" aria-label="Un perceptron multicouche à quatre couches">'
             + "".join(aretes) + "".join(noeuds) + "</svg>")
+
+
+def bandeau_videotheque():
+    """Rubrique de l'accueil vers /videotheque/, section construite à part par videotheque/construire_videotheque.py."""
+    films = [("v059", "attention", "Le mécanisme d'attention"), ("v055", "arbres-et-forets", "Arbres et forêts aléatoires"),
+             ("v056", "ridge-et-lasso", "Ridge et Lasso"), ("v109", "equilibre-de-nash", "L'équilibre de Nash")]
+    v = "".join(f"<li><a href='videotheque/{a}/'><img src='media/{n}/l-fr/affiche.jpg' alt='' loading='lazy' width='480' height='270'>"
+                f"<span class='n'></span><span class='t'>{html.escape(t)}</span><span class='m'></span></a></li>" for n, a, t in films)
+    return f"""<section id="videotheque" class="rubrique partie-y">
+  <h2>La vidéothèque</h2>
+  <p class="chapo">Une idée difficile en sept minutes, ou en une seule : statistique, économétrie, apprentissage automatique, économie. En français et en anglais.</p>
+  <ul class="vignettes">{v}</ul>
+  <p class="actions"><a class="bouton second" href="videotheque/">Ouvrir la vidéothèque</a></p>
+</section>"""
 
 
 # ----------------------------------------------------------------------------- construction
@@ -616,6 +631,7 @@ def construire(args):
 {chr(10).join(cartes)}
   </ol>
 </section>
+{bandeau_videotheque()}
 <section id="cours" class="rubrique">
   <h2><small>Module 1 ·</small> Le cours en huit séances</h2>
   <p class="chapo">Une séance par semaine : une vidéo d'environ 30 minutes, un chapitre de cours, des exercices corrigés, un TP en R et en Python, une fiche de synthèse.</p>

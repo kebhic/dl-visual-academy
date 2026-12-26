@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stable marriages · Video library</title>
+<meta name="description" content="Is it better to be the one who asks, or the one who chooses?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../mariages-stables/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../mariages-stables/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-economie">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#economie">Economics, games and finance</a></nav>
+<h1>Stable marriages</h1>
+<p class="vt-question">Is it better to be the one who asks, or the one who chooses?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v121/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:29</time><span>Crossed desires</span></div></li><li><div><time>1:00</time><span>A matching that falls apart</span></div></li><li><div><time>1:31</time><span>The Gale–Shapley algorithm</span></div></li><li><div><time>2:02</time><span>By hand, round by round</span></div></li><li><div><time>2:33</time><span>Does the result hold?</span></div></li><li><div><time>3:04</time><span>Proof 1: everyone finds a place</span></div></li><li><div><time>3:36</time><span>Proof 2: the result is stable</span></div></li><li><div><time>4:08</time><span>What if the universities asked?</span></div></li><li><div><time>4:39</time><span>Proof 3: whoever asks is the favourite</span></div></li><li><div><time>5:11</time><span>How big is the advantage?</span></div></li><li><div><time>5:42</time><span>Can you gain by lying?</span></div></li><li><div><time>6:13</time><span>Real doctors</span></div></li><li><div><time>6:44</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">The one who asks. The Gale-Shapley algorithm always finds a matching nobody wants to run away from, but it gives those who ask their best possible place.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">requests</mtext><mo>≤</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></semantics></math></p></div><figcaption><p>Nobody asks for the same place twice: the algorithm always stops.</p></figcaption></figure><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">average rank</mtext><mo>≈</mo><mo>ln</mo><mi>n</mi><mspace width="1.0em"></mspace><mtext mathvariant="normal">versus</mtext><mspace width="1.0em"></mspace><mfrac><mi>n</mi><mrow><mo>ln</mo><mi>n</mi></mrow></mfrac></mrow></semantics></math></p></div><figcaption><p>With random tastes: the rank obtained by those who ask, against the others.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>Lina and Mehdi ask A, Nour asks B. A prefers Mehdi: Lina is rejected.</p></li><li><p>Lina asks B, which prefers her to Nour. Nour is rejected, and asks C.</p></li><li><p>No more rejections: it is over in 3 rounds and 5 requests. If the universities asked, each student would lose one rank.</p></li></ol></section>
+<section><h2>On real data</h2><p>In the United States, young doctors have been the ones asking since 1998. The effect is tiny: fewer than one candidate in a thousand would have changed jobs, because the lists are short.</p></section>
+<section><h2>Keep in mind</h2><p>One side being slightly larger than the other is enough to change this advantage greatly. And if the number of wishes is limited, cunning becomes useful again.</p></section>
+
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Three students, three universities. Each ranks the others in order of preference. How do we form the pairs so that nobody wants to run away?</p><p>An algorithm from 1962 always succeeds. It inspired a Nobel Prize, and it places doctors. But it hides a secret: it has a favourite.</p><h3>0:29 · Crossed desires</h3><p>Lina prefers A, then B, then C. So does Mehdi. Nour prefers B, then C, then A. Already a conflict: A takes only one student.</p><p>The universities rank too: A wants Nour first, B wants Mehdi, C wants Lina. Nobody is the first choice of their first choice!</p><h3>1:00 · A matching that falls apart</h3><p>Let us try: Lina in A, Nour in B. Two first choices out of three! That leaves Mehdi in C, his last choice. Is it a good solution?</p><p>No. Mehdi prefers A. And A prefers Mehdi to Lina! They make a deal, and everything falls apart. This matching is called unstable.</p><h3>1:31 · The Gale–Shapley algorithm</h3><p>Each free student asks their best remaining university. Each one keeps the best request, and rejects the others.</p><p>The key word is provisionally: a university can change its mind if a better request arrives. We start again, as long as there are rejections.</p><h3>2:02 · By hand, round by round</h3><p>Round 1: Lina and Mehdi ask A, Nour asks B. A prefers Mehdi: Lina is rejected. B keeps Nour, provisionally.</p><p>Round 2: Lina asks B, which prefers her to Nour. Nour is rejected! Round 3: Nour asks C. No more rejections: it is over, in 5 requests.</p><h3>2:33 · Does the result hold?</h3><p>Let us check. Lina prefers A. But A prefers Mehdi: it will say no. Nour prefers B. But B prefers Lina: no, again.</p><p>And Mehdi has his first choice. No pair can run away: the matching is stable. But is it a stroke of luck? Let us prove it is not.</p><h3>3:04 · Proof 1: everyone finds a place</h3><p>A student never asks the same university twice. With n students, there are at most n² requests: the algorithm always stops.</p><p>What if Lina were left alone? Rejected everywhere, so all the places are taken. n places for n − 1 students? Impossible. QED.</p><h3>3:36 · Proof 2: the result is stable</h3><p>Suppose Lina prefers U to her final place. Then she asked U earlier, and U rejected her. At that moment, U held someone better.</p><p>But a university only changes for the better. In the end, U still prefers its student to Lina. No pair runs away. QED.</p><h3>4:08 · What if the universities asked?</h3><p>Let us swap roles. A asks Nour, B asks Mehdi, C asks Lina. Three requests, no rejection: it is over, and it is stable too!</p><p>But everything has changed. Each university gets its first choice. And each student drops one rank. Two stable solutions, two camps.</p><h3>4:39 · Proof 3: whoever asks is the favourite</h3><p>A university is possible if some stable solution gives it to you. Who can be rejected by a possible university? Take the first case.</p><p>U rejects Lina for Mehdi. If a stable solution gives U to Lina, Mehdi prefers U, and U prefers Mehdi. Blocking pair: impossible. QED.</p><h3>5:11 · How big is the advantage?</h3><p>Let us draw at random the tastes of 100 candidates and 100 jobs. Each rejection makes a candidate step back. Each swap makes a job improve.</p><p>With 1,000 candidates, those who ask get on average rank 7.5. Those who wait: rank 136! On one side, a mere logarithm.</p><h3>5:42 · Can you gain by lying?</h3><p>Can Nour be cunning? She tries all six possible lists. None gives her better than C. It is a theorem: whoever asks never gains by lying.</p><p>But A, which waits, can be cunning: “I accept only Nour”. The rejections cascade… and A gets Nour, its first choice. Lying pays, on the side that waits.</p><h3>6:13 · Real doctors</h3><p>In the United States, such a system has placed young doctors since the 1950s. Since 1998, it is the candidates who ask.</p><p>The effect? Fewer than one candidate in a thousand changes jobs! With short lists (here 10 wishes), the advantage melts as the market grows.</p><h3>6:44 · Key takeaways</h3><p>Ask, keep the best, reject the others: a stable solution always exists.</p><p>Whoever asks gets their best possible place, and has no reason to lie.</p><p>So, ask or wait? Ask! Especially if the lists are long.</p><p>And you, do you dare to ask for your first choice?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v121/s-en/affiche.jpg" data-hls="../../../media/v121/s-en/index.m3u8" aria-label="Stable marriages (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/market-for-lemons/"><small>Previous topic</small><br>The market for lemons</a><a class="suiv" href="../../en/condorcet-and-arrow/"><small>Next topic</small><br>Condorcet and Arrow&#x27;s theorem</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

@@ -3532,5 +3532,2540 @@
 ]
 }
 ]
+},
+"109": {
+"dur": 439.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Un penalty. Le tireur et le gardien choisissent en même temps. S'ils pensent au même côté, le gardien a sa chance. Où faut-il tirer ?",
+"A penalty. Kicker and goalkeeper choose at the same time. If they pick the same side, the keeper has a chance. Where should you shoot?"
+],
+[
+10.5,
+"Aucun côté n'est « le bon » : s'il existait, l'autre le saurait. En 1950, John Nash trouve la réponse. Les professionnels la suivent-ils ?",
+"No side is “the right one”: if it were, the other would know. In 1950, John Nash found the answer. Do professionals follow it?"
+]
+]
+},
+{
+"t": 29.0,
+"fr": "Le dilemme du prisonnier",
+"en": "The prisoner's dilemma",
+"b": [
+[
+29.0,
+"Deux suspects, interrogés séparément. Tous deux se taisent : 1 an. Un seul avoue : il sort libre, l'autre prend 10 ans. Tous deux avouent : 5 ans.",
+"Two suspects, questioned apart. If both stay silent: 1 year each. If only one confesses, he goes free and the other gets 10 years. Both confess: 5 years."
+],
+[
+44.5,
+"Si l'autre se tait, avouer donne 0 au lieu de 1. Si l'autre avoue, 5 au lieu de 10. Avouer est toujours mieux… et tous deux finissent à 5 ans.",
+"If the other is silent, confessing gives 0, not 1. If the other confesses, 5, not 10. Confessing always wins… and both get 5 years."
+]
+]
+},
+{
+"t": 60.0,
+"fr": "La définition de Nash",
+"en": "Nash's definition",
+"b": [
+[
+60.0,
+"Un équilibre de Nash, c'est un choix pour chacun tel que personne ne gagne à changer tout seul. Chacun joue sa meilleure réponse à l'autre.",
+"A Nash equilibrium is a choice for each player such that nobody gains by changing alone. Everyone plays the best response to the others."
+],
+[
+75.5,
+"Attention : stable ne veut pas dire bon. La bille est au fond d'un creux… mais un creux plus profond existe, et personne n'y va seul.",
+"Beware: stable does not mean good. The ball sits at the bottom of its dip… yet a deeper dip exists, and nobody gets there alone."
+]
+]
+},
+{
+"t": 91.0,
+"fr": "En économie : deux producteurs",
+"en": "In economics: two producers",
+"b": [
+[
+91.0,
+"Deux entreprises vendent le même produit. Prix : 100 − (q₁ + q₂), coût 10. Meilleure réponse à q₂ : (90 − q₂) ÷ 2. Chacune s'ajuste.",
+"Two firms sell the same product. Price: 100 − (q₁ + q₂), cost 10. Facing q₂, the best response is (90 − q₂) ÷ 2. Each adjusts, in turn."
+],
+[
+106.5,
+"Les ajustements mènent à 30 et 30, soit 900 de profit chacune. Une entente donnerait 1 012. Mais chacune aurait envie de tricher : un cartel est fragile.",
+"The adjustments lead to 30 and 30, a profit of 900 each. A cartel would give 1,012. But each would be tempted to cheat: a cartel is fragile."
+]
+]
+},
+{
+"t": 122.0,
+"fr": "Et quand rien n'est stable ?",
+"en": "What if nothing is stable?",
+"b": [
+[
+122.0,
+"Voici les chances de but dans de vrais matchs. « Naturel » : la gauche d'un droitier. Même côté : 70 ou 58. Côtés opposés : 93 ou 95.",
+"Here are the scoring chances in real matches. “Natural”: a right-footer's left. Same side: 70 or 58. Opposite sides: 93 or 95."
+],
+[
+137.5,
+"Le tireur change, le gardien suit, le tireur change encore… On tourne en rond. Aucune case n'est un équilibre. Seule issue : être imprévisible.",
+"The kicker switches, the keeper follows, and so on: we go in circles. No cell is an equilibrium. The only way out: be unpredictable."
+]
+]
+},
+{
+"t": 153.0,
+"fr": "Le calcul à la main",
+"en": "The calculation by hand",
+"b": [
+[
+153.0,
+"Le gardien plonge côté naturel avec une probabilité q. Tirer côté naturel rapporte 70q + 93(1 − q). Tirer de l'autre côté : 95q + 58(1 − q). Deux droites.",
+"The keeper dives to the natural side with probability q. Shooting natural pays 70q + 93(1 − q). Shooting to the other side: 95q + 58(1 − q). Two lines."
+],
+[
+168.5,
+"Le tireur prend la plus haute ; le gardien cherche le point le plus bas. C'est le croisement : 35 = 60q, donc q = 58 %. Le tireur y marque 80 % du temps.",
+"The kicker takes the higher line; the keeper wants it lowest. That is the crossing: 35 = 60q, so q = 58%. The kicker scores 80% of the time."
+]
+]
+},
+{
+"t": 184.0,
+"fr": "L'équilibre au hasard",
+"en": "Equilibrium through chance",
+"b": [
+[
+184.0,
+"Même calcul pour le tireur : il doit rendre le gardien indifférent. On trouve p = 62 %. On dose son hasard pour bloquer l'autre.",
+"Same calculation for the kicker, who must make the keeper indifferent. We find p = 62%. You set your mix to block the other."
+],
+[
+199.5,
+"Et si chacun apprend en observant l'autre ? Les fréquences tournent, puis se rapprochent du croisement : l'équilibre en stratégies mixtes.",
+"What if each learns by watching the other? The frequencies spiral… and close in on the crossing. This is the mixed-strategy equilibrium."
+]
+]
+},
+{
+"t": 215.0,
+"fr": "Pourquoi il en existe toujours un",
+"en": "Why there is always one",
+"b": [
+[
+215.0,
+"Nash invente une machine. On lui donne (p, q) ; elle augmente ce qui rapporterait plus. Partout, une flèche. Sauf en un point.",
+"Nash invented a machine. You feed it (p, q); it increases whatever would pay more. Everywhere, an arrow. Except at one point."
+],
+[
+231.0,
+"Une fonction continue du carré dans lui-même a toujours un point fixe (Brouwer). En une dimension : impossible d'éviter la diagonale.",
+"A continuous function from the square to itself always has a fixed point (Brouwer). In one dimension: you cannot avoid the diagonal."
+]
+]
+},
+{
+"t": 247.0,
+"fr": "La fin de la preuve",
+"en": "The end of the proof",
+"b": [
+[
+247.0,
+"Au point fixe, plus rien ne bouge. Parmi les choix joués, l'un rapporte au plus la moyenne : pour lui, le gain g est nul.",
+"At the fixed point, nothing moves. Among the choices played, one pays at most the average: for that one, the gain g is zero."
+],
+[
+263.0,
+"Sa part ne reste la même que si le dénominateur vaut 1 : tous les gains sont nuls. Personne ne gagne à changer. C'est un équilibre de Nash. CQFD.",
+"Its share stays the same only if the denominator equals 1: all gains are zero. Nobody gains by changing. It is a Nash equilibrium. QED."
+]
+]
+},
+{
+"t": 279.0,
+"fr": "Les professionnels jouent-ils ainsi ?",
+"en": "Do professionals play like this?",
+"b": [
+[
+279.0,
+"Un économiste, Ignacio Palacios-Huerta, a étudié 1 417 penaltys de matchs professionnels. Ce sont ses chiffres que nous venons d'utiliser. Verdict ?",
+"The economist Ignacio Palacios-Huerta studied 1,417 professional penalties. We have just used his figures. The verdict?"
+],
+[
+294.5,
+"Tireurs : théorie 62 %, réalité 60 %. Gardiens : théorie 58 %, réalité 58 %. Sans faire le calcul, ils jouent presque exactement l'équilibre.",
+"Kickers: theory 62%, reality 60%. Keepers: theory 58%, reality 58%. Without doing the maths, they play almost exactly the equilibrium."
+]
+]
+},
+{
+"t": 310.0,
+"fr": "Vérifions avec d'autres tirs",
+"en": "Let us check with other kicks",
+"b": [
+[
+310.0,
+"Voici 1 481 penaltys de données ouvertes, femmes et hommes. En vert, les buts. À l'équilibre, les deux côtés doivent rapporter autant.",
+"Here are 1,481 penalties from open data, women and men. In green, the goals. At equilibrium, both sides must pay the same."
+],
+[
+325.5,
+"Côté naturel : 73,5 % de buts. Autre côté : 73,7 %. Presque le même nombre ! C'est la signature de l'équilibre : aucun côté n'est meilleur.",
+"Natural side: 73.5% goals. Other side: 73.7%. Almost the same number! That is the signature of equilibrium: no side is better."
+]
+]
+},
+{
+"t": 341.0,
+"fr": "Savoir être imprévisible",
+"en": "Knowing how to be unpredictable",
+"b": [
+[
+341.0,
+"Le prochain tir ne doit pas se deviner. Voici 83 penaltys de Lionel Messi : 62 % côté naturel, hors tirs au centre. Voyez-vous un motif ?",
+"The next kick must be impossible to guess. Here are 83 penalties by Lionel Messi: 62% natural side, middle excluded. Do you see a pattern?"
+],
+[
+356.5,
+"Tous joueurs réunis, ils changent de côté 49 fois sur 100. Le pur hasard donnerait 48. Rien à deviner : l'habitude, ici, serait une faute.",
+"All players together, they switch sides 49 times in 100. Pure chance would give 48. Nothing to guess: here, a habit would be a mistake."
+]
+]
+},
+{
+"t": 372.0,
+"fr": "Le piège : la moyenne cache les joueurs",
+"en": "The trap: averages hide the players",
+"b": [
+[
+372.0,
+"Cette égalité est une moyenne. Un joueur meilleur d'un côté, un autre de l'autre : les écarts se compensent. Et la marge est de ± 5 points.",
+"This equality is an average. One player better on one side, another on the other: the gaps cancel out. And the margin is ± 5 points."
+],
+[
+387.5,
+"Et le centre ? 78 % de buts, sur 120 tirs. Tentant ! Mais l'écart peut venir du hasard. Et si tous y tiraient, le gardien resterait debout.",
+"And the middle? 78% goals, from 120 kicks. But the gap may be due to chance. And if everyone shot there, the keeper would stay put."
+]
+]
+},
+{
+"t": 403.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+403.0,
+"Équilibre : personne ne gagne à changer seul. Stable, mais pas toujours bon.",
+"Equilibrium: nobody gains by changing alone. Stable, but not always good."
+],
+[
+412.5,
+"Quand aucun choix n'est stable, le hasard bien dosé l'est toujours.",
+"When no single choice is stable, a well-measured dose of chance always is."
+],
+[
+422.0,
+"À l'équilibre, toutes les options jouées rapportent la même chose.",
+"At equilibrium, all the options played pay the same."
+],
+[
+431.5,
+"Et vous, de quel côté allez-vous tirer ?",
+"And you, which side will you shoot to?"
+]
+]
+}
+]
+},
+"120": {
+"dur": 441.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Trois acheteurs, un vase, des enveloppes fermées. La plus haute offre gagne. Mais voici la règle étrange : le gagnant paie l'offre du deuxième !",
+"Three buyers, one vase, sealed envelopes. The highest bid wins. But here is the strange rule: the winner pays the second bid!"
+],
+[
+11.0,
+"Le vendeur est-il fou ? Non : cette règle a mené à un prix Nobel. Et dans d'autres enchères, le gagnant est souvent… le vrai perdant.",
+"Is the seller crazy? No: this rule led to a Nobel Prize. And in other auctions, the winner is often… the real loser."
+]
+]
+},
+{
+"t": 29.0,
+"fr": "Deux règles du jeu",
+"en": "Two rules of the game",
+"b": [
+[
+29.0,
+"Première règle, le premier prix : le gagnant paie ce qu'il a écrit. C'est la règle des appels d'offres. Tentation : écrire moins que ce qu'on pense.",
+"First rule, the first price: the winner pays what they wrote. This is the rule of sealed tenders. The temptation: write less than you think."
+],
+[
+44.5,
+"Deuxième règle, le second prix : le gagnant paie la deuxième offre. William Vickrey l'étudie en 1961. Surprise : ici, mentir ne sert plus à rien.",
+"Second rule, the second price: the winner pays the second-highest bid. William Vickrey studied it in 1961. Surprise: here, lying is useless."
+]
+]
+},
+{
+"t": 60.0,
+"fr": "Une enchère à la main",
+"en": "An auction by hand",
+"b": [
+[
+60.0,
+"Pour Amina, le vase vaut 100. Pour Bilal, 80. Pour Chafik, 50. Chacun écrit sa vraie valeur. Amina gagne et paie 80 : elle gagne 20.",
+"To Amina, the vase is worth 100. To Bilal, 80. To Chafik, 50. Each writes their true value. Amina wins and pays 80: she gains 20."
+],
+[
+75.5,
+"Et si Amina trichait ? Elle écrit 85 : même prix, 80. Elle écrit 120 : toujours 80. Elle écrit 70 : elle perd le vase, et son gain de 20.",
+"What if Amina cheated? She writes 85: same price, 80. She writes 120: still 80. She writes 70: she loses the vase, and her gain of 20."
+]
+]
+},
+{
+"t": 91.0,
+"fr": "Et si l'on triche vers le haut ?",
+"en": "What if we cheat upwards?",
+"b": [
+[
+91.0,
+"Au tour de Bilal. Pour lui, le vase vaut 80. S'il dit vrai, il perd : gain nul. Il écrit donc 110… Il gagne le vase ! Mais il paie 100.",
+"Bilal's turn. To him, the vase is worth 80. If he tells the truth, he loses: zero gain. So he writes 110… He wins the vase! But he pays 100."
+],
+[
+106.5,
+"Bilan : 80 − 100 = −20. Il a payé un vase plus cher que sa valeur. Trop haut, trop bas : aucun mensonge ne rapporte. Prouvons-le pour tous les cas.",
+"Result: 80 − 100 = −20. He paid more for the vase than it is worth to him. Too high, too low: no lie pays off. Let us prove it for every case."
+]
+]
+},
+{
+"t": 122.0,
+"fr": "La preuve en deux cas",
+"en": "The proof in two cases",
+"b": [
+[
+122.0,
+"Notons v ma vraie valeur, et m la plus haute offre des autres. Premier cas : m est sous v. Si je gagne, je gagne v − m, quelle que soit mon offre.",
+"Let v be my true value, and m the highest bid of the others. First case: m is below v. If I win, I gain v − m, whatever my bid."
+],
+[
+138.0,
+"Deuxième cas : m est au-dessus de v. Gagner me ferait perdre de l'argent. Offrir v me fait perdre l'enchère : gain nul, le mieux possible.",
+"Second case: m is above v. Winning would make me lose money. Bidding v makes me lose the auction: zero gain, the best possible."
+]
+]
+},
+{
+"t": 154.0,
+"fr": "Dire la vérité est dominant",
+"en": "Truth-telling is dominant",
+"b": [
+[
+154.0,
+"Dans les deux cas, dire v donne le plus grand gain possible : le maximum de v − m et de 0. Mon offre décide si je gagne, jamais ce que je paie.",
+"In both cases, saying v gives the largest possible gain: the maximum of v − m and 0. My bid decides whether I win, never what I pay."
+],
+[
+170.0,
+"Inutile donc de deviner les autres, d'espionner ou de calculer. La vérité est la meilleure stratégie, toujours. Et le vase va à qui l'aime le plus. CQFD.",
+"So there is no need to guess the others, to spy or to compute. Truth is the best strategy, always. And the vase goes to whoever values it most. QED."
+]
+]
+},
+{
+"t": 186.0,
+"fr": "Au premier prix, il faut ruser",
+"en": "At first price, be cunning",
+"b": [
+[
+186.0,
+"Changeons de règle : on paie son offre. Offrir sa vraie valeur donne un gain nul ! Il faut offrir moins. Mais trop bas, on perd l'enchère.",
+"Change the rule: you pay your own bid. Bidding your true value gives zero gain! You must bid less. But too low, and you lose the auction."
+],
+[
+201.5,
+"Voici le gain moyen, avec trois acheteurs et une valeur de 0,6. Le sommet est à 0,4 : exactement les deux tiers de la vraie valeur. Est-ce un hasard ?",
+"Here is the average gain, with three buyers and a value of 0.6. The peak is at 0.4: exactly two thirds of the true value. Is it a coincidence?"
+]
+]
+},
+{
+"t": 217.0,
+"fr": "La formule de la ruse",
+"en": "The formula for cunning",
+"b": [
+[
+217.0,
+"Supposons que les autres offrent une même fraction de leur valeur. Mon gain moyen est proportionnel à (v − b) × b puissance n − 1.",
+"With n buyers, suppose the others bid the same fraction of their value. My average gain is (v − b) × b to the power n − 1, up to a constant."
+],
+[
+233.0,
+"Dérivée nulle : b = (n − 1) ÷ n × v. À deux, on offre la moitié. À trois, les deux tiers. À dix, 90 %. Plus on est nombreux, moins on ruse. CQFD.",
+"Zero derivative: b = (n − 1) ÷ n × v. With two, bid half. With three, two thirds. With ten, 90%. The more buyers, the less cunning. QED."
+]
+]
+},
+{
+"t": 249.0,
+"fr": "Qui rapporte le plus au vendeur ?",
+"en": "Which earns the seller more?",
+"b": [
+[
+249.0,
+"Premier prix : offres rusées, mais on paie la plus haute. Second prix : offres sincères, mais on paie la deuxième. Simulons.",
+"The seller hesitates. First price: cunning bids, but the highest is paid. Second price: sincere bids, but the second is paid. Let us simulate."
+],
+[
+264.5,
+"Les deux moyennes se rejoignent : 0,50 sur 20 000 ventes ! C'est l'équivalence des revenus. En moyenne, le vendeur n'était pas fou du tout.",
+"The two averages meet: 0.50 over 20,000 sales! This is revenue equivalence. On average, the seller was not crazy at all."
+]
+]
+},
+{
+"t": 280.0,
+"fr": "Pourquoi c'est le même prix",
+"en": "Why the price is the same",
+"b": [
+[
+280.0,
+"Jetons n valeurs au hasard entre 0 et 1. En moyenne, elles découpent le segment en n + 1 morceaux égaux. La plus haute est donc à n ÷ (n + 1).",
+"Throw n values at random between 0 and 1. On average, they cut the segment into n + 1 equal pieces. So the highest is at n ÷ (n + 1)."
+],
+[
+296.0,
+"La deuxième est à (n − 1) ÷ (n + 1) : c'est le second prix. Au premier prix, on paie (n − 1) ÷ n fois la plus haute… exactement la même chose ! CQFD.",
+"The second is at (n − 1) ÷ (n + 1): that is the second price. At first price, one pays (n − 1) ÷ n times the highest… exactly the same! QED."
+]
+]
+},
+{
+"t": 312.0,
+"fr": "La malédiction du vainqueur",
+"en": "The winner's curse",
+"b": [
+[
+312.0,
+"Vendons un gisement de pétrole. Il vaut 100 pour tous, mais personne ne le sait. Chacun a son estimation, juste en moyenne.",
+"Change the object: an oil field. It is worth the same to everyone, say 100, but nobody knows. Each has their own estimate, right on average."
+],
+[
+327.5,
+"Qui gagne ? Celui qui a l'estimation la plus haute, donc le plus optimiste… c'est-à-dire celui qui a le plus surestimé ! Il paie trop cher.",
+"Who wins? The one with the highest estimate, so the most optimistic… that is, the one who overestimated the most! They pay too much."
+]
+]
+},
+{
+"t": 343.0,
+"fr": "Plus de rivaux, plus de danger",
+"en": "More rivals, more danger",
+"b": [
+[
+343.0,
+"Erreurs de ± 50 : l'excès moyen du gagnant vaut 50 (n − 1) ÷ (n + 1). À 3 : 25 de trop. À 10 : 41 de trop. La concurrence aggrave l'erreur.",
+"For errors of ± 50, the winner's average excess is 50 (n − 1) ÷ (n + 1). With 3: 25 too much. With 10: 41 too much. Competition worsens the error."
+],
+[
+358.5,
+"Le remède : se dire « si je gagne, c'est que j'étais le plus optimiste », et baisser son offre d'avance. Plus il y a de rivaux, plus il faut baisser.",
+"The remedy: tell yourself “if I win, I was the most optimistic”, and lower your bid in advance. The more rivals, the more you must lower it."
+]
+]
+},
+{
+"t": 374.0,
+"fr": "De vrais vainqueurs maudits",
+"en": "Real cursed winners",
+"b": [
+[
+374.0,
+"1983 : des étudiants enchérissent sur un bocal de pièces de 8 dollars. Estimation moyenne : 5,13. Le gagnant paie 10,01 ! Il perd 2 dollars.",
+"1983: students bid on a jar of coins worth 8 dollars. Their average estimate: 5.13. The average winner pays 10.01! They lose 2 dollars."
+],
+[
+389.5,
+"Alaska, 1969 : offres gagnantes, 900 millions de dollars. Deuxièmes offres : 370 millions. 530 millions payés en trop ? Un indice, pas une preuve.",
+"Alaska, 1969: winning bids, 900 million dollars. Second-highest bids: 370 million. 530 million overpaid? A clue, not a proof."
+]
+]
+},
+{
+"t": 405.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+405.0,
+"Au second prix, dire la vérité est toujours la meilleure stratégie.",
+"At second price, telling the truth is always the best strategy."
+],
+[
+414.5,
+"Premier ou second prix : même revenu moyen pour le vendeur, dans le cas idéal.",
+"First or second price: same average revenue for the seller, in the ideal case."
+],
+[
+424.0,
+"Si l'objet vaut pareil pour tous, gagner est une mauvaise nouvelle : baissez votre offre.",
+"If the object is worth the same to all, winning is bad news: lower your bid."
+],
+[
+433.5,
+"Et vous, avez-vous déjà gagné… trop cher ?",
+"And you, have you ever won… and paid too much?"
+]
+]
+}
+]
+},
+"122": {
+"dur": 441.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Vous achetez une voiture d'occasion. Le vendeur, lui, connaît ses défauts. Vous, non. Ce petit secret peut faire disparaître tout le marché.",
+"You are buying a used car. The seller knows its flaws. You do not. This small secret can make the whole market disappear."
+],
+[
+11.0,
+"George Akerlof l'a montré en 1970, et a reçu le prix Nobel. Personne ne ment, personne n'est bête… et pourtant, les bonnes voitures s'en vont.",
+"George Akerlof showed it in 1970, and received the Nobel Prize. Nobody lies, nobody is foolish… and yet, the good cars go away."
+]
+]
+},
+{
+"t": 29.5,
+"fr": "Cinq voitures à vendre",
+"en": "Five cars for sale",
+"b": [
+[
+29.5,
+"Cinq voitures. Pour leurs vendeurs, elles valent 20, 40, 60, 80 et 100. Chaque vendeur accepte tout prix au moins égal à sa valeur.",
+"Five cars. To their sellers, they are worth 20, 40, 60, 80 and 100. Each seller accepts any price at least equal to that value."
+],
+[
+45.0,
+"L'acheteur, lui, les aime davantage : il donne 20 % de plus à chacune. Pour la meilleure, 120. Chaque vente rendrait donc tout le monde plus heureux.",
+"The buyer likes them more: 20% more for each one. For the best, 120. So every sale would make everyone happier."
+]
+]
+},
+{
+"t": 60.5,
+"fr": "Si tout le monde savait",
+"en": "If everyone knew",
+"b": [
+[
+60.5,
+"Imaginons que l'acheteur voie la qualité. Il négocie chaque voiture à son juste prix. Les cinq se vendent. Les gains : 4, 8, 12, 16 et 20.",
+"Imagine the buyer can see the quality. Each car is bargained at a fair price. All five are sold. The gains: 4, 8, 12, 16 and 20."
+],
+[
+76.0,
+"Au total, l'échange crée 60 de richesse. Cachons maintenant la qualité : l'acheteur ne voit plus que cinq voitures identiques.",
+"In total, trade creates 60 of wealth. Now let us hide the quality: the buyer sees only five identical cars."
+]
+]
+},
+{
+"t": 91.5,
+"fr": "Le prix de la moyenne",
+"en": "The price of the average",
+"b": [
+[
+91.5,
+"Sans rien voir, l'acheteur raisonne : « en moyenne, une voiture vaut 60 ». Il ajoute ses 20 %. Il offre 72, le même prix pour toutes. C'est logique.",
+"Seeing nothing, the buyer reasons: “on average, a car is worth 60”. Add the 20%. The offer is 72, the same for all. It makes sense."
+],
+[
+107.0,
+"Mais les vendeurs des voitures à 80 et 100 refusent : 72, c'est trop peu ! Ils retirent leurs voitures. Les deux meilleures quittent le marché.",
+"But the sellers of the cars worth 80 and 100 refuse: 72 is too little! They withdraw their cars. The two best leave the market."
+]
+]
+},
+{
+"t": 122.5,
+"fr": "La spirale, tour par tour",
+"en": "The spiral, round by round",
+"b": [
+[
+122.5,
+"Il reste 20, 40 et 60. L'acheteur le comprend. Nouvelle moyenne : 40. Nouveau prix : 48. La voiture à 60 s'en va.",
+"What remains is 20, 40 and 60. The buyer understands. New average: 40. New price: 48. The car worth 60 leaves."
+],
+[
+138.0,
+"Moyenne 30, prix 36 : la voiture à 40 s'en va. Moyenne 20, prix 24. Cette fois, plus personne ne part. Il ne reste que la pire voiture.",
+"Average 30, price 36: the car worth 40 leaves. Average 20, price 24. This time, nobody leaves. Only the worst car remains."
+]
+]
+},
+{
+"t": 153.5,
+"fr": "Le prix d'un secret",
+"en": "The cost of a secret",
+"b": [
+[
+153.5,
+"Bilan. Avec la qualité visible, l'échange créait 60. Avec la qualité cachée, une seule vente : il crée 4. 56 de richesse ont disparu.",
+"The result. With visible quality, trade created 60. With hidden quality, only one sale: it creates 4. 56 of wealth has vanished."
+],
+[
+169.0,
+"Et personne n'a triché ! Le prix baisse, les meilleures partent, la moyenne baisse, donc le prix baisse… C'est l'antisélection.",
+"And nobody cheated! The price drops, the best leave, the average drops, so the price drops… This is adverse selection."
+]
+]
+},
+{
+"t": 184.5,
+"fr": "Et avec des milliers de voitures ?",
+"en": "And with thousands of cars?",
+"b": [
+[
+184.5,
+"Répartissons les qualités au hasard entre 0 et 1. Au prix p, seules les voitures de qualité inférieure à p restent. Leur moyenne : la moitié de p.",
+"Let us spread the qualities at random between 0 and 1. At price p, only the cars of quality below p remain. Their average: half of p."
+],
+[
+200.5,
+"L'acheteur donne k fois la qualité : ici, k = 1,5. Il paierait donc k p ÷ 2, soit 0,75 p. C'est toujours moins que p : le prix baisse encore, et encore.",
+"The buyer gives k times the quality: here, k = 1.5. So the payment would be k p ÷ 2, or 0.75 p. It is always less than p: the price drops again, and again."
+]
+]
+},
+{
+"t": 216.5,
+"fr": "La preuve : le marché s'éteint",
+"en": "The proof: the market dies out",
+"b": [
+[
+216.5,
+"Chaque tour multiplie le prix par k ÷ 2. Sur le graphique, le prix descend l'escalier entre les deux droites : 0,75, puis 0,56, puis 0,42…",
+"Each round multiplies the price by k ÷ 2. On the graph, the price goes down the staircase between the two lines: 0.75, then 0.56, then 0.42…"
+],
+[
+232.5,
+"Après t tours, le prix vaut (k ÷ 2) puissance t. Si k est inférieur à 2, il tend vers zéro. Plus aucune voiture ne se vend. CQFD.",
+"After t rounds, the price is (k ÷ 2) to the power t. If k is less than 2, it tends to zero. No car is sold any more. QED."
+]
+]
+},
+{
+"t": 248.5,
+"fr": "Mille voitures, un seuil brutal",
+"en": "A thousand cars, a brutal threshold",
+"b": [
+[
+248.5,
+"Simulons 1 000 voitures, avec k = 1,5 : chaque vente créerait 50 % de valeur en plus. Pourtant, après 10 tours, il en reste 42.",
+"Let us simulate 1,000 cars, with k = 1.5: each sale would create 50% more value. And yet, after 10 rounds, only 42 remain."
+],
+[
+264.0,
+"Le salut commence à k = 2 : il faudrait aimer les voitures deux fois plus que leurs vendeurs. En dessous, rien. Au-dessus, tout se vend.",
+"Rescue starts at k = 2: buyers would have to value the cars twice as much as the sellers do. Below, nothing. Above, everything is sold."
+]
+]
+},
+{
+"t": 279.5,
+"fr": "Une garantie, pour quoi faire ?",
+"en": "A guarantee, what for?",
+"b": [
+[
+279.5,
+"Deux voitures. La bonne : 80 pour le vendeur, 100 pour l'acheteur. La mauvaise : 20 et 30. Prix moyen : 65. La bonne ne se vend pas.",
+"Two cars. The good one: 80 to its seller, 100 to the buyer. The bad one: 20 and 30. Average price: 65. The good one is not sold."
+],
+[
+295.0,
+"« En cas de panne, je paie 100. » La bonne tombe en panne 5 fois sur 100 : coût moyen 5. La mauvaise, 80 fois sur 100 : coût 80.",
+"“If it breaks down, I pay 100.” The good one breaks down 5 times in 100: average cost 5. The bad one, 80 times in 100: cost 80."
+]
+]
+},
+{
+"t": 310.5,
+"fr": "La promesse que le menteur ne peut pas faire",
+"en": "The promise a liar cannot make",
+"b": [
+[
+310.5,
+"Avec garantie, on paie 100. Sans, 30. Pour la bonne : 100 − 5 = 95, bien mieux que 30. Pour la mauvaise : 100 − 80 = 20 : moins que 30 !",
+"With a guarantee, the price is 100. Without, 30. For the good one: 100 − 5 = 95, much better than 30. For the bad one: 100 − 80 = 20: less than 30!"
+],
+[
+326.5,
+"Le mauvais vendeur n'a pas intérêt à imiter le bon. Donc la garantie dit la vérité, et le marché renaît. Elle ne sert presque jamais : sa promesse suffit.",
+"The bad seller has no interest in imitating the good one. So the guarantee tells the truth. It is almost never used: the promise is enough."
+]
+]
+},
+{
+"t": 342.5,
+"fr": "Quelle garantie choisir ?",
+"en": "Which guarantee to choose?",
+"b": [
+[
+342.5,
+"À 50, la garantie ne coûte que 40 au mauvais vendeur : il l'offre aussi. Au-delà de 87,5, mentir coûte plus que l'écart de prix, 70.",
+"At 50, the guarantee costs the bad seller only 40: they offer it too. Above 87.5, lying costs more than the price gap, 70."
+],
+[
+358.0,
+"Au-delà de 400, même le bon vendeur renonce. Entre les deux, elle sépare le vrai du faux. Un bon signal coûte cher… à celui qui ment.",
+"Above 400, even the good seller gives up. In between, it separates true from false. A good signal is costly… for the liar."
+]
+]
+},
+{
+"t": 373.5,
+"fr": "La spirale de Harvard",
+"en": "The Harvard spiral",
+"b": [
+[
+373.5,
+"1995, université Harvard. L'assurance santé la plus généreuse devient plus chère pour l'employé. Les plus jeunes la quittent. Restent les plus coûteux.",
+"1995, Harvard University. The most generous health plan becomes dearer for employees. The younger ones leave. Those who stay cost more."
+],
+[
+389.0,
+"Alors le supplément monte : 500, 1 000, puis plus de 2 000 dollars. En 1997, le contrat disparaît. La même spirale que nos voitures.",
+"So the surcharge rises: 500, 1,000, then more than 2,000 dollars. In 1997, the plan disappears. The same spiral as our cars."
+]
+]
+},
+{
+"t": 404.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+404.5,
+"Quand un seul côté connaît la qualité, les bons produits peuvent disparaître.",
+"When only one side knows the quality, good products can disappear."
+],
+[
+414.0,
+"Le prix suit la moyenne, la moyenne chasse les meilleurs : la spirale.",
+"The price follows the average, the average drives out the best: the spiral."
+],
+[
+423.5,
+"Le remède : garantie, contrôle, réputation. Un signal que le menteur ne peut pas payer.",
+"The remedy: guarantee, inspection, reputation. A signal the liar cannot afford."
+],
+[
+433.0,
+"Et vous, à quel signal faites-vous confiance ?",
+"And you, which signal do you trust?"
+]
+]
+}
+]
+},
+"121": {
+"dur": 441.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Trois étudiants, trois universités. Chacun classe les autres par ordre de préférence. Comment former des paires que personne ne veut fuir ?",
+"Three students, three universities. Each ranks the others in order of preference. How do we form the pairs so that nobody wants to run away?"
+],
+[
+11.0,
+"Un algorithme de 1962 y arrive toujours. Il a inspiré un prix Nobel, et il place des médecins. Mais il cache un secret : il a un favori.",
+"An algorithm from 1962 always succeeds. It inspired a Nobel Prize, and it places doctors. But it hides a secret: it has a favourite."
+]
+]
+},
+{
+"t": 29.5,
+"fr": "Des désirs qui se croisent",
+"en": "Crossed desires",
+"b": [
+[
+29.5,
+"Lina préfère A, puis B, puis C. Mehdi aussi. Nour préfère B, puis C, puis A. Déjà un conflit : A ne prend qu'un seul étudiant.",
+"Lina prefers A, then B, then C. So does Mehdi. Nour prefers B, then C, then A. Already a conflict: A takes only one student."
+],
+[
+45.0,
+"Les universités classent aussi : A veut d'abord Nour, B veut Mehdi, C veut Lina. Personne n'est le premier choix de son premier choix !",
+"The universities rank too: A wants Nour first, B wants Mehdi, C wants Lina. Nobody is the first choice of their first choice!"
+]
+]
+},
+{
+"t": 60.5,
+"fr": "Une affectation qui éclate",
+"en": "A matching that falls apart",
+"b": [
+[
+60.5,
+"Essayons : Lina en A, Nour en B. Deux premiers choix sur trois ! Il reste Mehdi en C, son dernier choix. Est-ce une bonne solution ?",
+"Let us try: Lina in A, Nour in B. Two first choices out of three! That leaves Mehdi in C, his last choice. Is it a good solution?"
+],
+[
+76.0,
+"Non. Mehdi préfère A. Et A préfère Mehdi à Lina ! Ils s'arrangent entre eux, et tout éclate. Cette affectation est dite instable.",
+"No. Mehdi prefers A. And A prefers Mehdi to Lina! They make a deal, and everything falls apart. This matching is called unstable."
+]
+]
+},
+{
+"t": 91.5,
+"fr": "L'algorithme de Gale et Shapley",
+"en": "The Gale–Shapley algorithm",
+"b": [
+[
+91.5,
+"Chaque étudiant libre demande sa meilleure université restante. Chacune garde la meilleure demande, et refuse les autres.",
+"Each free student asks their best remaining university. Each one keeps the best request, and rejects the others."
+],
+[
+107.0,
+"Le mot clé est provisoirement : l'université peut changer d'avis si une meilleure demande arrive. On recommence, tant qu'il y a des refus.",
+"The key word is provisionally: a university can change its mind if a better request arrives. We start again, as long as there are rejections."
+]
+]
+},
+{
+"t": 122.5,
+"fr": "À la main, tour par tour",
+"en": "By hand, round by round",
+"b": [
+[
+122.5,
+"Tour 1 : Lina et Mehdi demandent A, Nour demande B. A préfère Mehdi : Lina est refusée. B garde Nour, provisoirement.",
+"Round 1: Lina and Mehdi ask A, Nour asks B. A prefers Mehdi: Lina is rejected. B keeps Nour, provisionally."
+],
+[
+138.0,
+"Tour 2 : Lina demande B, qui la préfère à Nour. Nour est refusée ! Tour 3 : Nour demande C. Plus aucun refus : c'est fini, en 5 demandes.",
+"Round 2: Lina asks B, which prefers her to Nour. Nour is rejected! Round 3: Nour asks C. No more rejections: it is over, in 5 requests."
+]
+]
+},
+{
+"t": 153.5,
+"fr": "Le résultat tient-il ?",
+"en": "Does the result hold?",
+"b": [
+[
+153.5,
+"Vérifions. Lina préfère A. Mais A préfère Mehdi : elle lui dira non. Nour préfère B. Mais B préfère Lina : non, encore.",
+"Let us check. Lina prefers A. But A prefers Mehdi: it will say no. Nour prefers B. But B prefers Lina: no, again."
+],
+[
+169.0,
+"Et Mehdi a son premier choix. Aucune paire ne peut s'enfuir : l'affectation est stable. Mais est-ce un coup de chance ? Prouvons que non.",
+"And Mehdi has his first choice. No pair can run away: the matching is stable. But is it a stroke of luck? Let us prove it is not."
+]
+]
+},
+{
+"t": 184.5,
+"fr": "Preuve 1 : chacun trouve une place",
+"en": "Proof 1: everyone finds a place",
+"b": [
+[
+184.5,
+"Un étudiant ne demande jamais deux fois la même université. Avec n étudiants, il y a au plus n² demandes : l'algorithme s'arrête toujours.",
+"A student never asks the same university twice. With n students, there are at most n² requests: the algorithm always stops."
+],
+[
+200.5,
+"Et si Lina restait seule ? Refusée partout, donc toutes les places sont prises. n places pour n − 1 étudiants ? Impossible. CQFD.",
+"What if Lina were left alone? Rejected everywhere, so all the places are taken. n places for n − 1 students? Impossible. QED."
+]
+]
+},
+{
+"t": 216.5,
+"fr": "Preuve 2 : le résultat est stable",
+"en": "Proof 2: the result is stable",
+"b": [
+[
+216.5,
+"Supposons que Lina préfère U à sa place finale. Alors elle a demandé U plus tôt, et U l'a refusée. À cet instant, U tenait mieux qu'elle.",
+"Suppose Lina prefers U to her final place. Then she asked U earlier, and U rejected her. At that moment, U held someone better."
+],
+[
+232.5,
+"Or une université ne change que pour mieux. À la fin, U préfère donc toujours son étudiant à Lina. Aucune paire ne s'enfuit. CQFD.",
+"But a university only changes for the better. In the end, U still prefers its student to Lina. No pair runs away. QED."
+]
+]
+},
+{
+"t": 248.5,
+"fr": "Et si les universités demandaient ?",
+"en": "What if the universities asked?",
+"b": [
+[
+248.5,
+"Inversons les rôles. A demande Nour, B demande Mehdi, C demande Lina. Trois demandes, aucun refus : c'est fini, et c'est stable aussi !",
+"Let us swap roles. A asks Nour, B asks Mehdi, C asks Lina. Three requests, no rejection: it is over, and it is stable too!"
+],
+[
+264.0,
+"Mais tout a changé. Chaque université a son premier choix. Et chaque étudiant recule d'un rang. Deux solutions stables, deux camps.",
+"But everything has changed. Each university gets its first choice. And each student drops one rank. Two stable solutions, two camps."
+]
+]
+},
+{
+"t": 279.5,
+"fr": "Preuve 3 : qui demande est le favori",
+"en": "Proof 3: whoever asks is the favourite",
+"b": [
+[
+279.5,
+"Une université est possible si une solution stable vous la donne. Qui peut être refusé par une université possible ? Prenons le premier cas.",
+"A university is possible if some stable solution gives it to you. Who can be rejected by a possible university? Take the first case."
+],
+[
+295.5,
+"U refuse Lina pour Mehdi. Si une solution stable donne U à Lina, Mehdi préfère U, et U préfère Mehdi. Paire bloquante : impossible. CQFD.",
+"U rejects Lina for Mehdi. If a stable solution gives U to Lina, Mehdi prefers U, and U prefers Mehdi. Blocking pair: impossible. QED."
+]
+]
+},
+{
+"t": 311.5,
+"fr": "Le poids du favori",
+"en": "How big is the advantage?",
+"b": [
+[
+311.5,
+"Tirons au hasard les goûts de 100 candidats et 100 postes. Chaque refus fait reculer un candidat. Chaque échange fait progresser un poste.",
+"Let us draw at random the tastes of 100 candidates and 100 jobs. Each rejection makes a candidate step back. Each swap makes a job improve."
+],
+[
+327.0,
+"À 1 000 candidats, qui demande obtient en moyenne le rang 7,5. Qui attend : le rang 136 ! D'un côté, un simple logarithme.",
+"With 1,000 candidates, those who ask get on average rank 7.5. Those who wait: rank 136! On one side, a mere logarithm."
+]
+]
+},
+{
+"t": 342.5,
+"fr": "Peut-on gagner en mentant ?",
+"en": "Can you gain by lying?",
+"b": [
+[
+342.5,
+"Nour peut-elle ruser ? Elle essaie les six listes possibles. Aucune ne lui donne mieux que C. C'est un théorème : qui demande n'a jamais intérêt à mentir.",
+"Can Nour be cunning? She tries all six possible lists. None gives her better than C. It is a theorem: whoever asks never gains by lying."
+],
+[
+358.0,
+"Mais A, qui attend, peut ruser : « je n'accepte que Nour ». Les refus s'enchaînent… et A obtient Nour ! Le mensonge paie, du côté qui attend.",
+"But A, which waits, can be cunning: “I accept only Nour”. The rejections cascade… and A gets Nour, its first choice. Lying pays, on the side that waits."
+]
+]
+},
+{
+"t": 373.5,
+"fr": "De vrais médecins",
+"en": "Real doctors",
+"b": [
+[
+373.5,
+"Aux États-Unis, un tel système place les jeunes médecins depuis les années 1950. Depuis 1998, ce sont les candidats qui demandent.",
+"In the United States, such a system has placed young doctors since the 1950s. Since 1998, it is the candidates who ask."
+],
+[
+389.0,
+"L'effet ? Moins d'un candidat sur mille change de poste ! Avec des listes courtes (ici 10 vœux), l'avantage fond quand le marché grandit.",
+"The effect? Fewer than one candidate in a thousand changes jobs! With short lists (here 10 wishes), the advantage melts as the market grows."
+]
+]
+},
+{
+"t": 404.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+404.5,
+"Demander, garder le meilleur, refuser les autres : une solution stable existe toujours.",
+"Ask, keep the best, reject the others: a stable solution always exists."
+],
+[
+414.0,
+"Qui demande obtient sa meilleure place possible, et n'a pas intérêt à mentir.",
+"Whoever asks gets their best possible place, and has no reason to lie."
+],
+[
+423.5,
+"Alors, demander ou attendre ? Demandez ! Surtout si les listes sont longues.",
+"So, ask or wait? Ask! Especially if the lists are long."
+],
+[
+433.0,
+"Et vous, osez-vous demander votre premier choix ?",
+"And you, do you dare to ask for your first choice?"
+]
+]
+}
+]
+},
+"113": {
+"dur": 441.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"8 980 bulletins, une seule élection. On dépouille d'une façon : Wright gagne. D'une autre : Kiss. D'une troisième : Montroll. Les mêmes bulletins !",
+"8,980 ballots, a single election. Count them one way: Wright wins. Another way: Kiss. A third way: Montroll. The very same ballots!"
+],
+[
+11.5,
+"Existe-t-il une méthode parfaite ? Condorcet en doute dès 1785. En 1951, Kenneth Arrow donne la réponse. Et elle est définitive.",
+"Is there a perfect method? Condorcet already had doubts in 1785. In 1951, Kenneth Arrow gave the answer. And it is final."
+]
+]
+},
+{
+"t": 29.5,
+"fr": "Un petit vote à la main",
+"en": "A small vote by hand",
+"b": [
+[
+29.5,
+"Trois amis classent trois films. Comparons-les deux par deux. A contre B : deux voix contre une, A gagne. B contre C : B gagne, encore 2 à 1.",
+"Three friends rank three films. Compare them two by two. A against B: two votes to one, A wins. B against C: B wins, again 2 to 1."
+],
+[
+45.0,
+"Donc A devrait battre C. Eh bien non : C bat A, 2 à 1 ! A bat B, B bat C, C bat A. Chacun est cohérent, le groupe tourne en rond.",
+"So A should beat C. Well, no: C beats A, 2 to 1! A beats B, B beats C, C beats A. Each person is consistent, the group goes round in circles."
+]
+]
+},
+{
+"t": 60.5,
+"fr": "Celui qui fixe l'ordre gagne",
+"en": "Whoever sets the order wins",
+"b": [
+[
+60.5,
+"Votons en deux manches. D'abord A contre B : A passe. Puis A contre C : C l'emporte. Changeons l'ordre : B contre C d'abord, et c'est A qui gagne.",
+"Let us vote in two rounds. First A against B: A goes through. Then A against C: C wins. Change the order: B against C first, and A wins."
+],
+[
+76.0,
+"Même vote, mêmes personnes : celui qui entre en dernier gagne toujours. Qui choisit l'ordre du jour choisit le résultat. Voilà le pouvoir caché du cycle.",
+"Same votes, same people: whoever enters last always wins. Who sets the agenda picks the result. That is the hidden power of the cycle."
+]
+]
+},
+{
+"t": 91.5,
+"fr": "Est-ce un cas rare ?",
+"en": "Is it a rare case?",
+"b": [
+[
+91.5,
+"Tirons 400 votes au hasard, avec 101 électeurs et 3 candidats. En rouge, les cycles. On en trouve un peu moins de 9 %. Ce n'est pas un accident.",
+"Let us draw 400 votes at random, with 101 voters and 3 candidates. In red, the cycles. We find a little under 9%. This is no accident."
+],
+[
+107.0,
+"Avec 3 électeurs : 5,6 %. Avec une foule immense : 8,8 %. Plus de candidats, plus de risque. Mais nos votes ne sont pas du hasard…",
+"With 3 voters: 5.6%. With a huge crowd: 8.8%, an exact value. And with more candidates, the risk climbs further. But our votes are not random…"
+]
+]
+},
+{
+"t": 122.5,
+"fr": "Neuf bulletins, trois gagnants",
+"en": "Nine ballots, three winners",
+"b": [
+[
+122.5,
+"Neuf électeurs. Un seul tour : A gagne, avec 4 voix. Par éliminations : C, le dernier, sort, ses 2 voix vont à B. B gagne, 5 à 4.",
+"Nine voters. One round: A wins, with 4 votes. By eliminations: C, the last, goes out, and its 2 votes go to B. B wins, 5 to 4."
+],
+[
+138.0,
+"Par duels : C bat A, 5 à 4, et C bat B, 6 à 3. C bat donc tout le monde ! On l'appelle le gagnant de Condorcet. Il avait été éliminé le premier.",
+"Head-to-head: C beats A, 5 to 4, and C beats B, 6 to 3. So C beats everybody! It is called the Condorcet winner. It had been eliminated first."
+]
+]
+},
+{
+"t": 153.5,
+"fr": "La liste d'Arrow",
+"en": "Arrow's list",
+"b": [
+[
+153.5,
+"Une bonne règle ? Un classement collectif cohérent, toujours. L'unanimité : si tous préfèrent A à B, le groupe aussi. Pas de dictateur.",
+"What should we ask of a good rule? A consistent collective ranking, always. Unanimity: if all prefer A to B, so does the group. And no dictator."
+],
+[
+169.0,
+"Enfin l'indépendance : l'ordre entre A et B ne dépend que des avis sur A et B. Un troisième candidat n'y change rien. Arrow : à partir de trois, impossible !",
+"Finally, independence: the order of A and B depends only on opinions about them. A third candidate changes nothing. Arrow: from three on, impossible!"
+]
+]
+},
+{
+"t": 184.5,
+"fr": "La preuve : un pouvoir contagieux",
+"en": "The proof: a contagious power",
+"b": [
+[
+184.5,
+"Un groupe est décisif s'il impose son avis. Supposons que G impose A devant B contre tous les autres. Regardons C, que tout le monde classe derrière B.",
+"A group is decisive if it imposes its view. Suppose G imposes A over B against everyone else. Look at C, which everybody ranks below B."
+],
+[
+200.5,
+"La société met A devant B, à cause de G, et B devant C, par unanimité. Donc A devant C. Or seul G l'a demandé : son pouvoir s'étend à toutes les paires.",
+"Society puts A over B, because of G, and B over C, by unanimity. Hence A over C. Yet only G asked for it: its power spreads to every pair."
+]
+]
+},
+{
+"t": 216.5,
+"fr": "La preuve : le groupe rétrécit",
+"en": "The proof: the group shrinks",
+"b": [
+[
+216.5,
+"Coupons G en deux : G₁ et G₂. Donnons aux trois camps les trois bulletins du cycle. G impose toujours A devant B. Mais où va C ?",
+"Split G in two: G₁ and G₂. Give the three camps the three ballots of the Condorcet cycle. G still imposes A over B. Where does society put C?"
+],
+[
+232.5,
+"Si A est devant C : seul G₁ le voulait, il est décisif. Sinon, C est devant B : seul G₂ le voulait. Dans les deux cas, un groupe plus petit décide.",
+"If A is over C: only G₁ wanted it, so it is decisive. If not, C is over B: only G₂ wanted it. Either way, a smaller group decides."
+]
+]
+},
+{
+"t": 248.5,
+"fr": "Le dernier est un dictateur",
+"en": "The last one is a dictator",
+"b": [
+[
+248.5,
+"Au départ, tous ensemble décident : c'est l'unanimité. On coupe, on garde la partie décisive, on recommence. Reste une personne. CQFD.",
+"At the start, everyone together is decisive: that is unanimity. We split, keep the part that decides, and start again… One single person is left. QED."
+],
+[
+264.5,
+"Que faire ? Abandonner une exigence. Si les avis se rangent sur un axe, plus de cycle : l'électeur du milieu gagne. Ou bien noter au lieu de classer.",
+"What can we do? Give up one requirement. If opinions line up along an axis, no more cycles: the middle voter wins. Or give marks instead of ranks."
+]
+]
+},
+{
+"t": 280.5,
+"fr": "De vrais bulletins : Burlington, 2009",
+"en": "Real ballots: Burlington, 2009",
+"b": [
+[
+280.5,
+"Une ville américaine élit son maire. En premier choix : Wright, 2 951, Kiss, 2 585, Montroll, 2 063. Avec un seul tour, Wright aurait gagné.",
+"An American city elects its mayor. First choices: Wright, 2,951, Kiss, 2,585, Montroll, 2,063. With a single round, Wright would have won."
+],
+[
+296.0,
+"La règle de la ville : éliminer le dernier, reporter ses voix, recommencer. Montroll sort troisième. Finale : Kiss élu, 4 314 contre 4 064.",
+"The city's rule: eliminate the last, transfer the votes, repeat. Montroll goes out third. Final: Kiss, 4,314, against Wright, 4,064. Kiss is elected."
+]
+]
+},
+{
+"t": 311.5,
+"fr": "Et pourtant, un troisième gagnant",
+"en": "And yet, a third winner",
+"b": [
+[
+311.5,
+"Faisons les duels. Montroll bat Kiss, 4 067 à 3 477. Il bat Wright, 4 597 à 3 668. Il bat tous les autres un par un… et la règle l'a éliminé.",
+"Head-to-head, Montroll beats Kiss, 4,067 to 3,477, and Wright, 4,597 to 3,668. He beats everyone, one by one… and the rule eliminated him."
+],
+[
+327.0,
+"Le piège : retirons Wright, qui a perdu. Recomptons : Montroll est élu ! Un perdant change le gagnant : l'indépendance d'Arrow est violée.",
+"The trap: remove Wright, who lost. Count again: Montroll is elected! A loser changes the winner: Arrow's independence is violated."
+]
+]
+},
+{
+"t": 342.5,
+"fr": "Un vrai cycle, à 21 voix près",
+"en": "A real cycle, by 21 votes",
+"b": [
+[
+342.5,
+"Glasgow, 2007, quartier de Govan : 9 560 bulletins classés. Dornan bat Flanagan. Flanagan bat Hunter. Et Hunter bat Dornan… de 21 voix !",
+"Glasgow, 2007, Govan ward: 9,560 ranked ballots. Dornan beats Flanagan. Flanagan beats Hunter. And Hunter beats Dornan… by 21 votes!"
+],
+[
+358.0,
+"Sur 148 élections réelles, 144 ont un gagnant clair, 3 une égalité, et une seule un cycle. Le paradoxe existe, mais il est rare.",
+"Is it common? Out of 148 real elections, 144 have a clear winner. 3 end in a tie, and only one in a cycle. The paradox exists, but it is rare."
+]
+]
+},
+{
+"t": 373.5,
+"fr": "Le vrai piège",
+"en": "The real trap",
+"b": [
+[
+373.5,
+"Arrow ne dit pas que voter ne sert à rien. Il dit qu'aucun classement collectif ne tient toutes ses promesses, pour tous les bulletins possibles.",
+"Arrow does not say that voting is useless. He says no collective ranking keeps all its promises, for every possible set of ballots."
+],
+[
+389.0,
+"Chaque méthode sacrifie quelque chose. La bonne question est donc : quel défaut acceptons-nous ? Et il faut y répondre avant de voter.",
+"Every method sacrifices something. So the right question is: which flaw do we accept? And we must answer before voting."
+]
+]
+},
+{
+"t": 404.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+404.5,
+"Des gens cohérents peuvent former un groupe qui tourne en rond.",
+"Consistent people can form a group that goes in circles."
+],
+[
+414.0,
+"Les mêmes bulletins peuvent donner plusieurs gagnants : la méthode compte.",
+"The same ballots can give several winners: the method matters."
+],
+[
+423.5,
+"Aucune règle n'est parfaite : choisissons nos défauts, avant de compter.",
+"No rule is perfect: let us choose our flaws, before counting."
+],
+[
+433.0,
+"Et vous, quelle méthode choisiriez-vous ?",
+"And you, which method would you choose?"
+]
+]
+}
+]
+},
+"104": {
+"dur": 436.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Pour une voiture, il faut de l'acier. Pour l'acier, de l'énergie. Pour l'énergie, des machines… donc encore de l'acier ! Où s'arrête la chaîne ?",
+"A car needs steel. Steel needs energy. Energy needs machines… so steel again! Where does the chain stop?"
+],
+[
+11.5,
+"Wassily Leontief a répondu avec un tableau et une seule matrice. Cette idée lui a valu le prix Nobel d'économie en 1973.",
+"Wassily Leontief answered with a table and a single matrix. The idea earned him the Nobel Prize in economics in 1973."
+]
+]
+},
+{
+"t": 29.5,
+"fr": "Qui achète à qui ?",
+"en": "Who buys from whom?",
+"b": [
+[
+29.5,
+"Deux secteurs : l'industrie et l'énergie. Chaque ligne dit où vont les ventes : aux usines, ou bien aux clients finals.",
+"Two sectors: industry and energy. Each row says where sales go: to factories, or to final customers."
+],
+[
+45.0,
+"Lisons une ligne. L'industrie vend 30 à elle-même, 20 à l'énergie et 100 aux clients : 150 en tout. Mais une partie du travail est cachée.",
+"Let us read a row. Industry sells 30 to itself, 20 to energy and 100 to customers: 150 in all. But part of the work is hidden."
+]
+]
+},
+{
+"t": 60.5,
+"fr": "La recette de chaque secteur",
+"en": "Each sector's recipe",
+"b": [
+[
+60.5,
+"Pour produire 150, l'industrie achète 30 à elle-même et 60 à l'énergie. Par unité produite, cela fait 0,2 et 0,4. C'est sa recette.",
+"To produce 150, industry buys 30 from itself and 60 from energy. Per unit produced, that is 0.2 and 0.4. That is its recipe."
+],
+[
+76.0,
+"Toutes les recettes, côte à côte, forment la matrice A. Produire x demande A x d'achats, plus la demande finale f. Voilà l'équation de Leontief.",
+"All the recipes, side by side, form the matrix A. Producing x requires A x of purchases, plus the final demand f. Here is Leontief's equation."
+]
+]
+},
+{
+"t": 91.5,
+"fr": "La chaîne, tour après tour",
+"en": "The chain, round after round",
+"b": [
+[
+91.5,
+"Un client commande 100 à l'industrie. Pour les fabriquer, il faut 20 d'industrie et 40 d'énergie. Et pour ces 60 ? Encore 36.",
+"A customer orders 100 from industry. Making them takes 20 of industry and 40 of energy. And for those 60? Another 36."
+],
+[
+107.0,
+"Puis 21,6, puis 13… Chaque tour est plus petit que le précédent. La somme ne s'envole pas : elle s'approche de 250, sans jamais le dépasser.",
+"Then 21.6, then 13… Each round is smaller than the last. The sum does not take off: it approaches 250, never going beyond."
+]
+]
+},
+{
+"t": 122.5,
+"fr": "La preuve : la somme infinie",
+"en": "The proof: the infinite sum",
+"b": [
+[
+122.5,
+"Chaque tour multiplie par A. On additionne donc f, A f, A² f… En multipliant la somme par I − A, tout s'annule sauf le premier et le dernier terme.",
+"Each round multiplies by A. So we add f, A f, A² f… Multiplying the sum by I − A, everything cancels except the first and last terms."
+],
+[
+138.5,
+"Et le dernier terme s'efface, tant que chaque recette coûte moins d'une unité. Il reste une seule matrice, l'inverse de Leontief.",
+"And the last term fades away, as long as each recipe costs less than one unit. What remains is a single matrix, the Leontief inverse."
+]
+]
+},
+{
+"t": 154.5,
+"fr": "L'inverse, à la main",
+"en": "The inverse, by hand",
+"b": [
+[
+154.5,
+"Pour deux secteurs, l'inverse se calcule en une ligne. Le déterminant vaut 0,48 − 0,08 = 0,4. On échange, on change deux signes, on divise.",
+"For two sectors, the inverse takes one line. The determinant is 0.48 − 0.08 = 0.4. We swap, flip two signs, and divide."
+],
+[
+170.0,
+"Multiplions par la commande de 100 : l'industrie produit 150 et l'énergie 100. Total : 250. Exactement la somme de tous les tours.",
+"Multiply by the order of 100: industry produces 150 and energy 100. Total: 250. Exactly the sum of all the rounds."
+]
+]
+},
+{
+"t": 185.5,
+"fr": "Quand la chaîne s'emballe",
+"en": "When the chain runs away",
+"b": [
+[
+185.5,
+"Que se passe-t-il si les recettes coûtent plus cher ? À 60 % d'achats, on arrive à 250. À 80 %, à 500. À 90 %, à 1 000.",
+"What if the recipes cost more? With 60% of purchases, we reach 250. With 80%, 500. With 90%, 1,000."
+],
+[
+201.0,
+"À 100 %, la somme n'a plus de fin : chaque produit avale autant qu'il donne. Une économie viable garde toujours une valeur ajoutée.",
+"At 100%, the sum never ends: each product swallows as much as it gives. A viable economy always keeps some value added."
+]
+]
+},
+{
+"t": 216.5,
+"fr": "Le vrai cas : le Chili en 2013",
+"en": "The real case: Chile in 2013",
+"b": [
+[
+216.5,
+"Voici une vraie économie, le Chili, découpée en 12 secteurs. Les cercles montrent la production, les flux ce que chacun achète aux autres.",
+"Here is a real economy, Chile, split into 12 sectors. Circles show output, flows show what each buys from the others."
+],
+[
+232.0,
+"Tour après tour, la chaîne s'éteint très vite : après trois tours, on a déjà 97 % du total. Il reste l'inverse de Leontief, 144 nombres.",
+"The chain fades very quickly: after three rounds, we already have 97% of the total. What remains is the Leontief inverse, 144 numbers."
+]
+]
+},
+{
+"t": 247.5,
+"fr": "Qui entraîne les autres ?",
+"en": "Who pulls the others along?",
+"b": [
+[
+247.5,
+"La somme d'une colonne de l'inverse dit combien l'économie entière doit produire pour une unité commandée à ce secteur. C'est le multiplicateur.",
+"The sum of a column of the inverse says how much the whole economy must produce for one unit ordered from that sector. This is the multiplier."
+],
+[
+263.0,
+"En tête, l'agriculture : 1,89, juste devant l'industrie. Tout en bas, l'administration : 1,36. Les services achètent peu, les usines beaucoup.",
+"At the top, agriculture: 1.89, just ahead of manufacturing. At the bottom, government: 1.36. Services buy little, factories a lot."
+]
+]
+},
+{
+"t": 278.5,
+"fr": "Le plus gros n'est pas le meilleur moteur",
+"en": "The biggest is not the best engine",
+"b": [
+[
+278.5,
+"Le secteur des mines est le premier du pays par sa valeur ajoutée, et il fait 51 % des exportations. Est-il aussi le meilleur moteur ?",
+"The mining sector is the country's largest by value added, and it makes up 51% of exports. Is it also the best engine?"
+],
+[
+294.0,
+"Non : septième sur douze. Et pour l'emploi, l'écart est énorme. Un milliard de pesos soutient 94 emplois dans l'agriculture, contre 21 pour les mines.",
+"No: seventh out of twelve. And for jobs, the gap is huge. One billion pesos supports 94 jobs through agriculture, against 21 through mining."
+]
+]
+},
+{
+"t": 309.5,
+"fr": "Un choc se propage",
+"en": "A shock spreads",
+"b": [
+[
+309.5,
+"Imaginons que les exportations minières baissent de 10 %, soit 2 197 milliards de pesos. Le modèle suit l'onde dans chaque secteur.",
+"Suppose mining exports fall by 10%, that is 2,197 billion pesos. The model follows the wave through every sector."
+],
+[
+325.0,
+"Au total, la production perd 3 440 milliards. Environ 47 000 emplois en dépendent, et la moitié se trouvent hors des mines.",
+"In total, output loses 3,440 billion. About 47,000 jobs depend on it, and half of them are outside mining."
+]
+]
+},
+{
+"t": 340.5,
+"fr": "Ce que le modèle ne voit pas",
+"en": "What the model cannot see",
+"b": [
+[
+340.5,
+"Le modèle suppose des recettes figées : pas de prix, pas de substitution, aucune limite de capacité. Le vrai choc serait plus complexe.",
+"The model assumes frozen recipes: no prices, no substitution, no capacity limits. The real shock would be more complex."
+],
+[
+356.0,
+"Et une partie des achats part à l'étranger : 20 % dans l'industrie. Un pays d'hydrocarbures comme l'Algérie peut se poser les mêmes questions.",
+"And part of the purchases goes abroad: 20% in manufacturing. A hydrocarbon economy such as Algeria can ask the same questions."
+]
+]
+},
+{
+"t": 371.5,
+"fr": "Combien d'étapes faut-il ?",
+"en": "How many steps are needed?",
+"b": [
+[
+371.5,
+"Revenons à la question du début. Où s'arrête la chaîne ? En théorie, jamais. En pratique, cinq tours suffisent pour 99,6 % du chemin.",
+"Back to the opening question. Where does the chain stop? In theory, never. In practice, five rounds are enough for 99.6% of the way."
+],
+[
+385.5,
+"Chaque commande est comme une pierre dans l'eau : les ronds s'élargissent et s'affaiblissent. L'inverse de Leontief les additionne tous.",
+"Each order is like a stone in water: the ripples widen and weaken. The Leontief inverse adds them all up."
+]
+]
+},
+{
+"t": 399.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+399.5,
+"Chaque secteur achète aux autres : une commande en déclenche d'autres.",
+"Each sector buys from the others: one order triggers more."
+],
+[
+409.0,
+"La chaîne est infinie, mais sa somme tient dans une seule matrice.",
+"The chain is infinite, but its sum fits in a single matrix."
+],
+[
+418.5,
+"Le plus gros secteur n'est pas forcément celui qui entraîne le plus.",
+"The biggest sector is not necessarily the one that pulls the most."
+],
+[
+428.0,
+"Et dans votre pays, quel secteur entraîne les autres ?",
+"And in your country, which sector pulls the others?"
+]
+]
+}
+]
+},
+"102": {
+"dur": 436.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Chaque arc est un échange entre deux pays. Qui commerce avec qui, et combien ? Une seule formule peut-elle le deviner ?",
+"Each arc is trade between two countries. Who trades with whom, and how much? Can a single formula guess it?"
+],
+[
+10.5,
+"Oui, et elle vient de la physique : deux pays s'attirent comme deux planètes. Les grands s'attirent plus, les lointains s'attirent moins.",
+"Yes, and it comes from physics: two countries attract each other like two planets. Big ones attract more, distant ones attract less."
+]
+]
+},
+{
+"t": 29.0,
+"fr": "Des planètes aux pays",
+"en": "From planets to countries",
+"b": [
+[
+29.0,
+"Newton : la force grandit avec les masses et diminue avec la distance. En 1962, l'économiste Jan Tinbergen essaie la même idée sur le commerce.",
+"Newton: the force grows with the masses and falls with distance. In 1962, the economist Jan Tinbergen tries the same idea on trade."
+],
+[
+44.0,
+"La masse devient la richesse produite, le PIB. La force devient le commerce. Et la distance ? Son exposant, on va le mesurer.",
+"Mass becomes the wealth produced, GDP. Force becomes trade. And distance? Its exponent is what we will measure."
+]
+]
+},
+{
+"t": 59.0,
+"fr": "Un petit calcul à la main",
+"en": "A small calculation by hand",
+"b": [
+[
+59.0,
+"Trois pays, de richesse 8, 4 et 2. Version la plus simple : on multiplie les richesses et on divise par la distance. 8 × 4 ÷ 2 donne 16.",
+"Three countries, of wealth 8, 4 and 2. The simplest version: multiply the wealths and divide by the distance. 8 × 4 ÷ 2 gives 16."
+],
+[
+74.5,
+"Maintenant, B s'éloigne de A : la distance passe de 2 à 4. Le commerce entre eux tombe de 16 à 8. Deux fois plus loin, deux fois moins.",
+"Now B moves away from A: the distance goes from 2 to 4. Trade between them falls from 16 to 8. Twice as far, half as much."
+]
+]
+},
+{
+"t": 90.0,
+"fr": "Le logarithme redresse tout",
+"en": "The logarithm straightens everything",
+"b": [
+[
+90.0,
+"La formule dessine une courbe, difficile à mesurer. Le logarithme change les produits en sommes, les puissances en multiplications.",
+"On a chart, the formula is a curve, hard to measure. But the logarithm turns products into sums, powers into multiplications."
+],
+[
+105.5,
+"La courbe devient une droite ! Sa pente, moins θ, est l'élasticité : si la distance augmente de 1 %, le commerce baisse de θ %.",
+"The curve becomes a straight line! Its slope, minus θ, is the elasticity: if distance rises by 1%, trade falls by θ%."
+]
+]
+},
+{
+"t": 121.0,
+"fr": "Mesurer la pente à la main",
+"en": "Measuring the slope by hand",
+"b": [
+[
+121.0,
+"Quatre distances qui doublent, quatre échanges mesurés, un peu dispersés. En logarithme de base 2, les nombres deviennent très simples.",
+"Four distances that double, four measured flows, slightly scattered. In base-2 logarithms, the numbers become very simple."
+],
+[
+136.5,
+"La droite des moindres carrés a une pente de −6 ÷ 5, soit −1,2. Doubler la distance multiplie le commerce par 0,44 : il perd 56 %.",
+"The least-squares line has a slope of −6 ÷ 5, that is −1.2. Doubling the distance multiplies trade by 0.44: it loses 56%."
+]
+]
+},
+{
+"t": 152.0,
+"fr": "Pourquoi ça marche",
+"en": "Why it works",
+"b": [
+[
+152.0,
+"Imaginons un monde sans frontières ni transport. On achète à chacun selon sa production. A produit la moitié du total ? On lui achète la moitié.",
+"Imagine a world without borders or transport. Everyone buys everywhere, in line with what each country makes. A makes half of it all? It gets half."
+],
+[
+167.5,
+"On retrouve le produit des deux richesses, sans rien emprunter à Newton. Ajoutons le coût de la distance, et la formule de gravité est là.",
+"We get the product of the two wealths, borrowing nothing from Newton. Add the cost of distance, and the gravity formula is there."
+]
+]
+},
+{
+"t": 183.0,
+"fr": "Le vrai monde : 17 088 échanges",
+"en": "The real world: 17,088 trade flows",
+"b": [
+[
+183.0,
+"Voici le commerce de 2006 : chaque point est un pays qui vend à un autre, corrigé de la taille des deux. Plus c'est loin, plus c'est bas.",
+"Here is trade in 2006: each dot is one country selling to another, corrected for the size of both. The farther, the lower."
+],
+[
+198.5,
+"Une formule à trois nombres explique 63 % des différences. La pente vaut −1,52 : doubler la distance ferait perdre 65 % du commerce. Vraiment ?",
+"A formula with three numbers explains 63% of the differences. The slope is −1.52: doubling distance would cost 65% of trade. Really?"
+]
+]
+},
+{
+"t": 214.0,
+"fr": "Piège 1 : les pays qui n'échangent rien",
+"en": "Trap 1: countries that trade nothing",
+"b": [
+[
+214.0,
+"Sur 100 couples de pays, 24 n'échangent rien. Or le logarithme de zéro n'existe pas : ces couples disparaissent du calcul, sans prévenir.",
+"Out of 100 country pairs, 24 trade nothing. But the logarithm of zero does not exist: these pairs vanish from the calculation, without warning."
+],
+[
+229.5,
+"Astuce courante : ajouter 1 avant le logarithme. Mais 1 quoi ? Selon l'unité, la pente passe de −0,12 à −2,19. On lui fait dire ce qu'on veut.",
+"A common trick: add 1 before the logarithm. But 1 what? Depending on the unit, the slope goes from −0.12 to −2.19. You can make it say anything."
+]
+]
+},
+{
+"t": 245.0,
+"fr": "Piège 2 : le logarithme déforme les moyennes",
+"en": "Trap 2: logs distort averages",
+"b": [
+[
+245.0,
+"Deux échanges, 0,5 et 1,5 : la moyenne est 1, son logarithme est 0. Mais la moyenne des logarithmes vaut −0,14. Ce n'est pas la même chose !",
+"Two flows, 0.5 and 1.5: the average is 1, and its logarithm is 0. But the average of the logarithms is −0.14. Not the same thing!"
+],
+[
+260.5,
+"Écartons-les : 0,1 et 1,9. La moyenne reste 1, mais celle des logarithmes plonge à −0,83. Plus c'est dispersé, plus le logarithme tire vers le bas.",
+"Spread them: 0.1 and 1.9. The average is still 1, but that of the logarithms plunges to −0.83. The more spread out, the more the logarithm pulls down."
+]
+]
+},
+{
+"t": 276.0,
+"fr": "La preuve par simulation",
+"en": "Proof by simulation",
+"b": [
+[
+276.0,
+"Fabriquons un monde où la vraie pente est −1, mais où les échanges lointains sont plus dispersés. Le logarithme voit une pente trop forte.",
+"Let us build a world where the true slope is −1, but where distant flows are more scattered. The logarithm sees a slope that is too steep."
+],
+[
+291.5,
+"Recommençons mille fois : en moyenne, les logarithmes trouvent −1,44. Toujours trop. Une autre méthode, le PPML, tombe en plein sur −1.",
+"Repeat a thousand times: on average, logarithms find −1.44. Always too much. Another method, PPML, lands right on −1."
+]
+]
+},
+{
+"t": 307.0,
+"fr": "Le remède : garder X tel quel",
+"en": "The cure: keep X as it is",
+"b": [
+[
+307.0,
+"On modélise directement la moyenne de X par une exponentielle. Pas de logarithme sur X, donc les zéros restent : on les voit, en bas.",
+"We model the average of X directly with an exponential. No logarithm on X, so the zeros stay: you can see them, at the bottom."
+],
+[
+322.5,
+"La règle : les écarts s'équilibrent, au total et pour chaque variable. On ajuste, on recommence, et la courbe se pose. C'est le PPML.",
+"The rule: the gaps balance out, in total and for each variable. Adjust, repeat, and the curve settles. This is PPML."
+]
+]
+},
+{
+"t": 338.0,
+"fr": "Le vrai poids de la distance",
+"en": "The true weight of distance",
+"b": [
+[
+338.0,
+"Sur les 22 588 couples de 2006, zéros compris, la pente tombe à −0,82. Doubler la distance coûte 43 % du commerce, et non 65 %.",
+"On the 22,588 pairs of 2006, zeros included, the slope drops to −0.82. Doubling the distance costs 43% of trade, not 65%."
+],
+[
+353.5,
+"Si l'on compare chaque pays à lui-même, avec un effet par vendeur et par acheteur, on trouve −1,09. Près de moins un, comme dans notre petit calcul.",
+"If we compare each country with itself, with one effect per seller and per buyer, we find −1.09. Close to minus one, as in our small calculation."
+]
+]
+},
+{
+"t": 369.0,
+"fr": "Et l'Algérie ?",
+"en": "And Algeria?",
+"b": [
+[
+369.0,
+"Pour l'Algérie, la formule tombe juste avec l'Espagne. Mais en 2006, elle vend cinq fois plus que prévu au Canada, et quatre fois moins à l'Allemagne.",
+"For Algeria, the formula is right about Spain. But in 2006 it sells five times more than predicted to Canada, and four times less to Germany."
+],
+[
+384.5,
+"Pourquoi ? Elle vend surtout du pétrole et du gaz, qui suivent leurs propres routes. La formule ne connaît que la taille et la distance : l'écart est l'indice.",
+"Why? It mostly sells oil and gas, which follow their own routes. The formula only knows size and distance: the gap is the clue."
+]
+]
+},
+{
+"t": 400.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+400.0,
+"Deux grands pays proches commercent plus que deux petits pays lointains.",
+"Two large, close countries trade more than two small, distant ones."
+],
+[
+409.5,
+"Le logarithme redresse la courbe, mais il perd les zéros et déforme les moyennes.",
+"The logarithm straightens the curve, but it loses the zeros and distorts averages."
+],
+[
+419.0,
+"Le PPML garde tout : deux fois plus loin, 43 % de commerce en moins.",
+"PPML keeps everything: twice as far, 43% less trade."
+],
+[
+428.5,
+"Et votre pays, avec qui devrait-il échanger davantage ?",
+"And your country: who should it be trading more with?"
+]
+]
+}
+]
+},
+"080": {
+"dur": 427.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Rangez l'humanité du pays le plus pauvre au plus riche. La première moitié produit 9 % des richesses.",
+"Line up humanity from the poorest country to the richest. The first half produces 9% of the wealth."
+],
+[
+10.5,
+"Les 10 % du bout en produisent la moitié. Comment résumer cela par une courbe, puis par un seul nombre ?",
+"The top 10% produce half of it. How can we sum this up in one curve, then in a single number?"
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Cinq personnes, un gâteau",
+"en": "Five people, one cake",
+"b": [
+[
+28.5,
+"Cinq personnes gagnent 1, 2, 3, 4 et 10. Total : 20. À parts égales, chacune aurait 4.",
+"Five people earn 1, 2, 3, 4 and 10. Total: 20. With equal shares, each would have 4."
+],
+[
+42.5,
+"Première étape : les ranger du plus pauvre au plus riche. Seconde étape : empiler les revenus, dans cet ordre.",
+"First step: line them up from poorest to richest. Second step: stack the incomes, in that order."
+]
+]
+},
+{
+"t": 57.0,
+"fr": "À la main : tracer la courbe",
+"en": "By hand: drawing the curve",
+"b": [
+[
+57.0,
+"Les cumuls : 1, 3, 6, 10, 20. On divise par 20 : 5 %, 15 %, 30 %, 50 %, 100 %. Chaque personne pèse 20 % du groupe.",
+"The running totals: 1, 3, 6, 10, 20. Divide by 20: 5%, 15%, 30%, 50%, 100%. Each person is 20% of the group."
+],
+[
+71.5,
+"On relie les points : c'est la courbe de Lorenz, 1905. Si tout était partagé, elle suivrait la diagonale. Son creux, c'est l'inégalité.",
+"Join the dots: this is the Lorenz curve, 1905. If everything were shared, it would follow the diagonal. Its sag is the inequality."
+]
+]
+},
+{
+"t": 86.0,
+"fr": "À la main : l'indice de Gini",
+"en": "By hand: the Gini index",
+"b": [
+[
+86.0,
+"Mesurons ce creux. L'aire sous la courbe se découpe en cinq trapèzes de largeur 0,2. Total : 0,30.",
+"Let us measure this sag. The area under the curve splits into five trapezoids of width 0.2. Total: 0.30."
+],
+[
+100.5,
+"Le triangle entier vaut 0,5. Le creux : 0,5 − 0,3 = 0,2. L'indice de Gini est leur rapport : 0,2 / 0,5 = 0,40.",
+"The whole triangle is 0.5. The sag: 0.5 − 0.3 = 0.2. The Gini index is their ratio: 0.2 / 0.5 = 0.40."
+]
+]
+},
+{
+"t": 115.0,
+"fr": "La preuve (1) : une aire entre 0 et 1",
+"en": "The proof (1): an area between 0 and 1",
+"b": [
+[
+115.0,
+"Pourquoi ce nombre reste-t-il entre 0 et 1 ? Les revenus sont rangés : la pente ne fait que monter. La courbe reste sous la diagonale.",
+"Why does this number stay between 0 and 1? Incomes are sorted: the slope can only rise. The curve stays below the diagonal."
+],
+[
+129.5,
+"Tout partagé : la courbe se confond avec la diagonale, G = 0. Un seul prend tout : elle s'écrase, et G tend vers 1.",
+"All shared: the curve merges with the diagonal, G = 0. One person takes everything: it collapses, and G tends to 1."
+]
+]
+},
+{
+"t": 144.0,
+"fr": "La preuve (2) : comparer deux à deux",
+"en": "The proof (2): comparing in pairs",
+"b": [
+[
+144.0,
+"Autre idée, sans aucune courbe. Formons toutes les paires : 10 paires. On additionne leurs écarts : 40.",
+"Another idea, with no curve at all. Take all the pairs: 10 pairs. Add up their gaps: 40."
+],
+[
+158.5,
+"On divise par n², puis par la moyenne : 40 / (25 × 4) = 0,40. Le même nombre ! Gini compare donc chacun à chacun.",
+"Divide by n², then by the mean: 40 / (25 × 4) = 0.40. The same number! So Gini compares everyone with everyone."
+]
+]
+},
+{
+"t": 173.5,
+"fr": "La preuve (3) : pourquoi c'est pareil",
+"en": "The proof (3): why they agree",
+"b": [
+[
+173.5,
+"Rangeons les revenus. Dans la somme des écarts, le i-ème est ajouté i − 1 fois, et retranché n − i fois. Son poids : 2i − n − 1.",
+"Sort the incomes. In the sum of gaps, the i-th is added i − 1 times, and subtracted n − i times. Its weight: 2i − n − 1."
+],
+[
+188.5,
+"Pour nous : −4, −2, 0, 2, 4. Et la somme des trapèzes, une fois développée, donne exactement les mêmes poids. Aire et écarts sont égaux.",
+"Here: −4, −2, 0, 2, 4. And the sum of trapezoids, once expanded, gives exactly the same weights. Area and gaps are equal."
+]
+]
+},
+{
+"t": 203.5,
+"fr": "Lire la pente : Robin des Bois",
+"en": "Reading the slope: Robin Hood",
+"b": [
+[
+203.5,
+"La pente de la courbe, c'est votre revenu divisé par la moyenne. Pente 1 : vous êtes exactement dans la moyenne.",
+"The slope of the curve is your income divided by the mean. Slope 1: you are exactly average."
+],
+[
+218.0,
+"Là, l'écart avec la diagonale est le plus grand : 80 % − 50 % = 30 %. C'est la part du gâteau à déplacer pour tout égaliser.",
+"There, the gap with the diagonal is the largest: 80% − 50% = 30%. That is the share of the cake to move to make everything equal."
+]
+]
+},
+{
+"t": 232.5,
+"fr": "Donner un, tout change",
+"en": "Give one, everything changes",
+"b": [
+[
+232.5,
+"La personne la plus riche donne 1 à la plus pauvre : 2, 2, 3, 4, 9. La courbe remonte partout, l'indice tombe à 0,32.",
+"The richest person gives 1 to the poorest: 2, 2, 3, 4, 9. The curve rises everywhere, the index falls to 0.32."
+],
+[
+247.0,
+"Un transfert du riche vers le pauvre baisse toujours l'indice. Mais doubler tous les revenus ne change rien : seules les parts comptent.",
+"A transfer from rich to poor always lowers the index. But doubling all incomes changes nothing: only shares matter."
+]
+]
+},
+{
+"t": 261.5,
+"fr": "Le vrai cas : le monde en 2024",
+"en": "The real case: the world in 2024",
+"b": [
+[
+261.5,
+"Rangeons 200 pays par PIB par habitant. Chaque pays pèse sa population. L'Algérie, 5 753 dollars, se place juste au-dessus du milieu.",
+"Sort 200 countries by GDP per person. Each one weighs its population. Algeria, 5,753 dollars, sits just above the middle."
+],
+[
+276.5,
+"La moitié d'en bas : 8,6 % de la richesse produite. Les 10 % d'en haut : 50 %. L'indice entre pays vaut 0,63.",
+"The bottom half: 8.6% of the wealth produced. The top 10%: 50%. The index between countries is 0.63."
+]
+]
+},
+{
+"t": 291.0,
+"fr": "Trente-quatre ans de rattrapage",
+"en": "Thirty-four years of catching up",
+"b": [
+[
+291.0,
+"En 1990, l'indice entre pays vaut 0,75. Il monte encore, jusqu'à 0,77 en 1993.",
+"In 1990, the index between countries is 0.75. It keeps rising, up to 0.77 in 1993."
+],
+[
+304.5,
+"À partir des années 2000, il chute. La Chine passe de 4 % à 17 % de la production mondiale. L'Inde avance aussi.",
+"From the 2000s on, it falls. China goes from 4% to 17% of world output. India moves up too."
+],
+[
+319.0,
+"Depuis 2015 environ, l'indice ne baisse presque plus : 0,63 en 2015, 0,63 en 2024.",
+"Since about 2015, the index has hardly fallen: 0.63 in 2015, 0.63 in 2024."
+]
+]
+},
+{
+"t": 333.0,
+"fr": "Et à l'intérieur des pays ?",
+"en": "And within countries?",
+"b": [
+[
+333.0,
+"Autre question, autre mesure : l'inégalité entre habitants d'un même pays. Slovaquie : 0,24. Afrique du Sud : 0,54.",
+"Another question, another measure: inequality between people of the same country. Slovakia: 0.24. South Africa: 0.54."
+],
+[
+347.5,
+"Algérie : 0,28, mais le chiffre date de 2011. Attention : certains pays mesurent le revenu, d'autres la consommation, répartie plus également.",
+"Algeria: 0.28, but the figure dates from 2011. Careful: some countries measure income, others consumption, which is spread more evenly."
+]
+]
+},
+{
+"t": 362.0,
+"fr": "Un même indice, deux mondes",
+"en": "One index, two worlds",
+"b": [
+[
+362.0,
+"Monde 1 : la moitié pauvre ne reçoit que 10 %. Monde 2 : 10 % de riches prennent la moitié. Les courbes se croisent.",
+"World 1: the poorer half gets only 10%. World 2: the richest 10% take half. The curves cross."
+],
+[
+376.5,
+"Et pourtant, l'indice est le même : 0,40 ! Un seul nombre ne dit pas où se trouve l'inégalité. Regardez la courbe.",
+"And yet, the index is the same: 0.40! A single number does not say where the inequality lies. Look at the curve."
+]
+]
+},
+{
+"t": 391.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+391.0,
+"Une courbe : on range, on cumule, on trace. Son creux montre l'inégalité.",
+"One curve: sort, add up, draw. Its sag shows the inequality."
+],
+[
+400.5,
+"Un nombre : l'indice de Gini, l'aire du creux ramenée entre 0 et 1.",
+"One number: the Gini index, the area of the sag scaled between 0 and 1."
+],
+[
+410.0,
+"Un réflexe : demander entre qui, sur quel revenu, et en quelle année.",
+"One reflex: ask between whom, on which income, and in what year."
+],
+[
+419.5,
+"Et vous, où êtes-vous sur la courbe ?",
+"And you, where are you on the curve?"
+]
+]
+}
+]
+},
+"106": {
+"dur": 435.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Voici deux placements qui montent et qui descendent sans cesse. Mélangeons-les. Le mélange est plus calme que chacun des deux !",
+"Here are two investments that keep going up and down. Let us mix them. The mix is calmer than either one!"
+],
+[
+10.5,
+"Ce n'est pas de la magie, c'est une formule. Harry Markowitz la publie en 1952. Elle lui vaudra le prix Nobel en 1990.",
+"It is not magic, it is a formula. Harry Markowitz published it in 1952. It earned him the Nobel Prize in 1990."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Mesurer le risque",
+"en": "Measuring risk",
+"b": [
+[
+28.5,
+"Un placement, c'est deux nombres. Le rendement : ce qu'il rapporte en moyenne. Le risque : l'ampleur de ses écarts, l'écart type.",
+"An investment is two numbers. The return: what it earns on average. The risk: how far it strays from that average, the standard deviation."
+],
+[
+44.0,
+"On place chaque titre sur une carte. À gauche, c'est calme ; en haut, ça rapporte. Le rêve, c'est en haut à gauche. Mais personne n'y est.",
+"Each one gets a place on a map. Left means calm; up means profitable. The dream is top left. But nobody is there."
+]
+]
+},
+{
+"t": 59.5,
+"fr": "La surprise : un triangle",
+"en": "The surprise: a triangle",
+"b": [
+[
+59.5,
+"Moitié A, moitié B, indépendants. Le rendement est la moyenne : 7,5 %. Pour le risque, on attend 17,5 %… Eh bien non !",
+"Half A, half B, independent. The return is the average: 7.5%. For risk, we expect 17.5%… Well, no!"
+],
+[
+75.0,
+"Ils s'ajoutent comme les côtés d'un triangle rectangle : 10 et 7,5 donnent une hypoténuse de 12,5. C'est Pythagore ! Bien moins que 17,5.",
+"They add up like the sides of a right triangle: 10 and 7.5 give a hypotenuse of 12.5. That is Pythagoras! Much less than 17.5."
+]
+]
+},
+{
+"t": 90.5,
+"fr": "Le meilleur dosage",
+"en": "The best mix",
+"b": [
+[
+90.5,
+"Et si l'on change le dosage ? Le point ne suit pas une droite, il suit une courbe, qui part vers la gauche. Le risque descend sous celui de B.",
+"What if we change the mix? The point does not follow a line, it follows a curve that bends to the left. Risk falls below that of B."
+],
+[
+106.0,
+"On annule la dérivée : il faut 36 % de A et 64 % de B. Le risque tombe à 12 %, et le mélange rapporte même plus que B : 6,8 %.",
+"Set the derivative to zero: we need 36% of A and 64% of B. Risk falls to 12%, and the mix even earns more than B: 6.8%."
+]
+]
+},
+{
+"t": 121.5,
+"fr": "Tout dépend du lien entre les deux",
+"en": "It all depends on how they are linked",
+"b": [
+[
+121.5,
+"La clé, c'est la corrélation : A et B bougent-ils ensemble ? S'ils font exactement pareil, corrélation 1, le triangle s'aplatit : aucun gain.",
+"The key is correlation: do A and B move together? If they do exactly the same, correlation 1, the triangle flattens: no gain."
+],
+[
+137.0,
+"S'ils font exactement l'inverse, corrélation −1, les risques s'annulent : on peut descendre à zéro. La vraie vie se trouve entre les deux.",
+"If they do exactly the opposite, correlation −1, the risks cancel out: we can go down to zero. Real life lies in between."
+]
+]
+},
+{
+"t": 152.5,
+"fr": "Avec beaucoup de titres",
+"en": "With many assets",
+"b": [
+[
+152.5,
+"Avec dix titres, chaque mélange devient un point. En voici des centaines, au hasard. Ils remplissent un nuage… avec un bord gauche bien net.",
+"With ten assets, each mix becomes a point. Here are hundreds, at random. They fill a cloud… with a sharp left edge."
+],
+[
+168.0,
+"Ce bord, c'est la frontière efficiente : pour chaque rendement, le risque le plus faible possible. Tout ce qui est à droite prend du risque pour rien.",
+"That edge is the efficient frontier: for each return, the lowest possible risk. Everything to the right takes risk for nothing."
+]
+]
+},
+{
+"t": 183.5,
+"fr": "La preuve : deux portefeuilles suffisent",
+"en": "The proof: two portfolios are enough",
+"b": [
+[
+183.5,
+"On minimise le risque en fixant deux choses : le rendement voulu et la somme des parts, 1. Lagrange donne un système linéaire.",
+"We minimise the risk while fixing two things: the desired return and the shares summing to 1. Lagrange gives a linear system."
+],
+[
+199.5,
+"Donc les meilleures parts avancent en ligne droite quand le rendement change. Deux portefeuilles de la frontière suffisent pour les fabriquer tous.",
+"So the best shares move in a straight line as the return changes. Two frontier portfolios are enough to build them all."
+]
+]
+},
+{
+"t": 215.5,
+"fr": "Le meilleur rapport",
+"en": "The best ratio",
+"b": [
+[
+215.5,
+"Quel point choisir sur la courbe ? Une idée : le rendement par unité de risque. C'est la pente de la droite qui part de zéro.",
+"Which point should we pick on the curve? One idea: return per unit of risk. It is the slope of the line starting from zero."
+],
+[
+231.0,
+"On fait pivoter la droite jusqu'à ce qu'elle touche la frontière. Le point de contact est le portefeuille au meilleur rapport : ici, 1,41.",
+"Rotate the line until it touches the frontier. The point of contact is the portfolio with the best ratio: here, 1.41."
+]
+]
+},
+{
+"t": 246.5,
+"fr": "Le vrai cas : dix actions, dix ans",
+"en": "The real case: ten stocks, ten years",
+"b": [
+[
+246.5,
+"Dix grandes actions américaines, de 1998 à 2007. La plus calme, Exxon, a un risque de 18,3 %. Le meilleur mélange prudent descend à 13,2 %.",
+"Ten large US stocks, from 1998 to 2007. The calmest, Exxon, has a risk of 18.3%. The best cautious mix goes down to 13.2%."
+],
+[
+262.0,
+"Et voici le portefeuille au meilleur rapport : la moitié en Exxon, un cinquième en Apple… Il aurait rapporté 25,5 % par an. On signe tout de suite ?",
+"And here is the portfolio with the best ratio: half in Exxon, one fifth in Apple… It would have earned 25.5% a year. Shall we sign right away?"
+]
+]
+},
+{
+"t": 277.5,
+"fr": "Dix ans plus tard…",
+"en": "Ten years later…",
+"b": [
+[
+277.5,
+"Gardons ces mêmes parts de 2008 à 2017. Tous les points se déplacent ! Exxon, la moitié du portefeuille, ne rapporte plus que 2,9 % par an.",
+"Let us keep the same shares from 2008 to 2017. All the points move! Exxon, half of the portfolio, now earns only 2.9% a year."
+],
+[
+293.0,
+"Promis : 25,5 % par an, rapport de 1,41. Obtenu : 11,4 %, rapport de 0,82. Le portefeuille n'est plus sur la frontière.",
+"Promised: 25.5% a year, a ratio of 1.41. Delivered: 11.4%, a ratio of 0.82. The portfolio is no longer on the frontier."
+]
+]
+},
+{
+"t": 308.5,
+"fr": "Pourquoi l'optimum est fragile",
+"en": "Why the optimum is fragile",
+"b": [
+[
+308.5,
+"Le calcul est juste, mais ses entrées sont floues. Dix ans, c'est peu pour estimer une moyenne. Rejouons l'histoire 300 fois, en tirant les mois au sort.",
+"The maths is right, but its inputs are blurry. Ten years of data is little to estimate an average. Replay history 300 times, drawing months at random."
+],
+[
+324.0,
+"La part « optimale » d'Exxon varie de 5 % à 61 % ! L'optimiseur mise tout sur les gagnants d'hier : il amplifie les erreurs de mesure.",
+"The “optimal” share of Exxon ranges from 5% to 61%! The optimiser bets on yesterday's winners: it amplifies measurement errors."
+]
+]
+},
+{
+"t": 339.5,
+"fr": "La course contre le portefeuille naïf",
+"en": "The race against the naive portfolio",
+"b": [
+[
+339.5,
+"Faisons la course, de 2003 à 2017. D'un côté, l'optimum recalculé chaque année. De l'autre, un débutant qui met 10 % partout, sans réfléchir.",
+"A race, from 2003 to 2017. On one side, the optimum recomputed every year. On the other, a beginner who puts 10% everywhere."
+],
+[
+355.0,
+"Résultat : rapport de 0,94 pour l'optimiseur, 0,95 pour le débutant. Match nul ! Beaucoup d'études trouvent la même chose. Rien ne dit que cela durera.",
+"Result: a ratio of 0.94 for the optimiser, 0.95 for the beginner. A draw! Many studies find the same. Nothing says it will last."
+]
+]
+},
+{
+"t": 370.5,
+"fr": "Ce que Markowitz nous laisse",
+"en": "What Markowitz leaves us",
+"b": [
+[
+370.5,
+"L'idée reste solide : mélanger réduit le risque. En moyenne, un titre avait un risque de 28 %. Le portefeuille naïf : 18 %.",
+"The idea still holds: mixing reduces risk. On average, a single stock had a risk of 28%. The naive portfolio: 18%."
+],
+[
+384.5,
+"Ce qui est fragile, c'est le dosage au pour cent près. Et les corrélations bougent d'une année à l'autre. Quand elles montent, la protection s'affaiblit.",
+"What is fragile is the exact percentage mix. And correlations shift from year to year. When they rise, the protection weakens."
+]
+]
+},
+{
+"t": 398.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+398.5,
+"Les risques ne s'ajoutent pas : ils se combinent comme les côtés d'un triangle.",
+"Risks do not add up: they combine like the sides of a triangle."
+],
+[
+408.0,
+"La frontière donne le risque minimal pour chaque rendement.",
+"The frontier gives the lowest risk for each return."
+],
+[
+417.5,
+"L'optimum d'hier n'est pas celui de demain.",
+"Yesterday's optimum is not tomorrow's."
+],
+[
+427.0,
+"Et vous, feriez-vous confiance à l'optimum ?",
+"And you, would you trust the optimum?"
+]
+]
+}
+]
+},
+"107": {
+"dur": 438.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Une action vaut 100 aujourd'hui. Demain ? Personne ne sait. Combien payer pour avoir le droit de l'acheter à 100 dans un an ?",
+"A stock is worth 100 today. Tomorrow? Nobody knows. How much should you pay for the right to buy it at 100 in one year?"
+],
+[
+10.5,
+"En 1973, Black, Scholes et Merton trouvent un prix exact. Et sans savoir si l'action va monter. Comment est-ce possible ?",
+"In 1973, Black, Scholes and Merton found an exact price. And without knowing whether the stock will rise. How is that possible?"
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Une option, c'est quoi ?",
+"en": "What is an option?",
+"b": [
+[
+28.5,
+"L'option donne le droit d'acheter à 100, sans obligation. Dans un an, l'action vaut 130 ? On achète à 100, on gagne 30. Elle vaut 80 ? On ne fait rien.",
+"The option gives the right to buy at 100, with no obligation. In one year, the stock is at 130? We buy at 100 and gain 30. It is at 80? We do nothing."
+],
+[
+44.0,
+"Son gain dessine un coude : zéro à gauche, une pente à droite. On ne perd jamais… donc ce droit a un prix. Mais lequel ?",
+"Its payoff draws an elbow: zero on the left, a slope on the right. We never lose… so this right has a price. But which one?"
+]
+]
+},
+{
+"t": 59.5,
+"fr": "Un monde à deux branches",
+"en": "A world with two branches",
+"b": [
+[
+59.5,
+"Simplifions : dans un an, l'action vaut 120 ou 80, rien d'autre. L'option vaudra donc 20 ou 0. Cherchons un montage qui donne exactement pareil.",
+"Let us simplify: in one year, the stock is at 120 or 80, nothing else. So the option will be worth 20 or 0. Let us find a setup that gives exactly the same."
+],
+[
+75.0,
+"Achetons une demi-action en empruntant 40. En haut : 60 − 40 = 20. En bas : 40 − 40 = 0. Le montage coûte 50 − 40 : le prix est 10.",
+"Buy half a stock and borrow 40. Up: 60 − 40 = 20. Down: 40 − 40 = 0. The setup costs 50 − 40: the price is 10."
+]
+]
+},
+{
+"t": 90.5,
+"fr": "L'avis des gens ne compte pas",
+"en": "People's opinions do not matter",
+"b": [
+[
+90.5,
+"Et si quelqu'un paie 12 ? On lui vend l'option, on monte la copie pour 10, et on garde 2, quoi qu'il arrive. De l'argent gratuit : le prix redescend.",
+"What if someone pays 12? We sell them the option, build the copy for 10, and keep 2, whatever happens. Free money: the price goes back down."
+],
+[
+106.0,
+"Un optimiste dit : « la hausse a 90 % de chances ! » Peu importe : la copie coûte toujours 10. Le prix ne dépend pas de la probabilité de hausse.",
+"An optimist says: “a rise is 90% likely!” It does not matter: the copy still costs 10. The price does not depend on the probability of a rise."
+]
+]
+},
+{
+"t": 121.5,
+"fr": "Plus de branches, plus de réalisme",
+"en": "More branches, more realism",
+"b": [
+[
+121.5,
+"Deux futurs, c'est trop peu. Découpons l'année en plusieurs étapes : à chaque nœud, on refait le même calcul, en partant de la fin.",
+"Two futures are too few. Let us split the year into several steps: at each node, we redo the same calculation, starting from the end."
+],
+[
+137.0,
+"Avec 1, 2, 3 étapes, le prix saute. Avec trente, il se calme. Il s'approche d'une valeur précise : 7,97, pour une volatilité de 20 %.",
+"With 1, 2, 3 steps, the price jumps around. With thirty, it settles. It approaches a precise value: 7.97, for a volatility of 20%."
+]
+]
+},
+{
+"t": 152.5,
+"fr": "De l'arbre à la courbe",
+"en": "From the tree to the curve",
+"b": [
+[
+152.5,
+"Avec une infinité d'étapes, les cours finaux dessinent une cloche. Le prix de l'option, c'est le gain moyen, pesé par cette cloche.",
+"With infinitely many steps, final prices draw a slightly skewed bell. The option price is the average payoff, weighted by this bell."
+],
+[
+168.0,
+"Attention : ce n'est pas la vraie probabilité. C'est celle d'un monde où l'action ne monte pas en moyenne. La copie a effacé la tendance.",
+"Careful: this is not the true probability. It belongs to a world where the stock does not rise on average. The copy has erased the trend."
+]
+]
+},
+{
+"t": 183.5,
+"fr": "La formule",
+"en": "The formula",
+"b": [
+[
+183.5,
+"Voici la formule. N est la loi normale. Le premier terme, c'est l'action qu'il faut détenir. Le second, c'est l'argent emprunté. Comme dans notre arbre !",
+"Here is the formula. N is the normal distribution. The first term is the stock you must hold. The second is the money borrowed. Just like in our tree!"
+],
+[
+199.0,
+"Avec 100, 100, 20 % et un an : d₁ = 0,1 et d₂ = −0,1. On trouve 53,98 − 46,02 = 7,97. Une division, deux lectures de table.",
+"With 100, 100, 20% and one year: d₁ = 0.1 and d₂ = −0.1. We get 53.98 − 46.02 = 7.97. One division, two table look-ups."
+]
+]
+},
+{
+"t": 214.5,
+"fr": "La preuve : la tendance disparaît",
+"en": "The proof: the trend disappears",
+"b": [
+[
+214.5,
+"Le cours bouge avec une tendance μ et du hasard. L'option le suit, selon sa pente. On détient cette pente en actions, et l'on vend l'option.",
+"The price moves with a trend μ and randomness. The option moves with it: its slope says by how much. We hold that slope in stock, and sell the option."
+],
+[
+230.5,
+"Alors le hasard s'annule, et μ aussi ! Il reste une équation où ne figure que la volatilité σ. Sa solution est la formule.",
+"Then the randomness cancels, and so does μ! What remains is an equation with only the volatility σ. Its solution is the formula."
+]
+]
+},
+{
+"t": 246.5,
+"fr": "La copie en action",
+"en": "The copy at work",
+"b": [
+[
+246.5,
+"Regardons la copie suivre l'option. L'action monte ? On en détient davantage. Elle baisse ? On en revend. Les deux courbes restent collées.",
+"Watch the copy follow the option. The stock rises? We hold more of it. It falls? We sell some. The two curves stay glued together."
+],
+[
+262.0,
+"Et si la tendance s'inverse ? L'action finit bas, l'option ne vaut rien… et la copie non plus. Même coût de départ : 7,97.",
+"What if the trend reverses? The stock ends low, the option is worthless… and so is the copy. Same starting cost: 7.97."
+]
+]
+},
+{
+"t": 277.5,
+"fr": "Une seule inconnue : la volatilité",
+"en": "Only one unknown: volatility",
+"b": [
+[
+277.5,
+"Tout est connu, sauf la volatilité. Plus elle est forte, plus l'option est chère. Retournons la question : quel σ donne le prix du marché ?",
+"Everything is known, except volatility. The higher it is, the dearer the option. Flip the question: which σ gives the market price?"
+],
+[
+293.0,
+"C'est la volatilité implicite. À Wall Street, l'indice VIX la mesure. En novembre 2008, il clôture à 81. La peur, en un seul nombre.",
+"That is the implied volatility. On Wall Street, the VIX index measures it. In November 2008, mid-crisis, it closed at 81. Fear, in a single number."
+]
+]
+},
+{
+"t": 308.5,
+"fr": "Le vrai test : 778 mois de bourse",
+"en": "The real test: 778 months of trading",
+"b": [
+[
+308.5,
+"Prenons le vrai S&P 500, de 1951 à 2015. Chaque mois, on vend une option au prix de la formule. Sans copie, le résultat final part dans tous les sens.",
+"Take the real S&P 500, from 1951 to 2015. Each month, we sell an option at the formula's price. Without the copy, results go all over the place."
+],
+[
+324.0,
+"Avec la copie, ajustée chaque jour, les écarts sont divisés par quatre. Le centre tombe presque sur zéro : la formule fonctionne… presque toujours.",
+"With the copy, adjusted daily, the spread is divided by four. The centre is almost exactly zero: the formula works… almost always."
+]
+]
+},
+{
+"t": 339.5,
+"fr": "Lundi 19 octobre 1987",
+"en": "Monday, October 19, 1987",
+"b": [
+[
+339.5,
+"Vendredi soir, on vend une option 2,40 et on détient une demi-action. Lundi, l'indice perd 20,5 % en un jour. Trop tard pour ajuster.",
+"On Friday evening, we sell an option for 2.40 and hold half a stock. On Monday, the index loses 20.5% in one day. Too late to adjust."
+],
+[
+355.0,
+"La demi-action perd plus de 10. Résultat : −8,3 %, plus de trois fois la prime. La formule suppose qu'on ajuste sans cesse. Un saut casse tout.",
+"The half-stock loses more than 10. Result: −8.3%, more than three times the premium. The formula assumes constant adjusting. A jump breaks it."
+]
+]
+},
+{
+"t": 370.5,
+"fr": "Les extrêmes sont trop fréquents",
+"en": "Extremes are too frequent",
+"b": [
+[
+370.5,
+"La formule croit à la loi normale. En 66 ans, elle prévoit un seul jour au-delà de quatre écarts types. La bourse en a vécu 94.",
+"The formula believes in the normal distribution. Over 66 years, it expects a single day beyond four standard deviations. The market had 94."
+],
+[
+386.0,
+"Depuis 1987, le marché le sait : la protection contre un krach se vend plus cher que la formule. La volatilité s'est mise à sourire.",
+"Since 1987, the market has known: options that protect against a crash sell for more than the formula says. Volatility curves started to smile."
+]
+]
+},
+{
+"t": 401.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+401.5,
+"Le prix d'une option, c'est le coût de sa copie.",
+"The price of an option is the cost of its copy."
+],
+[
+411.0,
+"La tendance disparaît : seule compte la volatilité.",
+"The trend disappears: only volatility matters."
+],
+[
+420.5,
+"Mais un krach ne laisse pas le temps d'ajuster la copie.",
+"But a crash leaves no time to adjust the copy."
+],
+[
+430.0,
+"Et vous, à quel prix vendriez-vous une assurance krach ?",
+"And you, at what price would you sell crash insurance?"
+]
+]
+}
+]
 }
 }

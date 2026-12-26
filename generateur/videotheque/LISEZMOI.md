@@ -7,6 +7,7 @@
 
 Les vidéos sont dans `site/media/v<numéro>/` : `l-fr`, `l-en` (longues), `s-fr`, `s-en` (courtes), en segments
 de 30 secondes pour économiser le nombre de fichiers (limite Cloudflare : 20 000).
-Pour passer une vidéo sur YouTube : ajouter `yt={"l-fr": "identifiant"}` au sujet dans `contenu.py`, puis reconstruire.
+Quand une vidéo longue n’est pas dans `site/media`, la page annonce « bientôt sur YouTube » et propose la version courte.
+Pour afficher une vidéo YouTube : ajouter `yt={"l-fr": "identifiant"}` au sujet dans `contenu.py`, puis reconstruire.
 
-Ce programme n'écrit que dans `site/videotheque` et `site/assets/videotheque.*`. `../construire.py` n'y touche pas.
+Ce programme n'écrit que dans `site/videotheque` et `site/assets/videotheque.*`. Le menu « Vidéothèque » et la rubrique de l’accueil viennent de `../construire.py` (`bandeau_videotheque`) : les garder lors des mises à jour du cours.

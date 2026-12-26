@@ -13,8 +13,8 @@ from functools import lru_cache
 from pathlib import Path
 from contenu import SALLES, ETAPES, S
 ICI = Path(__file__).resolve().parent; SITE = ICI.parent.parent / "site"; SORTIE = SITE / "videotheque"
-CAT = json.loads((ICI.parent / "catalogue.json").read_text(encoding="utf-8")); CH = json.loads((ICI / "chapitres.json").read_text(encoding="utf-8"))
-def h(t): return re.sub(r" ([?!:;»])", "\u00a0\\1", html.escape(t)).replace("« ", "«\u00a0")
+CAT = json.loads((ICI.parent / "catalogue.json").read_text(encoding="utf-8")); LG = ("fr", "en"); CH = json.loads((ICI / "chapitres.json").read_text(encoding="utf-8"))
+def h(t): return re.sub(r" ([?!:;»$%])", "\u00a0\\1", html.escape(t)).replace("« ", "«\u00a0")
 T = {k: v for k, v in dict(
  nom=("Vidéothèque", "Video library"), site=("Deep Learning Visual Academy",)*2, parcours=("Parcours", "Course (in French)"), apropos=("À propos", "About (in French)"),
  contenu=("Aller au contenu", "Skip to content"), nav=("Navigation principale", "Main navigation"), titre=("Une idée difficile, sept minutes, et tout s'éclaire", "One hard idea, seven minutes, and it all makes sense"),
@@ -24,15 +24,18 @@ T = {k: v for k, v in dict(
  chapitres=("Chapitres", "Chapters"), reponse=("La réponse courte", "The short answer"), formules=("Ce que dit la formule", "What the formula says"), main=("À la main", "By hand"), cas=("Sur de vraies données", "On real data"), limites=("À garder en tête", "Keep in mind"),
  aussi=("Pour approfondir dans le cours", "Going deeper in the course (in French)"), court=("En une minute", "In one minute"), courtt=("La même idée, en version courte, à partager sur un téléphone.", "The same idea, in a short version to share on a phone."), texte=("Le texte du film, chapitre par chapitre", "The film's text, chapter by chapter"),
  prec=("Sujet précédent", "Previous topic"), suiv=("Sujet suivant", "Next topic"), lire=("Lancer la vidéo", "Play the video"), err=("Cette vidéo ne se charge pas. Vérifiez votre connexion, puis rechargez la page.", "This video does not load. Check your connection, then reload the page."),
+ bientot=("Version longue bientôt sur YouTube", "Full version coming soon on YouTube"), enatt=("En attendant, regardez la version d'une minute.", "Meanwhile, watch the one-minute version."), uneminute=("1 minute", "1 minute"),
  autre=("English", "Français"), univ=("Université Abderrahmane Mira de Béjaïa — FSECSG", "University of Béjaïa, Algeria — FSECSG"), js=("Activez JavaScript pour lire la vidéo.", "Enable JavaScript to play the video.")).items()}
-ORDRE = [x for _, l in ETAPES for x in l]
+PARCOURS = {k: [x for _, l in v for x in l] for k, v in ETAPES.items()}; SALLE = {n: k for k, v in PARCOURS.items() for n in v}
+def a_voir(l, n, sorte="l"): k = f"{sorte}-{LG[l]}"; return bool(S[n].get("yt", {}).get(k)) or (SITE / f"media/v{n}/{k}/index.m3u8").exists()
 
 
 @lru_cache(None)
 def md(t):
     r = subprocess.run(["pandoc", "-f", "markdown-smart", "-t", "html", "--mathml", "--wrap=none"], input=t.encode(), capture_output=True, check=True).stdout.decode().strip()
     r = re.sub(r"<annotation.*?</annotation>", "", r, flags=re.S)
-    return re.sub(r"<mn>(\d+)</mn><mo[^>]*>,</mo><mn>(\d+)</mn>", r"<mn>\1,\2</mn>", r)     # virgule décimale française
+    r = re.sub(r"<mn>(\d+)</mn><mo[^>]*>,</mo><mn>(\d+)</mn>", r"<mn>\1,\2</mn>", r)     # virgule décimale française
+    return re.sub(r"(<math(?:(?!</math>).)*</math>)([.,])", r'<span class="nw">\1\2</span>', r, flags=re.S)
 
 
 def ligne(t): return re.sub(r"^<p>(.*)</p>$", r"\1", md(t), flags=re.S)
@@ -86,6 +89,8 @@ def page(l, titre, desc, corps, chemin, autre):
 def ecran(l, n, sorte, titre, r):
     cle = f"{sorte}-{'fr' if l == 0 else 'en'}"; m = f"{r}media/v{n}/{cle}/"; yt = S[n].get("yt", {}).get(cle)
     cl = "vt-ecran" + (" haut" if sorte == "s" else "")
+    if not a_voir(l, n, sorte):
+        return f'<div class="{cl} vt-bientot"><img src="{m}affiche.jpg" alt=""><p><strong>{T["bientot"][l]}</strong><br><a href="#court">{T["enatt"][l]}</a></p></div>'
     if yt:
         b = f"https://www.youtube-nocookie.com/embed/{yt}"
         return f'<div class="{cl}"><iframe src="{b}" data-base="{b}" title="{h(titre)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" loading="lazy"></iframe></div>'
@@ -101,13 +106,13 @@ def lien_cours(c):
 
 
 def sujet(l, n):
-    s, c = S[n], CH[n]; t = lambda k: T[k][l]; titre = s["t"][l]; k = ORDRE.index(n); L = "fr" if l == 0 else "en"
-    chemin = adresse(l, n); v = "../" * chemin.count("/"); r = v + "../"; acc = v + adresse(l); salle = next(x for x in SALLES if x[3] is None)
-    chap = "".join(f'<li><button type="button" data-t="{x["t"]}"><time>{temps(x["t"])}</time><span>{h(x[L] or "Introduction")}</span></button></li>' for x in c["ch"])
+    s, c = S[n], CH[n]; t = lambda k: T[k][l]; titre = s["t"][l]; suite = PARCOURS[SALLE[n]]; k = suite.index(n); pret = a_voir(l, n); L = "fr" if l == 0 else "en"
+    chemin = adresse(l, n); v = "../" * chemin.count("/"); r = v + "../"; acc = v + adresse(l); salle = next(x for x in SALLES if x[0] == SALLE[n])
+    chap = "".join((f'<li><button type="button" data-t="{x["t"]}">' if pret else '<li><div>') + f'<time>{temps(x["t"])}</time><span>{h(x[L] or "Introduction")}</span>' + ('</button></li>' if pret else '</div></li>') for x in c["ch"])
     formules = "".join(f'<figure class="vt-formule"><div class="f">{md("$$" + (f if l == 0 else anglais(f)) + "$$")}</div><figcaption>{md(e[l])}</figcaption></figure>' for f, e in s["f"])
-    cours = "".join(f'<li><a href="{r}{x}/">{h(lien_cours(x))}</a></li>' for x in s["s"])
+    cours = "".join(f'<li><a href="{r}{x}/">{h(lien_cours(x))}</a></li>' for x in s.get("s", ()))
     texte = "".join(f'<h3>{temps(x["t"])} · {h(x[L] or "Introduction")}</h3>' + "".join(f"<p>{h(b[1 + l])}</p>" for b in x["b"]) for x in c["ch"])
-    vois = lambda j, cl, mot: f'<a class="{cl}" href="{v}{adresse(l, ORDRE[j])}"><small>{mot}</small><br>{h(S[ORDRE[j]]["t"][l])}</a>' if 0 <= j < len(ORDRE) else ""
+    vois = lambda j, cl, mot: f'<a class="{cl}" href="{v}{adresse(l, suite[j])}"><small>{mot}</small><br>{h(S[suite[j]]["t"][l])}</a>' if 0 <= j < len(suite) else ""
     corps = f"""<article class="vt-sujet s-{salle[0]}">
 <nav class="ariane" aria-label="{'Fil d’Ariane' if l == 0 else 'Breadcrumb'}"><a href="{acc}">{t('nom')}</a> › <a href="{acc}#{salle[0]}">{h(salle[1][l])}</a></nav>
 <h1>{h(titre)}</h1>
@@ -123,10 +128,10 @@ def sujet(l, n):
 <section><h2>{t('main')}</h2><ol class="vt-main">{''.join('<li>' + md(x) + '</li>' for x in s['m'][l])}</ol></section>
 <section><h2>{t('cas')}</h2><p>{ligne(s['c'][l])}</p></section>
 <section><h2>{t('limites')}</h2><p>{ligne(s['l'][l])}</p></section>
-<section><h2>{t('aussi')}</h2><ul class="vt-aussi" lang="fr">{cours}</ul></section>
+{f'<section><h2>{t("aussi")}</h2><ul class="vt-aussi" lang="fr">{cours}</ul></section>' if cours else ''}
 <details class="bloc"><summary>{t('texte')}</summary><div class="vt-texte">{texte}</div></details>
 </div>
-<aside class="vt-court"><h2>{t('court')}</h2>{ecran(l, n, 's', titre + ' (' + t('court').lower() + ')', r)}<p>{t('courtt')}</p></aside>
+<aside class="vt-court" id="court"><h2>{t('court')}</h2>{ecran(l, n, 's', titre + ' (' + t('court').lower() + ')', r)}<p>{t('courtt')}</p></aside>
 </div>
 <nav class="suite">{vois(k - 1, 'prec', t('prec'))}{vois(k + 1, 'suiv', t('suiv'))}</nav>
 </article>"""
@@ -135,7 +140,7 @@ def sujet(l, n):
 
 
 def anglais(f):
-    for a, b in (("arrivée", "arrival"), ("départ", "start"), ("forêt", "forest"), ("totale", "total"), ("intra", "within"), ("inter", "between"), ("biais", "bias"), ("écart-type", "std. dev."), ("moyenne", "mean"), ("1{,}18", "1.18")): f = f.replace(a, b)
+    for a, b in (("arrivée", "arrival"), ("départ", "start"), ("forêt", "forest"), ("totale", "total"), ("intra", "within"), ("inter", "between"), ("biais", "bias"), ("écart-type", "std. dev."), ("moyenne", "mean"), ("1{,}18", "1.18"), ("0{,}5", "0.5"), ("aire du creux", "area of the sag"), ("bonne", "good"), ("mauvaise", "bad"), ("demandes", "requests"), ("rang moyen", "average rank"), ("contre", "versus")): f = f.replace(a, b)
     return f
 
 
@@ -145,9 +150,9 @@ def accueil(l):
     for ident, nom, res, liste in ouvertes:
         x = f'<section class="vt-salle s-{ident}" id="{ident}"><h2>{h(nom[l])}</h2><p class="chapo">{h(res[l])}{"" if liste is None else " " + t("attente")}</p>'
         if liste is None:
-            for i, (e, l_) in enumerate(ETAPES):
+            for i, (e, l_) in enumerate(ETAPES[ident]):
                 x += f'<div class="vt-etape"><h3><b>{i + 1}</b>{h(e[l])}</h3><ul class="vt-films">' + "".join(
-                    f'<li data-cle="{h(" ".join((n, S[n]["t"][0], S[n]["t"][1], S[n]["q"][l], S[n]["r"][l], S[n]["c"][l], S[n]["l"][l])))}"><a href="{v}{adresse(l, n)}"><span class="cadre"><img src="{r}media/v{n}/l-{L}/carte.jpg" alt="" loading="{"eager" if i == 0 else "lazy"}" width="640" height="283"><span class="duree">{temps(CH[n]["dur"])}</span></span><span class="t">{h(S[n]["t"][l])}</span><span class="q">{h(S[n]["q"][l])}</span></a></li>' for n in l_) + "</ul></div>"
+                    f'<li data-cle="{h(" ".join((n, S[n]["t"][0], S[n]["t"][1], S[n]["q"][l], S[n]["r"][l], S[n]["c"][l], S[n]["l"][l])))}"><a href="{v}{adresse(l, n)}"><span class="cadre"><img src="{r}media/v{n}/l-{L}/carte.jpg" alt="" loading="{"eager" if i == 0 and ident == ouvertes[0][0] else "lazy"}" width="640" height="283"><span class="duree">{temps(CH[n]["dur"]) if a_voir(l, n) else t("uneminute")}</span></span><span class="t">{h(S[n]["t"][l])}</span><span class="q">{h(S[n]["q"][l])}</span></a></li>' for n in l_) + "</ul></div>"
         else:
             x += '<ul class="vt-attente">' + "".join(f'<li data-cle="{h(" ".join(s))}">{h(s[1 + l])}</li>' for s in liste) + "</ul>"
         b.append(x + "</section>")
@@ -165,5 +170,5 @@ if __name__ == "__main__":
     for f in ("videotheque.css", "videotheque.js"): shutil.copy2(ICI / f, SITE / "assets" / f)
     for l in (0, 1):
         accueil(l)
-        for n in ORDRE: sujet(l, n)
+        for n in SALLE: sujet(l, n)
     print(len(list(SORTIE.rglob("*.html"))), "pages")

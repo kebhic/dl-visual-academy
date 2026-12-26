@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The gravity model · Video library</title>
+<meta name="description" content="Do countries attract each other like planets?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../modele-de-gravite/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../modele-de-gravite/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-economie">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#economie">Economics, games and finance</a></nav>
+<h1>The gravity model</h1>
+<p class="vt-question">Do countries attract each other like planets?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v102/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:29</time><span>From planets to countries</span></div></li><li><div><time>0:59</time><span>A small calculation by hand</span></div></li><li><div><time>1:30</time><span>The logarithm straightens everything</span></div></li><li><div><time>2:01</time><span>Measuring the slope by hand</span></div></li><li><div><time>2:32</time><span>Why it works</span></div></li><li><div><time>3:03</time><span>The real world: 17,088 trade flows</span></div></li><li><div><time>3:34</time><span>Trap 1: countries that trade nothing</span></div></li><li><div><time>4:05</time><span>Trap 2: logs distort averages</span></div></li><li><div><time>4:36</time><span>Proof by simulation</span></div></li><li><div><time>5:07</time><span>The cure: keep X as it is</span></div></li><li><div><time>5:38</time><span>The true weight of distance</span></div></li><li><div><time>6:09</time><span>And Algeria?</span></div></li><li><div><time>6:40</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">Almost: large countries trade more, distant ones trade less. But the way you measure greatly changes the weight of distance.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>G</mi><mspace width="0.167em"></mspace><mfrac><mrow><msub><mi>Y</mi><mi>i</mi></msub><msub><mi>Y</mi><mi>j</mi></msub></mrow><msubsup><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow><mi>θ</mi></msubsup></mfrac></mrow></semantics></math></p></div><figcaption><p>Trade grows with the incomes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi></semantics></math> and falls with distance <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi></semantics></math>.</span> The exponent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi></semantics></math> is measured.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>Three countries with incomes 8, 4 and 2. At a distance of 2, trade between the first two is <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo><mn>4</mn><mi>/</mi><mn>2</mn><mo>=</mo><mn>16</mn></mrow></semantics></math>.</span></p></li><li><p>If the distance becomes 4, it drops to 8: twice as far, half as much.</p></li><li><p>On four measurements in logarithms, the slope is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>6</mn><mi>/</mi><mn>5</mn><mo>=</mo><mo>−</mo><mn>1.2</mn></mrow></semantics></math>: doubling the distance loses 56% of trade.</p></li></ol></section>
+<section><h2>On real data</h2><p>22,588 country pairs in 2006. With logarithms, doubling the distance seems to cost 65% of trade. With PPML, which keeps the zeros, it is 43%.</p></section>
+<section><h2>Keep in mind</h2><p>Algeria then sold five times more than predicted to Canada. The formula only knows size and distance, not the routes of oil and gas.</p></section>
+
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Each arc is trade between two countries. Who trades with whom, and how much? Can a single formula guess it?</p><p>Yes, and it comes from physics: two countries attract each other like two planets. Big ones attract more, distant ones attract less.</p><h3>0:29 · From planets to countries</h3><p>Newton: the force grows with the masses and falls with distance. In 1962, the economist Jan Tinbergen tries the same idea on trade.</p><p>Mass becomes the wealth produced, GDP. Force becomes trade. And distance? Its exponent is what we will measure.</p><h3>0:59 · A small calculation by hand</h3><p>Three countries, of wealth 8, 4 and 2. The simplest version: multiply the wealths and divide by the distance. 8 × 4 ÷ 2 gives 16.</p><p>Now B moves away from A: the distance goes from 2 to 4. Trade between them falls from 16 to 8. Twice as far, half as much.</p><h3>1:30 · The logarithm straightens everything</h3><p>On a chart, the formula is a curve, hard to measure. But the logarithm turns products into sums, powers into multiplications.</p><p>The curve becomes a straight line! Its slope, minus θ, is the elasticity: if distance rises by 1%, trade falls by θ%.</p><h3>2:01 · Measuring the slope by hand</h3><p>Four distances that double, four measured flows, slightly scattered. In base-2 logarithms, the numbers become very simple.</p><p>The least-squares line has a slope of −6 ÷ 5, that is −1.2. Doubling the distance multiplies trade by 0.44: it loses 56%.</p><h3>2:32 · Why it works</h3><p>Imagine a world without borders or transport. Everyone buys everywhere, in line with what each country makes. A makes half of it all? It gets half.</p><p>We get the product of the two wealths, borrowing nothing from Newton. Add the cost of distance, and the gravity formula is there.</p><h3>3:03 · The real world: 17,088 trade flows</h3><p>Here is trade in 2006: each dot is one country selling to another, corrected for the size of both. The farther, the lower.</p><p>A formula with three numbers explains 63% of the differences. The slope is −1.52: doubling distance would cost 65% of trade. Really?</p><h3>3:34 · Trap 1: countries that trade nothing</h3><p>Out of 100 country pairs, 24 trade nothing. But the logarithm of zero does not exist: these pairs vanish from the calculation, without warning.</p><p>A common trick: add 1 before the logarithm. But 1 what? Depending on the unit, the slope goes from −0.12 to −2.19. You can make it say anything.</p><h3>4:05 · Trap 2: logs distort averages</h3><p>Two flows, 0.5 and 1.5: the average is 1, and its logarithm is 0. But the average of the logarithms is −0.14. Not the same thing!</p><p>Spread them: 0.1 and 1.9. The average is still 1, but that of the logarithms plunges to −0.83. The more spread out, the more the logarithm pulls down.</p><h3>4:36 · Proof by simulation</h3><p>Let us build a world where the true slope is −1, but where distant flows are more scattered. The logarithm sees a slope that is too steep.</p><p>Repeat a thousand times: on average, logarithms find −1.44. Always too much. Another method, PPML, lands right on −1.</p><h3>5:07 · The cure: keep X as it is</h3><p>We model the average of X directly with an exponential. No logarithm on X, so the zeros stay: you can see them, at the bottom.</p><p>The rule: the gaps balance out, in total and for each variable. Adjust, repeat, and the curve settles. This is PPML.</p><h3>5:38 · The true weight of distance</h3><p>On the 22,588 pairs of 2006, zeros included, the slope drops to −0.82. Doubling the distance costs 43% of trade, not 65%.</p><p>If we compare each country with itself, with one effect per seller and per buyer, we find −1.09. Close to minus one, as in our small calculation.</p><h3>6:09 · And Algeria?</h3><p>For Algeria, the formula is right about Spain. But in 2006 it sells five times more than predicted to Canada, and four times less to Germany.</p><p>Why? It mostly sells oil and gas, which follow their own routes. The formula only knows size and distance: the gap is the clue.</p><h3>6:40 · Key takeaways</h3><p>Two large, close countries trade more than two small, distant ones.</p><p>The logarithm straightens the curve, but it loses the zeros and distorts averages.</p><p>PPML keeps everything: twice as far, 43% less trade.</p><p>And your country: who should it be trading more with?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v102/s-en/affiche.jpg" data-hls="../../../media/v102/s-en/index.m3u8" aria-label="The gravity model (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/leontief-model/"><small>Previous topic</small><br>The Leontief model</a><a class="suiv" href="../../en/lorenz-and-gini/"><small>Next topic</small><br>The Lorenz curve and the Gini index</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

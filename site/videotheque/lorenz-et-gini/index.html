@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La courbe de Lorenz et l&#x27;indice de Gini · Vidéothèque</title>
+<meta name="description" content="Comment résumer l&#x27;inégalité par un seul nombre ?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="en" href="../en/lorenz-and-gini/">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../" aria-current="true">Vidéothèque</a>
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../a-propos/">À propos</a>
+    <span class="langue"><span lang="fr">FR</span><a href="../en/lorenz-and-gini/" lang="en" hreflang="en" aria-label="English">EN</a></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-economie">
+<nav class="ariane" aria-label="Fil d’Ariane"><a href="../">Vidéothèque</a> › <a href="../#economie">Économie, jeux et finance</a></nav>
+<h1>La courbe de Lorenz et l&#x27;indice de Gini</h1>
+<p class="vt-question">Comment résumer l&#x27;inégalité par un seul nombre ?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../media/v080/l-fr/affiche.jpg" alt=""><p><strong>Version longue bientôt sur YouTube</strong><br><a href="#court">En attendant, regardez la version d'une minute.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapitres"><h2>Chapitres</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:28</time><span>Cinq personnes, un gâteau</span></div></li><li><div><time>0:57</time><span>À la main : tracer la courbe</span></div></li><li><div><time>1:26</time><span>À la main : l&#x27;indice de Gini</span></div></li><li><div><time>1:55</time><span>La preuve (1) : une aire entre 0 et 1</span></div></li><li><div><time>2:24</time><span>La preuve (2) : comparer deux à deux</span></div></li><li><div><time>2:53</time><span>La preuve (3) : pourquoi c&#x27;est pareil</span></div></li><li><div><time>3:23</time><span>Lire la pente : Robin des Bois</span></div></li><li><div><time>3:52</time><span>Donner un, tout change</span></div></li><li><div><time>4:21</time><span>Le vrai cas : le monde en 2024</span></div></li><li><div><time>4:51</time><span>Trente-quatre ans de rattrapage</span></div></li><li><div><time>5:33</time><span>Et à l&#x27;intérieur des pays ?</span></div></li><li><div><time>6:02</time><span>Un même indice, deux mondes</span></div></li><li><div><time>6:31</time><span>À retenir</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>La réponse courte</h2><p class="vt-reponse">On range chacun du plus pauvre au plus riche, on cumule les revenus, et on trace la courbe. Plus elle se creuse, plus l'inégalité est forte. L'indice de Gini mesure ce creux.</p></section>
+<section><h2>Ce que dit la formule</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mfrac><mtext mathvariant="normal">aire du creux</mtext><mrow><mn>0,5</mn></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><msup><mi>n</mi><mn>2</mn></msup><mover><mi>x</mi><mo accent="true">‾</mo></mover></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow></semantics></math></p></div><figcaption><p>Deux calculs, un même nombre : une aire, ou les écarts entre toutes les paires.</p></figcaption></figure></section>
+<section><h2>À la main</h2><ol class="vt-main"><li><p>Cinq personnes gagnent 1, 2, 3, 4 et 10. Les cumuls valent 5 %, 15 %, 30 %, 50 % et 100 %.</p></li><li><p>L'aire sous la courbe vaut 0,30. Le creux vaut <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0,5</mn><mo>−</mo><mn>0,3</mn><mo>=</mo><mn>0,2</mn></mrow></semantics></math>,</span> donc <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mn>0,2</mn><mi>/</mi><mn>0,5</mn><mo>=</mo><mn>0,40</mn></mrow></semantics></math>.</span></p></li><li><p>Par les paires : la somme des écarts vaut 40, et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>25</mn><mo>×</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0,40</mn></mrow></semantics></math> aussi.</p></li></ol></section>
+<section><h2>Sur de vraies données</h2><p>200 pays en 2024 : la moitié la plus pauvre produit 8,6 % de la richesse mondiale, les 10 % du haut la moitié. L'indice entre pays est passé de 0,75 en 1990 à 0,63.</p></section>
+<section><h2>À garder en tête</h2><p>Deux sociétés très différentes peuvent avoir le même indice. Il faut toujours demander : entre qui, sur quel revenu, en quelle année ?</p></section>
+
+<details class="bloc"><summary>Le texte du film, chapitre par chapitre</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Rangez l&#x27;humanité du pays le plus pauvre au plus riche. La première moitié produit 9 % des richesses.</p><p>Les 10 % du bout en produisent la moitié. Comment résumer cela par une courbe, puis par un seul nombre ?</p><h3>0:28 · Cinq personnes, un gâteau</h3><p>Cinq personnes gagnent 1, 2, 3, 4 et 10. Total : 20. À parts égales, chacune aurait 4.</p><p>Première étape : les ranger du plus pauvre au plus riche. Seconde étape : empiler les revenus, dans cet ordre.</p><h3>0:57 · À la main : tracer la courbe</h3><p>Les cumuls : 1, 3, 6, 10, 20. On divise par 20 : 5 %, 15 %, 30 %, 50 %, 100 %. Chaque personne pèse 20 % du groupe.</p><p>On relie les points : c&#x27;est la courbe de Lorenz, 1905. Si tout était partagé, elle suivrait la diagonale. Son creux, c&#x27;est l&#x27;inégalité.</p><h3>1:26 · À la main : l&#x27;indice de Gini</h3><p>Mesurons ce creux. L&#x27;aire sous la courbe se découpe en cinq trapèzes de largeur 0,2. Total : 0,30.</p><p>Le triangle entier vaut 0,5. Le creux : 0,5 − 0,3 = 0,2. L&#x27;indice de Gini est leur rapport : 0,2 / 0,5 = 0,40.</p><h3>1:55 · La preuve (1) : une aire entre 0 et 1</h3><p>Pourquoi ce nombre reste-t-il entre 0 et 1 ? Les revenus sont rangés : la pente ne fait que monter. La courbe reste sous la diagonale.</p><p>Tout partagé : la courbe se confond avec la diagonale, G = 0. Un seul prend tout : elle s&#x27;écrase, et G tend vers 1.</p><h3>2:24 · La preuve (2) : comparer deux à deux</h3><p>Autre idée, sans aucune courbe. Formons toutes les paires : 10 paires. On additionne leurs écarts : 40.</p><p>On divise par n², puis par la moyenne : 40 / (25 × 4) = 0,40. Le même nombre ! Gini compare donc chacun à chacun.</p><h3>2:53 · La preuve (3) : pourquoi c&#x27;est pareil</h3><p>Rangeons les revenus. Dans la somme des écarts, le i-ème est ajouté i − 1 fois, et retranché n − i fois. Son poids : 2i − n − 1.</p><p>Pour nous : −4, −2, 0, 2, 4. Et la somme des trapèzes, une fois développée, donne exactement les mêmes poids. Aire et écarts sont égaux.</p><h3>3:23 · Lire la pente : Robin des Bois</h3><p>La pente de la courbe, c&#x27;est votre revenu divisé par la moyenne. Pente 1 : vous êtes exactement dans la moyenne.</p><p>Là, l&#x27;écart avec la diagonale est le plus grand : 80 % − 50 % = 30 %. C&#x27;est la part du gâteau à déplacer pour tout égaliser.</p><h3>3:52 · Donner un, tout change</h3><p>La personne la plus riche donne 1 à la plus pauvre : 2, 2, 3, 4, 9. La courbe remonte partout, l&#x27;indice tombe à 0,32.</p><p>Un transfert du riche vers le pauvre baisse toujours l&#x27;indice. Mais doubler tous les revenus ne change rien : seules les parts comptent.</p><h3>4:21 · Le vrai cas : le monde en 2024</h3><p>Rangeons 200 pays par PIB par habitant. Chaque pays pèse sa population. L&#x27;Algérie, 5 753 dollars, se place juste au-dessus du milieu.</p><p>La moitié d&#x27;en bas : 8,6 % de la richesse produite. Les 10 % d&#x27;en haut : 50 %. L&#x27;indice entre pays vaut 0,63.</p><h3>4:51 · Trente-quatre ans de rattrapage</h3><p>En 1990, l&#x27;indice entre pays vaut 0,75. Il monte encore, jusqu&#x27;à 0,77 en 1993.</p><p>À partir des années 2000, il chute. La Chine passe de 4 % à 17 % de la production mondiale. L&#x27;Inde avance aussi.</p><p>Depuis 2015 environ, l&#x27;indice ne baisse presque plus : 0,63 en 2015, 0,63 en 2024.</p><h3>5:33 · Et à l&#x27;intérieur des pays ?</h3><p>Autre question, autre mesure : l&#x27;inégalité entre habitants d&#x27;un même pays. Slovaquie : 0,24. Afrique du Sud : 0,54.</p><p>Algérie : 0,28, mais le chiffre date de 2011. Attention : certains pays mesurent le revenu, d&#x27;autres la consommation, répartie plus également.</p><h3>6:02 · Un même indice, deux mondes</h3><p>Monde 1 : la moitié pauvre ne reçoit que 10 %. Monde 2 : 10 % de riches prennent la moitié. Les courbes se croisent.</p><p>Et pourtant, l&#x27;indice est le même : 0,40 ! Un seul nombre ne dit pas où se trouve l&#x27;inégalité. Regardez la courbe.</p><h3>6:31 · À retenir</h3><p>Une courbe : on range, on cumule, on trace. Son creux montre l&#x27;inégalité.</p><p>Un nombre : l&#x27;indice de Gini, l&#x27;aire du creux ramenée entre 0 et 1.</p><p>Un réflexe : demander entre qui, sur quel revenu, et en quelle année.</p><p>Et vous, où êtes-vous sur la courbe ?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>En une minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../media/v080/s-fr/affiche.jpg" data-hls="../../media/v080/s-fr/index.m3u8" aria-label="La courbe de Lorenz et l&#x27;indice de Gini (en une minute)"></video><button class="vt-lancer" type="button" aria-label="Lancer la vidéo"><span></span></button></div><noscript><p>Activez JavaScript pour lire la vidéo.</p></noscript><p class="vt-erreur" hidden>Cette vidéo ne se charge pas. Vérifiez votre connexion, puis rechargez la page.</p><p>La même idée, en version courte, à partager sur un téléphone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../modele-de-gravite/"><small>Sujet précédent</small><br>Le modèle de gravité</a><a class="suiv" href="../frontiere-de-markowitz/"><small>Sujet suivant</small><br>La frontière de Markowitz</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/videotheque.js" defer></script>
+</body>
+</html>

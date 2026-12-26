@@ -39,6 +39,10 @@
 .vt-rien { padding: 2rem 0; color: var(--pale); }
 
 /* page d'un sujet */
+.vt-bientot img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .17; }
+.vt-bientot p { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; text-align: center; padding: 1rem; font-size: 1.15rem; }
+.vt-chapitres div { display: grid; grid-template-columns: 2.9rem 1fr; font-size: .93rem; line-height: 1.35; padding: .34rem .4rem .34rem 1rem; }
+.vt-chapitres div time { color: var(--pale); font-variant-numeric: tabular-nums; }
 .vt-sujet h1 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); letter-spacing: -.015em; margin: .2rem 0 .5rem; }
 .vt-question { font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 1.4; color: var(--salle); margin: 0 0 1.4rem; max-width: 48rem; text-wrap: balance; }
 .vt-scene { display: grid; grid-template-columns: minmax(0, 1fr) 17.5rem; gap: 1.2rem; align-items: start; }
@@ -78,3 +82,4 @@
   .vt-etape h3 { display: flex; align-items: baseline; gap: .7rem; } .vt-etape h3 b { margin: 0; font-size: 1.6rem; }
 }
 @media (max-width: 560px) { .entete { position: static; } .vt-formule .f { font-size: 1rem; padding: .7rem .5rem; } }
+.vt .nw { white-space: nowrap; }
