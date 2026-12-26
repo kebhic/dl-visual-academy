@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Kaplan-Meier estimator · Video library</title>
+<meta name="description" content="How do you measure a duration when many stories are unfinished?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../kaplan-meier/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../kaplan-meier/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-econometrie">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#econometrie">Econometrics and causality</a></nav>
+<h1>The Kaplan-Meier estimator</h1>
+<p class="vt-question">How do you measure a duration when many stories are unfinished?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v090/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:28</time><span>Six patients, three finished stories</span></div></li><li><div><time>0:59</time><span>Two bad ideas</span></div></li><li><div><time>1:30</time><span>By hand: counting who is left</span></div></li><li><div><time>2:01</time><span>By hand: multiplying</span></div></li><li><div><time>2:32</time><span>The proof (1): a chain of small steps</span></div></li><li><div><time>3:04</time><span>The proof (2): the best choice</span></div></li><li><div><time>3:36</time><span>Another view: passing on your weight</span></div></li><li><div><time>4:07</time><span>Checking on a known world</span></div></li><li><div><time>4:38</time><span>The real case: finding a new job</span></div></li><li><div><time>5:09</time><span>Comparing two groups</span></div></li><li><div><time>5:40</time><span>The log-rank test</span></div></li><li><div><time>6:11</time><span>The traps</span></div></li><li><div><time>6:42</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">Without discarding anyone. An unfinished story still says something: “at least this long”. Move through time, and count at each step those who remain.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>S</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∏</mo><mrow><msub><mi>t</mi><mi>i</mi></msub><mo>≤</mo><mi>t</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>d</mi><mi>i</mi></msub><msub><mi>n</mi><mi>i</mi></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></p></div><figcaption><p>At each event, multiply by the share who get through: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>i</mi></msub></semantics></math> events among <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>i</mi></msub></semantics></math> still present.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>Six patients. Three relapse after 2, 5 and 8 months; three are lost to follow-up after 3, 7 and 12 months.</p></li><li><p>Keep <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>6</mn></mrow></semantics></math> at 2 months, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow></semantics></math> at 5 months: <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>6</mn><mo>×</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo>=</mo><mn>62.5</mn><mi>%</mi></mrow></semantics></math>.</span> At 8 months, again <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></semantics></math>: 31%.</p></li><li><p>The median duration is 8 months. Discarding the unfinished stories gave an average of 5 months.</p></li></ol></section>
+<section><h2>On real data</h2><p>3,343 Americans laid off in the 1980s. Half find a job within 14 weeks. Discarding the unfinished stories would have given 6 weeks.</p></section>
+<section><h2>Keep in mind</h2><p>Leaving the study must say nothing about what follows. And at the end of the curve only a few people remain: it becomes fragile there.</p></section>
+
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>3,343 people lost their jobs. How long will they take to find another? Just take the average…?</p><p>Problem: when the survey stops, 41% of them have not found a job yet. Their story is not over.</p><h3>0:28 · Six patients, three finished stories</h3><p>Six patients are followed for a year. Three relapse: after 2, 5 and 8 months. For the three others, the study stops first.</p><p>Move every start to zero. A violet end says: “at least 3 months”, “at least 7”, “at least 12”. These are called censored data.</p><h3>0:59 · Two bad ideas</h3><p>First idea: throw away unfinished stories. That leaves 2, 5 and 8: an average of 5 months. But we mostly threw out long stories: too short.</p><p>Second idea: pretend they are finished. We get 6.2 months. Still too short: each one lasts longer than what we saw.</p><h3>1:30 · By hand: counting who is left</h3><p>Kaplan and Meier&#x27;s idea: move through time and ask, at each relapse, how many were still being followed. At 2 months: 6, and 1 relapses.</p><p>So we keep 5 out of 6. At 5 months, the patient censored at 3 is gone: only 4 are left, and 1 relapses. We keep 3 out of 4.</p><h3>2:01 · By hand: multiplying</h3><p>Being relapse-free at 5 months means passing the first step, then the second: 5/6 × 3/4 = 5/8, or 62.5%. At 8 months, 2 patients are left: × 1/2.</p><p>We get a staircase: 83%, 62%, 31%. It drops below one half at 8 months: the median duration, far more than the naive 5 months.</p><h3>2:32 · The proof (1): a chain of small steps</h3><p>To survive until t, you must pass each step, given that you passed the previous ones. The probabilities multiply.</p><p>And each small chance is measured with those still there. A censored patient counts until they leave: nothing thrown away, nothing invented.</p><h3>3:04 · The proof (2): the best choice</h3><p>Why d over n? Call h the risk at this step. Observing 1 relapse and 3 relapse-free patients has probability h (1 − h)³.</p><p>We pick the most likely h: the top of the curve. The derivative vanishes exactly at h = d / n, here 1/4. That is the whole formula.</p><h3>3:36 · Another view: passing on your weight</h3><p>Each patient weighs 1/6. The one lost at 3 months does not vanish: they pass on their weight, in equal shares, to the four who remain.</p><p>They now weigh 5/24. At 7 months, another gift: the last two weigh 5/16. These weights are exactly the steps of the staircase!</p><h3>4:07 · Checking on a known world</h3><p>Let us make 400 durations whose true curve we know, then hide the end of 40% of the stories. Kaplan-Meier recovers the truth.</p><p>The method that throws away unfinished stories drops far too fast: at 10 months, it announces 15% instead of 37%.</p><h3>4:38 · The real case: finding a new job</h3><p>United States, 1980s: 3,343 displaced workers, 1,357 unfinished stories. Here is the share still looking, week after week.</p><p>Half found a job within 14 weeks. Throwing away unfinished stories, we would have announced 6 weeks. Wrong by more than a factor of two.</p><h3>5:09 · Comparing two groups</h3><p>Split those who claimed unemployment benefits from the others. The two staircases separate from the very first weeks.</p><p>Median: 24 weeks with a claim, 6 weeks without. Can chance create such a gap? The log-rank test answers.</p><h3>5:40 · The log-rank test</h3><p>If the group made no difference, each new job would fall in proportion to those present. Add up, date after date, these expected numbers.</p><p>With a claim: 1,347 new jobs expected, 894 observed. The gap gives a chi-square of 555, against a threshold of 3.84. Chance is ruled out.</p><h3>6:11 · The traps</h3><p>Do benefits cause longer unemployment? Not necessarily: within 2 weeks, 29% of the “no claim” group had a job. They may not have needed to claim.</p><p>Another trap: on the right, only 33 people remain. The curve is fragile there. And leaving along the way must say nothing about what comes next.</p><h3>6:42 · Key takeaways</h3><p>An unfinished story holds information: “at least this long”.</p><p>Kaplan-Meier: at each event, multiply by the share who remain.</p><p>One reflex: never throw away those whose ending you do not know.</p><p>And you, what duration would you like to measure?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v090/s-en/affiche.jpg" data-hls="../../../media/v090/s-en/index.m3u8" aria-label="The Kaplan-Meier estimator (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/propensity-score/"><small>Previous topic</small><br>The propensity score</a><a class="suiv" href="../../en/cox-model/"><small>Next topic</small><br>The Cox model</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

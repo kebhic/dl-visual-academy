@@ -14,7 +14,7 @@ from pathlib import Path
 from contenu import SALLES, ETAPES, S
 ICI = Path(__file__).resolve().parent; SITE = ICI.parent.parent / "site"; SORTIE = SITE / "videotheque"
 CAT = json.loads((ICI.parent / "catalogue.json").read_text(encoding="utf-8")); LG = ("fr", "en"); CH = json.loads((ICI / "chapitres.json").read_text(encoding="utf-8"))
-def h(t): return re.sub(r" ([?!:;»$%])", "\u00a0\\1", html.escape(t)).replace("« ", "«\u00a0")
+def h(t): return re.sub(r"(?<=\d) (?=\d{3}\b)", "\u00a0", re.sub(r" ([?!:;»$%])", "\u00a0\\1", html.escape(t))).replace("« ", "«\u00a0")
 T = {k: v for k, v in dict(
  nom=("Vidéothèque", "Video library"), site=("Deep Learning Visual Academy",)*2, parcours=("Parcours", "Course (in French)"), apropos=("À propos", "About (in French)"),
  contenu=("Aller au contenu", "Skip to content"), nav=("Navigation principale", "Main navigation"), titre=("Une idée difficile, sept minutes, et tout s'éclaire", "One hard idea, seven minutes, and it all makes sense"),
@@ -140,13 +140,13 @@ def sujet(l, n):
 
 
 def anglais(f):
-    for a, b in (("arrivée", "arrival"), ("départ", "start"), ("forêt", "forest"), ("totale", "total"), ("intra", "within"), ("inter", "between"), ("biais", "bias"), ("écart-type", "std. dev."), ("moyenne", "mean"), ("1{,}18", "1.18"), ("0{,}5", "0.5"), ("aire du creux", "area of the sag"), ("bonne", "good"), ("mauvaise", "bad"), ("demandes", "requests"), ("rang moyen", "average rank"), ("contre", "versus")): f = f.replace(a, b)
+    for a, b in (("arrivée", "arrival"), ("départ", "start"), ("forêt", "forest"), ("totale", "total"), ("intra", "within"), ("inter", "between"), ("biais", "bias"), ("écart-type", "std. dev."), ("moyenne", "mean"), ("1{,}18", "1.18"), ("0{,}5", "0.5"), ("aire du creux", "area of the sag"), ("bonne", "good"), ("mauvaise", "bad"), ("demandes", "requests"), ("rang moyen", "average rank"), ("contre", "versus"), ("pente maximale", "maximum slope"), ("MCO", "OLS"), (" part}", " leaves}"), ("présents", "present")): f = f.replace(a, b)
     return f
 
 
 def accueil(l):
     t = lambda k: T[k][l]; chemin = adresse(l); v = "../" * chemin.count("/"); r = v + "../"; L = "fr" if l == 0 else "en"; b = []
-    nb = sum(len(x[3]) for x in SALLES if x[3]) + len(S); ouvertes = sorted(SALLES, key=lambda x: x[3] is not None)
+    nb = sum(len(x[3]) for x in SALLES if x[3]) + len(S); ouvertes = sorted(SALLES, key=lambda x: (x[3] is not None, not (x[3] is None and all(a_voir(l, n) for n in PARCOURS[x[0]]))))   # d'abord les salles complètes
     for ident, nom, res, liste in ouvertes:
         x = f'<section class="vt-salle s-{ident}" id="{ident}"><h2>{h(nom[l])}</h2><p class="chapo">{h(res[l])}{"" if liste is None else " " + t("attente")}</p>'
         if liste is None:

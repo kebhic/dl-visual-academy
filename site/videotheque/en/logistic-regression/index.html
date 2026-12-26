@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logistic regression · Video library</title>
+<meta name="description" content="How do you predict a yes or a no?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../regression-logistique/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../regression-logistique/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-econometrie">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#econometrie">Econometrics and causality</a></nav>
+<h1>Logistic regression</h1>
+<p class="vt-question">How do you predict a yes or a no?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v086/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:28</time><span>Why not a straight line?</span></div></li><li><div><time>0:58</time><span>By hand: thinking in odds</span></div></li><li><div><time>1:28</time><span>By hand: the hidden line</span></div></li><li><div><time>1:58</time><span>The proof (1): from the line to the S</span></div></li><li><div><time>2:29</time><span>The proof (2): the rule of four</span></div></li><li><div><time>3:00</time><span>The proof (3): finding the best curve</span></div></li><li><div><time>3:31</time><span>The proof (4): at the peak, all balances</span></div></li><li><div><time>4:02</time><span>The real case: loan granted or denied</span></div></li><li><div><time>4:33</time><span>Reading the coefficient</span></div></li><li><div><time>5:04</time><span>Challenger: the forgotten flights</span></div></li><li><div><time>5:36</time><span>Challenger: predicting at 31 °F</span></div></li><li><div><time>6:08</time><span>The trap: 88% correct answers</span></div></li><li><div><time>6:38</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">By predicting a probability. A line would go beyond 0 and 100%; placed on the logarithm of the odds, it becomes an S-shaped curve that never does.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mfrac><mi>p</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>x</mi><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><mi>p</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow></mfrac></mrow></semantics></math></p></div><figcaption><p>A line on the log-odds, an S-shaped curve on the probability.</p></figcaption></figure><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">maximum slope</mtext><mo>=</mo><mfrac><mi>b</mi><mn>4</mn></mfrac></mrow></semantics></math></p></div><figcaption><p>The rule of four: the effect is strongest in the middle, when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi></semantics></math> is one half.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>Each hour of work multiplies the odds by 3: 1/9, 1/3, 1, 3, 9.</p></li><li><p>As probabilities: 10, 25, 50, 75 and 90%.</p></li><li><p>In logarithms, each step adds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mn>3</mn><mo>≈</mo><mn>1.10</mn></mrow></semantics></math>: the five points line up.</p></li></ol></section>
+<section><h2>On real data</h2><p>Boston, 1990: 2,380 loan applications. When repayments take 30% of income, 9% are refused; at 60%, 38%.</p></section>
+<section><h2>Keep in mind</h2><p>The model is right 88% of the time, but always answering “granted” does just as well. The decision threshold is a choice, not a calculation.</p></section>
+<section><h2>Going deeper in the course (in French)</h2><ul class="vt-aussi" lang="fr"><li><a href="../../../modules/m0/s06/">Module 0, Le logit : probabilité, vraisemblance, prévision</a></li><li><a href="../../../modules/m6/s05/">Module 6, Accorder ou refuser un crédit</a></li></ul></section>
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Pass or fail? Loan granted or denied? Failure or not? The answer is yes or no. Nothing in between.</p><p>Yet we can predict a probability. The tool is an S-shaped curve. One evening in 1986, it could have raised the alarm.</p><h3>0:28 · Why not a straight line?</h3><p>Twenty students, their hours of work, and the result: 0 for failed, 1 for passed. Draw the best line, as usual.</p><p>The problem: at zero hours, it predicts a chance of −12%. At 4.5 hours, 112%! A probability must stay between 0 and 100%.</p><h3>0:58 · By hand: thinking in odds</h3><p>Forget probability, take the odds: the chances of yes divided by the chances of no. 75% against 25% is 3 to 1.</p><p>50% gives odds of 1. 90% gives 9. 10% gives 1/9. The odds are no longer stuck below 1: they go from 0 to infinity.</p><h3>1:28 · By hand: the hidden line</h3><p>Suppose each hour of work multiplies the odds by 3. Start from 1/9, then 1/3, 1, 3 and 9. That is 10, 25, 50, 75 and 90%.</p><p>Multiplying by 3 at each step means adding ln 3 to the logarithm. The five points fall on a straight line! It was there, hidden.</p><h3>1:58 · The proof (1): from the line to the S</h3><p>So we place a straight line on the logarithm of the odds. Then we go back: exponential, and isolate p.</p><p>The result can never leave 0 and 1: the denominator always exceeds 1. a shifts the curve, b sets its steepness.</p><h3>2:29 · The proof (2): the rule of four</h3><p>What is the slope of the S? Differentiate: b times p times (1 − p). The product p(1 − p) is largest in the middle, when p is one half.</p><p>Maximum slope: b / 4. A very handy rule! Here b = 1.10: one more hour adds at most 27 points. At the edges, almost nothing.</p><h3>3:00 · The proof (3): finding the best curve</h3><p>For each student, the curve gives a chance to what happened: p if they passed, 1 − p if they failed. Multiply these twenty chances.</p><p>We look for the curve that makes this product largest: this is maximum likelihood. There is no direct formula: we climb step by step.</p><h3>3:31 · The proof (4): at the peak, all balances</h3><p>At the peak, the slope is zero. Differentiate with respect to a, and everything simplifies: the sum of the gaps y − p is zero.</p><p>So the sum of the probabilities equals the number of yeses. Here: 10 passed, and the curve announces exactly 10. It is right on average.</p><h3>4:02 · The real case: loan granted or denied</h3><p>Boston, 1990: 2,380 mortgage applications, with 285 denials. Below, the weight of payments in the household&#x27;s income.</p><p>The curve rises: at 30% of income, 9% denials. At 50%, 25%. At 60%, 38%. The dots show the actual rates, slice by slice.</p><h3>4:33 · Reading the coefficient</h3><p>What does b = 5.88 mean? Ten more points add 0.588 to the logarithm. So the odds are multiplied by e to the power 0.588: 1.80.</p><p>The factor 1.80 is the same everywhere. But the effect on the probability changes: +6 points from 30 to 40%, and +13 from 50 to 60%.</p><h3>5:04 · Challenger: the forgotten flights</h3><p>January 1986. It will freeze at the shuttle&#x27;s launch. The night before, they look at the 7 flights with damaged seals: at 53 °F and at 75. No visible link.</p><p>But the 16 flights without incident were left out! Add them: all took place above 65 °F. The curve plunges as it gets warmer.</p><h3>5:36 · Challenger: predicting at 31 °F</h3><p>Each degree Fahrenheit lost multiplies the odds of an incident by 1.26. At launch, it was 31 °F. The curve announces over 99% risk.</p><p>Let&#x27;s be honest: the coldest flight was at 53 °F. We extrapolate. The interval runs from 48 to 100%. Even blurry, it was a warning sign.</p><h3>6:08 · The trap: 88% correct answers</h3><p>Back to the loans. With a 50% threshold, the model gets 88% correct answers. Bravo? No: always saying “granted” also gives 88%!</p><p>It spots only 11 denials out of 285. Lower the threshold to 15%: it finds 113, but with 289 false alarms. The threshold is a choice, not a calculation.</p><h3>6:38 · Key takeaways</h3><p>A straight line, placed on the logarithm of the odds, becomes an S-shaped curve.</p><p>One coefficient: e to the power b tells by how much the odds are multiplied.</p><p>One reflex: also look at the cases where nothing happened.</p><p>And you, which yes or no would you like to predict?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v086/s-en/affiche.jpg" data-hls="../../../media/v086/s-en/index.m3u8" aria-label="Logistic regression (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/least-squares/"><small>Previous topic</small><br>Least squares</a><a class="suiv" href="../../en/quantile-regression/"><small>Next topic</small><br>Quantile regression</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

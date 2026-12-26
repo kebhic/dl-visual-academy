@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La régression sur discontinuité · Vidéothèque</title>
+<meta name="description" content="9,9 ou 10,1 au concours : un cheveu peut-il changer une vie ?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="en" href="../en/regression-discontinuity/">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../"><img src="../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../" aria-current="true">Vidéothèque</a>
+    <a href="../../#parcours">Parcours</a>
+    <a href="../../a-propos/">À propos</a>
+    <span class="langue"><span lang="fr">FR</span><a href="../en/regression-discontinuity/" lang="en" hreflang="en" aria-label="English">EN</a></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-econometrie">
+<nav class="ariane" aria-label="Fil d’Ariane"><a href="../">Vidéothèque</a> › <a href="../#econometrie">Économétrie et causalité</a></nav>
+<h1>La régression sur discontinuité</h1>
+<p class="vt-question">9,9 ou 10,1 au concours : un cheveu peut-il changer une vie ?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../media/v062/l-fr/affiche.jpg" alt=""><p><strong>Version longue bientôt sur YouTube</strong><br><a href="#court">En attendant, regardez la version d'une minute.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapitres"><h2>Chapitres</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:28</time><span>La comparaison trompeuse</span></div></li><li><div><time>1:02</time><span>L&#x27;idée : regarder à la loupe</span></div></li><li><div><time>1:37</time><span>À la main : quatre élèves</span></div></li><li><div><time>2:13</time><span>La preuve : deux limites</span></div></li><li><div><time>2:50</time><span>La même chose avec une régression</span></div></li><li><div><time>3:15</time><span>Le réglage délicat : la largeur de la fenêtre</span></div></li><li><div><time>3:52</time><span>Le faux saut</span></div></li><li><div><time>4:17</time><span>1960 : deux psychologues et un certificat</span></div></li><li><div><time>4:43</time><span>Le vrai monde : gagner une élection de justesse</span></div></li><li><div><time>5:09</time><span>Le saut</span></div></li><li><div><time>5:45</time><span>Le contrôle : personne n&#x27;a triché ?</span></div></li><li><div><time>6:11</time><span>Ce que la méthode ne dit pas</span></div></li><li><div><time>6:36</time><span>À retenir</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>La réponse courte</h2><p class="vt-reponse">Juste autour d'un seuil, les gens se ressemblent, et le hasard a presque fait l'expérience à notre place. L'effet se lit dans la hauteur du saut.</p></section>
+<section><h2>Ce que dit la formule</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>↓</mo><mi>c</mi></mrow></munder><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>Y</mi><mo>∣</mo><mi>x</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>↑</mo><mi>c</mi></mrow></munder><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>Y</mi><mo>∣</mo><mi>x</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></p></div><figcaption><p>La différence des deux limites au seuil <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi></semantics></math>,</span> si rien d'autre ne saute à cet endroit.</p></figcaption></figure></section>
+<section><h2>À la main</h2><ol class="vt-main"><li><p>Quatre élèves, un seuil à 10. À gauche : (6 ; 8) et (8 ; 9). À droite : (12 ; 14) et (14 ; 15).</p></li><li><p>On prolonge les deux droites jusqu'au seuil : on arrive à 10 par la gauche, à 13 par la droite.</p></li><li><p>Le saut vaut <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>−</mo><mn>10</mn><mo>=</mo><mn>3</mn></mrow></semantics></math>.</span> La comparaison des moyennes donnait 6, le double.</p></li></ol></section>
+<section><h2>Sur de vraies données</h2><p>Sénat américain, 1914 à 2010 : gagner de justesse rapporte 7,4 points à l'élection suivante. La comparaison naïve en annonçait 21,7.</p></section>
+<section><h2>À garder en tête</h2><p>Le résultat ne vaut qu'au seuil. Des droites trop larges peuvent inventer un saut. Et il faut vérifier que personne ne triche autour du seuil.</p></section>
+<section><h2>Pour approfondir dans le cours</h2><ul class="vt-aussi" lang="fr"><li><a href="../../modules/m6/s06/">Module 6, Prévoir n&#x27;est pas expliquer</a></li></ul></section>
+<details class="bloc"><summary>Le texte du film, chapitre par chapitre</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Deux élèves passent un concours. L&#x27;un obtient 9,9, l&#x27;autre 10,1. Ils ont presque le même niveau.</p><p>Mais la règle est stricte : à 10, on reçoit une bourse. Un cheveu les sépare, et leurs vies bifurquent.</p><h3>0:28 · La comparaison trompeuse</h3><p>Chaque point est un élève. À gauche du seuil, sans bourse. À droite, avec bourse. Données simulées.</p><p>Comparons les moyennes : les boursiers ont 5,6 points de plus un an après. Est-ce la bourse ? Pas seulement.</p><p>Ils étaient déjà meilleurs au départ. L&#x27;écart mélange la bourse et le niveau.</p><h3>1:02 · L&#x27;idée : regarder à la loupe</h3><p>Zoomons autour de 10. Un élève à 9,9 et un élève à 10,1 ont pratiquement le même niveau.</p><p>Imaginons 400 élèves de niveau exactement 10. La fatigue, une question chanceuse… et la moitié passe, l&#x27;autre non : 202 contre 198.</p><p>Juste au seuil, la bourse est donnée presque au hasard. Comme dans une expérience.</p><h3>1:37 · À la main : quatre élèves</h3><p>Quatre élèves, exemple construit. À gauche : 6 puis 8, et 8 puis 9. À droite : 12 puis 14, et 14 puis 15.</p><p>Prolongeons chaque droite jusqu&#x27;au seuil. Pente un demi : à gauche on arrive à 10, à droite à 13.</p><p>Le saut vaut 13 moins 10 : 3. La simple comparaison des moyennes, 14,5 moins 8,5, donnait 6, le double.</p><h3>2:13 · La preuve : deux limites</h3><p>Chaque élève a deux futurs possibles : Y₁ avec la bourse, Y₀ sans. On n&#x27;en voit jamais qu&#x27;un seul.</p><p>Approchons du seuil. À droite, on voit Y₁ ; à gauche, Y₀. Et si le niveau ne saute pas en 10, les deux limites parlent des mêmes élèves.</p><p>La différence des deux limites est donc l&#x27;effet moyen de la bourse, au seuil. C&#x27;est tout le secret : la continuité.</p><h3>2:50 · La même chose avec une régression</h3><p>On centre la note sur le seuil, puis on ajoute une indicatrice D : zéro avant 10, un après.</p><p>Chaque coefficient a un rôle : a, la hauteur juste avant ; b, la pente ; δ, le changement de pente ; et τ, le saut.</p><h3>3:15 · Le réglage délicat : la largeur de la fenêtre</h3><p>Combien d&#x27;élèves garder ? Trop loin du seuil, la relation se courbe, et la droite se trompe : c&#x27;est le biais.</p><p>Trop près, il reste peu de points : le résultat tremble, c&#x27;est la variance. Ici, le vrai saut vaut 3.</p><p>Les logiciels cherchent le meilleur compromis, et un bon article montre plusieurs fenêtres.</p><h3>3:52 · Le faux saut</h3><p>Attention : ici, il n&#x27;y a aucun saut. La vraie relation est une courbe lisse, en forme de S.</p><p>Mais deux droites trop larges inventent un saut de 4,3 ! En resserrant la fenêtre, il s&#x27;évanouit presque : 0,2.</p><h3>4:17 · 1960 : deux psychologues et un certificat</h3><p>L&#x27;idée apparaît en 1960. Donald Thistlethwaite et Donald Campbell étudient un concours national de bourses aux États-Unis.</p><p>Au-dessus d&#x27;un certain score, on reçoit un certificat de mérite. Au-dessous, non. Presque oubliée ensuite, la méthode renaît dans les années 1990.</p><h3>4:43 · Le vrai monde : gagner une élection de justesse</h3><p>Le seuil peut être un vote. Sénat américain, 1914 à 2010 : un parti gagne un siège dès que son avance dépasse zéro.</p><p>Question : avoir gagné rapporte-t-il des voix la fois suivante ? Chaque point : la moyenne des élections de marge voisine.</p><h3>5:09 · Le saut</h3><p>On ajuste une droite de chaque côté, en donnant plus de poids aux élections serrées, à moins de 17,8 points du seuil.</p><p>Juste avant zéro : 45,2 %. Juste après : 52,6 %. Le saut vaut 7,4 points. Intervalle à 95 % : de 4,1 à 10,9.</p><p>La comparaison naïve des moyennes donnait 21,7 points : trois fois trop, car on y mêle les bastions et les élections serrées.</p><h3>5:45 · Le contrôle : personne n&#x27;a triché ?</h3><p>Si un correcteur remonte les 9,5 à 10, le hasard disparaît. On le voit : un creux juste avant le seuil, une bosse juste après.</p><p>Pour le Sénat, on compte les élections de chaque côté de zéro : aucune cassure nette. Le test donne une probabilité de 0,38.</p><h3>6:11 · Ce que la méthode ne dit pas</h3><p>Le résultat vaut au seuil, et là seulement. Pour un élève à 4 ou à 18, l&#x27;effet de la bourse peut être tout autre.</p><p>Et le seuil doit être unique : si 10 ouvre aussi un logement ou une classe spéciale, on mesure tout à la fois.</p><h3>6:36 · À retenir</h3><p>Une idée : juste autour d&#x27;un seuil, le hasard a presque fait l&#x27;expérience.</p><p>Un calcul : deux droites, et la hauteur du saut entre elles.</p><p>Trois contrôles : la fenêtre, la courbure, et la triche au seuil.</p><p>Et vous, quel seuil a changé votre vie ?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>En une minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../media/v062/s-fr/affiche.jpg" data-hls="../../media/v062/s-fr/index.m3u8" aria-label="La régression sur discontinuité (en une minute)"></video><button class="vt-lancer" type="button" aria-label="Lancer la vidéo"><span></span></button></div><noscript><p>Activez JavaScript pour lire la vidéo.</p></noscript><p class="vt-erreur" hidden>Cette vidéo ne se charge pas. Vérifiez votre connexion, puis rechargez la page.</p><p>La même idée, en version courte, à partager sur un téléphone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../variables-instrumentales/"><small>Sujet précédent</small><br>Les variables instrumentales</a><a class="suiv" href="../score-de-propension/"><small>Sujet suivant</small><br>Le score de propension</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../assets/hls.light.min.js" defer></script>
+<script src="../../assets/videotheque.js" defer></script>
+</body>
+</html>
