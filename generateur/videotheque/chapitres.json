@@ -22191,5 +22191,258 @@
 ]
 }
 ]
+},
+"127": {
+"dur": 447.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Deux joueurs, un choix : coopérer ou trahir. Trahir rapporte toujours plus. Alors tout le monde trahit… et tout le monde y perd.",
+"Two players, one choice: cooperate or betray. Betraying always pays more. So everyone betrays… and everyone loses."
+],
+[
+10.5,
+"Et s'ils se retrouvent demain ? Tout change. En 1980, un tournoi de programmes l'a montré : le plus simple a gagné.",
+"What if they meet again tomorrow? Everything changes. In 1980, a tournament of programs showed it: the simplest one won."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "La règle du jeu",
+"en": "The rules of the game",
+"b": [
+[
+28.5,
+"Chacun choisit en secret : C pour coopérer, T pour trahir. Les deux coopèrent : 3 points chacun. Les deux trahissent : 1 point chacun.",
+"Each one chooses in secret: C to cooperate, D to defect, that is, betray. Both cooperate: 3 points each. Both betray: 1 point each."
+],
+[
+43.5,
+"Un seul trahit ? Il prend 5 points, et l'autre zéro. C'est la tentation. Et vous, que feriez-vous ?",
+"Only one betrays? They take 5 points, and the other gets zero. That is the temptation. And you, what would you do?"
+]
+]
+},
+{
+"t": 58.5,
+"fr": "À la main : une seule partie",
+"en": "By hand: a single game",
+"b": [
+[
+58.5,
+"L'autre coopère ? Trahir donne 5, coopérer 3. L'autre trahit ? Trahir donne 1, coopérer 0. Trahir gagne dans les deux cas.",
+"The other cooperates? Betraying gives 5, cooperating 3. The other betrays? Betraying gives 1, cooperating 0. Betraying wins both times."
+],
+[
+74.5,
+"Chacun raisonne ainsi : ils finissent à 1 point chacun, au lieu de 3. C'est un équilibre de Nash, mauvais pour les deux.",
+"Both think this way: they end up with 1 point each, instead of 3. This is a Nash equilibrium, bad for both."
+]
+]
+},
+{
+"t": 90.5,
+"fr": "Dix tours, et la fin est connue",
+"en": "Ten rounds, and the end is known",
+"b": [
+[
+90.5,
+"Jouons dix tours. Au dixième, il n'y a plus de lendemain : on trahit. Alors, au neuvième, coopérer ne sert à rien : on trahit aussi.",
+"Let us play ten rounds. In the tenth, there is no tomorrow: we betray. So, in the ninth, cooperating is useless: we betray too."
+],
+[
+106.5,
+"Et ainsi de suite, jusqu'au premier tour. Quand la fin est connue, la confiance s'effondre à l'envers. Il faut une fin incertaine.",
+"And so on, back to the first round. When the end is known, trust collapses backwards. We need an uncertain end."
+]
+]
+},
+{
+"t": 122.5,
+"fr": "Un lendemain possible",
+"en": "A possible tomorrow",
+"b": [
+[
+122.5,
+"Après chaque tour, le jeu continue avec une probabilité δ. Avec δ = 0,9, on joue dix tours en moyenne, sans savoir lequel sera le dernier.",
+"After each round, the game goes on with probability δ. With δ = 0.9, we play ten rounds on average, not knowing which is the last."
+],
+[
+138.5,
+"Demain compte donc un peu moins qu'aujourd'hui. 3 points à chaque tour valent en tout 3 ÷ (1 − δ). Pour δ = 0,9 : 30 points.",
+"So tomorrow counts a little less than today. 3 points in each round are worth 3 ÷ (1 − δ) in all. For δ = 0.9: 30 points."
+]
+]
+},
+{
+"t": 154.5,
+"fr": "La preuve (1) : le seuil de patience",
+"en": "Proof (1): the patience threshold",
+"b": [
+[
+154.5,
+"Face à un rancunier, coopérer toujours vaut 3 ÷ (1 − δ). Trahir rapporte 5 une fois, puis 1 à chaque tour, pour toujours.",
+"Against a grudger, always cooperating is worth 3 ÷ (1 − δ). Betraying brings 5 once, then 1 in every round, forever."
+],
+[
+170.5,
+"On compare : coopérer gagne dès que δ ≥ 1/2. CQFD. Une chance sur deux de se revoir suffit pour que la paix tienne.",
+"Compare them: cooperating wins as soon as δ ≥ 1/2. QED. A one-in-two chance of meeting again is enough for peace to hold."
+]
+]
+},
+{
+"t": 186.5,
+"fr": "Donnant-donnant",
+"en": "Tit for tat",
+"b": [
+[
+186.5,
+"Voici donnant-donnant : coopérer d'abord, puis copier le dernier coup de l'autre. Rien de plus. Il punit, puis il pardonne.",
+"Meet tit for tat: cooperate first, then copy the other's last move. Nothing more. It punishes, then it forgives."
+],
+[
+202.5,
+"Contre lui, on peut trahir un tour sur deux : 5, 0, 5, 0… Cela ne paie plus dès que 3 + 3δ ≥ 5, donc δ ≥ 2/3. CQFD.",
+"Against it, one can betray every other round: 5, 0, 5, 0… That stops paying once 3 + 3δ ≥ 5, so δ ≥ 2/3. QED."
+]
+]
+},
+{
+"t": 218.5,
+"fr": "Le tournoi de 1980",
+"en": "The 1980 tournament",
+"b": [
+[
+218.5,
+"Robert Axelrod invite des spécialistes. 14 programmes s'affrontent, 200 tours par match. Le plus simple gagne : donnant-donnant, d'Anatol Rapoport.",
+"Robert Axelrod invites experts. 14 programs face each other, 200 rounds per match. The simplest wins: tit for tat, by Anatol Rapoport."
+],
+[
+234.5,
+"Il publie les résultats et recommence. 62 programmes, venus de six pays : tous connaissent le gagnant. Donnant-donnant gagne encore.",
+"He publishes the results and starts again. 62 programs, from six countries: everyone knows the winner. Tit for tat wins again."
+]
+]
+},
+{
+"t": 250.5,
+"fr": "Notre propre tournoi",
+"en": "Our own tournament",
+"b": [
+[
+250.5,
+"Refaisons un petit tournoi : huit caractères, 200 tours, tous contre tous. La paix parfaite vaut 600 points, la guerre totale 200.",
+"Let us run a small tournament: eight characters, 200 rounds, all against all. Perfect peace is worth 600 points, total war 200."
+],
+[
+266.5,
+"Surprise : donnant-donnant finit quatrième. Mais les cinq premiers ne trahissent jamais les premiers. Le gagnant dépend du public.",
+"Surprise: tit for tat comes fourth. But the top five never betray first. The winner depends on the crowd."
+]
+]
+},
+{
+"t": 282.5,
+"fr": "Quand les gagnants se multiplient",
+"en": "When winners multiply",
+"b": [
+[
+282.5,
+"Maintenant, les bons scores font des enfants. Au départ : 80 % de gentils, 10 % de traîtres, 10 % de donnant-donnant. Les traîtres se régalent.",
+"Now good scores have children. At the start: 80% kind, 10% traitors, 10% tit for tat. The traitors feast."
+],
+[
+298.5,
+"Mais ils épuisent leurs proies, puis n'ont plus personne à tromper. Donnant-donnant prend la place. La coopération revient.",
+"But they run out of prey, and then have nobody left to fool. Tit for tat takes over. Cooperation returns."
+]
+]
+},
+{
+"t": 314.5,
+"fr": "Il ne bat jamais personne",
+"en": "It never beats anyone",
+"b": [
+[
+314.5,
+"Un secret : donnant-donnant ne bat jamais personne. Contre un traître, il perd de 5 points : 199 à 204. Contre un gentil, il y a égalité.",
+"A secret: tit for tat never beats anyone. Against a traitor, it loses by 5 points: 199 to 204. Against a kind player, it is a tie."
+],
+[
+330.5,
+"Pourquoi ? Il trahit seulement après avoir été trahi : jamais une trahison d'avance. CQFD. Il gagne en faisant gagner les autres.",
+"Why? It betrays only after being betrayed: never one betrayal ahead. QED. It wins by making others win."
+]
+]
+},
+{
+"t": 346.5,
+"fr": "Une seule erreur",
+"en": "A single mistake",
+"b": [
+[
+346.5,
+"Dans la vie, on se trompe. Un seul coup mal joué, et deux donnant-donnant se vengent à tour de rôle, sans fin.",
+"In real life, we slip up. A single wrong move, and two tit-for-tat players take revenge in turn, without end."
+],
+[
+362.5,
+"Avec 1 % d'erreurs, leur moyenne tombe de 3 à 2,3. « Gagne : reste ; perd : change » répare la faute en deux tours : 2,95.",
+"With 1% mistakes, their average falls from 3 to 2.3. “Win: stay; lose: shift” repairs the mistake in two rounds: 2.95."
+]
+]
+},
+{
+"t": 378.5,
+"fr": "Dans la vie, et ses limites",
+"en": "In real life, and its limits",
+"b": [
+[
+378.5,
+"1914-1918 : face à face pendant des mois, des soldats évitaient parfois de se tuer. Axelrod y voit ce jeu répété. D'autres chercheurs le contestent.",
+"1914-1918: face to face for months, some soldiers avoided killing each other. Axelrod sees this repeated game. Other researchers disagree."
+],
+[
+394.5,
+"Selon Axelrod, donnant-donnant est gentil, il réplique, il pardonne, il est clair. Mais tout dépend des gains, et des autres joueurs.",
+"For Axelrod, tit for tat is nice, it strikes back, it forgives, it is clear. But all depends on the payoffs, and on the other players."
+]
+]
+},
+{
+"t": 410.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+410.5,
+"Une seule rencontre : trahir est logique, et tout le monde y perd.",
+"A single meeting: betraying is logical, and everyone loses."
+],
+[
+420.0,
+"Se revoir change tout : au-dessus d'un seuil de patience, coopérer devient rentable.",
+"Meeting again changes everything: above a patience threshold, cooperating pays."
+],
+[
+429.5,
+"Commencer gentil, répliquer, pardonner : une stratégie, pas une faiblesse.",
+"Start nice, strike back, forgive: a strategy, not a weakness."
+],
+[
+439.0,
+"Et vous, pardonnez-vous la première trahison ?",
+"And you, do you forgive the first betrayal?"
+]
+]
+}
+]
 }
 }
