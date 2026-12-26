@@ -1,0 +1,80 @@
+# Narration — DLVA_M7_S01_EN_table
+
+- **00:07** Welcome to module 7. After time series, texts and surveys, here is a new kind of data: the picture.
+- **00:16** You see a dress, a bag, a sneaker. What does the computer see?
+- **00:23** Satellites photograph the Earth every day. To use them one day, we must first know how to read a small picture.
+- **00:34** At the end, you will know how to: one, read a picture as a table of numbers.
+- **00:41** Two: compute its mean and its contrast.
+- **00:45** Three: compare two pictures with a distance.
+- **00:50** Four: say what is lost on the way.
+- **00:54** Here is a bag. For the computer, it is a table: 28 lines and 28 columns of numbers. Zero is black. 255 is white.
+- **01:05** Let us zoom in on this small square.
+- **01:09** We put the 28 lines end to end. The picture becomes a single row of 784 numbers.
+- **01:17** In other words, one observation with 784 variables. An econometrician knows this very well.
+- **01:25** So our 12,000 pictures form an ordinary table: 12,000 rows and 784 columns.
+- **01:34** Let us summarise a picture with two numbers. Take a 4 by 4 picture: 2s on the left, 6s on the right.
+- **01:43** The mean: eight times 2, plus eight times 6, divided by 16. This gives 4. It is the brightness of the picture.
+- **01:53** The contrast is the standard deviation of the pixels. Each pixel is 2 away from the mean: the contrast is 2.
+- **02:04** The mean says if the picture is bright or dark. The contrast says if it is vivid or dull.
+- **02:13** Let us cut the light by half. Each pixel is divided by two.
+- **02:19** The drawing is the same, but all the numbers have changed. So have the mean and the contrast.
+- **02:28** Let us do what we do to any variable: subtract the mean, and divide by the standard deviation.
+- **02:37** The two pictures then give exactly the same table. The lighting has gone. The drawing has stayed.
+- **02:47** What about colour? A colour photo is three tables: red, green and blue.
+- **02:54** To turn it into grey, we take a weighted mean. Green counts the most, because our eye is most sensitive to it.
+- **03:05** A bright yellow, with 255 of red, 255 of green and 0 of blue, becomes 226: almost white.
+- **03:14** How many numbers are there in a picture? We multiply: lines, times columns, times colours.
+- **03:23** Our small item: 784 numbers.
+- **03:27** A colour thumbnail: 150,528.
+- **03:30** A phone photo, with 12 million pixels: 36 million numbers. For a single observation!
+- **03:39** We soon have many more variables than observations. The econometrician knows that this is dangerous. So we will have to summarise.
+- **03:52** Let us start with the simplest summary: the mean. A single number per picture.
+- **03:59** Coats fill almost the whole picture: 0.39.
+- **04:04** Shirts: 0.34.
+- **04:07** Trousers, which are narrower: 0.22.
+- **04:11** And sandals, made of straps: 0.13.
+- **04:15** With this single number, we recognise 21% of the items. It is twice as good as chance. But it is still very little.
+- **04:27** To compare two pictures, we compare their pixels, one by one. We square the differences, add them up, and take the square root.
+- **04:39** From A to B: eight differences of 1, eight differences of 3. The distance is 8.94.
+- **04:47** From A to C, an all-grey picture: sixteen differences of 2. The distance is 8.
+- **04:54** Surprise! For the distance, A is closer to an empty picture than to its own drawing in poor light.
+- **05:04** Let us use this distance all the same. First, we compute the mean picture of each class, pixel by pixel.
+- **05:14** Here are the mean t-shirt, the mean trousers, the mean ankle boot. They are blurred, but we recognise them.
+- **05:24** A new picture arrives? We give it the class of the nearest mean item. We are right 66 times out of 100.
+- **05:35** Another idea: among the 6,000 known pictures, look for the five nearest ones. And let them vote.
+- **05:44** Here is a dress from the test, and its five neighbours.
+- **05:50** Four dresses out of five: the vote is correct.
+- **05:55** Now, here is a shirt.
+- **05:58** Three of its neighbours are coats: the vote is wrong.
+- **06:04** On the 4,000 test pictures, the five neighbours are right 79.8 times out of 100. And we have estimated nothing: we have only compared.
+- **06:17** Remember the surprise we had earlier. Let us turn down the light of the test pictures, and see.
+- **06:27** With raw pixels, we fall from 80% to 61, then to 29.
+- **06:32** With standardised pictures, nothing moves: 81% everywhere.
+- **06:38** A simple step, which you already know, has solved a real problem.
+- **06:46** Do we really need 784 pixels? Let us shrink the picture, by replacing each small square by its mean.
+- **06:55** 28 by 28: 79.8%.
+- **06:59** 14 by 14, so 196 numbers: 80.9. A little better!
+- **07:04** 7 by 7, only 49 numbers: 79.7. As much as at the start.
+- **07:09** 4 by 4: 73.3. This time, we have lost too much.
+- **07:14** With 49 numbers, we do as well as with 784. Why? Because neighbouring pixels look alike. They repeat the same information.
+- **07:27** Variables that repeat each other? The econometrician has a tool: principal component analysis.
+- **07:36** Let us go back to our bag.
+- **07:39** With two components, we see only a blur. They carry 47% of the variance.
+- **07:46** With ten, a shape appears.
+- **07:50** With twenty, we can guess the bag: 79% of the variance.
+- **07:56** With a hundred, we even see the handles.
+- **08:00** And to classify? Twenty numbers per picture are enough: 80.1%. As much as with all the pixels.
+- **08:10** One last experiment. Let us shuffle the 784 pixels, always in the same way, in all the pictures.
+- **08:19** Do you recognise the bag? The dress? The trousers? You do not.
+- **08:25** But our five neighbours are still right 79.8 times out of 100. Exactly as before!
+- **08:33** This is what we have lost on the way. For this method, a picture is only a list.
+- **08:40** It does not know that two pixels touch each other. The next session, on convolution, repairs this.
+- **08:51** Let us remember. A picture is a table. Flattened, it is one observation with many variables.
+- **09:00** Standardising removes the lighting.
+- **09:04** Neighbouring pixels repeat each other: we can summarise.
+- **09:09** And a pixel-by-pixel distance does not see shapes.
+- **09:16** Your turn. a: four pixels are 0, 0, 10 and 10. What are the mean and the contrast? b: we add 5 to each pixel.
+- **09:26** What do they become? c: a colour photo has 100 lines and 200 columns. How many numbers?
+- **09:34** Pause the video. Here are the answers.
+- **09:38** a: 5 and 5. b: the mean becomes 10, the contrast does not change. c: 100 times 200 times 3, that is 60,000 numbers.
+- **09:49** The references are in the course chapter. See you soon.

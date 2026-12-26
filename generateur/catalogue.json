@@ -194,7 +194,8 @@
    "nb_seances": 6,
    "seances": {
     "1": {
-     "titre": "Une image est un tableau"
+     "titre": "Une image est un tableau",
+     "en": "en/m7/s01/"
     },
     "2": {
      "titre": "La convolution"

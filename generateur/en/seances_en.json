@@ -1,4 +1,48 @@
 {
+ "m7/s01": {
+  "titre": "A Picture Is a Table of Numbers",
+  "resume": "You see a dress; the computer sees 784 numbers. Mean, contrast and distance by hand, a surprise about light, and what is lost when a picture becomes a row in a file.",
+  "note": [
+   "Real pictures, simulated lighting.",
+   "12,000 photos of fashion items (Fashion-MNIST, published by Zalando in 2017, MIT licence). They are here to teach the method; they say nothing about the Algerian economy. The changes in lighting are simulated. The hand calculations are made up."
+  ],
+  "docs": [
+   [
+    "Course chapter",
+    "DLVA_M7_S01_EN_course.pdf"
+   ],
+   [
+    "Exercises with solutions",
+    "DLVA_M7_S01_EN_exercises.pdf"
+   ],
+   [
+    "Computer lab in R and Python",
+    "DLVA_M7_S01_EN_lab.pdf"
+   ],
+   [
+    "Summary sheet",
+    "DLVA_M7_S01_EN_summary.pdf"
+   ],
+   [
+    "Data",
+    "articles.gz"
+   ],
+   [
+    "R program",
+    "lab_m7s01.R"
+   ],
+   [
+    "Python program",
+    "lab_m7s01.py"
+   ],
+   [
+    "Source files (zip)",
+    "DLVA_M7_S01_EN_sources.zip"
+   ]
+  ],
+  "suivante": "m7/s05",
+  "affiche": 440
+ },
  "m7/s05": {
   "titre": "Algeria at Night",
   "resume": "Every night, a satellite sees the lights of the 69 provinces of Algeria. What does it really measure? A filter computed by hand, a trap, and fourteen years of real measurements.",
@@ -45,7 +89,8 @@
    ]
   ],
   "suivante": "m7/s06",
-  "affiche": 171
+  "affiche": 171,
+  "precedente": "m7/s01"
  },
  "m7/s06": {
   "titre": "Does Light Measure Activity?",

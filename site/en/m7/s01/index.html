@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Picture Is a Table of Numbers · Deep Learning Visual Academy</title>
+<meta name="description" content="You see a dress; the computer sees 784 numbers. Mean, contrast and distance by hand, a surprise about light, and what is lost when a picture becomes a row in a file.">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../../modules/m7/s01/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../en/"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../../en/">Home</a>
+    <a href="../../../videotheque/en/">Video library</a>
+    <a href="../../../" hreflang="fr">Course (in French)</a>
+    <a href="../../../modules/m7/s01/" lang="fr" hreflang="fr">Version française</a>
+  </nav>
+</header>
+<main id="contenu">
+<article class="fiche seance">
+<p class="surtitre">Module 7 · Session 7.1 · 9 min 57 s</p>
+<h1>A Picture Is a Table of Numbers</h1>
+<p class="chapo">You see a dress; the computer sees 784 numbers. Mean, contrast and distance by hand, a surprise about light, and what is lost when a picture becomes a row in a file.</p>
+<p class='avertissement' role='note'><strong>Real pictures, simulated lighting.</strong> 12,000 photos of fashion items (Fashion-MNIST, published by Zalando in 2017, MIT licence). They are here to teach the method; they say nothing about the Algerian economy. The changes in lighting are simulated. The hand calculations are made up.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/en-m7-s01/affiche.jpg" data-hls="../../../media/en-m7-s01/film.m3u8" aria-label="A Picture Is a Table of Numbers">
+    <track kind="subtitles" srclang="en" label="English" src="../../../media/en-m7-s01/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Playback speed">
+    <span>Speed</span>
+    <button type="button" data-vitesse="0.75">0.75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1.25×</button>
+    <button type="button" data-vitesse="1.5">1.5×</button>
+    <span class="reprise" hidden>Resumed where you left off.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>This browser cannot play the video. Try a recent version of Firefox, Chrome, Edge or Safari.</p>
+</figure>
+<section class='bloc'><h2>Session documents</h2><ul class='documents'><li><a href='docs/DLVA_M7_S01_EN_course.pdf' download>Course chapter</a> <span>DLVA_M7_S01_EN_course.pdf · 132 KB</span></li><li><a href='docs/DLVA_M7_S01_EN_exercises.pdf' download>Exercises with solutions</a> <span>DLVA_M7_S01_EN_exercises.pdf · 61 KB</span></li><li><a href='docs/DLVA_M7_S01_EN_lab.pdf' download>Computer lab in R and Python</a> <span>DLVA_M7_S01_EN_lab.pdf · 127 KB</span></li><li><a href='docs/DLVA_M7_S01_EN_summary.pdf' download>Summary sheet</a> <span>DLVA_M7_S01_EN_summary.pdf · 34 KB</span></li><li><a href='docs/articles.gz' download>Data</a> <span>articles.gz · 5.0 MB</span></li><li><a href='docs/lab_m7s01.R' download>R program</a> <span>lab_m7s01.R · 6 KB</span></li><li><a href='docs/lab_m7s01.py' download>Python program</a> <span>lab_m7s01.py · 6 KB</span></li><li><a href='docs/DLVA_M7_S01_EN_sources.zip' download>Source files (zip)</a> <span>DLVA_M7_S01_EN_sources.zip · 5.4 MB</span></li></ul></section>
+<nav class="suite" aria-label="Other sessions in English"><a class="suiv" href="../../../en/m7/s05/">Session 7.5 · Algeria at Night →</a></nav>
+<details class='bloc'><summary>Timed transcript</summary><ul>
+<li><strong>00:07</strong> Welcome to module 7. After time series, texts
+and surveys, here is a new kind of data: the picture.</li>
+<li><strong>00:16</strong> You see a dress, a bag, a sneaker. What does
+the computer see?</li>
+<li><strong>00:23</strong> Satellites photograph the Earth every day. To
+use them one day, we must first know how to read a small picture.</li>
+<li><strong>00:34</strong> At the end, you will know how to: one, read a
+picture as a table of numbers.</li>
+<li><strong>00:41</strong> Two: compute its mean and its contrast.</li>
+<li><strong>00:45</strong> Three: compare two pictures with a
+distance.</li>
+<li><strong>00:50</strong> Four: say what is lost on the way.</li>
+<li><strong>00:54</strong> Here is a bag. For the computer, it is a
+table: 28 lines and 28 columns of numbers. Zero is black. 255 is
+white.</li>
+<li><strong>01:05</strong> Let us zoom in on this small square.</li>
+<li><strong>01:09</strong> We put the 28 lines end to end. The picture
+becomes a single row of 784 numbers.</li>
+<li><strong>01:17</strong> In other words, one observation with 784
+variables. An econometrician knows this very well.</li>
+<li><strong>01:25</strong> So our 12,000 pictures form an ordinary
+table: 12,000 rows and 784 columns.</li>
+<li><strong>01:34</strong> Let us summarise a picture with two numbers.
+Take a 4 by 4 picture: 2s on the left, 6s on the right.</li>
+<li><strong>01:43</strong> The mean: eight times 2, plus eight times 6,
+divided by 16. This gives 4. It is the brightness of the picture.</li>
+<li><strong>01:53</strong> The contrast is the standard deviation of the
+pixels. Each pixel is 2 away from the mean: the contrast is 2.</li>
+<li><strong>02:04</strong> The mean says if the picture is bright or
+dark. The contrast says if it is vivid or dull.</li>
+<li><strong>02:13</strong> Let us cut the light by half. Each pixel is
+divided by two.</li>
+<li><strong>02:19</strong> The drawing is the same, but all the numbers
+have changed. So have the mean and the contrast.</li>
+<li><strong>02:28</strong> Let us do what we do to any variable:
+subtract the mean, and divide by the standard deviation.</li>
+<li><strong>02:37</strong> The two pictures then give exactly the same
+table. The lighting has gone. The drawing has stayed.</li>
+<li><strong>02:47</strong> What about colour? A colour photo is three
+tables: red, green and blue.</li>
+<li><strong>02:54</strong> To turn it into grey, we take a weighted
+mean. Green counts the most, because our eye is most sensitive to
+it.</li>
+<li><strong>03:05</strong> A bright yellow, with 255 of red, 255 of
+green and 0 of blue, becomes 226: almost white.</li>
+<li><strong>03:14</strong> How many numbers are there in a picture? We
+multiply: lines, times columns, times colours.</li>
+<li><strong>03:23</strong> Our small item: 784 numbers.</li>
+<li><strong>03:27</strong> A colour thumbnail: 150,528.</li>
+<li><strong>03:30</strong> A phone photo, with 12 million pixels: 36
+million numbers. For a single observation!</li>
+<li><strong>03:39</strong> We soon have many more variables than
+observations. The econometrician knows that this is dangerous. So we
+will have to summarise.</li>
+<li><strong>03:52</strong> Let us start with the simplest summary: the
+mean. A single number per picture.</li>
+<li><strong>03:59</strong> Coats fill almost the whole picture:
+0.39.</li>
+<li><strong>04:04</strong> Shirts: 0.34.</li>
+<li><strong>04:07</strong> Trousers, which are narrower: 0.22.</li>
+<li><strong>04:11</strong> And sandals, made of straps: 0.13.</li>
+<li><strong>04:15</strong> With this single number, we recognise 21% of
+the items. It is twice as good as chance. But it is still very
+little.</li>
+<li><strong>04:27</strong> To compare two pictures, we compare their
+pixels, one by one. We square the differences, add them up, and take the
+square root.</li>
+<li><strong>04:39</strong> From A to B: eight differences of 1, eight
+differences of 3. The distance is 8.94.</li>
+<li><strong>04:47</strong> From A to C, an all-grey picture: sixteen
+differences of 2. The distance is 8.</li>
+<li><strong>04:54</strong> Surprise! For the distance, A is closer to an
+empty picture than to its own drawing in poor light.</li>
+<li><strong>05:04</strong> Let us use this distance all the same. First,
+we compute the mean picture of each class, pixel by pixel.</li>
+<li><strong>05:14</strong> Here are the mean t-shirt, the mean trousers,
+the mean ankle boot. They are blurred, but we recognise them.</li>
+<li><strong>05:24</strong> A new picture arrives? We give it the class
+of the nearest mean item. We are right 66 times out of 100.</li>
+<li><strong>05:35</strong> Another idea: among the 6,000 known pictures,
+look for the five nearest ones. And let them vote.</li>
+<li><strong>05:44</strong> Here is a dress from the test, and its five
+neighbours.</li>
+<li><strong>05:50</strong> Four dresses out of five: the vote is
+correct.</li>
+<li><strong>05:55</strong> Now, here is a shirt.</li>
+<li><strong>05:58</strong> Three of its neighbours are coats: the vote
+is wrong.</li>
+<li><strong>06:04</strong> On the 4,000 test pictures, the five
+neighbours are right 79.8 times out of 100. And we have estimated
+nothing: we have only compared.</li>
+<li><strong>06:17</strong> Remember the surprise we had earlier. Let us
+turn down the light of the test pictures, and see.</li>
+<li><strong>06:27</strong> With raw pixels, we fall from 80% to 61, then
+to 29.</li>
+<li><strong>06:32</strong> With standardised pictures, nothing moves:
+81% everywhere.</li>
+<li><strong>06:38</strong> A simple step, which you already know, has
+solved a real problem.</li>
+<li><strong>06:46</strong> Do we really need 784 pixels? Let us shrink
+the picture, by replacing each small square by its mean.</li>
+<li><strong>06:55</strong> 28 by 28: 79.8%.</li>
+<li><strong>06:59</strong> 14 by 14, so 196 numbers: 80.9. A little
+better!</li>
+<li><strong>07:04</strong> 7 by 7, only 49 numbers: 79.7. As much as at
+the start.</li>
+<li><strong>07:09</strong> 4 by 4: 73.3. This time, we have lost too
+much.</li>
+<li><strong>07:14</strong> With 49 numbers, we do as well as with 784.
+Why? Because neighbouring pixels look alike. They repeat the same
+information.</li>
+<li><strong>07:27</strong> Variables that repeat each other? The
+econometrician has a tool: principal component analysis.</li>
+<li><strong>07:36</strong> Let us go back to our bag.</li>
+<li><strong>07:39</strong> With two components, we see only a blur. They
+carry 47% of the variance.</li>
+<li><strong>07:46</strong> With ten, a shape appears.</li>
+<li><strong>07:50</strong> With twenty, we can guess the bag: 79% of the
+variance.</li>
+<li><strong>07:56</strong> With a hundred, we even see the handles.</li>
+<li><strong>08:00</strong> And to classify? Twenty numbers per picture
+are enough: 80.1%. As much as with all the pixels.</li>
+<li><strong>08:10</strong> One last experiment. Let us shuffle the 784
+pixels, always in the same way, in all the pictures.</li>
+<li><strong>08:19</strong> Do you recognise the bag? The dress? The
+trousers? You do not.</li>
+<li><strong>08:25</strong> But our five neighbours are still right 79.8
+times out of 100. Exactly as before!</li>
+<li><strong>08:33</strong> This is what we have lost on the way. For
+this method, a picture is only a list.</li>
+<li><strong>08:40</strong> It does not know that two pixels touch each
+other. The next session, on convolution, repairs this.</li>
+<li><strong>08:51</strong> Let us remember. A picture is a table.
+Flattened, it is one observation with many variables.</li>
+<li><strong>09:00</strong> Standardising removes the lighting.</li>
+<li><strong>09:04</strong> Neighbouring pixels repeat each other: we can
+summarise.</li>
+<li><strong>09:09</strong> And a pixel-by-pixel distance does not see
+shapes.</li>
+<li><strong>09:16</strong> Your turn. a: four pixels are 0, 0, 10 and
+10. What are the mean and the contrast? b: we add 5 to each pixel.</li>
+<li><strong>09:26</strong> What do they become? c: a colour photo has
+100 lines and 200 columns. How many numbers?</li>
+<li><strong>09:34</strong> Pause the video. Here are the answers.</li>
+<li><strong>09:38</strong> a: 5 and 5. b: the mean becomes 10, the
+contrast does not change. c: 100 times 200 times 3, that is 60,000
+numbers.</li>
+<li><strong>09:49</strong> The references are in the course chapter. See
+you soon.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
