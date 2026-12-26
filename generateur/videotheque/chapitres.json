@@ -21938,5 +21938,258 @@
 ]
 }
 ]
+},
+"126": {
+"dur": 442.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Une ville est bouchée. Le maire ouvre une route ultra-rapide. Deux mois plus tard… tout le monde met plus de temps. Même ceux qui la prennent.",
+"A city is jammed. The mayor opens a new, ultra-fast road. Two months later… everyone takes longer. Even those who use it."
+],
+[
+11.0,
+"Personne ne s'est trompé : chacun a choisi le meilleur chemin. Dietrich Braess l'a démontré en 1968. Fermer une route peut donc soulager une ville.",
+"Nobody made a mistake: everyone chose the best route. Dietrich Braess proved it in 1968. So closing a road can relieve a city."
+]
+]
+},
+{
+"t": 30.0,
+"fr": "La ville, avant",
+"en": "The city, before",
+"b": [
+[
+30.0,
+"Chaque matin, 4 000 conducteurs vont du départ à l'arrivée. Deux chemins : par A ou par B. Deux routes sont larges : 45 minutes, quoi qu'il arrive.",
+"Every morning, 4,000 drivers go from start to end. Two routes: through A or through B. Two roads are wide: 45 minutes, whatever happens."
+],
+[
+45.5,
+"Les deux autres sont étroites. Leur temps dépend du trafic : T voitures, T ÷ 100 minutes. Pour 2 000 voitures, 20 minutes. Pour 4 000, 40.",
+"The two others are narrow. Their time depends on traffic: T cars, T ÷ 100 minutes. For 2,000 cars, 20 minutes. For 4,000, 40."
+]
+]
+},
+{
+"t": 61.0,
+"fr": "À la main : l'équilibre",
+"en": "By hand: the equilibrium",
+"b": [
+[
+61.0,
+"Les conducteurs se partagent : 2 000 par A, 2 000 par B. Chaque trajet dure 2 000 ÷ 100 + 45 = 65 minutes. Les deux chemins se valent.",
+"Drivers split up: 2,000 through A, 2,000 through B. Each trip takes 2,000 ÷ 100 + 45 = 65 minutes. Both routes are equal."
+],
+[
+76.5,
+"Si le partage est inégal ? Avec 2 500 par A, on y met 70 minutes, et 60 par B. Des gens changent de chemin, et l'équilibre revient tout seul.",
+"What if the split is uneven? With 2,500 through A, it takes 70 minutes, and 60 through B. People switch routes, and balance returns by itself."
+]
+]
+},
+{
+"t": 92.0,
+"fr": "On ouvre le raccourci",
+"en": "The shortcut opens",
+"b": [
+[
+92.0,
+"Le maire relie A à B par une voie express : zéro minute. Le premier qui l'essaie roule 20 + 0 + 20 = 40 minutes, au lieu de 65. Quelle affaire !",
+"The mayor links A to B with an express lane: zero minutes. The first one to try drives 20 + 0 + 20 = 40 minutes, instead of 65. What a bargain!"
+],
+[
+107.5,
+"Le lendemain, d'autres l'imitent. Le raccourci reste toujours le meilleur choix. Mais chaque nouveau venu ralentit les deux routes étroites, pour tous.",
+"The next day, others follow. The shortcut is always the best choice. But each newcomer slows down both narrow roads, for everybody."
+]
+]
+},
+{
+"t": 123.0,
+"fr": "Jour après jour",
+"en": "Day after day",
+"b": [
+[
+123.0,
+"Chaque jour, un conducteur sur dix se demande s'il peut faire mieux. Au début, tout semble marcher. Puis le temps monte : 67, 71, 74 minutes…",
+"Every day, one driver in ten wonders whether to do better. At first, all seems well. Then the time climbs: 67, 71, 74 minutes…"
+],
+[
+138.5,
+"Après deux mois, presque tous prennent le raccourci. Temps moyen : 80 minutes, au lieu de 65. Quinze minutes perdues, par personne et par jour.",
+"After two months, almost everyone takes the shortcut. Average time: 80 minutes, instead of 65. Fifteen minutes lost, per person, per day."
+]
+]
+},
+{
+"t": 154.0,
+"fr": "La preuve (1) : personne ne revient",
+"en": "Proof (1): nobody goes back",
+"b": [
+[
+154.0,
+"Tout le monde est sur le raccourci : 40 + 0 + 40 = 80. Un conducteur seul essaie son ancien chemin ? 40 + 45 = 85. C'est encore pire : il reste.",
+"Everyone is on the shortcut: 40 + 0 + 40 = 80. Does a lone driver try the old route? 40 + 45 = 85. Even worse: that driver stays."
+],
+[
+170.0,
+"Personne ne gagne à changer seul : c'est un équilibre de Nash. CQFD. Tous ensemble, ils feraient 65. Mais qui commence perd. Le piège est fermé.",
+"Nobody gains by changing alone: this is a Nash equilibrium. QED. All together, they would make 65. But whoever starts, loses. The trap is shut."
+]
+]
+},
+{
+"t": 186.0,
+"fr": "Cela dépend du trafic",
+"en": "It depends on traffic",
+"b": [
+[
+186.0,
+"Le raccourci n'est pas toujours mauvais. Avec moins de 3 000 conducteurs, il fait gagner du temps. Entre 3 000 et 9 000, il en fait perdre à tous.",
+"The shortcut is not always bad. With fewer than 3,000 drivers, it saves time. Between 3,000 and 9,000, it costs everyone time."
+],
+[
+201.5,
+"Au-delà de 9 000, plus personne ne le prend. Le pire est à 4 500 : 90 minutes contre 67,5. Un tiers de plus. Ce tiers n'est pas un hasard…",
+"Beyond 9,000, nobody takes it any more. The worst is at 4,500: 90 minutes versus 67.5. One third more. This third is no accident…"
+]
+]
+},
+{
+"t": 217.0,
+"fr": "La preuve (2) : jamais plus d'un tiers",
+"en": "Proof (2): never more than a third",
+"b": [
+[
+217.0,
+"Sur une route, f est le trafic à l'équilibre, x un autre trafic. Le temps grandit en ligne droite. Le petit rectangle vaut au plus le quart du grand.",
+"On a road, f is the traffic at equilibrium, x another traffic. Time grows in a straight line. The small rectangle is at most a quarter of the big one."
+],
+[
+233.0,
+"On additionne toutes les routes : C(équilibre) ≤ C(idéal) + ¼ C(équilibre). Donc au plus 4/3 de l'idéal. Roughgarden et Tardos, vers 2000. CQFD.",
+"Add up all the roads: C(equilibrium) ≤ C(ideal) + ¼ C(equilibrium). So at most 4/3 of the ideal. Roughgarden and Tardos, around 2000. QED."
+]
+]
+},
+{
+"t": 249.0,
+"fr": "Couper une ficelle, et le poids monte",
+"en": "Cut a string, and the weight rises",
+"b": [
+[
+249.0,
+"Le même paradoxe existe avec des ressorts. Un poids pend à deux ressorts, reliés par une petite ficelle. Deux cordes de sécurité pendent, toutes lâches.",
+"The same paradox exists with springs. A weight hangs from two springs, joined by a short string. Two safety cords hang there, both slack."
+],
+[
+265.0,
+"Coupons la ficelle. Le poids tombe ? Non : il monte ! Les ressorts travaillent côte à côte, et non plus l'un après l'autre. 80 cm avant, 65 cm après.",
+"Cut the string. Does the weight fall? No: it rises! The springs now work side by side, no longer one after the other. 80 cm before, 65 cm after."
+]
+]
+},
+{
+"t": 281.0,
+"fr": "Trois villes",
+"en": "Three cities",
+"b": [
+[
+281.0,
+"Stuttgart, 1969 : une route neuve, et rien ne s'améliore. On la referme : ça roule mieux. New York, 1990 : la 42e Rue ferme un jour, sans chaos.",
+"Stuttgart, 1969: a new road, and traffic does not improve. It is closed again: things flow better. New York, 1990: 42nd Street closes for a day, no chaos."
+],
+[
+296.5,
+"Séoul, 2003 : on démolit une autoroute urbaine, on rend la rivière à la ville. Le trafic s'accélère autour. Prudence : d'autres causes ont pu jouer.",
+"Seoul, 2003: an urban highway is torn down, the city gets its river back. Traffic speeds up around it. Caution: there may be other causes."
+]
+]
+},
+{
+"t": 312.0,
+"fr": "Mesurer le prix de l'égoïsme",
+"en": "Measuring the price of selfishness",
+"b": [
+[
+312.0,
+"En 2008, trois chercheurs simulent les rues de trois villes. Chacun pour soi, on perd jusqu'à 30 % à Boston, 28 % à New York, 24 % à Londres.",
+"In 2008, three researchers simulate the streets of three cities. With selfish drivers, up to 30% is lost in Boston, 28% in New York, 24% in London."
+],
+[
+327.5,
+"À Boston, ils trouvent six rues dont la fermeture réduirait le temps de trajet. C'est un calcul, pas un essai réel. Mais il dit où chercher.",
+"In Boston, they find six streets whose closure would reduce travel time. This is a calculation, not a real trial. But it tells where to look."
+]
+]
+},
+{
+"t": 343.0,
+"fr": "La question piège : faut-il la fermer ?",
+"en": "The trick question: should it be closed?",
+"b": [
+[
+343.0,
+"Le fermer ramène à 65 minutes. Peut-on faire mieux ? Oui : n'y laisser que 500 voitures. Moyenne : 64,7 minutes. C'est le vrai minimum.",
+"Closing the shortcut brings us back to 65 minutes. Can we do better? Yes: let only 500 drivers use it. Average: 64.7 minutes. The true minimum."
+],
+[
+359.0,
+"Comment ? Avec un péage qui vaut 22,5 minutes. Les trois chemins se valent, personne ne change. La route n'était pas mauvaise, mais gratuite.",
+"How? With a toll worth 22.5 minutes. All three routes then cost the same, and nobody wants to switch. The road was not bad, it was free."
+]
+]
+},
+{
+"t": 375.0,
+"fr": "Ce que le paradoxe ne dit pas",
+"en": "What the paradox does not say",
+"b": [
+[
+375.0,
+"Il ne dit pas que toutes les routes sont inutiles. Il faut un réseau particulier, un trafic assez fort, et des conducteurs qui choisissent seuls.",
+"It does not say that all roads are useless. It takes a particular network, heavy enough traffic, and drivers who choose alone."
+],
+[
+390.5,
+"Il existe aussi ailleurs : Internet, réseaux électriques, circuits. Partout où chacun optimise pour soi, ajouter un choix peut nuire à tout le monde.",
+"It exists elsewhere too: the Internet, power grids, circuits. Wherever everyone optimises alone, adding a choice can hurt everybody."
+]
+]
+},
+{
+"t": 406.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+406.0,
+"Ajouter une route peut ralentir tout le monde, sans que personne ne se trompe.",
+"Adding a road can slow everyone down, without anybody making a mistake."
+],
+[
+415.5,
+"L'équilibre de chacun n'est pas le meilleur pour tous : jusqu'à un tiers de temps en plus, dans ce modèle.",
+"What suits each driver is not best for all: up to a third more time, in this model."
+],
+[
+425.0,
+"Le remède n'est pas toujours de construire : parfois un péage, parfois une fermeture.",
+"The remedy is not always to build: sometimes a toll, sometimes a closure."
+],
+[
+434.5,
+"Et vous, quelle route fermeriez-vous dans votre ville ?",
+"And you, which road would you close in your city?"
+]
+]
+}
+]
 }
 }
