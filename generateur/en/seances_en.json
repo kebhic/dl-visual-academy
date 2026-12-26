@@ -142,7 +142,52 @@
    ]
   ],
   "affiche": 638,
-  "precedente": "m3/s02"
+  "precedente": "m3/s02",
+  "suivante": "m3/s04"
+ },
+ "m3/s04": {
+  "titre": "Evaluating and Testing: Does the Benchmark Hold?",
+  "resume": "A real forecaster updates the model each January. We do the same for the simple model and for the networks, we read the errors year by year, and we measure the uncertainty of each gap with a block bootstrap, first by hand.",
+  "note": [
+   "Real data.",
+   "Consumer price index of the city of Algiers, 2002-2025 (ONS, the national statistics office, from the workbooks of the Bank of Algeria). The gain of the yearly update is at the limit of significance. The years 2022-2025 had already been seen in a first version of the project. The six errors of the bootstrap by hand and the questions at the end of the video are made up."
+  ],
+  "docs": [
+   [
+    "Course chapter",
+    "DLVA_M3_S04_EN_course.pdf"
+   ],
+   [
+    "Exercises with solutions",
+    "DLVA_M3_S04_EN_exercises.pdf"
+   ],
+   [
+    "Computer lab in R and Python",
+    "DLVA_M3_S04_EN_lab.pdf"
+   ],
+   [
+    "Summary sheet",
+    "DLVA_M3_S04_EN_summary.pdf"
+   ],
+   [
+    "Data",
+    "cpi_algiers_2002_2025.csv"
+   ],
+   [
+    "R program",
+    "lab_m3s04.R"
+   ],
+   [
+    "Python program",
+    "lab_m3s04.py"
+   ],
+   [
+    "Source files (zip)",
+    "DLVA_M3_S04_EN_sources.zip"
+   ]
+  ],
+  "affiche": 346,
+  "precedente": "m3/s03"
  },
  "m7/s01": {
   "titre": "A Picture Is a Table of Numbers",

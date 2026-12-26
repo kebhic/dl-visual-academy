@@ -1,0 +1,132 @@
+# Narration — DLVA_M3_S04_EN_testing
+
+- **00:07** Session 3.4 of module 3, the project. In session 3.3, on real inflation in Algiers, no network beat the benchmark.
+- **00:17** But the forecasts of the benchmark were too low from 2021 to 2023, and all the models had been frozen since 2017.
+- **00:27** A real forecaster does not work like this: each January, there are twelve more months of data.
+- **00:36** If we update the models each year, does the delay of the benchmark disappear? And do the networks take the lead?
+- **00:49** At the end of this session, you will know how to: one, estimate a model again with a fixed, growing or sliding window.
+- **01:00** Two: read the errors year by year, and compute the effect of a change of level.
+- **01:07** Three: correct a level, and let the validation decide.
+- **01:13** Four: test the bias of a forecast, and whether one model encompasses another.
+- **01:20** Five: measure the uncertainty with a block bootstrap.
+- **01:27** There are three ways to estimate a model as we move forward in time.
+- **01:33** Fixed: we estimate once, on 2002 to 2017, and we keep these parameters to forecast from 2021 to 2025.
+- **01:43** Growing: each January, we estimate again on all the data known since 2002.
+- **01:50** Sliding: each January, we estimate again on the last months only; here seventy-two, that is six years.
+- **02:00** In red, the year to forecast: three of the five test years are shown.
+- **02:06** In the three cases, the order of the model stays the one chosen on the validation period. Only the coefficients change.
+- **02:18** What does the benchmark, the seasonal AR with Ramadan, gain if we estimate it again each January?
+- **02:27** It is still least squares; only the window F changes, the set of months that we use.
+- **02:36** On the test. Fixed window: 0.827 at one month.
+- **02:41** Growing window: 0.787. This is about five percent less error. The gain is real, but modest.
+- **02:50** Sliding window of seventy-two months: the same at one month, worse at three and twelve months.
+- **02:59** Let us follow the effect of the month of Ramadan, beta zero, for each last known year.
+- **03:07** With all the months, in yellow, it rises slowly, from 0.65 to 1.00.
+- **03:13** With seventy-two months, in blue, it goes from 0.19 to 1.76.
+- **03:19** A short window holds only six or seven Ramadans: it is restless. So we keep the growing window, for its stability.
+- **03:29** Why such a modest gain? With 191 months, the first estimation already knew Ramadan well.
+- **03:37** In the first version of the project, with seventy-two months, the gain was thirteen percent.
+- **03:47** If we update the benchmark, we must also update the networks. Otherwise, the comparison mixes the models and the way to estimate.
+- **03:59** So each January, we train each network again with its five seeds.
+- **04:04** The last thirty-six known months are used for validation, and we choose the seed there.
+- **04:13** The benchmark goes from 0.827 to 0.787.
+- **04:18** The MLP does not improve: 0.921, then 0.952.
+- **04:22** The LSTM gains a little, but stays last: 1.007.
+- **04:27** The Transformer does not move: 0.887 in both cases. And the updated benchmark pulls away.
+- **04:36** At three and twelve months too, the updated benchmark is ahead of all the updated networks. Updating does not save the networks.
+- **04:48** Now let us read the errors year by year. The mean error, actual minus forecast: positive, the forecasts are too low; negative, too high.
+- **05:01** In 2021, all are too low, by about four to five tenths of a point per month.
+- **05:08** In 2022, the frozen benchmark is wrong by 0.43; the updated benchmark, by 0.42. Nothing has changed.
+- **05:18** In 2023, still too low: 0.33 and 0.29. Only the updated Transformer has caught up.
+- **05:26** In 2024, all are too high. Inflation has fallen back.
+- **05:31** In 2025, still too high, and the Transformer pays for its rise: minus 0.37.
+- **05:39** From 2021 to 2023, the mean error goes from 0.380 to 0.372. So updating the benchmark does not correct its delay. We must understand why.
+- **05:52** A point at master's level. The level of inflation rises by an amount c, and no variable of the model measures it.
+- **06:02** Which error should we expect?
+- **06:05** Only the two lags can take back a part of it: phi one plus phi two, times c.
+- **06:12** So the expected error is c times, one minus phi one minus phi two.
+- **06:21** The mean levels: 0.352 percent per month from 2002 to 2017, 0.689 from 2021 to 2023, then 0.199 in 2024 and 2025.
+- **06:32** Both phi are negative: minus 0.078 and minus 0.067.
+- **06:36** The lags catch up nothing, quite the opposite. We expect an error of 0.386; we observe 0.380.
+- **06:45** After the fall, we expect minus 0.175; we observe minus 0.189.
+- **06:50** So almost all the mean error of the frozen benchmark comes from the change of level.
+- **07:00** Why does the update not correct this delay? Let us look at what the growing window holds.
+- **07:08** In January 2022, it holds 239 months of inflation. Only twelve, in orange, are at the new level.
+- **07:17** So the estimated mean takes back only twelve out of 239: five percent of the rise.
+- **07:25** Two years later, thirty-six months out of 263: fourteen percent. And this is just when inflation falls back.
+- **07:35** It is a trade-off. More data give stable coefficients, but a heavy memory, slow to change its mind.
+- **07:46** Here is a simple idea. If the forecasts have just been too low for a year, let us add their mean error to the forecast.
+- **07:56** This is a level correction. Let us do it by hand.
+- **08:01** We add a share a of the mean error of the last twelve months.
+- **08:07** With a equal to zero, we correct nothing; with a equal to one, we correct everything.
+- **08:15** The twelve errors of the benchmark in 2021. Ten are positive: its forecasts were too low.
+- **08:24** Their sum is 4.460; their mean, 0.372.
+- **08:28** For January 2022, the benchmark forecasts 0.500. Full correction: 0.871. Half correction: 0.685.
+- **08:37** The actual value is 1.084. That month, correcting helps. But one month proves nothing.
+- **08:46** Should we correct the level, and by which share? The rule of the project does not change: the validation period, 2018 to 2020, decides.
+- **08:59** Without correction, 0.700.
+- **09:03** With half of it, 0.706.
+- **09:06** With the full correction, 0.722. The validation turns the correction down. So we stop there.
+- **09:15** Let us still open the test, to understand. Without correction, 0.787.
+- **09:21** With half, 0.760; full, 0.770. On the test, correcting would have helped.
+- **09:28** Why was the validation wrong? Because 2018 to 2020 was a quiet period. A validation period judges well only what it contains.
+- **09:40** Can we adopt the correction now? No: this would be choosing on the test.
+- **09:46** We note it as a lead, to confirm on the months of 2026, which nobody has used yet.
+- **09:55** A good forecast is not biased: on average, the actual values follow the forecast, one for one.
+- **10:04** This is the Mincer and Zarnowitz regression: we regress the actual value on the forecast.
+- **10:12** Without bias, the constant is zero and the slope is one.
+- **10:18** Frozen benchmark, updated benchmark, updated MLP and Transformer: no bias detected.
+- **10:26** The frozen LSTM is rejected: p is 0.044.
+- **10:30** Its slope is 0.16: when it announces one more point, inflation rises by only 0.16. But with ten tests, this is only a clue.
+- **10:42** And look at the benchmark.
+- **10:44** Its forecasts are too low for three years, then too high for two years, and the test sees nothing: the errors cancel out.
+- **10:55** Not rejecting is not proving. We must always read the years.
+- **11:02** A point at doctoral level. Does a network bring information that the benchmark does not have? This is the question of encompassing.
+- **11:14** We regress the error of the benchmark on the gap between the two errors.
+- **11:20** Lambda is the weight of the network in the best combination of the two forecasts.
+- **11:27** If it is zero, the benchmark encompasses the network: the network brings nothing.
+- **11:36** Updated models. The MLP: lambda is negative, and not significant.
+- **11:43** The LSTM: negative too, and p is 0.028. The best combination would go the opposite way to the LSTM: it adds noise.
+- **11:53** The Transformer: 0.105, with p equal to 0.638. Nothing that we can detect.
+- **12:01** No network receives a significant positive weight. The benchmark encompasses the networks, as far as sixty months allow us to see.
+- **12:14** How much can we trust an RMSE gap? The block bootstrap answers without any theoretical distribution.
+- **12:22** Let us do it by hand, on six made-up months.
+- **12:27** In green, the errors of the benchmark; in purple, those of the network. The RMSE are 0.389 and 0.476. Gap: plus 0.087. The benchmark wins.
+- **12:40** We draw at random blocks of two consecutive months: here months five and six, two and three, then five and six again.
+- **12:50** The blocks keep the dependence between neighbouring months.
+- **12:56** On this new test, the RMSE are 0.381 and 0.376. The gap becomes negative: the network wins. A single draw has changed the sign.
+- **13:08** We repeat nine hundred and ninety-nine times, we sort the gaps, and we keep ranks 25 and 975: this is the ninety-five percent interval.
+- **13:21** Here are the real intervals, with sixty months and blocks of six. On the left of zero, the first model wins; on the right, it loses.
+- **13:34** The updated benchmark against the frozen one: from minus 0.090 to minus 0.001.
+- **13:40** Zero is outside, but only just, and p is 0.081: the improvement is at the limit.
+- **13:48** The frozen Transformer: the interval lies on both sides of zero.
+- **13:55** Now, the updated models. The MLP: from 0.084 to 0.258. It clearly loses.
+- **14:02** The LSTM: from 0.126 to 0.314. It loses too.
+- **14:06** The updated Transformer: it is behind by 0.10, but the interval still contains zero.
+- **14:14** On the right, the p-values of the Diebold and Mariano test: they tell the same story. Be careful: the course makes nine comparisons in all.
+- **14:26** At the corrected threshold, 0.0056, the updated MLP and LSTM stay clearly behind the benchmark. For the Transformer, we cannot decide.
+- **14:40** First decision.
+- **14:41** From session 3.5 on, the benchmark of the project is the seasonal AR with Ramadan, updated each January with a growing window.
+- **14:52** And two leads are waiting for the months of 2026: encoding the month with twelve boxes, and correcting the level.
+- **15:04** And here is the evaluation checklist that the project will apply to each model.
+- **15:11** One: the errors at one, three and twelve months, next to the reference models.
+- **15:19** Two: the same update for all the models.
+- **15:23** Three: a reading by year.
+- **15:27** Four: bias and encompassing.
+- **15:31** Five: Diebold and Mariano, and the block bootstrap, counting the tests.
+- **15:38** Six: stability, across seeds and over time.
+- **15:42** Seven: an idea born from the test is a lead, not a result.
+- **15:49** Let us sum up the session.
+- **15:53** One: updating the benchmark each January cuts its error by about five percent at one month.
+- **16:02** Two: but its delay of 2021 to 2023 remains. It comes from a change of level, and twelve new months weigh five percent.
+- **16:13** Three: in a fair comparison, the updated networks stay behind.
+- **16:19** Four: a validation period judges well only what it contains. The level correction will wait for 2026.
+- **16:28** Five: read the years, and count the tests.
+- **16:35** Your turn. a: phi one is 0.4, phi two 0.2, and the level rises by 0.5. Which error should we expect, once the lags are filled?
+- **16:46** b: a Mincer and Zarnowitz regression gives a equal to 0.1 and b equal to 0.8.
+- **16:52** What is the mean actual value when the forecast is one percent?
+- **16:58** c: with sixty months and blocks of six, how many block starts, and how many blocks per draw?
+- **17:07** Pause the video. Here are the answers.
+- **17:11** a: 0.20. b: 0.9; the forecast is too high by one tenth of a point. c: fifty-five possible starts, ten blocks per draw.
+- **17:23** In session 3.5, we will open the errors of the updated benchmark. Can a network still learn something there?
+- **17:34** The references are in the course chapter.

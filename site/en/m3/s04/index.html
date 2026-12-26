@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluating and Testing: Does the Benchmark Hold? · Deep Learning Visual Academy</title>
+<meta name="description" content="A real forecaster updates the model each January. We do the same for the simple model and for the networks, we read the errors year by year, and we measure the uncertainty of each gap with a block bootstrap, first by hand.">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../../modules/m3/s04/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../en/"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../../en/">Home</a>
+    <a href="../../../videotheque/en/">Video library</a>
+    <a href="../../../" hreflang="fr">Course (in French)</a>
+    <a href="../../../modules/m3/s04/" lang="fr" hreflang="fr">Version française</a>
+  </nav>
+</header>
+<main id="contenu">
+<article class="fiche seance">
+<p class="surtitre">Module 3 · Session 3.4 · 17 min 40 s</p>
+<h1>Evaluating and Testing: Does the Benchmark Hold?</h1>
+<p class="chapo">A real forecaster updates the model each January. We do the same for the simple model and for the networks, we read the errors year by year, and we measure the uncertainty of each gap with a block bootstrap, first by hand.</p>
+<p class='avertissement' role='note'><strong>Real data.</strong> Consumer price index of the city of Algiers, 2002-2025 (ONS, the national statistics office, from the workbooks of the Bank of Algeria). The gain of the yearly update is at the limit of significance. The years 2022-2025 had already been seen in a first version of the project. The six errors of the bootstrap by hand and the questions at the end of the video are made up.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/en-m3-s04/affiche.jpg" data-hls="../../../media/en-m3-s04/film.m3u8" aria-label="Evaluating and Testing: Does the Benchmark Hold?">
+    <track kind="subtitles" srclang="en" label="English" src="../../../media/en-m3-s04/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Playback speed">
+    <span>Speed</span>
+    <button type="button" data-vitesse="0.75">0.75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1.25×</button>
+    <button type="button" data-vitesse="1.5">1.5×</button>
+    <span class="reprise" hidden>Resumed where you left off.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>This browser cannot play the video. Try a recent version of Firefox, Chrome, Edge or Safari.</p>
+</figure>
+<section class='bloc'><h2>Session documents</h2><ul class='documents'><li><a href='docs/DLVA_M3_S04_EN_course.pdf' download>Course chapter</a> <span>DLVA_M3_S04_EN_course.pdf · 89 KB</span></li><li><a href='docs/DLVA_M3_S04_EN_exercises.pdf' download>Exercises with solutions</a> <span>DLVA_M3_S04_EN_exercises.pdf · 54 KB</span></li><li><a href='docs/DLVA_M3_S04_EN_lab.pdf' download>Computer lab in R and Python</a> <span>DLVA_M3_S04_EN_lab.pdf · 233 KB</span></li><li><a href='docs/DLVA_M3_S04_EN_summary.pdf' download>Summary sheet</a> <span>DLVA_M3_S04_EN_summary.pdf · 37 KB</span></li><li><a href='docs/cpi_algiers_2002_2025.csv' download>Data</a> <span>cpi_algiers_2002_2025.csv · 21 KB</span></li><li><a href='docs/lab_m3s04.R' download>R program</a> <span>lab_m3s04.R · 20 KB</span></li><li><a href='docs/lab_m3s04.py' download>Python program</a> <span>lab_m3s04.py · 17 KB</span></li><li><a href='docs/DLVA_M3_S04_EN_sources.zip' download>Source files (zip)</a> <span>DLVA_M3_S04_EN_sources.zip · 485 KB</span></li></ul></section>
+<nav class="suite" aria-label="Other sessions in English"><a class="prec" href="../../../en/m3/s03/">← Session 3.3 · The Networks against the Benchmark</a></nav>
+<details class='bloc'><summary>Timed transcript</summary><ul>
+<li><strong>00:07</strong> Session 3.4 of module 3, the project. In
+session 3.3, on real inflation in Algiers, no network beat the
+benchmark.</li>
+<li><strong>00:17</strong> But the forecasts of the benchmark were too
+low from 2021 to 2023, and all the models had been frozen since
+2017.</li>
+<li><strong>00:27</strong> A real forecaster does not work like this:
+each January, there are twelve more months of data.</li>
+<li><strong>00:36</strong> If we update the models each year, does the
+delay of the benchmark disappear? And do the networks take the
+lead?</li>
+<li><strong>00:49</strong> At the end of this session, you will know how
+to: one, estimate a model again with a fixed, growing or sliding
+window.</li>
+<li><strong>01:00</strong> Two: read the errors year by year, and
+compute the effect of a change of level.</li>
+<li><strong>01:07</strong> Three: correct a level, and let the
+validation decide.</li>
+<li><strong>01:13</strong> Four: test the bias of a forecast, and
+whether one model encompasses another.</li>
+<li><strong>01:20</strong> Five: measure the uncertainty with a block
+bootstrap.</li>
+<li><strong>01:27</strong> There are three ways to estimate a model as
+we move forward in time.</li>
+<li><strong>01:33</strong> Fixed: we estimate once, on 2002 to 2017, and
+we keep these parameters to forecast from 2021 to 2025.</li>
+<li><strong>01:43</strong> Growing: each January, we estimate again on
+all the data known since 2002.</li>
+<li><strong>01:50</strong> Sliding: each January, we estimate again on
+the last months only; here seventy-two, that is six years.</li>
+<li><strong>02:00</strong> In red, the year to forecast: three of the
+five test years are shown.</li>
+<li><strong>02:06</strong> In the three cases, the order of the model
+stays the one chosen on the validation period. Only the coefficients
+change.</li>
+<li><strong>02:18</strong> What does the benchmark, the seasonal AR with
+Ramadan, gain if we estimate it again each January?</li>
+<li><strong>02:27</strong> It is still least squares; only the window F
+changes, the set of months that we use.</li>
+<li><strong>02:36</strong> On the test. Fixed window: 0.827 at one
+month.</li>
+<li><strong>02:41</strong> Growing window: 0.787. This is about five
+percent less error. The gain is real, but modest.</li>
+<li><strong>02:50</strong> Sliding window of seventy-two months: the
+same at one month, worse at three and twelve months.</li>
+<li><strong>02:59</strong> Let us follow the effect of the month of
+Ramadan, beta zero, for each last known year.</li>
+<li><strong>03:07</strong> With all the months, in yellow, it rises
+slowly, from 0.65 to 1.00.</li>
+<li><strong>03:13</strong> With seventy-two months, in blue, it goes
+from 0.19 to 1.76.</li>
+<li><strong>03:19</strong> A short window holds only six or seven
+Ramadans: it is restless. So we keep the growing window, for its
+stability.</li>
+<li><strong>03:29</strong> Why such a modest gain? With 191 months, the
+first estimation already knew Ramadan well.</li>
+<li><strong>03:37</strong> In the first version of the project, with
+seventy-two months, the gain was thirteen percent.</li>
+<li><strong>03:47</strong> If we update the benchmark, we must also
+update the networks. Otherwise, the comparison mixes the models and the
+way to estimate.</li>
+<li><strong>03:59</strong> So each January, we train each network again
+with its five seeds.</li>
+<li><strong>04:04</strong> The last thirty-six known months are used for
+validation, and we choose the seed there.</li>
+<li><strong>04:13</strong> The benchmark goes from 0.827 to 0.787.</li>
+<li><strong>04:18</strong> The MLP does not improve: 0.921, then
+0.952.</li>
+<li><strong>04:22</strong> The LSTM gains a little, but stays last:
+1.007.</li>
+<li><strong>04:27</strong> The Transformer does not move: 0.887 in both
+cases. And the updated benchmark pulls away.</li>
+<li><strong>04:36</strong> At three and twelve months too, the updated
+benchmark is ahead of all the updated networks. Updating does not save
+the networks.</li>
+<li><strong>04:48</strong> Now let us read the errors year by year. The
+mean error, actual minus forecast: positive, the forecasts are too low;
+negative, too high.</li>
+<li><strong>05:01</strong> In 2021, all are too low, by about four to
+five tenths of a point per month.</li>
+<li><strong>05:08</strong> In 2022, the frozen benchmark is wrong by
+0.43; the updated benchmark, by 0.42. Nothing has changed.</li>
+<li><strong>05:18</strong> In 2023, still too low: 0.33 and 0.29. Only
+the updated Transformer has caught up.</li>
+<li><strong>05:26</strong> In 2024, all are too high. Inflation has
+fallen back.</li>
+<li><strong>05:31</strong> In 2025, still too high, and the Transformer
+pays for its rise: minus 0.37.</li>
+<li><strong>05:39</strong> From 2021 to 2023, the mean error goes from
+0.380 to 0.372. So updating the benchmark does not correct its delay. We
+must understand why.</li>
+<li><strong>05:52</strong> A point at master’s level. The level of
+inflation rises by an amount c, and no variable of the model measures
+it.</li>
+<li><strong>06:02</strong> Which error should we expect?</li>
+<li><strong>06:05</strong> Only the two lags can take back a part of it:
+phi one plus phi two, times c.</li>
+<li><strong>06:12</strong> So the expected error is c times, one minus
+phi one minus phi two.</li>
+<li><strong>06:21</strong> The mean levels: 0.352 percent per month from
+2002 to 2017, 0.689 from 2021 to 2023, then 0.199 in 2024 and 2025.</li>
+<li><strong>06:32</strong> Both phi are negative: minus 0.078 and minus
+0.067.</li>
+<li><strong>06:36</strong> The lags catch up nothing, quite the
+opposite. We expect an error of 0.386; we observe 0.380.</li>
+<li><strong>06:45</strong> After the fall, we expect minus 0.175; we
+observe minus 0.189.</li>
+<li><strong>06:50</strong> So almost all the mean error of the frozen
+benchmark comes from the change of level.</li>
+<li><strong>07:00</strong> Why does the update not correct this delay?
+Let us look at what the growing window holds.</li>
+<li><strong>07:08</strong> In January 2022, it holds 239 months of
+inflation. Only twelve, in orange, are at the new level.</li>
+<li><strong>07:17</strong> So the estimated mean takes back only twelve
+out of 239: five percent of the rise.</li>
+<li><strong>07:25</strong> Two years later, thirty-six months out of
+263: fourteen percent. And this is just when inflation falls back.</li>
+<li><strong>07:35</strong> It is a trade-off. More data give stable
+coefficients, but a heavy memory, slow to change its mind.</li>
+<li><strong>07:46</strong> Here is a simple idea. If the forecasts have
+just been too low for a year, let us add their mean error to the
+forecast.</li>
+<li><strong>07:56</strong> This is a level correction. Let us do it by
+hand.</li>
+<li><strong>08:01</strong> We add a share a of the mean error of the
+last twelve months.</li>
+<li><strong>08:07</strong> With a equal to zero, we correct nothing;
+with a equal to one, we correct everything.</li>
+<li><strong>08:15</strong> The twelve errors of the benchmark in 2021.
+Ten are positive: its forecasts were too low.</li>
+<li><strong>08:24</strong> Their sum is 4.460; their mean, 0.372.</li>
+<li><strong>08:28</strong> For January 2022, the benchmark forecasts
+0.500. Full correction: 0.871. Half correction: 0.685.</li>
+<li><strong>08:37</strong> The actual value is 1.084. That month,
+correcting helps. But one month proves nothing.</li>
+<li><strong>08:46</strong> Should we correct the level, and by which
+share? The rule of the project does not change: the validation period,
+2018 to 2020, decides.</li>
+<li><strong>08:59</strong> Without correction, 0.700.</li>
+<li><strong>09:03</strong> With half of it, 0.706.</li>
+<li><strong>09:06</strong> With the full correction, 0.722. The
+validation turns the correction down. So we stop there.</li>
+<li><strong>09:15</strong> Let us still open the test, to understand.
+Without correction, 0.787.</li>
+<li><strong>09:21</strong> With half, 0.760; full, 0.770. On the test,
+correcting would have helped.</li>
+<li><strong>09:28</strong> Why was the validation wrong? Because 2018 to
+2020 was a quiet period. A validation period judges well only what it
+contains.</li>
+<li><strong>09:40</strong> Can we adopt the correction now? No: this
+would be choosing on the test.</li>
+<li><strong>09:46</strong> We note it as a lead, to confirm on the
+months of 2026, which nobody has used yet.</li>
+<li><strong>09:55</strong> A good forecast is not biased: on average,
+the actual values follow the forecast, one for one.</li>
+<li><strong>10:04</strong> This is the Mincer and Zarnowitz regression:
+we regress the actual value on the forecast.</li>
+<li><strong>10:12</strong> Without bias, the constant is zero and the
+slope is one.</li>
+<li><strong>10:18</strong> Frozen benchmark, updated benchmark, updated
+MLP and Transformer: no bias detected.</li>
+<li><strong>10:26</strong> The frozen LSTM is rejected: p is 0.044.</li>
+<li><strong>10:30</strong> Its slope is 0.16: when it announces one more
+point, inflation rises by only 0.16. But with ten tests, this is only a
+clue.</li>
+<li><strong>10:42</strong> And look at the benchmark.</li>
+<li><strong>10:44</strong> Its forecasts are too low for three years,
+then too high for two years, and the test sees nothing: the errors
+cancel out.</li>
+<li><strong>10:55</strong> Not rejecting is not proving. We must always
+read the years.</li>
+<li><strong>11:02</strong> A point at doctoral level. Does a network
+bring information that the benchmark does not have? This is the question
+of encompassing.</li>
+<li><strong>11:14</strong> We regress the error of the benchmark on the
+gap between the two errors.</li>
+<li><strong>11:20</strong> Lambda is the weight of the network in the
+best combination of the two forecasts.</li>
+<li><strong>11:27</strong> If it is zero, the benchmark encompasses the
+network: the network brings nothing.</li>
+<li><strong>11:36</strong> Updated models. The MLP: lambda is negative,
+and not significant.</li>
+<li><strong>11:43</strong> The LSTM: negative too, and p is 0.028. The
+best combination would go the opposite way to the LSTM: it adds
+noise.</li>
+<li><strong>11:53</strong> The Transformer: 0.105, with p equal to
+0.638. Nothing that we can detect.</li>
+<li><strong>12:01</strong> No network receives a significant positive
+weight. The benchmark encompasses the networks, as far as sixty months
+allow us to see.</li>
+<li><strong>12:14</strong> How much can we trust an RMSE gap? The block
+bootstrap answers without any theoretical distribution.</li>
+<li><strong>12:22</strong> Let us do it by hand, on six made-up
+months.</li>
+<li><strong>12:27</strong> In green, the errors of the benchmark; in
+purple, those of the network. The RMSE are 0.389 and 0.476. Gap: plus
+0.087. The benchmark wins.</li>
+<li><strong>12:40</strong> We draw at random blocks of two consecutive
+months: here months five and six, two and three, then five and six
+again.</li>
+<li><strong>12:50</strong> The blocks keep the dependence between
+neighbouring months.</li>
+<li><strong>12:56</strong> On this new test, the RMSE are 0.381 and
+0.376. The gap becomes negative: the network wins. A single draw has
+changed the sign.</li>
+<li><strong>13:08</strong> We repeat nine hundred and ninety-nine times,
+we sort the gaps, and we keep ranks 25 and 975: this is the ninety-five
+percent interval.</li>
+<li><strong>13:21</strong> Here are the real intervals, with sixty
+months and blocks of six. On the left of zero, the first model wins; on
+the right, it loses.</li>
+<li><strong>13:34</strong> The updated benchmark against the frozen one:
+from minus 0.090 to minus 0.001.</li>
+<li><strong>13:40</strong> Zero is outside, but only just, and p is
+0.081: the improvement is at the limit.</li>
+<li><strong>13:48</strong> The frozen Transformer: the interval lies on
+both sides of zero.</li>
+<li><strong>13:55</strong> Now, the updated models. The MLP: from 0.084
+to 0.258. It clearly loses.</li>
+<li><strong>14:02</strong> The LSTM: from 0.126 to 0.314. It loses
+too.</li>
+<li><strong>14:06</strong> The updated Transformer: it is behind by
+0.10, but the interval still contains zero.</li>
+<li><strong>14:14</strong> On the right, the p-values of the Diebold and
+Mariano test: they tell the same story. Be careful: the course makes
+nine comparisons in all.</li>
+<li><strong>14:26</strong> At the corrected threshold, 0.0056, the
+updated MLP and LSTM stay clearly behind the benchmark. For the
+Transformer, we cannot decide.</li>
+<li><strong>14:40</strong> First decision.</li>
+<li><strong>14:41</strong> From session 3.5 on, the benchmark of the
+project is the seasonal AR with Ramadan, updated each January with a
+growing window.</li>
+<li><strong>14:52</strong> And two leads are waiting for the months of
+2026: encoding the month with twelve boxes, and correcting the
+level.</li>
+<li><strong>15:04</strong> And here is the evaluation checklist that the
+project will apply to each model.</li>
+<li><strong>15:11</strong> One: the errors at one, three and twelve
+months, next to the reference models.</li>
+<li><strong>15:19</strong> Two: the same update for all the models.</li>
+<li><strong>15:23</strong> Three: a reading by year.</li>
+<li><strong>15:27</strong> Four: bias and encompassing.</li>
+<li><strong>15:31</strong> Five: Diebold and Mariano, and the block
+bootstrap, counting the tests.</li>
+<li><strong>15:38</strong> Six: stability, across seeds and over
+time.</li>
+<li><strong>15:42</strong> Seven: an idea born from the test is a lead,
+not a result.</li>
+<li><strong>15:49</strong> Let us sum up the session.</li>
+<li><strong>15:53</strong> One: updating the benchmark each January cuts
+its error by about five percent at one month.</li>
+<li><strong>16:02</strong> Two: but its delay of 2021 to 2023 remains.
+It comes from a change of level, and twelve new months weigh five
+percent.</li>
+<li><strong>16:13</strong> Three: in a fair comparison, the updated
+networks stay behind.</li>
+<li><strong>16:19</strong> Four: a validation period judges well only
+what it contains. The level correction will wait for 2026.</li>
+<li><strong>16:28</strong> Five: read the years, and count the
+tests.</li>
+<li><strong>16:35</strong> Your turn. a: phi one is 0.4, phi two 0.2,
+and the level rises by 0.5. Which error should we expect, once the lags
+are filled?</li>
+<li><strong>16:46</strong> b: a Mincer and Zarnowitz regression gives a
+equal to 0.1 and b equal to 0.8.</li>
+<li><strong>16:52</strong> What is the mean actual value when the
+forecast is one percent?</li>
+<li><strong>16:58</strong> c: with sixty months and blocks of six, how
+many block starts, and how many blocks per draw?</li>
+<li><strong>17:07</strong> Pause the video. Here are the answers.</li>
+<li><strong>17:11</strong> a: 0.20. b: 0.9; the forecast is too high by
+one tenth of a point. c: fifty-five possible starts, ten blocks per
+draw.</li>
+<li><strong>17:23</strong> In session 3.5, we will open the errors of
+the updated benchmark. Can a network still learn something there?</li>
+<li><strong>17:34</strong> The references are in the course
+chapter.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

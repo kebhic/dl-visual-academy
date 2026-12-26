@@ -1,0 +1,521 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:17.100
+Session 3.4 of module 3, the project. In session 3.3, on real inflation in Algiers, no network beat the benchmark.
+
+2
+00:00:17.900 --> 00:00:27.762
+But the forecasts of the benchmark were too low from 2021 to 2023, and all the models had been frozen since 2017.
+
+3
+00:00:27.762 --> 00:00:35.967
+A real forecaster does not work like this: each January, there are twelve more months of data.
+
+4
+00:00:36.767 --> 00:00:46.500
+If we update the models each year, does the delay of the benchmark disappear? And do the networks take the lead?
+
+5
+00:00:49.000 --> 00:00:59.233
+At the end of this session, you will know how to: one, estimate a model again with a fixed, growing or sliding window.
+
+6
+00:01:00.033 --> 00:01:06.900
+Two: read the errors year by year, and compute the effect of a change of level.
+
+7
+00:01:07.700 --> 00:01:12.367
+Three: correct a level, and let the validation decide.
+
+8
+00:01:13.167 --> 00:01:19.833
+Four: test the bias of a forecast, and whether one model encompasses another.
+
+9
+00:01:20.633 --> 00:01:25.233
+Five: measure the uncertainty with a block bootstrap.
+
+10
+00:01:27.033 --> 00:01:32.933
+There are three ways to estimate a model as we move forward in time.
+
+11
+00:01:33.733 --> 00:01:42.500
+Fixed: we estimate once, on 2002 to 2017, and we keep these parameters to forecast from 2021 to 2025.
+
+12
+00:01:43.300 --> 00:01:49.733
+Growing: each January, we estimate again on all the data known since 2002.
+
+13
+00:01:50.533 --> 00:01:59.400
+Sliding: each January, we estimate again on the last months only; here seventy-two, that is six years.
+
+14
+00:02:00.200 --> 00:02:06.231
+In red, the year to forecast: three of the five test years are shown.
+
+15
+00:02:06.231 --> 00:02:16.633
+In the three cases, the order of the model stays the one chosen on the validation period. Only the coefficients change.
+
+16
+00:02:18.433 --> 00:02:26.867
+What does the benchmark, the seasonal AR with Ramadan, gain if we estimate it again each January?
+
+17
+00:02:27.667 --> 00:02:34.967
+It is still least squares; only the window F changes, the set of months that we use.
+
+18
+00:02:36.667 --> 00:02:40.633
+On the test. Fixed window: 0.827 at one month.
+
+19
+00:02:41.433 --> 00:02:49.333
+Growing window: 0.787. This is about five percent less error. The gain is real, but modest.
+
+20
+00:02:50.133 --> 00:02:58.300
+Sliding window of seventy-two months: the same at one month, worse at three and twelve months.
+
+21
+00:02:59.600 --> 00:03:07.113
+Let us follow the effect of the month of Ramadan, beta zero, for each last known year.
+
+22
+00:03:07.113 --> 00:03:12.967
+With all the months, in yellow, it rises slowly, from 0.65 to 1.00.
+
+23
+00:03:13.767 --> 00:03:19.008
+With seventy-two months, in blue, it goes from 0.19 to 1.76.
+
+24
+00:03:19.008 --> 00:03:28.967
+A short window holds only six or seven Ramadans: it is restless. So we keep the growing window, for its stability.
+
+25
+00:03:29.767 --> 00:03:37.459
+Why such a modest gain? With 191 months, the first estimation already knew Ramadan well.
+
+26
+00:03:37.459 --> 00:03:45.500
+In the first version of the project, with seventy-two months, the gain was thirteen percent.
+
+27
+00:03:47.300 --> 00:03:58.500
+If we update the benchmark, we must also update the networks. Otherwise, the comparison mixes the models and the way to estimate.
+
+28
+00:03:59.300 --> 00:04:04.988
+So each January, we train each network again with its five seeds.
+
+29
+00:04:04.988 --> 00:04:12.600
+The last thirty-six known months are used for validation, and we choose the seed there.
+
+30
+00:04:13.900 --> 00:04:17.267
+The benchmark goes from 0.827 to 0.787.
+
+31
+00:04:18.067 --> 00:04:21.867
+The MLP does not improve: 0.921, then 0.952.
+
+32
+00:04:22.667 --> 00:04:26.733
+The LSTM gains a little, but stays last: 1.007.
+
+33
+00:04:27.533 --> 00:04:35.267
+The Transformer does not move: 0.887 in both cases. And the updated benchmark pulls away.
+
+34
+00:04:36.067 --> 00:04:47.167
+At three and twelve months too, the updated benchmark is ahead of all the updated networks. Updating does not save the networks.
+
+35
+00:04:48.967 --> 00:05:00.767
+Now let us read the errors year by year. The mean error, actual minus forecast: positive, the forecasts are too low; negative, too high.
+
+36
+00:05:01.567 --> 00:05:08.167
+In 2021, all are too low, by about four to five tenths of a point per month.
+
+37
+00:05:08.967 --> 00:05:17.633
+In 2022, the frozen benchmark is wrong by 0.43; the updated benchmark, by 0.42. Nothing has changed.
+
+38
+00:05:18.433 --> 00:05:25.533
+In 2023, still too low: 0.33 and 0.29. Only the updated Transformer has caught up.
+
+39
+00:05:26.333 --> 00:05:30.933
+In 2024, all are too high. Inflation has fallen back.
+
+40
+00:05:31.733 --> 00:05:38.233
+In 2025, still too high, and the Transformer pays for its rise: minus 0.37.
+
+41
+00:05:39.033 --> 00:05:50.933
+From 2021 to 2023, the mean error goes from 0.380 to 0.372. So updating the benchmark does not correct its delay. We must understand why.
+
+42
+00:05:52.733 --> 00:06:02.627
+A point at master's level. The level of inflation rises by an amount c, and no variable of the model measures it.
+
+43
+00:06:02.627 --> 00:06:05.167
+Which error should we expect?
+
+44
+00:06:05.967 --> 00:06:12.621
+Only the two lags can take back a part of it: phi one plus phi two, times c.
+
+45
+00:06:12.621 --> 00:06:18.400
+So the expected error is c times, one minus phi one minus phi two.
+
+46
+00:06:21.500 --> 00:06:31.300
+The mean levels: 0.352 percent per month from 2002 to 2017, 0.689 from 2021 to 2023, then 0.199 in 2024 and 2025.
+
+47
+00:06:32.100 --> 00:06:36.563
+Both phi are negative: minus 0.078 and minus 0.067.
+
+48
+00:06:36.563 --> 00:06:44.700
+The lags catch up nothing, quite the opposite. We expect an error of 0.386; we observe 0.380.
+
+49
+00:06:45.500 --> 00:06:50.921
+After the fall, we expect minus 0.175; we observe minus 0.189.
+
+50
+00:06:50.921 --> 00:06:58.267
+So almost all the mean error of the frozen benchmark comes from the change of level.
+
+51
+00:07:00.067 --> 00:07:07.800
+Why does the update not correct this delay? Let us look at what the growing window holds.
+
+52
+00:07:08.600 --> 00:07:16.933
+In January 2022, it holds 239 months of inflation. Only twelve, in orange, are at the new level.
+
+53
+00:07:17.733 --> 00:07:24.833
+So the estimated mean takes back only twelve out of 239: five percent of the rise.
+
+54
+00:07:25.633 --> 00:07:35.000
+Two years later, thirty-six months out of 263: fourteen percent. And this is just when inflation falls back.
+
+55
+00:07:35.800 --> 00:07:44.400
+It is a trade-off. More data give stable coefficients, but a heavy memory, slow to change its mind.
+
+56
+00:07:46.200 --> 00:07:56.589
+Here is a simple idea. If the forecasts have just been too low for a year, let us add their mean error to the forecast.
+
+57
+00:07:56.589 --> 00:08:00.867
+This is a level correction. Let us do it by hand.
+
+58
+00:08:01.667 --> 00:08:07.001
+We add a share a of the mean error of the last twelve months.
+
+59
+00:08:07.001 --> 00:08:14.433
+With a equal to zero, we correct nothing; with a equal to one, we correct everything.
+
+60
+00:08:15.633 --> 00:08:23.367
+The twelve errors of the benchmark in 2021. Ten are positive: its forecasts were too low.
+
+61
+00:08:24.167 --> 00:08:27.467
+Their sum is 4.460; their mean, 0.372.
+
+62
+00:08:28.267 --> 00:08:36.600
+For January 2022, the benchmark forecasts 0.500. Full correction: 0.871. Half correction: 0.685.
+
+63
+00:08:37.400 --> 00:08:44.867
+The actual value is 1.084. That month, correcting helps. But one month proves nothing.
+
+64
+00:08:46.667 --> 00:08:58.400
+Should we correct the level, and by which share? The rule of the project does not change: the validation period, 2018 to 2020, decides.
+
+65
+00:08:59.200 --> 00:09:02.200
+Without correction, 0.700.
+
+66
+00:09:03.000 --> 00:09:05.967
+With half of it, 0.706.
+
+67
+00:09:06.767 --> 00:09:14.733
+With the full correction, 0.722. The validation turns the correction down. So we stop there.
+
+68
+00:09:15.533 --> 00:09:21.575
+Let us still open the test, to understand. Without correction, 0.787.
+
+69
+00:09:21.575 --> 00:09:27.967
+With half, 0.760; full, 0.770. On the test, correcting would have helped.
+
+70
+00:09:28.767 --> 00:09:39.633
+Why was the validation wrong? Because 2018 to 2020 was a quiet period. A validation period judges well only what it contains.
+
+71
+00:09:40.433 --> 00:09:46.729
+Can we adopt the correction now? No: this would be choosing on the test.
+
+72
+00:09:46.729 --> 00:09:53.900
+We note it as a lead, to confirm on the months of 2026, which nobody has used yet.
+
+73
+00:09:55.700 --> 00:10:03.867
+A good forecast is not biased: on average, the actual values follow the forecast, one for one.
+
+74
+00:10:04.667 --> 00:10:12.441
+This is the Mincer and Zarnowitz regression: we regress the actual value on the forecast.
+
+75
+00:10:12.441 --> 00:10:17.333
+Without bias, the constant is zero and the slope is one.
+
+76
+00:10:18.633 --> 00:10:25.833
+Frozen benchmark, updated benchmark, updated MLP and Transformer: no bias detected.
+
+77
+00:10:26.633 --> 00:10:30.100
+The frozen LSTM is rejected: p is 0.044.
+
+78
+00:10:30.900 --> 00:10:41.567
+Its slope is 0.16: when it announces one more point, inflation rises by only 0.16. But with ten tests, this is only a clue.
+
+79
+00:10:42.367 --> 00:10:44.653
+And look at the benchmark.
+
+80
+00:10:44.653 --> 00:10:55.293
+Its forecasts are too low for three years, then too high for two years, and the test sees nothing: the errors cancel out.
+
+81
+00:10:55.293 --> 00:11:00.533
+Not rejecting is not proving. We must always read the years.
+
+82
+00:11:02.333 --> 00:11:13.700
+A point at doctoral level. Does a network bring information that the benchmark does not have? This is the question of encompassing.
+
+83
+00:11:14.500 --> 00:11:20.822
+We regress the error of the benchmark on the gap between the two errors.
+
+84
+00:11:20.822 --> 00:11:27.934
+Lambda is the weight of the network in the best combination of the two forecasts.
+
+85
+00:11:27.934 --> 00:11:35.000
+If it is zero, the benchmark encompasses the network: the network brings nothing.
+
+86
+00:11:36.700 --> 00:11:42.333
+Updated models. The MLP: lambda is negative, and not significant.
+
+87
+00:11:43.133 --> 00:11:53.033
+The LSTM: negative too, and p is 0.028. The best combination would go the opposite way to the LSTM: it adds noise.
+
+88
+00:11:53.833 --> 00:12:00.267
+The Transformer: 0.105, with p equal to 0.638. Nothing that we can detect.
+
+89
+00:12:01.067 --> 00:12:12.367
+No network receives a significant positive weight. The benchmark encompasses the networks, as far as sixty months allow us to see.
+
+90
+00:12:14.167 --> 00:12:22.917
+How much can we trust an RMSE gap? The block bootstrap answers without any theoretical distribution.
+
+91
+00:12:22.917 --> 00:12:26.767
+Let us do it by hand, on six made-up months.
+
+92
+00:12:27.567 --> 00:12:39.567
+In green, the errors of the benchmark; in purple, those of the network. The RMSE are 0.389 and 0.476. Gap: plus 0.087. The benchmark wins.
+
+93
+00:12:40.367 --> 00:12:50.582
+We draw at random blocks of two consecutive months: here months five and six, two and three, then five and six again.
+
+94
+00:12:50.582 --> 00:12:55.733
+The blocks keep the dependence between neighbouring months.
+
+95
+00:12:56.533 --> 00:13:07.567
+On this new test, the RMSE are 0.381 and 0.376. The gap becomes negative: the network wins. A single draw has changed the sign.
+
+96
+00:13:08.367 --> 00:13:20.100
+We repeat nine hundred and ninety-nine times, we sort the gaps, and we keep ranks 25 and 975: this is the ninety-five percent interval.
+
+97
+00:13:21.900 --> 00:13:33.367
+Here are the real intervals, with sixty months and blocks of six. On the left of zero, the first model wins; on the right, it loses.
+
+98
+00:13:34.167 --> 00:13:40.979
+The updated benchmark against the frozen one: from minus 0.090 to minus 0.001.
+
+99
+00:13:40.979 --> 00:13:47.967
+Zero is outside, but only just, and p is 0.081: the improvement is at the limit.
+
+100
+00:13:48.767 --> 00:13:54.300
+The frozen Transformer: the interval lies on both sides of zero.
+
+101
+00:13:55.100 --> 00:14:01.333
+Now, the updated models. The MLP: from 0.084 to 0.258. It clearly loses.
+
+102
+00:14:02.133 --> 00:14:05.933
+The LSTM: from 0.126 to 0.314. It loses too.
+
+103
+00:14:06.733 --> 00:14:14.033
+The updated Transformer: it is behind by 0.10, but the interval still contains zero.
+
+104
+00:14:14.833 --> 00:14:26.951
+On the right, the p-values of the Diebold and Mariano test: they tell the same story. Be careful: the course makes nine comparisons in all.
+
+105
+00:14:26.951 --> 00:14:38.633
+At the corrected threshold, 0.0056, the updated MLP and LSTM stay clearly behind the benchmark. For the Transformer, we cannot decide.
+
+106
+00:14:40.433 --> 00:14:41.750
+First decision.
+
+107
+00:14:41.750 --> 00:14:52.814
+From session 3.5 on, the benchmark of the project is the seasonal AR with Ramadan, updated each January with a growing window.
+
+108
+00:14:52.814 --> 00:15:02.667
+And two leads are waiting for the months of 2026: encoding the month with twelve boxes, and correcting the level.
+
+109
+00:15:04.267 --> 00:15:11.133
+And here is the evaluation checklist that the project will apply to each model.
+
+110
+00:15:11.933 --> 00:15:18.700
+One: the errors at one, three and twelve months, next to the reference models.
+
+111
+00:15:19.500 --> 00:15:22.967
+Two: the same update for all the models.
+
+112
+00:15:23.767 --> 00:15:26.767
+Three: a reading by year.
+
+113
+00:15:27.567 --> 00:15:30.567
+Four: bias and encompassing.
+
+114
+00:15:31.367 --> 00:15:37.533
+Five: Diebold and Mariano, and the block bootstrap, counting the tests.
+
+115
+00:15:38.333 --> 00:15:42.067
+Six: stability, across seeds and over time.
+
+116
+00:15:42.867 --> 00:15:47.900
+Seven: an idea born from the test is a lead, not a result.
+
+117
+00:15:49.700 --> 00:15:52.700
+Let us sum up the session.
+
+118
+00:15:53.500 --> 00:16:01.400
+One: updating the benchmark each January cuts its error by about five percent at one month.
+
+119
+00:16:02.200 --> 00:16:12.433
+Two: but its delay of 2021 to 2023 remains. It comes from a change of level, and twelve new months weigh five percent.
+
+120
+00:16:13.233 --> 00:16:18.600
+Three: in a fair comparison, the updated networks stay behind.
+
+121
+00:16:19.400 --> 00:16:28.167
+Four: a validation period judges well only what it contains. The level correction will wait for 2026.
+
+122
+00:16:28.967 --> 00:16:32.600
+Five: read the years, and count the tests.
+
+123
+00:16:35.000 --> 00:16:46.032
+Your turn. a: phi one is 0.4, phi two 0.2, and the level rises by 0.5. Which error should we expect, once the lags are filled?
+
+124
+00:16:46.032 --> 00:16:52.774
+b: a Mincer and Zarnowitz regression gives a equal to 0.1 and b equal to 0.8.
+
+125
+00:16:52.774 --> 00:16:58.299
+What is the mean actual value when the forecast is one percent?
+
+126
+00:16:58.299 --> 00:17:06.367
+c: with sixty months and blocks of six, how many block starts, and how many blocks per draw?
+
+127
+00:17:07.167 --> 00:17:10.467
+Pause the video. Here are the answers.
+
+128
+00:17:11.267 --> 00:17:21.500
+a: 0.20. b: 0.9; the forecast is too high by one tenth of a point. c: fifty-five possible starts, ten blocks per draw.
+
+129
+00:17:23.900 --> 00:17:33.267
+In session 3.5, we will open the errors of the updated benchmark. Can a network still learn something there?
+
+130
+00:17:34.067 --> 00:17:37.600
+The references are in the course chapter.
