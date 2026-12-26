@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 7.5 — L&#x27;Algérie la nuit · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 7 · Les images comme donnée économique</a> › Séance 7.5</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 7 · Séance 7.5 sur 6 · 7 min 35 s</p>
+<h1>L&#x27;Algérie la nuit</h1>
+<p class='avertissement' role='note'><strong>Vraies mesures de lumière, et une image faite pour l&#x27;œil.</strong> Lumière de 69 wilayas de 2012 à 2025 : NASA Black Marble (VNP46A4), calcul par wilaya de data-dz (CC BY 4.0). L&#x27;image de la NASA est réelle, mais elle est décorée : elle ne sert pas à mesurer. Contours : GeoAlgeria, © les contributeurs d&#x27;OpenStreetMap (ODbL). La lumière n&#x27;est ni un revenu, ni une statistique officielle ; une partie vient des torchères de gaz. Les calculs à la main sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m7-s05/affiche.jpg" data-hls="../../../media/m7-s05/index.m3u8" aria-label="L&#x27;Algérie la nuit">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m7-s05/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M7_S05_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M7_S05_cours.pdf · 599 Ko</span></li>
+<li><a href='docs/DLVA_M7_S05_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M7_S05_exercices.pdf · 256 Ko</span></li>
+<li><a href='docs/DLVA_M7_S05_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M7_S05_tp.pdf · 384 Ko</span></li>
+<li><a href='docs/DLVA_M7_S05_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M7_S05_synthese.pdf · 160 Ko</span></li>
+<li><a href='docs/lumieres_wilayas.csv' download>Données</a> <span>lumieres_wilayas.csv · 24 Ko</span></li>
+<li><a href='docs/nuit_algerie.csv' download>Données</a> <span>nuit_algerie.csv · 1,2 Mo</span></li>
+<li><a href='docs/tp_m7s05.R' download>Programme R</a> <span>tp_m7s05.R · 7 Ko</span></li>
+<li><a href='docs/tp_m7s05.py' download>Programme Python</a> <span>tp_m7s05.py · 7 Ko</span></li>
+<li><a href='docs/DLVA_M7_S05_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M7_S05_documents.zip · 2,1 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. Chaque nuit, vers une heure et
+demie, un satellite passe au-dessus de l’Algérie.</li>
+<li><strong>00:15</strong> Il ne demande rien à personne. Et il voit les
+69 wilayas de la même façon. Pour un économiste, c’est précieux.</li>
+<li><strong>00:26</strong> Mais que voit-il vraiment ? Des villes, des
+routes… et du gaz qui brûle.</li>
+<li><strong>00:35</strong> À la fin, vous saurez : un, trouver des
+lumières dans une image, avec un filtre.</li>
+<li><strong>00:42</strong> Deux : distinguer une belle image et une
+mesure.</li>
+<li><strong>00:47</strong> Trois : lire quatorze années de lumière,
+wilaya par wilaya.</li>
+<li><strong>00:53</strong> Quatre : séparer la lumière des habitants et
+celle du pétrole.</li>
+<li><strong>01:00</strong> Voici neuf points d’une image. À gauche, une
+petite ville. À droite, du sable clair.</li>
+<li><strong>01:09</strong> Au centre, le point vaut 90 dans les deux
+cas. La clarté ne les distingue pas.</li>
+<li><strong>01:16</strong> Calculons le contraste : le point, moins la
+moyenne de ses huit voisins.</li>
+<li><strong>01:23</strong> Pour la ville : 90 moins 40, 50. C’est une
+lumière.</li>
+<li><strong>01:28</strong> Pour le sable : 90 moins 90, zéro. Il n’y a
+rien. Ce calcul est une convolution, comme à la séance 7.2.</li>
+<li><strong>01:39</strong> Prenons une image de la NASA, la Terre la
+nuit. Gardons l’Algérie, et regardons sa clarté.</li>
+<li><strong>01:48</strong> Au nord, la clarté moyenne est de 32.</li>
+<li><strong>01:52</strong> Au sud, elle est de 43 ! Le Sahara serait-il
+plus lumineux qu’Alger ?</li>
+<li><strong>01:59</strong> Si l’on additionne tout, le sud aurait 91 %
+de la lumière du pays.</li>
+<li><strong>02:05</strong> Non ! Cette image est faite pour être belle.
+Le sol y est dessiné, et le sable est clair. Nous avons additionné du
+sable.</li>
+<li><strong>02:17</strong> Appliquons notre filtre. On garde les points
+plus rouges que leurs voisins.</li>
+<li><strong>02:25</strong> Avec un petit contraste, on trouve 790
+points. Mais il y a aussi des rochers.</li>
+<li><strong>02:32</strong> Avec 20 : 127 points, et 74 % sont au
+nord.</li>
+<li><strong>02:37</strong> Avec 30 : 87 %. Le nord n’est que 12 % du
+pays, et il a la plupart des lumières.</li>
+<li><strong>02:44</strong> Le filtre a retrouvé les villes. Mais pour
+mesurer, une belle image ne suffit pas. Il faut le fichier des
+radiances.</li>
+<li><strong>02:56</strong> Voici les vraies mesures. La NASA corrige la
+lune et les nuages. On additionne ensuite, wilaya par wilaya.</li>
+<li><strong>03:06</strong> La lumière des zones habitées passe de 388 à
+657. C’est 69 % de plus, soit 4,1 % par an.</li>
+<li><strong>03:15</strong> Et voici la lumière des zones sans habitants.
+Nous y reviendrons.</li>
+<li><strong>03:21</strong> En 2020, l’année de la pandémie, la lumière
+baisse de 2,9 %. 46 wilayas sur 69 reculent.</li>
+<li><strong>03:30</strong> Trois années bondissent : 2022, 2023 et 2025.
+Est-ce l’activité, de nouvelles lampes, ou l’instrument ? La lumière
+seule ne le dit pas.</li>
+<li><strong>03:43</strong> Quelles wilayas brillent le plus, en 2025 ?
+Regardons d’abord les zones habitées.</li>
+<li><strong>03:51</strong> Première : Ouargla, avec 9,2 % de la lumière
+du pays.</li>
+<li><strong>03:56</strong> Alger n’est que deuxième !</li>
+<li><strong>04:00</strong> Illizi est troisième. Elle a pourtant très
+peu d’habitants.</li>
+<li><strong>04:06</strong> Puis Oran.</li>
+<li><strong>04:10</strong> Et Sétif.</li>
+<li><strong>04:14</strong> Béjaïa est dix-neuvième. Mais sa lumière a
+doublé en treize ans.</li>
+<li><strong>04:20</strong> Pourquoi Ouargla et Illizi sont-elles si
+hautes ?</li>
+<li><strong>04:26</strong> À cause du pétrole et du gaz. Les torchères
+brûlent toute la nuit. Comptons la lumière des zones sans
+habitants.</li>
+<li><strong>04:36</strong> Si l’on compte tout, Ouargla monte à 14,7
+%.</li>
+<li><strong>04:41</strong> Et Illizi passe devant Alger.</li>
+<li><strong>04:45</strong> Alger tombe à la troisième place.</li>
+<li><strong>04:49</strong> Cette lumière sans habitants fait 23 % de la
+lumière du pays. Ouargla et Illizi en ont presque les deux tiers.</li>
+<li><strong>04:59</strong> Un chercheur qui l’oublie étudie le gaz, et
+non les habitants.</li>
+<li><strong>05:06</strong> Les wilayas sombres rattrapent-elles les
+autres ? Chaque point est une wilaya. À gauche, les plus sombres en
+2012.</li>
+<li><strong>05:17</strong> À gauche, Bordj Badji Mokhtar : presque 15 %
+par an. À droite, Ouargla : presque zéro.</li>
+<li><strong>05:25</strong> La pente est négative : plus une wilaya est
+sombre au départ, plus elle va vite.</li>
+<li><strong>05:33</strong> On appelle cela la convergence. Mais
+attention : c’est la lumière qui converge.</li>
+<li><strong>05:40</strong> Un village avec ses premiers lampadaires
+n’est pas dix fois plus riche.</li>
+<li><strong>05:48</strong> Peut-on prévoir la lumière d’une wilaya, un
+an à l’avance ? Essayons, de 2018 à 2025.</li>
+<li><strong>05:56</strong> Dire « comme l’an dernier » : 9 %
+d’erreur.</li>
+<li><strong>06:00</strong> Ajouter sa croissance passée : 8,7.</li>
+<li><strong>06:04</strong> Ajouter la croissance de toutes les wilayas :
+8,2.</li>
+<li><strong>06:09</strong> Le gain est de 0,8 point. Son erreur type est
+de 0,9.</li>
+<li><strong>06:15</strong> Il n’est donc pas établi. Nous avons 69
+wilayas, mais seulement huit années, et les wilayas bougent
+ensemble.</li>
+<li><strong>06:27</strong> Retenons. Une belle image n’est pas une
+mesure.</li>
+<li><strong>06:32</strong> Un filtre de contraste efface le fond, et
+garde les lumières.</li>
+<li><strong>06:38</strong> Le gaz qui brûle brille plus qu’Alger. Il
+faut le compter à part.</li>
+<li><strong>06:44</strong> Et la lumière n’est pas un revenu. Que
+mesure-t-elle, alors ? C’est la prochaine séance.</li>
+<li><strong>06:55</strong> À vous. Un point vaut 70. Six de ses voisins
+valent 30, et deux valent 70. Quel est son contraste ?</li>
+<li><strong>07:03</strong> Puis quatre cellules de 0,2 kilomètre carré,
+avec des radiances de 12, 3, 0,4 et 0. Quelle est la lumière totale
+?</li>
+<li><strong>07:14</strong> Mettez la vidéo en pause. Voici la
+réponse.</li>
+<li><strong>07:19</strong> La moyenne des voisins est de 40 : le
+contraste vaut 30. Et la lumière totale vaut 3,08.</li>
+<li><strong>07:27</strong> Les références sont dans le chapitre de
+cours. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>
