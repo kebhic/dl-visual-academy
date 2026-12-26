@@ -21432,5 +21432,258 @@
 ]
 }
 ]
+},
+"124": {
+"dur": 444.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Trois portes. Derrière l'une, une voiture. Derrière les autres, des chèvres. Vous en choisissez une. L'animateur en ouvre une autre : une chèvre.",
+"Three doors. Behind one, a car. Behind the two others, a goat. You choose a door. The host opens another one: a goat."
+],
+[
+11.5,
+"« Voulez-vous changer de porte ? » Cette question a mis en colère des milliers de lecteurs, et près de mille docteurs. Qu'auriez-vous répondu ?",
+"“Do you want to switch doors?” This question made thousands of readers angry, and nearly a thousand PhDs. What would you have answered?"
+]
+]
+},
+{
+"t": 30.0,
+"fr": "La règle du jeu",
+"en": "The rules of the game",
+"b": [
+[
+30.0,
+"La voiture est placée au hasard. Vous choisissez une porte, disons la 1. Votre chance : une sur trois. Pour l'instant, tout le monde est d'accord.",
+"The car is placed at random. You choose a door, say number 1. Your chance: one in three. So far, everybody agrees."
+],
+[
+45.5,
+"L'animateur sait où est la voiture. Il ouvre toujours une autre porte, et toujours une chèvre. Puis il vous propose de changer. Retenez bien cela.",
+"The host knows where the car is. He always opens another door, and always a goat. Then he offers you a switch. Remember these rules."
+]
+]
+},
+{
+"t": 61.0,
+"fr": "À la main : trois cas",
+"en": "By hand: three cases",
+"b": [
+[
+61.0,
+"Vous choisissez la porte 1. La voiture peut être derrière la 1, la 2 ou la 3 : trois cas, tous aussi probables. Jouons-les tous.",
+"You choose door 1. The car can be behind 1, 2 or 3: three cases, all equally likely. Let us play them all."
+],
+[
+77.0,
+"Voiture en 1 : changer fait perdre. En 2 : l'animateur doit ouvrir la 3, changer gagne. En 3 : il doit ouvrir la 2, changer gagne. Deux fois sur trois !",
+"Car in 1: switching loses. In 2: the host must open 3, switching wins. In 3: he must open 2, switching wins. Two times out of three!"
+]
+]
+},
+{
+"t": 93.0,
+"fr": "Mille parties, pour vérifier",
+"en": "A thousand games, to check",
+"b": [
+[
+93.0,
+"Ne me croyez pas : jouons. Deux joueurs, les mêmes parties. L'un garde toujours, l'autre change toujours. Après 100 parties : 29 victoires contre 71.",
+"Do not believe me: let us play. Two players, the same games. One always stays, the other always switches. After 100 games: 29 wins against 71."
+],
+[
+108.5,
+"Après 1 000 parties : 319 contre 681. Les deux courbes se posent sur un tiers et deux tiers. Changer double vos chances. Mais pourquoi ?",
+"After 1,000 games: 319 against 681. The two curves settle on one third and two thirds. Switching doubles your chances. But why?"
+]
+]
+},
+{
+"t": 124.0,
+"fr": "« Deux portes, donc une chance sur deux »",
+"en": "“Two doors, so fifty-fifty”",
+"b": [
+[
+124.0,
+"Presque tout le monde dit cela. C'est faux. Au départ, votre porte vaut 1/3. Les deux autres, ensemble, 2/3. Ouvrir une porte ne change pas la vôtre.",
+"Almost everyone says so. It is false. At the start, your door is worth 1/3. The two others, together, 2/3. Opening a door does not change yours."
+],
+[
+140.0,
+"L'animateur vous montre la mauvaise des deux. Alors tout le poids 2/3 glisse sur l'autre porte. Votre porte n'a jamais été testée. L'autre, si.",
+"The host shows you the bad one of the two. So the whole weight 2/3 slides onto the other door. Your door was never tested. The other one was."
+]
+]
+},
+{
+"t": 156.0,
+"fr": "Et avec cent portes ?",
+"en": "And with a hundred doors?",
+"b": [
+[
+156.0,
+"Agrandissons le jeu. Cent portes, une seule voiture. Vous choisissez la première. Votre chance : une sur cent. Autant dire que vous avez tort.",
+"Let us enlarge the game. A hundred doors, a single car. You choose the first one. Your chance: one in a hundred. You are almost surely wrong."
+],
+[
+171.5,
+"L'animateur, qui sait tout, ouvre 98 portes : 98 chèvres. Il en laisse une seule, la 73. Garderiez-vous la vôtre ? Changer gagne 99 fois sur 100.",
+"The host, who knows everything, opens 98 doors: 98 goats. He leaves just one, number 73. Would you keep yours? Switching wins 99 times in 100."
+]
+]
+},
+{
+"t": 187.0,
+"fr": "La preuve (1) : une phrase suffit",
+"en": "Proof (1): one sentence is enough",
+"b": [
+[
+187.0,
+"Suivons 90 joueurs qui changent toujours. 30 avaient choisi la voiture : ils la perdent. 60 avaient choisi une chèvre : ils trouvent la voiture.",
+"Follow 90 players who always switch. 30 had chosen the car: they lose it. 60 had chosen a goat: they find the car."
+],
+[
+203.0,
+"La phrase : changer gagne exactement quand le premier choix était faux. C'est deux fois sur trois. Avec n portes : 1 − 1/n. CQFD.",
+"The sentence: switching wins exactly when the first choice was wrong. That is two times in three. With n doors: 1 − 1/n. QED."
+]
+]
+},
+{
+"t": 219.0,
+"fr": "La preuve (2) : la formule de Bayes",
+"en": "Proof (2): Bayes' formula",
+"b": [
+[
+219.0,
+"L'animateur ouvre la 3. Quelle chance de voir cela ? Si la voiture est en 1, une sur deux : il avait le choix. En 2, il était obligé : 1. En 3 : jamais.",
+"The host opens 3. How likely was that? If the car is in 1, one in two: he had a choice. In 2, he had no choice: 1. In 3: never."
+],
+[
+235.0,
+"On multiplie par 1/3, puis on divise par la somme. Porte 1 : 1/6 sur 1/2, soit 1/3. Porte 2 : 1/3 sur 1/2, soit 2/3. Le même résultat. CQFD.",
+"Multiply by 1/3, then divide by the sum. Door 1: 1/6 over 1/2, that is 1/3. Door 2: 1/3 over 1/2, that is 2/3. The same result. QED."
+]
+]
+},
+{
+"t": 251.0,
+"fr": "La question piège : l'animateur distrait",
+"en": "The trick question: the absent-minded host",
+"b": [
+[
+251.0,
+"Changeons une seule règle. L'animateur a oublié où est la voiture. Il ouvre une porte au hasard, et, par chance, c'est une chèvre. Faut-il changer ?",
+"Change just one rule. The host has forgotten where the car is. He opens a door at random, and, by luck, it is a goat. Should you switch?"
+],
+[
+267.0,
+"Six cas égaux. Dans deux, il montre la voiture : annulé. Restent deux cas où garder gagne, et deux où changer gagne. Ici, c'est une chance sur deux !",
+"Six equal cases. Twice, he reveals the car: the game is void. Four remain: two where staying wins, two where switching wins. Here, fifty-fifty!"
+]
+]
+},
+{
+"t": 283.0,
+"fr": "Même image, deux réponses",
+"en": "Same picture, two answers",
+"b": [
+[
+283.0,
+"900 parties simulées. L'animateur qui sait : 289 victoires en gardant, 611 en changeant. Le distrait : 307 parties annulées, puis 300 contre 293.",
+"900 simulated games. The host who knows: 289 wins by staying, 611 by switching. The other one: 307 void games, then 300 against 293."
+],
+[
+298.5,
+"Vous voyez pourtant la même chose : une chèvre. Ce qui compte, c'est comment l'information est arrivée. C'est vrai de toutes les données.",
+"Yet you see the same thing: an open door, a goat. What matters is how the information reached you. This is true of all data."
+]
+]
+},
+{
+"t": 314.0,
+"fr": "Et si l'animateur a une préférence ?",
+"en": "And if the host has a preference?",
+"b": [
+[
+314.0,
+"Quand vous avez la voiture, il choisit entre deux chèvres. S'il ouvre la 3 avec une chance q, changer gagne avec la chance 1 ÷ (1 + q).",
+"When you have the car, he chooses between two goats. If he opens 3 with chance q, switching wins with chance 1 ÷ (1 + q)."
+],
+[
+330.0,
+"Pour q = ½, on retrouve 2/3. S'il évite la 3 et l'ouvre quand même : vous êtes sûr ! Au pire, 1/2. Changer ne fait donc jamais moins bien que garder.",
+"For q = ½, we recover 2/3. If he avoids 3 and opens it anyway: you are certain! At worst, 1/2. So switching never does worse than staying."
+]
+]
+},
+{
+"t": 346.0,
+"fr": "Dix mille lettres en colère",
+"en": "Ten thousand angry letters",
+"b": [
+[
+346.0,
+"Steve Selvin pose ce problème en 1975. En 1990, Marilyn vos Savant y répond dans un magazine américain : il faut changer. Les lettres pleuvent.",
+"Steve Selvin sets this problem in 1975. In 1990, Marilyn vos Savant answers it in an American magazine: you should switch. Letters pour in."
+],
+[
+361.5,
+"Environ 10 000 lettres, dont près de 1 000 signées par des docteurs. La plupart affirment qu'elle se trompe. Elle avait raison. Le calcul ne vote pas.",
+"About 10,000 letters, nearly 1,000 signed by PhDs. Most of them claim she is wrong. She was right. A calculation is not decided by a vote."
+]
+]
+},
+{
+"t": 377.0,
+"fr": "Les pigeons apprennent mieux que nous",
+"en": "Pigeons learn better than we do",
+"b": [
+[
+377.0,
+"En 2010, deux chercheurs font jouer six pigeons, avec du grain comme prix. Le premier jour, ils changent 36 % du temps. Le trentième : 96 %.",
+"In 2010, two researchers let six pigeons play, with grain as the prize. On day one, they switch 36% of the time. On day thirty: 96%."
+],
+[
+392.5,
+"Six étudiants, sur 200 parties : de 57 % à 66 % seulement. Petits groupes, donc prudence. Le pigeon compte. L'humain, lui, raisonne… et se trompe.",
+"Six students, over 200 games: from 57% to only 66%. Small groups, so caution. The pigeon counts. The human reasons… and gets it wrong."
+]
+]
+},
+{
+"t": 408.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+408.0,
+"Changer gagne quand le premier choix était faux : deux fois sur trois.",
+"Switching wins when the first choice was wrong: two times out of three."
+],
+[
+417.5,
+"Une information vaut selon celui qui la donne : savait-il, ou a-t-il eu de la chance ?",
+"Information is worth what its source is worth: did he know, or was he lucky?"
+],
+[
+427.0,
+"Quand l'intuition résiste, faites l'expérience : les parties simulées tranchent.",
+"When intuition resists, run the experiment: simulated games settle it."
+],
+[
+436.5,
+"Et vous, aviez-vous gardé votre porte ?",
+"And you, had you kept your door?"
+]
+]
+}
+]
 }
 }
