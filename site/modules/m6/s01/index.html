@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 6.1 — Qui a un compte en banque ? · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 6 · Les données en coupe</a> › Séance 6.1</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 6 · Séance 6.1 sur 6 · 7 min 55 s</p>
+<h1>Qui a un compte en banque ?</h1>
+<p class='avertissement' role='note'><strong>Taux réels publiés, et deux mondes fabriqués.</strong> Part des adultes qui ont un compte : Global Findex, Banque mondiale (CC BY 4.0), Algérie de 2011 à 2024 et 136 pays en 2024. Ce sont des taux publiés, pas les réponses des personnes : ils ne disent pas pourquoi l&#x27;écart entre femmes et hommes existe. Les 1 007 personnes des « deux mondes » sont fabriquées ; les calculs à la main et les parts de personnes qui travaillent sont inventés. Le vrai fichier algérien se demande à la Banque mondiale ; il n&#x27;est pas utilisé ici.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m6-s01/affiche.jpg" data-hls="../../../media/m6-s01/index.m3u8" aria-label="Qui a un compte en banque ?">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m6-s01/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M6_S01_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M6_S01_cours.pdf · 373 Ko</span></li>
+<li><a href='docs/DLVA_M6_S01_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M6_S01_exercices.pdf · 255 Ko</span></li>
+<li><a href='docs/DLVA_M6_S01_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M6_S01_tp.pdf · 410 Ko</span></li>
+<li><a href='docs/DLVA_M6_S01_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M6_S01_synthese.pdf · 215 Ko</span></li>
+<li><a href='docs/comptes_algerie.csv' download>Données</a> <span>comptes_algerie.csv · 1 Ko</span></li>
+<li><a href='docs/comptes_pays.csv' download>Données</a> <span>comptes_pays.csv · 3 Ko</span></li>
+<li><a href='docs/tp_m6s01.R' download>Programme R</a> <span>tp_m6s01.R · 9 Ko</span></li>
+<li><a href='docs/tp_m6s01.py' download>Programme Python</a> <span>tp_m6s01.py · 9 Ko</span></li>
+<li><a href='docs/DLVA_M6_S01_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M6_S01_documents.zip · 1,4 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. En Algérie, en 2024, qui a un
+compte ?</li>
+<li><strong>00:12</strong> Un peu plus d’un adulte sur trois.</li>
+<li><strong>00:16</strong> Un homme sur deux.</li>
+<li><strong>00:19</strong> Et moins d’une femme sur cinq.</li>
+<li><strong>00:23</strong> Est-ce peu, pour un pays de ce revenu ? Et
+pourquoi un tel écart ?</li>
+<li><strong>00:31</strong> À la fin, vous saurez : un, passer d’une part
+à un logit.</li>
+<li><strong>00:37</strong> Deux : reconnaître un neurone dans un
+logit.</li>
+<li><strong>00:42</strong> Trois : comparer un pays à ce que son revenu
+annonce.</li>
+<li><strong>00:47</strong> Quatre : dire ce que des taux publiés ne
+prouvent pas.</li>
+<li><strong>00:54</strong> Commençons à la main. Dix hommes, dix femmes.
+Un point plein : la personne a un compte.</li>
+<li><strong>01:02</strong> Cinq hommes ont un compte, cinq n’en ont pas.
+Cinq divisé par cinq : la cote vaut 1.</li>
+<li><strong>01:10</strong> Deux femmes en ont un, huit n’en ont pas.
+Deux divisé par huit : la cote vaut 0,25.</li>
+<li><strong>01:18</strong> Le rapport des cotes vaut 4. Attention : la
+part, elle, passe de 20 à 50 %. Elle n’est multipliée que par 2,5.</li>
+<li><strong>01:28</strong> Le logit est le logarithme de la cote : 0
+pour les hommes, moins 1,386 pour les femmes.</li>
+<li><strong>01:37</strong> L’écart est de 1,386. C’est le logarithme de
+4.</li>
+<li><strong>01:42</strong> Pourquoi ce détour ? Une part reste entre 0
+et 1. Une droite, non. Le logit, lui, peut prendre toutes les
+valeurs.</li>
+<li><strong>01:53</strong> On calcule une somme pondérée. Puis on la
+fait passer dans une courbe en S. C’est exactement un neurone.</li>
+<li><strong>02:03</strong> Pour les femmes, x vaut 0. La courbe donne
+0,2.</li>
+<li><strong>02:08</strong> Pour les hommes, x vaut 1. La courbe donne
+0,5.</li>
+<li><strong>02:13</strong> Le neurone retrouve ces deux coefficients en
+quatre pas de calcul.</li>
+<li><strong>02:20</strong> Passons aux vrais taux. Cinq enquêtes, depuis
+2011.</li>
+<li><strong>02:26</strong> Les hommes : de 57 % en 2021 à 52 % en
+2024.</li>
+<li><strong>02:30</strong> Tous les adultes : de 44 à 35 %.</li>
+<li><strong>02:34</strong> Les femmes : de 31 à 18 %. C’est aussi bas
+qu’en 2011.</li>
+<li><strong>02:39</strong> Une enquête n’interroge que mille personnes
+environ. La baisse est-elle un hasard ?</li>
+<li><strong>02:47</strong> Non : 8,8 points, soit 4 erreurs types. Et
+elle vient surtout des femmes.</li>
+<li><strong>02:55</strong> Est-ce peu ? Comparons avec 136 pays.
+L’entrée du neurone : le PIB par habitant, en logarithme.</li>
+<li><strong>03:04</strong> Chaque point est un pays.</li>
+<li><strong>03:08</strong> Voici la courbe du neurone. Plus un pays est
+riche, plus il y a de comptes.</li>
+<li><strong>03:15</strong> Et l’Algérie ? Avec son revenu, le neurone
+attend 71,8 %. On observe 35,3.</li>
+<li><strong>03:22</strong> 36 points de moins ! Seuls le Liban et l’Irak
+sont plus loin sous la courbe.</li>
+<li><strong>03:31</strong> Un neurone ne sait faire qu’un S. Ajoutons
+trois neurones cachés. Chaque pays est prévu par un modèle qui ne l’a
+jamais vu.</li>
+<li><strong>03:42</strong> Sans le PIB, on se trompe de 20 points en
+moyenne.</li>
+<li><strong>03:47</strong> Avec un neurone : 12,9 points.</li>
+<li><strong>03:51</strong> Si l’on ajoute le carré du PIB : 11,1.</li>
+<li><strong>03:55</strong> Avec le petit réseau : 10,8. Le gain est
+établi.</li>
+<li><strong>04:00</strong> Mais le carré fait presque aussi bien. Le
+réseau a montré une courbure. Une régression bien écrite peut la
+garder.</li>
+<li><strong>04:11</strong> Pour l’Algérie, ces modèles attendent entre
+63 et 72 %. La conclusion ne change pas.</li>
+<li><strong>04:20</strong> Regardons maintenant l’écart entre les hommes
+et les femmes, dans les 136 pays.</li>
+<li><strong>04:27</strong> En Algérie : 33,8 points. C’est le plus grand
+écart de tous.</li>
+<li><strong>04:33</strong> Puis le Pakistan.</li>
+<li><strong>04:37</strong> La Tunisie : 23 points.</li>
+<li><strong>04:41</strong> Le Maroc : 20.</li>
+<li><strong>04:45</strong> Et dans le pays du milieu : moins de 5
+points.</li>
+<li><strong>04:50</strong> Restons prudents : chaque taux a son erreur.
+Disons que l’Algérie est première, ou parmi les premières.</li>
+<li><strong>05:00</strong> Pourquoi cet écart ? Est-ce le sexe, ou le
+travail ? Fabriquons deux mondes. 65 % des hommes travaillent, et 15 %
+des femmes.</li>
+<li><strong>05:12</strong> Dans le monde A, seul le sexe compte. Dans le
+monde B, seul le travail compte.</li>
+<li><strong>05:20</strong> Un homme sans travail : 52 % dans le monde A,
+8 % dans le monde B.</li>
+<li><strong>05:26</strong> Une femme qui travaille : 18 % dans A, 75 %
+dans B.</li>
+<li><strong>05:31</strong> Une femme sans travail : 18 % dans A, 8 %
+dans B.</li>
+<li><strong>05:36</strong> Et pourtant ! Pour tous les hommes, on trouve
+la même part.</li>
+<li><strong>05:42</strong> Pour toutes les femmes, aussi. Ce sont
+exactement les vrais taux.</li>
+<li><strong>05:49</strong> Mais si 40 % des femmes travaillaient, rien
+ne changerait dans le monde A.</li>
+<li><strong>05:55</strong> Dans le monde B, leur part doublerait
+presque. La même table, deux politiques opposées.</li>
+<li><strong>06:05</strong> Pour choisir, il faut la réponse de chaque
+personne. Tirons 1 007 personnes dans chaque monde.</li>
+<li><strong>06:14</strong> Dans le monde A, l’effet du sexe reste, même
+à travail égal.</li>
+<li><strong>06:20</strong> Dans le monde B, avec le sexe seul, on voit
+presque le même nombre. À travail égal, il disparaît.</li>
+<li><strong>06:29</strong> Le vrai fichier algérien existe : 1 007
+personnes. On peut le demander à la Banque mondiale.</li>
+<li><strong>06:37</strong> Notre programme est prêt à le lire, avec peu
+de changements.</li>
+<li><strong>06:45</strong> Retenons. Pour un oui ou un non, on prend un
+logit. Et un logit est un neurone.</li>
+<li><strong>06:52</strong> L’Algérie a beaucoup moins de comptes que son
+revenu ne l’annonce.</li>
+<li><strong>06:59</strong> L’écart entre les femmes et les hommes y est
+très grand.</li>
+<li><strong>07:05</strong> Mais des taux publiés ne disent pas pourquoi.
+Il faut les réponses des personnes.</li>
+<li><strong>07:14</strong> À vous. Trente hommes : dix-huit ont un
+compte. Trente femmes : neuf ont un compte.</li>
+<li><strong>07:21</strong> Calculez les deux cotes, leur rapport, puis
+les deux coefficients du neurone.</li>
+<li><strong>07:29</strong> Mettez la vidéo en pause. Voici la
+réponse.</li>
+<li><strong>07:34</strong> Les cotes : 1,5 et 0,429. Leur rapport : 3,5.
+Le premier coefficient vaut moins 0,847. Le second, 1,253.</li>
+<li><strong>07:43</strong> Les références sont dans le chapitre de
+cours. Prochaine séance : le salaire et l’école. À bientôt.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

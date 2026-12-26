@@ -593,6 +593,10 @@
   "m11-s05": {
    "titre": "Projets types : votre enseignant fixe les règles",
    "texte": "Six projets sur des données réelles : les prix d'un groupe, un mot dans les rapports de la Banque d'Algérie, une année d'études, un crédit, une formation, l'inflation d'un pays. Chaque étudiant a sa variante. L'archive contient les données et deux programmes de départ, en R et en Python. Conseil : lire la grille avant de commencer."
+  },
+  "m6-s01": {
+   "titre": "Taux réels publiés, et deux mondes fabriqués.",
+   "texte": "Part des adultes qui ont un compte : Global Findex, Banque mondiale (CC BY 4.0), Algérie de 2011 à 2024 et 136 pays en 2024. Ce sont des taux publiés, pas les réponses des personnes : ils ne disent pas pourquoi l'écart entre femmes et hommes existe. Les 1 007 personnes des « deux mondes » sont fabriquées ; les calculs à la main et les parts de personnes qui travaillent sont inventés. Le vrai fichier algérien se demande à la Banque mondiale ; il n'est pas utilisé ici."
   }
  },
  "parties": [
