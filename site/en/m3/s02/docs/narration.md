@@ -1,0 +1,140 @@
+# Narration — DLVA_M3_S02_EN_benchmark
+
+- **00:07** Session 3.2 of module 3, the project. Let us recall what session 3.1 showed about monthly inflation in Algiers, from 2002 to 2025.
+- **00:18** These are real data from the ONS, the national statistics office, published by the Bank of Algeria.
+- **00:28** One: a clear season. March and August are high.
+- **00:32** Two: almost no memory from one month to the next.
+- **00:37** Three: an effect of Ramadan. And an unexpected candidate: currency in circulation.
+- **00:45** Four: a fixed split. 191 months to estimate, thirty-six to validate, sixty to test.
+- **00:54** Before we put a neural network to work, we need an honest benchmark: the best simple
+- **01:01** model that an econometrician would build with what is known about the series.
+- **01:09** But there is a problem. Twelve month dummies are fixed. Ramadan moves.
+- **01:18** At the end of this session, you will know how to: one, compute the dates of Ramadan, and the share of each month that falls in Ramadan.
+- **01:30** Two: explain why fixed month dummies fail out of sample.
+- **01:36** Three: add Ramadan to the seasonal AR, choose the order and test.
+- **01:42** Four: judge a candidate variable. You will see that a significant test is not enough.
+- **01:50** Five: forecast with a variable known in advance, and read a gain honestly.
+- **01:59** The Islamic calendar has twelve lunar months of twenty-nine or thirty days. Ramadan is the ninth. A year has 354 or 355 days.
+- **02:10** The Islamic year is 10.88 days shorter than the calendar year. So Ramadan comes about eleven days earlier each year.
+- **02:21** The arithmetical calendar gives the Julian day of each Islamic date with a simple formula.
+- **02:31** Here is the Ramadan of each year, from 2002 to 2025, placed in the calendar year.
+- **02:38** It starts on 6 November in 2002, on 18 June in 2015, on 1 March in 2025.
+- **02:45** In twenty-four years, Ramadan has moved back from autumn to early spring, through the whole summer.
+- **02:56** Ramadan often covers parts of two calendar months. So we measure the share of each month that falls in Ramadan.
+- **03:06** r t is the number of days of the month in Ramadan, divided by the number of days of the month.
+- **03:14** It lies between zero and one, and it is known in advance: we compute it.
+- **03:24** In 2015, Ramadan goes from 18 June to 17 July. Thirteen days of June out of thirty: 0.433. Seventeen days of July out of thirty-one: 0.548.
+- **03:37** In 2024, from 11 March to 9 April. Twenty-one days of March out of thirty-one: 0.677. Nine days of April out of thirty: 0.300.
+- **03:49** From 2002 to 2025, forty-six months out of 288 are touched.
+- **03:54** In Algeria, the start of Ramadan is fixed by observing the moon: it may differ by one day from the computed calendar.
+- **04:04** Then r t changes by at most one thirtieth.
+- **04:09** Let us count, for each calendar month, the months touched by Ramadan in each period.
+- **04:18** Estimation, 2002 to 2017: thirty-one months touched, from May to December.
+- **04:25** Validation, 2018 to 2020: April, May and June.
+- **04:30** Test, 2021 to 2025: nine months, in March, April and May.
+- **04:35** Look at March and April. None is touched in the estimation period; in the test, seven months of Ramadan out of nine fall there.
+- **04:46** Their effects were estimated without Ramadan: they cannot announce the rise.
+- **04:54** On the other hand, the dummies of May to December have absorbed a part of the effect of Ramadan.
+- **05:03** This is the geometry of the calendar. It does not depend on the model.
+- **05:11** First benchmark: the seasonal AR of session 2.8. Twelve month effects and p lags. We choose p on the validation period, 2018 to 2020.
+- **05:25** Validation: p equal to zero gives 0.7949; one, 0.8063; two, 0.7836; three, 0.8034. We choose p equal to two.
+- **05:37** Here are the twelve month effects, estimated on 2002 to 2017. The two lags are small: minus 0.08 and minus 0.12. There is little memory.
+- **05:50** March and April were estimated without any Ramadan. The months of May to December contain a part of its effect.
+- **06:01** Second benchmark: we add the Ramadan share of the month, and that of the month before. We estimate by least squares on 2002 to 2017.
+- **06:15** On the validation period: 0.7392, 0.7494, 0.7364 and 0.7531. Again we choose p equal to two, only just ahead of zero.
+- **06:26** The estimates. The two lags are almost zero.
+- **06:30** Beta zero is 0.65: a whole month of Ramadan adds about two thirds of a point to inflation, for the same season.
+- **06:40** Beta one is minus 0.86: the month after, prices go down.
+- **06:45** The standard errors are 0.27. The t statistics of Ramadan: 2.43 and minus 3.12.
+- **06:55** Let us compare with the first version of the project, estimated on six years.
+- **07:02** In grey, the intervals of two standard errors obtained on 2015 to 2020.
+- **07:09** In green, those of 2002 to 2017. Sixteen years instead of six: the intervals are half as long, and none contains zero.
+- **07:21** Are the two Ramadan variables useful together? The F test compares the restricted model, without Ramadan, and the unrestricted model.
+- **07:33** F is the fall of the residual sum of squares, divided by the number of restrictions, relative to the variance of the unrestricted model.
+- **07:46** Here: 106.906 minus 98.009, divided by two, over 98.009 divided by 173. F is 7.85.
+- **07:54** With two and 173 degrees of freedom, the p-value is 0.0005. We reject the null hypothesis: the effect of Ramadan is clear.
+- **08:06** In the first version, on 2015 to 2020, the same test gave F equal to 2.15 and p equal to 0.126. We could not conclude.
+- **08:17** With the long series: 7.85 and 0.0005. The effect was there. Six years were not enough to see it.
+- **08:27** Session 3.1 left a question open. Currency in circulation seems to announce inflation. Is it money, or a hidden calendar?
+- **08:38** One hypothesis: cash leaves the banks before the religious holidays.
+- **08:44** But our model knows only Ramadan. It ignores the second great moving holiday, Eid al-Adha.
+- **08:53** So we build a t: the share of the month that falls in the first ten days of the month of the pilgrimage. The tenth is the day of Eid.
+- **09:05** It is known in advance, like r t. The window of ten days is our choice: we must say so.
+- **09:14** Let us test the candidates on the estimation period, all on the same months.
+- **09:22** Eid al-Adha: F is 11.47, and p is below one ten-thousandth. Very significant.
+- **09:29** Currency in the last three months: 7.22, significant too. Once Eid is in the model, F falls to 4.01.
+- **09:39** Currency thirteen to fifteen months ago, the only figures known in time: F is 4.00.
+- **09:46** And once Eid is in the model, nothing is left: 0.87, p equals 0.46.
+- **09:53** This supports the hypothesis. What the currency figures known in time announced was mostly the calendar.
+- **10:04** Eid al-Adha is very significant. Should we add it? We ask the validation period. It does not look at the tests: it looks at the forecasts.
+- **10:16** Without Ramadan: 0.784 at one month.
+- **10:20** With Ramadan: 0.736. Ramadan is useful at the three horizons.
+- **10:26** With Eid as well: 0.800. This is worse than with nothing.
+- **10:32** With recent currency: 0.793.
+- **10:36** With the currency figures known in time: 0.741. A little worse than Ramadan alone.
+- **10:44** Verdict: Ramadan is kept. Eid and currency are turned down, at the three horizons, in spite of their significant tests.
+- **10:56** How can such a significant variable make the forecasts worse?
+- **11:05** Let us look at the coefficients, with two standard errors.
+- **11:10** On 2003 to 2017: plus 1.46 in the month of the holiday, minus 2.80 in the month after.
+- **11:18** On 2018 to 2025: 0.04 and 0.44. The effect is no longer visible.
+- **11:24** The F test asks: did this effect exist during the estimation period?
+- **11:30** The validation asks: does this effect help afterwards? These are two different questions.
+- **11:39** Significant does not mean useful. To be honest: this graph uses the years of the test. It explains the decision; it did not make it.
+- **11:52** We do not forecast the future of r t: we compute it.
+- **11:57** This is what makes this variable so useful. Example: forecast March 2024, from February.
+- **12:05** The data: the inflation of February is minus 0.58, that of January minus 0.31. The Ramadan share of March is 0.677, that of February zero.
+- **12:18** We write the calculation. The effect of March, 0.997. The two lags add 0.045 and 0.021.
+- **12:26** Ramadan adds 0.655 times 0.677, that is 0.444.
+- **12:31** Total: 1.507. Without Ramadan, the model forecasts 1.115.
+- **12:39** Actual value: 1.602. Error without Ramadan: 0.49. With Ramadan: 0.10.
+- **12:45** The effect of March had been estimated on sixteen months of March without Ramadan.
+- **12:54** Now the test. The parameters are fixed on 2002 to 2017. The origin moves month by month, from December 2020 to the end of 2025.
+- **13:06** The naive model, which repeats the last month: 1.27 at one month, 1.57 at three months.
+- **13:14** The seasonal naive model, which repeats the same month of last year: 0.98 at the three horizons, or almost.
+- **13:25** The seasonal AR alone: 0.87, 0.87, 0.88.
+- **13:29** The seasonal AR with Ramadan: 0.83, 0.82, 0.83. It is the best of the four, at the three horizons.
+- **13:38** Ramadan cuts the error by five to six percent. And the candidates we turned down?
+- **13:45** 0.88 for Eid, 0.90 and 0.87 for currency: all do worse. The validation was right.
+- **13:54** Let us look at the errors of the model with Ramadan, year by year. Are its forecasts too low, or too high?
+- **14:04** We compute the mean error of each year, actual minus forecast. Positive: the forecasts are too low. Negative: too high.
+- **14:18** From 2021 to 2023, during the surge of inflation: plus 0.38, plus 0.43, plus 0.33. The forecasts are too low.
+- **14:28** In 2024 and 2025, during the ebb: minus 0.12, minus 0.26. They are too high.
+- **14:36** The worst year is 2025: the fall of May, minus 2.86, could not be forecast with this information.
+- **14:45** The parameters are frozen in 2017. But the level of inflation changes.
+- **14:51** Should we estimate the model again over time? That will be session 3.4.
+- **14:59** Where does the gain come from? Let us separate the months of Ramadan from the other months of the test.
+- **15:09** At one month, on the nine months of Ramadan of the test: 1.30 without Ramadan, 1.04 with it.
+- **15:17** At three months: 1.25 and 0.98.
+- **15:21** At twelve months, on seven months of Ramadan: 1.31 and 1.03.
+- **15:27** On the fifty-one other months, nothing improves: 0.774 and 0.783. All the gain comes from the months of Ramadan.
+- **15:37** But they are still the hardest to forecast: the effect has grown since 2018, and the model learnt it before.
+- **15:48** Here are the sixty months of the test, with the one-month forecasts of the two models.
+- **15:57** In white, actual inflation. The green bands mark the months of Ramadan.
+- **16:03** In orange, the seasonal AR alone: the same profile each year, that of 2002 to 2017.
+- **16:11** In green, with Ramadan: the rise follows Ramadan, from April 2021 to March 2025.
+- **16:19** But both models miss most of the shocks. Their error stays close to the standard deviation of the series.
+- **16:28** Much of monthly inflation in Algiers cannot be forecast with this information alone.
+- **16:38** Is the gain significant? We apply the Diebold and Mariano test, with the correction of Harvey, Leybourne and Newbold, seen in session 2.7.
+- **16:50** Against the seasonal AR alone: p is 0.145 at one month, 0.069 at three months, and 0.003 at twelve months.
+- **17:00** Against the naive model: 0.005, less than one thousandth, and 0.168.
+- **17:07** Against the seasonal naive model: 0.044, 0.082, 0.168.
+- **17:12** 0.003 at twelve months: should we announce an established gain? Let us see how it is computed.
+- **17:21** The test estimates a long-run variance, with eleven autocovariances, on only forty-nine errors.
+- **17:30** With the usual weights, this variance is 0.019. With Bartlett weights, just as legitimate: 0.074. And p goes from 0.003 to 0.117.
+- **17:42** So the conclusion depends on the estimator. We will write: a steady gain, promising, not yet established.
+- **17:53** Let us sum up the session.
+- **17:56** One: Ramadan comes 10.88 days earlier each year. Twelve month dummies do not follow it.
+- **18:05** Two: the share of each month in Ramadan is computed in advance. We add it to the model.
+- **18:13** Three: over sixteen years, the effect of Ramadan is clear.
+- **18:19** Four: Eid and currency are significant, but the validation turns them down. Significant does not mean useful.
+- **18:29** Five: on the test, the model with Ramadan is the best of the four, at the three horizons. The gain is steady, but not yet established.
+- **18:43** Your turn. a: Ramadan 2027 goes from 8 February to 9 March. What are r for February and r for March?
+- **18:52** b: the effect of April is 0.25, the share of April 0.4, beta zero 1.0, the share of March 0.6, beta one minus 0.15;
+- **19:02** we ignore the lag. What is the forecast for April?
+- **19:06** c: an RMSE of 1.20 on six months and of 0.80 on thirty months. What is the RMSE on the thirty-six?
+- **19:16** Pause the video. Here are the answers.
+- **19:20** a: twenty-one days out of twenty-eight, 0.750; nine out of thirty-one, 0.290.
+- **19:27** b: 0.25 plus 0.40 minus 0.09, that is 0.56. c: we put the squares back together: 0.879.
+- **19:37** In session 3.3, three networks will face this benchmark, with the same information: the month and the Ramadan share.
+- **19:48** The bar to clear: 0.827 at one month.
+- **19:52** The references are in the course chapter.

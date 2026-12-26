@@ -48,7 +48,56 @@
     "DLVA_M3_S01_EN_sources.zip"
    ]
   ],
-  "affiche": 879
+  "affiche": 879,
+  "suivante": "m3/s02"
+ },
+ "m3/s02": {
+  "titre": "An Honest Benchmark: the Season and Ramadan",
+  "resume": "Ramadan comes eleven days earlier each year, so twelve month dummies cannot follow it. We compute its share of each month, we test it, and we see why a significant variable can make the forecasts worse.",
+  "note": [
+   "Real data.",
+   "Consumer price index of the city of Algiers, 2002-2025 (ONS, the national statistics office, from the workbooks of the Bank of Algeria), and currency in circulation. The dates of Ramadan come from a computed calendar and may differ by one day from the real ones. The gain on the test is steady, but not yet established. The questions at the end of the video use made-up numbers, except the dates of Ramadan 2027."
+  ],
+  "docs": [
+   [
+    "Course chapter",
+    "DLVA_M3_S02_EN_course.pdf"
+   ],
+   [
+    "Exercises with solutions",
+    "DLVA_M3_S02_EN_exercises.pdf"
+   ],
+   [
+    "Computer lab in R and Python",
+    "DLVA_M3_S02_EN_lab.pdf"
+   ],
+   [
+    "Summary sheet",
+    "DLVA_M3_S02_EN_summary.pdf"
+   ],
+   [
+    "Data",
+    "cpi_algiers_2002_2025.csv"
+   ],
+   [
+    "Data",
+    "monthly_2002_2025.csv"
+   ],
+   [
+    "R program",
+    "lab_m3s02.R"
+   ],
+   [
+    "Python program",
+    "lab_m3s02.py"
+   ],
+   [
+    "Source files (zip)",
+    "DLVA_M3_S02_EN_sources.zip"
+   ]
+  ],
+  "affiche": 989,
+  "precedente": "m3/s01"
  },
  "m7/s01": {
   "titre": "A Picture Is a Table of Numbers",
