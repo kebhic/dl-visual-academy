@@ -126,3 +126,5 @@ est simplement laissé de côté, avec un avertissement.
 ## Séances en anglais (`/en/`)
 
 `en/seances_en.json` décrit les séances traduites ; `python en/construire_en.py ../site livraison` fabrique les pages. Le lien de la page française vient de la clé « en » de la séance, dans `catalogue.json`.
+
+L’accueil anglais (`/en/`) est fait par le même programme, à partir de `en/accueil_en.json`.

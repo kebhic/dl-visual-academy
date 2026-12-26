@@ -44,7 +44,8 @@
     "DLVA_M7_S05_EN_sources.zip"
    ]
   ],
-  "suivante": "m7/s06"
+  "suivante": "m7/s06",
+  "affiche": 171
  },
  "m7/s06": {
   "titre": "Does Light Measure Activity?",
@@ -95,6 +96,7 @@
     "DLVA_M7_S06_EN_sources.zip"
    ]
   ],
-  "precedente": "m7/s05"
+  "precedente": "m7/s05",
+  "affiche": 172
  }
 }

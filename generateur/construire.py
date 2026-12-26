@@ -643,7 +643,7 @@ def construire(args):
     <h1>{html.escape(cat['titre_site'])}</h1>
     <p class="accroche">{html.escape(cat['accroche'])}</p>
     <p>{html.escape(cat['presentation'])}</p>
-    <p class="actions"><a class="bouton" href="#cours">Commencer : le cours MLP</a> <a class="bouton second" href="#parcours">Voir le parcours</a></p>
+    <p class="actions"><a class="bouton" href="#cours">Commencer : le cours MLP</a> <a class="bouton second" href="#parcours">Voir le parcours</a> <a class="bouton second" href="en/index.html" lang="en" hreflang="en">In English</a></p>
   </div>
   {reseau_svg()}
 </section>

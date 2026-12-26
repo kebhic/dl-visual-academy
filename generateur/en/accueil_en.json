@@ -1,0 +1,61 @@
+{
+ "accroche": "Deep learning, built before your eyes",
+ "presentation": "A free course that goes from econometrics to neural networks, for students in economics. Nothing appears ready-made: each session starts with a question, then a calculation by hand, and the code comes after. Many examples use real data from Algeria.",
+ "etat": "The course is written in French. We are translating it into English, session by session.",
+ "regles": [
+  "First a calculation by hand, then the program that finds it again.",
+  "Labs come in R and in Python, and we compare the results.",
+  "We always say if the numbers are real, simulated or made up.",
+  "A disappointing result is shown too: a network is not always the best model."
+ ],
+ "modules": [
+  [
+   "m0",
+   "From econometrics to the neuron"
+  ],
+  [
+   "m1",
+   "The multilayer perceptron"
+  ],
+  [
+   "m2",
+   "Sequences and attention"
+  ],
+  [
+   "m3",
+   "Project: forecasting inflation in Algiers"
+  ],
+  [
+   "m4",
+   "Stating the uncertainty"
+  ],
+  [
+   "m5",
+   "Text as economic data"
+  ],
+  [
+   "m6",
+   "Cross-section data"
+  ],
+  [
+   "m7",
+   "Images as economic data"
+  ],
+  [
+   "m8",
+   "Several countries at once"
+  ],
+  [
+   "m9",
+   "Summarising and creating data"
+  ],
+  [
+   "m10",
+   "From the model to the decision"
+  ],
+  [
+   "m11",
+   "Test yourself"
+  ]
+ ]
+}
