@@ -45,6 +45,7 @@ def md(t):
     r = subprocess.run(["pandoc", "-f", "markdown-smart", "-t", "html", "--mathml", "--wrap=none"], input=t.encode(), capture_output=True, check=True).stdout.decode().strip()
     r = re.sub(r"<annotation.*?</annotation>", "", r, flags=re.S)
     r = re.sub(r"<mn>(\d+)</mn><mo[^>]*>,</mo><mn>(\d+)</mn>", r"<mn>\1,\2</mn>", r)     # virgule décimale française
+    r = re.sub(r"<mn>(\d+)</mn><mo[^>]*>,</mo><msup><mn>(\d+)</mn>", r"<msup><mn>\1,\2</mn>", r)
     return re.sub(r"(<math(?:(?!</math>).)*</math>)([.,])", r'<span class="nw">\1\2</span>', r, flags=re.S)
 
 

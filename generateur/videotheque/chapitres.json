@@ -23203,5 +23203,258 @@
 ]
 }
 ]
+},
+"131": {
+"dur": 448.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Un jeu favorable : vous gagnez six fois sur dix. Chaque pari vous avantage. Et pourtant, ici, trois joueurs sur quatre perdent.",
+"A favorable game: you win six times out of ten. Every bet is good for you. And yet, here, three players out of four lose."
+],
+[
+10.5,
+"Leur erreur n'est pas de jouer : c'est de miser trop. En 1956, John Kelly a trouvé la part exacte à miser.",
+"Their mistake is not playing: it is betting too much. In 1956, John Kelly found the exact share to bet."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "La règle du jeu",
+"en": "The rules of the game",
+"b": [
+[
+28.5,
+"Une pièce truquée vous fait gagner 6 fois sur 10. Si vous gagnez, vous recevez votre mise en plus. Sinon, vous la perdez.",
+"A biased coin makes you win 6 times out of 10. If you win, you get your stake on top. If not, you lose it."
+],
+[
+44.0,
+"Vous partez avec 100 jetons, et vous rejouez. Une seule décision : quelle part f de votre fortune miser, la même à chaque fois.",
+"You start with 100 chips, and play again and again. One decision: which share f of your money to bet, the same every time."
+]
+]
+},
+{
+"t": 59.5,
+"fr": "À la main : dix paris",
+"en": "By hand: ten bets",
+"b": [
+[
+59.5,
+"Dix paris, six gagnés et quatre perdus. En misant 20 %, on multiplie six fois par 1,2 et quatre fois par 0,8. On finit avec 122 jetons.",
+"Ten bets, six won and four lost. Betting 20%, we multiply six times by 1.2 and four times by 0.8. We end with 122 chips."
+],
+[
+75.5,
+"En misant 50 %, on multiplie six fois par 1,5 et quatre fois par 0,5. Il reste 71 jetons. Même pièce, mêmes résultats, et l'on perd.",
+"Betting 50%, we multiply six times by 1.5 and four times by 0.5. Only 71 chips are left. Same coin, same results, and we lose."
+]
+]
+},
+{
+"t": 91.5,
+"fr": "Et si l'on misait tout ?",
+"en": "What if we bet everything?",
+"b": [
+[
+91.5,
+"En misant tout, la moyenne grimpe : 619 jetons après dix paris. Mais il faut gagner dix fois de suite : 0,6¹⁰, soit 0,6 % des joueurs.",
+"Betting everything, the average soars: 619 chips after ten bets. But you must win ten times in a row: 0.6¹⁰, or 0.6% of players."
+],
+[
+107.5,
+"Sur mille joueurs, six deviennent très riches, et 994 n'ont plus rien. La moyenne est vraie, mais presque personne ne la vit.",
+"Out of a thousand players, six become very rich, and 994 have nothing left. The average is true, but almost nobody lives it."
+]
+]
+},
+{
+"t": 123.5,
+"fr": "Deux cents joueurs",
+"en": "Two hundred players",
+"b": [
+[
+123.5,
+"Deux cents joueurs, cent paris, trois façons de miser. À 5 %, on avance doucement. À 20 %, on monte beaucoup plus haut.",
+"Two hundred players, a hundred bets, three ways to bet. At 5%, you move slowly. At 20%, you climb much higher."
+],
+[
+139.5,
+"À 50 %, on s'effondre. Le joueur du milieu finit avec 240 jetons à 5 %, 749 à 20 %, et 3 à 50 %. Le jeu était pourtant le même.",
+"At 50%, you crash. The middle player ends with 240 chips at 5%, 749 at 20%, and 3 at 50%. Yet the game was the same."
+]
+]
+},
+{
+"t": 155.5,
+"fr": "La preuve (1) : la vitesse de croissance",
+"en": "Proof (1): the growth rate",
+"b": [
+[
+155.5,
+"Après n paris, dont G gagnés et P perdus, on a multiplié G fois par 1 + f, et P fois par 1 − f. Prenons le logarithme : le produit devient une somme.",
+"After n bets, G won and L lost, we multiplied G times by 1 + f, and L times by 1 − f. Take the logarithm: the product becomes a sum."
+],
+[
+171.5,
+"Quand n grandit, G/n tend vers 0,6 et P/n vers 0,4 : c'est la loi des grands nombres. La fortune grandit à la vitesse g(f).",
+"As n grows, G/n tends to 0.6 and L/n to 0.4: this is the law of large numbers. Wealth grows at the rate g(f)."
+]
+]
+},
+{
+"t": 187.5,
+"fr": "La preuve (2) : la mise idéale",
+"en": "Proof (2): the ideal stake",
+"b": [
+[
+187.5,
+"On cherche le sommet de g. Là, la dérivée est nulle : 0,6 ÷ (1 + f) = 0,4 ÷ (1 − f). La pente devient horizontale.",
+"We look for the top of g. There, the derivative is zero: 0.6 ÷ (1 + f) = 0.4 ÷ (1 − f). The slope becomes flat."
+],
+[
+203.5,
+"On trouve f = 0,6 − 0,4 = 0,2. CQFD. La mise idéale est votre avantage : la chance de gagner, moins la chance de perdre.",
+"We find f = 0.6 − 0.4 = 0.2. QED. The ideal stake is your edge: the chance of winning, minus the chance of losing."
+]
+]
+},
+{
+"t": 219.5,
+"fr": "Toute la courbe",
+"en": "The whole curve",
+"b": [
+[
+219.5,
+"À gauche du sommet, on est prudent : on gagne, mais lentement. Au sommet, la fortune grandit d'environ 2 % par pari.",
+"Left of the top, we are careful: we win, but slowly. At the top, wealth grows by about 2% per bet."
+],
+[
+235.5,
+"Au-delà de 39 %, la vitesse devient négative : la fortune fond, avec un bon jeu. Miser le double de Kelly, c'est déjà perdre.",
+"Beyond 39%, the rate turns negative: wealth melts away, in a good game. Betting twice Kelly already means losing."
+]
+]
+},
+{
+"t": 251.5,
+"fr": "Le demi-Kelly",
+"en": "Half Kelly",
+"b": [
+[
+251.5,
+"Mais à 20 %, la route est rude. En cent paris, 42 % des joueurs passent sous la moitié de leur départ. Kelly fait monter, et il secoue.",
+"But at 20%, the road is rough. Within a hundred bets, 42% of players fall below half of their start. Kelly lifts you, and shakes you."
+],
+[
+267.5,
+"En misant la moitié, 10 %, on garde 75 % de la vitesse, et ce risque tombe à 9 %. Voilà pourquoi on conseille souvent moins que Kelly.",
+"Betting half of it, 10%, we keep 75% of the growth, and this risk falls to 9%. That is why people often suggest less than Kelly."
+]
+]
+},
+{
+"t": 283.5,
+"fr": "Et sans avantage ?",
+"en": "And with no edge?",
+"b": [
+[
+283.5,
+"À la roulette, sur le rouge, on gagne 18 fois sur 37. L'avantage vaut 18/37 − 19/37 = −1/37. La bonne mise est donc zéro.",
+"At roulette, on red, you win 18 times out of 37. The edge is 18/37 − 19/37 = −1/37. So the right stake is zero."
+],
+[
+299.5,
+"Doubler après une perte, ou attendre « son tour », n'y change rien. Un jeu perdant reste perdant. Kelly répond : ne jouez pas.",
+"Doubling after a loss, or waiting for “your turn”, changes nothing. A losing game stays a losing game. Kelly answers: do not play."
+]
+]
+},
+{
+"t": 315.5,
+"fr": "L'expérience de 2016",
+"en": "The 2016 experiment",
+"b": [
+[
+315.5,
+"En 2016, Haghani et Dewey donnent 25 dollars à 61 étudiants et jeunes financiers, et la même pièce à 60 %. Une demi-heure pour jouer.",
+"In 2016, Haghani and Dewey gave 25 dollars to 61 students and young finance workers, with the same 60% coin. Half an hour to play."
+],
+[
+331.5,
+"28 % perdent tout, et seulement 21 % atteignent le maximum, 250 dollars. Avec une mise fixe de 10 à 20 %, 95 % auraient dû y arriver.",
+"28% lost everything, and only 21% reached the maximum, 250 dollars. With a fixed stake of 10 to 20%, 95% should have made it."
+]
+]
+},
+{
+"t": 347.5,
+"fr": "Kelly et l'information",
+"en": "Kelly and information",
+"b": [
+[
+347.5,
+"Kelly travaillait aux laboratoires Bell, avec Claude Shannon. Il découvre que la meilleure vitesse de croissance est une quantité d'information.",
+"Kelly worked at Bell Labs, alongside Claude Shannon. He found that the best growth rate is an amount of information."
+],
+[
+363.5,
+"Au sommet, 1 + f = 2p et 1 − f = 2q. En bits, g vaut 1 − H(p) : ici, 0,029 bit par pari. Une pièce équilibrée n'apprend rien, et ne rapporte rien.",
+"At the top, 1 + f = 2p and 1 − f = 2q. In bits, g equals 1 − H(p): here, 0.029 bits per bet. A fair coin teaches nothing, and pays nothing."
+]
+]
+},
+{
+"t": 379.5,
+"fr": "Les limites",
+"en": "The limits",
+"b": [
+[
+379.5,
+"Il faut connaître ses vraies chances. Vous croyez 60 %, mais c'est 52 % ? Miser 20 % vous fait perdre. La bonne mise était 4 %.",
+"You must know your true chances. You think 60%, but it is 52%? Betting 20% makes you lose. The right stake was 4%."
+],
+[
+395.5,
+"L'économiste Paul Samuelson l'a critiqué : chacun a son propre goût du risque. Ce film explique un théorème, ce n'est pas un conseil d'argent.",
+"The economist Paul Samuelson criticized it: each person has their own taste for risk. This film explains a theorem, it is not financial advice."
+]
+]
+},
+{
+"t": 411.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+411.5,
+"Un bon jeu ne suffit pas : trop miser fait perdre.",
+"A good game is not enough: betting too much makes you lose."
+],
+[
+421.0,
+"La mise idéale est l'avantage : chance de gagner moins chance de perdre.",
+"The ideal stake is the edge: chance of winning minus chance of losing."
+],
+[
+430.5,
+"Sans avantage, la bonne mise est zéro.",
+"With no edge, the right stake is zero."
+],
+[
+440.0,
+"Et vous, combien auriez-vous misé ?",
+"And you, how much would you have bet?"
+]
+]
+}
+]
 }
 }
