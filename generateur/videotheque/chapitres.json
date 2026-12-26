@@ -1,0 +1,3536 @@
+{
+"057": {
+"dur": 424.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Vous êtes en montagne, dans le brouillard. Vous voulez descendre. Vous ne voyez que vos pieds.",
+"You are in the mountains, in the fog. You want to go down. You can only see your feet."
+],
+[
+10.0,
+"Que faire ? Sentir la pente. Faire un pas vers le bas. Recommencer. C'est ainsi que les machines apprennent.",
+"What can you do? Feel the slope. Take one step down. Start again. This is how machines learn."
+]
+]
+},
+{
+"t": 27.5,
+"fr": "La règle : aller contre la pente",
+"en": "The rule: go against the slope",
+"b": [
+[
+27.5,
+"L'erreur d'un modèle est une courbe. À gauche du minimum, la pente est négative : il faut avancer.",
+"The error of a model is a curve. Left of the minimum, the slope is negative: we must move forward."
+],
+[
+39.5,
+"À droite du minimum, la pente est positive : il faut reculer. On va donc toujours contre la pente.",
+"Right of the minimum, the slope is positive: we must move back. So we always go against the slope."
+],
+[
+51.5,
+"La nouvelle position est l'ancienne, moins le pas fois la pente. Plus la pente est forte, plus on avance.",
+"The new position is the old one, minus the step times the slope. The steeper the slope, the further we move."
+]
+]
+},
+{
+"t": 63.5,
+"fr": "À la main : trois pas",
+"en": "By hand: three steps",
+"b": [
+[
+63.5,
+"Trois points. L'erreur des moindres carrés vaut 12 moins 6b, plus b². Sa pente est 2b − 6.",
+"Three points. The least squares error is 12 minus 6b, plus b². Its slope is 2b − 6."
+],
+[
+75.5,
+"Partons de zéro, avec un pas de 0,25. La pente vaut −6. On avance de 1,5.",
+"Start from zero, with a step of 0.25. The slope is −6. We move forward by 1.5."
+],
+[
+87.5,
+"Encore deux pas : 2,25, puis 2,625. À chaque tour, l'écart avec 3 est divisé par deux.",
+"Two more steps: 2.25, then 2.625. At each round, the gap to 3 is cut in half."
+]
+]
+},
+{
+"t": 99.5,
+"fr": "La preuve : le pas à ne pas dépasser",
+"en": "The proof: the step you must not exceed",
+"b": [
+[
+99.5,
+"Regardons l'écart avec la solution. Ici, la pente est égale à la courbure a, fois cet écart.",
+"Look at the gap to the solution. Here, the slope equals the curvature a, times this gap."
+],
+[
+111.5,
+"À chaque tour, l'écart est donc multiplié par le même facteur : un moins êta fois a.",
+"So at each round, the gap is multiplied by the same factor: one minus eta times a."
+],
+[
+123.5,
+"On descend si ce facteur reste entre −1 et 1. Le pas doit rester sous deux divisé par la courbure : ici, sous 1.",
+"We go down if this factor stays between −1 and 1. The step must stay below two divided by the curvature: here, below 1."
+]
+]
+},
+{
+"t": 136.0,
+"fr": "Quatre réglages, quatre destins",
+"en": "Four settings, four fates",
+"b": [
+[
+136.0,
+"Le même départ, quatre pas différents. Trop petit, 0,1 : on arrive, mais lentement. Parfait, 0,5 : un seul pas suffit.",
+"Same start, four different steps. Too small, 0.1: we get there, but slowly. Perfect, 0.5: a single step is enough."
+],
+[
+148.5,
+"Grand, 0,9 : on saute d'un côté à l'autre, mais on arrive. Trop grand, 1,1 : on s'éloigne à chaque pas.",
+"Large, 0.9: we jump from side to side, but we get there. Too large, 1.1: we move away at every step."
+]
+]
+},
+{
+"t": 160.5,
+"fr": "Avec deux coefficients : une carte",
+"en": "With two coefficients: a map",
+"b": [
+[
+160.5,
+"Avec deux coefficients, l'erreur devient un paysage. Chaque ligne relie des points de même altitude.",
+"With two coefficients, the error becomes a landscape. Each line joins points at the same height."
+],
+[
+172.5,
+"Dans quelle direction descendre ? La pente vue dans une direction vaut la longueur du gradient, fois un cosinus.",
+"Which way is down? The slope seen in a direction is the length of the gradient, times a cosine."
+],
+[
+185.0,
+"Le cosinus est le plus petit, −1, à l'opposé du gradient. C'est la descente la plus raide, perpendiculaire aux lignes.",
+"The cosine is smallest, −1, opposite to the gradient. This is the steepest descent, at right angles to the lines."
+]
+]
+},
+{
+"t": 196.5,
+"fr": "Le problème : la vallée étroite",
+"en": "The problem: the narrow valley",
+"b": [
+[
+196.5,
+"Ici, une direction est dix fois plus courbée que l'autre. La descente zigzague entre les deux versants.",
+"Here, one direction is ten times more curved than the other. The descent zigzags between the two sides."
+],
+[
+208.5,
+"Le pas doit rester sous deux divisé par la plus grande courbure. Alors la direction plate avance très lentement.",
+"The step must stay below two divided by the largest curvature. So the flat direction moves very slowly."
+],
+[
+221.0,
+"Au mieux, l'écart est multiplié par neuf onzièmes. Il faut 35 tours pour diviser l'erreur par un million.",
+"At best, the gap is multiplied by nine elevenths. It takes 35 rounds to divide the error by a million."
+]
+]
+},
+{
+"t": 233.0,
+"fr": "Le vrai monde : 713 tours, ou 9",
+"en": "The real world: 713 rounds, or 9",
+"b": [
+[
+233.0,
+"Expliquons l'espérance de vie des femmes de 193 pays par le revenu, en milliers de dollars, et la fécondité.",
+"Let us explain women's life expectancy in 193 countries by income, in thousands of dollars, and fertility."
+],
+[
+245.5,
+"Le revenu varie beaucoup, la fécondité peu : la vallée est très étroite. Il faut 713 tours.",
+"Income varies a lot, fertility only a little: the valley is very narrow. It takes 713 rounds."
+],
+[
+257.5,
+"Mettons les deux variables à la même échelle. La vallée s'ouvre. Neuf tours suffisent.",
+"Put both variables on the same scale. The valley opens up. Nine rounds are enough."
+]
+]
+},
+{
+"t": 269.5,
+"fr": "Prendre de l'élan",
+"en": "Gaining momentum",
+"b": [
+[
+269.5,
+"Autre remède : l'inertie. Comme une bille lourde, on garde une partie de la vitesse du pas précédent.",
+"Another remedy: momentum. Like a heavy ball, we keep part of the speed of the previous step."
+],
+[
+281.5,
+"Les zigzags se compensent, l'avancée s'accumule. Dans la même vallée : 15 tours au lieu de 35.",
+"The zigzags cancel out, the progress adds up. In the same valley: 15 rounds instead of 35."
+]
+]
+},
+{
+"t": 294.0,
+"fr": "Un seul pays au hasard",
+"en": "One random country at a time",
+"b": [
+[
+294.0,
+"Avec des millions de données, une pente exacte coûte cher. Idée : l'estimer sur un seul pays, tiré au hasard.",
+"With millions of data points, an exact slope is expensive. Idea: estimate it on a single country, drawn at random."
+],
+[
+306.0,
+"Chaque pas est bruité, mais en moyenne il est juste. Avec des paquets de 16, le trajet se calme.",
+"Each step is noisy, but on average it is right. With packs of 16, the path calms down."
+],
+[
+318.5,
+"Près du but, le bruit reste : la bille tremble. On réduit alors le pas, peu à peu.",
+"Close to the goal, the noise remains: the ball trembles. So we slowly reduce the step."
+]
+]
+},
+{
+"t": 330.0,
+"fr": "Quand il n'y a pas de formule",
+"en": "When there is no formula",
+"b": [
+[
+330.0,
+"Les moindres carrés ont une formule. Le logit n'en a pas : il faut chercher ses coefficients pas à pas.",
+"Least squares has a formula. The logit has none: we need a step-by-step search to find its coefficients."
+],
+[
+342.5,
+"La mortalité infantile dépasse-t-elle 30 pour mille ? Tour après tour, la courbe se plie aux données.",
+"Is infant mortality above 30 per thousand? Round after round, the curve bends to fit the data."
+],
+[
+355.0,
+"Le risque passe sous 50 % vers 2 300 dollars par habitant. Ce modèle classe bien 90 % des pays.",
+"The risk falls below 50% at about 2,300 dollars per person. This model classifies 90% of countries correctly."
+]
+]
+},
+{
+"t": 367.0,
+"fr": "Le piège : plusieurs vallées",
+"en": "The trap: several valleys",
+"b": [
+[
+367.0,
+"Levons le brouillard du début. Deux départs voisins, deux arrivées. L'un trouve le vrai fond, l'autre reste bloqué.",
+"Lift the fog from the beginning. Two nearby starts, two endings. One finds the true bottom, the other stays stuck."
+],
+[
+379.0,
+"Pour les moindres carrés et le logit, une seule cuvette : pas de piège. Pour les réseaux de neurones, si. On essaie plusieurs départs.",
+"For least squares and the logit, there is a single bowl: no trap. For neural networks, there can be. So we try several starts."
+]
+]
+},
+{
+"t": 392.5,
+"fr": "À retenir",
+"en": "Key ideas",
+"b": [
+[
+392.5,
+"Une règle : sentir la pente, faire un pas dans l'autre sens, recommencer.",
+"One rule: feel the slope, step the other way, start again."
+],
+[
+400.5,
+"Une limite : le pas doit rester sous deux divisé par la courbure.",
+"One limit: the step must stay below two divided by the curvature."
+],
+[
+408.5,
+"Une habitude : mettre les variables à la même échelle.",
+"One habit: put the variables on the same scale."
+],
+[
+416.5,
+"Et vous, face à un grand problème : cherchez-vous la formule, ou le prochain pas ?",
+"And you, facing a big problem: do you look for the formula, or for the next step?"
+]
+]
+}
+]
+},
+"058": {
+"dur": 425.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Un réseau de neurones se trompe. Il a parfois des millions de réglages. Lequel est responsable ?",
+"A neural network makes a mistake. It may have millions of settings. Which one is responsible?"
+],
+[
+10.0,
+"Une seule vague, de la sortie vers l'entrée, donne la réponse pour tous les réglages à la fois.",
+"A single wave, from the output back to the input, gives the answer for all the settings at once."
+]
+]
+},
+{
+"t": 27.5,
+"fr": "L'aller : du signal à l'erreur",
+"en": "Forward: from signal to error",
+"b": [
+[
+27.5,
+"Un tout petit réseau : une entrée, deux neurones, une sortie. Les poids multiplient les signaux.",
+"A tiny network: one input, two neurons, one output. The weights multiply the signals."
+],
+[
+39.5,
+"L'entrée vaut 2. Fois 0,5 : le premier neurone reçoit 1. Fois 1 : le second reçoit 2. Positifs, ils passent.",
+"The input is 2. Times 0.5: the first neuron gets 1. Times 1: the second gets 2. Being positive, they pass through."
+],
+[
+52.0,
+"La sortie vaut 1 fois 1, plus 0,5 fois 2 : cela fait 2. Or la cible est 4. L'erreur vaut 2.",
+"The output is 1 times 1, plus 0.5 times 2: that makes 2. But the target is 4. The error is 2."
+]
+]
+},
+{
+"t": 64.0,
+"fr": "La règle de la chaîne",
+"en": "The chain rule",
+"b": [
+[
+64.0,
+"Trois grandeurs reliées. Quand x bouge de 1, u bouge de 3. Quand u bouge de 1, y bouge de 2.",
+"Three linked quantities. When x moves by 1, u moves by 3. When u moves by 1, y moves by 2."
+],
+[
+76.0,
+"Alors, si x bouge de 1, y bouge de trois fois deux : 6. Les sensibilités se multiplient.",
+"So, if x moves by 1, y moves by three times two: 6. The sensitivities multiply."
+],
+[
+88.0,
+"La preuve : pour un petit écart, chaque étape est presque une droite. On compose, puis on fait tendre l'écart vers zéro.",
+"The proof: for a small change, each stage is almost a straight line. We compose, then let the change go to zero."
+]
+]
+},
+{
+"t": 100.5,
+"fr": "Le retour : la dernière couche",
+"en": "Backward: the last layer",
+"b": [
+[
+100.5,
+"On repart de l'erreur. Si la sortie montait un peu, l'erreur baisserait : sa sensibilité vaut 2 moins 4, soit −2.",
+"We start again from the error. If the output rose a little, the error would fall: its sensitivity is 2 minus 4, that is −2."
+],
+[
+112.5,
+"Pour un poids de sortie, on multiplie par le signal qui le traverse. Premier poids : −2. Second poids : −4.",
+"For an output weight, multiply by the signal going through it. First weight: −2. Second weight: −4."
+]
+]
+},
+{
+"t": 125.0,
+"fr": "Le retour : la première couche",
+"en": "Backward: the first layer",
+"b": [
+[
+125.0,
+"Le signal d'erreur traverse les mêmes poids, à l'envers : −2 fois 1, et −2 fois 0,5. Chaque neurone reçoit sa part de faute.",
+"The error signal goes through the same weights, backwards: −2 times 1, and −2 times 0.5. Each neuron gets its share of the blame."
+],
+[
+137.5,
+"Encore une multiplication, par l'entrée 2 : les poids d'entrée ont pour pentes −4 et −2. Quatre pentes, un seul passage.",
+"One more multiplication, by the input 2: the input weights have slopes −4 and −2. Four slopes, a single pass."
+]
+]
+},
+{
+"t": 150.0,
+"fr": "Un pas, et l'erreur s'effondre",
+"en": "One step, and the error collapses",
+"b": [
+[
+150.0,
+"Toutes les pentes sont négatives : il faut augmenter les quatre poids. On fait un pas de 0,1.",
+"All the slopes are negative: we must increase the four weights. We take a step of 0.1."
+],
+[
+162.0,
+"Refaisons l'aller. La sortie passe de 2 à 4,32, tout près de 4. L'erreur tombe de 2 à 0,05.",
+"Run forward again. The output goes from 2 to 4.32, very close to 4. The error falls from 2 to 0.05."
+]
+]
+},
+{
+"t": 174.0,
+"fr": "En matrices : deux lignes suffisent",
+"en": "In matrices: two lines are enough",
+"b": [
+[
+174.0,
+"Pour revenir d'une couche, on multiplie par la matrice des poids transposée, puis par la pente de chaque neurone.",
+"To go back one layer, multiply by the transposed weight matrix, then by the slope of each neuron."
+],
+[
+186.5,
+"La pente d'un poids est toujours le même produit : l'erreur à l'arrivée, fois le signal au départ.",
+"The slope of a weight is always the same product: the error at its end, times the signal at its start."
+],
+[
+199.0,
+"Et si un neurone parle à plusieurs autres ? On additionne les fautes qui reviennent par chaque chemin.",
+"And if a neuron talks to several others? We add up the blame coming back along each path."
+]
+]
+},
+{
+"t": 211.0,
+"fr": "Pourquoi passer par l'arrière ?",
+"en": "Why go backwards?",
+"b": [
+[
+211.0,
+"On pourrait bouger chaque poids un peu, et refaire l'aller. Mais il faudrait un passage par poids.",
+"We could nudge each weight a little, and run forward again. But it would take one pass per weight."
+],
+[
+223.5,
+"Pour un million de poids : un million de passages. À l'envers, il en faut environ deux : un aller, un retour.",
+"For a million weights: a million passes. Backwards, it takes about two: one forward, one back."
+]
+]
+},
+{
+"t": 236.0,
+"fr": "Le danger : le signal qui s'éteint",
+"en": "The danger: the fading signal",
+"b": [
+[
+236.0,
+"À chaque couche, on multiplie par la pente du neurone. Pour la courbe en S, cette pente ne dépasse jamais un quart.",
+"At each layer, we multiply by the slope of the neuron. For the S-shaped curve, this slope never exceeds one quarter."
+],
+[
+248.0,
+"Après dix couches, il reste au mieux un quart puissance dix : à peine un millionième. Les premières couches n'apprennent plus.",
+"After ten layers, at best one quarter to the power ten is left: barely one millionth. The first layers stop learning."
+],
+[
+260.0,
+"Le neurone à coude, lui, a une pente de 1 quand il est actif. Il laisse passer le signal.",
+"The hinge neuron has a slope of 1 when it is active. It lets the signal through."
+]
+]
+},
+{
+"t": 271.0,
+"fr": "Le vrai monde : le réseau apprend",
+"en": "The real world: the network learns",
+"b": [
+[
+271.0,
+"193 pays : prévoir la mortalité infantile d'après le revenu. Au départ, les poids sont tirés au hasard.",
+"193 countries: predict infant mortality from income. At the start, the weights are drawn at random."
+],
+[
+283.0,
+"Aller, retour, petit pas. Et l'on recommence. La courbe se plie peu à peu aux données.",
+"Forward, backward, small step. And start again. The curve bends little by little to fit the data."
+],
+[
+295.5,
+"Que font les deux neurones ? Chacun apporte un virage. Leur somme donne la courbe.",
+"What do the two neurons do? Each one brings a bend. Their sum gives the curve."
+]
+]
+},
+{
+"t": 307.5,
+"fr": "Le verdict, honnêtement",
+"en": "The verdict, honestly",
+"b": [
+[
+307.5,
+"Jugeons sur des pays nouveaux. Une droite se trompe de 18,2 pour mille. Le réseau, de 17,0. Une simple parabole, de 17,0 aussi.",
+"Let us judge on new countries. A straight line is off by 18.2 per thousand. The network, by 17.0. A simple parabola, by 17.0 too."
+],
+[
+320.0,
+"Avec une seule variable, le réseau n'a donc rien d'exceptionnel. Sa force : la même règle marche avec des millions de poids.",
+"With a single variable, the network is nothing special. Its strength: the same rule works with millions of weights."
+]
+]
+},
+{
+"t": 332.5,
+"fr": "Plier l'espace",
+"en": "Folding space",
+"b": [
+[
+332.5,
+"Deux aides sont utiles seules, mais s'annulent ensemble. Aucune droite ne sépare ces quatre cas.",
+"Two kinds of help work alone, but cancel out together. No straight line separates these four cases."
+],
+[
+344.5,
+"La preuve : pour une droite, les deux diagonales ont la même somme. Ici, l'une vaut 0, l'autre vaut 2.",
+"The proof: for a straight line, the two diagonals have the same sum. Here, one is 0, the other is 2."
+],
+[
+356.5,
+"Deux neurones à coude plient le plan. Les deux cas utiles se rejoignent, et une droite suffit enfin.",
+"Two hinge neurons fold the plane. The two useful cases come together, and a straight line is enough at last."
+]
+]
+},
+{
+"t": 369.5,
+"fr": "Le piège des neurones jumeaux",
+"en": "The twin neurons trap",
+"b": [
+[
+369.5,
+"Si deux neurones partent avec les mêmes poids, ils reçoivent la même faute, et font le même pas. Ils restent identiques.",
+"If two neurons start with the same weights, they get the same blame, and take the same step. They stay identical."
+],
+[
+382.0,
+"Deux neurones ne valent alors plus qu'un seul. C'est pour cela que l'on démarre au hasard.",
+"Two neurons are then worth only one. This is why we start at random."
+]
+]
+},
+{
+"t": 394.0,
+"fr": "À retenir",
+"en": "Key ideas",
+"b": [
+[
+394.0,
+"Une règle : les sensibilités se multiplient le long d'un chemin.",
+"One rule: sensitivities multiply along a path."
+],
+[
+402.0,
+"Un calcul : l'erreur à l'arrivée, fois le signal au départ.",
+"One computation: the error at the end, times the signal at the start."
+],
+[
+410.0,
+"Une économie : un aller, un retour, et toutes les pentes sont connues.",
+"One saving: one pass forward, one back, and all the slopes are known."
+],
+[
+418.0,
+"Et vous, savez-vous remonter le fil de vos erreurs ?",
+"And you, can you trace your mistakes back to their source?"
+]
+]
+}
+]
+},
+"059": {
+"dur": 422.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"« L'avocat plaide demain. » « L'avocat est bien mûr. » Un même mot, deux sens.",
+"“The bank lends tomorrow.” “The bank of the river.” One word, two meanings."
+],
+[
+11.0,
+"Pour comprendre un mot, il faut regarder les autres. C'est le rôle de l'attention, au cœur des modèles de langage.",
+"To understand a word, you must look at the others. That is the role of attention, at the heart of language models."
+]
+]
+},
+{
+"t": 29.0,
+"fr": "Un mot est un point sur une carte",
+"en": "A word is a point on a map",
+"b": [
+[
+29.0,
+"Pour une machine, un mot est une liste de nombres : un point sur une carte. Seul, le mot avocat est entre les deux sens.",
+"For a machine, a word is a list of numbers: a point on a map. Alone, the word bank sits between the two meanings."
+],
+[
+41.0,
+"Le mot plaide est du côté de la justice. L'idée : déplacer avocat vers les mots qui l'éclairent.",
+"The word lends is on the finance side. The idea: move bank towards the words that shed light on it."
+]
+]
+},
+{
+"t": 53.0,
+"fr": "Question, étiquette, contenu",
+"en": "Query, key, value",
+"b": [
+[
+53.0,
+"Chaque mot porte trois vecteurs. Une question : que cherche-t-il ? Une étiquette : qui est-il ? Un contenu : que donne-t-il ?",
+"Each word carries three vectors. A query: what is it looking for? A key: who is it? A value: what does it give?"
+],
+[
+65.5,
+"Comme en bibliothèque : on compare sa question aux étiquettes, puis on lit surtout les livres qui correspondent.",
+"As in a library: you compare your query with the keys, then you mostly read the books that match."
+],
+[
+78.0,
+"Ces vecteurs viennent de trois matrices, que le réseau apprend. Ici, prenons-les comme données.",
+"These vectors come from three matrices, which the network learns. Here, let us take them as given."
+]
+]
+},
+{
+"t": 88.5,
+"fr": "À la main, étape 1 : la ressemblance",
+"en": "By hand, step 1: similarity",
+"b": [
+[
+88.5,
+"Multiplions case par case, puis additionnons. La question d'avocat et sa propre étiquette donnent 2.",
+"Multiply cell by cell, then add up. The query of bank and its own key give 2."
+],
+[
+100.5,
+"Avec l'étiquette de plaide : 2 plus 2, soit 4. C'est la meilleure ressemblance. Avec demain : zéro.",
+"With the key of lends: 2 plus 2, that is 4. This is the best match. With tomorrow: zero."
+]
+]
+},
+{
+"t": 112.5,
+"fr": "À la main, étape 2 : des parts",
+"en": "By hand, step 2: shares",
+"b": [
+[
+112.5,
+"Divisons par racine de 4, soit 2 : il reste 1, 2 et 0. Puis l'exponentielle : tout devient positif, et les écarts se creusent.",
+"Divide by the root of 4, that is 2: we get 1, 2 and 0. Then the exponential: everything becomes positive, and gaps widen."
+],
+[
+125.0,
+"Divisons enfin par le total, 11,1. On obtient des parts : 24 %, 67 % et 9 %. Leur somme fait toujours un.",
+"Finally, divide by the total, 11.1. We get shares: 24%, 67% and 9%. They always add up to one."
+]
+]
+},
+{
+"t": 137.0,
+"fr": "À la main, étape 3 : le mélange",
+"en": "By hand, step 3: the mix",
+"b": [
+[
+137.0,
+"On mélange les contenus avec ces parts : 0,24 fois le premier, 0,67 fois le second, et presque rien du troisième.",
+"Mix the values with these shares: 0.24 times the first, 0.67 times the second, and almost nothing of the third."
+],
+[
+149.0,
+"Avocat passe de (1 ; 1) à (2,24 ; 0,24). Le voilà du côté de la justice : le contexte a choisi le sens.",
+"Bank moves from (1, 1) to (2.24, 0.24). It is now on the finance side: the context has chosen the meaning."
+]
+]
+},
+{
+"t": 161.5,
+"fr": "Tous les mots à la fois",
+"en": "All the words at once",
+"b": [
+[
+161.5,
+"Chaque mot pose sa question à tous les autres. Une seule multiplication de matrices donne les neuf scores.",
+"Each word asks its query to all the others. A single matrix multiplication gives the nine scores."
+],
+[
+173.5,
+"On divise par 2, puis la softmax agit ligne par ligne. Chaque ligne somme à un : c'est la carte d'attention.",
+"Divide by 2, then softmax works row by row. Each row adds up to one: this is the attention map."
+]
+]
+},
+{
+"t": 185.5,
+"fr": "La preuve : pourquoi racine de d",
+"en": "The proof: why the root of d",
+"b": [
+[
+185.5,
+"Imaginons des cases au hasard, de moyenne 0 et de variance 1. Un score additionne d produits.",
+"Imagine random cells, with mean 0 and variance 1. A score adds up d products."
+],
+[
+198.0,
+"Chaque produit a pour variance 1. Indépendants, ils s'ajoutent : le score a pour variance d, donc un écart-type de racine de d.",
+"Each product has variance 1. Being independent, they add up: the score has variance d, so a standard deviation of the root of d."
+],
+[
+210.5,
+"En divisant par racine de d, on revient à une variance de 1, quelle que soit la taille des vecteurs.",
+"Dividing by the root of d brings the variance back to 1, whatever the size of the vectors."
+]
+]
+},
+{
+"t": 222.0,
+"fr": "Sans ce facteur, tout se fige",
+"en": "Without this factor, everything freezes",
+"b": [
+[
+222.0,
+"Dix étiquettes au hasard, avec d = 256. Sans diviser, la plus ressemblante prend en moyenne 93 % de l'attention.",
+"Ten random keys, with d = 256. Without dividing, the best match takes on average 93% of the attention."
+],
+[
+234.5,
+"En divisant, elle n'en prend que 32 %, pour toutes les tailles. Les autres gardent leur mot à dire, et le réseau peut apprendre.",
+"With the division, it takes only 32%, for every size. The others keep a say, and the network can learn."
+]
+]
+},
+{
+"t": 246.5,
+"fr": "Ne pas lire l'avenir",
+"en": "Do not read the future",
+"b": [
+[
+246.5,
+"Un modèle de langage devine le mot suivant. Pendant qu'il apprend, il ne doit donc pas regarder devant.",
+"A language model guesses the next word. So while it learns, it must not look ahead."
+],
+[
+259.0,
+"On remplace les scores interdits par moins l'infini. L'exponentielle les met à zéro, et les parts se refont sans eux.",
+"Replace the forbidden scores with minus infinity. The exponential turns them into zero, and the shares are recomputed without them."
+]
+]
+},
+{
+"t": 271.0,
+"fr": "Plusieurs têtes regardent mieux qu'une",
+"en": "Several heads are better than one",
+"b": [
+[
+271.0,
+"Une seule carte d'attention ne suffit pas : ses parts font un. Elle ne peut pas donner 67 % à deux mots à la fois.",
+"A single attention map is not enough: its shares add up to one. It cannot give 67% to two words at once."
+],
+[
+283.0,
+"On ajoute donc une seconde tête, avec ses propres matrices. La première cherche le domaine, la seconde cherche le temps.",
+"So we add a second head, with its own matrices. The first looks for the field, the second looks for the time."
+],
+[
+295.0,
+"Puis on met leurs réponses bout à bout. Le mot sait alors deux choses : justice, et demain.",
+"Then we put their answers end to end. The word then knows two things: finance, and tomorrow."
+]
+]
+},
+{
+"t": 305.5,
+"fr": "Le vrai monde : l'Algérie interroge 192 pays",
+"en": "The real world: Algeria asks 192 countries",
+"b": [
+[
+305.5,
+"Prévoyons la mortalité infantile de l'Algérie, sans la connaître. Sa question : quels pays ont un revenu proche du mien ?",
+"Let us predict infant mortality in Algeria, without knowing it. Its query: which countries have an income close to mine?"
+],
+[
+318.0,
+"Chaque pays reçoit une part d'attention. Les plus proches comptent le plus. On fait la moyenne pondérée de leurs mortalités.",
+"Each country receives a share of attention. The closest count the most. We take the weighted average of their mortality rates."
+],
+[
+330.0,
+"Prévision : 23,1 pour mille. Valeur observée : 21,5. Le mécanisme de l'attention, sur de vraies données.",
+"Prediction: 23.1 per thousand. Observed value: 21.5. The attention mechanism, on real data."
+]
+]
+},
+{
+"t": 341.5,
+"fr": "Une vieille idée des statisticiens",
+"en": "An old idea from statistics",
+"b": [
+[
+341.5,
+"Ce calcul date de 1964 : c'est la régression à noyau. Développons le carré : on retrouve exactement question fois étiquette.",
+"This computation dates from 1964: it is kernel regression. Expand the square: we find exactly query times key."
+],
+[
+354.0,
+"La largeur h règle le regard. Trop étroit : la courbe tremble. Trop large : elle s'aplatit. Le bon réglage donne 17,2 d'erreur.",
+"The width h sets the gaze. Too narrow: the curve shakes. Too wide: it flattens. The right setting gives an error of 17.2."
+]
+]
+},
+{
+"t": 366.5,
+"fr": "Les limites",
+"en": "The limits",
+"b": [
+[
+366.5,
+"L'attention ignore l'ordre des mots : mélangez-les, les parts ne changent pas. Il faut donc ajouter à chaque mot sa position.",
+"Attention ignores word order: shuffle the words, the shares do not change. So we must add its position to each word."
+],
+[
+379.0,
+"Et chaque mot regarde tous les autres. Doubler le texte quadruple le calcul : mille mots, un million de scores.",
+"And each word looks at all the others. Doubling the text quadruples the work: a thousand words, a million scores."
+]
+]
+},
+{
+"t": 391.0,
+"fr": "À retenir",
+"en": "Key ideas",
+"b": [
+[
+391.0,
+"Une ressemblance : la question de l'un, fois l'étiquette de l'autre.",
+"One similarity: the query of one, times the key of the other."
+],
+[
+399.0,
+"Des parts : la softmax les rend positives, de somme un.",
+"Shares: softmax makes them positive, adding up to one."
+],
+[
+407.0,
+"Un mélange : chaque mot repart avec un peu du sens des autres.",
+"One mix: each word leaves with a little of the others' meaning."
+],
+[
+415.0,
+"Et vous, à quoi donnez-vous votre attention ?",
+"And you, what do you give your attention to?"
+]
+]
+}
+]
+},
+"053": {
+"dur": 427.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Cinq indicateurs, 193 pays : près de mille nombres. Comment voir tout cela d'un seul regard ?",
+"Five indicators, 193 countries: almost a thousand numbers. How can we see it all at a glance?"
+],
+[
+9.5,
+"Il faut trouver le bon angle. Celui qui garde le plus d'information.",
+"We must find the right angle. The one that keeps the most information."
+]
+]
+},
+{
+"t": 25.0,
+"fr": "Chercher le bon angle",
+"en": "Looking for the right angle",
+"b": [
+[
+25.0,
+"Prenons deux indicateurs : le revenu et l'espérance de vie. Chaque point est un pays.",
+"Take two indicators: income and life expectancy. Each point is a country."
+],
+[
+36.0,
+"Faisons tourner un axe, et projetons les points dessus. Selon l'angle, les ombres sont étalées, ou entassées.",
+"Rotate an axis, and project the points onto it. Depending on the angle, the shadows are spread out, or piled up."
+],
+[
+47.5,
+"Le meilleur axe est celui où la variance des ombres est la plus grande : les pays restent bien distincts.",
+"The best axis is the one where the variance of the shadows is largest: the countries stay well apart."
+]
+]
+},
+{
+"t": 58.0,
+"fr": "Mettre sur la même échelle",
+"en": "Putting everything on the same scale",
+"b": [
+[
+58.0,
+"Le revenu se compte en milliers de dollars, l'espérance de vie en années. Impossible de les comparer tels quels.",
+"Income is counted in thousands of dollars, life expectancy in years. We cannot compare them as they are."
+],
+[
+69.0,
+"On centre d'abord : on retire la moyenne. Le nuage se place autour de l'origine.",
+"First, we centre: subtract the mean. The cloud settles around the origin."
+],
+[
+79.5,
+"Puis on réduit : on divise par l'écart-type. Chaque variable a maintenant une variance égale à 1.",
+"Then we scale: divide by the standard deviation. Every variable now has a variance equal to 1."
+]
+]
+},
+{
+"t": 90.0,
+"fr": "Deux objectifs, une seule réponse",
+"en": "Two goals, one single answer",
+"b": [
+[
+90.0,
+"Un point, son ombre, l'origine : c'est un triangle rectangle. Le théorème de Pythagore s'applique.",
+"A point, its shadow, the origin: this is a right triangle. Pythagoras' theorem applies."
+],
+[
+101.0,
+"La distance à l'origine ne change pas quand l'axe tourne. Si l'ombre s'allonge, l'erreur diminue.",
+"The distance to the origin does not change when the axis turns. If the shadow grows, the error shrinks."
+],
+[
+112.0,
+"Chercher la plus grande variance, ou la plus petite erreur : c'est donc le même problème.",
+"Looking for the largest variance, or the smallest error: it is the same problem."
+]
+]
+},
+{
+"t": 122.5,
+"fr": "La preuve : un vecteur propre",
+"en": "The proof: an eigenvector",
+"b": [
+[
+122.5,
+"La variance des ombres s'écrit u transposé V u, où V est la matrice de covariance. L'axe u a pour longueur 1.",
+"The variance of the shadows is u transpose V u, where V is the covariance matrix. The axis u has length 1."
+],
+[
+134.0,
+"On maximise sous cette contrainte, avec un multiplicateur de Lagrange lambda. On dérive, et l'on annule.",
+"Maximise under this constraint, with a Lagrange multiplier lambda. Differentiate, and set to zero."
+],
+[
+146.0,
+"L'équation des vecteurs propres apparaît ! Le meilleur axe est un vecteur propre de V.",
+"The eigenvector equation appears! The best axis is an eigenvector of V."
+],
+[
+156.5,
+"Et la variance obtenue est lambda lui-même. On choisit donc la plus grande valeur propre.",
+"And the variance obtained is lambda itself. So we choose the largest eigenvalue."
+]
+]
+},
+{
+"t": 168.0,
+"fr": "À la main : cinq élèves",
+"en": "By hand: five students",
+"b": [
+[
+168.0,
+"Cinq élèves, deux notes : maths et physique. Les deux moyennes valent 12 : on les retire.",
+"Five students, two marks: maths and physics. Both means are 12: subtract them."
+],
+[
+178.5,
+"La variance : 4 + 1 + 0 + 1 + 4, divisé par 5, soit 2. La même pour la physique.",
+"The variance: 4 + 1 + 0 + 1 + 4, divided by 5, which is 2. The same for physics."
+],
+[
+190.0,
+"La covariance : on multiplie les deux colonnes. 2 + 2 + 0 + 2 + 2, divisé par 5, soit 1,6.",
+"The covariance: multiply the two columns. 2 + 2 + 0 + 2 + 2, divided by 5, which is 1.6."
+]
+]
+},
+{
+"t": 201.5,
+"fr": "À la main : les axes",
+"en": "By hand: the axes",
+"b": [
+[
+201.5,
+"Le déterminant donne deux valeurs propres : 3,6 et 0,4. Leur somme, 4, est la variance totale.",
+"The determinant gives two eigenvalues: 3.6 and 0.4. Their sum, 4, is the total variance."
+],
+[
+212.5,
+"Le premier axe suit la direction (1, 1). Il porte 3,6 sur 4, soit 90 % de l'information.",
+"The first axis follows the direction (1, 1). It holds 3.6 out of 4, or 90% of the information."
+],
+[
+223.5,
+"Projetons : chaque élève reçoit une seule note, son niveau général. On perd à peine un dixième.",
+"Project: each student gets one single mark, the overall level. We lose barely a tenth."
+],
+[
+235.5,
+"Vérifions : la variance de cette note est 4,5 + 4,5 + 0 + 4,5 + 4,5, divisé par 5. On retrouve 3,6 : c'est bien lambda.",
+"Check: the variance of this mark is 4.5 + 4.5 + 0 + 4.5 + 4.5, divided by 5. We find 3.6 again: it is lambda indeed."
+]
+]
+},
+{
+"t": 247.0,
+"fr": "Un cas réel : 193 pays",
+"en": "A real case: 193 countries",
+"b": [
+[
+247.0,
+"Revenons aux 193 pays et à leurs cinq indicateurs. Voici leurs corrélations deux à deux.",
+"Back to the 193 countries and their five indicators. Here are their pairwise correlations."
+],
+[
+258.0,
+"Fécondité et mortalité infantile montent ensemble ; l'espérance de vie va dans l'autre sens. Les cinq variables se répètent beaucoup.",
+"Fertility and infant mortality rise together; life expectancy goes the other way. The five variables repeat each other a lot."
+],
+[
+269.0,
+"Les valeurs propres le confirment : le premier axe porte 79 % de l'information, le deuxième 12 %. À eux deux : 91 %.",
+"The eigenvalues confirm it: the first axis holds 79% of the information, the second 12%. Together: 91%."
+]
+]
+},
+{
+"t": 280.5,
+"fr": "La carte des pays",
+"en": "The map of countries",
+"b": [
+[
+280.5,
+"Cinq dimensions deviennent une carte. Deux pays proches ont des profils semblables.",
+"Five dimensions become a map. Two countries that are close have similar profiles."
+],
+[
+291.5,
+"De gauche à droite, l'axe 1 lit le développement : le Niger et le Tchad d'un côté, le Japon et la France de l'autre.",
+"From left to right, axis 1 reads development: Niger and Chad on one side, Japan and France on the other."
+],
+[
+303.0,
+"L'axe 2 sépare le Sri Lanka, très rural, et le Gabon, très urbain. Leur position sur l'axe 1 est presque la même.",
+"Axis 2 separates Sri Lanka, very rural, from Gabon, very urban. Their position on axis 1 is almost the same."
+],
+[
+314.5,
+"L'Algérie est à droite du centre, tout près de la Tunisie : au-dessus de la moyenne mondiale sur cet axe.",
+"Algeria is to the right of the centre, very close to Tunisia: above the world average on this axis."
+]
+]
+},
+{
+"t": 325.5,
+"fr": "Lire le cercle des corrélations",
+"en": "Reading the correlation circle",
+"b": [
+[
+325.5,
+"Que signifient les axes ? Chaque variable devient une flèche : sa corrélation avec l'axe 1 et avec l'axe 2.",
+"What do the axes mean? Each variable becomes an arrow: its correlation with axis 1 and with axis 2."
+],
+[
+337.0,
+"Vers la droite : revenu et espérance de vie. Vers la gauche : fécondité et mortalité. L'axe 1 les oppose.",
+"To the right: income and life expectancy. To the left: fertility and mortality. Axis 1 opposes them."
+],
+[
+348.0,
+"L'axe 2 dépend surtout de l'urbanisation. Les flèches frôlent toutes le cercle : elles sont bien représentées.",
+"Axis 2 depends mostly on urbanisation. All the arrows come close to the circle: they are well represented."
+]
+]
+},
+{
+"t": 359.5,
+"fr": "Les pièges",
+"en": "The pitfalls",
+"b": [
+[
+359.5,
+"Oublier de réduire : le revenu, compté en dollars, prend alors plus de 99,9 % du premier axe. Les autres variables disparaissent.",
+"Forgetting to scale: income, counted in dollars, then takes more than 99.9% of the first axis. The other variables vanish."
+],
+[
+371.5,
+"Oublier que l'ACP ne voit que les lignes droites. Sur un cercle, aucun axe n'est meilleur qu'un autre.",
+"Forgetting that PCA only sees straight lines. On a circle, no axis is better than another."
+],
+[
+383.0,
+"Et le nom d'un axe, comme « développement », est une interprétation. Ce n'est pas un résultat du calcul.",
+"And the name of an axis, like “development”, is an interpretation. It is not a result of the calculation."
+]
+]
+},
+{
+"t": 394.0,
+"fr": "À retenir",
+"en": "Key ideas",
+"b": [
+[
+394.0,
+"Un but : garder le plus de variance avec le moins d'axes.",
+"One goal: keep the most variance with the fewest axes."
+],
+[
+402.0,
+"Une preuve : les meilleurs axes sont les vecteurs propres de la matrice de covariance.",
+"One proof: the best axes are the eigenvectors of the covariance matrix."
+],
+[
+410.5,
+"Une lecture : la carte montre les individus, le cercle explique les axes.",
+"One reading: the map shows the individuals, the circle explains the axes."
+],
+[
+419.0,
+"Et vous, quel tableau aimeriez-vous transformer en carte ?",
+"And you, which table would you like to turn into a map?"
+]
+]
+}
+]
+},
+"054": {
+"dur": 423.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Voici 193 pays, sans aucune étiquette. Un ordinateur peut-il y trouver des familles, tout seul ?",
+"Here are 193 countries, with no labels at all. Can a computer find families among them, on its own?"
+],
+[
+9.0,
+"Oui. En répétant deux gestes très simples, jusqu'à ce que plus rien ne bouge.",
+"Yes. By repeating two very simple moves, until nothing moves any more."
+]
+]
+},
+{
+"t": 24.0,
+"fr": "Qu'est-ce qu'un bon groupe ?",
+"en": "What is a good group?",
+"b": [
+[
+24.0,
+"Un bon groupe rassemble des points proches les uns des autres, et loin des autres groupes.",
+"A good group gathers points that are close to each other, and far from the other groups."
+],
+[
+34.5,
+"Au milieu de chaque groupe, plaçons son centre : la moyenne des points. Puis mesurons les distances au carré.",
+"In the middle of each group, place its centre: the mean of the points. Then measure the squared distances."
+],
+[
+46.0,
+"Leur somme s'appelle l'inertie intra-groupe. Plus elle est petite, plus les groupes sont serrés.",
+"Their sum is called the within-group inertia. The smaller it is, the tighter the groups."
+]
+]
+},
+{
+"t": 56.5,
+"fr": "Les deux gestes de k-means",
+"en": "The two moves of k-means",
+"b": [
+[
+56.5,
+"On choisit le nombre de groupes, ici trois. On pose trois centres au hasard.",
+"Choose the number of groups, here three. Drop three centres at random."
+],
+[
+67.0,
+"Premier geste : chaque point rejoint le centre le plus proche. Second geste : chaque centre va au milieu de son groupe.",
+"First move: each point joins the nearest centre. Second move: each centre goes to the middle of its group."
+],
+[
+79.0,
+"Et l'on recommence. Les frontières glissent, l'inertie baisse. Quand plus rien ne change, c'est fini.",
+"Then start again. The borders slide, the inertia falls. When nothing changes any more, it is done."
+]
+]
+},
+{
+"t": 90.0,
+"fr": "À la main : six nombres",
+"en": "By hand: six numbers",
+"b": [
+[
+90.0,
+"Six valeurs : 2, 4, 6, 14, 16, 18. Deux centres mal placés, en 2 et en 4.",
+"Six values: 2, 4, 6, 14, 16, 18. Two badly placed centres, at 2 and 4."
+],
+[
+101.0,
+"Tour 1 : seul le 2 rejoint le premier centre. Les cinq autres ont pour moyenne 11,6 : le second centre s'y déplace.",
+"Round 1: only the 2 joins the first centre. The other five have a mean of 11.6: the second centre moves there."
+],
+[
+113.0,
+"Tour 2 : 4 et 6 changent de camp. Les moyennes deviennent 4 et 16.",
+"Round 2: 4 and 6 change sides. The means become 4 and 16."
+],
+[
+125.0,
+"Tour 3 : plus personne ne bouge. L'inertie est tombée de 444 à 16.",
+"Round 3: nobody moves any more. The inertia has fallen from 444 to 16."
+]
+]
+},
+{
+"t": 136.0,
+"fr": "La preuve : l'inertie ne peut que baisser",
+"en": "The proof: inertia can only fall",
+"b": [
+[
+136.0,
+"Premier geste : chaque point choisit le centre le plus proche. Sa distance diminue, ou reste égale.",
+"First move: each point picks the nearest centre. Its distance decreases, or stays the same."
+],
+[
+147.0,
+"Second geste : quel point c rend la somme des carrés minimale ? On dérive : c'est la moyenne.",
+"Second move: which point c makes the sum of squares smallest? Differentiate: it is the mean."
+],
+[
+159.5,
+"Les deux gestes font baisser l'inertie. Or il existe un nombre fini de partages : l'algorithme s'arrête toujours.",
+"Both moves lower the inertia. And there is a finite number of partitions: the algorithm always stops."
+]
+]
+},
+{
+"t": 171.0,
+"fr": "Une somme qui ne change jamais",
+"en": "A sum that never changes",
+"b": [
+[
+171.0,
+"Mesurons l'inertie totale, autour de la moyenne générale, 10. Sur nos six nombres : 232.",
+"Measure the total inertia, around the overall mean, 10. On our six numbers: 232."
+],
+[
+182.5,
+"Elle se coupe en deux : 16 à l'intérieur des groupes, 216 entre les groupes. C'est le théorème de Huygens.",
+"It splits in two: 16 inside the groups, 216 between the groups. This is Huygens' theorem."
+],
+[
+194.5,
+"Serrer les groupes, ou les éloigner : c'est donc la même chose. Ici, les groupes expliquent 93 % du total.",
+"Tightening the groups, or pushing them apart: it is the same thing. Here, the groups explain 93% of the total."
+]
+]
+},
+{
+"t": 205.5,
+"fr": "L'autre méthode : fusionner pas à pas",
+"en": "The other method: merging step by step",
+"b": [
+[
+205.5,
+"La classification hiérarchique part de l'inverse : chaque valeur est seule. Puis on fusionne les deux groupes les plus proches.",
+"Hierarchical clustering starts the other way round: each value is alone. Then we merge the two closest groups."
+],
+[
+217.0,
+"La méthode de Ward choisit la fusion qui coûte le moins d'inertie : 2, puis 2, puis 6, puis 6.",
+"Ward's method picks the merger that costs the least inertia: 2, then 2, then 6, then 6."
+],
+[
+229.0,
+"La dernière coûte 216 : un grand saut. Il faut couper juste avant, et l'on retrouve nos deux groupes.",
+"The last one costs 216: a big jump. We should cut just before, and we find our two groups again."
+],
+[
+241.0,
+"Et la somme des coûts, 2 + 2 + 6 + 6 + 216, redonne 232 : toute l'inertie.",
+"And the sum of the costs, 2 + 2 + 6 + 6 + 216, gives back 232: the whole inertia."
+]
+]
+},
+{
+"t": 251.0,
+"fr": "Combien de groupes ?",
+"en": "How many groups?",
+"b": [
+[
+251.0,
+"Revenons aux 193 pays et à leurs cinq indicateurs. Plus on ajoute de groupes, plus l'inertie baisse, toujours.",
+"Back to the 193 countries and their five indicators. The more groups we add, the more inertia falls, always."
+],
+[
+262.5,
+"On cherche le coude : l'endroit où ajouter un groupe n'apporte plus grand-chose. Ici, vers trois.",
+"We look for the elbow: the place where adding a group no longer brings much. Here, around three."
+],
+[
+273.5,
+"Un autre critère, la silhouette, préfère deux groupes. Il n'y a pas de réponse unique : on compare, puis on choisit.",
+"Another criterion, the silhouette, prefers two groups. There is no single answer: we compare, then we choose."
+]
+]
+},
+{
+"t": 285.5,
+"fr": "193 pays, trois familles",
+"en": "193 countries, three families",
+"b": [
+[
+285.5,
+"Lançons k-means avec trois centres. Le calcul se fait sur les cinq indicateurs ; la carte vient de l'ACP.",
+"Run k-means with three centres. The computation uses all five indicators; the map comes from PCA."
+],
+[
+296.5,
+"Tour après tour, les couleurs basculent, les centres glissent. Après une douzaine de tours, tout se fige.",
+"Round after round, the colours flip, the centres slide. After a dozen rounds, everything freezes."
+],
+[
+308.5,
+"Trois familles apparaissent, sans que l'on ait dit un seul mot sur les régions ni sur l'histoire.",
+"Three families appear, although we never said a single word about regions or history."
+]
+]
+},
+{
+"t": 320.0,
+"fr": "Le portrait des groupes",
+"en": "The portrait of the groups",
+"b": [
+[
+320.0,
+"L'ordinateur trouve les groupes, mais il ne les nomme pas. C'est à nous de lire leur portrait, ici avec les médianes.",
+"The computer finds the groups, but it does not name them. It is up to us to read their portrait, here with medians."
+],
+[
+332.0,
+"Du premier au troisième groupe, la mortalité infantile passe de 72 à 24, puis à 6 pour mille. Le revenu est multiplié par 35 environ.",
+"From the first to the third group, infant mortality goes from 72 to 24, then to 6 per thousand. Income is multiplied by about 35."
+],
+[
+344.0,
+"L'Algérie est dans le groupe du milieu, avec la Tunisie, la Chine et l'Inde.",
+"Algeria is in the middle group, with Tunisia, China and India."
+]
+]
+},
+{
+"t": 355.5,
+"fr": "Les pièges",
+"en": "The pitfalls",
+"b": [
+[
+355.5,
+"Un mauvais départ : deux centres se partagent un seul groupe, et restent bloqués. On relance donc depuis plusieurs départs.",
+"A bad start: two centres share a single group, and get stuck. So we run it again from several starts."
+],
+[
+367.5,
+"Des formes non rondes : k-means coupe toujours en ligne droite. Il ne voit pas les deux anneaux.",
+"Shapes that are not round: k-means always cuts along a straight line. It does not see the two rings."
+],
+[
+379.0,
+"Des méthodes en désaccord : avec deux groupes, k-means et Ward s'accordent à 96 % ; avec trois, à 64 % seulement.",
+"Methods that disagree: with two groups, k-means and Ward agree at 96%; with three, only at 64%."
+]
+]
+},
+{
+"t": 391.5,
+"fr": "À retenir",
+"en": "Key ideas",
+"b": [
+[
+391.5,
+"Deux gestes : rejoindre le centre le plus proche, puis le déplacer au milieu.",
+"Two moves: join the nearest centre, then move it to the middle."
+],
+[
+399.5,
+"Une garantie : à chaque tour, l'inertie baisse, et tout finit par s'arrêter.",
+"One guarantee: at every round, inertia falls, and everything ends up stopping."
+],
+[
+407.5,
+"Une prudence : le nombre de groupes et leur nom restent des choix humains.",
+"One caution: the number of groups and their names remain human choices."
+],
+[
+416.0,
+"Et vous, dans quelle famille un ordinateur vous rangerait-il ?",
+"And you, which family would a computer put you in?"
+]
+]
+}
+]
+},
+"101": {
+"dur": 436.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Voici 173 pays, sans aucune étiquette. Personne n'a dit à l'ordinateur ce qu'il doit chercher. Peut-il former des groupes tout seul ?",
+"Here are 173 countries, with no label at all. Nobody told the computer what to look for. Can it form groups on its own?"
+],
+[
+10.5,
+"Oui ! Avec deux gestes, répétés jusqu'à l'équilibre. C'est l'algorithme des k-moyennes, une idée des années 1950 toujours partout.",
+"Yes! With two moves, repeated until things settle. This is the k-means algorithm, an idea from the 1950s still everywhere."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Deux gestes, c'est tout",
+"en": "Two moves, that is all",
+"b": [
+[
+28.5,
+"On pose trois centres, même très mal. Premier geste : chaque point choisit le centre le plus proche. L'espace se découpe en territoires.",
+"We drop three centres, even very badly. First move: each point picks the nearest centre. Space is cut into territories."
+],
+[
+43.5,
+"Deuxième geste : chaque centre se déplace au milieu de ses points. Les frontières bougent, alors on recommence. Et tout se met en place.",
+"Second move: each centre shifts to the middle of its points. The borders move, so we start again. And everything falls into place."
+]
+]
+},
+{
+"t": 58.5,
+"fr": "À la main : le premier tour",
+"en": "By hand: the first round",
+"b": [
+[
+58.5,
+"Six points, deux groupes. On part très mal : les deux premiers points servent de centres. Chacun mesure sa distance au carré et choisit.",
+"Six points, two groups. We start very badly: the first two points serve as centres. Each one measures its squared distance and picks."
+],
+[
+74.0,
+"Le total vaut 180. On déplace les centres à la moyenne : (2 ; 5) et (5 ; 5). Le total tombe à 96. Rien n'est encore juste, mais tout s'améliore.",
+"The total is 180. We move the centres to the average: (2, 5) and (5, 5). The total falls to 96. Nothing is right yet, but everything improves."
+]
+]
+},
+{
+"t": 89.5,
+"fr": "À la main : jusqu'à l'équilibre",
+"en": "By hand: until it settles",
+"b": [
+[
+89.5,
+"Deuxième tour. Avec les nouveaux centres, deux points changent de camp. Le total descend à 78. Puis les centres glissent : 18.",
+"Second round. With the new centres, two points switch sides. The total goes down to 78. Then the centres slide: 18."
+],
+[
+105.0,
+"Troisième tour : plus personne ne bouge. L'algorithme s'arrête. De 180 à 18, en deux tours à peine, malgré un départ désastreux.",
+"Third round: nobody moves any more. The algorithm stops. From 180 to 18, in barely two rounds, despite a disastrous start."
+]
+]
+},
+{
+"t": 120.5,
+"fr": "Ce que l'on cherche à réduire",
+"en": "What we are trying to reduce",
+"b": [
+[
+120.5,
+"Ce total a un nom : l'inertie. C'est la somme des distances au carré entre chaque point et le centre de son groupe. Petite inertie, groupes serrés.",
+"This total has a name: inertia. It is the sum of squared distances between each point and the centre of its group. Small inertia, tight groups."
+],
+[
+136.0,
+"On pourrait essayer tous les partages possibles. Pour 100 points et 3 groupes, il y en a plus de 10 puissance 46 ! D'où les deux gestes.",
+"We could try every possible partition. For 100 points and 3 groups, there are more than 10 to the power 46! Hence the two moves."
+]
+]
+},
+{
+"t": 151.5,
+"fr": "La preuve : il s'arrête toujours",
+"en": "The proof: it always stops",
+"b": [
+[
+151.5,
+"Premier geste : chacun prend le centre le plus proche, donc le total ne peut que baisser. Deuxième geste : la moyenne est le meilleur centre possible.",
+"First move: each one takes the nearest centre, so the total can only go down. Second move: the mean is the best possible centre."
+],
+[
+167.5,
+"L'inertie ne remonte donc jamais. Et le nombre de partages est fini : on ne peut pas descendre sans fin. L'algorithme s'arrête, c'est certain.",
+"So inertia never goes back up. And the number of partitions is finite: we cannot go down forever. The algorithm stops, for certain."
+]
+]
+},
+{
+"t": 183.5,
+"fr": "Piège 1 : un mauvais départ",
+"en": "Trap 1: a bad start",
+"b": [
+[
+183.5,
+"S'arrêter n'est pas réussir. Ici, cinq groupes évidents. Mais avec ce départ, un centre avale deux groupes, et deux autres se partagent un seul.",
+"Stopping is not succeeding. Here, five obvious groups. But with this start, one centre swallows two groups, and two others share a single one."
+],
+[
+199.0,
+"Départ au hasard : 41 % d'échecs. Avec des centres choisis éloignés, la méthode k-means++ : 12 %. Remède : relancer plusieurs fois.",
+"Random start: 41% failures. With centres chosen far apart, the k-means++ method: 12%. The cure: restart several times."
+]
+]
+},
+{
+"t": 214.5,
+"fr": "Combien de groupes ?",
+"en": "How many groups?",
+"b": [
+[
+214.5,
+"K, c'est vous qui le choisissez. Plus il y a de groupes, plus l'inertie baisse : avec un centre par point, elle vaut zéro. Elle ne peut donc pas décider.",
+"K is for you to choose. The more groups, the lower the inertia: with one centre per point, it is zero. So it cannot decide."
+],
+[
+230.0,
+"On cherche plutôt le coude : l'endroit où un groupe de plus n'apporte presque rien. Ici, il saute aux yeux : trois.",
+"Instead we look for the elbow: the point where one more group adds almost nothing. Here, it is plain to see: three."
+]
+]
+},
+{
+"t": 245.5,
+"fr": "La silhouette",
+"en": "The silhouette",
+"b": [
+[
+245.5,
+"Un second juge : la silhouette. Pour chaque point, on compare a, sa distance moyenne à son groupe, et b, sa distance au groupe voisin.",
+"A second judge: the silhouette. For each point, we compare a, its average distance to its own group, and b, its distance to the neighbouring group."
+],
+[
+261.0,
+"Proche de 1 : bien à sa place. Proche de 0 : sur la frontière. On retient le K dont la moyenne est la plus haute : encore trois, avec 0,67.",
+"Close to 1: well placed. Close to 0: on the border. We keep the K with the highest average: again three, with 0.67."
+]
+]
+},
+{
+"t": 276.5,
+"fr": "Le vrai cas : 173 pays",
+"en": "The real case: 173 countries",
+"b": [
+[
+276.5,
+"Quatre indicateurs de 2010 : richesse par habitant, espérance de vie, fécondité, mortalité infantile. Mais attention aux unités !",
+"Four indicators from 2010: wealth per person, life expectancy, fertility, infant mortality. But beware the units!"
+],
+[
+292.0,
+"En données brutes, les dollars écrasent tout : 99,999 % de la dispersion. On met donc chaque variable à la même échelle : moyenne 0, écart type 1.",
+"In raw data, dollars crush everything: 99.999% of the spread. So we put every variable on the same scale: mean 0, standard deviation 1."
+]
+]
+},
+{
+"t": 307.5,
+"fr": "Trois groupes de pays",
+"en": "Three groups of countries",
+"b": [
+[
+307.5,
+"Avec K = 3 : 44 pays, richesse médiane 376 $ et mortalité infantile de 65 ‰. Puis 52 pays, 1 537 $ et 26 ‰. Enfin 77 pays, 9 591 $ et 8 ‰.",
+"With K = 3: 44 countries, median wealth $376 and infant mortality of 65‰. Then 52 countries, $1,537 and 26‰. Finally 77 countries, $9,591 and 8‰."
+],
+[
+323.0,
+"L'Algérie est dans le groupe du milieu, avec le Maroc, l'Inde ou le Vietnam. Ses plus proches voisins : l'Équateur, le Paraguay et le Maroc.",
+"Algeria is in the middle group, with Morocco, India and Vietnam. Its closest neighbours: Ecuador, Paraguay and Morocco."
+]
+]
+},
+{
+"t": 338.5,
+"fr": "Et si l'on change K ?",
+"en": "What if we change K?",
+"b": [
+[
+338.5,
+"Avec deux groupes, l'Algérie rejoint la France et le Japon ! Avec quatre, elle se retrouve ailleurs. Le même pays, trois compagnies différentes.",
+"With two groups, Algeria joins France and Japan! With four, it ends up elsewhere. The same country, three different sets of company."
+],
+[
+354.0,
+"La silhouette préfère K = 2, mais la courbe n'a pas de coude net. Les pays forment un continuum : les frontières viennent de nous, pas de la nature.",
+"The silhouette prefers K = 2, but the curve has no clear elbow. Countries form a continuum: the borders come from us, not from nature."
+]
+]
+},
+{
+"t": 369.5,
+"fr": "Il trouve toujours quelque chose",
+"en": "It always finds something",
+"b": [
+[
+369.5,
+"Dernier piège. À gauche, du pur hasard : aucun groupe. L'algorithme en trouve pourtant trois, bien propres. Il ne sait pas dire non.",
+"One last trap. On the left, pure chance: no groups at all. Yet the algorithm finds three, nice and tidy. It cannot say no."
+],
+[
+384.5,
+"À droite, deux croissants évidents pour l'œil. Il les coupe mal : un point sur cinq se trompe de camp. Il ne connaît que les groupes ronds.",
+"On the right, two crescents obvious to the eye. It cuts them badly: one point in five is on the wrong side. It only knows round groups."
+]
+]
+},
+{
+"t": 399.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+399.5,
+"Choisir le centre le plus proche, déplacer le centre, recommencer.",
+"Pick the nearest centre, move the centre, start again."
+],
+[
+409.0,
+"L'inertie ne remonte jamais : l'algorithme s'arrête toujours.",
+"Inertia never goes back up: the algorithm always stops."
+],
+[
+418.5,
+"Trois réflexes : même échelle, plusieurs départs, et se méfier de K.",
+"Three reflexes: same scale, several starts, and be wary of K."
+],
+[
+428.0,
+"Et vous, dans quel groupe vous rangerait-on ?",
+"And you, which group would they put you in?"
+]
+]
+}
+]
+},
+"055": {
+"dur": 447.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Voici 193 pays. La mortalité des nourrissons y est-elle élevée, ou faible ?",
+"Here are 193 countries. Is infant mortality there high, or low?"
+],
+[
+9.5,
+"Une machine peut le deviner, en posant quelques questions simples, puis en faisant voter toute une forêt.",
+"A machine can guess it, by asking a few simple questions, and then by letting a whole forest vote."
+]
+]
+},
+{
+"t": 27.0,
+"fr": "Une suite de questions",
+"en": "A chain of questions",
+"b": [
+[
+27.0,
+"Première question : le revenu par habitant est-il inférieur à 1 545 dollars ? Si oui, on annonce : élevée.",
+"First question: is income per person below 1,545 dollars? If yes, the answer is: high."
+],
+[
+38.5,
+"Sinon, deuxième question : y a-t-il plus de 3,1 enfants par femme ? Si oui, élevée. Sinon, faible.",
+"If not, second question: are there more than 3.1 children per woman? If yes, high. If not, low."
+],
+[
+50.5,
+"Faisons descendre l'Algérie. Revenu : 4 473 dollars. Fécondité : 2,1. Réponse : faible. Et c'est exact.",
+"Let Algeria go down the tree. Income: 4,473 dollars. Fertility: 2.1. Answer: low. And that is correct."
+]
+]
+},
+{
+"t": 62.0,
+"fr": "Mesurer le désordre",
+"en": "Measuring disorder",
+"b": [
+[
+62.0,
+"Un groupe est pur si tout le monde s'y ressemble. Tirons deux billes au hasard : sont-elles de couleurs différentes ?",
+"A group is pure if everyone in it is alike. Draw two marbles at random: do they have different colours?"
+],
+[
+73.5,
+"Avec une part p de billes corail, cette chance vaut deux fois p, fois un moins p : c'est l'indice de Gini.",
+"With a share p of coral marbles, this chance is two times p, times one minus p: this is the Gini index."
+],
+[
+85.0,
+"Il est nul quand le groupe est pur, et maximal, un demi, quand le mélange est parfait.",
+"It is zero when the group is pure, and largest, one half, when the mix is perfect."
+]
+]
+},
+{
+"t": 96.0,
+"fr": "À la main : dix emprunteurs",
+"en": "By hand: ten borrowers",
+"b": [
+[
+96.0,
+"Dix emprunteurs, rangés par revenu. Quatre n'ont pas remboursé. Le désordre de départ vaut 0,48.",
+"Ten borrowers, sorted by income. Four did not repay. The starting disorder is 0.48."
+],
+[
+107.5,
+"Coupons après le troisième. À gauche, tout est pur. À droite, un seul défaut sur sept. Moyenne pondérée : 0,17.",
+"Cut after the third. On the left, all pure. On the right, one default out of seven. Weighted mean: 0.17."
+],
+[
+119.5,
+"Coupons plutôt après le cinquième. À gauche : quatre sur cinq. À droite : zéro. Moyenne pondérée : 0,16.",
+"Cut after the fifth instead. On the left: four out of five. On the right: zero. Weighted mean: 0.16."
+],
+[
+131.5,
+"La machine essaie toutes les coupes, et garde la meilleure. Le désordre est tombé de 0,48 à 0,16.",
+"The machine tries every cut, and keeps the best one. Disorder has fallen from 0.48 to 0.16."
+]
+]
+},
+{
+"t": 142.5,
+"fr": "La preuve : couper n'aggrave jamais",
+"en": "The proof: a cut never makes it worse",
+"b": [
+[
+142.5,
+"Le désordre G est une courbe en cloche. Plaçons les deux groupes : 0,8 à gauche, et 0 à droite.",
+"Disorder G is a dome-shaped curve. Place the two groups: 0.8 on the left, and 0 on the right."
+],
+[
+154.0,
+"La part d'avant la coupe est la moyenne pondérée des deux : 0,4. Et le désordre d'après se lit sur la corde.",
+"The share before the cut is the weighted mean of the two: 0.4. And the disorder after the cut lies on the chord."
+],
+[
+166.0,
+"Or une corde passe toujours sous une courbe concave. Le gain, ici 0,32, n'est donc jamais négatif.",
+"And a chord always lies below a concave curve. So the gain, here 0.32, is never negative."
+]
+]
+},
+{
+"t": 178.0,
+"fr": "Sur 193 pays : chercher la meilleure coupe",
+"en": "On 193 countries: searching for the best cut",
+"b": [
+[
+178.0,
+"La machine essaie tous les seuils de revenu. Le désordre est le plus bas à 1 545 dollars : il passe de 0,46 à 0,18.",
+"The machine tries every income threshold. Disorder is lowest at 1,545 dollars: it goes from 0.46 to 0.18."
+],
+[
+190.0,
+"Elle essaie aussi tous les seuils de fécondité. Le meilleur, 3,05 enfants, laisse 0,21. Le revenu gagne.",
+"It also tries every fertility threshold. The best one, 3.05 children, leaves 0.21. Income wins."
+],
+[
+202.0,
+"Puis elle recommence dans chaque morceau. Coupe après coupe, l'arbre pousse tout seul.",
+"Then it starts again inside each piece. Cut after cut, the tree grows by itself."
+]
+]
+},
+{
+"t": 213.0,
+"fr": "Le piège : apprendre par cœur",
+"en": "The trap: learning by heart",
+"b": [
+[
+213.0,
+"Laissons l'arbre pousser jusqu'au bout. Sur les pays qu'il a vus, il ne se trompe plus jamais : 100 %.",
+"Let the tree grow to the very end. On the countries it has seen, it is never wrong any more: 100%."
+],
+[
+225.0,
+"Mais sur des pays nouveaux, son score plafonne vers 87 %. Les petites cases ne sont que du hasard.",
+"But on new countries, its score stays around 87%. The tiny boxes are nothing but chance."
+],
+[
+237.0,
+"On appelle cela le surapprentissage : réciter la leçon, sans l'avoir comprise.",
+"This is called overfitting: reciting the lesson without having understood it."
+]
+]
+},
+{
+"t": 247.5,
+"fr": "Un arbre est fragile",
+"en": "A tree is fragile",
+"b": [
+[
+247.5,
+"Retirons 193 pays au hasard, avec remise, et refaisons l'arbre. Puis encore. Les cases changent à chaque fois.",
+"Draw 193 countries at random again, with replacement, and rebuild the tree. And again. The boxes change every time."
+],
+[
+259.5,
+"Sur 300 tirages, la première question porte sur le revenu dans 86 % des cas. Mais le seuil bouge, de 1 530 à 2 770 dollars.",
+"Over 300 draws, the first question is about income in 86% of cases. But the threshold moves, from 1,530 to 2,770 dollars."
+],
+[
+272.0,
+"Un arbre seul est donc un juge nerveux : quelques pays de plus ou de moins, et il change d'avis.",
+"So a single tree is a nervous judge: a few countries more or less, and it changes its mind."
+]
+]
+},
+{
+"t": 282.5,
+"fr": "Une forêt qui vote",
+"en": "A forest that votes",
+"b": [
+[
+282.5,
+"Alors, gardons tous ces arbres ! Chacun apprend sur son propre tirage, où 37 % des pays manquent en moyenne.",
+"So let us keep all these trees! Each one learns on its own draw, where 37% of the countries are missing on average."
+],
+[
+295.0,
+"À chaque question, la variable est aussi tirée au hasard. Les arbres deviennent ainsi plus différents.",
+"At each question, the variable is also chosen at random. This makes the trees more different from one another."
+],
+[
+307.0,
+"Pour répondre, la forêt vote. Un arbre, dix, trois cents : les cases s'effacent, et une frontière douce apparaît.",
+"To answer, the forest votes. One tree, ten, three hundred: the boxes fade, and a smooth border appears."
+]
+]
+},
+{
+"t": 319.5,
+"fr": "Pourquoi la moyenne est plus sage",
+"en": "Why the average is wiser",
+"b": [
+[
+319.5,
+"Chaque arbre a une variance σ². Deux arbres se ressemblent un peu : leur corrélation est rho.",
+"Each tree has a variance σ². Two trees are a little alike: their correlation is rho."
+],
+[
+331.0,
+"La variance de la moyenne additionne toutes les cases de ce tableau : B cases sur la diagonale, et B fois B − 1 ailleurs.",
+"The variance of the mean adds up all the cells of this table: B cells on the diagonal, and B times B − 1 elsewhere."
+],
+[
+343.5,
+"Plus la forêt grandit, plus le terme orange fond. Il reste le plancher rho σ² : d'où l'intérêt d'arbres différents.",
+"The larger the forest, the more the orange term melts away. What remains is the floor rho σ²: hence the need for different trees."
+]
+]
+},
+{
+"t": 356.0,
+"fr": "Le verdict sur des pays nouveaux",
+"en": "The verdict on new countries",
+"b": [
+[
+356.0,
+"Toujours répondre « faible » : 64 %. Un arbre seul : 87 %. La forêt : 89 %. Le gain est réel, mais modeste.",
+"Always answering “low”: 64%. A single tree: 87%. The forest: 89%. The gain is real, but modest."
+],
+[
+368.0,
+"Pour l'Algérie, seuls 22 arbres sur 100, parmi ceux qui ne l'ont pas vue, répondent « élevée ».",
+"For Algeria, only 22 trees out of 100, among those that have not seen it, answer “high”."
+],
+[
+379.5,
+"Les erreurs instruisent aussi. L'Azerbaïdjan et l'Afrique du Sud ont une mortalité plus forte que leur revenu ne l'annonce.",
+"Errors teach us too. Azerbaijan and South Africa have a higher mortality than their income suggests."
+]
+]
+},
+{
+"t": 391.5,
+"fr": "Les limites",
+"en": "The limits",
+"b": [
+[
+391.5,
+"Hors des données, la forêt ne sait que répéter : sa prévision devient plate, même si la tendance continue.",
+"Outside the data, the forest can only repeat: its forecast goes flat, even if the trend goes on."
+],
+[
+403.5,
+"Et prédire n'est pas expliquer. Un seuil de revenu sépare les pays, mais il ne prouve pas une cause.",
+"And predicting is not explaining. An income threshold separates the countries, but it does not prove a cause."
+]
+]
+},
+{
+"t": 415.5,
+"fr": "À retenir",
+"en": "Key ideas",
+"b": [
+[
+415.5,
+"Un arbre pose des questions qui rendent les groupes plus purs.",
+"A tree asks questions that make the groups purer."
+],
+[
+423.5,
+"Une forêt fait la moyenne d'arbres différents : la variance baisse.",
+"A forest averages different trees: the variance falls."
+],
+[
+431.5,
+"Une prudence : juger toujours sur des données nouvelles.",
+"One caution: always judge on new data."
+],
+[
+439.5,
+"Et vous, feriez-vous confiance à un seul expert, ou au vote de trois cents ?",
+"And you, would you trust a single expert, or the vote of three hundred?"
+]
+]
+}
+]
+},
+"100": {
+"dur": 435.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Un élève faible se trompe souvent. Mais cent élèves faibles, chacun corrigeant les fautes du précédent ? Ils deviennent redoutables.",
+"A weak student is often wrong. But a hundred weak students, each fixing the mistakes of the last? They become formidable."
+],
+[
+10.5,
+"C'est le principe du gradient boosting, l'une des méthodes les plus utilisées sur les tableaux de données. Voyons pourquoi cela marche.",
+"This is the principle of gradient boosting, one of the most widely used methods on data tables. Let us see why it works."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Un arbre minuscule",
+"en": "A tiny tree",
+"b": [
+[
+28.5,
+"Notre élève faible est un arbre à une seule question : x est-il plus petit que ce seuil ? À gauche, une réponse. À droite, une autre. C'est tout.",
+"Our weak student is a tree with a single question: is x smaller than this threshold? On the left, one answer. On the right, another. That is all."
+],
+[
+43.5,
+"Il essaie toutes les coupures et garde celle qui réduit le plus l'erreur. Le résultat reste grossier : une simple marche d'escalier.",
+"It tries every cut and keeps the one that reduces the error most. The result remains crude: a single stair step."
+]
+]
+},
+{
+"t": 58.5,
+"fr": "À la main : le premier tour",
+"en": "By hand: the first round",
+"b": [
+[
+58.5,
+"Quatre points : 4, 6, 14, 20. Départ : la moyenne, 11. Erreurs : − 7, − 5, + 3, + 9. L'arbre coupe au milieu : − 6 à gauche, + 6 à droite.",
+"Four points: 4, 6, 14, 20. Start: the average, 11. Errors: −7, −5, +3, +9. The tree cuts in the middle: −6 on the left, +6 on the right."
+],
+[
+74.0,
+"On n'avance que de moitié : − 3 et + 3. La prévision devient 8, 8, 14, 14. L'erreur totale au carré tombe de 164 à 56.",
+"We only go half way: −3 and +3. The forecast becomes 8, 8, 14, 14. The total squared error falls from 164 to 56."
+]
+]
+},
+{
+"t": 89.5,
+"fr": "À la main : les tours suivants",
+"en": "By hand: the next rounds",
+"b": [
+[
+89.5,
+"Nouvelles erreurs : − 4, − 2, 0, + 6. Le deuxième arbre s'en occupe et coupe ailleurs : il isole le dernier point. Erreur : 56 devient 20.",
+"New errors: −4, −2, 0, +6. The second tree takes care of them and cuts elsewhere: it isolates the last point. Error: 56 becomes 20."
+],
+[
+105.0,
+"Troisième arbre : 20 devient 8. Prévision : 6, 6, 14, 18, pour une réalité de 4, 6, 14, 20. Trois arbres minuscules ont fait l'essentiel.",
+"Third tree: 20 becomes 8. Forecast: 6, 6, 14, 18, against a reality of 4, 6, 14, 20. Three tiny trees did most of the work."
+]
+]
+},
+{
+"t": 120.5,
+"fr": "Une équipe de cent arbres",
+"en": "A team of a hundred trees",
+"b": [
+[
+120.5,
+"Répétons l'opération. En bas, les erreurs : au départ, elles dessinent une vague. Chaque arbre en rabote un morceau. La vague s'aplatit.",
+"Let us repeat the operation. Below, the errors: at first, they draw a wave. Each tree shaves off a piece. The wave flattens."
+],
+[
+135.5,
+"Cent marches grossières, additionnées, dessinent une courbe souple. Personne n'a dit au modèle quelle forme chercher : il l'a trouvée seul.",
+"A hundred crude steps, added together, draw a supple curve. Nobody told the model what shape to look for: it found it alone."
+]
+]
+},
+{
+"t": 150.5,
+"fr": "Pourquoi « gradient » ?",
+"en": "Why “gradient”?",
+"b": [
+[
+150.5,
+"Écrivons la perte d'un point : la moitié de l'erreur au carré. Dans quel sens bouger la prévision F pour descendre le plus vite ? On dérive.",
+"Let us write the loss of one point: half the squared error. Which way should we move the forecast F to descend fastest? We differentiate."
+],
+[
+166.0,
+"Surprise : l'opposé du gradient, c'est l'erreur elle-même ! Corriger les fautes, c'est donc descendre la pente. L'arbre indique la direction.",
+"Surprise: the opposite of the gradient is the error itself! So fixing mistakes means walking down the slope. The tree points the way."
+]
+]
+},
+{
+"t": 181.5,
+"fr": "L'algorithme en quatre lignes",
+"en": "The algorithm in four lines",
+"b": [
+[
+181.5,
+"Partir de la moyenne. Calculer les erreurs. Ajuster un petit arbre sur ces erreurs. Ajouter une fraction de cet arbre. Recommencer.",
+"Start from the average. Compute the errors. Fit a small tree on these errors. Add a fraction of that tree. Start again."
+],
+[
+197.0,
+"Et la recette est générale : changez la perte, et vous changez le problème. Erreur absolue, classement, oui ou non… le gradient s'occupe du reste.",
+"And the recipe is general: change the loss, and you change the problem. Absolute error, ranking, yes or no… the gradient takes care of the rest."
+]
+]
+},
+{
+"t": 212.5,
+"fr": "La preuve : l'erreur ne remonte jamais",
+"en": "The proof: the error never goes up",
+"b": [
+[
+212.5,
+"Dans une feuille de n points, dont l'erreur moyenne vaut r, on retire eta fois r. Développons le carré : tout se simplifie.",
+"In a leaf of n points, whose average error is r, we remove eta times r. Let us expand the square: everything simplifies."
+],
+[
+228.5,
+"Entre 0 et 2, eta (2 − eta) est positif : chaque arbre fait baisser l'erreur. Notre exemple : 0,75 × 144 = 108, et 164 − 108 = 56. Exact !",
+"Between 0 and 2, eta (2 − eta) is positive: every tree lowers the error. Our example: 0.75 × 144 = 108, and 164 − 108 = 56. Exactly!"
+]
+]
+},
+{
+"t": 244.5,
+"fr": "Petits pas ou grands pas ?",
+"en": "Small steps or big steps?",
+"b": [
+[
+244.5,
+"Avec un pas entier, on apprend vite… et on se met vite à copier le bruit. L'erreur, mesurée contre la vraie courbe, touche son minimum à 16 arbres.",
+"With a full step, we learn fast… and soon start copying the noise. The error, measured against the true curve, bottoms out at 16 trees."
+],
+[
+259.5,
+"Avec un pas de 0,3, il faut 94 arbres, mais on descend plus bas. Un pas de 0,05 est encore plus prudent, et bien plus long. Patience paie.",
+"With a step of 0.3, it takes 94 trees, but we go lower. A step of 0.05 is even more cautious, and much slower. Patience pays."
+]
+]
+},
+{
+"t": 274.5,
+"fr": "Le vrai cas : le prix des diamants",
+"en": "The real case: diamond prices",
+"b": [
+[
+274.5,
+"Dix mille diamants pour apprendre, dix mille autres pour l'examen. Quatre indices : le poids, la taille, la couleur, la pureté. À gauche, l'examen.",
+"Ten thousand diamonds to learn, ten thousand others for the exam. Four clues: weight, cut, colour, clarity. On the left, the exam."
+],
+[
+290.0,
+"Avec un arbre, les prévisions restent toutes proches. Avec vingt, elles s'étirent. Avec quatre cents, elles se posent sur la diagonale : prévu = réel.",
+"With one tree, the forecasts all stay close together. With twenty, they stretch out. With four hundred, they settle on the diagonal: forecast = actual."
+]
+]
+},
+{
+"t": 305.5,
+"fr": "Le verdict",
+"en": "The verdict",
+"b": [
+[
+305.5,
+"Une régression linéaire brute se trompe de 49 %. Un seul arbre : 22 %. Le boosting : 7,8 %. L'écart est spectaculaire.",
+"A plain linear regression is off by 49%. A single tree: 22%. Boosting: 7.8%. The gap is spectacular."
+],
+[
+321.0,
+"Mais soyons justes : la même régression, avec des logarithmes bien choisis, tombe à 11 %. Un bon économètre fait déjà l'essentiel du chemin.",
+"But let us be fair: the same regression, with well-chosen logarithms, drops to 11%. A good econometrician already goes most of the way."
+]
+]
+},
+{
+"t": 336.5,
+"fr": "Piège 1 : trop d'arbres",
+"en": "Trap 1: too many trees",
+"b": [
+[
+336.5,
+"Revenons aux 546 maisons de la valeur de Shapley. Sur les données connues, l'erreur descend sans fin, jusqu'à 3 900 $. Magnifique ?",
+"Back to the 546 houses of the Shapley value video. On known data, the error falls endlessly, down to $3,900. Magnificent?"
+],
+[
+352.0,
+"Sur des maisons cachées, elle remonte après 32 arbres. Le modèle apprend par cœur. Remède : s'arrêter au creux, grâce à la validation croisée.",
+"On hidden houses, it climbs back after 32 trees. The model is learning by heart. The cure: stop in the valley, thanks to cross-validation."
+]
+]
+},
+{
+"t": 367.5,
+"fr": "Piège 2 : sortir de la carte",
+"en": "Trap 2: leaving the map",
+"b": [
+[
+367.5,
+"N'apprenons qu'avec les diamants d'un carat ou moins. Dans cette zone, la prévision colle à la réalité. Et pour les plus gros ?",
+"Let us learn only from diamonds of one carat or less. In that zone, the forecast hugs reality. What about bigger ones?"
+],
+[
+383.0,
+"La courbe devient plate ! Un arbre ne sait que répéter ce qu'il a déjà vu. Au-delà de 1,5 carat : 12 600 $ en réalité, 4 500 $ prévus.",
+"The curve goes flat! A tree can only repeat what it has already seen. Beyond 1.5 carats: $12,600 in reality, $4,500 forecast."
+]
+]
+},
+{
+"t": 398.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+398.5,
+"Chaque petit arbre apprend les erreurs des précédents.",
+"Each small tree learns the errors of the previous ones."
+],
+[
+408.0,
+"Corriger les erreurs, c'est descendre le gradient, à petits pas.",
+"Fixing errors is descending the gradient, in small steps."
+],
+[
+417.5,
+"Deux pièges : trop d'arbres, et sortir de la zone apprise.",
+"Two traps: too many trees, and leaving the learned zone."
+],
+[
+427.0,
+"Et vous, quelle erreur corrigez-vous aujourd'hui ?",
+"And you, which mistake are you fixing today?"
+]
+]
+}
+]
+},
+"076": {
+"dur": 429.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Les mêmes points, trois courbes. L'une est trop rigide. Une autre se tortille pour passer presque partout.",
+"The same points, three curves. One is too rigid. Another wriggles to go almost everywhere."
+],
+[
+10.5,
+"Laquelle prédira le mieux le prochain point ? Ni la plus simple, ni la plus savante. Voici pourquoi.",
+"Which one will best predict the next point? Neither the simplest, nor the cleverest. Here is why."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Bien réviser n'est pas bien prédire",
+"en": "Fitting well is not predicting well",
+"b": [
+[
+28.5,
+"Sur les points connus, plus la courbe est souple, plus l'erreur baisse : 0,55, puis 0,43, puis 0,36. Tentant !",
+"On the known points, the more flexible the curve, the lower the error: 0.55, then 0.43, then 0.36. Tempting!"
+],
+[
+43.0,
+"Arrivent vingt nouveaux points. Erreurs : 0,55, 0,39 et 0,48. La courbe souple avait appris le bruit par cœur.",
+"Twenty new points arrive. Errors: 0.55, 0.39 and 0.48. The flexible curve had learned the noise by heart."
+]
+]
+},
+{
+"t": 58.0,
+"fr": "À la main : le modèle rigide",
+"en": "By hand: the rigid model",
+"b": [
+[
+58.0,
+"La vérité vaut 10. Un modèle rigide, ajusté sur quatre échantillons, prédit 6, 7, 8, 7. En moyenne : 7.",
+"The truth is 10. A rigid model, fitted on four samples, predicts 6, 7, 8, 7. On average: 7."
+],
+[
+72.0,
+"Il vise à côté de 3 : c'est le biais. Il varie très peu : variance 0,5. Erreur : 9 + 0,5 = 9,5.",
+"It aims 3 off target: that is the bias. It varies very little: variance 0.5. Error: 9 + 0.5 = 9.5."
+]
+]
+},
+{
+"t": 87.0,
+"fr": "À la main : souple, puis équilibré",
+"en": "By hand: flexible, then balanced",
+"b": [
+[
+87.0,
+"Un modèle très souple prédit 4, 16, 14, 6. En moyenne 10 : aucun biais ! Mais il s'affole. Variance : 26.",
+"A very flexible model predicts 4, 16, 14, 6. On average 10: no bias! But it panics. Variance: 26."
+],
+[
+101.5,
+"Un modèle intermédiaire prédit 7, 11, 10, 8. Un peu de biais, un peu de variance : 1 + 2,5 = 3,5. Le meilleur des trois.",
+"An intermediate model predicts 7, 11, 10, 8. A little bias, a little variance: 1 + 2.5 = 3.5. The best of the three."
+]
+]
+},
+{
+"t": 116.5,
+"fr": "Quatre archers",
+"en": "Four archers",
+"b": [
+[
+116.5,
+"Imaginez des archers. Le biais : viser à côté. La variance : trembler. Ce sont deux défauts différents.",
+"Picture archers. Bias: aiming off target. Variance: shaking. They are two different flaws."
+],
+[
+130.5,
+"Un modèle simple est cet archer calme, mais mal réglé. Un modèle souple vise juste… et tremble. L'idéal est rarement disponible.",
+"A simple model is this archer: calm, but badly aligned. A flexible model aims right… and shakes. The ideal is rarely available."
+]
+]
+},
+{
+"t": 144.5,
+"fr": "La preuve (1) : l'erreur se coupe en deux",
+"en": "The proof (1): the error splits in two",
+"b": [
+[
+144.5,
+"Notons m la prédiction moyenne. On écrit l'écart en deux étapes : de la prédiction à m, puis de m à la vérité.",
+"Call m the average prediction. Write the gap in two steps: from the prediction to m, then from m to the truth."
+],
+[
+159.5,
+"On développe le carré. Le double produit s'annule, car les écarts à la moyenne se compensent. Reste variance plus biais au carré.",
+"Expand the square. The cross term vanishes, since gaps to the average cancel out. What remains: variance plus squared bias."
+]
+]
+},
+{
+"t": 174.5,
+"fr": "La preuve (2) : chaque paramètre coûte",
+"en": "The proof (2): every parameter has a cost",
+"b": [
+[
+174.5,
+"Aux moindres carrés, l'ajustement est une projection sur p directions. Dans chacune, on capte aussi un peu de bruit : σ².",
+"With least squares, fitting is a projection onto p directions. Along each one, we also catch some noise: σ²."
+],
+[
+189.5,
+"Réparti sur n points : variance = σ²p/n. Une droite, 2 paramètres : 0,016. Avec 13 paramètres : 0,104. Six fois et demie plus !",
+"Spread over n points: variance = σ²p/n. A straight line, 2 parameters: 0.016. With 13 parameters: 0.104. Six and a half times more!"
+]
+]
+},
+{
+"t": 204.5,
+"fr": "Refaire le monde trente fois",
+"en": "Replaying the world thirty times",
+"b": [
+[
+204.5,
+"Trente échantillons, trente ajustements. Les droites se ressemblent toutes… et ratent toutes la vraie courbe, en vert.",
+"Thirty samples, thirty fits. The straight lines all look alike… and all miss the true curve, in green."
+],
+[
+219.0,
+"À 13 paramètres, la moyenne est presque parfaite, mais chaque courbe est folle. À 4 paramètres : presque juste, presque stable.",
+"With 13 parameters, the average is almost perfect, but each curve is wild. With 4 parameters: almost right, almost steady."
+]
+]
+},
+{
+"t": 234.0,
+"fr": "La courbe en U",
+"en": "The U-shaped curve",
+"b": [
+[
+234.0,
+"Rendons le modèle plus souple. Le biais s'effondre. La variance monte tout droit. Leur somme dessine un U.",
+"Make the model more flexible. The bias collapses. The variance climbs in a straight line. Their sum draws a U."
+],
+[
+248.5,
+"Le creux est à 4 paramètres : erreur 0,036. À gauche, on manque le signal. À droite, on apprend le bruit.",
+"The bottom is at 4 parameters: error 0.036. On the left, we miss the signal. On the right, we learn the noise."
+]
+]
+},
+{
+"t": 262.5,
+"fr": "L'erreur qui ment",
+"en": "The error that lies",
+"b": [
+[
+262.5,
+"Sur les points connus, l'erreur descend toujours. Elle flatte le modèle de σ²p/n. La vraie erreur, elle, paie σ²p/n de plus.",
+"On known points, the error always goes down. It flatters the model by σ²p/n. The true error pays σ²p/n more."
+],
+[
+277.0,
+"L'écart entre les deux vaut 2σ²p/n. Se noter sur ses propres données, c'est corriger sa propre copie.",
+"The gap between them is 2σ²p/n. Grading yourself on your own data is marking your own exam."
+]
+]
+},
+{
+"t": 291.5,
+"fr": "Le remède : la validation croisée",
+"en": "The cure: cross-validation",
+"b": [
+[
+291.5,
+"Cachons un point. Ajustons sur les autres. Puis demandons à la courbe de deviner le point caché.",
+"Hide one point. Fit on the others. Then ask the curve to guess the hidden point."
+],
+[
+305.5,
+"Recommençons pour chaque point. La moyenne des erreurs estime la vraie erreur, sans connaître la vérité.",
+"Repeat for every point. The average of the errors estimates the true error, without knowing the truth."
+],
+[
+319.5,
+"Un raccourci évite même de refaire les calculs. Ici, le minimum tombe sur 4 paramètres : le bon choix !",
+"A shortcut even avoids redoing the fits. Here, the minimum falls on 4 parameters: the right choice!"
+]
+]
+},
+{
+"t": 333.5,
+"fr": "Le vrai cas : un choc de moto",
+"en": "The real case: a motorcycle crash",
+"b": [
+[
+333.5,
+"Un essai de casque : 133 mesures de l'accélération de la tête, en 58 millisecondes. Quelle courbe faire passer ?",
+"A helmet test: 133 measurements of head acceleration, within 58 milliseconds. Which curve should go through?"
+],
+[
+348.0,
+"Avec 2 paramètres, une droite absurde. Avec 9, le choc et le rebond apparaissent. Avec 40, la courbe poursuit le bruit.",
+"With 2 parameters, an absurd line. With 9, the impact and the rebound appear. With 40, the curve chases the noise."
+]
+]
+},
+{
+"t": 363.0,
+"fr": "Le verdict de la validation",
+"en": "The verdict of validation",
+"b": [
+[
+363.0,
+"On cache chaque mesure à son tour. L'erreur de validation part de 46,5, plonge à 23,1, puis remonte à 26,9.",
+"We hide each measurement in turn. The validation error starts at 46.5, dives to 23.1, then climbs back to 26.9."
+],
+[
+377.5,
+"Le creux est à 9 paramètres, mais de 8 à 14, c'est presque pareil. À égalité, préférez le plus simple.",
+"The bottom is at 9 parameters, but from 8 to 14, it is almost the same. When tied, prefer the simplest."
+]
+]
+},
+{
+"t": 392.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+392.5,
+"Une idée : se tromper par rigidité, c'est le biais. Se tromper par nervosité, c'est la variance.",
+"One idea: being wrong through stiffness is bias. Being wrong through nervousness is variance."
+],
+[
+402.0,
+"Un calcul : chaque paramètre ajoute σ²/n à la variance.",
+"One computation: every parameter adds σ²/n to the variance."
+],
+[
+411.5,
+"Un réflexe : juger un modèle sur des données qu'il n'a jamais vues.",
+"One reflex: judge a model on data it has never seen."
+],
+[
+421.0,
+"Et vous, votre dernier modèle a-t-il compris… ou récité ?",
+"And you, did your last model understand… or recite?"
+]
+]
+}
+]
+},
+"098": {
+"dur": 433.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Un élève connaît toutes les réponses du livre. Zéro faute ! Mais il a tout appris par cœur. Que vaudra-t-il le jour de l'examen ?",
+"A student knows every answer in the book. Zero mistakes! But they learned it all by heart. How will they do on exam day?"
+],
+[
+10.5,
+"Les modèles font pareil. Leur erreur sur les données connues ne prouve rien. Il faut une épreuve honnête : des questions jamais vues.",
+"Models do the same. Their error on known data proves nothing. We need an honest exam: questions never seen before."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Apprendre par cœur",
+"en": "Learning by heart",
+"b": [
+[
+28.5,
+"Un modèle extrême : pour prévoir, il copie le point le plus proche. Sa courbe passe par tous les points. Erreur sur ce qu'il connaît : zéro.",
+"An extreme model: to predict, it copies the nearest point. Its curve goes through every point. Error on what it knows: zero."
+],
+[
+43.5,
+"Arrivent de nouveaux points, issus du même monde. La courbe zigzague, elle a copié le bruit. L'erreur réelle est loin d'être nulle.",
+"Now come new points, from the same world. The curve zigzags: it has copied the noise. The real error is far from zero."
+]
+]
+},
+{
+"t": 58.5,
+"fr": "L'idée : chacun son tour",
+"en": "The idea: everyone takes a turn",
+"b": [
+[
+58.5,
+"On découpe les données en blocs. On en cache un, le modèle apprend sur les autres, puis il passe l'examen sur le bloc caché.",
+"We split the data into blocks. We hide one, the model learns on the others, then it takes the exam on the hidden block."
+],
+[
+73.5,
+"On recommence en changeant de bloc. À la fin, chaque donnée a servi de test une seule fois, et aucune n'a été vue avant son examen.",
+"We start again with another block. In the end, every data point has served as a test exactly once, and none was seen before its exam."
+]
+]
+},
+{
+"t": 88.5,
+"fr": "À la main : le par cœur",
+"en": "By hand: learning by heart",
+"b": [
+[
+88.5,
+"Six points, trois blocs de deux. Pour chaque bloc caché, le modèle copie le point visible le plus proche. En x = 4, il copie 1 : la réalité est 5.",
+"Six points, three blocks of two. For each hidden block, the model copies the nearest visible point. At x = 4, it copies 1: reality is 5."
+],
+[
+104.0,
+"Total des erreurs au carré : 1 + 1 + 16 + 0 + 9 + 9 = 36, soit 6 en moyenne. Pourtant, sur les points connus, il affichait zéro.",
+"Total of squared errors: 1 + 1 + 16 + 0 + 9 + 9 = 36, or 6 on average. Yet on the known points it showed zero."
+]
+]
+},
+{
+"t": 119.5,
+"fr": "À la main : la droite",
+"en": "By hand: the straight line",
+"b": [
+[
+119.5,
+"Même épreuve pour une simple droite. À chaque tour, on la recalcule sans le bloc caché. Elle bouge à peine, et ses erreurs restent petites.",
+"Same exam for a simple straight line. At each round, we recompute it without the hidden block. It barely moves, and its errors stay small."
+],
+[
+135.0,
+"Total : 1 + 4 + 1 + 1 + 4 + 1 = 12, soit 2 en moyenne. La droite faisait plus d'erreurs sur les points connus, mais elle prévoit trois fois mieux.",
+"Total: 1 + 4 + 1 + 1 + 4 + 1 = 12, or 2 on average. The line made more errors on the known points, but it predicts three times better."
+]
+]
+},
+{
+"t": 150.5,
+"fr": "La preuve : un raccourci étonnant",
+"en": "The proof: a surprising shortcut",
+"b": [
+[
+150.5,
+"Cachons un seul point à la fois. Ajoutons-le ensuite exactement sur la droite prévue sans lui : la droite ne bouge pas. C'est toute l'astuce.",
+"Let us hide one point at a time. Then add it back exactly on the line predicted without it: the line does not move. That is the whole trick."
+],
+[
+166.5,
+"On en tire l'erreur cachée sans rien recalculer. Comme h est entre 0 et 1, elle dépasse toujours l'erreur affichée : l'examen est plus dur que le livre.",
+"This gives the hidden error without recomputing. As h lies between 0 and 1, it exceeds the displayed error: the exam is harder than the book."
+]
+]
+},
+{
+"t": 182.5,
+"fr": "Vérifions sur un monde connu",
+"en": "Checking on a known world",
+"b": [
+[
+182.5,
+"Trois cents mondes fabriqués, donc la vraie erreur est connue. On règle le nombre de voisins à copier : un seul, c'est le par cœur.",
+"Three hundred made-up worlds, so the true error is known. We tune the number of neighbours to copy: just one is learning by heart."
+],
+[
+197.5,
+"L'erreur affichée flatte le par cœur : elle préfère un voisin. La validation croisée suit la vérité et trouve le bon réglage : neuf, contre dix.",
+"The displayed error flatters learning by heart. Cross-validation follows the truth and finds the right setting: nine, against ten."
+]
+]
+},
+{
+"t": 212.5,
+"fr": "Le vrai cas : richesse et santé",
+"en": "The real case: wealth and health",
+"b": [
+[
+212.5,
+"142 pays en 2007. En bas, le revenu par habitant ; en hauteur, l'espérance de vie. Pour prévoir, on copie les pays au revenu voisin.",
+"142 countries in 2007. Across, income per person; upwards, life expectancy. To predict, we copy the countries with a similar income."
+],
+[
+227.5,
+"Avec un voisin, la courbe s'affole. Avec cent, elle ne voit plus rien. Entre les deux, il y a un bon réglage. Mais lequel ?",
+"With one neighbour, the curve goes wild. With one hundred, it sees nothing. In between lies a good setting. But which one?"
+]
+]
+},
+{
+"t": 242.5,
+"fr": "Le verdict",
+"en": "The verdict",
+"b": [
+[
+242.5,
+"L'erreur affichée part de zéro et ne fait que monter. La validation croisée, elle, dessine un creux : le minimum est à 17 voisins.",
+"The displayed error starts from zero and only goes up. Cross-validation, for its part, draws a valley: the minimum is at 17 neighbours."
+],
+[
+258.0,
+"Le par cœur se trompe de 9,7 ans, le bon réglage de 7,2 ans. Et surprise : une simple droite fait aussi bien. Le plus simple suffit.",
+"Learning by heart is off by 9.7 years, the right setting by 7.2 years. And a surprise: a simple straight line does just as well. Simple is enough."
+]
+]
+},
+{
+"t": 273.5,
+"fr": "Piège 1 : regarder avant l'examen",
+"en": "Trap 1: peeking before the exam",
+"b": [
+[
+273.5,
+"Mille variables, toutes du pur hasard. On garde les dix plus corrélées avec y, puis on valide. Miracle : l'erreur chute de 48 % !",
+"A thousand variables, all pure luck. We keep the ten most correlated with y, then validate. A miracle: the error drops by 48%!"
+],
+[
+289.0,
+"Faux ! Le tri avait déjà vu les réponses de l'examen. Refaisons le tri à chaque tour, sans le bloc caché : l'erreur dépasse 1. Rien à prévoir.",
+"Wrong! The sorting had already seen the exam answers. Let us redo the sorting at each round: the error exceeds 1. Nothing to predict."
+]
+]
+},
+{
+"t": 304.5,
+"fr": "Piège 2 : mélanger le temps",
+"en": "Trap 2: shuffling time",
+"b": [
+[
+304.5,
+"Le prix du pétrole, de 1987 à 2026. En mélangeant les mois, le modèle copie les deux dates voisines, avant et après. Erreur : 5 % seulement !",
+"The price of oil, from 1987 to 2026. When we shuffle the months, the model copies the two nearest dates, before and after. Error: only 5%!"
+],
+[
+320.0,
+"Mais qui connaît le mois prochain pour deviner ce mois-ci ? Le futur a soufflé la réponse. En vraie prévision, à un an, l'erreur est de 30 %.",
+"But who knows next month when guessing this month? The future whispered the answer. In a real forecast, one year ahead, the error is 30%."
+]
+]
+},
+{
+"t": 335.5,
+"fr": "La bonne méthode : avancer",
+"en": "The right method: move forward",
+"b": [
+[
+335.5,
+"Pour le temps, la règle est simple : on apprend sur le passé, on teste sur la suite, puis on avance d'un cran. Jamais l'inverse.",
+"For time, the rule is simple: we learn from the past, we test on what follows, then we move one step forward. Never the reverse."
+],
+[
+351.0,
+"On mesure alors la vraie difficulté : 9 % d'erreur à un mois, 22 % à six mois, 30 % à un an. Moins flatteur, mais honnête.",
+"We then measure the true difficulty: 9% error at one month, 22% at six months, 30% at one year. Less flattering, but honest."
+]
+]
+},
+{
+"t": 366.5,
+"fr": "Mode d'emploi",
+"en": "User guide",
+"b": [
+[
+366.5,
+"Quatre règles. Mélanger si les données sont indépendantes. Cinq ou dix blocs suffisent. Tout refaire à chaque tour. Respecter le temps.",
+"Four rules. Shuffle if the data are independent. Five or ten blocks are enough. Redo everything at each round. Respect time."
+],
+[
+381.5,
+"Et gardez un dernier lot, jamais ouvert avant la fin. Car à force d'essayer cent modèles, on finit par apprendre l'examen lui aussi.",
+"And keep one last set, never opened before the end. Because after trying a hundred models, you end up learning the exam as well."
+]
+]
+},
+{
+"t": 396.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+396.5,
+"Zéro erreur sur les données connues ne prouve rien.",
+"Zero error on known data proves nothing."
+],
+[
+406.0,
+"La validation croisée teste chaque donnée sans l'avoir vue.",
+"Cross-validation tests every data point without having seen it."
+],
+[
+415.5,
+"Deux pièges : trier avant de découper, et mélanger le temps.",
+"Two traps: sorting before splitting, and shuffling time."
+],
+[
+425.0,
+"Votre modèle a-t-il compris, ou appris par cœur ?",
+"Has your model understood, or learned by heart?"
+]
+]
+}
+]
+},
+"056": {
+"dur": 462.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Cette courbe passe par tous les points. Elle connaît le passé par cœur. Lui confieriez-vous l'avenir ?",
+"This curve goes through every point. It knows the past by heart. Would you trust it with the future?"
+],
+[
+9.5,
+"Ajoutons un petit frein aux coefficients. La courbe se calme, et retrouve la vraie tendance.",
+"Let us add a small brake on the coefficients. The curve calms down, and finds the true trend."
+]
+]
+},
+{
+"t": 27.0,
+"fr": "Le problème : des variables jumelles",
+"en": "The problem: twin variables",
+"b": [
+[
+27.0,
+"Deux variables évoluent presque ensemble : leur corrélation est de 0,98. Laquelle explique vraiment y ?",
+"Two variables move almost together: their correlation is 0.98. Which one really explains y?"
+],
+[
+38.5,
+"Les vrais coefficients sont 1 et 1. Mais à chaque nouvel échantillon, les moindres carrés sautent d'un bout à l'autre.",
+"The true coefficients are 1 and 1. But with each new sample, least squares jumps from one end to the other."
+],
+[
+50.5,
+"Leur somme est bien connue, leur partage non. L'erreur est une longue vallée, presque plate.",
+"Their sum is well known, but not how it is shared. The error is a long valley, almost flat."
+]
+]
+},
+{
+"t": 62.5,
+"fr": "L'idée : faire payer les gros coefficients",
+"en": "The idea: make large coefficients pay",
+"b": [
+[
+62.5,
+"On ne minimise plus l'erreur seule. On ajoute une amende, proportionnelle à la taille des coefficients.",
+"We no longer minimise the error alone. We add a fine, proportional to the size of the coefficients."
+],
+[
+74.0,
+"Ridge taxe les carrés. Lasso taxe les valeurs absolues. Le réglage lambda fixe le prix.",
+"Ridge taxes the squares. Lasso taxes the absolute values. The setting lambda fixes the price."
+],
+[
+85.0,
+"Quand lambda monte, le minimum de la somme glisse vers zéro.",
+"When lambda goes up, the minimum of the sum slides towards zero."
+]
+]
+},
+{
+"t": 96.5,
+"fr": "À la main : trois points",
+"en": "By hand: three points",
+"b": [
+[
+96.5,
+"Trois points centrés. Somme des xy : 5. Somme des x² : 2. Les moindres carrés donnent 2,5.",
+"Three centred points. Sum of xy: 5. Sum of x²: 2. Least squares gives 2.5."
+],
+[
+108.0,
+"Avec lambda égal à 2 : Ridge ajoute 2 en bas, et trouve 1,25. Lasso retire 1 en haut, et trouve 2.",
+"With lambda equal to 2: Ridge adds 2 at the bottom, and finds 1.25. Lasso removes 1 at the top, and finds 2."
+],
+[
+120.0,
+"Avec lambda égal à 10 : Ridge garde 0,42. Lasso tombe exactement à zéro.",
+"With lambda equal to 10: Ridge keeps 0.42. Lasso falls to exactly zero."
+]
+]
+},
+{
+"t": 132.0,
+"fr": "La preuve : un petit biais peut aider",
+"en": "The proof: a small bias can help",
+"b": [
+[
+132.0,
+"Prenons le cas le plus simple : une seule variable. Ridge rétrécit l'estimation : il ajoute un biais, mais réduit la variance.",
+"Take the simplest case: a single variable. Ridge shrinks the estimate: it adds bias, but reduces variance."
+],
+[
+144.0,
+"À lambda = 0, le biais au carré part à plat, alors que la variance descend déjà. L'erreur totale baisse forcément.",
+"At lambda = 0, the squared bias starts flat, while the variance is already going down. The total error must fall."
+],
+[
+156.5,
+"Il existe donc toujours un lambda positif qui bat les moindres carrés. Ici, l'erreur est divisée par deux.",
+"So there is always a positive lambda that beats least squares. Here, the error is cut in half."
+]
+]
+},
+{
+"t": 168.5,
+"fr": "Pourquoi le Lasso met à zéro",
+"en": "Why the Lasso sets to zero",
+"b": [
+[
+168.5,
+"La valeur absolue a une pointe en zéro. À droite de zéro, la pente du coût vaut lambda moins deux fois Sxy.",
+"The absolute value has a kink at zero. Just right of zero, the slope of the cost is lambda minus two times Sxy."
+],
+[
+180.5,
+"Tant que cette pente est négative, le minimum est plus loin. Dès que lambda atteint 10, elle devient positive ou nulle.",
+"As long as this slope is negative, the minimum is further away. Once lambda reaches 10, it becomes positive or zero."
+],
+[
+192.5,
+"Le minimum reste alors collé en zéro. Avec Ridge, pas de pointe : on s'approche de zéro sans jamais l'atteindre.",
+"The minimum then stays stuck at zero. With Ridge, no kink: we get close to zero without ever reaching it."
+]
+]
+},
+{
+"t": 204.5,
+"fr": "La même idée en image",
+"en": "The same idea in a picture",
+"b": [
+[
+204.5,
+"Deux coefficients. Les moindres carrés visent le point corail. Mais le budget est limité : un disque, ou un losange.",
+"Two coefficients. Least squares aims at the coral point. But the budget is limited: a disc, or a diamond."
+],
+[
+216.0,
+"Faisons grandir les courbes d'erreur égale. La solution est le premier contact avec le budget.",
+"Let the curves of equal error grow. The solution is the first contact with the budget."
+],
+[
+228.0,
+"Le disque est rond : le contact se fait hors des axes. Le losange a des coins : ici, il touche en b₁ = 0.",
+"The disc is round: contact happens off the axes. The diamond has corners: here, it touches at b₁ = 0."
+]
+]
+},
+{
+"t": 240.0,
+"fr": "Le vrai monde : 19 termes, 60 pays",
+"en": "The real world: 19 terms, 60 countries",
+"b": [
+[
+240.0,
+"Prévoir l'espérance de vie des femmes avec le revenu, la fécondité, la ville, leurs puissances et leurs croisements : 19 termes.",
+"Predict women's life expectancy from income, fertility, city share, their powers and their products: 19 terms."
+],
+[
+252.5,
+"Avec 60 pays seulement, les moindres carrés donnent des coefficients énormes, qui se compensent : +24, −22, +17…",
+"With only 60 countries, least squares gives huge coefficients that cancel out: +24, −22, +17…"
+],
+[
+264.5,
+"Augmentons lambda. Un à un, le Lasso éteint les termes inutiles. Il en reste cinq, dont le revenu et la fécondité.",
+"Let us raise lambda. One by one, the Lasso switches off useless terms. Five remain, including income and fertility."
+]
+]
+},
+{
+"t": 276.5,
+"fr": "Deux chemins vers zéro",
+"en": "Two paths to zero",
+"b": [
+[
+276.5,
+"Suivons chaque coefficient quand lambda augmente. À gauche, Ridge : tous rétrécissent, aucun ne disparaît.",
+"Follow each coefficient as lambda increases. On the left, Ridge: all shrink, none disappears."
+],
+[
+288.5,
+"À droite, Lasso : les chemins tombent sur zéro l'un après l'autre. Le modèle choisit ses variables.",
+"On the right, Lasso: the paths hit zero one after another. The model chooses its variables."
+]
+]
+},
+{
+"t": 300.5,
+"fr": "Choisir lambda : la validation croisée",
+"en": "Choosing lambda: cross-validation",
+"b": [
+[
+300.5,
+"Quel prix fixer ? On coupe les 60 pays en dix paquets. On apprend sur neuf, on juge sur le dixième, et on tourne.",
+"Which price to set? Split the 60 countries into ten packs. Learn on nine, judge on the tenth, and rotate."
+],
+[
+312.5,
+"Sur les pays appris, l'erreur ne fait que monter avec lambda. Sur les pays jugés, elle descend, puis remonte.",
+"On the countries used to learn, the error only goes up with lambda. On those used to judge, it falls, then rises."
+],
+[
+325.0,
+"Le creux donne le bon réglage : lambda ≈ 32. Assez de frein, mais pas trop.",
+"The bottom gives the right setting: lambda is about 32. Enough brake, but not too much."
+]
+]
+},
+{
+"t": 335.5,
+"fr": "Le verdict sur 133 pays nouveaux",
+"en": "The verdict on 133 new countries",
+"b": [
+[
+335.5,
+"Répétons cent fois ce découpage. Erreur médiane : 7,9 ans pour les moindres carrés, 6,0 pour Ridge, 5,5 pour Lasso.",
+"Repeat this split a hundred times. Median error: 7.9 years for least squares, 6.0 for Ridge, 5.5 for Lasso."
+],
+[
+347.5,
+"Restons honnêtes : un modèle simple, avec les trois variables de départ, fait 5,4. Le Lasso a retrouvé cette simplicité.",
+"Let us be honest: a simple model, with just the three starting variables, gets 5.4. The Lasso found that simplicity again."
+]
+]
+},
+{
+"t": 360.0,
+"fr": "Un cas célèbre : l'emploi américain",
+"en": "A famous case: US employment",
+"b": [
+[
+360.0,
+"États-Unis, 1947 à 1962 : seize années, six variables presque jumelles. Selon les moindres carrés, l'effet du PNB est négatif !",
+"United States, 1947 to 1962: sixteen years, six near-twin variables. According to least squares, the effect of GNP is negative!"
+],
+[
+372.5,
+"Retirons une seule année, tour à tour : ce coefficient va de −2,0 à −8,2. Avec Ridge, il reste entre 1,1 et 1,2.",
+"Remove a single year, one at a time: this coefficient goes from −2.0 to −8.2. With Ridge, it stays between 1.1 and 1.2."
+],
+[
+385.0,
+"Mais attention : ici, Ridge ne prévoit pas mieux l'année retirée : 0,50 contre 0,42. Il stabilise, sans tout améliorer.",
+"But beware: here, Ridge does not predict the removed year better: 0.50 against 0.42. It stabilises, but does not improve everything."
+]
+]
+},
+{
+"t": 397.5,
+"fr": "Les précautions",
+"en": "The precautions",
+"b": [
+[
+397.5,
+"Un : mettre les variables à la même échelle. Sinon, l'amende dépend des unités, dollars ou milliers de dollars.",
+"One: put the variables on the same scale. Otherwise the fine depends on the units, dollars or thousands of dollars."
+],
+[
+408.5,
+"Deux : les coefficients sont biaisés exprès. Les tests t habituels ne s'appliquent plus directement.",
+"Two: the coefficients are biased on purpose. The usual t tests no longer apply directly."
+],
+[
+419.5,
+"Trois : entre deux jumelles, le Lasso en garde souvent une seule. Ce choix n'est pas une preuve de cause.",
+"Three: between two twins, the Lasso often keeps only one. That choice is not a proof of cause."
+]
+]
+},
+{
+"t": 430.5,
+"fr": "À retenir",
+"en": "Key ideas",
+"b": [
+[
+430.5,
+"Ridge rétrécit tous les coefficients. Il calme les variables jumelles.",
+"Ridge shrinks all the coefficients. It calms twin variables."
+],
+[
+438.5,
+"Lasso en met certains exactement à zéro. Il choisit.",
+"Lasso sets some of them to exactly zero. It chooses."
+],
+[
+446.5,
+"Une règle : un petit biais peut acheter une grande stabilité.",
+"One rule: a small bias can buy a lot of stability."
+],
+[
+454.5,
+"Et vous, que préférez-vous : un modèle parfait sur hier, ou utile pour demain ?",
+"And you, which do you prefer: a model perfect on yesterday, or useful for tomorrow?"
+]
+]
+}
+]
+},
+"077": {
+"dur": 427.5,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Trouver son plus proche voisin ? Facile sur un plan. Facile dans un cube.",
+"Finding your nearest neighbor? Easy on a plane. Easy in a cube."
+],
+[
+10.5,
+"Mais avec mille variables, le voisin le plus proche est presque aussi loin que le plus éloigné.",
+"But with a thousand variables, the nearest neighbor is almost as far as the farthest."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Cent points se perdent",
+"en": "One hundred points get lost",
+"b": [
+[
+28.5,
+"Cent points sur une ligne coupée en 10 cases : 10 par case. Sur un carré, 100 cases : il n'en reste qu'un par case.",
+"One hundred points on a line cut into 10 cells: 10 per cell. On a square, 100 cells: only one per cell is left."
+],
+[
+43.0,
+"Dans un cube, 1 000 cases : au moins 9 sur 10 sont vides. Avec 10 variables, il y a dix milliards de cases.",
+"In a cube, 1,000 cells: at least 9 out of 10 are empty. With 10 variables, there are ten billion cells."
+]
+]
+},
+{
+"t": 57.5,
+"fr": "À la main : attraper 10 % des points",
+"en": "By hand: catching 10% of the points",
+"b": [
+[
+57.5,
+"Points répartis au hasard. Pour en attraper 10 % sur une ligne, il suffit de 10 % du côté. Sur un carré : √0,1, soit 32 %.",
+"Points spread at random. To catch 10% on a line, 10% of the side is enough. On a square: √0.1, that is 32%."
+],
+[
+72.0,
+"Dans un cube : 46 %. Avec 10 variables : 79 %. Avec 100 : 98 %. Le « voisinage » couvre presque tout !",
+"In a cube: 46%. With 10 variables: 79%. With 100: 98%. The “neighborhood” covers almost everything!"
+]
+]
+},
+{
+"t": 86.5,
+"fr": "À la main : tout est dans l'écorce",
+"en": "By hand: everything is in the peel",
+"b": [
+[
+86.5,
+"Pelons une fine écorce : on garde 90 % de chaque côté. Il reste 0,9 sur une ligne, 0,81 sur un carré, 0,73 dans un cube.",
+"Peel off a thin skin: keep 90% of each side. What remains is 0.9 on a line, 0.81 on a square, 0.73 in a cube."
+],
+[
+101.0,
+"Avec 10 variables : 35 %. Avec 50 : 0,5 %. Presque tous les points sont au bord : chacun est extrême quelque part.",
+"With 10 variables: 35%. With 50: 0.5%. Almost every point is near the edge: everyone is extreme somewhere."
+]
+]
+},
+{
+"t": 115.5,
+"fr": "La boule qui disparaît",
+"en": "The vanishing ball",
+"b": [
+[
+115.5,
+"Le disque remplit 79 % du carré. La boule, seulement 52 % du cube.",
+"The disk fills 79% of the square. The ball, only 52% of the cube."
+],
+[
+129.5,
+"En dimension 10 : 0,25 %. Les points « proches du centre » n'existent presque plus. Tout le volume est parti dans les coins.",
+"In dimension 10: 0.25%. Points “close to the center” almost no longer exist. All the volume has moved into the corners."
+]
+]
+},
+{
+"t": 143.5,
+"fr": "La preuve (1) : une seule variable",
+"en": "The proof (1): a single variable",
+"b": [
+[
+143.5,
+"Tirons U et V au hasard entre 0 et 1. Leur écart t a la densité 2(1 − t). On calcule la moyenne de t² : 1/6.",
+"Draw U and V at random between 0 and 1. Their gap t has density 2(1 − t). Compute the mean of t²: 1/6."
+],
+[
+158.5,
+"Même calcul pour t⁴ : 1/15. La variance vaut 1/15 − 1/36 = 7/180. Pour une variable, la distance est donc très incertaine.",
+"Same computation for t⁴: 1/15. The variance is 1/15 − 1/36 = 7/180. For one variable, the distance is thus very uncertain."
+]
+]
+},
+{
+"t": 173.0,
+"fr": "La preuve (2) : on additionne",
+"en": "The proof (2): adding them up",
+"b": [
+[
+173.0,
+"La distance au carré additionne d termes indépendants. Sa moyenne grandit comme d. Son écart-type, seulement comme √d.",
+"The squared distance adds up d independent terms. Its mean grows like d. Its standard deviation, only like √d."
+],
+[
+188.0,
+"Rapport : 1,18 divisé par √d. À 100 variables : 12 %. À 1 000 : 4 %. Toutes les distances deviennent presque égales.",
+"Ratio: 1.18 divided by √d. At 100 variables: 12%. At 1,000: 4%. All distances become almost equal."
+]
+]
+},
+{
+"t": 203.0,
+"fr": "Voir les distances se figer",
+"en": "Watching distances freeze",
+"b": [
+[
+203.0,
+"Prenons 500 points et mesurons vingt mille distances. En dimension 2, il y a des proches et des lointains.",
+"Take 500 points and measure twenty thousand distances. In dimension 2, some are close, some are far."
+],
+[
+217.5,
+"Ajoutons des variables : 10, 100, 1 000. La cloche se resserre autour d'une seule valeur. La distance ne dit plus rien.",
+"Add variables: 10, 100, 1,000. The bell tightens around a single value. Distance no longer says anything."
+]
+]
+},
+{
+"t": 232.5,
+"fr": "Le plus proche, le plus loin",
+"en": "The nearest, the farthest",
+"b": [
+[
+232.5,
+"Pour chaque point : distance du plus proche divisée par celle du plus éloigné. En dimension 2, le rapport vaut 2 %.",
+"For each point: distance to the nearest divided by the distance to the farthest. In dimension 2, the ratio is 2%."
+],
+[
+247.0,
+"Dimension 10 : 28 %. Dimension 100 : 71 %. Dimension 1 000 : 90 %. Le mot « voisin » perd son sens.",
+"Dimension 10: 28%. Dimension 100: 71%. Dimension 1,000: 90%. The word “neighbor” loses its meaning."
+]
+]
+},
+{
+"t": 261.5,
+"fr": "Pourquoi c'est grave",
+"en": "Why it matters",
+"b": [
+[
+261.5,
+"150 fleurs d'iris, trois espèces. Entre deux espèces, l'écart utile vaut environ 8,6 en distance au carré. Il ne bouge pas.",
+"150 iris flowers, three species. Between species, the useful gap is about 8.6 in squared distance. It does not move."
+],
+[
+276.5,
+"Chaque variable inutile ajoute du brouillard : √(8q). Dès 10 variables inutiles, le brouillard dépasse le signal.",
+"Every useless variable adds fog: √(8q). From 10 useless variables on, the fog exceeds the signal."
+]
+]
+},
+{
+"t": 291.5,
+"fr": "Le vrai cas : reconnaître un iris",
+"en": "The real case: recognizing an iris",
+"b": [
+[
+291.5,
+"Quatre mesures par fleur. On devine l'espèce en regardant ses cinq plus proches voisines. Résultat : 95 % de réussite.",
+"Four measurements per flower. We guess the species from its five nearest neighbors. Result: 95% success."
+],
+[
+305.5,
+"Ajoutons des colonnes de pur hasard. Les voisines choisies sautent partout, et changent d'espèce.",
+"Add columns of pure chance. The chosen neighbors jump all over, and switch species."
+],
+[
+319.5,
+"La fleur n'a pas changé. Les bonnes mesures sont toujours là. Elles sont noyées.",
+"The flower has not changed. The good measurements are still there. They are drowned."
+]
+]
+},
+{
+"t": 333.0,
+"fr": "La chute",
+"en": "The fall",
+"b": [
+[
+333.0,
+"Sans hasard : 95 %. Avec 10 colonnes inutiles : 82 %. Avec 100 : 61 %. Avec 1 000 : 42 %.",
+"Without chance: 95%. With 10 useless columns: 82%. With 100: 61%. With 1,000: 42%."
+],
+[
+347.5,
+"Répondre au hasard donnerait 33 %. Ajouter des variables n'est donc jamais gratuit : il faut plus de données, ou un tri.",
+"Guessing at random would give 33%. So adding variables is never free: we need more data, or a selection."
+]
+]
+},
+{
+"t": 361.5,
+"fr": "Les remèdes",
+"en": "The cures",
+"b": [
+[
+361.5,
+"Premier remède : trier. On note chaque variable, on garde les quatre meilleures. Même avec 1 000 intruses : 95 % !",
+"First cure: select. Score every variable, keep the four best. Even with 1,000 intruders: 95%!"
+],
+[
+376.0,
+"Second remède : compresser. Les vraies données remplissent rarement tout l'espace. Elles vivent sur une surface bien plus petite.",
+"Second cure: compress. Real data rarely fill the whole space. They live on a much smaller surface."
+]
+]
+},
+{
+"t": 391.0,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+391.0,
+"Une idée : en grande dimension, l'espace est vide, et tout le monde est loin.",
+"One idea: in high dimension, space is empty, and everyone is far away."
+],
+[
+400.5,
+"Un calcul : la dispersion relative des distances fond comme 1/√d.",
+"One computation: the relative spread of distances melts like 1/√d."
+],
+[
+410.0,
+"Un réflexe : avant d'ajouter une variable, demander ce qu'elle apporte.",
+"One reflex: before adding a variable, ask what it brings."
+],
+[
+419.5,
+"Et vous, combien de vos variables sont du brouillard ?",
+"And you, how many of your variables are fog?"
+]
+]
+}
+]
+},
+"099": {
+"dur": 435.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Alice, Bachir et Chloé gagnent ensemble 36 000 $. Seule, Chloé ne gagne rien, mais sans elle, l'équipe perd gros. Qui mérite combien ?",
+"Alice, Bachir and Chloe earn $36,000 together. Alone, Chloe would earn nothing. But without her, the team loses a lot. Who deserves what?"
+],
+[
+11.0,
+"En 1953, Lloyd Shapley trouve une réponse mathématique. Aujourd'hui, elle sert aussi à expliquer les décisions des intelligences artificielles.",
+"In 1953, Lloyd Shapley found a mathematical answer. Today, it is also used to explain the decisions of artificial intelligence."
+]
+]
+},
+{
+"t": 29.5,
+"fr": "Tout dépend du groupe",
+"en": "It all depends on the group",
+"b": [
+[
+29.5,
+"Notons ce que gagne chaque groupe possible, en milliers. A seul : 12. B seul : 6. C seule : 0. Puis les paires, et l'équipe complète : 36.",
+"Let us write what each possible group earns, in thousands. A alone: 12. B alone: 6. C alone: 0. Then the pairs, and the full team: 36."
+],
+[
+45.0,
+"Seule, C ne vaut rien. Avec A, elle apporte 6. Avec A et B réunis, elle apporte 12. Sa contribution dépend de qui est déjà là.",
+"Alone, C is worth nothing. With A, she brings 6. With A and B together, she brings 12. Her contribution depends on who is already there."
+]
+]
+},
+{
+"t": 60.5,
+"fr": "L'ordre d'arrivée",
+"en": "The order of arrival",
+"b": [
+[
+60.5,
+"L'idée de Shapley : les associés arrivent un par un. Chacun reçoit ce que son arrivée ajoute. Ici, l'ordre A, B, C : 12, puis 12, puis 12.",
+"Shapley's idea: partners arrive one by one. Each receives what their arrival adds. Here, the order A, B, C: 12, then 12, then 12."
+],
+[
+75.5,
+"Changeons d'ordre : C, B, A. Cette fois 0, puis 12, puis 24. Arriver tard paie plus ! Un seul ordre serait donc injuste.",
+"Let us change the order: C, B, A. This time 0, then 12, then 24. Arriving late pays more! So a single order would be unfair."
+]
+]
+},
+{
+"t": 90.5,
+"fr": "À la main : les six ordres",
+"en": "By hand: the six orders",
+"b": [
+[
+90.5,
+"Trois personnes, donc six ordres possibles. Pour chacun, on note ce que chaque arrivée ajoute. Chaque ligne fait toujours 36.",
+"Three people, so six possible orders. For each, we write down what each arrival adds. Every row always makes 36."
+],
+[
+106.0,
+"On fait la moyenne de chaque colonne : A reçoit 18, B reçoit 12, C reçoit 6. Total : 36. Rien ne manque, rien ne dépasse.",
+"We take the average of each column: A gets 18, B gets 12, C gets 6. Total: 36. Nothing missing, nothing left over."
+]
+]
+},
+{
+"t": 121.5,
+"fr": "La formule",
+"en": "The formula",
+"b": [
+[
+121.5,
+"La formule générale dit la même chose. Les crochets : ce que i ajoute au groupe S. La fraction : la part des ordres où S arrive juste avant lui.",
+"The general formula says the same thing. The brackets: what i adds to group S. The fraction: the share of orders where S arrives just before them."
+],
+[
+137.0,
+"Pour A : 12 dans deux ordres, 18 dans un, 18 dans un autre, 24 dans deux. Moyenne pondérée : 4 + 3 + 3 + 8 = 18. On retrouve le tableau.",
+"For A: 12 in two orders, 18 in one, 18 in another, 24 in two. Weighted average: 4 + 3 + 3 + 8 = 18. We recover the table."
+]
+]
+},
+{
+"t": 152.5,
+"fr": "Quatre règles de justice",
+"en": "Four rules of fairness",
+"b": [
+[
+152.5,
+"Que demander à un partage juste ? Tout distribuer, sans reste. Même apport, même part. Aucun apport, aucune part. Et deux affaires s'additionnent.",
+"What should a fair split satisfy? Give everything out, nothing left. Same input, same share. No input, no share. And two businesses add up."
+],
+[
+168.0,
+"Le résultat de 1953 est remarquable : un seul partage au monde respecte ces quatre règles à la fois. C'est la valeur de Shapley. Prouvons-le.",
+"The 1953 result is remarkable: only one split in the world respects these four rules at once. It is the Shapley value. Let us prove it."
+]
+]
+},
+{
+"t": 183.5,
+"fr": "La preuve, en briques",
+"en": "The proof, in bricks",
+"b": [
+[
+183.5,
+"Découpons le gain en briques. A seul : 12. B seul : 6. Puis ce que chaque paire crée en plus : 6, 6 et 6. Total : 36.",
+"Let us cut the gain into bricks. A alone: 12. B alone: 6. Then what each pair creates on top: 6, 6 and 6. Total: 36."
+],
+[
+199.5,
+"Chaque brique se partage à parts égales entre ses créateurs : les règles n'offrent aucun autre choix. On additionne : 18, 12, 6. Partage unique !",
+"Each brick is split equally among its makers: the rules leave no other choice. We add up: 18, 12, 6. A unique split!"
+]
+]
+},
+{
+"t": 215.5,
+"fr": "Un taxi pour trois",
+"en": "One taxi for three",
+"b": [
+[
+215.5,
+"Autre usage : partager un coût. Trois amis prennent le même taxi. Seuls, ils paieraient 12, 24 et 36 dollars. Ensemble, la course coûte 36.",
+"Another use: sharing a cost. Three friends take the same taxi. Alone, they would pay 12, 24 and 36 dollars. Together, the ride costs 36."
+],
+[
+230.5,
+"Shapley donne une règle limpide : chaque tronçon est payé par ceux qui y roulent encore. Résultat : 4, 10 et 22 dollars.",
+"Shapley gives a crystal-clear rule: each stretch is paid by those still riding on it. The result: 4, 10 and 22 dollars."
+]
+]
+},
+{
+"t": 245.5,
+"fr": "De l'équipe à la machine",
+"en": "From the team to the machine",
+"b": [
+[
+245.5,
+"Une intelligence artificielle estime le prix d'une maison. Les associés deviennent les variables : terrain, salles de bains, étages, climatisation…",
+"An artificial intelligence estimates the price of a house. The partners become the variables: land, bathrooms, storeys, air conditioning…"
+],
+[
+261.0,
+"Le gain à partager : l'écart entre cette prévision et la moyenne. Une variable absente ? On prend sa valeur dans d'autres maisons.",
+"The gain to share: the gap between this forecast and the average. A variable is missing? We take its value from other houses."
+]
+]
+},
+{
+"t": 276.5,
+"fr": "Le vrai cas : une maison expliquée",
+"en": "The real case: a house explained",
+"b": [
+[
+276.5,
+"Maison moyenne : 66 600 $. Celle-ci est estimée à 104 100 $. Grand terrain, quatre étages, climatisation, deux garages : tout pousse vers le haut…",
+"Average house: $66,600. This one is estimated at $104,100. Large plot, four storeys, air conditioning, two garages: everything pushes up…"
+],
+[
+292.0,
+"…sauf l'unique salle de bains, qui retire 3 900 $. La somme des parts redonne exactement la prévision. Prix de vente réel : 120 000 $.",
+"…except the single bathroom, which takes away $3,900. The shares add up to exactly the forecast. Actual sale price: $120,000."
+]
+]
+},
+{
+"t": 307.5,
+"fr": "Et pour les 546 maisons ?",
+"en": "And for all 546 houses?",
+"b": [
+[
+307.5,
+"Chaque point est une maison. En bas, la taille du terrain ; en hauteur, sa part dans le prix. Le modèle a appris une courbe, qui finit par plafonner.",
+"Each dot is a house. Across, the size of the plot; upwards, its share in the price. The model has learned a curve, which ends up levelling off."
+],
+[
+322.5,
+"En moyennant la taille des parts, on classe les variables : le terrain d'abord, puis les salles de bains et la climatisation. Une vue d'ensemble honnête.",
+"By averaging the size of the shares, we rank the variables: land first, then bathrooms and air conditioning. An honest overview."
+]
+]
+},
+{
+"t": 337.5,
+"fr": "Le prix à payer : le calcul",
+"en": "The price to pay: computation",
+"b": [
+[
+337.5,
+"Trois joueurs : 8 groupes. Dix : 1 024. Trente variables : plus d'un milliard ! Le calcul exact devient vite impossible.",
+"Three players: 8 groups. Ten: 1,024. Thirty variables: over a billion! The exact computation soon becomes impossible."
+],
+[
+352.5,
+"L'astuce : tirer des ordres au hasard et faire la moyenne. Après quelques centaines de tirages, on approche les vraies parts, en pointillé.",
+"The trick: draw random orders and take the average. After a few hundred draws, we get close to the true shares, shown as dashes."
+]
+]
+},
+{
+"t": 367.5,
+"fr": "Les pièges",
+"en": "The traps",
+"b": [
+[
+367.5,
+"Copions une variable : le terrain, en double. Sa part se coupe à peu près en deux. L'importance dépend de qui partage la table.",
+"Let us copy a variable: land, twice. Its share splits roughly in two. Importance depends on who shares the table, not only on the world."
+],
+[
+383.0,
+"Surtout, Shapley explique le modèle, pas la réalité. Ajouter une climatisation ne garantit pas 8 100 $ de plus. Expliquer n'est pas causer.",
+"Above all, Shapley explains the model, not reality. Adding air conditioning does not guarantee $8,100 more. Explaining is not causing."
+]
+]
+},
+{
+"t": 398.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+398.5,
+"La valeur de Shapley : la contribution moyenne sur tous les ordres d'arrivée.",
+"The Shapley value: the average contribution over all orders of arrival."
+],
+[
+408.0,
+"Quatre règles de justice, et un seul partage qui les respecte.",
+"Four rules of fairness, and a single split that respects them."
+],
+[
+417.5,
+"En intelligence artificielle, elle explique le modèle, pas le monde.",
+"In artificial intelligence, it explains the model, not the world."
+],
+[
+427.0,
+"Et dans votre équipe, qui apporte quoi ?",
+"And in your team, who brings what?"
+]
+]
+}
+]
+}
+}
