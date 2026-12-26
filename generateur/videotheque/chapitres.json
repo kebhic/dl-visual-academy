@@ -22697,5 +22697,258 @@
 ]
 }
 ]
+},
+"129": {
+"dur": 448.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Une ville mélangée, des habitants tolérants : trois voisins comme moi sur huit, et je reste. Regardez ce qui arrive…",
+"A mixed city, tolerant people: three neighbors like me out of eight, and I stay. Watch what happens…"
+],
+[
+10.5,
+"La ville se coupe en quartiers, alors que personne ne le voulait. Thomas Schelling l'a montré en 1971, avec des pièces sur un damier.",
+"The city splits into districts, though nobody wanted that. Thomas Schelling showed it in 1971, with coins on a checkerboard."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "La règle du voisinage",
+"en": "The neighborhood rule",
+"b": [
+[
+28.5,
+"Chaque habitant a huit cases voisines. Il est content s'il y compte au moins trois voisins de sa couleur. Cinq différents ? Aucun problème.",
+"Everyone has eight neighboring squares. They are happy with at least three neighbors of their own color. Five different ones? No problem."
+],
+[
+44.0,
+"S'il n'en compte que deux, un ou zéro, il est mécontent. Il déménage alors vers une case vide où il sera content. C'est tout.",
+"With only two, one or zero, they are unhappy. They then move to an empty square where they will be happy. That is all."
+]
+]
+},
+{
+"t": 59.5,
+"fr": "À la main : un déménagement",
+"en": "By hand: one move",
+"b": [
+[
+59.5,
+"Ce bleu n'a que deux voisins bleus : il part. Il trouve une case vide, entourée de quatre bleus. Le voilà content.",
+"This blue has only two blue neighbors: they leave. They find an empty square, with four blues around it. Now they are happy."
+],
+[
+75.5,
+"Comptons les paires de voisins de même couleur. Il en perd deux, il en gagne quatre : + 2 paires. Ce compteur va tout prouver.",
+"Count the pairs of neighbors with the same color. We lose two and gain four: + 2 pairs. This counter will prove everything."
+]
+]
+},
+{
+"t": 91.5,
+"fr": "La ville de départ",
+"en": "The starting city",
+"b": [
+[
+91.5,
+"Une ville de 600 cases : 270 bleus, 270 jaunes et 60 cases vides, au hasard. Les bords se rejoignent, comme dans certains jeux vidéo.",
+"A city of 600 squares: 270 blues, 270 yellows and 60 empty ones, at random. The edges join up, as in some video games."
+],
+[
+107.5,
+"La moitié des voisins sont de la même couleur : un vrai mélange. Et 122 habitants sur 540 sont mécontents. Les autres sont bien où ils sont.",
+"Half of the neighbors have the same color: a true mix. And 122 people out of 540 are unhappy. The others are fine where they are."
+]
+]
+},
+{
+"t": 123.5,
+"fr": "Un par un, ils déménagent",
+"en": "One by one, they move",
+"b": [
+[
+123.5,
+"Un mécontent part, puis un autre. Mais chaque départ change le quartier : un voisin content devient parfois mécontent. Il part à son tour.",
+"One unhappy person leaves, then another. But each move changes the neighborhood: a happy neighbor may turn unhappy. They leave in turn."
+],
+[
+139.5,
+"Après 153 déménagements, tout le monde est content. Mais on est passé de 50 % à 76 % de voisins semblables. La ville est divisée.",
+"After 153 moves, everyone is happy. But we went from 50% to 76% same-color neighbors. The city is divided."
+]
+]
+},
+{
+"t": 155.5,
+"fr": "La preuve (1) : un compteur qui monte",
+"en": "Proof (1): a counter that rises",
+"b": [
+[
+155.5,
+"Cela s'arrête-t-il toujours ? Notons Φ le nombre de paires de voisins de même couleur. Celui qui part en avait deux au plus.",
+"Does it always stop? Call Φ the number of pairs of neighbors with the same color. The one who leaves had two at most."
+],
+[
+171.5,
+"Là où il arrive, il en a trois au moins. Les autres n'ont pas bougé. Donc Φ augmente d'au moins 1 à chaque fois. Il ne redescend jamais.",
+"Where they arrive, they have three at least. The others did not move. So Φ rises by at least 1 each time. It never goes down."
+]
+]
+},
+{
+"t": 187.5,
+"fr": "La preuve (2) : un plafond",
+"en": "Proof (2): a ceiling",
+"b": [
+[
+187.5,
+"Mais Φ ne peut pas monter sans fin. Il y a 540 habitants, et huit voisins chacun : au plus 540 × 8 ÷ 2 = 2 160 paires.",
+"But Φ cannot rise forever. There are 540 people, with eight neighbors each: at most 540 × 8 ÷ 2 = 2,160 pairs."
+],
+[
+203.5,
+"Un compteur qui monte sous un plafond finit par s'arrêter. CQFD. Ici, il part de 969 et s'arrête à 1 490. La ville se fige.",
+"A counter that rises under a ceiling must stop. QED. Here, it goes from 969 to 1,490, then stops. The city freezes."
+]
+]
+},
+{
+"t": 219.5,
+"fr": "Pourtant, le mélange était possible",
+"en": "Yet a mix was possible",
+"b": [
+[
+219.5,
+"Voici un damier parfait : chacun a quatre voisins de sa couleur, et quatre de l'autre. Tout le monde est content, et tout est mélangé.",
+"Here is a perfect checkerboard: everyone has four neighbors of their color, and four of the other. All are happy, and all is mixed."
+],
+[
+235.5,
+"Mais retirons 60 habitants, et mélangeons-en 54 au hasard. L'équilibre se défait : on arrive à 71 %. Le mélange parfait est fragile.",
+"But remove 60 people, and shuffle 54 at random. The balance falls apart: we end up at 71%. The perfect mix is fragile."
+]
+]
+},
+{
+"t": 251.5,
+"fr": "Changer l'exigence",
+"en": "Changing the demand",
+"b": [
+[
+251.5,
+"Vingt villes pour chaque exigence. Avec un voisin semblable, 51 %. Avec deux, 57 %. Avec trois, 77 %. Avec quatre, 89 %.",
+"Twenty cities for each demand. With one similar neighbor, 51%. With two, 57%. With three, 77%. With four, 89%."
+],
+[
+267.5,
+"Et avec cinq ? La ville se bloque : presque aucune case ne convient. Environ 300 habitants restent mécontents. Exiger plus ne suffit pas.",
+"And with five? The city gets stuck: almost no square is good enough. About 300 people stay unhappy. Demanding more is not enough."
+]
+]
+},
+{
+"t": 283.5,
+"fr": "Et si l'on aime aussi la différence ?",
+"en": "What if we also like difference?",
+"b": [
+[
+283.5,
+"Ajoutons un souhait : au moins trois voisins comme moi, et au moins deux différents. La ville reste bien plus mélangée : 57 %, et non 77 %.",
+"Add one wish: at least three neighbors like me, and at least two different. The city stays far more mixed: 57%, not 77%."
+],
+[
+299.5,
+"Mais environ un habitant sur cinq ne trouve pas sa place. Et la preuve ne marche plus : Φ peut redescendre. Rien n'est gratuit.",
+"But about one person in five finds no good place. And the proof no longer works: Φ can go down. Nothing is free."
+]
+]
+},
+{
+"t": 315.5,
+"fr": "Le point de bascule",
+"en": "The tipping point",
+"b": [
+[
+315.5,
+"Trois économistes ont étudié les quartiers américains, de 1970 à 2000. Au-delà d'un certain seuil de minorités, des habitants blancs partaient.",
+"Three economists studied American neighborhoods, from 1970 to 2000. Beyond a certain minority share, white residents moved out."
+],
+[
+331.5,
+"Ce seuil allait de 5 à 20 % selon les villes. Il était plus haut là où les gens étaient plus tolérants. On parle de point de bascule.",
+"This share ranged from 5 to 20% across cities. It was higher where people were more tolerant. This is called a tipping point."
+]
+]
+},
+{
+"t": 347.5,
+"fr": "Ce que le modèle ne dit pas",
+"en": "What the model does not say",
+"b": [
+[
+347.5,
+"Il ne dit pas que la ségrégation réelle vient seulement de ces goûts. Schelling le précise : il laisse de côté la contrainte, les lois et l'argent.",
+"It does not say that real segregation comes only from such tastes. Schelling says so: he leaves out coercion, laws and money."
+],
+[
+363.5,
+"Il montre autre chose : une ville divisée ne prouve pas que ses habitants sont intolérants. Il explique, il n'excuse pas. Il faut chercher les causes.",
+"It shows something else: a divided city does not prove that its people are intolerant. It explains, it does not excuse. We must look for the causes."
+]
+]
+},
+{
+"t": 379.5,
+"fr": "La même leçon, quatre fois",
+"en": "The same lesson, four times",
+"b": [
+[
+379.5,
+"La même idée sert ailleurs : amis en ligne, écoles, langues, modes. De petits choix répétés font de grandes formes, que personne n'a dessinées.",
+"The same idea works elsewhere: online friends, schools, languages, fashions. Small repeated choices make big shapes that nobody designed."
+],
+[
+395.5,
+"Les prisonniers, les routes, le lac, la ville : ce que chacun veut et ce que tous obtiennent sont deux choses différentes.",
+"The prisoners, the roads, the lake, the city: what each one wants and what everyone gets are two different things."
+]
+]
+},
+{
+"t": 411.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+411.5,
+"Une petite préférence, trois voisins sur huit, suffit à diviser une ville.",
+"A small preference, three neighbors out of eight, is enough to divide a city."
+],
+[
+421.0,
+"Le mouvement s'arrête toujours : Φ monte, et il a un plafond.",
+"The movement always stops: Φ rises, and it has a ceiling."
+],
+[
+430.5,
+"Le résultat d'ensemble ne dit pas ce que chacun voulait.",
+"The overall result does not tell what each person wanted."
+],
+[
+440.0,
+"Et vous, combien de voisins différents aimeriez-vous avoir ?",
+"And you, how many different neighbors would you like to have?"
+]
+]
+}
+]
 }
 }
