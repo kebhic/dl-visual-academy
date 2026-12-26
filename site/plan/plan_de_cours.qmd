@@ -1,0 +1,135 @@
+---
+title: "Plans de cours"
+subtitle: "Deep Learning Visual Academy · trois plans de quatorze semaines"
+author: "Hicham Kebieche — Université de Béjaïa"
+lang: fr
+format:
+  pdf:
+    pdf-engine: lualatex
+    documentclass: scrartcl
+    papersize: a4
+    fontsize: 11pt
+    geometry: margin=2cm
+    colorlinks: true
+header-includes: |
+  \renewcommand{\arraystretch}{1.2}
+---
+
+## Une semaine type {-}
+
+- **Avant.** Regarder la vidéo, puis refaire à la main le premier calcul du chapitre.
+- **En cours.** Répondre aux questions, puis démontrer au tableau le point le plus difficile. Faire deux ou trois exercices.
+- **En TP.** Lancer le programme, en R ou en Python, puis répondre à deux questions du TP.
+- **Après.** Relire la fiche de synthèse. Finir les exercices, puis comparer avec les corrigés.
+
+**À savoir.**
+
+- Ces plans sont une proposition. Ils n'ont pas encore été essayés avec des étudiants.
+- Ils supposent quatorze semaines, avec une séance de cours et une séance de TP par semaine.
+- Les durées des vidéos sont exactes. Le temps de travail personnel n'a pas été mesuré.
+- Les évaluations sont des repères. Leur poids dans la note est à fixer par l'enseignant.
+- Les sujets types sont publics, avec leurs corrigés : ils servent à réviser, pas à noter.
+
+\newpage
+
+## Semestre 1 — Les bases {-}
+
+**Pour qui ?** Licence 3 ou master 1. Aucune connaissance des réseaux n'est demandée.
+
+**Avant de commencer.** Savoir dériver une fonction simple, lire une moyenne et une variance, et lancer un petit programme en R ou en Python.
+
+**But.** Partir des moindres carrés, que l'étudiant connaît, et arriver à un réseau complet, entraîné et testé. Vidéos : 5 h 56 en tout.
+
+| | Date | Séance | L'étudiant apprend à… | Évaluation |
+|:-|:-----|:--------------------|:---------------------|:---------------|
+| 1 | | [0.1](https://dl.kebhic.workers.dev/modules/m0/s01/index.html) · Vecteurs et matrices : les données de l'économètre (23 min) | lire une observation comme un vecteur ; multiplier des matrices |  |
+| 2 | | [0.2](https://dl.kebhic.workers.dev/modules/m0/s02/index.html) · Exponentielle, logarithme, logistique et suites géométriques (20 min) | calculer avec l'exponentielle et le logarithme ; passer d'un nombre à une probabilité |  |
+| 3 | | [0.3](https://dl.kebhic.workers.dev/modules/m0/s03/index.html) · Dérivées, gradient et règle de chaîne (22 min) | calculer un gradient ; appliquer la règle de chaîne |  |
+| 4 | | [0.4](https://dl.kebhic.workers.dev/modules/m0/s04/index.html) · Espérance, variance, covariance (24 min) | calculer une variance et une covariance ; centrer et réduire |  |
+| 5 | | [0.5](https://dl.kebhic.workers.dev/modules/m0/s05/index.html) · Les moindres carrés : estimer, tester, prévoir (27 min) | estimer une droite à la main et en matrices ; prévoir hors échantillon |  |
+| 6 | | [0.6](https://dl.kebhic.workers.dev/modules/m0/s06/index.html) · Le logit : probabilité, vraisemblance, prévision (22 min) | écrire et lire un logit ; relier vraisemblance et entropie croisée | Sujet type [11.1](https://dl.kebhic.workers.dev/modules/m11/s01/index.html), n° 1 |
+| 7 | | [1.1](https://dl.kebhic.workers.dev/seances/s01/index.html) · Du modèle économétrique au neurone (28 min) | lire une régression comme un neurone ; calculer un neurone à la main | Contrôle court sur les semaines 1 à 6 |
+| 8 | | [1.2](https://dl.kebhic.workers.dev/seances/s02/index.html) · Du neurone au réseau : la propagation avant (30 min) | dérouler à la main la propagation avant d'un réseau |  |
+| 9 | | [1.3](https://dl.kebhic.workers.dev/seances/s03/index.html) · Activations et fonctions de perte (28 min) | choisir une activation et une perte selon le problème | Sujets types [11.1](https://dl.kebhic.workers.dev/modules/m11/s01/index.html), n° 2 et n° 3 |
+| 10 | | [1.4](https://dl.kebhic.workers.dev/seances/s04/index.html) · La rétropropagation (29 min) | calculer les dérivées d'un petit réseau ; les contrôler |  |
+| 11 | | [1.5](https://dl.kebhic.workers.dev/seances/s05/index.html) · Descente de gradient et optimiseurs (25 min) | appliquer la descente de gradient ; dire quand elle converge |  |
+| 12 | | [1.6](https://dl.kebhic.workers.dev/seances/s06/index.html) · Initialisation et entraînement (27 min) | écrire la boucle d'entraînement ; lire une courbe d'apprentissage |  |
+| 13 | | [1.7](https://dl.kebhic.workers.dev/seances/s07/index.html) · Généralisation et approximation universelle (27 min) | reconnaître le surapprentissage ; appliquer trois remèdes | Sujet type [11.1](https://dl.kebhic.workers.dev/modules/m11/s01/index.html), n° 4 |
+| 14 | | [1.8](https://dl.kebhic.workers.dev/seances/s08/index.html) · Application économique et projet (25 min) | poser une référence, entraîner un réseau, tester si le gain est réel | Examen, ou mini-projet de la séance [1.8](https://dl.kebhic.workers.dev/seances/s08/index.html) |
+
+\newpage
+
+## Semestre 2, au choix — Prévoir {-}
+
+**Pour qui ?** Master, économie quantitative ou macroéconomie appliquée.
+
+**Avant de commencer.** Le semestre 1, ou son équivalent : savoir entraîner un réseau et le tester (modules 0 et 1).
+
+**But.** Prévoir une série algérienne avec une référence honnête, puis dire l'incertitude. Vidéos : 4 h 10 en tout.
+
+| | Date | Séance | L'étudiant apprend à… | Évaluation |
+|:-|:-----|:--------------------|:---------------------|:---------------|
+| 1 | | [2.1](https://dl.kebhic.workers.dev/modules/m2/s01/index.html) · Des séries temporelles aux séquences (26 min) | découper une série dans l'ordre du temps ; calculer trois prévisions de référence | Choix du projet 1 (séance [11.5](https://dl.kebhic.workers.dev/modules/m11/s05/index.html)) |
+| 2 | | [2.2](https://dl.kebhic.workers.dev/modules/m2/s02/index.html) · Le réseau récurrent (21 min) | calculer à la main un réseau récurrent, date par date |  |
+| 3 | | [2.3](https://dl.kebhic.workers.dev/modules/m2/s03/index.html) · Rétropropagation dans le temps (23 min) | expliquer pourquoi le gradient lointain s'évanouit ou explose |  |
+| 4 | | [2.4](https://dl.kebhic.workers.dev/modules/m2/s04/index.html) · LSTM et GRU (23 min) | calculer un pas de LSTM ; compter ses paramètres | Sujet type [11.2](https://dl.kebhic.workers.dev/modules/m11/s02/index.html), n° 1 |
+| 5 | | [2.7](https://dl.kebhic.workers.dev/modules/m2/s07/index.html) · Évaluer une prévision (23 min) | évaluer une prévision à origine mobile ; tester un écart d'erreur |  |
+| 6 | | [3.1](https://dl.kebhic.workers.dev/modules/m3/s01/index.html) · La question et les données (23 min) | contrôler une série de prix ; mesurer l'effet du Ramadan |  |
+| 7 | | [3.2](https://dl.kebhic.workers.dev/modules/m3/s02/index.html) · Une référence honnête : la saison et le Ramadan (20 min) | construire une référence honnête, avec la saison et le Ramadan | Contrôle court sur les semaines 1 à 5 |
+| 8 | | [3.3](https://dl.kebhic.workers.dev/modules/m3/s03/index.html) · Les réseaux face à la référence (16 min) | comparer des réseaux à cette référence, sur plusieurs graines |  |
+| 9 | | [3.4](https://dl.kebhic.workers.dev/modules/m3/s04/index.html) · Évaluer et tester (18 min) | lire les erreurs année par année ; tester le biais | Sujet type [11.2](https://dl.kebhic.workers.dev/modules/m11/s02/index.html), n° 3 |
+| 10 | | [3.6](https://dl.kebhic.workers.dev/modules/m3/s06/index.html) · Rédiger et présenter (23 min) | rédiger une note de prévision de deux pages | Remise d'une première note |
+| 11 | | [4.1](https://dl.kebhic.workers.dev/modules/m4/s01/index.html) · Que vaut un intervalle ? (11 min) | mesurer la couverture et la largeur d'un intervalle |  |
+| 12 | | [4.2](https://dl.kebhic.workers.dev/modules/m4/s02/index.html) · La régression quantile (12 min) | estimer un quantile plutôt qu'une moyenne |  |
+| 13 | | [4.3](https://dl.kebhic.workers.dev/modules/m4/s03/index.html) · Les intervalles conformes (11 min) | construire un intervalle conforme ; dire ce qu'il promet | Sujet type [11.2](https://dl.kebhic.workers.dev/modules/m11/s02/index.html), n° 4 (sans la partie sur la séance 4.6) |
+| 14 | | Présentation des projets, ou examen | | Grille de la séance [11.5](https://dl.kebhic.workers.dev/modules/m11/s05/index.html) |
+
+\newpage
+
+## Semestre 2, au choix — Décider avec des données {-}
+
+**Pour qui ?** Master, économie des affaires, finance ou commerce international.
+
+**Avant de commencer.** Le semestre 1, ou au moins les séances 0.5, 0.6, 1.1, 1.2, 1.3 et 1.7.
+
+**But.** Comparer des modèles sur des personnes, puis décider sans se tromper soi-même. Vidéos : 1 h 51 en tout.
+
+| | Date | Séance | L'étudiant apprend à… | Évaluation |
+|:-|:-----|:--------------------|:---------------------|:---------------|
+| 1 | | [6.1](https://dl.kebhic.workers.dev/modules/m6/s01/index.html) · Qui a un compte en banque ? (8 min) | estimer un logit, et le reconnaître comme un neurone |  |
+| 2 | | [6.2](https://dl.kebhic.workers.dev/modules/m6/s02/index.html) · Le salaire et l'école (11 min) | lire une équation de Mincer ; la comparer à un réseau | Choix d'un projet : 3, 4 ou 5 (séance [11.5](https://dl.kebhic.workers.dev/modules/m11/s05/index.html)) |
+| 3 | | [6.3](https://dl.kebhic.workers.dev/modules/m6/s03/index.html) · Arbres, forêts ou réseaux ? (12 min) | construire un arbre à la main ; comparer forêt, boosting et réseau |  |
+| 4 | | [6.4](https://dl.kebhic.workers.dev/modules/m6/s04/index.html) · Ouvrir la boîte (12 min) | mesurer l'importance d'une variable ; dire ce que cela ne montre pas | Sujet type [11.3](https://dl.kebhic.workers.dev/modules/m11/s03/index.html), n° 2 |
+| 5 | | [6.5](https://dl.kebhic.workers.dev/modules/m6/s05/index.html) · Accorder ou refuser un crédit (11 min) | choisir un seuil selon le coût des erreurs |  |
+| 6 | | [6.6](https://dl.kebhic.workers.dev/modules/m6/s06/index.html) · Prévoir n'est pas expliquer (11 min) | distinguer prévoir et mesurer un effet | Sujet type [11.3](https://dl.kebhic.workers.dev/modules/m11/s03/index.html), n° 3 |
+| 7 | | [10.1](https://dl.kebhic.workers.dev/modules/m10/s01/index.html) · Trop beau pour être vrai (8 min) | reconnaître une fuite d'information, et la mesurer | Contrôle court sur les semaines 1 à 6 |
+| 8 | | [10.2](https://dl.kebhic.workers.dev/modules/m10/s02/index.html) · Combien d'essais avant celui-ci ? (7 min) | corriger un résultat choisi parmi beaucoup d'essais |  |
+| 9 | | [10.3](https://dl.kebhic.workers.dev/modules/m10/s03/index.html) · Pour qui se trompe-t-il ? (8 min) | mesurer les erreurs groupe par groupe ; nommer trois idées de l'équité |  |
+| 10 | | [10.4](https://dl.kebhic.workers.dev/modules/m10/s04/index.html) · Combien coûte une erreur ? (8 min) | écrire ce que coûte une erreur ; trouver la décision qui coûte le moins |  |
+| 11 | | [10.5](https://dl.kebhic.workers.dev/modules/m10/s05/index.html) · Le modèle vieillit (8 min) | construire une alarme ; dire quoi faire quand elle sonne |  |
+| 12 | | [10.6](https://dl.kebhic.workers.dev/modules/m10/s06/index.html) · Un mémoire que l'on peut refaire (8 min) | rendre un travail qu'une seule commande refait | Sujet type [11.4](https://dl.kebhic.workers.dev/modules/m11/s04/index.html), n° 4 |
+| 13 | | Atelier : chaque groupe avance son projet, avec l'enseignant | |  |
+| 14 | | Présentation des projets, ou examen | | Grille de la séance [11.5](https://dl.kebhic.workers.dev/modules/m11/s05/index.html) |
+
+Dans ce troisième plan, le module 10 (semaines 7 à 12) peut être remplacé par un autre module de six séances : les textes (module 5), les images (module 7) ou plusieurs pays (module 8). Il faut alors avoir suivi tout le semestre 1. Il est utile de garder au moins la séance 10.1.
+
+\newpage
+
+## J'écris un mémoire {-}
+
+Partez de votre question. Si les réseaux sont nouveaux pour vous, commencez par les séances 0.5, 0.6, 1.1 et 1.7.
+
+
+**Prévoir une série dans le temps.** [2.1](https://dl.kebhic.workers.dev/modules/m2/s01/index.html) Des séries temporelles aux séquences ; [2.7](https://dl.kebhic.workers.dev/modules/m2/s07/index.html) Évaluer une prévision ; [3.1](https://dl.kebhic.workers.dev/modules/m3/s01/index.html) La question et les données ; [3.2](https://dl.kebhic.workers.dev/modules/m3/s02/index.html) Une référence honnête : la saison et le Ramadan ; [3.4](https://dl.kebhic.workers.dev/modules/m3/s04/index.html) Évaluer et tester ; [4.3](https://dl.kebhic.workers.dev/modules/m4/s03/index.html) Les intervalles conformes.
+
+**Lire des rapports, des textes.** [5.1](https://dl.kebhic.workers.dev/modules/m5/s01/index.html) Du rapport au tableau ; [5.2](https://dl.kebhic.workers.dev/modules/m5/s02/index.html) Compter pour mesurer ; [5.4](https://dl.kebhic.workers.dev/modules/m5/s04/index.html) Lire le ton d'une phrase ; [5.6](https://dl.kebhic.workers.dev/modules/m5/s06/index.html) Le texte apprend-il quelque chose ?
+
+**Comparer des personnes.** [6.2](https://dl.kebhic.workers.dev/modules/m6/s02/index.html) Le salaire et l'école ; [6.3](https://dl.kebhic.workers.dev/modules/m6/s03/index.html) Arbres, forêts ou réseaux ? ; [6.4](https://dl.kebhic.workers.dev/modules/m6/s04/index.html) Ouvrir la boîte ; [6.6](https://dl.kebhic.workers.dev/modules/m6/s06/index.html) Prévoir n'est pas expliquer.
+
+**Décider : un crédit, un stock.** [6.5](https://dl.kebhic.workers.dev/modules/m6/s05/index.html) Accorder ou refuser un crédit ; [10.3](https://dl.kebhic.workers.dev/modules/m10/s03/index.html) Pour qui se trompe-t-il ? ; [10.4](https://dl.kebhic.workers.dev/modules/m10/s04/index.html) Combien coûte une erreur ? ; [10.5](https://dl.kebhic.workers.dev/modules/m10/s05/index.html) Le modèle vieillit.
+
+**Comparer plusieurs pays.** [8.1](https://dl.kebhic.workers.dev/modules/m8/s01/index.html) Un tableau à deux entrées ; [8.2](https://dl.kebhic.workers.dev/modules/m8/s02/index.html) Comparer un pays à lui-même ; [8.3](https://dl.kebhic.workers.dev/modules/m8/s03/index.html) Apprendre des autres ; [8.6](https://dl.kebhic.workers.dev/modules/m8/s06/index.html) Prévoir l'Algérie.
+
+**Utiliser des images de satellite.** [7.1](https://dl.kebhic.workers.dev/modules/m7/s01/index.html) Une image est un tableau ; [7.2](https://dl.kebhic.workers.dev/modules/m7/s02/index.html) La convolution ; [7.5](https://dl.kebhic.workers.dev/modules/m7/s05/index.html) L'Algérie la nuit ; [7.6](https://dl.kebhic.workers.dev/modules/m7/s06/index.html) La lumière mesure-t-elle l'activité ?
+
+**Tous les mémoires.** [10.1](https://dl.kebhic.workers.dev/modules/m10/s01/index.html) Trop beau pour être vrai ; [10.2](https://dl.kebhic.workers.dev/modules/m10/s02/index.html) Combien d'essais avant celui-ci ? ; [10.6](https://dl.kebhic.workers.dev/modules/m10/s06/index.html) Un mémoire que l'on peut refaire.

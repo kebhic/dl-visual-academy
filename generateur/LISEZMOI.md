@@ -115,3 +115,7 @@ est simplement laissé de côté, avec un avertissement.
 - `gabarit/` : feuille de style, lecteur, icône, en-têtes HTTP, hls.js (licence Apache 2.0).
 - `wrangler.jsonc` : configuration Cloudflare (nom `dl`).
 - `publier.ps1` : construction et envoi en une commande.
+
+## Plans de cours (`/plan/`)
+
+`plan/plan.py` contient les trois plans et l'aide pour les mémoires ; `python plan/construire_plan.py ../site` fabrique la page, le PDF et sa source, à partir des titres et des durées des pages déjà construites. À lancer après `construire.py`. Le bouton de l'accueil vient de `construire.py`.

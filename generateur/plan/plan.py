@@ -1,0 +1,67 @@
+"""Contenu des plans de cours : trois semestres de 14 semaines, et une aide pour les mémoires. Modifier ici, puis lancer construire_plan.py."""
+P = [
+ dict(cle="bases", titre="Semestre 1 — Les bases", public="Licence 3 ou master 1. Aucune connaissance des réseaux n'est demandée.",
+  avant="Savoir dériver une fonction simple, lire une moyenne et une variance, et lancer un petit programme en R ou en Python.",
+  but="Partir des moindres carrés, que l'étudiant connaît, et arriver à un réseau complet, entraîné et testé.",
+  semaines=[
+   ("0.1", "lire une observation comme un vecteur ; multiplier des matrices", ""),
+   ("0.2", "calculer avec l'exponentielle et le logarithme ; passer d'un nombre à une probabilité", ""),
+   ("0.3", "calculer un gradient ; appliquer la règle de chaîne", ""),
+   ("0.4", "calculer une variance et une covariance ; centrer et réduire", ""),
+   ("0.5", "estimer une droite à la main et en matrices ; prévoir hors échantillon", ""),
+   ("0.6", "écrire et lire un logit ; relier vraisemblance et entropie croisée", "Sujet type 11.1, n° 1"),
+   ("1.1", "lire une régression comme un neurone ; calculer un neurone à la main", "Contrôle court sur les semaines 1 à 6"),
+   ("1.2", "dérouler à la main la propagation avant d'un réseau", ""),
+   ("1.3", "choisir une activation et une perte selon le problème", "Sujets types 11.1, n° 2 et n° 3"),
+   ("1.4", "calculer les dérivées d'un petit réseau ; les contrôler", ""),
+   ("1.5", "appliquer la descente de gradient ; dire quand elle converge", ""),
+   ("1.6", "écrire la boucle d'entraînement ; lire une courbe d'apprentissage", ""),
+   ("1.7", "reconnaître le surapprentissage ; appliquer trois remèdes", "Sujet type 11.1, n° 4"),
+   ("1.8", "poser une référence, entraîner un réseau, tester si le gain est réel", "Examen, ou mini-projet de la séance 1.8")]),
+ dict(cle="prevoir", titre="Semestre 2, au choix — Prévoir", public="Master, économie quantitative ou macroéconomie appliquée.",
+  avant="Le semestre 1, ou son équivalent : savoir entraîner un réseau et le tester (modules 0 et 1).",
+  but="Prévoir une série algérienne avec une référence honnête, puis dire l'incertitude.",
+  semaines=[
+   ("2.1", "découper une série dans l'ordre du temps ; calculer trois prévisions de référence", "Choix du projet 1 (séance 11.5)"),
+   ("2.2", "calculer à la main un réseau récurrent, date par date", ""),
+   ("2.3", "expliquer pourquoi le gradient lointain s'évanouit ou explose", ""),
+   ("2.4", "calculer un pas de LSTM ; compter ses paramètres", "Sujet type 11.2, n° 1"),
+   ("2.7", "évaluer une prévision à origine mobile ; tester un écart d'erreur", ""),
+   ("3.1", "contrôler une série de prix ; mesurer l'effet du Ramadan", ""),
+   ("3.2", "construire une référence honnête, avec la saison et le Ramadan", "Contrôle court sur les semaines 1 à 5"),
+   ("3.3", "comparer des réseaux à cette référence, sur plusieurs graines", ""),
+   ("3.4", "lire les erreurs année par année ; tester le biais", "Sujet type 11.2, n° 3"),
+   ("3.6", "rédiger une note de prévision de deux pages", "Remise d'une première note"),
+   ("4.1", "mesurer la couverture et la largeur d'un intervalle", ""),
+   ("4.2", "estimer un quantile plutôt qu'une moyenne", ""),
+   ("4.3", "construire un intervalle conforme ; dire ce qu'il promet", "Sujet type 11.2, n° 4 (sans la partie sur la séance 4.6)"),
+   ("", "Présentation des projets, ou examen", "Grille de la séance 11.5")]),
+ dict(cle="decider", titre="Semestre 2, au choix — Décider avec des données", public="Master, économie des affaires, finance ou commerce international.",
+  avant="Le semestre 1, ou au moins les séances 0.5, 0.6, 1.1, 1.2, 1.3 et 1.7.",
+  but="Comparer des modèles sur des personnes, puis décider sans se tromper soi-même.",
+  semaines=[
+   ("6.1", "estimer un logit, et le reconnaître comme un neurone", ""),
+   ("6.2", "lire une équation de Mincer ; la comparer à un réseau", "Choix d'un projet : 3, 4 ou 5 (séance 11.5)"),
+   ("6.3", "construire un arbre à la main ; comparer forêt, boosting et réseau", ""),
+   ("6.4", "mesurer l'importance d'une variable ; dire ce que cela ne montre pas", "Sujet type 11.3, n° 2"),
+   ("6.5", "choisir un seuil selon le coût des erreurs", ""),
+   ("6.6", "distinguer prévoir et mesurer un effet", "Sujet type 11.3, n° 3"),
+   ("10.1", "reconnaître une fuite d'information, et la mesurer", "Contrôle court sur les semaines 1 à 6"),
+   ("10.2", "corriger un résultat choisi parmi beaucoup d'essais", ""),
+   ("10.3", "mesurer les erreurs groupe par groupe ; nommer trois idées de l'équité", ""),
+   ("10.4", "écrire ce que coûte une erreur ; trouver la décision qui coûte le moins", ""),
+   ("10.5", "construire une alarme ; dire quoi faire quand elle sonne", ""),
+   ("10.6", "rendre un travail qu'une seule commande refait", "Sujet type 11.4, n° 4"),
+   ("", "Atelier : chaque groupe avance son projet, avec l'enseignant", ""),
+   ("", "Présentation des projets, ou examen", "Grille de la séance 11.5")]),
+]
+VARIANTE = ("Dans ce troisième plan, le module 10 (semaines 7 à 12) peut être remplacé par un autre module de six séances : les textes (module 5), les images (module 7) ou "
+            "plusieurs pays (module 8). Il faut alors avoir suivi tout le semestre 1. Il est utile de garder au moins la séance 10.1.")
+MEMOIRE = [
+ ("Prévoir une série dans le temps", "2.1 2.7 3.1 3.2 3.4 4.3"), ("Lire des rapports, des textes", "5.1 5.2 5.4 5.6"), ("Comparer des personnes", "6.2 6.3 6.4 6.6"),
+ ("Décider : un crédit, un stock", "6.5 10.3 10.4 10.5"), ("Comparer plusieurs pays", "8.1 8.2 8.3 8.6"), ("Utiliser des images de satellite", "7.1 7.2 7.5 7.6"), ("Tous les mémoires", "10.1 10.2 10.6")]
+SEMAINE = [("Avant", "Regarder la vidéo, puis refaire à la main le premier calcul du chapitre."), ("En cours", "Répondre aux questions, puis démontrer au tableau le point le plus difficile. Faire deux ou trois exercices."),
+ ("En TP", "Lancer le programme, en R ou en Python, puis répondre à deux questions du TP."), ("Après", "Relire la fiche de synthèse. Finir les exercices, puis comparer avec les corrigés.")]
+RESERVES = ["Ces plans sont une proposition. Ils n'ont pas encore été essayés avec des étudiants.", "Ils supposent quatorze semaines, avec une séance de cours et une séance de TP par semaine.",
+ "Les durées des vidéos sont exactes. Le temps de travail personnel n'a pas été mesuré.", "Les évaluations sont des repères. Leur poids dans la note est à fixer par l'enseignant.",
+ "Les sujets types sont publics, avec leurs corrigés : ils servent à réviser, pas à noter."]

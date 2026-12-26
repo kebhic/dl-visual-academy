@@ -458,7 +458,8 @@ def construire(args):
             b = episodes[nums[i + 1]]
             corps.append(f'<a class="suiv" href="../e{b["code"]}/index.html">Épisode {b["code"]} · {html.escape(b["titre"])} →</a>')
         corps.append("</nav>")
-        corps.append(encadre_video(sortie, dp, "../../"))
+        if (video := encadre_video(sortie, dp, "../../")):
+            corps.append(video)
         if e["narration"]:
             corps.append(f"<details class='bloc'><summary>Transcription minutée</summary>{md_vers_html(sans_titre(e['narration']), pandoc)}</details>")
         if e["dossier"]:
@@ -565,7 +566,8 @@ def construire(args):
                 e = episodes[k]
                 corps.append(f"<li><a href='{r}episodes/e{e['code']}/index.html'>Épisode {e['code']} · {html.escape(e['titre'])}</a> <span>{fmt_duree(e['duree'])}</span></li>")
             corps.append("</ul></section>")
-        corps.append(encadre_video(sortie, dp, r))
+        if (video := encadre_video(sortie, dp, r)):
+            corps.append(video)
         if s["narration"]:
             corps.append(f"<details class='bloc'><summary>Transcription minutée</summary>{md_vers_html(sans_titre(s['narration']), pandoc)}</details>")
         corps.append("</article>")
@@ -638,6 +640,7 @@ def construire(args):
 <section id="parcours" class="rubrique">
   <h2>Le parcours</h2>
   <p class="chapo">{html.escape(cat.get('parcours', ''))}</p>
+  <p class="actions"><a class="bouton second" href="plan/index.html">Par où commencer ? Trois plans de semestre</a></p>
   <ol class="modules">
 {chr(10).join(cartes)}
   </ol>
