@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markov chains · Video library</title>
+<meta name="description" content="Can you forecast the weather by forgetting everything except today?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../chaines-de-markov/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../chaines-de-markov/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-hasard">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#hasard">Chance and probability</a></nav>
+<h1>Markov chains</h1>
+<p class="vt-question">Can you forecast the weather by forgetting everything except today?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v048/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:29</time><span>Jumping from state to state</span></div></li><li><div><time>1:00</time><span>One matrix to hold it all</span></div></li><li><div><time>1:41</time><span>Powers of the matrix</span></div></li><li><div><time>2:11</time><span>The proof by calculation</span></div></li><li><div><time>2:51</time><span>The general proof: two walkers</span></div></li><li><div><time>3:45</time><span>Markov reads Pushkin</span></div></li><li><div><time>4:39</time><span>Fathers and sons</span></div></li><li><div><time>5:22</time><span>The random surfer</span></div></li><li><div><time>5:53</time><span>The pitfalls</span></div></li><li><div><time>6:24</time><span>Key ideas</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">Yes, and better still: in the long run, the starting point fades too. The share of sunny days settles on a value you can compute in advance.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>=</mo><mi>π</mi><mi>P</mi></mrow></semantics></math></p></div><figcaption><p>The equilibrium is the distribution that the matrix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi></semantics></math> no longer changes.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>After a sunny day, it is sunny 8 times in 10. After rain, 4 times in 10.</p></li><li><p>The day after tomorrow, starting from sun: <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8</mn><mo>×</mo><mn>0.8</mn><mo>+</mo><mn>0.2</mn><mo>×</mo><mn>0.4</mn><mo>=</mo><mn>0.72</mn></mrow></semantics></math>.</span></p></li><li><p>At equilibrium: <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>=</mo><mn>0.8</mn><mspace width="0.167em"></mspace><mi>π</mi><mo>+</mo><mn>0.4</mn><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math>,</span> so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.6</mn><mspace width="0.167em"></mspace><mi>π</mi><mo>=</mo><mn>0.4</mn></mrow></semantics></math> and <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>=</mo><mn>2</mn><mi>/</mi><mn>3</mn></mrow></semantics></math>.</span> Two sunny days out of three.</p></li></ol></section>
+<section><h2>On real data</h2><p>Markov, 1913: 20,000 letters of Eugene Onegin. A vowel follows a vowel 13 times in 100, and a consonant 66 times in 100. The equilibrium gives 43.2% vowels, as does the count.</p></section>
+<section><h2>Keep in mind</h2><p>Some chains never settle: they alternate forever, or stay locked in one group. And in real life, the matrix changes too.</p></section>
+
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Sun, rain, sun again… Can we predict what looks purely random?</p><p>One single rule: tomorrow depends on today, and on nothing else.</p><p>And yet, in the long run, a balance appears. It does not even depend on the starting point.</p><h3>0:29 · Jumping from state to state</h3><p>Imagine two states: sun and rain. Every day, we jump from one to the other, or we stay where we are.</p><p>If it is sunny, tomorrow is sunny with probability 0.8. If it rains, the rain goes on with 0.6.</p><p>To draw the next day, we only look at the present state. All the rest of the past is forgotten.</p><h3>1:00 · One matrix to hold it all</h3><p>Put the four arrows into a table. Row: where we are. Column: where we are going.</p><p>Each row adds up to 1: tomorrow, it will surely be one of the two.</p><p>Start on a sunny day. What about the day after tomorrow? Two paths lead to sun: 0.8 × 0.8, plus 0.2 × 0.4. Total: 0.72.</p><p>This is a row multiplied by a matrix. One more step means one more multiplication.</p><h3>1:41 · Powers of the matrix</h3><p>Multiply the matrix by itself. P² gives the two-day probabilities, P³ the three-day ones, and so on.</p><p>Look at its two rows. At first, they are very different. With every power, they get closer.</p><p>After ten days, they are almost identical: 2/3 sun, 1/3 rain. The start no longer matters.</p><h3>2:11 · The proof by calculation</h3><p>Call p the probability of sun. It comes from sun or from rain: add the two, then simplify.</p><p>The equilibrium is the value that no longer moves: tomorrow equals today. We find π = 2/3.</p><p>Subtract the two lines. The constant disappears: only the gap to the equilibrium remains.</p><p>Every day, the gap is multiplied by 0.4. After n days, by 0.4 to the power n. So it tends to zero.</p><h3>2:51 · The general proof: two walkers</h3><p>And with a hundred states? Here is a beautiful idea. Release two walkers: one starts from sun, the other from rain.</p><p>Their two distributions share a common part: 0.4 for sun, 0.2 for rain. In total, c = 0.6.</p><p>So we can draw them together: at each step, they meet with probability c. After that, they never part again.</p><p>The risk that they have not met yet is at most (1 − c) to the power n. It vanishes, and their two distributions merge.</p><p>This works as soon as all the rows share a common part. Then the equilibrium exists, and it is unique.</p><h3>3:45 · Markov reads Pushkin</h3><p>Saint Petersburg, 1913. Andrey Markov takes 20,000 letters of Eugene Onegin and sorts them: vowel or consonant.</p><p>After a vowel, another vowel is rare: 1,104 times out of 8,638, or 0.128. After a consonant: 0.663.</p><p>Look for the equilibrium: what leaves the “vowel” state must equal what comes in.</p><p>The chain gives 43.2% vowels. So does the direct count: 8,638 out of 20,000.</p><p>This match is expected: everything comes from the same text. The real discovery: the law of large numbers also holds for dependent letters.</p><h3>4:39 · Fathers and sons</h3><p>A real case: 3,498 British fathers and sons, sorted here into three groups of occupational status, A, B and C.</p><p>A row follows the sons of one group. Origin matters: 48% stay in A, against 8% of the sons coming from C.</p><p>If the matrix stayed the same in every generation, the effect of origin would fade away little by little.</p><p>But this is a strong assumption: society changes, and family influence may not stop at the father.</p><h3>5:22 · The random surfer</h3><p>Another famous walker: a web surfer who clicks at random. Each page is a state, each link an arrow.</p><p>Now and then, he gets bored and jumps to any page. So all the rows share a common part.</p><p>So the equilibrium exists. The time spent on each page measures its importance: this is the idea of Google&#x27;s PageRank.</p><h3>5:53 · The pitfalls</h3><p>Not every chain settles down. This one alternates forever: 1, 0, 1, 0… We say it is periodic.</p><p>Here, two groups of states never communicate. The final result always depends on the starting point.</p><p>What if tomorrow also depends on yesterday? Enlarge the state: each box then holds two days.</p><h3>6:24 · Key ideas</h3><p>Markov launched the idea in 1906: the law of large numbers does not require independent events.</p><p>One rule: the future depends only on the present.</p><p>One calculation: at every step, multiply by P.</p><p>One equilibrium: the gap melts away like a power, and the starting point is forgotten.</p><p>And you, which habits always bring you back to the same place?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v048/s-en/affiche.jpg" data-hls="../../../media/v048/s-en/index.m3u8" aria-label="Markov chains (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/random-walk/"><small>Previous topic</small><br>The random walk</a><a class="suiv" href="../../en/birthday-paradox/"><small>Next topic</small><br>The birthday paradox</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

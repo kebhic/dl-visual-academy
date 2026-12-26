@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queues · Video library</title>
+<meta name="description" content="One counter busy 80% of the time, another 95%. Is the wait a little longer, or much longer?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../files-d-attente/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../files-d-attente/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-hasard">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#hasard">Chance and probability</a></nav>
+<h1>Queues</h1>
+<p class="vt-question">One counter busy 80% of the time, another 95%. Is the wait a little longer, or much longer?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v112/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:28</time><span>The real culprit: irregularity</span></div></li><li><div><time>0:59</time><span>A small calculation by hand</span></div></li><li><div><time>1:30</time><span>Little&#x27;s law</span></div></li><li><div><time>2:02</time><span>The ladder of states</span></div></li><li><div><time>2:34</time><span>The formula that explodes</span></div></li><li><div><time>3:06</time><span>From customers to lost time</span></div></li><li><div><time>3:37</time><span>The trick question</span></div></li><li><div><time>4:08</time><span>Five times less waiting</span></div></li><li><div><time>4:39</time><span>A real bank, a whole year</span></div></li><li><div><time>5:10</time><span>The curve shows up</span></div></li><li><div><time>5:41</time><span>The trap: humans react</span></div></li><li><div><time>6:12</time><span>What if we pick the shortest?</span></div></li><li><div><time>6:43</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">Almost five times longer. Waiting does not come from slowness, but from random arrivals. What matters is the spare capacity.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>λ</mi><mi>W</mi></mrow></semantics></math></p></div><figcaption><p>Little's law: the average number of customers is the arrival rate times the time spent. With no assumption about chance.</p></figcaption></figure><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mfrac><mi>ρ</mi><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow></mfrac></mrow></semantics></math></p></div><figcaption><p>For one counter, with random arrivals and service times. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi></semantics></math> is the occupancy: near 1, the queue explodes.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>A counter busy 80% of the time: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>0.8</mn><mi>/</mi><mn>0.2</mn><mo>=</mo><mn>4</mn></mrow></semantics></math> customers ahead of you, on average.</p></li><li><p>Each takes 4 minutes: you wait <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>16</mn></mrow></semantics></math> minutes.</p></li><li><p>At 95%: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.95</mn><mi>/</mi><mn>0.05</mn><mo>=</mo><mn>19</mn></mrow></semantics></math> customers, or 76 minutes.</p></li></ol></section>
+<section><h2>On real data</h2><p>440,517 calls to a bank in 1999. At 46% occupancy, the wait is 8 seconds; at 92%, two minutes. Occupancy doubles, waiting is multiplied by 15.</p></section>
+<section><h2>Keep in mind</h2><p>One shared queue for four counters cuts the wait from 16 to 3 minutes. But people react: in a real supermarket, service was 6.9% slower with it.</p></section>
+
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Two identical counters. The first is busy 80% of the time, the second 95%. Barely more… How much longer is the wait?</p><p>Almost five times longer. And yet, no employee is slower. Where does this waiting come from? And how can we make it vanish?</p><h3>0:28 · The real culprit: irregularity</h3><p>One customer every 5 minutes, 4 minutes of service. If everything is regular, nobody ever waits. Yet the counter is 80% busy.</p><p>Same averages, but random arrivals and durations. A queue forms, swells, empties. Time lost when it is quiet cannot be recovered at the peak.</p><h3>0:59 · A small calculation by hand</h3><p>Five customers, one counter. Each starts when the previous one is done. The second arrives at 2, the counter is free at 4: a 2-minute wait.</p><p>We go on: 0, 2, 4, 1 and 3 minutes. Total: 10 minutes, or 2 minutes on average. Keep these numbers: they hide a law.</p><h3>1:30 · Little&#x27;s law</h3><p>Let us plot arrivals and starts of service, cumulatively. The vertical gap is the queue. The horizontal gap is one customer&#x27;s wait.</p><p>One single area, counted in two ways: average queue × duration, or the total of the waits. Hence L = λ W. No assumption about chance!</p><h3>2:02 · The ladder of states</h3><p>Count the customers present: 0, 1, 2… We climb at rate λ, descend at rate μ. In the long run, as many climbs as descents.</p><p>So λ pₙ = μ pₙ₊₁: each step has ρ = λ ÷ μ times the chance of the one before. ρ is the occupancy rate. A geometric sequence!</p><h3>2:34 · The formula that explodes</h3><p>The chances add up to 1: p₀ = 1 − ρ. The average number of customers is a known sum, and everything simplifies: L = ρ ÷ (1 − ρ).</p><p>At 80%: 4 customers. At 90%: 9. At 95%: 19. At 99%: 99! What matters is the spare margin: halve it and the queue more than doubles.</p><h3>3:06 · From customers to lost time</h3><p>On arrival, you find on average 4 customers ahead. Each takes 4 minutes: a 16-minute wait for a 4-minute service. And that is at only 80%.</p><p>Two remedies without hiring: regular service times cut the wait in half. With regular appointments as well, it disappears.</p><h3>3:37 · The trick question</h3><p>Four counters, the same customers. On top, a single line. Below, one line per counter, chosen at random. Watch the idle counters.</p><p>With separate lines, a counter stays empty while others overflow. With a shared line, that is impossible: the first one free takes the next.</p><h3>4:08 · Five times less waiting</h3><p>In the long run, at 80% occupancy with 4-minute services: a 16-minute wait with separate lines, 3 minutes with a shared one. 5.4 times less!</p><p>And the more we pool, the better. Ten counters together can stand 95% occupancy with less waiting than a single one at 80%.</p><h3>4:39 · A real bank, a whole year</h3><p>1999, a bank&#x27;s call centre. 440,517 calls, timed to the second. 41% get through at once. The others wait, sometimes several minutes.</p><p>We slice the year into 9,352 half-hours. For each: the occupancy rate of the agents, and the average wait. So, does the curve explode?</p><h3>5:10 · The curve shows up</h3><p>Here is the average. At 46% occupancy: 8 seconds. At 65%: 27. At 83%: 76. At 92%: two minutes. Occupancy doubled, wait × 15.</p><p>But near 100%, the curve slows down. Why? Because customers hang up: one in three when all is full. Impatience empties the line.</p><h3>5:41 · The trap: humans react</h3><p>The formula assumes employees always equally fast. In a supermarket, researchers compared: with a shared line, service was 6.9% slower.</p><p>Let us compute: with this slowdown, the wait goes from 3 to 5 minutes. Still three times better than 16. It would take 17% slowness to lose everything.</p><h3>6:12 · What if we pick the shortest?</h3><p>If everyone joins the shortest line, the wait drops to 4 minutes. Against employees slowed by a shared line (5 min), separate lines win!</p><p>One advantage remains: fairness. With a shared line, first come, first served. With separate lines, you can be overtaken by a neighbour who came later.</p><h3>6:43 · Key takeaways</h3><p>Waiting is born from chance, not from slowness.</p><p>What matters is the spare margin: always keep a little.</p><p>A single line: always fairer, and faster if the pace holds.</p><p>And you, which line are you stuck in today?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v112/s-en/affiche.jpg" data-hls="../../../media/v112/s-en/index.m3u8" aria-label="Queues (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/secretary-problem/"><small>Previous topic</small><br>The secretary problem</a><a class="suiv" href="../../en/percolation/"><small>Next topic</small><br>Percolation</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

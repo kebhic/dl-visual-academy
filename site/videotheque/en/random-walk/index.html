@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The random walk · Video library</title>
+<meta name="description" content="An exchange rate, or a series of coin tosses?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../marche-aleatoire/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../marche-aleatoire/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-hasard">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#hasard">Chance and probability</a></nav>
+<h1>The random walk</h1>
+<p class="vt-question">An exchange rate, or a series of coin tosses?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v049/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:22</time><span>One step per coin toss</span></div></li><li><div><time>0:50</time><span>Where do we end, on average?</span></div></li><li><div><time>1:20</time><span>The proof of the square root</span></div></li><li><div><time>2:17</time><span>Four times longer, twice as far</span></div></li><li><div><time>2:46</time><span>Zooming out: Brownian motion is born</span></div></li><li><div><time>3:28</time><span>The spreading bell curve</span></div></li><li><div><time>3:58</time><span>A curve with no tangent</span></div></li><li><div><time>4:30</time><span>From the stock market to atoms</span></div></li><li><div><time>5:01</time><span>Testing a real exchange rate</span></div></li><li><div><time>5:36</time><span>Can we predict it?</span></div></li><li><div><time>6:21</time><span>Key ideas</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">By eye, you cannot tell. Random steps draw fine trends with no cause at all. And the distance grows like the square root of time.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo><msubsup><mi>S</mi><mi>n</mi><mn>2</mn></msubsup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo><mo>=</mo><mi>n</mi><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><msqrt><mrow><mi>E</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo><msubsup><mi>S</mi><mi>n</mi><mn>2</mn></msubsup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo></mrow></msqrt><mo>=</mo><msqrt><mi>n</mi></msqrt></mrow></semantics></math></p></div><figcaption><p>Four times as much time, only twice as far.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>After 4 steps, there are 16 paths. Only one ends at <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>4</mn></mrow></semantics></math>,</span> four at <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>2</mn></mrow></semantics></math>,</span> six at 0, four at <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn></mrow></semantics></math>,</span> one at <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>4</mn></mrow></semantics></math>.</span></p></li><li><p>On average, you end at zero. But look at the squares: 16, 4, 0, 4 and 16.</p></li><li><p>Their average is <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mo>+</mo><mn>4</mn><mo>×</mo><mn>4</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>4</mn><mo>×</mo><mn>4</mn><mo>+</mo><mn>16</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>16</mn><mo>=</mo><mn>64</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>4</mn></mrow></semantics></math>.</span> Exactly the number of steps.</p></li></ol></section>
+<section><h2>On real data</h2><p>The pound in dollars, from 1980 to 1987. It moves 0.76% in a day. Over four days, the square root predicts 1.52%: exactly what is measured.</p></section>
+<section><h2>Keep in mind</h2><p>The model is not perfect: very large moves are far more frequent than expected. But for forecasting an exchange rate, “tomorrow like today” remains hard to beat.</p></section>
+
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Two curves. One is a real exchange rate. The other comes from tossing a coin.</p><p>Which one is real: A or B? Keep your answer in mind…</p><h3>0:22 · One step per coin toss</h3><p>Toss a coin. Heads: one step up. Tails: one step down.</p><p>Then do it again. The position is simply the sum of all the steps.</p><p>The walker has no goal and no memory. Yet the path draws peaks, dips and trends.</p><h3>0:50 · Where do we end, on average?</h3><p>Count the paths. After 4 steps, there are 16. All are equally likely.</p><p>Only one leads to the very top. Six bring you back to the starting point.</p><p>Ups and downs cancel out: on average, we end at zero. But this hides the main point…</p><h3>1:20 · The proof of the square root</h3><p>Measure the squared distance instead. The walker is at S. Next step: S + 1 or S − 1.</p><p>The big square gains two strips of length S, and one small corner. The other loses two strips… but gets the corner back.</p><p>On average, the strips cancel. What remains is +1: with every step, the square gains exactly one.</p><p>So after n steps, the mean squared distance is n. And the typical distance is the square root of n.</p><p>Check by hand after 4 steps: the squares are 16, 4 or 0. Their average: 64 over 16, which is 4. It is n indeed.</p><h3>2:17 · Four times longer, twice as far</h3><p>Release 400 walkers together. Their cloud spreads, but more and more slowly.</p><p>After 100 steps: about 10. After 400 steps: about 20. Four times longer, only twice as far.</p><p>A determined walker goes straight ahead: 400 steps, 400 squares. Chance is a very slow traveller.</p><h3>2:46 · Zooming out: Brownian motion is born</h3><p>Now look at the walk from further and further away: 20 steps, 200 steps, 2,000 steps…</p><p>The scale matters. With no division, the curve explodes. Divide by n, and it collapses.</p><p>Dividing by the square root of n is the only right choice: the curve stays alive at every scale.</p><p>The little steps disappear. In the limit, a continuous curve is born: Brownian motion.</p><h3>3:28 · The spreading bell curve</h3><p>Where will the curve be at time t? A sum of small chances gives a bell curve, centred on zero.</p><p>The bell spreads as time goes by. Its variance is t, and its width the square root of t.</p><p>And the past does not help: the next move is independent of everything before it.</p><h3>3:58 · A curve with no tangent</h3><p>Zoom in on an ordinary curve: very soon, it looks like a straight line. This is the very idea of a derivative.</p><p>Zoom in on Brownian motion: it stays rough, at every scale. It never becomes straight.</p><p>Why? In a time h, it moves by about the square root of h. Divided by h, this explodes as h goes to zero.</p><h3>4:30 · From the stock market to atoms</h3><p>In 1827, the botanist Robert Brown sees tiny grains dance in water, with no visible cause.</p><p>In 1900, Louis Bachelier describes this kind of chance in his thesis… to study the stock market in Paris.</p><p>In 1905, Einstein explains it: water molecules push the grain around. Jean Perrin checks it: atoms exist.</p><h3>5:01 · Testing a real exchange rate</h3><p>Here is the answer: the real curve was B. It is the British pound in dollars, from 1980 to 1987.</p><p>Does it follow the square root? In one day, it typically moves by 0.76%. In 4 days, the root predicts twice that: 1.52%.</p><p>Measured: 1.52%. At 16 and 64 days, the match is still very good. At one year, the pound drifts a bit further.</p><h3>5:36 · Can we predict it?</h3><p>A contest, 20 days ahead. Three rules: keep today&#x27;s value, take the recent average, or extend the trend.</p><p>Verdict: the simplest rule wins. Extending the trend makes the error one third larger.</p><p>In 1983, Meese and Rogoff find a famous result: the models of the time do not beat the random walk.</p><p>Careful: the model is not perfect. Seven days exceed four standard deviations; the normal law predicts almost none.</p><h3>6:21 · Key ideas</h3><p>One sum: small random steps, with no memory.</p><p>One law: the square gains one per step, so the distance follows the square root of n.</p><p>One limit: seen from afar, it is Brownian motion.</p><p>So a beautiful trend on a chart may come from chance alone.</p><p>And you, did you choose A or B?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v049/s-en/affiche.jpg" data-hls="../../../media/v049/s-en/index.m3u8" aria-label="The random walk (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/poisson-distribution/"><small>Previous topic</small><br>The Poisson distribution</a><a class="suiv" href="../../en/markov-chains/"><small>Next topic</small><br>Markov chains</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

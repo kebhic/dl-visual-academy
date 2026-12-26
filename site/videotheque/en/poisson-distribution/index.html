@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Poisson distribution · Video library</title>
+<meta name="description" content="Can you predict how often the unpredictable will happen?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../loi-de-poisson/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../loi-de-poisson/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-hasard">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#hasard">Chance and probability</a></nav>
+<h1>The Poisson distribution</h1>
+<p class="vt-question">Can you predict how often the unpredictable will happen?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v085/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:28</time><span>The idea: an hour in sixty minutes</span></div></li><li><div><time>0:58</time><span>By hand: from zero to infinity</span></div></li><li><div><time>1:28</time><span>By hand: what is it for?</span></div></li><li><div><time>1:58</time><span>The proof (1): where the number e comes from</span></div></li><li><div><time>2:29</time><span>The proof (2): the whole formula</span></div></li><li><div><time>3:01</time><span>The proof (3): Poisson&#x27;s signature</span></div></li><li><div><time>3:32</time><span>Waiting for the next one</span></div></li><li><div><time>4:03</time><span>The real case: the Prussian horses</span></div></li><li><div><time>4:34</time><span>The law against the archives</span></div></li><li><div><time>5:05</time><span>The same chance inside atoms</span></div></li><li><div><time>5:36</time><span>Chance makes clusters</span></div></li><li><div><time>6:06</time><span>The trap: when the variance explodes</span></div></li><li><div><time>6:36</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">Yes, with a single number: the average rate. Many opportunities, a small chance each time, and the number of events follows a precise law.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msup><mi>λ</mi><mi>k</mi></msup><mrow><mi>k</mi><mi>!</mi></mrow></mfrac><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi></mrow></msup></mrow></semantics></math></p></div><figcaption><p>The chance of seeing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> events when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi></semantics></math> are expected. Its signature: the variance equals the mean.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>A switchboard receives 2 calls per hour. No call: <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>≈</mo><mn>13.5</mn><mi>%</mi></mrow></semantics></math>.</span></p></li><li><p>Go from one term to the next by multiplying by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mi>k</mi></mrow></semantics></math>: 27.1%, 27.1%, 18.0%, 9.0%.</p></li><li><p>The sum is 94.7%. So more than four calls happen in only 5.3% of hours.</p></li></ol></section>
+<section><h2>On real data</h2><p>Rutherford and Geiger, 1910: particles counted over 2,608 intervals. The law predicts 525 intervals with three particles. They count 525.</p></section>
+<section><h2>Keep in mind</h2><p>It needs a constant rate and independent events. For the absences of 146 pupils, the variance is sixteen times the mean: the law does not fit.</p></section>
+
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>A call, a breakdown, a particle: you never know when it will strike. Yet their number obeys a precise law.</p><p>It predicted accidents in the Prussian army, then radioactivity. And it needs only one number.</p><h3>0:28 · The idea: an hour in sixty minutes</h3><p>A switchboard gets 2 calls per hour on average. Cut the hour into 60 minutes: each has a small chance, 2 in 60, of a call.</p><p>Replay this hour: sometimes no call, sometimes 2, sometimes 5. Three conditions: a steady rate, independent calls, one at a time.</p><h3>0:58 · By hand: from zero to infinity</h3><p>For λ = 2, start with the chance of zero calls: e to the power −2, or 13.5%. Then each term follows from the previous one.</p><p>Multiply by 2 and divide by the rank: × 2/1, × 2/2, × 2/3, × 2/4. We get 27.1%, 27.1%, 18.0%, 9.0%.</p><h3>1:28 · By hand: what is it for?</h3><p>First question: what is the chance of at least one call? Remove the chance of zero: 100 − 13.5 = 86.5%.</p><p>Second question: with four lines, when is the switchboard overwhelmed? More than 4 calls: 5.3% of hours, about one in twenty.</p><h3>1:58 · The proof (1): where the number e comes from</h3><p>Zero calls means n small instants with nothing: multiply 1 − λ/n by itself n times. With 60 minutes, we get 13.1%.</p><p>Cut finer: seconds, thousandths. The product settles on e to the power −λ. This is where the number e is born.</p><h3>2:29 · The proof (2): the whole formula</h3><p>For k calls, choose the k instants that are hit, then multiply the chances. That is the binomial law. Watch each piece as n grows.</p><p>Choosing the instants gives λᵏ/k!. The rest gives e to the power −λ. The binomial bars come and settle on the Poisson ones.</p><h3>3:01 · The proof (3): Poisson&#x27;s signature</h3><p>The mean: n instants, each at λ/n. That gives λ. The variance of a binomial: n p (1 − p), which is λ times 1 − λ/n.</p><p>As n grows, it also tends to λ. Mean and variance equal: that is the signature. A ratio far from 1 betrays another mechanism.</p><h3>3:32 · Waiting for the next one</h3><p>How long until the next call? Waiting longer than t means seeing zero calls during t. The same formula gives e to the power −λt.</p><p>On average, 1/λ: 30 minutes here. And the past does not matter: after 20 minutes without a call, the average wait is still 30 minutes.</p><h3>4:03 · The real case: the Prussian horses</h3><p>In 1898, Bortkiewicz studied soldiers killed by horse kicks. 10 army corps, 20 years: 200 yearly reports and 122 deaths.</p><p>The mean: 122 / 200 = 0.61 per report. The variance? 0.61 too! Poisson&#x27;s signature is there, before we even draw the law.</p><h3>4:34 · The law against the archives</h3><p>With λ = 0.61, the law predicts 109 reports with no death, 66 with one, 20 with two. The archives show 109, 65 and 22.</p><p>For the bad years, chance is enough. A corps with 4 deaths is not necessarily more dangerous than the others.</p><h3>5:05 · The same chance inside atoms</h3><p>1910. Rutherford and Geiger count alpha particles over 2,608 intervals of 7.5 seconds. Total: 10,097, or 3.87 per interval.</p><p>Three particles: the law predicts 525 intervals, they count 525. Atoms do not consult one another: none knows what the others do.</p><h3>5:36 · Chance makes clusters</h3><p>Throw 100 grains at random onto 100 squares. One grain per square? Not at all. Here, 41 squares stay empty. The law predicted 37.</p><p>And 33 squares get several grains. These clusters have no cause: they are what true chance looks like.</p><h3>6:06 · The trap: when the variance explodes</h3><p>146 pupils, their days of absence. Mean: 16.5. Poisson predicts a variance of 16.5. We measure 264: sixteen times more!</p><p>The same rate for all? No. Some are rarely absent, others often, and one day may lead to another. Always check the ratio.</p><h3>6:36 · Key takeaways</h3><p>One law: many opportunities, a small chance each time, and a single number, λ.</p><p>One signature: the variance equals the mean.</p><p>One reflex: before looking for a culprit, ask whether chance is enough.</p><p>And you, which rare events would you like to count?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v085/s-en/affiche.jpg" data-hls="../../../media/v085/s-en/index.m3u8" aria-label="The Poisson distribution (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/central-limit-theorem/"><small>Previous topic</small><br>The central limit theorem</a><a class="suiv" href="../../en/random-walk/"><small>Next topic</small><br>The random walk</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

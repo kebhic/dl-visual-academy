@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageRank · Video library</title>
+<meta name="description" content="How do you rank billions of pages without being fooled by cheats?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../pagerank/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../pagerank/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-modeles">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#modeles">Mathematics and models</a></nav>
+<h1>PageRank</h1>
+<p class="vt-question">How do you rank billions of pages without being fooled by cheats?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v105/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:29</time><span>Counting links? Too easy to cheat</span></div></li><li><div><time>1:00</time><span>A vote that gets shared</span></div></li><li><div><time>1:31</time><span>The solution, by hand</span></div></li><li><div><time>2:02</time><span>120 random surfers</span></div></li><li><div><time>2:33</time><span>The matrix of the Web</span></div></li><li><div><time>3:04</time><span>Two traps on the way</span></div></li><li><div><time>3:35</time><span>The “random page” button</span></div></li><li><div><time>4:06</time><span>The proof: only one solution</span></div></li><li><div><time>4:38</time><span>A real network: airplanes</span></div></li><li><div><time>5:09</time><span>Why Atlanta comes out ahead</span></div></li><li><div><time>5:40</time><span>And Algeria?</span></div></li><li><div><time>6:11</time><span>What to keep in mind</span></div></li><li><div><time>6:42</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">By looking at who cites you, not just how many. A page is important if important pages cite it. This circle has a solution, and only one.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0.85</mn><mspace width="0.167em"></mspace><mi>P</mi><mspace width="0.167em"></mspace><mi>x</mi><mo>+</mo><mfrac><mn>0.15</mn><mi>n</mi></mfrac><mspace width="0.167em"></mspace><mn>𝟏</mn></mrow></semantics></math></p></div><figcaption><p>The surfer follows a link 85 times in 100. Otherwise, they jump to one of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi></semantics></math> pages at random.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>Three pages: A cites B and C, B cites C, C cites A. Each shares its score among its links.</p></li><li><p>So <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>c</mi></mrow></semantics></math>,</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>a</mi><mi>/</mi><mn>2</mn></mrow></semantics></math> and <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mi>a</mi><mi>/</mi><mn>2</mn><mo>+</mo><mi>b</mi></mrow></semantics></math>.</span> Set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow></semantics></math>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2</mn></mrow></semantics></math> and <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>2</mn></mrow></semantics></math>.</span></p></li><li><p>Divide by the total, 5: A has 0.4, B has 0.2 and C has 0.4. A is cited only once, but by an important page.</p></li></ol></section>
+<section><h2>On real data</h2><p>3,214 airports linked by direct flights. Frankfurt has the most connections, but Atlanta takes the lead: it is the gateway for 39 small airports.</p></section>
+<section><h2>Keep in mind</h2><p>The 0.85 is a choice: with 0.5, Moscow comes first. And the ranking measures a position in the network, not quality.</p></section>
+
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Billions of pages, and a single question: which one to show first? Counting links is not enough: anyone can make them.</p><p>In 1998, Brin and Page suggest a circular idea: a page is important if important pages link to it. A vicious circle? No.</p><h3>0:29 · Counting links? Too easy to cheat</h3><p>First idea: count the links received. Page X gets 3, page Y gets 2. X wins. Simple, but fragile.</p><p>Because a cheater can create twenty fake pages linking to Y. Y moves ahead! So we must look at who links, not just how many.</p><h3>1:00 · A vote that gets shared</h3><p>The rule: each page has a score, and it shares it equally among its links. Linking to many pages means giving little to each.</p><p>A links to B and C. B links to C. C links to A. So C&#x27;s score is half of A plus all of B. Three pages, three equations.</p><h3>1:31 · The solution, by hand</h3><p>Set b = 1. Then a = 2, since b is half of a. And c = 1 + 1 = 2. Divide by the total, 5: 0.4, 0.2, 0.4.</p><p>Surprise: A is linked only once, C twice… and they are tied. Because A is linked by C, an important page.</p><h3>2:02 · 120 random surfers</h3><p>Another way to see it: 120 surfers, 40 on each page. At each step, everyone clicks a random link. The crowds move.</p><p>After a few steps, the crowds settle around 48, 24 and 48. That is 40%, 20% and 40%. The score is the time spent on the page.</p><h3>2:33 · The matrix of the Web</h3><p>Let us store the shares in a matrix P: one column per page. Each column sums to 1, because a page gives away its whole score.</p><p>The right ranking no longer moves when P is applied: x = P x. It is an eigenvector, for the eigenvalue 1.</p><h3>3:04 · Two traps on the way</h3><p>On the real Web, things get harder. Here, D and E only link to each other. A surfer who gets in never gets out.</p><p>Little by little, this pair swallows almost everyone. And a page with no links at all would be another problem: the surfer would be stuck.</p><h3>3:35 · The “random page” button</h3><p>The fix: at each step, the surfer follows a link with 85% probability. Otherwise, he jumps to a random page, any page at all.</p><p>Nobody is trapped any more. The pair keeps a good score, but the others exist again. Here is the PageRank formula.</p><h3>4:06 · The proof: only one solution</h3><p>Take two starting rankings, as different as you like. After one step, the random jump cancels in the difference. What remains is 0.85 P.</p><p>But P can never enlarge a gap. So it loses at least 15% at each step and tends to zero: only one possible ranking.</p><h3>4:38 · A real network: airplanes</h3><p>Let us replace pages with 3,214 airports, and links with 36,906 direct routes. The surfer becomes a traveller taking planes at random.</p><p>By number of routes, Frankfurt comes first, with 238. With PageRank? Frankfurt drops to eighth, and Atlanta takes the lead.</p><h3>5:09 · Why Atlanta comes out ahead</h3><p>Around Atlanta, 39 small airports have five destinations or fewer. For them, Atlanta is almost the only door. Their vote weighs a lot.</p><p>Frankfurt has only two. It is linked to large airports, which share their vote among a hundred others. Many votes, but light ones.</p><h3>5:40 · And Algeria?</h3><p>Algiers is 135th by number of routes, but 115th with PageRank. The country&#x27;s small airports give it their vote.</p><p>Béjaïa has four routes: Algiers, Paris, Lyon and Marseille. Large airports, which split their vote. It goes from 1,213th to 2,080th.</p><h3>6:11 · What to keep in mind</h3><p>The 0.85 is a choice. With 0.95, Frankfurt climbs back to third. With 0.5, Moscow takes the lead! A ranking always depends on its settings.</p><p>And the ranking measures a position in the network, not quality. Google, by the way, now combines many other signals.</p><h3>6:42 · Key takeaways</h3><p>What matters is not how many link to you, but who links to you.</p><p>The circle has a single solution, and we find it by repeating.</p><p>The most connected is not necessarily the best ranked.</p><p>And in your network, who really matters?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v105/s-en/affiche.jpg" data-hls="../../../media/v105/s-en/index.m3u8" aria-label="PageRank (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/eigenvalues/"><small>Previous topic</small><br>Eigenvalues</a><a class="suiv" href="../../en/error-correcting-codes/"><small>Next topic</small><br>Error-correcting codes</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

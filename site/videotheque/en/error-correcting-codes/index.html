@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error-correcting codes · Video library</title>
+<meta name="description" content="How can a stained QR code still be read?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../codes-correcteurs/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../codes-correcteurs/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-modeles">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#modeles">Mathematics and models</a></nav>
+<h1>Error-correcting codes</h1>
+<p class="vt-question">How can a stained QR code still be read?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v117/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:28</time><span>The noise</span></div></li><li><div><time>0:59</time><span>First idea: repeat</span></div></li><li><div><time>1:30</time><span>Hamming&#x27;s idea</span></div></li><li><div><time>2:01</time><span>The culprit gives itself away</span></div></li><li><div><time>2:32</time><span>The magic numbering</span></div></li><li><div><time>3:03</time><span>The proof</span></div></li><li><div><time>3:35</time><span>Words keep their distance</span></div></li><li><div><time>4:06</time><span>A perfect packing</span></div></li><li><div><time>4:37</time><span>The repaired image</span></div></li><li><div><time>5:08</time><span>The trick question</span></div></li><li><div><time>5:39</time><span>Shannon&#x27;s limit</span></div></li><li><div><time>6:10</time><span>The two-error trap</span></div></li><li><div><time>6:41</time><span>Back to the QR code</span></div></li><li><div><time>7:12</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">Thanks to a few well-placed check bits. Three extra bits are enough to protect four: the error itself gives its address.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mspace width="0.167em"></mspace><mi>r</mi><mo>=</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>+</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>H</mi><mspace width="0.167em"></mspace><mi>c</mi><mo>+</mo><mi>H</mi><mspace width="0.167em"></mspace><mi>e</mi><mo>=</mo><mi>H</mi><mspace width="0.167em"></mspace><mi>e</mi></mrow></semantics></math></p></div><figcaption><p>A correct word satisfies <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>c</mi><mo>=</mo><mn>0</mn></mrow></semantics></math>.</span> What remains is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>e</mi></mrow></semantics></math>: the column of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi></semantics></math> where the error is.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>Three circles overlap. Place four useful bits in them, then one check bit per circle, so that each circle holds an even number of 1s.</p></li><li><p>One bit flips: the left circle stays even, the right and bottom ones become odd.</p></li><li><p>Only one bit is in those two circles and not in the third. Write 110 in binary: <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>6</mn></mrow></semantics></math>.</span> It is bit number 6.</p></li></ol></section>
+<section><h2>On real data</h2><p>An image with 3% of its bits flipped. Without protection, 21% of the pixels are wrong. With the Hamming code, only 3%.</p></section>
+<section><h2>Keep in mind</h2><p>This code corrects a single error per block. With two, it blames an innocent bit and creates a third. A code is chosen to suit the noise: a stain, or scattered errors.</p></section>
+
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>This QR code is stained, and yet it still reads. Try it with your phone! 14 by 14 cells are wrong, right in the middle.</p><p>How can a damaged message repair itself? The idea takes three extra bits, found by a frustrated mathematician.</p><h3>0:28 · The noise</h3><p>Every digital message is a string of 0s and 1s. On the way, noise flips some bits. Here, 3 bits in 100: one pixel in five is wrong.</p><p>Send 1011. What arrives is 1001. Nothing tells us so: it is a valid message too. We must add something.</p><h3>0:59 · First idea: repeat</h3><p>Write each bit three times, then vote. If only one of the three is wrong, the majority corrects it. It takes two errors to fail.</p><p>With 1% errors, failure drops to 0.03% per bit. But the message triples in length: 12 bits sent for 4 useful ones. Can we do it cheaper?</p><h3>1:30 · Hamming&#x27;s idea</h3><p>Richard Hamming, 1950. Place the four useful bits where three circles cross. Each circle then gets one check bit.</p><p>The rule: in each circle, an even number of 1s. On the left: 1, 0, 1, so 0. On the right: 1, 1, 1, so 1. At the bottom: 0, 1, 1, so 0.</p><h3>2:01 · The culprit gives itself away</h3><p>An error occurs: one bit flips. Let us check the circles. On the left, even, all is well. On the right, odd. At the bottom, odd.</p><p>The culprit is in both red circles, and not in the third. There is only one bit at that spot: flip it, and the message is repaired.</p><h3>2:32 · The magic numbering</h3><p>Write positions 1 to 7 in binary. The first check watches the positions whose units digit is 1, and so on.</p><p>Then the three answers, read in binary, give the address of the error directly! Here: bottom 1, right 1, left 0. 110 in binary is 6.</p><h3>3:03 · The proof</h3><p>Arrange these digits in a matrix H. Every code word satisfies Hc = 0: the three circles are even. Noise adds an error e.</p><p>So Hr = Hc + He = He: this is the column of the error. The 7 columns are all different, and never zero. So the error is always located. QED.</p><h3>3:35 · Words keep their distance</h3><p>Let us see this as geometry. Three bits: the corners of a cube. Repeating means keeping only 000 and 111, three edges apart.</p><p>One error moves along one edge: we stay near the right corner. Hamming does the same in dimension 7: its 16 words differ by at least 3 bits.</p><h3>4:06 · A perfect packing</h3><p>Around each code word, 8 possible words: itself and its 7 neighbours one error away. With 16 words, that makes 16 × 8 = 128.</p><p>Yet there are exactly 2⁷ = 128 seven-bit words. The balls fill everything, with no gap and no overlap. No one can do better with 7 bits.</p><h3>4:37 · The repaired image</h3><p>Back to the image, with 3% of bits flipped. Without protection, 21% of pixels are wrong. With Hamming, 3%: the image is readable again.</p><p>With triple repetition, 2%: slightly better. But it sends 200% more bits, against 75% for Hamming. So who wins?</p><h3>5:08 · The trick question</h3><p>Let us protect 12 bits, with 1% errors. Repetition: 36 bits, 0.36% failures. Hamming: 21 bits, 0.61%. Repeating protects better, but costs a lot.</p><p>And here is Golay&#x27;s code, 1949: only 23 bits, and 0.008% failures. Shorter than repetition, and 47 times safer. Repeating is a bad buy.</p><h3>5:39 · Shannon&#x27;s limit</h3><p>How far can we go? In 1948, Claude Shannon computes the maximum share of useful bits: it depends only on the noise. This is the capacity.</p><p>Below this curve, very long codes make errors as rare as we like. With 1% noise: 92% useful bits! Repetition has only 33%.</p><h3>6:10 · The two-error trap</h3><p>Careful: Hamming corrects only one error. With two errors, the circles accuse an innocent bit. By “correcting”, we create a third error!</p><p>The real remedy: spread the damage. Neighbouring bits are sent in different packets: a scratch hits only one bit per packet.</p><h3>6:41 · Back to the QR code</h3><p>The QR code corrects in packets of 8 cells. A stain of 196 cells: read 100 times out of 100. But 50 wrong cells, scattered: read 4 times out of 100!</p><p>Each isolated cell spoils a whole packet. So a code is never good in general: it is good against one type of error. Choose it to match the noise.</p><h3>7:12 · Key takeaways</h3><p>Three extra bits are enough to locate and repair one error in seven.</p><p>Repeating protects, but a good code protects better, for less.</p><p>And a code is chosen to match the noise: stain or scatter?</p><p>And you, did you manage to read the stained QR code?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v117/s-en/affiche.jpg" data-hls="../../../media/v117/s-en/index.m3u8" aria-label="Error-correcting codes (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/pagerank/"><small>Previous topic</small><br>PageRank</a><a class="suiv" href="../../en/rsa-encryption/"><small>Next topic</small><br>RSA encryption</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

@@ -140,7 +140,7 @@ def sujet(l, n):
 
 
 def anglais(f):
-    for a, b in (("durée moyenne", "average duration"), ("au moins une fausse alarme", "at least one false alarm"), ("aucun effet", "no effect"), ("SC_{", "SS_{"), ("{entre}", "{between}"), ("{dans}", "{within}"), ("1{,}96", "1.96"), ("0{,}84", "0.84"), ("0{,}368", "0.368"), ("arrivée", "arrival"), ("départ", "start"), ("forêt", "forest"), ("totale", "total"), ("intra", "within"), ("inter", "between"), ("biais", "bias"), ("écart-type", "std. dev."), ("moyenne", "mean"), ("1{,}18", "1.18"), ("0{,}5", "0.5"), ("aire du creux", "area of the sag"), ("bonne", "good"), ("mauvaise", "bad"), ("demandes", "requests"), ("rang moyen", "average rank"), ("contre", "versus"), ("pente maximale", "maximum slope"), ("MCO", "OLS"), (" part}", " leaves}"), ("présents", "present"), ("récession", "recession")): f = f.replace(a, b)
+    for a, b in (("durée moyenne", "average duration"), ("tous différents", "all different"), ("36{,}8", "36.8"), ("0{,}618", "0.618"), ("0{,}85", "0.85"), ("0{,}15", "0.15"), ("au moins une fausse alarme", "at least one false alarm"), ("aucun effet", "no effect"), ("SC_{", "SS_{"), ("{entre}", "{between}"), ("{dans}", "{within}"), ("1{,}96", "1.96"), ("0{,}84", "0.84"), ("0{,}368", "0.368"), ("arrivée", "arrival"), ("départ", "start"), ("forêt", "forest"), ("totale", "total"), ("intra", "within"), ("inter", "between"), ("biais", "bias"), ("écart-type", "std. dev."), ("moyenne", "mean"), ("1{,}18", "1.18"), ("0{,}5", "0.5"), ("aire du creux", "area of the sag"), ("bonne", "good"), ("mauvaise", "bad"), ("demandes", "requests"), ("rang moyen", "average rank"), ("contre", "versus"), ("pente maximale", "maximum slope"), ("MCO", "OLS"), (" part}", " leaves}"), ("présents", "present"), ("récession", "recession")): f = f.replace(a, b)
     return f
 
 
@@ -157,7 +157,7 @@ def accueil(l):
             x += '<ul class="vt-attente">' + "".join(f'<li data-cle="{h(" ".join(s))}">{h(s[1 + l])}</li>' for s in liste) + "</ul>"
         b.append(x + "</section>")
     corps = f"""<section class="vt-une"><h1>{h(t('titre'))}</h1><p>{h(t('intro'))}</p>
-<div class="vt-outil"><input id="vt-chercher" type="search" placeholder="{h(t('exemple'))}" aria-label="{t('cherche')}"><output id="vt-bilan" for="vt-chercher" data-un="{t('un')}" data-mot="{t('mot')}">{(f'{len(S)} sujets à regarder, {nb - len(S)} en préparation' if l == 0 else f'{len(S)} topics to watch, {nb - len(S)} on the way')}</output></div></section>
+<div class="vt-outil"><input id="vt-chercher" type="search" placeholder="{h(t('exemple'))}" aria-label="{t('cherche')}"><output id="vt-bilan" for="vt-chercher" data-un="{t('un')}" data-mot="{t('mot')}">{(f'{len(S)} sujets à regarder' if l == 0 else f'{len(S)} topics to watch') + ('' if nb == len(S) else (f', {nb - len(S)} en préparation' if l == 0 else f', {nb - len(S)} on the way'))}</output></div></section>
 <nav aria-label="{t('salles')}"><ul class="vt-salles">{''.join(f'<li class="s-{x[0]}"><a href="#{x[0]}">{h(x[1][l])}</a></li>' for x in ouvertes)}</ul></nav>
 {''.join(b)}
 <p class="vt-rien" hidden>{t('rien')}</p>"""

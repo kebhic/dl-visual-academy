@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shannon entropy · Video library</title>
+<meta name="description" content="How much information is there really in a message?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../entropie-de-shannon/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../entropie-de-shannon/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-hasard">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#hasard">Chance and probability</a></nav>
+<h1>Shannon entropy</h1>
+<p class="vt-question">How much information is there really in a message?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v078/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:29</time><span>Measuring a surprise</span></div></li><li><div><time>0:58</time><span>By hand: one bit, one question</span></div></li><li><div><time>1:26</time><span>By hand: a lopsided game</span></div></li><li><div><time>1:56</time><span>The formula: the average surprise</span></div></li><li><div><time>2:25</time><span>The proof (1): one tangent is enough</span></div></li><li><div><time>2:53</time><span>The proof (2): maximum doubt</span></div></li><li><div><time>3:22</time><span>The proof (3): Shannon&#x27;s wall</span></div></li><li><div><time>3:52</time><span>The real case: 399,498 symbols</span></div></li><li><div><time>4:21</time><span>A code that touches the wall</span></div></li><li><div><time>4:50</time><span>Context reduces surprise</span></div></li><li><div><time>5:33</time><span>Compressing for real</span></div></li><li><div><time>6:02</time><span>Order is compression</span></div></li><li><div><time>6:31</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">As much as there is surprise. What you can guess in advance teaches nothing. And the average surprise sets a limit no compression software can cross.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><msub><mo>log</mo><mn>2</mn></msub><msub><mi>p</mi><mi>i</mi></msub></mrow></semantics></math></p></div><figcaption><p>The average surprise, in bits. It is largest when everything is equally likely.</p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>Four objects, with chances 1/2, 1/4, 1/8 and 1/8. Ask yes-or-no questions, starting with the most likely.</p></li><li><p>It takes 1, 2, 3 and 3 questions: <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>×</mo><mn>2</mn><mo>+</mo><mfrac><mn>1</mn><mn>8</mn></mfrac><mo>×</mo><mn>3</mn><mo>+</mo><mfrac><mn>1</mn><mn>8</mn></mfrac><mo>×</mo><mn>3</mn><mo>=</mo><mn>1.75</mn></mrow></semantics></math>.</span></p></li><li><p>That is exactly the entropy. With four equally likely objects, it would have taken 2 questions.</p></li></ol></section>
+<section><h2>On real data</h2><p>Around the World in Eighty Days, in French: 399,498 characters. Their frequencies require 3.99 bits per character, and the Huffman code uses 4.03.</p></section>
+<section><h2>Keep in mind</h2><p>The limit depends on the model: taking neighbouring letters into account lowers it. And entropy measures the unexpected, not meaning: random letters have maximum entropy.</p></section>
+<section><h2>Going deeper in the course (in French)</h2><ul class="vt-aussi" lang="fr"><li><a href="../../../seances/s03/">Module 1, Activations et fonctions de perte</a></li></ul></section>
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>Guess the next letter in this French text. After a q? A u, of course. No surprise, so almost no information.</p><p>In 1948, Shannon measures surprise. And he derives a limit: no software will ever compress a text beyond it.</p><h3>0:29 · Measuring a surprise</h3><p>A certain event is no surprise: 0 bits. Heads or tails: 1 bit. One chance in eight: 3 bits. The rarer, the more surprising.</p><p>Why a logarithm? With two independent events, probabilities multiply, while surprises add up.</p><h3>0:58 · By hand: one bit, one question</h3><p>A treasure is hidden in one of 8 boxes. A good question cuts the doubt in half: 8, then 4, then 2, then 1.</p><p>Three questions are enough, since log₂ 8 = 3. Asking “is it the first?” is a bad question: we learn too little.</p><h3>1:26 · By hand: a lopsided game</h3><p>Four objects, but not equally likely: 1/2, 1/4, 1/8, 1/8. First ask about the most likely one.</p><p>One, two or three questions. On average: 0.5 + 0.5 + 0.375 + 0.375 = 1.75. Fewer than the 2 questions of the balanced game!</p><h3>1:56 · The formula: the average surprise</h3><p>The entropy H is the average surprise: each surprise, weighted by its probability. Our game: 1.75 bits.</p><p>A loaded coin? At 90%, we almost know: 0.47 bit. At 50%, doubt is greatest: 1 bit. The peak is in the middle.</p><h3>2:25 · The proof (1): one tangent is enough</h3><p>Everything rests on one picture. The logarithm stays below its tangent at 1: ln x ≤ x − 1.</p><p>Take two lists of probabilities, p and q. Applying the inequality to the ratio q/p, the sum cancels out: this is Gibbs&#x27; inequality.</p><h3>2:53 · The proof (2): maximum doubt</h3><p>Choose q equal for all: 1/n. The inequality becomes H ≤ log₂ n. Doubt is greatest when everything is equal.</p><p>Watch the bars move: the entropy never exceeds 2 for four objects. It only reaches it at perfect balance.</p><h3>3:22 · The proof (3): Shannon&#x27;s wall</h3><p>A code gives each object a string of 0s and 1s. A word of length ℓ takes up a share 2 to the power −ℓ of the segment. Total: at most 1.</p><p>The same inequality, with q = 2 to the power −ℓ, gives: average length ≥ H. No code goes below the entropy!</p><h3>3:52 · The real case: 399,498 symbols</h3><p>A real novel: Around the World in Eighty Days, in French. We keep 26 letters and the space. The e comes up 13% of the time.</p><p>If everything were equally likely: log₂ 27 = 4.75 bits. The true frequencies give 3.99. Already a nice saving.</p><h3>4:21 · A code that touches the wall</h3><p>Huffman&#x27;s code gives short words to frequent symbols: 3 bits for the e, 10 bits for the w.</p><p>Average length: 4.03 bits. The wall stands at 3.99. We graze it, within 1%! A fixed code would need 5.</p><h3>4:50 · Context reduces surprise</h3><p>Letters announce each other. After a q, the u comes 97.6% of the time: 0.04 bit.</p><p>Let us measure the surprise of each letter, knowing the two before it. Word endings are often predictable.</p><p>Without context: 3.99 bits. One letter before: 3.22. Two letters before: 2.62. Language is full of redundancy.</p><h3>5:33 · Compressing for real</h3><p>A common program, bzip2, exploits a long context. The novel goes from 399,498 bytes to 103,903: 2.08 bits per symbol.</p><p>Compress the result again: 104,672 bytes. It grows! A well-compressed file looks like pure chance.</p><h3>6:02 · Order is compression</h3><p>Shuffle all the letters of the novel. Same letters, same frequencies, but no context left: 4.40 bits.</p><p>And letters drawn at random? 4.83: above the wall, 4.75. Careful: entropy measures the unexpected, not meaning.</p><h3>6:31 · Key takeaways</h3><p>One idea: information is surprise. What we already knew teaches nothing.</p><p>One computation: H is the average surprise, greatest when everything is equal.</p><p>One wall: no code goes below the entropy of its source.</p><p>And you, which question would teach you the most?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v078/s-en/affiche.jpg" data-hls="../../../media/v078/s-en/index.m3u8" aria-label="Shannon entropy (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/benfords-law/"><small>Previous topic</small><br>Benford&#x27;s law</a><a class="suiv" href="../../en/zipfs-law/"><small>Next topic</small><br>Zipf&#x27;s law</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>

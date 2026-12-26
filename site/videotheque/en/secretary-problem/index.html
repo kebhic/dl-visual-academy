@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The secretary problem · Video library</title>
+<meta name="description" content="A hundred candidates, one by one, with no going back. When do you say yes?">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../probleme-du-secretaire/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/videotheque.css">
+</head>
+<body class="vt">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../en/" aria-current="true">Video library</a>
+    <a href="../../../#parcours">Course (in French)</a>
+    <a href="../../../a-propos/">About (in French)</a>
+    <span class="langue"><a href="../../probleme-du-secretaire/" lang="fr" hreflang="fr" aria-label="Français">FR</a><span lang="en">EN</span></span>
+  </nav>
+</header>
+<main id="contenu">
+<article class="vt-sujet s-hasard">
+<nav class="ariane" aria-label="Breadcrumb"><a href="../../en/">Video library</a> › <a href="../../en/#hasard">Chance and probability</a></nav>
+<h1>The secretary problem</h1>
+<p class="vt-question">A hundred candidates, one by one, with no going back. When do you say yes?</p>
+<div class="vt-scene">
+<div><div class="vt-ecran vt-bientot"><img src="../../../media/v115/l-en/affiche.jpg" alt=""><p><strong>Full version coming soon on YouTube</strong><br><a href="#court">Meanwhile, watch the one-minute version.</a></p></div></div>
+<nav class="vt-chapitres" aria-label="Chapters"><h2>Chapters</h2><ol><li><div><time>0:00</time><span>Introduction</span></div></li><li><div><time>0:28</time><span>Look, then leap</span></div></li><li><div><time>0:59</time><span>Four candidates, by hand</span></div></li><li><div><time>1:30</time><span>Computing the chance</span></div></li><li><div><time>2:02</time><span>The number e appears</span></div></li><li><div><time>2:34</time><span>For 100 candidates</span></div></li><li><div><time>3:05</time><span>Can we do better?</span></div></li><li><div><time>3:37</time><span>The price of the rule</span></div></li><li><div><time>4:08</time><span>The trick question</span></div></li><li><div><time>4:39</time><span>37 or 9: two fates</span></div></li><li><div><time>5:10</time><span>Kepler looks for a wife</span></div></li><li><div><time>5:41</time><span>A real case: selling your dollars</span></div></li><li><div><time>6:12</time><span>The forgotten assumption</span></div></li><li><div><time>6:43</time><span>Key takeaways</span></div></li></ol></nav>
+</div>
+<div class="vt-corps">
+<div>
+<section><h2>The short answer</h2><p class="vt-reponse">Watch the first 37 without choosing, then take the first one who beats them all. You get the best 37 times in 100, instead of once.</p></section>
+<section><h2>What the formula says</h2><figure class="vt-formule"><div class="f"><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><mi>x</mi><mo>ln</mo><mi>x</mi><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><msup><mi>x</mi><mo>*</mo></msup><mo>=</mo><mfrac><mn>1</mn><mi>e</mi></mfrac><mo>≈</mo><mn>36.8</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow></semantics></math></p></div><figcaption><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math> is the share observed. At the peak, the chance of success is also <span class="nw"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>e</mi></mrow></semantics></math>.</span></p></figcaption></figure></section>
+<section><h2>By hand</h2><ol class="vt-main"><li><p>Four candidates: 24 possible orders. Count those where the rule finds the best.</p></li><li><p>Watching none: 6 out of 24. Watching one: 11. Watching two: 10. Watching three: 6.</p></li><li><p>So you should watch just one: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mi>/</mi><mn>24</mn><mo>≈</mo><mn>46</mn><mi>%</mi></mrow></semantics></math> success.</p></li></ol></section>
+<section><h2>On real data</h2><p>Selling dollars on the best day of the year, over 28 years. The rule succeeds only twice. If the days are shuffled at random, it succeeds 38 times in 100.</p></section>
+<section><h2>Keep in mind</h2><p>The rule assumes a well-shuffled order, and an all-or-nothing goal. To get simply a very good candidate, watch far fewer: 14 in 100 for one of the top ten.</p></section>
+
+<details class="bloc"><summary>The film's text, chapter by chapter</summary><div class="vt-texte"><h3>0:00 · Introduction</h3><p>One hundred candidates come in one by one. To each, you must say yes or no on the spot, with no going back. You want the best.</p><p>At random, you have one chance in a hundred. With one very simple rule, 37 chances in a hundred! Where does this number come from?</p><h3>0:28 · Look, then leap</h3><p>The rule has two stages. First, observe without choosing: only remember the best score. Then, take the first one who beats it.</p><p>Everything depends on the observation time. Too short, the benchmark is poor. Too long, the best has already gone. We need a compromise.</p><h3>0:59 · Four candidates, by hand</h3><p>With four candidates, there are 24 possible orders. Observe the first, then take the first who beats them. How often do we get the best?</p><p>11 times out of 24, or 46%. Without observing: 6 out of 24. Observing two: 10. Observing three: 6. So observe just one.</p><h3>1:30 · Computing the chance</h3><p>The best can be anywhere: one chance in n for each place i. We pick them if nobody stopped us before.</p><p>That happens when the best of the first i − 1 is among the k observed: chance k ÷ (i − 1). We then add up over all places.</p><h3>2:02 · The number e appears</h3><p>When n is large, let x = k ÷ n, the share observed. The sum becomes an area: that of 1 ÷ t, between x and 1. It equals −ln x.</p><p>So the chance is −x ln x. At the top, the derivative is zero: ln x = −1. Hence x = 1 ÷ e, or 36.8%. And the chance at the top? 36.8% too!</p><h3>2:34 · For 100 candidates</h3><p>Exact computation for 100 candidates: the peak is at 37 observed, with 37.1% success. The large-n formula was already almost perfect.</p><p>And good news: the peak is very flat. From 25 to 49 observed, we keep more than 35% success. No need to count to the exact candidate!</p><h3>3:05 · Can we do better?</h3><p>Candidate i is the best so far. Accepting wins with chance i ÷ n. Refusing, and taking the next record, wins with this other sum.</p><p>Early on, it is better to wait. At the 38th, the balance tips and never returns, because the sum only shrinks. No other rule does better.</p><h3>3:37 · The price of the rule</h3><p>Mind the downside. In 37 cases out of 100, the best was among the observed. Nobody can beat them any more: you must take the very last one.</p><p>The last one is a stranger. As a result, 19 times out of 100, we end up with someone from the weaker half. The average rank obtained is 20.</p><h3>4:08 · The trick question</h3><p>What if a very good one were enough? One of the top ten, say. Then observe only 14 candidates, and success climbs to 82%.</p><p>One of the top five: observe 21, success 70%. For the best average rank: observe 9. The 37% rule is only right for “all or nothing”.</p><h3>4:39 · 37 or 9: two fates</h3><p>Let us compare the results over 200,000 trials. Observing 9, we get number one less often: 22% instead of 37%…</p><p>…but the average rank goes from 20 to 9.6. And serious failure, the weaker half, falls from 19% to 5%. Before the rule, choose your goal.</p><h3>5:10 · Kepler looks for a wife</h3><p>Between 1611 and 1613, the astronomer Kepler, a widower, meets eleven candidates. He hesitates, goes back, some grow tired of waiting…</p><p>For eleven, the rule says: observe four, then take the first who beats them. Kepler finally married… the fifth! Chance or logic?</p><h3>5:41 · A real case: selling your dollars</h3><p>You have dollars to change into euros before December 31. Apply the rule: observe 37% of the year, then sell at the first record.</p><p>Over 28 years, from 1999 to 2026, it finds the best day… 2 times! If we shuffle the days at random, it succeeds 38 times in 100. Why?</p><h3>6:12 · The forgotten assumption</h3><p>The proof assumes a perfectly shuffled order. But a price follows a path: tomorrow looks like today. One record often leads to another.</p><p>So the first record is rarely the last. On random walks, the rule succeeds only 3 times in 100. A rule is worth what its assumptions are worth.</p><h3>6:43 · Key takeaways</h3><p>Observe 37%, then take the first who does better.</p><p>For “a very good one”, observe far fewer: 9 to 21 out of 100.</p><p>And check the assumption: is the order really shuffled?</p><p>And you, have you ever chosen too early?</p></div></details>
+</div>
+<aside class="vt-court" id="court"><h2>In one minute</h2><div class="vt-ecran haut"><video playsinline preload="none" poster="../../../media/v115/s-en/affiche.jpg" data-hls="../../../media/v115/s-en/index.m3u8" aria-label="The secretary problem (in one minute)"></video><button class="vt-lancer" type="button" aria-label="Play the video"><span></span></button></div><noscript><p>Enable JavaScript to play the video.</p></noscript><p class="vt-erreur" hidden>This video does not load. Check your connection, then reload the page.</p><p>The same idea, in a short version to share on a phone.</p></aside>
+</div>
+<nav class="suite"><a class="prec" href="../../en/birthday-paradox/"><small>Previous topic</small><br>The birthday paradox</a><a class="suiv" href="../../en/queues/"><small>Next topic</small><br>Queues</a></nav>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/videotheque.js" defer></script>
+</body>
+</html>
