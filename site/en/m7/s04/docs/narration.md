@@ -1,0 +1,83 @@
+# Narration — DLVA_M7_S04_EN_transfer
+
+- **00:07** Welcome. Today, pictures are easy to get.
+- **00:11** But someone has to say what they show: this is a field, this is a factory. It is long, and it is expensive.
+- **00:21** So, very often, the economist has only ten or twenty labelled pictures. What can we do?
+- **00:31** At the end, you will know how to: one, reuse a network trained on something else.
+- **00:39** Two: estimate the last layer again, by hand.
+- **00:44** Three: say when this helps, and when it does not.
+- **00:49** Four: recognise a source that has already seen the answer.
+- **00:55** The idea is simple. A network has two parts. Stages that look. And a last layer that decides.
+- **01:04** We take a network trained on many pictures, for another question. This is the source.
+- **01:13** We keep its stages, and do not touch them. We throw away its last layer, and we put a new one, for our four classes.
+- **01:23** The stages turn a picture into 64 numbers, called features. There are only 4 times 65 weights left to estimate: 260.
+- **01:35** The last layer, by hand. Four labelled pictures, and a single feature, z. The answer y is 1 for a bag, 0 otherwise.
+- **01:46** It is simply a regression. The slope: 3 divided by 10, that is 0.3.
+- **01:53** The constant: 0.5, minus 0.3 times 3. This gives minus 0.4.
+- **01:59** A new picture arrives, with a feature of 3.5. We predict 0.65. It is more than 0.5: we say that it is a bag.
+- **02:10** But with 64 features and twenty pictures, an ordinary regression can explain everything, and predict nothing.
+- **02:20** We need a penalty, as in session 7.2.
+- **02:24** With a penalty of 5, the slope becomes 3 divided by 15: 0.2. It is more cautious.
+- **02:32** How do we choose it? We have no pictures to waste on the tuning. So we leave one picture out, each in turn.
+- **02:42** Good news: in a regression, there is no need to compute everything again.
+- **02:48** We just divide the error by 1 minus h, where h measures the weight of the picture on its own prediction.
+- **02:58** For picture 1, without a penalty: the ordinary error is 0.10. But h is 0.65.
+- **03:05** Without it, the error would have been 0.286: almost three times more.
+- **03:11** We keep the penalty that gives the smallest errors of this kind.
+- **03:19** Our experiment. The source network has seen 36,000 pictures of six items: trousers, pullovers, dresses, coats, shirts and sneakers.
+- **03:31** The target: four items that this network has never seen. T-shirts, sandals, bags, ankle boots.
+- **03:40** We give from 5 to 100 labelled pictures per class. With so few pictures, luck matters: we start again twenty times.
+- **03:51** And we need a control: the same network, with random weights, never trained.
+- **03:59** First result, with 20 labels per class.
+- **04:03** A linear model, applied to the raw pixels: 90.9%.
+- **04:08** The untrained network: 92.5.
+- **04:12** The trained network: 92.3. No better than random weights!
+- **04:18** We must say it clearly: here, reusing a network is useless.
+- **04:24** Why? The items are well centred, well lit, on a black background. The task is too easy. The network has nothing to teach us.
+- **04:36** But the world is not so tidy. In a satellite picture, a field or a factory can be anywhere.
+- **04:45** Let us imitate this. We push each picture at random, by up to five pixels, in both directions. And we run the whole experiment again.
+- **04:58** Second result. At the bottom, the number of labelled pictures per class.
+- **05:05** Raw pixels collapse: 64% with five labels, 78 with a hundred.
+- **05:11** The untrained network does a little better: from 66 to 84.
+- **05:17** And the trained network: 81% with only five labels, and 90 with a hundred.
+- **05:24** With five labels per class, we gain 16 points. And this happens in twenty draws out of twenty.
+- **05:34** What did the source pass on? Not the bags: it has never seen any.
+- **05:41** It has learnt something else. By seeing 36,000 pictures pushed at random, it has learnt that the place does not matter.
+- **05:51** Twenty pictures are not enough to learn this.
+- **05:57** Look at what this is worth. The trained network, with 10 labels per class: 84.1%.
+- **06:04** Raw pixels, with 100 labels: 77.6.
+- **06:08** And with 400: 80.0. Forty times more labelling work, and still behind.
+- **06:15** Remember this rule. Transfer helps when the source teaches something that our few pictures cannot show.
+- **06:26** There is another trick, for free. If the place does not matter, we can tell the model ourselves.
+- **06:35** We take a labelled picture, and we make four copies of it, pushed at random. A pushed bag is still a bag: the label does not change.
+- **06:47** The trained network goes from 86.9 to 88.4.
+- **06:52** Be careful: the transformation must keep the meaning. A cat turned round is still a cat. A 6 turned round becomes a 9.
+- **07:04** Now let us compare all the rivals, on the pushed pictures, by number of labels per class.
+- **07:12** Raw pixels, in last place.
+- **07:16** A small network trained from scratch, with our pictures only: better.
+- **07:23** The same, with the pictures pushed again at each epoch: much better. It is a serious rival, and it is free.
+- **07:33** The source, with its last layer estimated again: ahead, as long as we have few labels.
+- **07:41** And if we adjust all the weights of the source again, by small steps, with pictures pushed again? It is the best, everywhere.
+- **07:53** Note also that with 50 labels, the small network catches up with the last layer alone.
+- **08:00** The more pictures we have, the less we need the source.
+- **08:07** Two traps, to finish.
+- **08:11** First trap. Let us take another source, one that was trained on t-shirts, sandals and bags. We go from 86.9 to 94.8%. Wonderful?
+- **08:23** No. It had already seen our items. This is no longer transfer, it is memory. Always ask what the source was trained on.
+- **08:34** Second trap: forgetting the penalty. With ten labels and 64 features, we fall from 84.1 to 64.6. The whole gain is lost.
+- **08:46** This idea made a famous study possible: that of Jean and his colleagues, in 2016, on five African countries.
+- **08:56** One: they start from a network already trained on ordinary photos.
+- **09:03** Two: they train it to guess, from the daytime picture, the night lights. These lights exist everywhere, and cost nothing.
+- **09:14** Three: they estimate the end again on living-standards surveys, which are rare and expensive.
+- **09:23** A plentiful label prepares the ground for a rare label. This is the idea to take away.
+- **09:31** With one reservation. A source trained elsewhere may see Algeria badly: other roofs, other fields, a desert.
+- **09:41** We must always check on the spot.
+- **09:46** Let us remember. We keep the stages, we estimate the last layer again.
+- **09:53** It is useful if the source teaches what our pictures do not show.
+- **09:59** It is useless if the task is already easy.
+- **10:04** And we always need a control, several draws, and a question: what has the source seen?
+- **10:14** Your turn. a: four pictures have the features 0, 2, 4 and 6, and the answers 0, 0, 1 and 1. Compute the slope and the constant.
+- **10:25** b: 64 features, three classes. How many weights to estimate again?
+- **10:31** c: the ordinary error is 0.2, and h is 0.5. What is the error without this picture?
+- **10:39** Pause the video. Here are the answers.
+- **10:43** a: the slope is 4 over 20, that is 0.2, and the constant, minus 0.1. b: 3 times 65, 195 weights. c: 0.4.
+- **10:53** The references are in the course chapter. See you soon.

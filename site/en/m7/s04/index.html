@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning from Few Pictures · Deep Learning Visual Academy</title>
+<meta name="description" content="Pictures are cheap, labels are expensive. Reuse a network trained on something else, estimate its last layer again by hand, and see when it helps, and when it does not help at all.">
+<meta name="theme-color" content="#0A0F24">
+<link rel="alternate" hreflang="fr" href="../../../modules/m7/s04/">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <a class="marque" href="../../../en/"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Main navigation">
+    <a href="../../../en/">Home</a>
+    <a href="../../../videotheque/en/">Video library</a>
+    <a href="../../../" hreflang="fr">Course (in French)</a>
+    <a href="../../../modules/m7/s04/" lang="fr" hreflang="fr">Version française</a>
+  </nav>
+</header>
+<main id="contenu">
+<article class="fiche seance">
+<p class="surtitre">Module 7 · Session 7.4 · 11 min 00 s</p>
+<h1>Learning from Few Pictures</h1>
+<p class="chapo">Pictures are cheap, labels are expensive. Reuse a network trained on something else, estimate its last layer again by hand, and see when it helps, and when it does not help at all.</p>
+<p class='avertissement' role='note'><strong>Real pictures, simulated movement.</strong> Photos of fashion items (Fashion-MNIST, published by Zalando in 2017, MIT licence). They are here to teach the method; they say nothing about the Algerian economy. The movement of the objects in the picture is simulated. On well-centred pictures, reusing a network does not help: we show it. The hand calculations are made up.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/en-m7-s04/affiche.jpg" data-hls="../../../media/en-m7-s04/film.m3u8" aria-label="Learning from Few Pictures">
+    <track kind="subtitles" srclang="en" label="English" src="../../../media/en-m7-s04/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Playback speed">
+    <span>Speed</span>
+    <button type="button" data-vitesse="0.75">0.75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1.25×</button>
+    <button type="button" data-vitesse="1.5">1.5×</button>
+    <span class="reprise" hidden>Resumed where you left off.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>This browser cannot play the video. Try a recent version of Firefox, Chrome, Edge or Safari.</p>
+</figure>
+<section class='bloc'><h2>Session documents</h2><ul class='documents'><li><a href='docs/DLVA_M7_S04_EN_course.pdf' download>Course chapter</a> <span>DLVA_M7_S04_EN_course.pdf · 143 KB</span></li><li><a href='docs/DLVA_M7_S04_EN_exercises.pdf' download>Exercises with solutions</a> <span>DLVA_M7_S04_EN_exercises.pdf · 60 KB</span></li><li><a href='docs/DLVA_M7_S04_EN_lab.pdf' download>Computer lab in R and Python</a> <span>DLVA_M7_S04_EN_lab.pdf · 145 KB</span></li><li><a href='docs/DLVA_M7_S04_EN_summary.pdf' download>Summary sheet</a> <span>DLVA_M7_S04_EN_summary.pdf · 31 KB</span></li><li><a href='docs/articles.gz' download>Data</a> <span>articles.gz · 5.0 MB</span></li><li><a href='docs/sources.csv' download>Data</a> <span>sources.csv · 799 KB</span></li><li><a href='docs/lab_m7s04.R' download>R program</a> <span>lab_m7s04.R · 9 KB</span></li><li><a href='docs/lab_m7s04.py' download>Python program</a> <span>lab_m7s04.py · 9 KB</span></li><li><a href='docs/DLVA_M7_S04_EN_sources.zip' download>Source files (zip)</a> <span>DLVA_M7_S04_EN_sources.zip · 5.7 MB</span></li></ul></section>
+<nav class="suite" aria-label="Other sessions in English"><a class="prec" href="../../../en/m7/s03/">← Session 7.3 · A Network That Sees</a><a class="suiv" href="../../../en/m7/s05/">Session 7.5 · Algeria at Night →</a></nav>
+<details class='bloc'><summary>Timed transcript</summary><ul>
+<li><strong>00:07</strong> Welcome. Today, pictures are easy to
+get.</li>
+<li><strong>00:11</strong> But someone has to say what they show: this
+is a field, this is a factory. It is long, and it is expensive.</li>
+<li><strong>00:21</strong> So, very often, the economist has only ten or
+twenty labelled pictures. What can we do?</li>
+<li><strong>00:31</strong> At the end, you will know how to: one, reuse
+a network trained on something else.</li>
+<li><strong>00:39</strong> Two: estimate the last layer again, by
+hand.</li>
+<li><strong>00:44</strong> Three: say when this helps, and when it does
+not.</li>
+<li><strong>00:49</strong> Four: recognise a source that has already
+seen the answer.</li>
+<li><strong>00:55</strong> The idea is simple. A network has two parts.
+Stages that look. And a last layer that decides.</li>
+<li><strong>01:04</strong> We take a network trained on many pictures,
+for another question. This is the source.</li>
+<li><strong>01:13</strong> We keep its stages, and do not touch them. We
+throw away its last layer, and we put a new one, for our four
+classes.</li>
+<li><strong>01:23</strong> The stages turn a picture into 64 numbers,
+called features. There are only 4 times 65 weights left to estimate:
+260.</li>
+<li><strong>01:35</strong> The last layer, by hand. Four labelled
+pictures, and a single feature, z. The answer y is 1 for a bag, 0
+otherwise.</li>
+<li><strong>01:46</strong> It is simply a regression. The slope: 3
+divided by 10, that is 0.3.</li>
+<li><strong>01:53</strong> The constant: 0.5, minus 0.3 times 3. This
+gives minus 0.4.</li>
+<li><strong>01:59</strong> A new picture arrives, with a feature of 3.5.
+We predict 0.65. It is more than 0.5: we say that it is a bag.</li>
+<li><strong>02:10</strong> But with 64 features and twenty pictures, an
+ordinary regression can explain everything, and predict nothing.</li>
+<li><strong>02:20</strong> We need a penalty, as in session 7.2.</li>
+<li><strong>02:24</strong> With a penalty of 5, the slope becomes 3
+divided by 15: 0.2. It is more cautious.</li>
+<li><strong>02:32</strong> How do we choose it? We have no pictures to
+waste on the tuning. So we leave one picture out, each in turn.</li>
+<li><strong>02:42</strong> Good news: in a regression, there is no need
+to compute everything again.</li>
+<li><strong>02:48</strong> We just divide the error by 1 minus h, where
+h measures the weight of the picture on its own prediction.</li>
+<li><strong>02:58</strong> For picture 1, without a penalty: the
+ordinary error is 0.10. But h is 0.65.</li>
+<li><strong>03:05</strong> Without it, the error would have been 0.286:
+almost three times more.</li>
+<li><strong>03:11</strong> We keep the penalty that gives the smallest
+errors of this kind.</li>
+<li><strong>03:19</strong> Our experiment. The source network has seen
+36,000 pictures of six items: trousers, pullovers, dresses, coats,
+shirts and sneakers.</li>
+<li><strong>03:31</strong> The target: four items that this network has
+never seen. T-shirts, sandals, bags, ankle boots.</li>
+<li><strong>03:40</strong> We give from 5 to 100 labelled pictures per
+class. With so few pictures, luck matters: we start again twenty
+times.</li>
+<li><strong>03:51</strong> And we need a control: the same network, with
+random weights, never trained.</li>
+<li><strong>03:59</strong> First result, with 20 labels per class.</li>
+<li><strong>04:03</strong> A linear model, applied to the raw pixels:
+90.9%.</li>
+<li><strong>04:08</strong> The untrained network: 92.5.</li>
+<li><strong>04:12</strong> The trained network: 92.3. No better than
+random weights!</li>
+<li><strong>04:18</strong> We must say it clearly: here, reusing a
+network is useless.</li>
+<li><strong>04:24</strong> Why? The items are well centred, well lit, on
+a black background. The task is too easy. The network has nothing to
+teach us.</li>
+<li><strong>04:36</strong> But the world is not so tidy. In a satellite
+picture, a field or a factory can be anywhere.</li>
+<li><strong>04:45</strong> Let us imitate this. We push each picture at
+random, by up to five pixels, in both directions. And we run the whole
+experiment again.</li>
+<li><strong>04:58</strong> Second result. At the bottom, the number of
+labelled pictures per class.</li>
+<li><strong>05:05</strong> Raw pixels collapse: 64% with five labels, 78
+with a hundred.</li>
+<li><strong>05:11</strong> The untrained network does a little better:
+from 66 to 84.</li>
+<li><strong>05:17</strong> And the trained network: 81% with only five
+labels, and 90 with a hundred.</li>
+<li><strong>05:24</strong> With five labels per class, we gain 16
+points. And this happens in twenty draws out of twenty.</li>
+<li><strong>05:34</strong> What did the source pass on? Not the bags: it
+has never seen any.</li>
+<li><strong>05:41</strong> It has learnt something else. By seeing
+36,000 pictures pushed at random, it has learnt that the place does not
+matter.</li>
+<li><strong>05:51</strong> Twenty pictures are not enough to learn
+this.</li>
+<li><strong>05:57</strong> Look at what this is worth. The trained
+network, with 10 labels per class: 84.1%.</li>
+<li><strong>06:04</strong> Raw pixels, with 100 labels: 77.6.</li>
+<li><strong>06:08</strong> And with 400: 80.0. Forty times more
+labelling work, and still behind.</li>
+<li><strong>06:15</strong> Remember this rule. Transfer helps when the
+source teaches something that our few pictures cannot show.</li>
+<li><strong>06:26</strong> There is another trick, for free. If the
+place does not matter, we can tell the model ourselves.</li>
+<li><strong>06:35</strong> We take a labelled picture, and we make four
+copies of it, pushed at random. A pushed bag is still a bag: the label
+does not change.</li>
+<li><strong>06:47</strong> The trained network goes from 86.9 to
+88.4.</li>
+<li><strong>06:52</strong> Be careful: the transformation must keep the
+meaning. A cat turned round is still a cat. A 6 turned round becomes a
+9.</li>
+<li><strong>07:04</strong> Now let us compare all the rivals, on the
+pushed pictures, by number of labels per class.</li>
+<li><strong>07:12</strong> Raw pixels, in last place.</li>
+<li><strong>07:16</strong> A small network trained from scratch, with
+our pictures only: better.</li>
+<li><strong>07:23</strong> The same, with the pictures pushed again at
+each epoch: much better. It is a serious rival, and it is free.</li>
+<li><strong>07:33</strong> The source, with its last layer estimated
+again: ahead, as long as we have few labels.</li>
+<li><strong>07:41</strong> And if we adjust all the weights of the
+source again, by small steps, with pictures pushed again? It is the
+best, everywhere.</li>
+<li><strong>07:53</strong> Note also that with 50 labels, the small
+network catches up with the last layer alone.</li>
+<li><strong>08:00</strong> The more pictures we have, the less we need
+the source.</li>
+<li><strong>08:07</strong> Two traps, to finish.</li>
+<li><strong>08:11</strong> First trap. Let us take another source, one
+that was trained on t-shirts, sandals and bags. We go from 86.9 to
+94.8%. Wonderful?</li>
+<li><strong>08:23</strong> No. It had already seen our items. This is no
+longer transfer, it is memory. Always ask what the source was trained
+on.</li>
+<li><strong>08:34</strong> Second trap: forgetting the penalty. With ten
+labels and 64 features, we fall from 84.1 to 64.6. The whole gain is
+lost.</li>
+<li><strong>08:46</strong> This idea made a famous study possible: that
+of Jean and his colleagues, in 2016, on five African countries.</li>
+<li><strong>08:56</strong> One: they start from a network already
+trained on ordinary photos.</li>
+<li><strong>09:03</strong> Two: they train it to guess, from the daytime
+picture, the night lights. These lights exist everywhere, and cost
+nothing.</li>
+<li><strong>09:14</strong> Three: they estimate the end again on
+living-standards surveys, which are rare and expensive.</li>
+<li><strong>09:23</strong> A plentiful label prepares the ground for a
+rare label. This is the idea to take away.</li>
+<li><strong>09:31</strong> With one reservation. A source trained
+elsewhere may see Algeria badly: other roofs, other fields, a
+desert.</li>
+<li><strong>09:41</strong> We must always check on the spot.</li>
+<li><strong>09:46</strong> Let us remember. We keep the stages, we
+estimate the last layer again.</li>
+<li><strong>09:53</strong> It is useful if the source teaches what our
+pictures do not show.</li>
+<li><strong>09:59</strong> It is useless if the task is already
+easy.</li>
+<li><strong>10:04</strong> And we always need a control, several draws,
+and a question: what has the source seen?</li>
+<li><strong>10:14</strong> Your turn. a: four pictures have the features
+0, 2, 4 and 6, and the answers 0, 0, 1 and 1. Compute the slope and the
+constant.</li>
+<li><strong>10:25</strong> b: 64 features, three classes. How many
+weights to estimate again?</li>
+<li><strong>10:31</strong> c: the ordinary error is 0.2, and h is 0.5.
+What is the error without this picture?</li>
+<li><strong>10:39</strong> Pause the video. Here are the answers.</li>
+<li><strong>10:43</strong> a: the slope is 4 over 20, that is 0.2, and
+the constant, minus 0.1. b: 3 times 65, 195 weights. c: 0.4.</li>
+<li><strong>10:53</strong> The references are in the course chapter. See
+you soon.</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · University of Béjaïa, Algeria</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

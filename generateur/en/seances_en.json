@@ -131,6 +131,55 @@
   ],
   "affiche": 177,
   "precedente": "m7/s02",
+  "suivante": "m7/s04"
+ },
+ "m7/s04": {
+  "titre": "Learning from Few Pictures",
+  "resume": "Pictures are cheap, labels are expensive. Reuse a network trained on something else, estimate its last layer again by hand, and see when it helps, and when it does not help at all.",
+  "note": [
+   "Real pictures, simulated movement.",
+   "Photos of fashion items (Fashion-MNIST, published by Zalando in 2017, MIT licence). They are here to teach the method; they say nothing about the Algerian economy. The movement of the objects in the picture is simulated. On well-centred pictures, reusing a network does not help: we show it. The hand calculations are made up."
+  ],
+  "docs": [
+   [
+    "Course chapter",
+    "DLVA_M7_S04_EN_course.pdf"
+   ],
+   [
+    "Exercises with solutions",
+    "DLVA_M7_S04_EN_exercises.pdf"
+   ],
+   [
+    "Computer lab in R and Python",
+    "DLVA_M7_S04_EN_lab.pdf"
+   ],
+   [
+    "Summary sheet",
+    "DLVA_M7_S04_EN_summary.pdf"
+   ],
+   [
+    "Data",
+    "articles.gz"
+   ],
+   [
+    "Data",
+    "sources.csv"
+   ],
+   [
+    "R program",
+    "lab_m7s04.R"
+   ],
+   [
+    "Python program",
+    "lab_m7s04.py"
+   ],
+   [
+    "Source files (zip)",
+    "DLVA_M7_S04_EN_sources.zip"
+   ]
+  ],
+  "affiche": 295,
+  "precedente": "m7/s03",
   "suivante": "m7/s05"
  },
  "m7/s05": {
@@ -179,7 +228,7 @@
    ]
   ],
   "affiche": 171,
-  "precedente": "m7/s03",
+  "precedente": "m7/s04",
   "suivante": "m7/s06"
  },
  "m7/s06": {

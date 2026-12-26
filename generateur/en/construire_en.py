@@ -83,6 +83,8 @@ def carte(code, s):
 def module(m, t):
     n = sum(1 for c in T if c.startswith(m + "/")); lien = "../index.html#cours" if m == "m1" else f"../modules/{m}/index.html"
     assert (S / lien[3:].split("#")[0]).exists(), lien
+    if n and n == sum(1 for d in (S / "modules" / m).glob("s[0-9]*") if d.is_dir()):      # module entièrement traduit : on reste en anglais
+        return f"<li><a href='#sessions'><span class='num'>{m[1:]}</span><span class='t'>{E(t)}</span><span class='m'>complete in English</span></a></li>"
     return f"<li><a href='{lien}' hreflang='fr'><span class='num'>{m[1:]}</span><span class='t'>{E(t)}</span><span class='m'>in French{f' · {n} in English' if n else ''}</span></a></li>"
 (S / "en" / "index.html").write_text(dossiers(f"""<!DOCTYPE html>
 <html lang="en">
@@ -120,7 +122,7 @@ def module(m, t):
 </section>
 <section id="sessions" class="rubrique">
   <h2>Sessions in English</h2>
-  <p class="chapo">{E(A['etat'])} Each one has a video with English subtitles, a chapter, exercises with solutions, a lab in R and Python, and a summary sheet.</p>
+  <p class="chapo">{E(A['etat'])} Each session has a video with English subtitles, a chapter, exercises with solutions, a lab in R and Python, and a summary sheet.</p>
   <ul class="vignettes">{"".join(carte(c, s) for c, s in sorted(T.items()))}</ul>
 </section>
 <section class="rubrique">
@@ -130,7 +132,7 @@ def module(m, t):
 </section>
 <section id="modules" class="rubrique">
   <h2>The whole course</h2>
-  <p class="chapo">Eleven modules, then a section to test yourself. The pages below are in French, but formulas, figures and code need few words.</p>
+  <p class="chapo">Eleven modules, then a section to test yourself. Module 7 is complete in English. The other pages are in French, but formulas, figures and code need few words.</p>
   <ol class="modules">{"".join(module(m, t) for m, t in A["modules"])}</ol>
 </section>
 <section class="rubrique regles"><h2>How we work</h2><ol>{"".join(f"<li>{E(x)}</li>" for x in A["regles"])}</ol></section>

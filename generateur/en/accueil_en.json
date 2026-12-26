@@ -1,7 +1,7 @@
 {
  "accroche": "Deep learning, built before your eyes",
  "presentation": "A free course that goes from econometrics to neural networks, for students in economics. Nothing appears ready-made: each session starts with a question, then a calculation by hand, and the code comes after. Many examples use real data from Algeria.",
- "etat": "The course is written in French. We are translating it into English, session by session.",
+ "etat": "The course is written in French. Module 7, “Images as economic data”, is now complete in English: start with session 7.1.",
  "regles": [
   "First a calculation by hand, then the program that finds it again.",
   "Labs come in R and in Python, and we compare the results.",
