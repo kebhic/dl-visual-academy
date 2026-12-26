@@ -24013,5 +24013,292 @@
 ]
 }
 ]
+},
+"134": {
+"dur": 513.0,
+"ch": [
+{
+"t": 0.0,
+"fr": "",
+"en": "",
+"b": [
+[
+0.0,
+"Deux sources d'eau, deux propriétaires, un seul village. Plus ils remplissent de bouteilles, plus le prix baisse.",
+"Two springs, two owners, one village. The more bottles they fill, the lower the price."
+],
+[
+10.5,
+"Chacun choisit sa quantité, et l'autre fait pareil. Combien faut-il produire ? Antoine Augustin Cournot répond en 1838.",
+"Each one chooses a quantity, and so does the other. How much should they produce? Antoine Augustin Cournot answered in 1838."
+]
+]
+},
+{
+"t": 28.5,
+"fr": "Le prix dépend de la quantité",
+"en": "The price depends on the quantity",
+"b": [
+[
+28.5,
+"Le prix vaut 120 moins le nombre total de bouteilles. Avec 40 bouteilles, le prix est 80. Avec 100 bouteilles, il n'est plus que 20.",
+"The price is 120 minus the total number of bottles. With 40 bottles, the price is 80. With 100 bottles, it is only 20."
+],
+[
+44.5,
+"L'eau sort toute seule : produire ne coûte rien. Le gain est donc le prix fois la quantité. Sur le dessin, c'est l'aire d'un rectangle.",
+"The water flows by itself: producing costs nothing. So the profit is the price times the quantity. On the picture, it is the area of a rectangle."
+]
+]
+},
+{
+"t": 60.5,
+"fr": "À la main : seul au village",
+"en": "By hand: alone in the village",
+"b": [
+[
+60.5,
+"A est seul, et il essaie. 40 bouteilles à 80 : 3 200. 80 bouteilles à 40 : 3 200 aussi. 60 bouteilles à 60 : 3 600.",
+"A is alone, and tries. 40 bottles at 80: 3,200. 80 bottles at 40: 3,200 too. 60 bottles at 60: 3,600."
+],
+[
+76.5,
+"C'est le sommet de la courbe. Moins, on vend trop peu. Plus, on casse le prix. Celui qui est seul s'arrête à la moitié : 60.",
+"This is the top of the curve. Less, and you sell too little. More, and you break the price. Alone, you stop halfway: 60."
+]
+]
+},
+{
+"t": 92.5,
+"fr": "À la main : un rival arrive",
+"en": "By hand: a rival arrives",
+"b": [
+[
+92.5,
+"B arrive. A vend déjà 60 bouteilles : il reste 60 places avant un prix nul. B prend la moitié de ce qui reste, soit 30 bouteilles.",
+"B arrives. A already sells 60 bottles: 60 places remain before the price is zero. B takes half of what remains, that is 30 bottles."
+],
+[
+108.5,
+"Le prix tombe à 30. A gagne 60 × 30 = 1 800, et B, 30 × 30 = 900. A gagnait 3 600 quand il était seul. Il va donc répondre.",
+"The price falls to 30. A earns 60 × 30 = 1,800, and B earns 30 × 30 = 900. A earned 3,600 when alone. So A will answer."
+]
+]
+},
+{
+"t": 124.5,
+"fr": "La preuve (1) : la meilleure réponse",
+"en": "Proof (1): the best answer",
+"b": [
+[
+124.5,
+"Si l'autre produit q₂, mon gain est q₁ × (120 − q₂ − q₁). C'est une courbe en cloche. Sa pente vaut 120 − q₂ − 2 q₁.",
+"If the other produces q₂, my profit is q₁ × (120 − q₂ − q₁). It is a curve with one top. Its slope is 120 − q₂ − 2 q₁."
+],
+[
+140.5,
+"Au sommet, la pente est nulle : q₁ = (120 − q₂) / 2. C'est la moitié de ce qui reste. Plus l'autre produit, moins je produis. CQFD.",
+"At the top, the slope is zero: q₁ = (120 − q₂) / 2. This is half of what remains. The more the other produces, the less I do. QED."
+]
+]
+},
+{
+"t": 156.5,
+"fr": "La danse des réponses",
+"en": "The dance of answers",
+"b": [
+[
+156.5,
+"Traçons les deux règles. A part de 60, B répond 30, A répond 45, B répond 37,5… Un escalier, de plus en plus petit.",
+"Let us draw both rules. A starts at 60, B answers 30, A answers 45, B answers 37.5… A staircase, smaller and smaller."
+],
+[
+172.5,
+"Les deux droites se croisent en un seul point : 40 et 40. Là, chacun répond déjà au mieux à l'autre. Personne ne veut bouger.",
+"The two lines cross at a single point: 40 and 40. There, each one already gives the best answer to the other. Nobody wants to move."
+]
+]
+},
+{
+"t": 188.5,
+"fr": "La preuve (2) : l'équilibre attire",
+"en": "Proof (2): the equilibrium attracts",
+"b": [
+[
+188.5,
+"À l'équilibre, q = (120 − q)/2, donc 3q = 120, et q = 40. Si l'autre s'écarte de e, ma réponse s'écarte de −e/2.",
+"At equilibrium, q = (120 − q)/2, so 3q = 120, and q = 40. If the other is off by e, my answer is off by −e/2."
+],
+[
+204.5,
+"À chaque réponse, l'écart est coupé en deux, et change de côté : 20, −10, 5, −2,5… Il fond vers zéro. La danse mène donc à 40. CQFD.",
+"With each answer, the gap is cut in half, and changes side: 20, −10, 5, −2.5… It melts to zero. So the dance leads to 40. QED."
+]
+]
+},
+{
+"t": 220.5,
+"fr": "Et s'ils s'entendent ?",
+"en": "What if they make a deal?",
+"b": [
+[
+220.5,
+"À l'équilibre, chacun gagne 40 × 40 = 1 600. S'ils promettent de s'arrêter à 30, le prix monte à 60, et chacun gagne 1 800.",
+"At equilibrium, each one earns 40 × 40 = 1,600. If they promise to stop at 30, the price rises to 60, and each one earns 1,800."
+],
+[
+236.5,
+"Mais si B tient parole, A est tenté de tricher : avec 45, il gagne 2 025, et B seulement 1 350. C'est le dilemme du prisonnier.",
+"But if B keeps the promise, A is tempted to cheat: with 45, A earns 2,025, and B only 1,350. This is the prisoner's dilemma."
+]
+]
+},
+{
+"t": 252.5,
+"fr": "Et avec plus de sources ?",
+"en": "What about more springs?",
+"b": [
+[
+252.5,
+"Une source : le prix est 60. Deux : 40. Trois : 30. Quatre : 24. Chaque nouvelle source fait baisser le prix, même sans guerre.",
+"One spring: the price is 60. Two: 40. Three: 30. Four: 24. Each new spring lowers the price, even without a war."
+],
+[
+268.5,
+"Avec dix sources, le prix est tombé à 11. D'un bout, le monopole ; de l'autre, la concurrence. Cournot les relie par une seule formule.",
+"With ten springs, the price is down to 11. At one end, monopoly; at the other, competition. Cournot links them with a single formula."
+]
+]
+},
+{
+"t": 284.5,
+"fr": "La preuve (3) : le prix pour n sources",
+"en": "Proof (3): the price for n springs",
+"b": [
+[
+284.5,
+"Avec n sources pareilles, chacune répond aux n − 1 autres : q = (120 − (n − 1) q)/2. On multiplie par 2, et on regroupe les q.",
+"With n equal springs, each one answers the n − 1 others: q = (120 − (n − 1) q)/2. Multiply by 2, and put the q's together."
+],
+[
+300.5,
+"Donc q = 120/(n + 1). Et le prix, 120 − n q, vaut aussi 120/(n + 1). Quand n grandit, il tend vers zéro, le coût de l'eau. CQFD.",
+"So q = 120/(n + 1). And the price, 120 − n q, is also 120/(n + 1). As n grows, it goes to zero, the cost of water. QED."
+]
+]
+},
+{
+"t": 316.5,
+"fr": "Ce que le village perd",
+"en": "What the village loses",
+"b": [
+[
+316.5,
+"L'eau ne coûte rien : le village pourrait boire 120 bouteilles. Celui qui est seul s'arrête à 60. Les autres clients n'ont rien : ce triangle perdu vaut 1 800.",
+"Water costs nothing: the village could drink 120 bottles. Alone, A stops at 60. The other customers get nothing: this lost triangle is worth 1,800."
+],
+[
+332.5,
+"Avec deux sources, il ne vaut plus que 800. Avec quatre, 288. Plus il y a de sources, plus le triangle est petit. Le village y gagne.",
+"With two springs, it is only worth 800. With four, 288. The more springs, the smaller the triangle. The village wins."
+]
+]
+},
+{
+"t": 348.5,
+"fr": "Une surprise : l'équilibre peut fuir",
+"en": "A surprise: the equilibrium can escape",
+"b": [
+[
+348.5,
+"Reprenons la danse, mais tous répondent en même temps. À deux, on va vers 40. À trois, on oscille sans fin : 25, 35, 25, 35…",
+"Back to the dance, but all answer at the same time. With two, we go to 40. With three, we swing forever: 25, 35, 25, 35…"
+],
+[
+364.5,
+"À quatre, l'écart grandit, jusqu'à 0 et 60. L'équilibre existe, mais cette danse ne le trouve pas. Theocharis l'a montré vers 1960.",
+"With four, the gap grows, up to 0 and 60. The equilibrium exists, but this dance does not find it. Theocharis showed it around 1960."
+]
+]
+},
+{
+"t": 380.5,
+"fr": "La preuve (4) : un simple facteur",
+"en": "Proof (4): a simple factor",
+"b": [
+[
+380.5,
+"Chacun répond aux n − 1 autres. S'ils sont tous écartés de e, sa réponse s'écarte de −(n − 1)/2 fois e. Tout dépend de ce facteur.",
+"Each one answers the n − 1 others. If they are all off by e, the answer is off by −(n − 1)/2 times e. Everything depends on this factor."
+],
+[
+396.5,
+"À deux, il vaut 1/2 : l'écart fond. À trois, 1 : l'écart reste. À quatre, 3/2 : l'écart grandit. Voilà pourquoi quatre change tout. CQFD.",
+"With two, it is 1/2: the gap melts. With three, 1: the gap stays. With four, 3/2: the gap grows. That is why four changes everything. QED."
+]
+]
+},
+{
+"t": 412.5,
+"fr": "Le vrai cas : au laboratoire",
+"en": "The real case: in the lab",
+"b": [
+[
+412.5,
+"Huck, Normann et Oechssler ont fait jouer des marchés de Cournot, avec deux, trois, quatre ou cinq entreprises. À deux, on s'entend parfois.",
+"Three researchers, Huck, Normann and Oechssler, had people play Cournot markets, with two, three, four or five firms. With two, some make a deal."
+],
+[
+428.5,
+"À trois, on est près de l'équilibre. À quatre ou cinq, jamais d'entente. Leur article, en 2004, le dit : « deux, c'est peu ; quatre, c'est beaucoup ».",
+"With three, play is close to the equilibrium. With four or five, never a deal. Their 2004 paper says it: two are few, and four are many."
+]
+]
+},
+{
+"t": 444.5,
+"fr": "Les limites",
+"en": "The limits",
+"b": [
+[
+444.5,
+"En 1883, Joseph Bertrand critique Cournot : et si l'on choisissait le prix, et non la quantité ? Deux rivaux suffisent alors pour une guerre des prix.",
+"In 1883, Joseph Bertrand criticized Cournot: what if we choose the price, not the quantity? Then two rivals are enough for a price war."
+],
+[
+460.5,
+"Tout dépend du marché. S'il faut décider la production à l'avance, Cournot convient souvent mieux. Si le prix change en un instant, c'est plutôt Bertrand.",
+"It depends on the market. If production is decided in advance, Cournot often fits better. If prices change in an instant, it is rather Bertrand."
+]
+]
+},
+{
+"t": 476.5,
+"fr": "À retenir",
+"en": "Key takeaways",
+"b": [
+[
+476.5,
+"La meilleure réponse : la moitié de ce qui reste.",
+"The best answer: half of what remains."
+],
+[
+486.0,
+"À deux, on finit à 40 et 40 : un prix entre le monopole et la concurrence.",
+"With two, we end at 40 and 40: a price between monopoly and competition."
+],
+[
+495.5,
+"Plus il y a de rivaux, plus le prix baisse.",
+"The more rivals there are, the lower the price."
+],
+[
+505.0,
+"Et vous, à la place de A, tiendriez-vous votre promesse ?",
+"And you, in A's place, would you keep your promise?"
+]
+]
+}
+]
 }
 }
