@@ -31,7 +31,14 @@ def a_voir(l, n, sorte="l"): k = f"{sorte}-{LG[l]}"; return bool(S[n].get("yt", 
 
 
 @lru_cache(None)
+def insecables(t):
+    """Espaces insécables hors des formules : milliers, unités, ponctuation double."""
+    q = re.split(r"(\$\$.*?\$\$|\$[^$]*\$)", t, flags=re.S)
+    for i in range(0, len(q), 2):
+        q[i] = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "\u00a0", q[i]); q[i] = re.sub(r"(?<=\d) (?=(?:km|mm|m|cm|euros|dollars|ans|h|min)\b)", "\u00a0", q[i]); q[i] = re.sub(r" ([?!:;»%])", "\u00a0\\1", q[i]).replace("« ", "«\u00a0")
+    return "".join(q)
 def md(t):
+    t = insecables(t)
     r = subprocess.run(["pandoc", "-f", "markdown-smart", "-t", "html", "--mathml", "--wrap=none"], input=t.encode(), capture_output=True, check=True).stdout.decode().strip()
     r = re.sub(r"<annotation.*?</annotation>", "", r, flags=re.S)
     r = re.sub(r"<mn>(\d+)</mn><mo[^>]*>,</mo><mn>(\d+)</mn>", r"<mn>\1,\2</mn>", r)     # virgule décimale française
