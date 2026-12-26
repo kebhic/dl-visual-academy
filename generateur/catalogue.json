@@ -1,7 +1,7 @@
 {
  "titre_site": "Deep Learning Visual Academy",
  "accroche": "Le deep learning, construit sous vos yeux",
- "presentation": "Un parcours en modules, de l'économétrie aux réseaux profonds, pour la licence, le master et le doctorat. Rien n'apparaît tout fait : équations, matrices, réseaux et courbes se construisent devant vous, et chaque nombre affiché est recalculé par un programme indépendant. Premier module en ligne : le perceptron multicouche.",
+ "presentation": "Un parcours en modules, de l'économétrie aux réseaux profonds, pour la licence, le master et le doctorat. Rien n'apparaît tout fait : équations, matrices, réseaux et courbes se construisent devant vous, et chaque nombre affiché est recalculé par un programme indépendant. Le dernier module apprend à décider avec un modèle, et finit par le bilan de tout le cours.",
  "parcours": "Onze modules qui se suivent. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
  "auteur": "Hicham Kebieche",
  "institution": "Université Abderrahmane Mira de Béjaïa — FSECSG",
@@ -540,6 +540,10 @@
   "m10-s05": {
    "titre": "Prix réels, réglages choisis par nous",
    "texte": "L'indice des prix d'Alger est réel ; octobre 2026 est calculé à partir des taux publiés. La fin de l'apprentissage (décembre 2010), la marge (0,5) et le seuil (4) sont nos choix : avec un seuil de 5, seule l'alarme de 2023 reste. L'alarme ne regarde que les hausses. À douze mois, les écarts entre les façons de réapprendre ne dépassent pas deux erreurs types."
+  },
+  "m10-s06": {
+   "titre": "Prévision figée le 23 décembre 2026 : un exercice de cours",
+   "texte": "Les 4 454 crédits sont réels, mais leur pays, leur date et leur banque ne sont pas documentés ; ils ne décrivent pas l'Algérie, et ils ont déjà servi à d'autres séances. L'indice des prix d'Alger est réel ; octobre 2026 est calculé à partir des taux publiés. La prévision de 2027 n'engage ni l'ONS ni la Banque d'Algérie ; son fichier porte l'empreinte MD5 b5b9cc2e2e9c55b726a6be643367a62a (ouvrir puis enregistrer un fichier avec un tableur peut changer son empreinte). Les calculs à la main, la faute de frappe et le texte recopié sont inventés."
   }
  },
  "parties": [
@@ -706,6 +710,14 @@
   {
    "suffixe": "grille.pdf",
    "libelle": "Grille d'évaluation du projet"
+  },
+  {
+   "suffixe": "memoire.pdf",
+   "libelle": "Modèle de mémoire, à refaire"
+  },
+  {
+   "suffixe": "bilan.pdf",
+   "libelle": "Bilan du cours : onze modules"
   }
  ],
  "regles": [

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 10.6 — Un mémoire que l&#x27;on peut refaire · Deep Learning Visual Academy</title>
+<meta name="description" content="Le deep learning, construit sous vos yeux">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="../../../"><img src="../../../assets/icone.svg" alt="" width="34" height="34"><span>Deep Learning Visual Academy</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../../#parcours">Parcours</a>
+    <a href="../../../#cours">Cours MLP</a>
+    <a href="../../../#serie">Série MLP</a>
+    <a href="../../../a-propos/">À propos</a>
+  </nav>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a> › <a href="../">Module 10 · Du modèle à la décision</a> › Séance 10.6</nav>
+<article class="fiche seance">
+<p class="surtitre">Module 10 · Séance 10.6 sur 6 · 7 min 49 s</p>
+<h1>Un mémoire que l&#x27;on peut refaire</h1>
+<p class='avertissement' role='note'><strong>Prévision figée le 23 décembre 2026 : un exercice de cours</strong> Les 4 454 crédits sont réels, mais leur pays, leur date et leur banque ne sont pas documentés ; ils ne décrivent pas l&#x27;Algérie, et ils ont déjà servi à d&#x27;autres séances. L&#x27;indice des prix d&#x27;Alger est réel ; octobre 2026 est calculé à partir des taux publiés. La prévision de 2027 n&#x27;engage ni l&#x27;ONS ni la Banque d&#x27;Algérie ; son fichier porte l&#x27;empreinte MD5 b5b9cc2e2e9c55b726a6be643367a62a (ouvrir puis enregistrer un fichier avec un tableur peut changer son empreinte). Les calculs à la main, la faute de frappe et le texte recopié sont inventés.</p>
+<figure class="ecran">
+  <video controls playsinline preload="metadata" poster="../../../media/m10-s06/affiche.jpg" data-hls="../../../media/m10-s06/index.m3u8" aria-label="Un mémoire que l&#x27;on peut refaire">
+    <track kind="subtitles" srclang="fr" label="Français" src="../../../media/m10-s06/sous-titres.vtt" default>
+  </video>
+  <figcaption class="commandes" aria-label="Vitesse de lecture">
+    <span>Vitesse</span>
+    <button type="button" data-vitesse="0.75">0,75×</button>
+    <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+    <button type="button" data-vitesse="1.25">1,25×</button>
+    <button type="button" data-vitesse="1.5">1,5×</button>
+    <span class="reprise" hidden>Reprise à l'endroit où vous vous étiez arrêté.</span>
+  </figcaption>
+  <p class="erreur-video" hidden>Ce navigateur ne lit pas la vidéo. Essayez une version récente de Firefox, Chrome, Edge ou Safari.</p>
+</figure>
+<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>
+<li><a href='docs/DLVA_M10_S06_cours.pdf' download>Chapitre de cours</a> <span>DLVA_M10_S06_cours.pdf · 264 Ko</span></li>
+<li><a href='docs/DLVA_M10_S06_exercices.pdf' download>Exercices corrigés</a> <span>DLVA_M10_S06_exercices.pdf · 232 Ko</span></li>
+<li><a href='docs/DLVA_M10_S06_tp.pdf' download>Travaux pratiques en R et en Python</a> <span>DLVA_M10_S06_tp.pdf · 354 Ko</span></li>
+<li><a href='docs/DLVA_M10_S06_synthese.pdf' download>Fiche de synthèse</a> <span>DLVA_M10_S06_synthese.pdf · 145 Ko</span></li>
+<li><a href='docs/DLVA_M10_S06_memoire.pdf' download>Modèle de mémoire, à refaire</a> <span>DLVA_M10_S06_memoire.pdf · 171 Ko</span></li>
+<li><a href='docs/DLVA_M10_S06_bilan.pdf' download>Bilan du cours : onze modules</a> <span>DLVA_M10_S06_bilan.pdf · 149 Ko</span></li>
+<li><a href='docs/credit.csv' download>Données</a> <span>credit.csv · 260 Ko</span></li>
+<li><a href='docs/ipc_alger_2002_2026.csv' download>Données</a> <span>ipc_alger_2002_2026.csv · 4 Ko</span></li>
+<li><a href='docs/juger_2027.R' download>Programme R</a> <span>juger_2027.R · 2 Ko</span></li>
+<li><a href='docs/juger_2027.py' download>Programme Python</a> <span>juger_2027.py · 1 Ko</span></li>
+<li><a href='docs/modele_memoire.txt' download>Texte</a> <span>modele_memoire.txt · 3 Ko</span></li>
+<li><a href='docs/previsions_figees_2027.csv' download>Données</a> <span>previsions_figees_2027.csv · 2 Ko</span></li>
+<li><a href='docs/refaire_m10s06.R' download>Programme R</a> <span>refaire_m10s06.R · 1 Ko</span></li>
+<li><a href='docs/refaire_m10s06.py' download>Programme Python</a> <span>refaire_m10s06.py · 1 Ko</span></li>
+<li><a href='docs/tp_m10s06.R' download>Programme R</a> <span>tp_m10s06.R · 10 Ko</span></li>
+<li><a href='docs/tp_m10s06.py' download>Programme Python</a> <span>tp_m10s06.py · 10 Ko</span></li>
+<li><a href='docs/DLVA_M10_S06_documents.zip' download>Archive des sources (zip)</a> <span>DLVA_M10_S06_documents.zip · 1,4 Mo</span></li>
+</ul></section>
+<details class='bloc'><summary>Transcription minutée</summary><ul>
+<li><strong>00:07</strong> Bienvenue. En 2010, deux économistes connus
+écrivent que, dans les pays très endettés, la croissance moyenne est de
+moins 0,1 %.</li>
+<li><strong>00:19</strong> Plus tard, un étudiant et deux professeurs
+refont le calcul. Ils trouvent 2,2 %.</li>
+<li><strong>00:26</strong> Des données étaient oubliées, et une formule
+contenait des erreurs. On l’a vu, parce que quelqu’un a pu refaire le
+calcul.</li>
+<li><strong>00:39</strong> À la fin, vous saurez : un, protéger vos
+données par une empreinte.</li>
+<li><strong>00:46</strong> Deux : dire ce que change la graine.</li>
+<li><strong>00:50</strong> Trois : écrire la fiche d’identité d’un
+modèle.</li>
+<li><strong>00:55</strong> Quatre : rendre un mémoire qu’une seule
+commande refait.</li>
+<li><strong>01:01</strong> Voici la croissance de huit pays, dans un
+tableur.</li>
+<li><strong>01:07</strong> Par erreur, la formule s’arrête à la
+cinquième case. La moyenne est de moins 0,4 %.</li>
+<li><strong>01:15</strong> Avec les huit cases, on ajoute 12. La moyenne
+est de 1,25 %.</li>
+<li><strong>01:21</strong> Le signe change. La conclusion aussi. Et rien
+ne le montre dans le texte publié.</li>
+<li><strong>01:29</strong> Comment savoir si un fichier a changé ? On
+multiplie chaque nombre par sa place, on additionne, et on garde le
+reste de la division par 97.</li>
+<li><strong>01:42</strong> 12 fois 1, 7 fois 2, 30 fois 3, 5 fois 4 :
+136. On retire 97 : il reste 39.</li>
+<li><strong>01:50</strong> Échangeons deux lignes : 141. Il reste
+44.</li>
+<li><strong>01:54</strong> Faisons une faute, 80 au lieu de 30 : 286. Il
+reste 92.</li>
+<li><strong>02:00</strong> L’empreinte change chaque fois. Un seul petit
+nombre surveille tout le fichier.</li>
+<li><strong>02:08</strong> Prenons le vrai fichier des prix d’Alger :
+298 lignes. Dans la dernière, échangeons deux chiffres.</li>
+<li><strong>02:17</strong> 310,60 devient 301,60.</li>
+<li><strong>02:21</strong> La hausse des prix sur douze mois passe de
+9,44 à 6,27 %. Un lecteur ne verrait rien d’étrange.</li>
+<li><strong>02:30</strong> Mais l’empreinte change.</li>
+<li><strong>02:34</strong> Attention : l’empreinte ne dit pas que les
+données sont vraies. Elle dit que le fichier n’a pas changé.</li>
+<li><strong>02:45</strong> Un petit réseau apprend les crédits. Les
+données et le programme restent les mêmes. Seuls les poids de départ
+changent, avec la graine.</li>
+<li><strong>02:57</strong> Chaque point est un réseau.</li>
+<li><strong>03:01</strong> L’aire va de 0,835 à 0,848. En moyenne,
+0,842.</li>
+<li><strong>03:06</strong> Le logit, lui, obtient 0,845. Cinq réseaux
+sur vingt seulement font mieux.</li>
+<li><strong>03:13</strong> Il faut fixer la graine, pour que l’on puisse
+refaire. Et en essayer plusieurs, pour être honnête.</li>
+<li><strong>03:23</strong> Un modèle devrait voyager avec une fiche.
+Voici celle de notre score de crédit, écrite par le programme.</li>
+<li><strong>03:33</strong> À quoi sert-il ?</li>
+<li><strong>03:37</strong> À quoi ne doit-il pas servir ?</li>
+<li><strong>03:41</strong> D’où viennent ses données ?</li>
+<li><strong>03:45</strong> Que vaut-il ? Ici, une ligne gênante : ces
+dossiers ont déjà servi dans d’autres séances. Le score est peut-être un
+peu flatteur.</li>
+<li><strong>03:57</strong> Pour qui se trompe-t-il ?</li>
+<li><strong>04:00</strong> Et quelles sont ses limites ?</li>
+<li><strong>04:04</strong> Une fiche honnête contient au moins une ligne
+que l’auteur aurait préféré ne pas écrire.</li>
+<li><strong>04:14</strong> Beaucoup de fautes arrivent au dernier
+moment, en recopiant. Un programme peut relire le texte.</li>
+<li><strong>04:23</strong> Le nombre de dossiers : juste.</li>
+<li><strong>04:27</strong> L’aire : 0,854 au lieu de 0,845. Deux
+chiffres échangés. L’œil ne le voit pas.</li>
+<li><strong>04:34</strong> La part de refus : juste.</li>
+<li><strong>04:38</strong> Les mariés : 19,8 au lieu de 18,9. Encore une
+faute.</li>
+<li><strong>04:43</strong> Il y a mieux : écrire un texte à trous, que
+le programme remplit. Si les données changent, le texte change
+aussi.</li>
+<li><strong>04:55</strong> Nous avons figé une prévision des prix
+d’Alger, avec son empreinte. Personne ne connaît la réponse.</li>
+<li><strong>05:04</strong> Quatorze mois. Pour chacun, une valeur
+centrale, et un intervalle qui promet 80 chances sur 100.</li>
+<li><strong>05:13</strong> Si la promesse est vraie, voir 8 mois ou
+moins dans leur intervalle n’arrive que 4 fois sur 100.</li>
+<li><strong>05:22</strong> Écrivons donc la règle aujourd’hui, avant de
+regarder. Avec 8 mois ou moins, nous dirons :</li>
+<li><strong>05:30</strong> ces intervalles étaient trop étroits. Et nous
+publierons le résultat, dans les deux cas.</li>
+<li><strong>05:41</strong> Résumons le module. Ce score est-il trop beau
+?</li>
+<li><strong>05:46</strong> Combien d’essais avant celui-ci ?</li>
+<li><strong>05:49</strong> Pour qui se trompe-t-il ?</li>
+<li><strong>05:53</strong> Combien coûte une erreur ?</li>
+<li><strong>05:57</strong> A-t-il vieilli ?</li>
+<li><strong>06:01</strong> Et peut-on le refaire ?</li>
+<li><strong>06:06</strong> Et tout le cours, en cinq leçons. Commencer
+par une règle simple. Sur les prix d’Alger, elle a résisté aux
+réseaux.</li>
+<li><strong>06:17</strong> Un réseau devient utile quand les données
+sont nombreuses.</li>
+<li><strong>06:23</strong> Prévoir n’est pas expliquer.</li>
+<li><strong>06:27</strong> Pour décider, le seuil compte plus que le
+modèle.</li>
+<li><strong>06:32</strong> Et il faut dire aussi ce qui n’a pas
+marché.</li>
+<li><strong>06:38</strong> À vous, une dernière fois. Le fichier
+contient 20, 15, 8 et 31.</li>
+<li><strong>06:44</strong> Calculez son empreinte. Un collègue annonce
+l’empreinte 5. A-t-il le même fichier ?</li>
+<li><strong>06:52</strong> Mettez la vidéo en pause. Voici la
+réponse.</li>
+<li><strong>06:56</strong> 20 plus 30, plus 24, plus 124 : 198. C’est
+deux fois 97, plus 4. L’empreinte est 4. Non : son fichier est
+différent.</li>
+<li><strong>07:08</strong> Dans ce cours, le deep learning n’a pas
+remplacé l’économétrie.</li>
+<li><strong>07:14</strong> Il lui a posé des questions. Il l’a parfois
+dépassée, souvent égalée.</li>
+<li><strong>07:21</strong> Ce qui a fait la différence, presque chaque
+fois, n’était pas le modèle. C’était la question, les données, et
+l’honnêteté de l’examen.</li>
+<li><strong>07:34</strong> Maintenant, donnez votre travail à quelqu’un,
+dans un dossier vide. Et laissez-le refaire. Merci, et bon courage
+!</li>
+</ul>
+</details>
+</article>
+</main>
+<footer class="pied">
+  <p><strong>Hicham Kebieche</strong> · Université Abderrahmane Mira de Béjaïa — FSECSG</p>
+  <p><a href="https://www.youtube.com/@hichamkebieche2062" rel="noopener">▶ @hichamkebieche2062</a></p>
+</footer>
+<script src="../../../assets/hls.light.min.js" defer></script>
+<script src="../../../assets/lecteur.js" defer></script>
+</body>
+</html>

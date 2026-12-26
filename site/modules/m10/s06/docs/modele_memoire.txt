@@ -1,0 +1,54 @@
+**Un modèle de mémoire court.** Les nombres de cette page sont tous écrits par `refaire_m10s06.R` (ou `.py`). Dans `modele_memoire.txt`, chaque nombre est un trou, un nom entre deux accolades doubles. Remplacez le sujet, les données et les phrases ; gardez l'ordre et les trous.
+
+# La question
+
+Une banque reçoit des demandes de crédit. Un modèle simple peut-il annoncer, avant la décision, quels crédits ne seront pas remboursés ? Et se trompe-t-il également pour tous ?
+
+*Règle : une question, en deux phrases. Elle a une réponse possible « non ».*
+
+# Les données
+
+Nous utilisons {{dossiers}} crédits accordés (fichier `credit.csv`, d'après G. Sanchez ; empreinte MD5 : `{{md5}}`). Chaque ligne est un dossier : quinze variables, et la réponse, « remboursé » ou « non remboursé ». Il y a {{mauvais}} % de crédits non remboursés. Le pays, la date et la banque ne sont pas documentés. Les demandes refusées n'y sont pas.
+
+*Règle : d'où vient le fichier, ce qu'est une ligne, ce qui manque.*
+
+# La méthode
+
+Nous tirons les dossiers au sort (graine $6\,500$). Les {{appris}} premiers servent à apprendre, les {{examen}} autres à examiner. Les moyennes et les écarts types sont mesurés sur les dossiers appris seulement. Le modèle est un logit. Nous refusons un dossier si la chance de défaut dépasse {{seuil}} %, car un impayé est supposé coûter $7$ et un bon client perdu $3$.
+
+*Règle : assez précis pour qu'une autre personne refasse la même chose sans vous appeler.*
+
+# Les résultats
+
+| mesure, sur l'examen | valeur |
+|:------------------------------------------------|:-------------:|
+| aire (un mauvais payeur a-t-il le score le plus haut ?) | {{aire}} |
+| dossiers refusés | {{refus}} % |
+| mauvais payeurs repérés | {{reperes}} % |
+| bons payeurs refusés, célibataires | {{bons_celib}} % |
+| bons payeurs refusés, mariés | {{bons_maries}} % |
+
+Le modèle classe bien les dossiers. Mais, parmi les bons payeurs, il refuse les célibataires plus souvent que les mariés : {{ecart}} points d'écart, avec une erreur type de {{se}}.
+
+*Règle : d'abord le nombre, puis sa précision, puis une phrase simple.*
+
+# Ce que nous n'avons pas trouvé
+
+Un réseau de quatre neurones ne fait pas mieux que le logit : avec vingt graines, son aire va de {{reseau_min}} à {{reseau_max}}, et sa moyenne est de {{reseau_moy}}.
+
+*Règle : dire tous les essais, même ceux qui n'ont rien donné.*
+
+# Les limites
+
+Ces dossiers ne décrivent pas l'Algérie. L'examen a déjà été regardé dans d'autres séances du cours : le score est peut-être un peu flatteur. Les coûts sont supposés. Un score ne doit pas décider seul.
+
+# Pour refaire
+
+- Fichiers : `credit.csv`, `modele_memoire.txt`, `tp_m10s06.R`, `refaire_m10s06.R`.
+- Commande : `Rscript refaire_m10s06.R` (ou `python refaire_m10s06.py`). Elle écrit `memoire.md`.
+- Outils : R de base (testé avec R 4.3), ou Python et NumPy. Durée : quelques secondes.
+- Contrôle : relancer dans un dossier vide ; les nombres doivent être les mêmes.
+
+# Références
+
+Hand, D. J. et Henley, W. E. (1997). Statistical classification methods in consumer credit scoring: A review. *Journal of the Royal Statistical Society A*, 160(3), 523–541. doi:10.1111/j.1467-985X.1997.00078.x.

@@ -1,0 +1,257 @@
+WEBVTT
+
+1
+00:00:07.200 --> 00:00:18.300
+Bienvenue. En 2010, deux économistes connus écrivent que, dans les pays très endettés, la croissance moyenne est de moins 0,1 %.
+
+2
+00:00:19.100 --> 00:00:26.033
+Plus tard, un étudiant et deux professeurs refont le calcul. Ils trouvent 2,2 %.
+
+3
+00:00:26.833 --> 00:00:37.433
+Des données étaient oubliées, et une formule contenait des erreurs. On l'a vu, parce que quelqu'un a pu refaire le calcul.
+
+4
+00:00:39.933 --> 00:00:45.733
+À la fin, vous saurez : un, protéger vos données par une empreinte.
+
+5
+00:00:46.533 --> 00:00:49.633
+Deux : dire ce que change la graine.
+
+6
+00:00:50.433 --> 00:00:54.500
+Trois : écrire la fiche d'identité d'un modèle.
+
+7
+00:00:55.300 --> 00:01:00.167
+Quatre : rendre un mémoire qu'une seule commande refait.
+
+8
+00:01:01.967 --> 00:01:06.300
+Voici la croissance de huit pays, dans un tableur.
+
+9
+00:01:07.100 --> 00:01:14.300
+Par erreur, la formule s'arrête à la cinquième case. La moyenne est de moins 0,4 %.
+
+10
+00:01:15.100 --> 00:01:20.300
+Avec les huit cases, on ajoute 12. La moyenne est de 1,25 %.
+
+11
+00:01:21.100 --> 00:01:28.033
+Le signe change. La conclusion aussi. Et rien ne le montre dans le texte publié.
+
+12
+00:01:29.833 --> 00:01:41.900
+Comment savoir si un fichier a changé ? On multiplie chaque nombre par sa place, on additionne, et on garde le reste de la division par 97.
+
+13
+00:01:42.700 --> 00:01:49.200
+12 fois 1, 7 fois 2, 30 fois 3, 5 fois 4 : 136. On retire 97 : il reste 39.
+
+14
+00:01:50.000 --> 00:01:53.633
+Échangeons deux lignes : 141. Il reste 44.
+
+15
+00:01:54.433 --> 00:01:59.200
+Faisons une faute, 80 au lieu de 30 : 286. Il reste 92.
+
+16
+00:02:00.000 --> 00:02:06.867
+L'empreinte change chaque fois. Un seul petit nombre surveille tout le fichier.
+
+17
+00:02:08.667 --> 00:02:17.167
+Prenons le vrai fichier des prix d'Alger : 298 lignes. Dans la dernière, échangeons deux chiffres.
+
+18
+00:02:17.967 --> 00:02:20.967
+310,60 devient 301,60.
+
+19
+00:02:21.767 --> 00:02:30.000
+La hausse des prix sur douze mois passe de 9,44 à 6,27 %. Un lecteur ne verrait rien d'étrange.
+
+20
+00:02:30.800 --> 00:02:33.767
+Mais l'empreinte change.
+
+21
+00:02:34.567 --> 00:02:43.500
+Attention : l'empreinte ne dit pas que les données sont vraies. Elle dit que le fichier n'a pas changé.
+
+22
+00:02:45.300 --> 00:02:57.033
+Un petit réseau apprend les crédits. Les données et le programme restent les mêmes. Seuls les poids de départ changent, avec la graine.
+
+23
+00:02:57.833 --> 00:03:00.833
+Chaque point est un réseau.
+
+24
+00:03:01.633 --> 00:03:05.600
+L'aire va de 0,835 à 0,848. En moyenne, 0,842.
+
+25
+00:03:06.400 --> 00:03:12.833
+Le logit, lui, obtient 0,845. Cinq réseaux sur vingt seulement font mieux.
+
+26
+00:03:13.633 --> 00:03:22.133
+Il faut fixer la graine, pour que l'on puisse refaire. Et en essayer plusieurs, pour être honnête.
+
+27
+00:03:23.933 --> 00:03:32.967
+Un modèle devrait voyager avec une fiche. Voici celle de notre score de crédit, écrite par le programme.
+
+28
+00:03:33.767 --> 00:03:36.767
+À quoi sert-il ?
+
+29
+00:03:37.567 --> 00:03:40.567
+À quoi ne doit-il pas servir ?
+
+30
+00:03:41.367 --> 00:03:44.333
+D'où viennent ses données ?
+
+31
+00:03:45.133 --> 00:03:56.333
+Que vaut-il ? Ici, une ligne gênante : ces dossiers ont déjà servi dans d'autres séances. Le score est peut-être un peu flatteur.
+
+32
+00:03:57.133 --> 00:04:00.133
+Pour qui se trompe-t-il ?
+
+33
+00:04:00.933 --> 00:04:03.933
+Et quelles sont ses limites ?
+
+34
+00:04:04.733 --> 00:04:12.367
+Une fiche honnête contient au moins une ligne que l'auteur aurait préféré ne pas écrire.
+
+35
+00:04:14.167 --> 00:04:22.400
+Beaucoup de fautes arrivent au dernier moment, en recopiant. Un programme peut relire le texte.
+
+36
+00:04:23.200 --> 00:04:26.200
+Le nombre de dossiers : juste.
+
+37
+00:04:27.000 --> 00:04:33.767
+L'aire : 0,854 au lieu de 0,845. Deux chiffres échangés. L'œil ne le voit pas.
+
+38
+00:04:34.567 --> 00:04:37.533
+La part de refus : juste.
+
+39
+00:04:38.333 --> 00:04:42.833
+Les mariés : 19,8 au lieu de 18,9. Encore une faute.
+
+40
+00:04:43.633 --> 00:04:53.433
+Il y a mieux : écrire un texte à trous, que le programme remplit. Si les données changent, le texte change aussi.
+
+41
+00:04:55.233 --> 00:05:03.833
+Nous avons figé une prévision des prix d'Alger, avec son empreinte. Personne ne connaît la réponse.
+
+42
+00:05:04.633 --> 00:05:12.967
+Quatorze mois. Pour chacun, une valeur centrale, et un intervalle qui promet 80 chances sur 100.
+
+43
+00:05:13.767 --> 00:05:22.100
+Si la promesse est vraie, voir 8 mois ou moins dans leur intervalle n'arrive que 4 fois sur 100.
+
+44
+00:05:22.900 --> 00:05:30.754
+Écrivons donc la règle aujourd'hui, avant de regarder. Avec 8 mois ou moins, nous dirons :
+
+45
+00:05:30.754 --> 00:05:38.433
+ces intervalles étaient trop étroits. Et nous publierons le résultat, dans les deux cas.
+
+46
+00:05:41.133 --> 00:05:45.200
+Résumons le module. Ce score est-il trop beau ?
+
+47
+00:05:46.000 --> 00:05:49.000
+Combien d'essais avant celui-ci ?
+
+48
+00:05:49.800 --> 00:05:52.800
+Pour qui se trompe-t-il ?
+
+49
+00:05:53.600 --> 00:05:56.600
+Combien coûte une erreur ?
+
+50
+00:05:57.400 --> 00:06:00.367
+A-t-il vieilli ?
+
+51
+00:06:01.167 --> 00:06:04.133
+Et peut-on le refaire ?
+
+52
+00:06:06.833 --> 00:06:16.800
+Et tout le cours, en cinq leçons. Commencer par une règle simple. Sur les prix d'Alger, elle a résisté aux réseaux.
+
+53
+00:06:17.600 --> 00:06:22.633
+Un réseau devient utile quand les données sont nombreuses.
+
+54
+00:06:23.433 --> 00:06:26.400
+Prévoir n'est pas expliquer.
+
+55
+00:06:27.200 --> 00:06:31.433
+Pour décider, le seuil compte plus que le modèle.
+
+56
+00:06:32.233 --> 00:06:36.033
+Et il faut dire aussi ce qui n'a pas marché.
+
+57
+00:06:38.633 --> 00:06:44.142
+À vous, une dernière fois. Le fichier contient 20, 15, 8 et 31.
+
+58
+00:06:44.142 --> 00:06:51.400
+Calculez son empreinte. Un collègue annonce l'empreinte 5. A-t-il le même fichier ?
+
+59
+00:06:52.200 --> 00:06:55.933
+Mettez la vidéo en pause. Voici la réponse.
+
+60
+00:06:56.733 --> 00:07:06.800
+20 plus 30, plus 24, plus 124 : 198. C'est deux fois 97, plus 4. L'empreinte est 4. Non : son fichier est différent.
+
+61
+00:07:08.600 --> 00:07:14.067
+Dans ce cours, le deep learning n'a pas remplacé l'économétrie.
+
+62
+00:07:14.867 --> 00:07:20.867
+Il lui a posé des questions. Il l'a parfois dépassée, souvent égalée.
+
+63
+00:07:21.667 --> 00:07:33.300
+Ce qui a fait la différence, presque chaque fois, n'était pas le modèle. C'était la question, les données, et l'honnêteté de l'examen.
+
+64
+00:07:34.100 --> 00:07:44.000
+Maintenant, donnez votre travail à quelqu'un, dans un dossier vide. Et laissez-le refaire. Merci, et bon courage !
