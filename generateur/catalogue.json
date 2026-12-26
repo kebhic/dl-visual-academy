@@ -2,7 +2,7 @@
  "titre_site": "Deep Learning Visual Academy",
  "accroche": "Le deep learning, construit sous vos yeux",
  "presentation": "Un parcours en modules, de l'économétrie aux réseaux profonds, pour la licence, le master et le doctorat. Rien n'apparaît tout fait : équations, matrices, réseaux et courbes se construisent devant vous, et chaque nombre affiché est recalculé par un programme indépendant. Le dernier module apprend à décider avec un modèle, et finit par le bilan de tout le cours.",
- "parcours": "Onze modules qui se suivent. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
+ "parcours": "Onze modules qui se suivent, puis une rubrique pour s'évaluer. Chacun a ses séances (vidéo, cours, exercices, TP en R et en Python) ; un module en préparation apparaît ici dès que sa première séance est publiée.",
  "auteur": "Hicham Kebieche",
  "institution": "Université Abderrahmane Mira de Béjaïa — FSECSG",
  "youtube": "https://www.youtube.com/@hichamkebieche2062",
@@ -293,6 +293,31 @@
      "titre": "Un mémoire que l'on peut refaire"
     }
    }
+  },
+  {
+   "id": "m11",
+   "numero": 11,
+   "titre": "S'évaluer",
+   "resume": "Des sujets types pour réviser, avec leurs corrigés et leurs barèmes, puis des projets et leurs grilles. Une page par sujet, une heure et demie, une calculatrice. Ce ne sont pas des sujets d'examen officiels.",
+   "nb_seances": 5,
+   "sans_video": true,
+   "seances": {
+    "1": {
+     "titre": "Les fondations : du modèle au réseau"
+    },
+    "2": {
+     "titre": "Prévoir, et dire son incertitude"
+    },
+    "3": {
+     "titre": "Textes, personnes, images"
+    },
+    "4": {
+     "titre": "Comparer, inventer, décider"
+    },
+    "5": {
+     "titre": "Projets et grilles d'évaluation"
+    }
+   }
   }
  ],
  "_avertissements": "Encadré affiché sous le titre d'une page. Clés : e23 (épisode 23), s08 (séance 8 du module MLP), m0-s01 (séance 1 du module 0)...",
@@ -544,6 +569,10 @@
   "m10-s06": {
    "titre": "Prévision figée le 23 décembre 2026 : un exercice de cours",
    "texte": "Les 4 454 crédits sont réels, mais leur pays, leur date et leur banque ne sont pas documentés ; ils ne décrivent pas l'Algérie, et ils ont déjà servi à d'autres séances. L'indice des prix d'Alger est réel ; octobre 2026 est calculé à partir des taux publiés. La prévision de 2027 n'engage ni l'ONS ni la Banque d'Algérie ; son fichier porte l'empreinte MD5 b5b9cc2e2e9c55b726a6be643367a62a (ouvrir puis enregistrer un fichier avec un tableur peut changer son empreinte). Les calculs à la main, la faute de frappe et le texte recopié sont inventés."
+  },
+  "m11-s01": {
+   "titre": "Sujets types pour réviser, non officiels",
+   "texte": "Quatre sujets sur les modules 0 et 1, niveau licence : ajuster une droite, juger un crédit avec un neurone, la propagation avant, la rétropropagation. Chaque sujet dure 1 h 30, sans ordinateur : 8 points de cours, 12 points de calculs. Tous les nombres sont inventés. Conseil : faire le sujet en entier avant d'ouvrir le corrigé."
   }
  },
  "parties": [
@@ -718,6 +747,14 @@
   {
    "suffixe": "bilan.pdf",
    "libelle": "Bilan du cours : onze modules"
+  },
+  {
+   "suffixe": "sujets.pdf",
+   "libelle": "Quatre sujets types, une page chacun"
+  },
+  {
+   "suffixe": "corriges.pdf",
+   "libelle": "Corrigés détaillés, avec le barème"
   }
  ],
  "regles": [

@@ -50,7 +50,7 @@ RE_EP_DOSSIER = re.compile(r"^E(\d\d)_dossier_pedagogique\.md$", re.I)
 RE_SE = re.compile(r"^MLP_V2_S(\d\d)_(?!documents)(.+?)(_sans_sous_titres)?\.mp4$", re.I)
 RE_SE_SRT = re.compile(r"^MLP_V2_S(\d\d)_.+\.srt$", re.I)
 RE_SE_NARR = re.compile(r"^MLP_V2_S(\d\d)_.+_narration\.md$", re.I)
-RE_SE_DOC = re.compile(r"^seance(\d\d)_(cours|exercices|tp|synthese|projet|note|diaporama|grille|memoire|bilan)\.pdf$", re.I)
+RE_SE_DOC = re.compile(r"^seance(\d\d)_(cours|exercices|tp|synthese|projet|note|diaporama|grille|memoire|bilan|sujets|corriges)\.pdf$", re.I)
 RE_SE_ZIP = re.compile(r"^MLP_V2_S(\d\d)_documents\.zip$", re.I)
 RE_SE_DOSSIER = re.compile(r"^seance(\d\d)$", re.I)
 # Autres modules du parcours : DLVA_M<k>_S<nn>_...
@@ -178,7 +178,7 @@ def inventaire(sources):
                 bas = reste.lower()
                 if bas == "documents.zip":
                     d["zip"].append(f)
-                elif mm := re.fullmatch(r"(cours|exercices|tp|synthese|projet|note|diaporama|grille|memoire|bilan)\.pdf", bas):
+                elif mm := re.fullmatch(r"(cours|exercices|tp|synthese|projet|note|diaporama|grille|memoire|bilan|sujets|corriges)\.pdf", bas):
                     d["docs"].setdefault(mm[1], []).append(f)
                 elif bas.endswith("_narration.md"):
                     d["narr"].append(f)
@@ -526,7 +526,7 @@ def construire(args):
 {avertissement(cat, s['cle'])}"""]
         if s["film"]:
             corps.append(lecteur(m + "index.m3u8", m + "affiche.jpg", (m + s["vtt"]) if s["vtt"] else None, s["titre"]))
-        else:
+        elif not mo.get("sans_video"):
             corps.append("<p class='vide'>La vidéo de cette séance n'est pas encore publiée.</p>")
         if s["liens"]:
             corps.append("<section class='bloc'><h2>Documents de la séance</h2><ul class='documents'>")
