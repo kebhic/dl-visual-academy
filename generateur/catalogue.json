@@ -597,6 +597,10 @@
   "m6-s01": {
    "titre": "Taux réels publiés, et deux mondes fabriqués.",
    "texte": "Part des adultes qui ont un compte : Global Findex, Banque mondiale (CC BY 4.0), Algérie de 2011 à 2024 et 136 pays en 2024. Ce sont des taux publiés, pas les réponses des personnes : ils ne disent pas pourquoi l'écart entre femmes et hommes existe. Les 1 007 personnes des « deux mondes » sont fabriquées ; les calculs à la main et les parts de personnes qui travaillent sont inventés. Le vrai fichier algérien se demande à la Banque mondiale ; il n'est pas utilisé ici."
+  },
+  "m7-s05": {
+   "titre": "Vraies mesures de lumière, et une image faite pour l'œil.",
+   "texte": "Lumière de 69 wilayas de 2012 à 2025 : NASA Black Marble (VNP46A4), calcul par wilaya de data-dz (CC BY 4.0). L'image de la NASA est réelle, mais elle est décorée : elle ne sert pas à mesurer. Contours : GeoAlgeria, © les contributeurs d'OpenStreetMap (ODbL). La lumière n'est ni un revenu, ni une statistique officielle ; une partie vient des torchères de gaz. Les calculs à la main sont inventés."
   }
  },
  "parties": [
