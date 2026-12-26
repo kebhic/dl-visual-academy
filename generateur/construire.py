@@ -376,6 +376,15 @@ def bandeau_videotheque():
 
 
 # ----------------------------------------------------------------------------- construction
+def encadre_video(sortie, dp, r):
+    """Encadré « À voir en vidéo » d'une séance ou d'un épisode (videotheque/encadres.py) ; vide si aucun film n'est lié."""
+    ici = str(Path(__file__).resolve().parent / "videotheque")
+    if ici not in sys.path:
+        sys.path.insert(0, ici)
+    from encadres import encadre
+    return encadre(dp.relative_to(sortie).as_posix(), r)
+
+
 def construire(args):
     ffmpeg, ffprobe = outil("ffmpeg"), outil("ffprobe")
     pandoc = pandoc_cmd()
@@ -449,6 +458,7 @@ def construire(args):
             b = episodes[nums[i + 1]]
             corps.append(f'<a class="suiv" href="../e{b["code"]}/index.html">Épisode {b["code"]} · {html.escape(b["titre"])} →</a>')
         corps.append("</nav>")
+        corps.append(encadre_video(sortie, dp, "../../"))
         if e["narration"]:
             corps.append(f"<details class='bloc'><summary>Transcription minutée</summary>{md_vers_html(sans_titre(e['narration']), pandoc)}</details>")
         if e["dossier"]:
@@ -555,6 +565,7 @@ def construire(args):
                 e = episodes[k]
                 corps.append(f"<li><a href='{r}episodes/e{e['code']}/index.html'>Épisode {e['code']} · {html.escape(e['titre'])}</a> <span>{fmt_duree(e['duree'])}</span></li>")
             corps.append("</ul></section>")
+        corps.append(encadre_video(sortie, dp, r))
         if s["narration"]:
             corps.append(f"<details class='bloc'><summary>Transcription minutée</summary>{md_vers_html(sans_titre(s['narration']), pandoc)}</details>")
         corps.append("</article>")

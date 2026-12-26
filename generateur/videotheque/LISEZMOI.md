@@ -11,3 +11,5 @@ Quand une vidéo longue n’est pas dans `site/media`, la page annonce « bient�
 Pour afficher une vidéo YouTube : ajouter `yt={"l-fr": "identifiant"}` au sujet dans `contenu.py`, puis reconstruire.
 
 Ce programme n'écrit que dans `site/videotheque` et `site/assets/videotheque.*`. Le menu « Vidéothèque » et la rubrique de l’accueil viennent de `../construire.py` (`bandeau_videotheque`) : les garder lors des mises à jour du cours.
+
+Encadrés « À voir en vidéo » : `encadres.py` les fabrique d'après les liens `s=[...]` de `contenu.py`. `../construire.py` les ajoute aux séances et aux épisodes. Après un changement de liens sans reconstruire le cours : `python encadres.py`.

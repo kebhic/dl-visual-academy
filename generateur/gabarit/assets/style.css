@@ -194,3 +194,11 @@ h2 small { color: var(--pale); font-weight: 600; font-size: .75em; }
   border: 1px solid var(--c-w); border-left: 6px solid var(--c-w); background: rgba(255, 183, 77, .08); }
 .avertissement strong { color: var(--c-w); }
 .seances .num { font-size: .95rem; }
+
+/* ---- encadré « À voir en vidéo » */
+.a-voir { --coul: var(--c-y); }
+.a-voir .vignettes { margin: .8rem 0 1.2rem; }
+.a-voir .vignettes li > a { background: var(--fond); align-content: start; }
+.a-voir .vignettes img { aspect-ratio: 640 / 283; }
+.a-voir .t { padding-top: .7rem; }
+.a-voir .q { padding: .2rem .9rem 0; color: var(--pale); font-size: .92rem; line-height: 1.45; }
